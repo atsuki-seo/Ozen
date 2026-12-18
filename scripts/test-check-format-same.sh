@@ -9,7 +9,8 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 # A fake ozen: it logs its arguments, then prints KEY.FORMAT and exits with KEY.status, where KEY is
-# the .ozen file it was given, "run" without one, or "bundle".
+# the .ozen file it was given, "run" without one, or "bundle"; render prints KEY.render when it exists,
+# and debug entry names the entry KEY.
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env bash
 echo "$*" >> "$PWD/calls.log"
@@ -22,6 +23,11 @@ for ((k = 0; k < $#; k++)); do
   esac
 done
 [ "$1" = bundle ] && key=bundle fmt=text
+if [ "$1 $2" = "debug entry" ]; then
+  echo "entry recipe $key"
+  exit 0
+fi
+[ "$1" = render ] && [ -f "$key.render" ] && fmt=render
 [ -f "$key.$fmt" ] && cat "$key.$fmt"
 exit "$(cat "$key.status" 2>/dev/null || echo 0)"
 STUB
@@ -161,6 +167,25 @@ printf '1\n' > "$s/run.status"
 printf '1\n' > "$s/bundle.status"
 printf 'error ASM004 someName dinner.ozen:1:6-1:13: some message\n' > "$s/bundle.text"
 expect bundle-diagnostics "$one" 1 '^samples/dinner bundle dinner: only in bundle: ASM004 dinner\.ozen:1:6-1:13 \[\]$'
+
+# An input whose check fails is rendered too, and render prints what check --entry prints for the entry.
+fresh
+printf '1\n' | tee "$g/one.status" "$s/run.status" > "$s/bundle.status"
+cp "$s/run.text" "$s/bundle.text"
+expect render-same "$ok" 0 -
+cases=$((cases + 1))
+if ! grep -qxF 'render --strict one.ozen' "$g/calls.log" || ! grep -qxF 'debug entry one.ozen' "$g/calls.log" \
+  || ! grep -qxF 'check --strict --entry one one.ozen' "$g/calls.log" \
+  || ! grep -qxF 'render --kitchen home --cooks 2 --entry dinner --cleanup afterMeal' "$s/calls.log"; then
+  echo "FAIL render-same commands"
+  cat "$g/calls.log" "$s/calls.log" | sed 's/^/  /'
+  failed=$((failed + 1))
+fi
+
+fresh
+printf '1\n' > "$g/one.status"
+{ head -n 1 "$g/one.text"; echo 'error TYP099 other one.ozen:9:1-9:2: other'; } > "$g/one.render"
+expect render-differs "$one" 1 '^tests/golden/one\.ozen: render differs from check --strict --entry one one\.ozen: '
 
 # The registry gives --name a value, so the -k after it is the name and not a choosing flag of the check.
 fresh
