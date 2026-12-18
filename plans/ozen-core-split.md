@@ -625,6 +625,46 @@ one job are gone, so plans E and F change one place where they would have change
   a scan for each pair of values fails it (`HEAD 0.519 s, v0.9.0 0.102 s`) while the other two commands pass, so
   S8's break is the pair scan. Times at P1-4: `build` 0.034 s (v0.9.0 0.031 s), `output-contains` 0.015 s (0.014 s),
   the 80 chains 0.075 s (0.076 s).
+- **Found by P2-1 and P2-2.** Read over every `.c` file of the check (`scripts/layers.txt`), the state rule's
+  literal rule finds one literal the parent never read: `ledger.c`'s `ozni_sema_food_prop(s, f, "size", &whole)`
+  (`ozni_sema_check_whole_size`), where `"size"` is the field `ingredient.props.size` of `fields.def`, not the value
+  argument `size` of `cut`; the rule passes the name a food's property is read by (the argument of
+  `ozni_sema_food_prop`), which D16 turns into an identifier at P4-2. "Defined in state.c and in no other file of
+  core/src" (S20) does not hold at the range start: `keys.c` (`same_place`) and `plan.c` (`same_place`, `same_args`)
+  define statics named as functions of the states that are other functions, so the rules of P2-1 count a definition
+  in another file of the check that includes `sema_int.h` (the files of `struct sema`); the same holds for the
+  ledger (S21). `scripts/check-tables.py` reads `conditions[]` from the one `.c` file of `core/src` that defines it
+  (`config.c` after P2-2) and reports none or two. P2-2's moves were made by a script (a scratch tool, not in the
+  repository) from the base's `sema.c` with the function-to-file table of §4.3 taken from the range start's lines:
+  14 move commits, one per file of §4.3 (`ledger.c` included), each `G-CS-MOVE` `0 changed, 0 lost, 0 added, 0
+  declarations differ`, and over P2-2's range `move: 1392 functions, 124 renamed, 0 changed, 0 lost, 0 added, 0
+  declarations differ`. 124 statics that another file calls took the prefix `ozni_sema_` (no `Renamed:` line was
+  needed: none of the eight names of the range start that two files define lands in the file of its homonym —
+  `bind` in `ledger.c` (`resolve.c`), `compare` in `eval.c` (`parse.c`), `enter` in `sema.c` (`keys.c`, `parse.c`),
+  `lowest_doneness` in `require.c` (`defcheck.c`), `report_cycle` and `word` in `units.c` (`resolve.c`; `defcheck.c`,
+  `estimate_check.c`, `keys.c`), `reversed_in` in `decl.c` (`estimate_check.c`), `type_field` in `food.c`
+  (`parse.c`) — and `bind`, `enter`, `type_field` and `word` became `ozni_sema_*`, which no file defined). A rename
+  touches only calls: three locals share a renamed name (`counted` in `dish.c`, `word` in `eval.c`, `value_name` in
+  `ir_record.c`) and keep it, no static is used as a function pointer, and a name inside a `LANG` macro is not
+  renamed. Five types that two files use moved to `sema_int.h` (`list_item`, `sort_kind`, `sort`, `saved_entry`,
+  `dish_read`), and `sema_int.h` includes `safety.h` for the two prototypes of `eval.c` that name `ozni_safety_cause`
+  (`ozni_sema_decl_cause`, `ozni_sema_report_unknown`, which `dish.c` calls); the rest of the file-scope types and data stay with their one file (`builtin` in `eval.c`,
+  `options_fields` in `config.c`, `not_recorded_kinds`, `ozni_sema_part_names` and `ozni_sema_supplied_kinds` in
+  `record.c`, `takes_kind` and `takes_type` in `decl.c`, `reached_ref` in `entry.c`). `sema_int.h`'s function
+  declarations are grouped by file, one comment line each (`/* units.c */`), in the order of §4.3 and then
+  `state.c`, `ir_out.c` and `record_out.c`. Each new file includes only what it compiles without (gcc and clang):
+  `sema_int.h`, and `keys.h` for nine of them; `sema.c` keeps `sema_int.h` alone. The seven section comments of
+  `sema.c` (`/* Units */` and the like) were dropped; the statements a rename lengthened were formatted again in
+  the style of `core/src` (clang-format, LLVM at 120 columns) wherever that kept every word. The sizes after P2-2:
+  `sema.c` 115 lines, `units.c` 832, `food.c` 1,079, `ir_record.c` 609, `ledger.c` 1,317, `allergen.c` 148,
+  `config.c` 739, `require.c` 528, `call.c` 814, `eval.c` 1,409, `serve.c` 853, `dish.c` 1,026, `record.c` 605,
+  `decl.c` 612, `entry.c` 154, `sema_int.h` 1,035; the function counts are §4.3's, less `ozni_sema_length`
+  (`eval.c`, removed at P1-2) and the wrapper `ozni_sema_enum_has` collapsed at P1-2 (`call.c`): 401.
+  `G-CS-EXTERN` after P2-2: `extern: 441 functions, 1 only in their own file`: `ozni_sema_limit_diag_at`, which
+  §3 expected every file to share, is called only by `sema.c`'s `limit_diag` (the other files call `limit_diag`'s
+  callers `ozni_sema_tick` and `ozni_sema_enter`), so P5-3 can make it `static`. `G-CORE-SPEED` after P2-2: `build`
+  0.032 s (v0.9.0 0.030 s), `output-contains` 0.014 s (0.013 s), the 80 chains 0.075 s (0.075 s): the helpers now
+  called across files cost nothing measurable (R5).
 - **Red-first**: `scripts/check-red-first.sh` (`G-REPO-RED-FIRST`) reads the expected files a commit adds
   (`:17`–`:35`: goldens' `.out`, samples' `expect.yaml`, the renderer's tests, `tests/cli/*.sh`, `tests/props/*.py`
   and new lines of `tests/cli/flag-cases.tsv`), not the cases added to a `scripts/test-*.sh`; a line of
@@ -750,37 +790,28 @@ Nothing a user sees changes; §4 states the structure the plan reaches and the r
 
 ### 4.3 The files (D8)
 
-| File | Holds | From `sema.c` at the range start (P2-2 sets the exact functions) | Functions |
-| --- | --- | --- | --- |
-| `sema.c` | the helpers every file of the check uses: interning, reporting a diagnostic and a limit, a request to the estimates, entering a node, the narration's predicate | `:1`–`:126` | 11 |
-| `units.c` | dimensions and units: the unit table, rational literals, quantities and their dimensions, the check of a written value against its type | `:127`–`:661`, `:2320`–`:2596`, `:4097`–`:4119` (`qty_site`) | 37 |
-| `food.c` | foods and kinds: types, traits, parts, `contains`, food parameters and their sums and joins, whether a kind has a type | `:662`–`:1220`, `:1850`–`:2319`, `:2597`–`:2650` | 46 |
-| `ir_record.c` | the IR of a step: nodes, slots, step references, the steps' records | `:1221`–`:1622`, `:3774`–`:3906`, `:4278`–`:4362` | 26 |
-| `ledger.c` (existing) | gains the tracking of values: binding, use, consumption, the items that end | `:1623`–`:1775` | 13 |
-| `allergen.c` | the allergens of foods and declarations | `:1776`–`:1849`, `:3576`–`:3629`, `:6836`–`:6851` | 10 |
-| `config.c` | kitchens and options: their entries, calibration, the schedule's level | `:2651`–`:3385` | 39 |
-| `require.c` | an action's requirements: tools, vessels, volumes, the wash marks | `:3386`–`:4096` but `:3576`–`:3629` and `:3774`–`:3906` | 20 |
-| `call.c` | calling an action: `call_action`, its arguments, its time and `until:` | `:4120`–`:5029` but `:4278`–`:4362` | 25 |
-| `eval.c` | evaluating expressions and blocks | `:5030`–`:6437` | 55 |
-| `serve.c` | serving: plates, waves, vessels, the servings | `:6438`–`:7310` but `:6836`–`:6851` | 32 |
-| `dish.c` | dishes: `make`, `choose`, the alternatives | `:7311`–`:8329` | 25 |
-| `record.c` | the record checks (`--record`): source marks, positions, coverage | `:8330`–`:8930` | 33 |
-| `decl.c` | the definition checks that need the check's state, behind `ozni_decl_check` (D19) | `:8931`–`:9534` | 24 |
-| `entry.c` | which entries run, and the diagnostics reported once | `:9535`–`:9686` | 7 |
+| File | Holds | Functions (by their names at the range start; P2-2 gave 124 of them the prefix `ozni_sema_`) | Functions | Lines after P2-2 |
+| --- | --- | --- | --- | --- |
+| `sema.c` | the helpers every file of the check uses: interning, reporting a diagnostic and a limit, a request to the estimates, entering a node, the narration's predicate | `ozni_sema_after_head`, `ozni_sema_intern`, `ozni_sema_diag`, `ozni_sema_possible_since`, `diag_once_at`, `ozni_sema_est_request`, `narrating`, `ozni_sema_limit_diag_at`, `limit_diag`, `tick`, `enter` | 11 | 115 |
+| `units.c` | dimensions and units: the unit table, rational literals, quantities and their dimensions, the check of a written value against its type | `rat_parse`, `ival_parse`, `ozni_sema_ival_mul`, `ozni_sema_dim_index`, `ozni_sema_put_rat`, `ozni_sema_put_dims`, `ozni_sema_dimensionless`, `ozni_sema_put_qty`, `put_rat_arg`, `ozni_sema_put_qty_arg`, `dim_name_text`, `unit_for`, `unit_lookup`, `unit_path`, `ozni_sema_unknown`, `qty_of`, `stack_unit`, `report_cycle`, `unit_resolve`, `ozni_sema_build_units`, `typed_qty`, `range_bound`, `dim_type`, `ozni_sema_check_dim`, `check_qty`, `word`, `written_sort`, `sort_mismatch`, `not_quantity`, `optional_type`, `std_decl`, `allergen_kind_type`, `diner_type`, `fixed_since`, `fixed_at`, `check_value`, `qty_site` | 37 | 832 |
+| `food.c` | foods and kinds: types, traits, parts, `contains`, food parameters and their sums and joins, whether a kind has a type | `ozni_sema_find_def`, `mod_at_node`, `mod_of_file`, `callee_name`, `ozni_sema_find_from`, `defined_anywhere`, `ozni_sema_section_field`, `food_new`, `ozni_sema_food_copy`, `ozni_sema_put_food_type`, `ozni_sema_put_value`, `allergen_text`, `put_food_line`, `ozni_sema_child_section`, `is_part_node`, `part_lookup`, `collect_parts`, `ozni_sema_part_is`, `ozni_sema_prop_at`, `part_prop`, `contains_prop`, `decl_prop`, `cand_prop`, `ozni_sema_food_prop`, `inherit_traits`, `add_contains_traits`, `gather`, `ozni_sema_amount_sum`, `combine`, `join_inputs`, `food_ref`, `ozni_sema_food_param`, `food_inside`, `ozni_sema_food_list_param`, `ozni_sema_food_optional_param`, `ozni_sema_output_param`, `ozni_sema_decl_has_trait`, `food_new_in`, `push_cand`, `set_cands`, `food_alias`, `food_typed`, `type_field`, `ozni_sema_value_qty`, `base_type`, `ozni_sema_kind_has` | 46 | 1079 |
+| `ir_record.c` | the IR of a step: nodes, slots, step references, the steps' records | `step_ref`, `record_step`, `ir_add`, `ir_text`, `ozni_sema_cont_of`, `name_after`, `meta_push`, `ir_source`, `ir_put_ref`, `heat_level`, `heat_of`, `takes_in`, `takes_time`, `ozni_sema_put_time`, `time_slot`, `ir_put_uses`, `ir_simple`, `ir_record_call`, `small_tool`, `assume_small`, `ozni_sema_rslot_add`, `ir_number`, `param_has_default`, `none_default`, `arg_origin`, `rslot_call` | 26 | 609 |
+| `ledger.c` | (existing) gains the tracking of values: binding, use, consumption, the items that end | `lookup_local`, `bind`, `first_name`, `amount_left`, `insufficient`, `list_new`, `list_push`, `use_food`, `consume`, `report_ended_items`, `track`, `add_once`, `add_derived` | 13 | 1317 (1,175 before) |
+| `allergen.c` | the allergens of foods and declarations | `allergen_written`, `decl_allergens`, `add_allergen_kind`, `add_decl_allergens`, `add_allergen`, `food_allergens`, `ozni_sema_food_allergen`, `ozni_sema_allergen_req`, `collect_allergens`, `plate_allergens` | 10 | 148 |
+| `config.c` | kitchens and options: their entries, calibration, the schedule's level | `spec_search`, `spec_for`, `entry_states`, `ozni_sema_entry_field`, `ozni_sema_options_field`, `entry_kind`, `check_entry`, `entry_section`, `ozni_sema_check_kitchens`, `add_entry`, `entry_loaded`, `load_kitchen`, `config_decl`, `ozni_sema_block_value`, `diner_record`, `ozni_sema_diner_next`, `diners_all_records`, `ozni_sema_diners_list`, `diag_options`, `check_operand`, `refers_kitchen`, `unjudged`, `check_verdict`, `reported_check`, `report_check`, `run_checks`, `find_config`, `level_item`, `listed_twice`, `options_levels`, `options_estimates`, `level_field`, `check_levels`, `check_options`, `pickable`, `check_picks`, `other_field`, `options_diners_unknown`, `ozni_sema_setup_configs` | 39 | 739 |
+| `require.c` | an action's requirements: tools, vessels, volumes, the wash marks | `ozni_sema_eval_in`, `ozni_sema_req_met`, `variant_met`, `action_extends`, `push_req`, `push_uses`, `ozni_sema_variant_list`, `duration_params`, `food_raw`, `lowest_doneness`, `food_key`, `push_mark`, `std_allergen_dirt`, `dirt_marks`, `dirt_found`, `leaves_marks`, `wash_record`, `note_requirements`, `output_part`, `butcher` | 20 | 528 |
+| `call.c` | calling an action: `call_action`, its arguments, its time and `until:` | `call_composite`, `std_enum`, `std_heat`, `uncovered_lid`, `heat_argument`, `uneven_addition`, `ozni_sema_enum_has`, `holding_kind`, `in_recipe_body`, `time_unstated`, `type_sort`, `sort_word`, `kind_word`, `value_name`, `definition_name`, `equipment`, `found_word`, `mention`, `refuse`, `sort_error`, `foods_fit`, `sort_fits`, `one_fits`, `call_action` | 24 | 814 |
+| `eval.c` | evaluating expressions and blocks | `compare`, `divide_food`, `holds_food`, `food_arithmetic`, `eval_binary`, `sub_ref`, `make_tuple`, `amount_in`, `eval_split`, `counted`, `eval`, `ozni_sema_quantity`, `ozni_sema_reversed`, `ozni_sema_dims`, `ozni_sema_find`, `kitchen_read`, `eval_member`, `builtin_named`, `eval_builtin`, `eval_range`, `survey_evaluates`, `survey_node`, `survey`, `eval_inner`, `amount_dims`, `serving_count`, `take_cause`, `broken_walk`, `decl_cause`, `report_unknown`, `food_unknown`, `eval_ingredients`, `ozni_sema_label`, `tick_annotations`, `eval_scoped`, `kitchen_gap`, `leave_unevaluated`, `kitchen_skips`, `reported_in`, `reads_servings`, `servings_missed`, `closed`, `undecided`, `eval_if`, `count_of`, `eval_repeat`, `group_of`, `use_within`, `count_statement`, `statement_count`, `value_fits`, `count_error`, `failed`, `ozni_sema_eval_block` | 54 | 1409 |
+| `serve.c` | serving: plates, waves, vessels, the servings | `put_serve_header`, `plate_annotations`, `ozni_sema_annotation_timing`, `ozni_sema_timing_of`, `plate_people`, `vessel_names`, `allocate_vessels`, `ir_main_wave`, `ir_wave`, `ir_plate`, `held_allergens`, `dish_vessel`, `plate_share`, `eval_serve`, `is_material`, `put_vessels`, `ozni_sema_has_serve`, `ozni_sema_wrap_plate`, `ozni_sema_no_plating`, `ozni_sema_wrap_entry`, `own_range`, `servings_type`, `literal_value`, `default_fits`, `count_qty`, `people_differ`, `people_error`, `ozni_sema_check_diners`, `ozni_sema_eval_param`, `prefixed`, `save_entry`, `restore_entry` | 32 | 853 |
+| `dish.c` | dishes: `make`, `choose`, the alternatives | `made_from`, `ozni_sema_diag_once`, `ozni_sema_check_result`, `result_kind_fits`, `ozni_sema_dish_food`, `dish_operand`, `mass_key`, `weighed_key`, `dish_amount`, `dish_checks`, `dish_food_unknown`, `check_one_result`, `ozni_sema_check_recipe_output`, `ozni_sema_stands_alone`, `made_list`, `eval_make`, `eval_assemble`, `eval_buy`, `picks_type`, `ozni_sema_person_allergic`, `alternative_name`, `diner_pick`, `pick_error`, `eval_choose`, `ozni_sema_kind_is` | 25 | 1026 |
+| `record.c` | the record checks (`--record`): source marks, positions, coverage | `ozni_sema_level_assumptions`, `ozni_sema_record_on`, `ozni_sema_servings_missing`, `ozni_sema_servings_origin`, `ozni_sema_not_recorded_kind`, `part_index`, `whole_text`, `line_range`, `ozni_sema_default_source`, `ozni_sema_declared_lines`, `ozni_sema_positions_of`, `supplied_fits`, `written_amount`, `supplied_kind`, `ozni_sema_supplied_reason`, `supplied_problem`, `ozni_sema_supplied_mark`, `mark_problem`, `makes_step`, `shares_position`, `name_diag`, `supplied_as`, `first_step_label`, `missing_positions`, `unknown_positions`, `ozni_sema_cover_lines`, `ozni_sema_line_refs`, `ozni_sema_not_recorded_at`, `ozni_sema_coverage_of`, `ozni_sema_check_coverage`, `ozni_sema_check_positions`, `ozni_sema_check_supplied_marks`, `ozni_sema_check_source_marks` | 33 | 605 |
+| `decl.c` | the definition checks that need the check's state, behind `ozni_decl_check` (D19) | `takes_same`, `takes_type_of`, `diag_inside`, `check_takes`, `check_duration`, `check_durations`, `check_part_names`, `ozni_sema_load_rules`, `check_form`, `check_codes`, `quantity_param`, `unstated_arg_ok`, `unstated_ok`, `check_unstated`, `check_mark_targets`, `check_defaults`, `serve_listed`, `check_serve`, `check_serving`, `reversed_written`, `data_of_others`, `reversed_in`, `reversed_ranges`, `ozni_sema_check_definitions` | 24 | 612 |
+| `entry.c` | which entries run, and the diagnostics reported once | `ozni_sema_entry_listed`, `entry_makes`, `ozni_sema_entry_reached`, `trail_order`, `said_order`, `sort_said`, `ozni_sema_report_once` | 7 | 154 |
 
-The ranges are the range start's, made by taking each function of the writing's ranges to its line at the range
-start (P0-1), and approximate: a function belongs whole to one file (`note_requirements`, `:3907`–`:3986`, to
-`require.c`; `qty_site`, `:4097`–`:4119`, to `units.c`; `time_unstated`, `:4363`–`:4383`, to `call.c`), and the
-file-scope types, data and macros go with the functions that use them, or to `sema_int.h` when two files use them.
-The 403 functions are the writing's 384, less `ozni_sema_allergen_kind` (B2), and 20 that B1, B2 and C added, counted
-above in the row whose range holds them; P2-2 places each by its concern: `allergen_text` (`:926`, in `food.c`'s
-range), `first_name` (`:1641`) and `add_once` (`:1756`) in `ledger.c`'s, `entry_loaded` (`:2791`), `other_field`
-(`:3310`) and `options_diners_unknown` (`:3324`) in `config.c`'s, `ozni_sema_food_allergen` (`:3599`) and
-`ozni_sema_allergen_req` (`:3610`) in `allergen.c`'s, `std_allergen_dirt` (`:3678`) and `dirt_found` (`:3704`) in
-`require.c`'s, `holds_food` (`:5125`), `food_arithmetic` (`:5127`), `take_cause` (`:5808`), `broken_walk`,
-`decl_cause`, `report_unknown` and `food_unknown` (`:5861`) in `eval.c`'s, `held_allergens` (`:6814`) in `serve.c`'s,
-and `dish_food_unknown` (`:7505`) and `made_list` (`:7611`) in `dish.c`'s. The largest new file is `eval.c`, about
-1,410 lines.
+The functions are the range start's 403 less `ozni_sema_length` and the collapsed wrapper (P1-2): 401, each placed
+by the line of its head at the range start in the ranges of the writing's table; no function crossed a row.
+File-scope types and data go with the one file that uses them, or to `sema_int.h` when two files use them (§3,
+"Found by P2-1 and P2-2").
 
 - **S15** Every function of the range start's `sema.c` is, at the end of P2-2, in exactly one file of the table,
   with the same declaration and body once the renames of D8 are applied, and every file-scope type, datum and macro
@@ -793,13 +824,15 @@ and `dish_food_unknown` (`:7505`) and `made_list` (`:7611`) in `dish.c`'s. The l
 - **S19** After P2-2, `sema.c` has at most 800 lines, and no `.c` file of `core/src` or `cli/src` has more than 2,500
   (`G-CS-SHAPE`).
 - **S20** `G-CORE-STATE` wants each function of `scripts/state-functions.txt` defined in `state.c` and in no other
-  file of `core/src`, and its two other rules (no value argument named by a literal; no call of a matcher's part but
-  by the matcher) read every `.c` file of the check layer; a state function defined in `units.c`, a value argument's
-  literal in `call.c` and a call of a part in `eval.c` each fail it (self-tests `state-elsewhere`,
-  `state-literal-other-file`, `state-matcher-part-other-file`).
-- **S21** `G-CORE-LEDGER` wants each function of `scripts/ledger-functions.txt` defined in `ledger.c` and in no other
-  file, and its rules on `density` beside `LANG(Volume)` and on `LANG(Hazard)` read every `.c` file of the check
-  layer (self-tests `ledger-elsewhere`, `ledger-density-other-file`, `ledger-hazard-other-file`).
+  file of the check that includes `sema_int.h` (`keys.c` and `plan.c` define other functions of the same names),
+  and its two other rules (no value argument named by a literal, but the name given to `ozni_sema_food_prop`; no
+  call of a matcher's part but by the matcher) read every `.c` file of the check layer in `scripts/layers.txt`,
+  which must list `state.c`; a state function defined in `units.c`, a value argument's literal in `call.c` and a
+  call of a part in `eval.c` each fail it (self-tests `state-elsewhere`, `state-literal-other-file`,
+  `state-matcher-part-other-file`, and `state-homonym-ok`, `state-literal-other-layer-ok`,
+  `state-literal-food-prop-ok`, `state-not-of-check`).
+- **S21** the same for `G-CORE-LEDGER` (self-tests `ledger-elsewhere`, `ledger-density-other-file`,
+  `ledger-hazard-other-file`, and `ledger-density-other-layer-ok`, `ledger-not-of-check`).
 - **S22** `scripts/check-tables.py` reads `conditions[]` from the one file of `core/src` that defines it and fails
   when none or two do (self-tests `conditions-other-file`, `conditions-two-files`).
 - **S23** Each line of `scripts/unknown-exceptions.txt` that named `sema.c` becomes one line for each file that holds
@@ -1350,7 +1383,7 @@ files and parts are the concerns a reader looks for.
 | S17 | normal | `G-CS-MOVE` (added), `G-CS-SHAPE` `h` | keep `#define call_action ozni_sema_call_action` | P2-2 |
 | S17 | data | `G-CS-MOVE` with a `Renamed:` line, for a name taken (`enum_has`) or a `static` shared by two files (`bind`) | rename `bind` in both files to `ozni_sema_bind` without a line | P2-2 |
 | S18 | data | `G-CORE-LAYERS` | leave a new file out of `scripts/layers.txt` | P2-2 |
-| S19 | boundary | `G-CS-SHAPE` `a`, `b` | merge `eval.c` into `dish.c` | P2-2 |
+| S19 | boundary | `G-CS-SHAPE` `a`, `b` | merge `eval.c` into `ledger.c` (2,726 lines; with `dish.c` it is 2,435, under the cap) | P2-2 |
 | S20 | normal | `G-CORE-STATE`; cases `state-elsewhere`, `state-literal-other-file`, `state-matcher-part-other-file` | keep the rules reading only `state.c` and `sema.c` | P2-1 |
 | S21 | normal | `G-CORE-LEDGER`; cases `ledger-elsewhere`, `ledger-density-other-file`, `ledger-hazard-other-file` | keep the rules reading only `ledger.c` and `sema.c` | P2-1 |
 | S22 | data | `G-CORE-TABLES`; cases `conditions-other-file`, `conditions-two-files` | keep reading `conditions[]` from `sema.c` | P2-1 |
@@ -1417,6 +1450,16 @@ facts, 4 on paths that could change an output, 2 on §8) was taken as follows:
   does not change the bytes; `G-CORE-OOM` keeps every point free of a crash.
 - §8 (E): which parts a file names is decidable and is held by the rules `reach` and `write`; a file's cohesion and
   the names' clarity stay a person's reading, and the item says so.
+- Found by P2-2's breaks:
+  - S17 data ("rename `bind` in both files to `ozni_sema_bind` without a line"): `sema.c`'s `bind` took the prefix
+    (`ozni_sema_bind`, `ledger.c`), as D8 wants; renaming `resolve.c`'s static `bind` to `ozni_sema_bind` too passes
+    `G-CS-MOVE` (`0 changed`), since the goal maps every name that gained the prefix back, wherever it is; the
+    rename changes no output and compiles (`resolve.c` does not include `sema_int.h`). A rename of `sema.c`'s `bind`
+    to a name without the prefix and with no `Renamed:` line fails it (`6 changed, 1 lost, 1 added`). The goal's
+    blind spot is a gratuitous prefix on a homonym; `check-symbols.sh` does not see it either (static).
+  - S19 ("merge `eval.c` into `dish.c`"): the two make 2,435 lines, under 2,500, so `G-CS-SHAPE` `a` stays 0 (`b`
+    reads `sema.c`); merging `eval.c` into `ledger.c` (2,726 lines) makes `a` 1. The row's break is better written
+    with `ledger.c`.
 
 ---
 
