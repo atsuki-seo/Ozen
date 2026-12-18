@@ -62,6 +62,12 @@ expect format-differs 1 ' [1-9][0-9]* differ$' formatdiff g "text and json diffe
 fake builddiff '[ "$1" = build ] && sev=warning'
 expect build-differs 1 ' 1 differ$' builddiff g "entry a differs from check --entry a"
 
+mkdir -p "$work/entry/a"
+printf '// args: check --entry a\nrecipe a {}\n' > "$work/entry/a/a.ozen"
+fake entryonce 'n=0; for w in "$@"; do [ "$w" = --entry ] && n=$((n + 1)); done
+[ "$n" -gt 1 ] && { echo "cli: --entry given twice" >&2; exit 2; }'
+expect entry-given-once 0 '^emit-same: 1 contexts, 1[0-9] runs, 0 differ$' entryonce entry
+
 printf 'OZNI_EMIT(steps, 4, "steps")\n' >> "$work/emit.def"
 expect emit-kind-unlisted 1 ' [1-9][0-9]* differ$' same g "emit kind steps of"
 printf 'OZNI_EMIT(ir, 1, "ir")\nOZNI_EMIT(schedule, 2, "schedules")\n' > "$work/emit.def"
