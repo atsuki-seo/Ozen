@@ -174,7 +174,7 @@ static void amount_unknown(sema *s, const ozni_node *item, const food *f, ozni_i
     if (!seen &&
         !(mass ? ozni_sema_to_mass(s, leaf(f, k), &part) : ozni_sema_to_volume(s, leaf(f, k), &part, nullptr))) {
       ozni_str args[2] = {S(s, leaf(f, k)->type), S(s, holder)};
-      diag_node(s, OZNI_D_ASM_volumeUnknown, s->file, item, args, 2);
+      diag_node(s, OZNI_D_ASM_volumeUnknown, s->eval.file, item, args, 2);
     }
   }
 }
@@ -246,10 +246,10 @@ void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req 
     const ozni_node *at = nd(s, s->ir_call_file, s->ir_call_node);
     for (uint32_t p = 0, seen = 0; p < np && (seen == 0 || !only); p++) {
       if (params[p].kind == V_FOOD && params[p].f != nullptr) {
-        ozni_index saved = s->file;
-        s->file = s->ir_call_file;
+        ozni_index saved = s->eval.file;
+        s->eval.file = s->ir_call_file;
         amount_unknown(s, at, params[p].f, nd(s, e->kfile, e->knode)->text, by_mass);
-        s->file = saved;
+        s->eval.file = saved;
         seen++;
       }
     }
@@ -326,7 +326,7 @@ static void plate_capacity(sema *s, const ozni_node *item, const food *f, const 
       s->c->oom = true;
     } else {
       ozni_str args[3] = {S(s, vessel), {pb.p, (uint32_t)pb.len}, {cb.p, (uint32_t)cb.len}};
-      diag_node(s, OZNI_D_SCH_vesselOverflow, s->file, item, args, 3);
+      diag_node(s, OZNI_D_SCH_vesselOverflow, s->eval.file, item, args, 3);
     }
     if (!over) {
       ozni_sema_possible_since(s, from);
@@ -360,11 +360,11 @@ void ozni_sema_plate_capacities(sema *s, const ozni_node *item, const food *f, o
   if (info->nunits > 0) {
     return;
   }
-  for (ozni_index vs = on != 0 ? nd(s, s->file, on)->first : 0; vs != 0; vs = nd(s, s->file, vs)->next) {
-    const ozni_node *vn = nd(s, s->file, vs);
+  for (ozni_index vs = on != 0 ? nd(s, s->eval.file, on)->first : 0; vs != 0; vs = nd(s, s->eval.file, vs)->next) {
+    const ozni_node *vn = nd(s, s->eval.file, vs);
     ozni_index df, dn;
     if (vn->kind != OZNI_N_TypeRef || !ozni_sema_find_def(s, vn->text, &df, &dn) ||
-        !ozni_ref_allowed(s->pr, s->mod, OZNI_REF_PLATE_ON, vn->text)) {
+        !ozni_ref_allowed(s->pr, s->eval.mod, OZNI_REF_PLATE_ON, vn->text)) {
       continue;
     }
     for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
@@ -387,14 +387,14 @@ static void liquid_diag(sema *s, ozni_diag_id id, bool lower, const ozni_node *i
       return;
     }
     r->flow = s->flow_request - 1;
-    r->file = s->file;
+    r->file = s->eval.file;
     r->at = item;
     r->vessel = vessel;
     return;
   }
   ozni_index from = ozni_table_count(s->c->diags);
-  ozni_str args[2] = {src_text(s, s->file, item), S(s, vessel)};
-  diag_node(s, id, s->file, item, args, 2);
+  ozni_str args[2] = {src_text(s, s->eval.file, item), S(s, vessel)};
+  diag_node(s, id, s->eval.file, item, args, 2);
   if (lower && ozni_table_count(s->c->diags) > from) {
     ((ozni_diag *)ozni_table_at(s->c->diags, from))->lowered = true;
   }
@@ -500,9 +500,9 @@ static ozni_index ozni_sema_dish_serve(sema *s, const food *f) {
 }
 
 static ozni_str plated_text(const sema *s, const ozni_node *item) {
-  ozni_str all = src_text(s, s->file, item);
-  for (ozni_index c = item->first; c != 0; c = nd(s, s->file, c)->next) {
-    const ozni_node *an = nd(s, s->file, c);
+  ozni_str all = src_text(s, s->eval.file, item);
+  for (ozni_index c = item->first; c != 0; c = nd(s, s->eval.file, c)->next) {
+    const ozni_node *an = nd(s, s->eval.file, c);
     if (an->kind == OZNI_N_Annotation && an->span.start > item->span.start) {
       all.len = an->span.start - item->span.start;
       break;
@@ -526,7 +526,7 @@ void ozni_sema_check_serve_temp(sema *s, const ozni_node *item, const food *f) {
         continue;
       }
       ozni_str args[4] = {plated_text(s, item), S(s, want), S(s, st->value), {"food", 4}};
-      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->file, item, args, 4);
+      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->eval.file, item, args, 4);
     }
   }
 }
@@ -539,10 +539,10 @@ uint8_t ozni_sema_dish_hold(sema *s, const food *f) {
 }
 
 static void hold_disagrees(sema *s, ozni_index holder, const ozni_node *item, ozni_index serve, uint8_t want) {
-  for (ozni_index c = nd(s, s->file, holder)->first; c != 0; c = nd(s, s->file, c)->next) {
+  for (ozni_index c = nd(s, s->eval.file, holder)->first; c != 0; c = nd(s, s->eval.file, c)->next) {
     ozni_rat limit;
     ozni_index on = 0;
-    uint8_t timing = ozni_sema_annotation_timing(s, s->file, c, &limit, &on);
+    uint8_t timing = ozni_sema_annotation_timing(s, s->eval.file, c, &limit, &on);
     const char *held = timing == TIMING_CHILLED  ? LANG_OF(temp, chilled)
                        : timing == TIMING_FROZEN ? LANG_OF(temp, frozen)
                        : timing == TIMING_WARM   ? LANG_OF(temp, warm)
@@ -550,7 +550,7 @@ static void hold_disagrees(sema *s, ozni_index holder, const ozni_node *item, oz
     if (held != nullptr && timing != want) {
       ozni_str args[4] = {plated_text(s, item), S(s, serve), {held, (uint32_t)strlen(held)},
                           {"annotation", 10}};
-      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->file, nd(s, s->file, c), args, 4);
+      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->eval.file, nd(s, s->eval.file, c), args, 4);
     }
   }
 }
@@ -559,8 +559,8 @@ void ozni_sema_check_serve_hold(sema *s, ozni_index plate, ozni_index item, cons
   ozni_index serve = ozni_sema_dish_serve(s, f);
   if (serve != 0) {
     uint8_t want = ozni_sema_dish_hold(s, f);
-    hold_disagrees(s, plate, nd(s, s->file, item), serve, want);
-    hold_disagrees(s, item, nd(s, s->file, item), serve, want);
+    hold_disagrees(s, plate, nd(s, s->eval.file, item), serve, want);
+    hold_disagrees(s, item, nd(s, s->eval.file, item), serve, want);
   }
 }
 
@@ -751,11 +751,11 @@ void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, cons
   s->flow_request = !single && !declared && s->c->est.on ? queue_flow(s, f) : 0;
   liquid = liquid || s->flow_request != 0;
   ozni_diag_id id = OZNI_D_TYP_vesselLiquid;
-  for (ozni_index vs = on != 0 ? nd(s, s->file, on)->first : 0; vs != 0; vs = nd(s, s->file, vs)->next) {
-    const ozni_node *vn = nd(s, s->file, vs);
+  for (ozni_index vs = on != 0 ? nd(s, s->eval.file, on)->first : 0; vs != 0; vs = nd(s, s->eval.file, vs)->next) {
+    const ozni_node *vn = nd(s, s->eval.file, vs);
     ozni_index df, dn;
     if (vn->kind != OZNI_N_TypeRef || !ozni_sema_find_def(s, vn->text, &df, &dn) ||
-        !ozni_ref_allowed(s->pr, s->mod, OZNI_REF_PLATE_ON, vn->text)) {
+        !ozni_ref_allowed(s->pr, s->eval.mod, OZNI_REF_PLATE_ON, vn->text)) {
       continue;
     }
     if (liquid && vn->text != hold && nd(s, df, dn)->kind == OZNI_N_Property) {
@@ -984,10 +984,10 @@ static void check_cooked_one(sema *s, const food *f, ozni_index node) {
     int done = ozni_sema_axis_value_index(s, &f->axes[k], named(s, LANG_OF(doneness, done)));
     if (cur >= 0 && cur < need) {
       ozni_str args[2] = {S(s, f->type), S(s, f->axes[k].value)};
-      diag_node(s, OZNI_D_SAF_undercooked, s->file, nd(s, s->file, node), args, 2);
+      diag_node(s, OZNI_D_SAF_undercooked, s->eval.file, nd(s, s->eval.file, node), args, 2);
     } else if (cur >= 0 && need > 0 && done >= 0 && cur < done) {
       ozni_str arg = S(s, f->type);
-      diag_node(s, OZNI_D_SAF_lightlyCooked, s->file, nd(s, s->file, node), &arg, 1);
+      diag_node(s, OZNI_D_SAF_lightlyCooked, s->eval.file, nd(s, s->eval.file, node), &arg, 1);
     }
   }
   ozni_index xf, xn;
@@ -999,7 +999,7 @@ static void check_cooked_one(sema *s, const food *f, ozni_index node) {
     }
     if (lowest != 0) {
       ozni_str args[2] = {S(s, f->type), S(s, nd(s, xf, lowest)->text)};
-      diag_node(s, OZNI_D_SAF_undercooked, s->file, nd(s, s->file, node), args, 2);
+      diag_node(s, OZNI_D_SAF_undercooked, s->eval.file, nd(s, s->eval.file, node), args, 2);
     }
   }
 }
@@ -1099,23 +1099,23 @@ void ozni_sema_check_soil(sema *s, const food *f, ozni_index node) {
     }
     if (!said) {
       ozni_str arg = S(s, types[k]);
-      diag_node(s, OZNI_D_SAF_soilServed, s->file, nd(s, s->file, node), &arg, 1);
+      diag_node(s, OZNI_D_SAF_soilServed, s->eval.file, nd(s, s->eval.file, node), &arg, 1);
     }
   }
 }
 
 static bool is_output(const sema *s, const food *f) {
-  bool output = s->last.kind == V_FOOD && s->last.f == f;
-  bool items = s->last.kind == V_TUPLE || s->last.kind == V_LIST;
-  for (ozni_index i = 0; items && s->last.items != nullptr && i < ozni_table_count(s->last.items); i++) {
-    output = output || ((const value *)ozni_table_get(s->last.items, i))->f == f;
+  bool output = s->eval.last.kind == V_FOOD && s->eval.last.f == f;
+  bool items = s->eval.last.kind == V_TUPLE || s->eval.last.kind == V_LIST;
+  for (ozni_index i = 0; items && s->eval.last.items != nullptr && i < ozni_table_count(s->eval.last.items); i++) {
+    output = output || ((const value *)ozni_table_get(s->eval.last.items, i))->f == f;
   }
   return output;
 }
 
 static void report_unused(sema *s) {
-  for (ozni_index k = 0; s->values != nullptr && k < ozni_table_count(s->values); k++) {
-    const tracked *t = ozni_table_get(s->values, k);
+  for (ozni_index k = 0; s->eval.values != nullptr && k < ozni_table_count(s->eval.values); k++) {
+    const tracked *t = ozni_table_get(s->eval.values, k);
     const food *f = t->f;
     if (f->consumed || f->mentioned || f->portion || is_output(s, f)) {
       continue;
@@ -1129,10 +1129,10 @@ static void report_unused(sema *s) {
       ozni_str what = t->name != 0 ? S(s, t->name)
                                    : (ozni_str){src->text + t->span.start, t->span.end - t->span.start};
       ozni_str args[2] = {what, {tb.p != nullptr ? tb.p : "", (uint32_t)tb.len}};
-      ozni_index saved_trail = s->trail;
-      s->trail = t->trail;
+      ozni_index saved_trail = s->eval.trail;
+      s->eval.trail = t->trail;
       ozni_sema_diag(s, OZNI_D_LIN_unended, t->span.file, t->span.start, t->span.end, args, 2);
-      s->trail = saved_trail;
+      s->eval.trail = saved_trail;
     }
     ozni_buf_discard(&tb);
   }
@@ -1140,8 +1140,8 @@ static void report_unused(sema *s) {
 
 void ozni_sema_report_left(sema *s) {
   report_unused(s);
-  for (ozni_index k = 0; k < ozni_table_count(s->portions); k++) {
-    food *f = *(food *const *)ozni_table_get(s->portions, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->eval.portions); k++) {
+    food *f = *(food *const *)ozni_table_get(s->eval.portions, k);
     bool output = is_output(s, f);
     if (f->consumed || f->mentioned || f->discard || output || f->label == 0) {
       continue;
@@ -1159,24 +1159,24 @@ void ozni_sema_report_left(sema *s) {
 }
 
 void ozni_sema_finish_entry(sema *s) {
-  if (s->last.kind == V_FOOD && s->last.f != nullptr && !s->last.f->consumed) {
-    ozni_sema_check_cooked(s, s->last.f, s->last_node);
-    ozni_sema_check_soil(s, s->last.f, s->last_node);
+  if (s->eval.last.kind == V_FOOD && s->eval.last.f != nullptr && !s->eval.last.f->consumed) {
+    ozni_sema_check_cooked(s, s->eval.last.f, s->eval.last_node);
+    ozni_sema_check_soil(s, s->eval.last.f, s->eval.last_node);
   }
-  bool items = s->last.kind == V_LIST || s->last.kind == V_TUPLE;
-  for (ozni_index i = 0; items && s->last.items != nullptr && i < ozni_table_count(s->last.items); i++) {
-    const value *item = ozni_table_get(s->last.items, i);
+  bool items = s->eval.last.kind == V_LIST || s->eval.last.kind == V_TUPLE;
+  for (ozni_index i = 0; items && s->eval.last.items != nullptr && i < ozni_table_count(s->eval.last.items); i++) {
+    const value *item = ozni_table_get(s->eval.last.items, i);
     if (item->kind == V_FOOD && item->f != nullptr && !item->f->consumed && !item->f->discard) {
-      ozni_sema_check_cooked(s, item->f, s->last_node);
-      ozni_sema_check_soil(s, item->f, s->last_node);
+      ozni_sema_check_cooked(s, item->f, s->eval.last_node);
+      ozni_sema_check_soil(s, item->f, s->eval.last_node);
     }
   }
   ozni_sema_report_left(s);
 }
 
 bool ozni_sema_lookup_local(const sema *s, ozni_index name, value *out) {
-  for (ozni_index k = s->scope != nullptr ? ozni_table_count(s->scope) : 0; k > 0; k--) {
-    const binding *b = ozni_table_get(s->scope, k - 1);
+  for (ozni_index k = s->eval.scope != nullptr ? ozni_table_count(s->eval.scope) : 0; k > 0; k--) {
+    const binding *b = ozni_table_get(s->eval.scope, k - 1);
     if (b->name == name) {
       *out = b->v;
       return true;
@@ -1187,7 +1187,7 @@ bool ozni_sema_lookup_local(const sema *s, ozni_index name, value *out) {
 
 void ozni_sema_bind(sema *s, ozni_index name, value v) {
   binding b = {name, v};
-  if (!ozni_table_push(s->scope, &b, nullptr)) {
+  if (!ozni_table_push(s->eval.scope, &b, nullptr)) {
     s->c->oom = true;
   }
 }
@@ -1266,7 +1266,8 @@ void ozni_sema_consume(sema *s, const value *v, ozni_index file, ozni_index argn
 }
 
 void ozni_sema_report_ended_items(sema *s, ozni_index list_node, const value *v) {
-  if (list_node == 0 || nd(s, s->file, list_node)->kind != OZNI_N_List || v->kind != V_LIST || v->items == nullptr) {
+  if (list_node == 0 || nd(s, s->eval.file, list_node)->kind != OZNI_N_List || v->kind != V_LIST ||
+      v->items == nullptr) {
     return;
   }
   for (ozni_index k = 0; k < ozni_table_count(v->items); k++) {
@@ -1282,16 +1283,16 @@ void ozni_sema_report_ended_items(sema *s, ozni_index list_node, const value *v)
 }
 
 void ozni_sema_track(sema *s, const value *v, ozni_span span, ozni_index name) {
-  if (v->kind != V_FOOD || v->f == nullptr || s->values == nullptr || s->untracked > 0) {
+  if (v->kind != V_FOOD || v->f == nullptr || s->eval.values == nullptr || s->eval.untracked > 0) {
     return;
   }
-  for (ozni_index k = 0; k < ozni_table_count(s->values); k++) {
-    if (((const tracked *)ozni_table_get(s->values, k))->f == v->f) {
+  for (ozni_index k = 0; k < ozni_table_count(s->eval.values); k++) {
+    if (((const tracked *)ozni_table_get(s->eval.values, k))->f == v->f) {
       return;
     }
   }
-  tracked t = {v->f, span, name, s->trail};
-  if (!ozni_table_push(s->values, &t, nullptr)) {
+  tracked t = {v->f, span, name, s->eval.trail};
+  if (!ozni_table_push(s->eval.values, &t, nullptr)) {
     s->c->oom = true;
   }
 }

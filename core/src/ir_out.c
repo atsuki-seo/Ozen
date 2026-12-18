@@ -7,10 +7,10 @@
 #include "text.h"
 
 void ozni_sema_put_requirements(sema *s, ozni_buf *b) {
-  uint32_t n = ozni_table_count(s->reqs);
+  uint32_t n = ozni_table_count(s->eval.reqs);
   ozni_index order[64];
   for (uint32_t k = 0; k < n && k < 64; k++) {
-    order[k] = *(const ozni_index *)ozni_table_get(s->reqs, k);
+    order[k] = *(const ozni_index *)ozni_table_get(s->eval.reqs, k);
     for (uint32_t j = k; j > 0 && str_order(S(s, order[j - 1]), S(s, order[j])) > 0; j--) {
       ozni_index tmp = order[j - 1];
       order[j - 1] = order[j];
@@ -25,8 +25,8 @@ void ozni_sema_put_requirements(sema *s, ozni_buf *b) {
   if (n > 0) {
     ozni_buf_puts(b, "\n");
   }
-  for (ozni_index k = 0; k < ozni_table_count(s->variant_acts); k++) {
-    const act_ref *r = ozni_table_get(s->variant_acts, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->eval.variant_acts); k++) {
+    const act_ref *r = ozni_table_get(s->eval.variant_acts, k);
     ozni_buf_puts(b, "  variants ");
     ozni_str name = S(s, nd(s, r->file, r->node)->text);
     ozni_buf_put(b, name.p, name.len);

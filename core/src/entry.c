@@ -209,34 +209,34 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
     s->c->oom = true;
     return false;
   }
-  s->mod = mi;
-  s->file = m->file;
-  s->step_no = 0;
-  s->is_entry = ozni_project_is_entry(s->pr, mi, d->node);
-  s->entry_run = s->is_entry;
+  s->eval.mod = mi;
+  s->eval.file = m->file;
+  s->eval.step_no = 0;
+  s->eval.is_entry = ozni_project_is_entry(s->pr, mi, d->node);
+  s->eval.entry_run = s->eval.is_entry;
   if (s->decl_ings != nullptr) {
     ozni_table_truncate(s->decl_ings, 0);
   }
-  s->entry_file = m->file;
-  s->entry_node = d->node;
+  s->eval.entry_file = m->file;
+  s->eval.entry_node = d->node;
   s->small_seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
   s->picks = ozni_table_new(s->c->arena, sizeof(pick_range));
-  s->scope = ozni_table_new(s->c->arena, sizeof(binding));
-  if (s->scope == nullptr) {
+  s->eval.scope = ozni_table_new(s->c->arena, sizeof(binding));
+  if (s->eval.scope == nullptr) {
     s->c->oom = true;
     return false;
   }
-  s->portions = ozni_table_new(s->c->arena, sizeof(food *));
-  s->values = ozni_table_new(s->c->arena, sizeof(tracked));
-  s->untracked = 0;
-  s->reqs = ozni_table_new(s->c->arena, sizeof(ozni_index));
-  s->variant_acts = ozni_table_new(s->c->arena, sizeof(act_ref));
+  s->eval.portions = ozni_table_new(s->c->arena, sizeof(food *));
+  s->eval.values = ozni_table_new(s->c->arena, sizeof(tracked));
+  s->eval.untracked = 0;
+  s->eval.reqs = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  s->eval.variant_acts = ozni_table_new(s->c->arena, sizeof(act_ref));
   s->wave_names = ozni_table_new(s->c->arena, sizeof(ozni_index));
   s->wave_no = 0;
   s->choice_no = 0;
   s->ir_count = 0;
   s->ir_base = ozni_table_count(s->ir.nodes);
-  s->entry_is_recipe = n->kind == OZNI_N_Recipe;
+  s->eval.entry_is_recipe = n->kind == OZNI_N_Recipe;
   if (s->stmt_counts != nullptr) {
     ozni_table_truncate(s->stmt_counts, 0);
   }
@@ -248,21 +248,21 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
     s->c->oom = true;
     return false;
   }
-  s->last = unknown();
-  s->last_node = 0;
-  s->broken = false;
-  if (s->portions == nullptr || s->reqs == nullptr || s->variant_acts == nullptr) {
+  s->eval.last = unknown();
+  s->eval.last_node = 0;
+  s->eval.broken = false;
+  if (s->eval.portions == nullptr || s->eval.reqs == nullptr || s->eval.variant_acts == nullptr) {
     s->c->oom = true;
     return false;
   }
-  s->servings = (ozni_qty){0};
-  s->servings_bad = s->options_servings_bad;
+  s->eval.servings = (ozni_qty){0};
+  s->eval.servings_bad = s->options_servings_bad;
   return true;
 }
 
 void ozni_sema_end_entry(sema *s) {
   ozni_buf_discard(&s->narration);
   s->narration = (ozni_buf){.a = s->c->allocator};
-  s->is_entry = false;
-  s->entry_run = false;
+  s->eval.is_entry = false;
+  s->eval.entry_run = false;
 }

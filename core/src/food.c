@@ -4,7 +4,7 @@
 
 bool ozni_sema_find_def(sema *s, ozni_index name, ozni_index *file, ozni_index *node) {
   ozni_index m, d;
-  if (!ozni_project_find(s->pr, s->mod, name, &m, &d)) {
+  if (!ozni_project_find(s->pr, s->eval.mod, name, &m, &d)) {
     return false;
   }
   *file = mod_at(s, m)->file;
@@ -32,7 +32,7 @@ ozni_index ozni_sema_mod_at_node(const sema *s, ozni_index file, ozni_index at) 
   if (found != NONE) {
     return found;
   }
-  return mod_at(s, s->mod)->file == file || first == NONE ? s->mod : first;
+  return mod_at(s, s->eval.mod)->file == file || first == NONE ? s->eval.mod : first;
 }
 
 ozni_index ozni_sema_mod_of_file(const sema *s, ozni_index file) { return ozni_sema_mod_at_node(s, file, 0); }
@@ -59,27 +59,27 @@ ozni_index ozni_sema_callee_name(sema *s, ozni_index file, ozni_index callee) {
 }
 
 bool ozni_sema_find_from(sema *s, ozni_index from_file, ozni_index name, ozni_index *file, ozni_index *node) {
-  ozni_index saved = s->mod;
-  s->mod = ozni_sema_mod_of_file(s, from_file);
+  ozni_index saved = s->eval.mod;
+  s->eval.mod = ozni_sema_mod_of_file(s, from_file);
   bool found = ozni_sema_find_def(s, name, file, node);
   for (ozni_index mi = 0; !found && mi < ozni_table_count(s->pr->modules); mi++) {
-    if (mi != s->mod && mod_at(s, mi)->file == from_file) {
-      s->mod = mi;
+    if (mi != s->eval.mod && mod_at(s, mi)->file == from_file) {
+      s->eval.mod = mi;
       found = ozni_sema_find_def(s, name, file, node);
     }
   }
-  s->mod = saved;
+  s->eval.mod = saved;
   return found;
 }
 
 bool ozni_sema_defined_anywhere(sema *s, ozni_index name) {
-  ozni_index saved = s->mod, file, node;
+  ozni_index saved = s->eval.mod, file, node;
   bool found = false;
   for (ozni_index mi = 0; !found && mi < ozni_table_count(s->pr->modules); mi++) {
-    s->mod = mi;
+    s->eval.mod = mi;
     found = !ozni_project_packaged(s->pr, mi) && ozni_sema_find_def(s, name, &file, &node);
   }
-  s->mod = saved;
+  s->eval.mod = saved;
   return found;
 }
 
@@ -810,10 +810,10 @@ bool ozni_sema_decl_has_trait(sema *s, ozni_index file, ozni_index decl, ozni_in
 }
 
 food *ozni_sema_food_new_in(sema *s, ozni_index file, ozni_index type) {
-  ozni_index saved = s->mod;
-  s->mod = ozni_sema_mod_of_file(s, file);
+  ozni_index saved = s->eval.mod;
+  s->eval.mod = ozni_sema_mod_of_file(s, file);
   food *f = ozni_sema_food_new(s, type);
-  s->mod = saved;
+  s->eval.mod = saved;
   return f;
 }
 

@@ -4,7 +4,7 @@
 
 static bool emit(sema *s, const ozni_est_request *r, ozni_diag_id id, const ozni_str *args, uint16_t nargs) {
   ozni_index from = ozni_table_count(s->c->diags);
-  sema_site was = ozni_sema_site_enter(s, (sema_site){s->mod, s->file, r->trail, r->quiet ? 1 : 0});
+  sema_site was = ozni_sema_site_enter(s, (sema_site){s->eval.mod, s->eval.file, r->trail, r->quiet ? 1 : 0});
   diag_node(s, id, r->file, r->at, args, nargs);
   ozni_sema_site_leave(s, was);
   return ozni_table_count(s->c->diags) > from;
@@ -126,7 +126,7 @@ static void estimate_liquid(sema *s, const ozni_est_request *r) {
 }
 
 void ozni_sema_estimate_stage(sema *s) {
-  sema_site was = {s->mod, s->file, s->trail, s->quiet};
+  sema_site was = {s->eval.mod, s->eval.file, s->eval.trail, s->eval.quiet};
   for (; s->est_requests != nullptr && s->settled->est_done < ozni_table_count(s->est_requests); s->settled->est_done++) {
     ozni_est_request *r = ozni_table_at(s->est_requests, s->settled->est_done);
     ozni_sema_site_enter(s, (sema_site){r->mod, r->scope, was.trail, was.quiet});

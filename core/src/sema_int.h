@@ -214,6 +214,37 @@ struct sema_sched;
 
 struct sema_outputs;
 
+typedef struct sema_eval {
+  ozni_index mod;
+  ozni_index file;
+  ozni_table *scope;
+  uint32_t quiet;
+  uint32_t make_depth;
+  bool broken;
+  uint8_t dry;
+  ozni_index trail;
+  struct cframe *cframe;
+  uint32_t depth;
+  bool in_decl;
+  uint32_t step_no;
+  value last;
+  ozni_index last_node;
+  uint32_t untracked;
+  ozni_table *values;
+  ozni_table *portions;
+  ozni_table *reqs;
+  ozni_table *variant_acts;
+  uint32_t hold_seq;
+  bool kitchen_missed;
+  ozni_qty servings;
+  bool servings_bad;
+  bool is_entry;
+  bool entry_run;
+  bool entry_is_recipe;
+  ozni_index entry_file;
+  ozni_index entry_node;
+} sema_eval;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -224,6 +255,7 @@ typedef struct sema_site {
 typedef struct sema {
   ozni_project *pr;
   ozni_ctx *c;
+  sema_eval eval;
   struct sema_outputs *outputs;
   struct sema_sched *sched;
   struct sema_estimates *settled;
@@ -233,17 +265,6 @@ typedef struct sema {
   ozni_index unit_stack[256];
   uint32_t unit_depth;
   ozni_buf narration;
-  ozni_index mod;
-  ozni_index file;
-  ozni_table *scope;
-  uint32_t step_no;
-  ozni_table *portions;
-  ozni_table *values;
-  uint32_t untracked;
-  value last;
-  ozni_index last_node;
-  ozni_table *reqs;
-  ozni_table *variant_acts;
   ozni_index kfile;
   ozni_index knode;
   ozni_index ofile;
@@ -253,23 +274,9 @@ typedef struct sema {
   ozni_index otfile;
   ozni_index otnode;
   ozni_table *kentries;
-  ozni_qty servings;
-  bool servings_bad;
   bool options_servings_bad;
-  uint32_t quiet;
-  uint32_t make_depth;
-  bool broken;
-  bool is_entry;
-  bool entry_run;
-  bool kitchen_missed;
-  uint8_t dry;
-  ozni_index trail;
-  struct cframe *cframe;
-  uint32_t depth;
-  bool in_decl;
   ozni_index deprecated_unit;
   int level;
-  bool entry_is_recipe;
   ozni_table *rslots;
   ozni_index stmt_file;
   ozni_index stmt_node;
@@ -287,8 +294,6 @@ typedef struct sema {
   ozni_table *picks;
   ozni_table *allergens;
   ozni_table *small_seen;
-  ozni_index entry_file;
-  ozni_index entry_node;
   ozni_table *plate_infos;
   ozni_table *use_limits;
   ozni_table *plate_units;
@@ -323,7 +328,6 @@ typedef struct sema {
   ozni_index until_food;
   ozni_table *until_marks;
   ozni_table *cont_marks;
-  uint32_t hold_seq;
   ozni_index vessel_file;
   ozni_index vessel_node;
   uint8_t vessel_note;
@@ -923,8 +927,8 @@ static inline bool str_is(ozni_str x, const char *z) {
 static inline value unknown(void) { return (value){.kind = V_UNKNOWN}; }
 
 static inline value entry_result(const sema *s) {
-  bool used = s->last.kind == V_FOOD && (s->last.f == nullptr || s->last.f->consumed);
-  return used ? (value){.kind = V_NONE} : s->last;
+  bool used = s->eval.last.kind == V_FOOD && (s->eval.last.f == nullptr || s->eval.last.f->consumed);
+  return used ? (value){.kind = V_NONE} : s->eval.last;
 }
 
 static inline const ozni_module *mod_at(const sema *s, ozni_index m) { return ozni_project_module(s->pr, m); }

@@ -19,10 +19,10 @@ ozni_index ozni_sema_intern(sema *s, const char *p, size_t n) {
 
 void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, const ozni_str *args,
                     uint16_t nargs) {
-  if (s->quiet > 0) {
+  if (s->eval.quiet > 0) {
     return;
   }
-  if (!ozni_diag_add(s->c, id, (ozni_span){file, start, end}, s->trail, args, nargs)) {
+  if (!ozni_diag_add(s->c, id, (ozni_span){file, start, end}, s->eval.trail, args, nargs)) {
     s->c->oom = true;
     return;
   }
@@ -66,10 +66,10 @@ ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind) {
     s->est_requests = ozni_table_new(s->c->arena, sizeof(ozni_est_request));
   }
   ozni_est_request r = {.kind = kind,
-                        .quiet = s->quiet > 0,
-                        .trail = s->trail,
-                        .mod = s->mod,
-                        .scope = s->file,
+                        .quiet = s->eval.quiet > 0,
+                        .trail = s->eval.trail,
+                        .mod = s->eval.mod,
+                        .scope = s->eval.file,
                         .rslot = UINT32_MAX,
                         .flow = UINT32_MAX};
   ozni_index at;
@@ -79,7 +79,7 @@ ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind) {
   return ozni_table_at(s->est_requests, at);
 }
 
-bool ozni_sema_narrating(const sema *s) { return s->quiet == 0 && s->make_depth == 0; }
+bool ozni_sema_narrating(const sema *s) { return s->eval.quiet == 0 && s->eval.make_depth == 0; }
 
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit) {
   char num[24], rev[24];
@@ -92,7 +92,7 @@ void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t
     num[k] = rev[len - 1 - k];
   }
   ozni_str arg = {num, (uint32_t)len};
-  if (!ozni_diag_add(s->c, id, (ozni_span){file, start, end}, s->trail, &arg, 1)) {
+  if (!ozni_diag_add(s->c, id, (ozni_span){file, start, end}, s->eval.trail, &arg, 1)) {
     s->c->oom = true;
   }
   s->c->limit_hit = true;
@@ -117,7 +117,7 @@ bool ozni_sema_tick(sema *s, ozni_index file, const ozni_node *n) {
 }
 
 bool ozni_sema_enter(sema *s, ozni_index file, const ozni_node *n) {
-  if (++s->depth > s->c->lim.depth && file < s->c->nuser) {
+  if (++s->eval.depth > s->c->lim.depth && file < s->c->nuser) {
     limit_diag(s, OZNI_D_MAC_depthExceeded, file, n, s->c->lim.depth);
     return false;
   }
@@ -125,11 +125,11 @@ bool ozni_sema_enter(sema *s, ozni_index file, const ozni_node *n) {
 }
 
 sema_site ozni_sema_site_enter(sema *s, sema_site at) {
-  sema_site was = {s->mod, s->file, s->trail, s->quiet};
-  s->mod = at.mod;
-  s->file = at.file;
-  s->trail = at.trail;
-  s->quiet = at.quiet;
+  sema_site was = {s->eval.mod, s->eval.file, s->eval.trail, s->eval.quiet};
+  s->eval.mod = at.mod;
+  s->eval.file = at.file;
+  s->eval.trail = at.trail;
+  s->eval.quiet = at.quiet;
   return was;
 }
 

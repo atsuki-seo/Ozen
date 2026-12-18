@@ -141,8 +141,8 @@ void ozni_sema_plate_allergens(sema *s, const ozni_node *plate, const ozni_node 
       listed = ozni_sema_person_allergic(s, s->ofile, p, kinds[a]);
     }
     if (listed) {
-      ozni_str args[2] = {S(s, kinds[a]), src_text(s, s->file, item)};
-      diag_node(s, OZNI_D_SAF_allergen, s->file, plate, args, 2);
+      ozni_str args[2] = {S(s, kinds[a]), src_text(s, s->eval.file, item)};
+      diag_node(s, OZNI_D_SAF_allergen, s->eval.file, plate, args, 2);
     }
   }
 }

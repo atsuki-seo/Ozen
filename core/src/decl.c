@@ -151,7 +151,7 @@ static void check_duration(sema *s, ozni_index file, ozni_index anode) {
 static void check_durations(sema *s) {
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     const ozni_module *m = mod_at(s, mi);
-    s->mod = mi;
+    s->eval.mod = mi;
     for (ozni_index d = 0; m->defs != nullptr && d < ozni_table_count(m->defs); d++) {
       ozni_index an = def_at(s, mi, d)->node;
       if (nd(s, m->file, an)->kind == OZNI_N_Action) {
@@ -534,7 +534,7 @@ void ozni_decl_check(sema *s, bool std) {
     if (m->is_std != std) {
       continue;
     }
-    s->mod = mi;
+    s->eval.mod = mi;
     check_unstated(s, m->file, m->root, 0, 0, false, 0);
     if (ozni_sema_record_on(s, m)) {
       check_mark_targets(s, m->file, m->root, 0, false, 0);

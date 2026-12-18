@@ -6,7 +6,7 @@ ozni_index ozni_sema_step_ref(sema *s) {
   char buf[24];
   size_t n = 0;
   char rev[24];
-  uint32_t v = s->step_no;
+  uint32_t v = s->eval.step_no;
   do {
     rev[n++] = (char)('0' + v % 10);
     v /= 10;
@@ -20,7 +20,7 @@ ozni_index ozni_sema_step_ref(sema *s) {
 
 ozni_index ozni_sema_record_step(sema *s, ozni_index action, const value *args, uint32_t nargs, const ozni_index *names,
                                  const food *out, food *const *outs, uint32_t nouts) {
-  s->step_no++;
+  s->eval.step_no++;
   ozni_index ref = ozni_sema_step_ref(s);
   if (ozni_sema_narrating(s)) {
     ozni_buf *b = &s->narration;
@@ -148,7 +148,7 @@ void ozni_sema_meta_push(sema *s, ozni_index irn, const food *out, const value *
     }
     m.nunstated += params[k].unstated ? 1 : 0;
   }
-  bool record = ozni_sema_record_on(s, mod_at(s, s->mod));
+  bool record = ozni_sema_record_on(s, mod_at(s, s->eval.mod));
   for (uint32_t k = 0; record && k < np; k++) {
     ir_arg a = {pnames[k], 0};
     if (params[k].vague && !ozni_table_push(s->ir_args, &a, nullptr)) {
@@ -253,9 +253,9 @@ ozni_index ozni_sema_takes_in(const sema *s, ozni_index file, ozni_index holder)
 
 bool ozni_sema_takes_time(sema *s, ozni_index file, ozni_index expr, const value *params, const ozni_index *pnames,
                           uint32_t np, ozni_rat *lo, ozni_rat *hi) {
-  s->quiet++;
+  s->eval.quiet++;
   value v = ozni_sema_eval_in(s, file, expr, params, pnames, np);
-  s->quiet--;
+  s->eval.quiet--;
   if (v.kind != V_QTY || !v.q.known) {
     return false;
   }
@@ -503,7 +503,7 @@ bool ozni_sema_small_tool(sema *s, ozni_index name) {
 }
 
 void ozni_sema_assume_small(sema *s, ozni_index name) {
-  if (s->small_seen == nullptr || s->entry_node == 0) {
+  if (s->small_seen == nullptr || s->eval.entry_node == 0) {
     return;
   }
   for (ozni_index k = 0; k < ozni_table_count(s->small_seen); k++) {
@@ -515,15 +515,15 @@ void ozni_sema_assume_small(sema *s, ozni_index name) {
     s->c->oom = true;
     return;
   }
-  const ozni_node *entry = nd(s, s->entry_file, s->entry_node);
+  const ozni_node *entry = nd(s, s->eval.entry_file, s->eval.entry_node);
   uint32_t start, end;
   name_span(entry, S(s, entry->text), &start, &end);
   ozni_str arg = S(s, name);
-  ozni_sema_diag(s, OZNI_D_ASM_smallToolsAssumed, s->entry_file, start, end, &arg, 1);
+  ozni_sema_diag(s, OZNI_D_ASM_smallToolsAssumed, s->eval.entry_file, start, end, &arg, 1);
 }
 
 void ozni_sema_rslot_add(sema *s, rslot r) {
-  if (s->rslots == nullptr || !s->entry_is_recipe || s->make_depth > 0 || s->cframe != nullptr) {
+  if (s->rslots == nullptr || !s->eval.entry_is_recipe || s->eval.make_depth > 0 || s->eval.cframe != nullptr) {
     return;
   }
   if (!ozni_table_push(s->rslots, &r, nullptr)) {
@@ -569,7 +569,7 @@ static uint8_t arg_origin(bool set, const value *v, bool has_default, bool until
 void ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_index afile, const value *params,
                           const ozni_index *pnames, const ozni_index *pnodes, const bool *set, uint32_t np,
                           uint32_t dur, const ozni_node *until, ozni_index irn, bool composite, bool variants) {
-  if (s->rslots == nullptr || !s->entry_is_recipe || s->make_depth > 0 || s->cframe != nullptr) {
+  if (s->rslots == nullptr || !s->eval.entry_is_recipe || s->eval.make_depth > 0 || s->eval.cframe != nullptr) {
     return;
   }
   uint32_t number = ozni_sema_ir_number(s, irn);

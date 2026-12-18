@@ -4,13 +4,13 @@
 
 static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozni_index afile, ozni_index anode,
                             ozni_index block, const value *params, const ozni_index *pnames, uint32_t np) {
-  ozni_index saved_file = s->file, saved_mod = s->mod, saved_node = s->last_node;
-  ozni_table *saved_scope = s->scope;
-  value saved_last = s->last;
-  s->scope = ozni_table_new(s->c->arena, sizeof(binding));
-  if (s->scope == nullptr) {
+  ozni_index saved_file = s->eval.file, saved_mod = s->eval.mod, saved_node = s->eval.last_node;
+  ozni_table *saved_scope = s->eval.scope;
+  value saved_last = s->eval.last;
+  s->eval.scope = ozni_table_new(s->c->arena, sizeof(binding));
+  if (s->eval.scope == nullptr) {
     s->c->oom = true;
-    s->scope = saved_scope;
+    s->eval.scope = saved_scope;
     return unknown();
   }
   for (uint32_t k = 0; k < np; k++) {
@@ -18,18 +18,18 @@ static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozn
       ozni_sema_bind(s, pnames[k], params[k]);
     }
   }
-  s->file = afile;
-  s->mod = ozni_sema_mod_at_node(s, afile, anode);
-  s->last = unknown();
-  s->untracked++;
+  s->eval.file = afile;
+  s->eval.mod = ozni_sema_mod_at_node(s, afile, anode);
+  s->eval.last = unknown();
+  s->eval.untracked++;
   ozni_sema_eval_block(s, block);
-  s->untracked--;
-  value result = s->last;
-  s->file = saved_file;
-  s->mod = saved_mod;
-  s->scope = saved_scope;
-  s->last = saved_last;
-  s->last_node = saved_node;
+  s->eval.untracked--;
+  value result = s->eval.last;
+  s->eval.file = saved_file;
+  s->eval.mod = saved_mod;
+  s->eval.scope = saved_scope;
+  s->eval.last = saved_last;
+  s->eval.last_node = saved_node;
   ozni_index output = 0;
   for (ozni_index c = nd(s, afile, anode)->first; c != 0; c = nd(s, afile, c)->next) {
     if (nd(s, afile, c)->kind == OZNI_N_Output) {
@@ -151,7 +151,7 @@ static ozni_index holding_kind(sema *s, ozni_index afile, ozni_index anode) {
   return 0;
 }
 
-bool ozni_sema_in_recipe_body(const sema *s) { return s->cframe == nullptr; }
+bool ozni_sema_in_recipe_body(const sema *s) { return s->eval.cframe == nullptr; }
 
 static bool time_unstated(sema *s, ozni_index afile, ozni_index anode, const value *params,
                           const ozni_index *pnames, uint32_t np, uint32_t dur) {
@@ -172,7 +172,7 @@ static bool time_unstated(sema *s, ozni_index afile, ozni_index anode, const val
     unstated = unstated || params[k].unstated;
     vague = vague || params[k].vague;
   }
-  return unstated || s->until_unknown || (ozni_sema_record_on(s, mod_at(s, s->mod)) && vague);
+  return unstated || s->until_unknown || (ozni_sema_record_on(s, mod_at(s, s->eval.mod)) && vague);
 }
 
 sort ozni_sema_type_sort(sema *s, ozni_index tfile, ozni_index type, bool runnable) {
@@ -271,7 +271,7 @@ void ozni_sema_mention(const value *v) {
 }
 
 void ozni_sema_refuse(const sema *s, const value *v) {
-  if (s->dry == 0) {
+  if (s->eval.dry == 0) {
     ozni_sema_mention(v);
   }
 }
@@ -339,10 +339,10 @@ bool ozni_sema_sort_fits(sema *s, sort want, ozni_index file, ozni_index node, c
 
 bool ozni_sema_one_fits(sema *s, sort_kind want, ozni_index node, const value *v) {
   if (want == SORT_FOOD && v->kind == V_LIST) {
-    ozni_sema_sort_error(s, (sort){.kind = want}, s->file, node, ozni_sema_kind_word(V_LIST));
+    ozni_sema_sort_error(s, (sort){.kind = want}, s->eval.file, node, ozni_sema_kind_word(V_LIST));
     return false;
   }
-  return ozni_sema_sort_fits(s, (sort){.kind = want}, s->file, node, v);
+  return ozni_sema_sort_fits(s, (sort){.kind = want}, s->eval.file, node, v);
 }
 
 value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_index afile, ozni_index anode) {
@@ -448,20 +448,20 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
     for (ozni_index c = nd(s, afile, pnodes[k])->first; c != 0; c = nd(s, afile, c)->next) {
       if (nd(s, afile, c)->kind == OZNI_N_Default && nd(s, afile, c)->first != 0) {
         has_default = true;
-        if (s->dry != 0) {
+        if (s->eval.dry != 0) {
           continue;
         }
-        ozni_index saved_file = s->file;
-        s->file = afile;
+        ozni_index saved_file = s->eval.file;
+        s->eval.file = afile;
         params[k] = ozni_sema_eval(s, nd(s, afile, c)->first);
-        s->file = saved_file;
-        s->quiet++;
+        s->eval.file = saved_file;
+        s->eval.quiet++;
         if (!ozni_sema_sort_fits(s, ozni_sema_type_sort(s, afile, field_type_node(s, afile, pnodes[k]), false), afile,
                                  nd(s, afile, c)->first, &params[k])) {
           params[k] = unknown();
         }
-        s->quiet--;
-        if (ozni_sema_in_recipe_body(s) && ozni_sema_record_on(s, mod_at(s, s->mod)) &&
+        s->eval.quiet--;
+        if (ozni_sema_in_recipe_body(s) && ozni_sema_record_on(s, mod_at(s, s->eval.mod)) &&
             ozni_sema_quantity_param(s, afile, pnodes[k]) &&
             ((dur >> k & 1) != 0 || !ozni_sema_none_default(s, afile, pnodes[k]))) {
           ozni_str args[3] = {S(s, act->text), S(s, pnames[k]), src_text(s, afile, nd(s, afile, nd(s, afile, c)->first))};
@@ -486,16 +486,16 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
       bad = true;
     }
   }
-  if (s->dry != 0) {
+  if (s->eval.dry != 0) {
     for (uint32_t k = 0; k < np; k++) {
       ozni_index qfile, qnode, qtrail, ptype = field_type_node(s, afile, pnodes[k]);
       bool *reported;
       if (argnodes[k] != 0 && params[k].kind == V_QTY && ptype != 0 && ozni_sema_dim_type(s, afile, ptype) &&
           ozni_sema_qty_site(s, file, argnodes[k], &qfile, &qnode, &qtrail, &reported)) {
-        ozni_index saved_trail = s->trail;
-        s->trail = qtrail;
+        ozni_index saved_trail = s->eval.trail;
+        s->eval.trail = qtrail;
         ozni_sema_check_dim(s, params[k].q, afile, ptype, qfile, qnode);
-        s->trail = saved_trail;
+        s->eval.trail = saved_trail;
       }
     }
     return unknown();
@@ -590,10 +590,10 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
     if (!fresh) {
       qfailed[k] = true;
     } else if (params[k].kind == V_QTY && ptype != 0 && ozni_sema_dim_type(s, afile, ptype)) {
-      ozni_index saved_trail = s->trail;
-      s->trail = qtrails[k];
+      ozni_index saved_trail = s->eval.trail;
+      s->eval.trail = qtrails[k];
       qfailed[k] = !ozni_sema_check_qty(s, params[k].q, afile, ptype, pnames[k], qfiles[k], qnodes[k]);
-      s->trail = saved_trail;
+      s->eval.trail = saved_trail;
       if (qfailed[k] && reported != nullptr) {
         *reported = true;
       }
@@ -601,11 +601,11 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   }
   for (ozni_index c = act->first; c != 0; c = nd(s, afile, c)->next) {
     if (nd(s, afile, c)->kind == OZNI_N_Steps && nd(s, afile, c)->first != 0) {
-      cframe *saved_cframe = s->cframe;
+      cframe *saved_cframe = s->eval.cframe;
       cframe cf = {pnames, qfiles, qnodes, qtrails, qfailed, np};
-      s->cframe = &cf;
+      s->eval.cframe = &cf;
       value out = call_composite(s, file, call, afile, anode, nd(s, afile, c)->first, params, pnames, np);
-      s->cframe = saved_cframe;
+      s->eval.cframe = saved_cframe;
       for (uint32_t k = 0; k < np; k++) {
         ozni_sema_mention(&refused[k]);
       }
@@ -765,8 +765,8 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   s->time_unstated = time_unstated(s, afile, anode, params, pnames, np, dur);
   if (s->until_pending) {
     ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->unstated = s->time_unstated;
-  } else if (s->time_unstated && s->quiet == 0) {
-    unstated_time held = {file, call, act->text, s->trail};
+  } else if (s->time_unstated && s->eval.quiet == 0) {
+    unstated_time held = {file, call, act->text, s->eval.trail};
     if (s->unstated_times == nullptr) {
       s->unstated_times = ozni_table_new(s->c->arena, sizeof(unstated_time));
     }
@@ -794,7 +794,7 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   if (out != nullptr && hk != 0) {
     out->held_kind = hk;
     out->held_irn = irn;
-    out->held_seq = ++s->hold_seq;
+    out->held_seq = ++s->eval.hold_seq;
   }
   s->attend = false;
   s->until_request = 0;

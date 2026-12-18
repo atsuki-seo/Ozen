@@ -143,10 +143,10 @@ bool ozni_sema_find_axis(sema *s, ozni_index file, ozni_index name, ozni_index *
   if (ozni_sema_find_from(s, file, name, xf, xn) && nd(s, *xf, *xn)->kind == OZNI_N_Axis) {
     return true;
   }
-  ozni_index saved = s->mod;
-  s->mod = s->pr->prelude;
-  bool found = s->mod != NONE && ozni_sema_find_def(s, name, xf, xn) && nd(s, *xf, *xn)->kind == OZNI_N_Axis;
-  s->mod = saved;
+  ozni_index saved = s->eval.mod;
+  s->eval.mod = s->pr->prelude;
+  bool found = s->eval.mod != NONE && ozni_sema_find_def(s, name, xf, xn) && nd(s, *xf, *xn)->kind == OZNI_N_Axis;
+  s->eval.mod = saved;
   return found;
 }
 
@@ -160,15 +160,15 @@ static bool finer_enum(sema *s, const axis_state *st, ozni_index val, ozni_index
     return false;
   }
   const ozni_node *pt = nd(s, st->file, nd(s, st->file, param)->first);
-  ozni_index saved = s->mod;
+  ozni_index saved = s->eval.mod;
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     if (mod_at(s, mi)->file == st->file) {
-      s->mod = mi;
+      s->eval.mod = mi;
     }
   }
   bool ok = pt->kind == OZNI_N_TypeRef && ozni_sema_find_def(s, pt->text, efile, enode) &&
             nd(s, *efile, *enode)->kind == OZNI_N_Enum;
-  s->mod = saved;
+  s->eval.mod = saved;
   if (!ok) {
     return false;
   }
@@ -397,9 +397,9 @@ static value slot_quantity(sema *s, ozni_index file, ozni_index vnode) {
     file = df;
     vnode = nd(s, df, dn)->first;
   }
-  s->quiet++;
+  s->eval.quiet++;
   value v = ozni_sema_eval_in(s, file, vnode, nullptr, nullptr, 0);
-  s->quiet--;
+  s->eval.quiet--;
   return v;
 }
 
@@ -742,9 +742,9 @@ static const value_args *effect_args(sema *s, const axis_state *st, ozni_index a
         one.v = one.v.f != nullptr && one.v.f->type != 0 ? (value){.kind = V_ENUM, .name = one.v.f->type} : unknown();
       }
     } else {
-      s->quiet++;
+      s->eval.quiet++;
       one.v = ozni_sema_eval_in(s, afile, w.value, params, pnames, np);
-      s->quiet--;
+      s->eval.quiet--;
       one.given = true;
     }
     uint32_t k = kept;
@@ -978,14 +978,14 @@ static bool fix_candidate(sema *s, ozni_index file, ozni_index node, const food 
   if (trial == nullptr) {
     return false;
   }
-  s->quiet++;
+  s->eval.quiet++;
   ozni_sema_apply_effects(s, trial, file, output, nullptr, nullptr, nullptr, 0, file, act);
-  s->quiet--;
+  s->eval.quiet--;
   return ozni_sema_matches(s, trial, trial, afile, ptype, 0, 0) == MATCH_HOLDS;
 }
 
 static void suggest_fix(sema *s, const food *f, ozni_index afile, ozni_index anode, ozni_index ptype, ozni_str arg) {
-  ozni_index order[2] = {s->pr->prelude, s->mod};
+  ozni_index order[2] = {s->pr->prelude, s->eval.mod};
   for (int pass = 0; pass < 2; pass++) {
     if (order[pass] == NONE) {
       continue;
@@ -1135,7 +1135,7 @@ bool ozni_sema_check_food_arg(sema *s, const food *whole, const food *pf, ozni_i
   } else {
     ozni_str args[3] = {S(s, act->text), S(s, pname), arg_text};
     diag_node(s, OZNI_D_TYP_stateRequired, sfile, argn, args, 3);
-    if (s->quiet == 0 && s->make_depth == 0) {
+    if (s->eval.quiet == 0 && s->eval.make_depth == 0) {
       suggest_fix(s, pf, afile, anode, ptype, arg_text);
     }
   }
@@ -1322,7 +1322,7 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
   r->types = types;
   r->n = n;
   r->timed = timed;
-  r->record = ozni_sema_record_on(s, mod_at(s, s->mod));
+  r->record = ozni_sema_record_on(s, mod_at(s, s->eval.mod));
   s->until_request = ozni_table_count(s->est_requests);
   s->until_pending = !timed;
   s->until_unknown = s->until_unknown || !timed;
@@ -1835,14 +1835,14 @@ static void duplicate_of(sema *s, decl_at later, ozni_index upto_mod, ozni_index
       }
       const ozni_node *ln = nd(s, later.file, later.node), *en = nd(s, earlier.file, earlier.node);
       ozni_str args[2] = {S(s, ln->text), S(s, en->text)};
-      ozni_index outer = s->trail, via = 0;
+      ozni_index outer = s->eval.trail, via = 0;
       if (ozni_table_push(s->c->trails, &(ozni_trail){{earlier.file, en->name_start, en->name_end}, 0}, &via)) {
-        s->trail = via + 1;
+        s->eval.trail = via + 1;
       } else {
         s->c->oom = true;
       }
       ozni_sema_diag(s, OZNI_D_TYP_duplicateAction, later.file, ln->name_start, ln->name_end, args, 2);
-      s->trail = outer;
+      s->eval.trail = outer;
       return;
     }
   }

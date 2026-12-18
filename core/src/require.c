@@ -4,29 +4,29 @@
 
 value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *params, const ozni_index *pnames,
                         uint32_t np) {
-  ozni_index saved_file = s->file, saved_mod = s->mod;
-  ozni_table *saved_scope = s->scope;
-  s->scope = ozni_table_new(s->c->arena, sizeof(binding));
-  if (s->scope == nullptr) {
+  ozni_index saved_file = s->eval.file, saved_mod = s->eval.mod;
+  ozni_table *saved_scope = s->eval.scope;
+  s->eval.scope = ozni_table_new(s->c->arena, sizeof(binding));
+  if (s->eval.scope == nullptr) {
     s->c->oom = true;
-    s->scope = saved_scope;
+    s->eval.scope = saved_scope;
     return unknown();
   }
   for (uint32_t k = 0; k < np; k++) {
     binding b = {pnames[k], params[k]};
-    if (!ozni_table_push(s->scope, &b, nullptr)) {
+    if (!ozni_table_push(s->eval.scope, &b, nullptr)) {
       s->c->oom = true;
     }
   }
-  bool saved_decl = s->in_decl;
-  s->file = file;
-  s->mod = ozni_sema_mod_at_node(s, file, node);
-  s->in_decl = true;
+  bool saved_decl = s->eval.in_decl;
+  s->eval.file = file;
+  s->eval.mod = ozni_sema_mod_at_node(s, file, node);
+  s->eval.in_decl = true;
   value v = ozni_sema_eval(s, node);
-  s->in_decl = saved_decl;
-  s->file = saved_file;
-  s->mod = saved_mod;
-  s->scope = saved_scope;
+  s->eval.in_decl = saved_decl;
+  s->eval.file = saved_file;
+  s->eval.mod = saved_mod;
+  s->eval.scope = saved_scope;
   return v;
 }
 
@@ -142,12 +142,12 @@ static uint32_t action_extends(sema *s, ozni_index afile, ozni_index anode, act_
 }
 
 static void push_req(sema *s, ozni_index text) {
-  for (ozni_index k = 0; k < ozni_table_count(s->reqs); k++) {
-    if (*(const ozni_index *)ozni_table_get(s->reqs, k) == text) {
+  for (ozni_index k = 0; k < ozni_table_count(s->eval.reqs); k++) {
+    if (*(const ozni_index *)ozni_table_get(s->eval.reqs, k) == text) {
       return;
     }
   }
-  if (!ozni_table_push(s->reqs, &text, nullptr)) {
+  if (!ozni_table_push(s->eval.reqs, &text, nullptr)) {
     s->c->oom = true;
   }
 }
@@ -375,7 +375,7 @@ void ozni_sema_note_requirements(sema *s, ozni_index file, const ozni_node *call
       usable |= 1u << k;
     }
   }
-  if (s->knode == 0 && s->is_entry && nv > 1) {
+  if (s->knode == 0 && s->eval.is_entry && nv > 1) {
     ozni_buf b = {.a = s->c->allocator};
     for (uint32_t k = 1; k < nv; k++) {
       ozni_buf_puts(&b, k == 1 ? "" : ", ");
@@ -406,14 +406,14 @@ void ozni_sema_note_requirements(sema *s, ozni_index file, const ozni_node *call
     }
     ozni_buf_discard(&b);
   }
-  for (ozni_index k = 0; k < ozni_table_count(s->variant_acts); k++) {
-    const act_ref *r = ozni_table_get(s->variant_acts, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->eval.variant_acts); k++) {
+    const act_ref *r = ozni_table_get(s->eval.variant_acts, k);
     if (r->file == afile && r->node == anode) {
       return;
     }
   }
   act_ref r = {afile, anode, usable};
-  if (!ozni_table_push(s->variant_acts, &r, nullptr)) {
+  if (!ozni_table_push(s->eval.variant_acts, &r, nullptr)) {
     s->c->oom = true;
   }
 }
@@ -514,7 +514,7 @@ value ozni_sema_butcher(sema *s, const ozni_node *act, ozni_index afile, ozni_in
     }
   }
   for (uint32_t k = 0; k < n; k++) {
-    if (!ozni_table_push(s->portions, &outs[k], nullptr)) {
+    if (!ozni_table_push(s->eval.portions, &outs[k], nullptr)) {
       s->c->oom = true;
     }
   }

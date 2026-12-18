@@ -117,7 +117,7 @@ void ozni_sema_check_kitchens(sema *s) {
     if (m->is_std) {
       continue;
     }
-    s->mod = mi;
+    s->eval.mod = mi;
     for (ozni_index d = nd(s, m->file, m->root)->first; d != 0; d = nd(s, m->file, d)->next) {
       bool own = ozni_config_decl(s->c, &s->pr->asts[m->file], d, OZNI_N_Kitchen) != 0 &&
                  !ozni_config_copied(s->pr, m->file, d);
@@ -477,7 +477,7 @@ static ozni_index find_config(sema *s, const char *name, ozni_node_kind kind) {
         continue;
       }
       if (found == 0) {
-        s->mod = mi;
+        s->eval.mod = mi;
         found = decl;
       }
       if (by_file && kind == OZNI_N_Options && (decl != found || str_is(S(s, nd(s, m->file, decl)->text), "cli"))) {
@@ -635,16 +635,16 @@ static void check_options(sema *s, ozni_index file, ozni_index block) {
 }
 
 bool ozni_sema_pickable(sema *s, ozni_index name) {
-  ozni_index saved = s->mod, file, node;
+  ozni_index saved = s->eval.mod, file, node;
   bool found = false;
   for (ozni_index mi = 0; !found && mi < ozni_table_count(s->pr->modules); mi++) {
-    s->mod = mi;
+    s->eval.mod = mi;
     ozni_node_kind kind = !ozni_project_packaged(s->pr, mi) && ozni_sema_find_def(s, name, &file, &node)
                               ? nd(s, file, node)->kind
                               : OZNI_N_Name;
     found = kind == OZNI_N_Recipe || kind == OZNI_N_Ingredient || kind == OZNI_N_Alias;
   }
-  s->mod = saved;
+  s->eval.mod = saved;
   return found;
 }
 
@@ -719,18 +719,18 @@ void ozni_sema_setup_configs(sema *s) {
     return;
   }
   s->knode = find_config(s, s->c->set.kitchen, OZNI_N_Kitchen);
-  s->kfile = mod_at(s, s->mod)->file;
+  s->kfile = mod_at(s, s->eval.mod)->file;
   if (s->knode != 0) {
     load_kitchen(s);
     s->level = 2;
   }
   s->onode = find_config(s, s->c->set.options, OZNI_N_Options);
-  s->ofile = s->offile = mod_at(s, s->mod)->file;
+  s->ofile = s->offile = mod_at(s, s->eval.mod)->file;
   if (s->onode != 0 && s->c->set.flags != nullptr) {
-    ozni_index mod = s->mod;
+    ozni_index mod = s->eval.mod;
     s->oflags = find_config(s, s->c->set.flags, OZNI_N_Options);
-    s->offile = mod_at(s, s->mod)->file;
-    s->mod = mod;
+    s->offile = mod_at(s, s->eval.mod)->file;
+    s->eval.mod = mod;
   }
   ozni_index tf, tn;
   ozni_index annot = s->onode != 0 ? nd(s, s->ofile, s->onode)->first : 0;

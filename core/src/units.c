@@ -811,9 +811,9 @@ bool ozni_sema_qty_site(const sema *s, ozni_index file, ozni_index node, ozni_in
                         ozni_index *strail, bool **reported) {
   *sfile = file;
   *snode = node;
-  *strail = s->trail;
+  *strail = s->eval.trail;
   *reported = nullptr;
-  cframe *cf = s->cframe;
+  cframe *cf = s->eval.cframe;
   const ozni_node *n = nd(s, *sfile, *snode);
   for (uint32_t j = 0; cf != nullptr && n->kind == OZNI_N_Name && j < cf->n; j++) {
     if (cf->names[j] != n->text) {
