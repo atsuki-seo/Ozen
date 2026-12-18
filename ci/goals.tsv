@@ -15,7 +15,7 @@ G-REPO-SEPARATION	lint	maintainer	-	scripts/check-commit-separation.sh --rules s
 G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme README.md --ozen build/core-gcc-release/ozen	^readme: (1) examples, 0 mismatches$	^example [0-9]+ 
 G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme cli/README.md --ozen build/core-gcc-release/ozen	^readme: (6) examples, 0 mismatches$	^example [0-9]+ 
 G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme renderers/README.md --ozen build/core-gcc-release/ozen	^readme: (1) examples, 0 mismatches$	^example [0-9]+ 
-G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme reference/language.md --ozen build/core-gcc-release/ozen	^readme: (87) examples, 0 mismatches$	^example [0-9]+ 
+G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme reference/language.md --ozen build/core-gcc-release/ozen	^readme: (88) examples, 0 mismatches$	^example [0-9]+ 
 G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme reference/estimates.md --ozen build/core-gcc-release/ozen	^readme: (3) examples, 0 mismatches$	^example [0-9]+ 
 G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme docs/concept.md --ozen build/core-gcc-release/ozen	^readme: (6) examples, 0 mismatches$	^example [0-9]+ 
 G-DOCS-SITE	checks	all	node	python3 -B scripts/check-site-examples.py --ozen build/core-gcc-release/ozen site/index.html	^site-examples: ([1-9][0-9]*) examples, 0 mismatched, 0 unmapped$	^(unmapped|mismatched) (code|output): 

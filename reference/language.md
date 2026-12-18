@@ -1849,6 +1849,71 @@ info SCH006 washInserted dinner.ozen:7:15-7:53 args=["knife#1", "rawMeat"]: wash
 result ok errors=0 warnings=0 infos=2
 ```
 
+A food with allergen kinds, whether from `Allergen<k>` among its parents, a trait's parents, a
+part or what it contains, leaves the std's dirt `allergen` once for each kind (`allergen(wheat)`)
+wherever an action's `leaves: x on T` names it; its `leaves:` does not write it. The std's rule
+`afterAllergen` (`@fixed`) washes the unit before a step of the food of a diner allergic to that
+kind. `Naan` carries wheat and milk, and the second diner is allergic to wheat, so the board and
+the knife are washed before the slaw is cut:
+
+<!-- file: naan.ozen -->
+```ozen
+recipe naanStrips {
+  ingredients {
+    naan: 1 pcs
+  }
+  let crisp = naan |> cut(slice, 20 mm) |> fry(5 min)
+}
+
+recipe slaw {
+  ingredients {
+    cabbage: 0.25 pcs
+  }
+  let shredded = cabbage |> wash |> cut(julienne, 2 mm)
+}
+
+menu lunch(people: 2) {
+  let side = choose perPerson from { make naanStrips, make slaw }
+}
+
+options wheatFree {
+  diners: [
+    Diner { picks: [naanStrips] },
+    Diner { picks: [slaw], allergies: [wheat] }
+  ]
+}
+
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    board: CuttingBoard
+    knife: Knife
+    pan: FryingPan
+  }
+}
+```
+
+<!-- run: ozen debug schedule --entry lunch -k home --options wheatFree naan.ozen -->
+```text
+schedule lunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %5 wash by cook1 [sink#1]
+  180..360 (240) preheat pan#1 to medium unattended [pan#1, stove#1]
+  360..660 (660) %3 fry by cook1 [stove#1, pan#1]
+  660..780 (720) wash board#1 after allergen(wheat) by cook1 [sink#1, board#1]
+  780..840 (810) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
+  840..1020 (900) %6 cut by cook1 [counter#1, board#1, knife#1]
+  total 1020
+info ASM007 provisionalValue naan.ozen:5:15-5:40 args=["cut"]: provisional value
+info ASM007 provisionalValue naan.ozen:12:18-12:33 args=["wash"]: provisional value
+info SCH006 washInserted naan.ozen:12:18-12:56 args=["board#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted naan.ozen:12:18-12:56 args=["knife#1", "allergen(wheat)"]: wash inserted
+info ASM002 noPlating naan.ozen:15:6-15:11 args=["lunch"]: no plating
+result ok errors=0 warnings=0 infos=5
+```
+
 Of two steps with equally long paths that share a unit, the one whose dirt would make the
 other wait for a cleaning goes second. The onion is written first, but its cut leaves `odor`,
 which needs a rinse before a food eaten raw, so the carrot is cut first and nothing is washed:
