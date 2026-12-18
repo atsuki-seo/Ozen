@@ -1218,17 +1218,17 @@ static bool schedule_steps(sema *s, sched_out *out) {
 
 void ozni_sema_unknown_times(sema *s) {
   sema_site was = {s->eval.mod, s->eval.file, s->eval.trail, s->eval.quiet};
-  for (ozni_index k = 0; s->unstated_times != nullptr && k < ozni_table_count(s->unstated_times); k++) {
-    const unstated_time *held = ozni_table_get(s->unstated_times, k);
+  for (ozni_index k = 0; s->asks.unstated_times != nullptr && k < ozni_table_count(s->asks.unstated_times); k++) {
+    const unstated_time *held = ozni_table_get(s->asks.unstated_times, k);
     ozni_sema_site_enter(s, (sema_site){was.mod, was.file, held->trail, 0});
     ozni_str arg = S(s, held->action);
     diag_node(s, OZNI_D_SCH_durationUnknown, held->file, held->at, &arg, 1);
   }
-  if (s->unstated_times != nullptr) {
-    ozni_table_truncate(s->unstated_times, 0);
+  if (s->asks.unstated_times != nullptr) {
+    ozni_table_truncate(s->asks.unstated_times, 0);
   }
-  for (; s->est_requests != nullptr && s->sched->time_done < s->settled->est_done; s->sched->time_done++) {
-    const ozni_est_request *r = ozni_table_get(s->est_requests, s->sched->time_done);
+  for (; s->asks.est_requests != nullptr && s->sched->time_done < s->settled->est_done; s->sched->time_done++) {
+    const ozni_est_request *r = ozni_table_get(s->asks.est_requests, s->sched->time_done);
     if (r->kind != OZNI_EST_UNTIL || r->timed || r->estimated || !r->unstated) {
       continue;
     }

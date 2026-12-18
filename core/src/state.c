@@ -1323,7 +1323,7 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
   r->n = n;
   r->timed = timed;
   r->record = ozni_sema_record_on(s, mod_at(s, s->eval.mod));
-  s->until_request = ozni_table_count(s->est_requests);
+  s->until_request = ozni_table_count(s->asks.est_requests);
   s->until_pending = !timed;
   s->until_unknown = s->until_unknown || !timed;
 }
@@ -1399,7 +1399,7 @@ void ozni_sema_wait(sema *s, ozni_index file, const ozni_node *call, const food 
     return;
   }
   if (in->wait_request != 0) {
-    ((ozni_est_request *)ozni_table_at(s->est_requests, in->wait_request - 1))->continued = true;
+    ((ozni_est_request *)ozni_table_at(s->asks.est_requests, in->wait_request - 1))->continued = true;
   }
   ozni_index hazard = named(s, LANG(Hazard));
   uint32_t i = 0;
@@ -1421,7 +1421,7 @@ void ozni_sema_wait(sema *s, ozni_index file, const ozni_node *call, const food 
   r->time = out->waited;
   r->types = types;
   r->n = 1;
-  out->wait_request = ozni_table_count(s->est_requests);
+  out->wait_request = ozni_table_count(s->asks.est_requests);
 }
 
 static bool effect_reaches(sema *s, ozni_index file, ozni_index action, ozni_index type, ozni_index axis,

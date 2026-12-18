@@ -297,6 +297,12 @@ typedef struct sema_record {
   ozni_table *stmt_counts;
 } sema_record;
 
+typedef struct sema_requests {
+  ozni_table *est_requests;
+  ozni_table *unstated_times;
+  uint32_t flow_request;
+} sema_requests;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -312,6 +318,7 @@ typedef struct sema {
   sema_config config;
   sema_ir irb;
   sema_record recs;
+  sema_requests asks;
   struct sema_outputs *outputs;
   struct sema_sched *sched;
   struct sema_estimates *settled;
@@ -334,12 +341,9 @@ typedef struct sema {
   bool until_pending;
   bool time_unstated;
   uint32_t until_request;
-  uint32_t flow_request;
   bool volume_bound;
   const food *volume_missing;
   const food *req_missing;
-  ozni_table *est_requests;
-  ozni_table *unstated_times;
   ozni_index until_axis;
   ozni_index until_value;
   ozni_index until_text;

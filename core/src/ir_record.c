@@ -608,7 +608,7 @@ void ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_i
   if (!composite && !variants && has_time) {
     d = time_origin;
     if (time_origin == RO_UNSTATED && s->until_pending && s->recs.rslots != nullptr) {
-      ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->rslot =
+      ((ozni_est_request *)ozni_table_at(s->asks.est_requests, s->until_request - 1))->rslot =
           ozni_table_count(s->recs.rslots);
     }
   }

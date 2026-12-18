@@ -114,7 +114,7 @@ static void estimate_evaporation(sema *s, ozni_est_request *r) {
 }
 
 static void estimate_liquid(sema *s, const ozni_est_request *r) {
-  const ozni_est_request *f = ozni_table_get(s->est_requests, r->flow);
+  const ozni_est_request *f = ozni_table_get(s->asks.est_requests, r->flow);
   if (!f->found) {
     return;
   }
@@ -127,8 +127,9 @@ static void estimate_liquid(sema *s, const ozni_est_request *r) {
 
 void ozni_sema_estimate_stage(sema *s) {
   sema_site was = {s->eval.mod, s->eval.file, s->eval.trail, s->eval.quiet};
-  for (; s->est_requests != nullptr && s->settled->est_done < ozni_table_count(s->est_requests); s->settled->est_done++) {
-    ozni_est_request *r = ozni_table_at(s->est_requests, s->settled->est_done);
+  for (; s->asks.est_requests != nullptr && s->settled->est_done < ozni_table_count(s->asks.est_requests);
+       s->settled->est_done++) {
+    ozni_est_request *r = ozni_table_at(s->asks.est_requests, s->settled->est_done);
     ozni_sema_site_enter(s, (sema_site){r->mod, r->scope, was.trail, was.quiet});
     if (r->kind == OZNI_EST_UNTIL) {
       estimate_until(s, r);

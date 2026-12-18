@@ -62,8 +62,8 @@ bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n) {
 }
 
 ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind) {
-  if (s->est_requests == nullptr) {
-    s->est_requests = ozni_table_new(s->c->arena, sizeof(ozni_est_request));
+  if (s->asks.est_requests == nullptr) {
+    s->asks.est_requests = ozni_table_new(s->c->arena, sizeof(ozni_est_request));
   }
   ozni_est_request r = {.kind = kind,
                         .quiet = s->eval.quiet > 0,
@@ -73,10 +73,10 @@ ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind) {
                         .rslot = UINT32_MAX,
                         .flow = UINT32_MAX};
   ozni_index at;
-  if (s->est_requests == nullptr || !ozni_table_push(s->est_requests, &r, &at)) {
+  if (s->asks.est_requests == nullptr || !ozni_table_push(s->asks.est_requests, &r, &at)) {
     return nullptr;
   }
-  return ozni_table_at(s->est_requests, at);
+  return ozni_table_at(s->asks.est_requests, at);
 }
 
 bool ozni_sema_narrating(const sema *s) { return s->eval.quiet == 0 && s->eval.make_depth == 0; }

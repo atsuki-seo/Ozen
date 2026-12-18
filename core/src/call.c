@@ -716,7 +716,7 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
     in = heated != nullptr && field_on(s, afile, anode, "joins") ? heated : in;
     ozni_sema_apply_until(s, file, until, act, afile, anode, in, out, dur != 0, timed);
     if (s->until_request != 0) {
-      ozni_est_request *r = ozni_table_at(s->est_requests, s->until_request - 1);
+      ozni_est_request *r = ozni_table_at(s->asks.est_requests, s->until_request - 1);
       r->file = file;
       r->at = call;
       r->heat = heat_argument(s, afile, pnodes, params, np);
@@ -764,19 +764,19 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   s->irb.ir_call_node = callnode;
   s->time_unstated = time_unstated(s, afile, anode, params, pnames, np, dur);
   if (s->until_pending) {
-    ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->unstated = s->time_unstated;
+    ((ozni_est_request *)ozni_table_at(s->asks.est_requests, s->until_request - 1))->unstated = s->time_unstated;
   } else if (s->time_unstated && s->eval.quiet == 0) {
     unstated_time held = {file, call, act->text, s->eval.trail};
-    if (s->unstated_times == nullptr) {
-      s->unstated_times = ozni_table_new(s->c->arena, sizeof(unstated_time));
+    if (s->asks.unstated_times == nullptr) {
+      s->asks.unstated_times = ozni_table_new(s->c->arena, sizeof(unstated_time));
     }
-    if (s->unstated_times == nullptr || !ozni_table_push(s->unstated_times, &held, nullptr)) {
+    if (s->asks.unstated_times == nullptr || !ozni_table_push(s->asks.unstated_times, &held, nullptr)) {
       s->c->oom = true;
     }
   }
   ozni_index irn = ozni_sema_ir_record_call(s, act, afile, anode, params, pnames, np, out, nullptr, 0);
   if (s->until_request != 0) {
-    ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->irn = irn;
+    ((ozni_est_request *)ozni_table_at(s->asks.est_requests, s->until_request - 1))->irn = irn;
   }
   ozni_sema_rslot_call(s, file, act, afile, params, pnames, pnodes, set, np, dur, until, irn, false,
                        irn != 0 &&

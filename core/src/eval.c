@@ -1036,8 +1036,8 @@ static bool reported_in(const sema *s, const ozni_node *n) {
       return true;
     }
   }
-  for (ozni_index k = 0; s->unstated_times != nullptr && k < ozni_table_count(s->unstated_times); k++) {
-    const unstated_time *held = ozni_table_get(s->unstated_times, k);
+  for (ozni_index k = 0; s->asks.unstated_times != nullptr && k < ozni_table_count(s->asks.unstated_times); k++) {
+    const unstated_time *held = ozni_table_get(s->asks.unstated_times, k);
     if (held->file == s->eval.file && held->at->span.start >= n->span.start && held->at->span.end <= n->span.end) {
       return true;
     }
