@@ -681,6 +681,80 @@ its cases, so a new flag cannot arrive without them.
     `tests/golden/safety/cli-allow-saf.ozen` and `.out`, `scripts/check-emit-same.py`,
     `scripts/test-check-emit-same.sh`, `scripts/red-first-exceptions.txt`; §7's row of P3-1 lacks the last seven
     (`check-emit-same.py` and its self-test are in P3-2's row); no file of `core/`.
+- **Found by P3-2 and P3-3.**
+  - §4.6's cells, confirmed cell by cell (the draft of §4.6 holds the evidence): the project's debug (`debug modules`,
+    `definitions`, `entry`) reads `--kitchen`, `--options` and the condition flags, whose FILE values and conditions
+    become the sources `<kitchen>` and `<options>` of its run, and `--record`, under which the load checks annotations
+    (`tests/golden/defs/annotation-forms.ozen`: `debug definitions --record` is `TYP001`, exit 1); `--fixes` is read by
+    every command that prints the analysis's diagnostics as text: `check` in text, `build` (`ir.txt`), `render` and
+    `bundle` (their error lines) and the checking debug in either format of `debug schedule`. The other cells hold.
+    D9's example "`debug modules --kitchen K`" holds for a kitchen named, not for a FILE. P2-3's "P3-2 refuses `render
+    --fixes`" is superseded: `render` reads it, and its error output is `check --entry E --fixes`'s.
+  - The forms are rows of the registry: `OZEN_FORMAT(ID, NAME, BIT)` (`text`, `json`, `sarif`) and `OZEN_FORM(LONG,
+    COMMANDS, FORMATS, MESSAGE)`: `--format` with `build` in `sarif`, with `debug schedule` in `text` and `json`;
+    `--emit` with `check` in `json`; `--fixes` with `check` in `text`. A run's format is the value of its first
+    `--format`, `text` without one. `scripts/cli_flags.py` reads both (`reads`, `kept`, `kept_argv`), and
+    `check-cli-flags.py` reports a form that names no flag row (through the parser's problems).
+  - `take_options` (`cli/src/main.c`) refuses an unread flag where it stands, after the flag-level refusals of P3-1
+    (given twice, a missing or empty value, an empty or repeated list item) and before its value is read: `check --kind
+    recipe --kitchen a --kitchen b` reports `--kind`, and `check --emit bogus` reports `--emit` (the range start
+    printed the usage); `check --format json --emit bogus` still prints the usage (S18), and an unknown `--format` value
+    is not judged by a form, so `build --format bogus` prints the usage. The command and the format are found first by
+    `scan_args`, which replaces `help_first`'s loop (the same reading of the arguments: a valued flag takes the next
+    argument unless it is a registry flag). With no command found (`ozen --strict`, `ozen --kind x`), no flag is
+    judged and the usage is printed; at the range start `ozen --kind x` was `cli: --kind applies to render only`.
+  - `init` reads its flags through the registry like every command: `init a --kitchen home` is S20's refusal (S26),
+    and `--name` given to another command is `cli: --name applies to init only`, where it was `cli: unknown option:
+    --name`.
+  - `tests/cli/flag-matrix.sh` with one argument gives every flag (its long form, with the value `x` when it takes one)
+    to every command its row does not list but `--version` (D23's own refusal, `tests/cli/version.sh`), in a project of
+    its own, and wants exit 2, a first line `cli: FLAG applies to …` and the folder unchanged: 383 runs at P3-2's end;
+    it prints `flag-matrix: N lines, M commands outside the rows, F failed`. With a table (red-first's run) it skips
+    them.
+  - The table's 25 `n/a: until Phase 3` lines (all `unread`) became 43 `unread` cases, and one more `--kind` case pins
+    the order (S68): 44 new lines, each failing at its parent (`scripts/check-red-first.sh main..HEAD`: `9 commits, 2
+    with expectations, 0 excused, 0 not red, 0 stale`, so no line of `scripts/red-first-exceptions.txt` is needed);
+    `G-CLI-FLAGS` counts 0 `until Phase 3` and the table has 50 `unread` lines.
+  - The comparison tools (D21): `compare-outputs.py` builds each context path's argv with `kept_argv`, so a context's
+    `--entry`, `--allow`, `--warn` and `--deny` no longer reach `debug definitions` (and the levels not `debug entry`),
+    and the two text emit paths are gone: 2,059 contexts × 2 = 4,118 runs fewer (`compare: 2916 contexts, 87107 runs`
+    at P3-3's end, against 91,184 at P2-4). `check-format-same.py`'s three formats and its render and `debug entry`
+    lanes take the flags each reads (`in_format`, `read_by` through `kept`); `check-emit-same.py` runs `--emit` with
+    JSON only (its text and SARIF runs are the run without `--emit`) and gives every run through `kept_argv`
+    (`G-API-EMIT-SAME`: `emit-same: 1251 contexts, 16850 runs, 0 differ`). `check-ir-invariant.py` passes only flags
+    `check --format json` reads and is unchanged. No input's argument line (2,003 lines of `tests/golden`, `samples`
+    and `renderers/test/inputs`) gives an unread flag, so no `as-written:` run is refused (S27).
+  - `test-compare-outputs.sh`'s `share-rounding` counted the two text emit paths (63 runs of a one-file context, now
+    61, 34.4% allowed); it changed in its own commit before the tool.
+  - `--version` (D23, P3-3): `main` refuses it beside any other argument wherever it stands, after `--help`, with
+    `cli: --version takes no other argument` (the name from its command row); `ozen check --entry --version` is the
+    same refusal (the value is the command's text).
+  - `--fail-alloc-at`'s row is `USAGE_HIDDEN` (P3-3); `help-registry.sh` wants it the only hidden row and absent from
+    `--help`. `cli/README.md` still describes it (its line 238 at writing); D17 wants the README not to print it, which
+    P4-1's work on `cli/README.md` carries out.
+  - `G-CE-CLI-FLAGS` became `G-CLI-FLAGS` with the gate `lint` and no tools (P3-3); `scripts/goals.sh --lint` runs it
+    (`lint: 51 goals`, about 6.6 s on this machine with a build in the background).
+  - The changes of `G-CE-SAME` at P3-3's end are 4 runs, all of `<global>`: `usage`, `option.format-unknown` and
+    `option.estimates-unknown` (the usage's `bundle [ENTRY|DIR]` line and no `--fail-alloc-at N`) and
+    `option.emit-unknown` (`check --emit bogus` is the refusal of `--emit` outside JSON); with their lines,
+    `compare: 2916 contexts, 87107 runs, 0 differ, 3352 allowed, 0 stale, 3.8% allowed`.
+  Corrections of §4 found there:
+  - §4.6: the cells of the project's debug for `--kitchen`, `--options`, the condition flags and `--record`, and the
+    row of `--fixes` (the draft of §4.6).
+  - S22: `--fixes` is refused with `check --format json` and `--format sarif` only.
+  - S26: holds; `--name` outside `init` is S20's refusal.
+  - S27: the tools drop by command and form (`kept_argv`), not by command alone.
+  - S68: holds for an unread flag before a flag given twice; a flag-level refusal comes before the value's meaning.
+  - §4.14 Phase 3: P3-2 adds `<global> | option.emit-unknown`; P3-3 adds `<global> | usage`, `<global> |
+    option.format-unknown` and `<global> | option.estimates-unknown`; no input's run changes.
+  - §4.15 and `G-CE-SURFACE`: P3-2 touched `cli/src/flags.def`, `cli/src/main.c`, `tests/cli/flag-cases.tsv`,
+    `tests/cli/flag-matrix.sh`, `scripts/cli_flags.py`, `scripts/compare-outputs.py`, `scripts/test-compare-outputs.sh`,
+    `scripts/check-format-same.py`, `scripts/test-check-format-same.sh`, `scripts/check-emit-same.py`,
+    `scripts/test-check-emit-same.sh`, `tests/cli/lr-emits-same.sh`, `tests/cli/record-emit.sh` and `docs/gates.md`
+    (§7's row lacks `tests/cli/flag-matrix.sh` and `docs/gates.md`; `scripts/check-ir-invariant.py` and `ci/goals.tsv`
+    did not change); P3-3 touched `cli/src/flags.def`, `cli/src/main.c`, `tests/cli/help-registry.sh`,
+    `tests/cli/version.sh` (new), `ci/goals.tsv` and `docs/gates.md` (§7's row lacks `docs/gates.md`; the table did not
+    change); no file of `core/`.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release`, on
   copies of `samples/curryRice`, `samples/T1` and of the findings' inputs in a scratch folder. Plans A, G, B1 and B2
   run between this writing and the range start; P0-1 takes these facts again and corrects what moved.
@@ -925,19 +999,24 @@ its cases, so a new flag cannot arrive without them.
 
 ### 4.6 The commands a flag applies to (D9)
 
-The registry's `COMMANDS`, as read from the code at `7afe2769` with the audit's probes (§3) and confirmed by P3-2
-cell by cell. A flag given to a command not in its row is refused.
+The registry's `COMMANDS`, as read from the code at `7afe2769` with the audit's probes (§3), confirmed by P3-2 cell by
+cell at `cd30483b` (the code path of each command for the flag, and a run of every command with and without each flag
+on copies of `samples/T1`, `samples/T2` and a package holding `tests/golden/diag/fix-suggestion.ozen`, then of every
+golden and sample for the project's debug); the cells P3-2 corrected are marked "(P3-2)". A flag given to a command
+not in its row is refused; a row `OZEN_FORM` of `cli/src/flags.def` names the formats in which a command reads a flag,
+and a flag given in another format is refused with the form's message.
 
 | Flags | Read by |
 | --- | --- |
-| `--kitchen`/`-k`, `--servings`/`-s`, `--cooks`/`-c`, `--serve-at`/`-t`, `--cleanup`, `--prefer` | `check`, `build`, `render`, checking debug; `debug options` (the condition flags) |
-| `--options` | `check`, `build`, `render`, checking debug, `debug options` |
+| `--kitchen`/`-k` | `check`, `build`, `render`, checking debug, the project's debug (P3-2) |
+| `--servings`/`-s`, `--cooks`/`-c`, `--serve-at`/`-t`, `--cleanup`, `--prefer` | `check`, `build`, `render`, checking debug, the project's debug (P3-2), `debug options` |
+| `--options` | `check`, `build`, `render`, checking debug, the project's debug (P3-2), `debug options` |
 | `--entry` | `check`, `build`, `render`, `bundle`, checking debug, `debug entry` |
 | `--strict`, `--allow`, `--warn`, `--deny`, `--estimates` | `check`, `build`, `render`, `bundle`, checking debug, `debug options` |
-| `--record` | `check`, `build`, `render`, `bundle`, checking debug |
+| `--record` | `check`, `build`, `render`, `bundle`, checking debug, the project's debug (P3-2) |
 | `--format` | `check` (`text`, `json`, `sarif`), `build` (`sarif`), `debug schedule` (`text`, `json`) |
 | `--emit` | `check --format json` |
-| `--fixes` | `check` in text, checking debug |
+| `--fixes` | `check` in text; `build`, `render`, `bundle` and checking debug in any format (P3-2) |
 | `--max-input-bytes` | every command that reads a source: `check`, `build`, `render`, `bundle`, `unbundle`, checking debug, the project's debug, `debug ast` |
 | `--max-depth`, `--max-nodes`, `--max-steps` | `check`, `build`, `render`, `bundle`, checking debug, the project's debug |
 | `--fail-alloc-at` | every command that allocates through the core: all but `init`, `debug options` and `--version` |
@@ -946,6 +1025,66 @@ cell by cell. A flag given to a command not in its row is refused.
 | `--no-spans`, `--rules` | `debug ast` |
 | `--name` | `init` |
 | `--help`/`-h` | every command (S64) |
+
+The forms (rows `OZEN_FORM`, with their messages):
+
+| Flag | Command | Formats | Message |
+| --- | --- | --- | --- |
+| `--format` | `build` | `sarif` | `cli: build takes --format sarif only` |
+| `--format` | `debug schedule` | `text`, `json` | `cli: debug schedule takes --format text and json only` |
+| `--emit` | `check` | `json` | `cli: --emit applies to check --format json only` |
+| `--fixes` | `check` | `text` | `cli: --fixes applies to text output only` |
+
+The evidence for each cell (P3-2):
+
+- Conditions, `--kitchen`, `--options` and the project's debug (corrected). `check()` in `cli/src/main.c` runs every
+  mode through `run_prepare`, which adds a kitchen given as a FILE as the source `<kitchen>` and the condition flags (or
+  an options FILE) as the source `<options>`; `debug modules` then lists the module `<kitchen>` or `<options>`, `debug
+  definitions` lists their file and definitions, and `debug entry` parses them (probe: `debug modules --kitchen
+  kitchen.ozen` and `--servings 3` on `samples/T1`, `T2` and the fix package print a `<kitchen>` or `<options>`
+  module; `debug entry --serve-at 18:00` gives `SYN003 unexpectedToken <options>:2:14`, exit 1). By §0's definition
+  ("for some input, its output or its status depends on the flag's value") the project's debug reads them. A kitchen
+  or options given by NAME changes nothing these commands print, which is the case §0 and D9 cite (`debug modules
+  --kitchen K`); a FILE value or a condition flag does.
+- `--record` and the project's debug (corrected). `ozni_defcheck` runs in the load (`core/src/resolve.c`) and checks
+  annotations under `set.record` (`core/src/defcheck.c`, `record = ... pr->c->set.record`); `debug definitions
+  --record` and `debug entry --record` of `tests/golden/defs/annotation-forms.ozen` print `TYP001 dimension` and
+  `TYP017 annotationTarget` with exit 1, where without it they print the definitions and the entry (a probe over the
+  1,884 goldens and samples: the only input whose project debug output changes with `--record`). §3's "`--record`
+  changes no output of `debug definitions`, `modules` or `entry`" holds for every other input.
+- `--fixes` (corrected). The text of a diagnostic carries `fixes=[…]` when `set.fixes` is on (`core/src/render.c`,
+  `ozni_render_check`), and a fix is made only by the analysis (`core/src/state.c`), so every command whose text
+  output holds the analysis's diagnostics reads it: `check` in text; `build`, whose `ir.txt` is the text of `debug ir`
+  (`build --fixes` of the fix package writes `fixes=["peel(onion)"]` in `out/onion/onionSalad/ir.txt`); `render` and
+  `bundle`, which print `check`'s text for a result with an error (`render --entry onionSalad --fixes` and `bundle
+  --entry onionSalad --fixes` print `fixes=["peel(onion)"]`); and the checking debug in either format of `debug
+  schedule`, whose JSON is followed by the diagnostics as text lines (`debug schedule --format json --fixes`). `check
+  --format json` and `--format sarif` print the same with and without it (the JSON always carries `fixes`,
+  `core/src/render.c`). The project's debug prints only the load's diagnostics, which have no fix (no input changes).
+  P2-3's note that "P3-2 refuses `render --fixes`" is superseded: `render` reads it, and its error output equals
+  `check --entry E --fixes`.
+- `--emit` (held). In text, `text_run` sets `set.schedule` for `--emit schedule` or `steps`, but `ozni_run_text`
+  discards the buffer in `OZNI_MODE_CHECK`; SARIF drops the sections. A probe over the 1,884 goldens and samples ran
+  `check`, `check --format text` and `check --format sarif`, each with every value of `--emit` and all of them, against
+  the same run without it: 50,868 runs, no byte differs.
+- `--format` (held). `build` reads only `format_is("sarif")` (`build_one`); `build --format json` and `--format text`
+  write what `build` writes. `debug ir --format json` and `--format sarif` print what `debug ir` prints; `debug
+  schedule --format sarif` and `--format text` print what `debug schedule` prints; `debug schedule --format json`
+  prints the JSON schedule (`core/src/run.c`).
+- `--strict`, `--allow`, `--warn`, `--deny`, `--estimates` (held). The levels are applied by `ozni_apply_levels` in
+  `OZNI_MODE_CHECK` and the checking modes only; `--strict` is read by the analysis; `--estimates` is read at load
+  (`c->est.on`) but no input of the 1,884 changes the project's debug with `--estimates on` or `off`, nor with
+  `--strict`, `--deny ASM`, `--allow SAF`, `--warn TYP` or `--deny QQQ`.
+- The limits (held). `debug ast` passes `&limits` to `ozni_debug_ast_text` (input bytes; the parser's depth, nodes and
+  steps change nothing on the probes); `unbundle` reads `--max-input-bytes` only; `debug std-check`, the embedded
+  files, `annotations` and `fields` read no limit; `debug options` reads an options FILE with the input-bytes limit
+  set to its length and the default depth (`resolve_config`), so `--max-depth 1`, `--max-nodes 1`, `--max-steps 1` and
+  `--max-input-bytes 1` print the same.
+- `--fail-alloc-at` (held). Every command that allocates through `heap_alloc` reads it; `--fail-alloc-at 1` stops
+  `debug embedded-std`, `embedded-estimates`, `annotations`, `fields` and `std-check` (`ozen: out of memory`, exit 2);
+  `debug options` and `init` allocate with `malloc` only.
+- `--entry` (held). `debug definitions` clears `set.entry` (`core/src/check.c`); `debug modules` does not resolve it.
+- The render-only flags, `--output`, `--no-spans`, `--rules`, `--name` (held).
 
 - **S20** A flag given to a command outside its row is refused: `cli: --X applies to A, B and C only`, exit 2.
 - **S21** `--emit` with `check --format text` or `--format sarif`, or with no `--format`, is refused: `cli: --emit
@@ -963,6 +1102,25 @@ cell by cell. A flag given to a command not in its row is refused.
   inputs).
 - **S69** `debug schedule --format json` prints the same JSON as at the range start (`G-SCHED-CHECK` and the
   comparison's path `debug.schedule.json`), and `debug schedule --format sarif` is refused.
+- Corrections of these items found by P3-2:
+  - S20: the message lists the commands in the order of the registry's command rows (`--kitchen`: `cli: --kitchen
+    applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug
+    schedule, debug record and debug entry only`).
+  - S21: holds; `build --emit record` and `render --emit ir` are S20's refusal (`cli: --emit applies to check only`).
+  - S22: `--fixes` with `check --format json` or `--format sarif` is refused; `build`, `render`, `bundle` and the
+    checking debug read it in any format (above).
+  - S23: holds (`build --format json`, `build --format text`).
+  - S25: holds for `--kitchen`, `--options` and the condition flags.
+  - S26: holds: `init a --kitchen home`, `--cleanup` and `--fail-alloc-at` are S20's refusal; `--name` outside `init`
+    is S20's refusal too (`cli: --name applies to init only`), where it was `cli: unknown option`.
+  - S27: holds: no `as-written:` line of the 2,003 argument lines of the inputs gives a flag its command does not read,
+    and no path of the tools gives one after the drop (`G-CE-SAME` has no `differ:` that is a refusal).
+  - S69: holds (`cli: debug schedule takes --format text and json only`).
+  - New, for D9's order: a flag-level refusal (given twice, an empty or missing value, an empty or repeated list item,
+    unread) comes before the meaning of its value, so `check --emit bogus` (no `--format json`) is `cli: --emit applies
+    to check --format json only`, where the range start printed the usage; `check --format json --emit bogus` still
+    prints the usage (S18). With no command found (`ozen --strict`, `ozen bogus --kind x`), no flag is judged and the
+    usage is printed, where the range start refused a render-only flag.
 
 ### 4.7 Entries (D10, D11, D12, D24)
 
@@ -1471,6 +1629,10 @@ while working change §3, §4 and §5 directly.
 - Phase gate P1-4: `push-local: 53 goals, 53 passed, 0 failed, 11 not run`; `G-CE-SAME` `compare: 2891 contexts, 90682 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-CE-SURFACE` `surface: 0 0 0`; `G-CE-CLI-FLAGS` pass; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `a1772136`; ci.yml run 50270504756 and agents.yml run 50270504736 succeeded.
 - Phase gate P2-4: `push-local: 53 goals, 53 passed, 0 failed, 11 not run`; `G-CE-SAME` `compare: 2915 contexts, 91184 runs, 0 differ, 3293 allowed, 0 stale, 3.6% allowed`; `G-CE-SURFACE` `surface: 0 0 0`; `G-CE-CLI-FLAGS`, `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `09833083`; agents.yml run 50288975731 succeeded, ci.yml: see below.
 - Changed output: <global> | option.missing-value | a valued flag that is the last argument is refused with cli: --kitchen needs a value, where the usage was printed (D8)
+- Changed output: <global> | usage | the usage names bundle's folder, ozen bundle [ENTRY|DIR] [-o FILE] (D20), and no longer prints the hidden --fail-alloc-at N (D17)
+- Changed output: <global> | option.emit-unknown | check --emit bogus without --format json is refused with cli: --emit applies to check --format json only before its value is read, where the usage was printed (D9)
+- Changed output: <global> | option.format-unknown | the usage it prints names bundle's folder (D20) and no longer prints the hidden --fail-alloc-at N (D17)
+- Changed output: <global> | option.estimates-unknown | the usage it prints names bundle's folder (D20) and no longer prints the hidden --fail-alloc-at N (D17)
 - Changed output: tests/golden/decl/package.ozen | * | the golden moved to decl/package/, a folder of its own, since a loose package.ozen made tests/golden/decl a package for every FILE of it (D24)
 - Changed output: renderers/test/inputs/dims.ozen | * | build FILE outside a package reads the file as the project and builds each of its entries, where it refused a file of several or none (D14, D24)
 - Changed output: renderers/test/inputs/eggs.ozen | * | build FILE outside a package reads the file as the project and builds each of its entries, where it refused a file of several or none (D14, D24)
