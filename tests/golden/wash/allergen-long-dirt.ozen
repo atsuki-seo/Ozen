@@ -1,0 +1,51 @@
+// args: debug schedule --entry lunchShort --kitchen home --options today
+// args: debug schedule --entry lunchLong --kitchen home --options today
+// args: check --format json --emit schedule --entry lunchShort --kitchen home --options today
+// args: check --format json --emit schedule --entry lunchLong --kitchen home --options today
+dirt eggdustaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa : Allergen
+dirt eggdustbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb : Allergen
+ingredient ShortEgg : Allergen<egg> {
+  axes: form, surface, temp
+  initial: { temp: room }
+  leaves: eggdustaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+}
+ingredient LongEgg : Allergen<egg> {
+  axes: form, surface, temp
+  initial: { temp: room }
+  leaves: eggdustbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+}
+recipe shortSalad {
+  ingredients {
+    egg: ShortEgg 2 pcs
+  }
+  let mixed = mix(egg)
+}
+recipe longSalad {
+  ingredients {
+    egg: LongEgg 2 pcs
+  }
+  let mixed = mix(egg)
+}
+recipe greenSalad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let tossed = lettuce |> rest(5 min) |> mix
+}
+menu lunchShort(people: 2) {
+  let salad = choose perPerson from { make shortSalad, make greenSalad }
+}
+menu lunchLong(people: 2) {
+  let salad = choose perPerson from { make longSalad, make greenSalad }
+}
+kitchen home {
+  tools {
+    bowl: MixingBowl
+  }
+}
+options today {
+  diners: [
+    Diner { picks: [shortSalad, longSalad] },
+    Diner { picks: [greenSalad], allergies: [egg] }
+  ]
+}
