@@ -3875,7 +3875,7 @@ does. Without `FILE`, a mode reads the package in the current folder.
 | `ir [FILE]` | the IR: each step with its states, amounts, equipment and time |
 | `schedule [FILE]` | the schedule, with a kitchen (`-k`) or without |
 | `record [FILE]` | each slot of a recipe with its origin, and each source line ([Records](#records)) |
-| `entry [--entry NAME] [FILE]` | the entry that a command would check |
+| `entry [--entry NAME] [FILE]` | the entry that render and bundle take, or the one a target or `--entry` names, which `check` then checks; `noEntry` (NAM010) or `ambiguousEntry` (NAM009) when there is none or several |
 | `options [OPTIONS]` | the options block and the condition flags, each as an `options` block |
 | `embedded-std` | the source of `std` built into `ozen` |
 | `embedded-estimates` | the source of the package `estimates` built into `ozen` |
