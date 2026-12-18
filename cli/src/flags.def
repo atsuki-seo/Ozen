@@ -49,7 +49,7 @@ OZEN_FLAG("--servings", "-s", "N", FLAG_VALUE, "servings", &opt.servings, REPEAT
 OZEN_FLAG("--cooks", "-c", "N", FLAG_VALUE, "cooks", &opt.cooks, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
 OZEN_FLAG("--serve-at", "-t", "TIME", FLAG_VALUE, "serveAt", &opt.serve_at, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, "         ")
 OZEN_FLAG("--cleanup", nullptr, "MODE", FLAG_VALUE, "cleanup", &opt.cleanup, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
-OZEN_FLAG("--prefer", nullptr, "A,B", FLAG_VALUE, "prefer", &opt.prefer, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
+OZEN_FLAG("--prefer", nullptr, "A,B", FLAG_LIST, "prefer", &opt.prefer, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
 OZEN_FLAG("--strict", nullptr, nullptr, FLAG_STRICT, "strict", nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
 OZEN_FLAG("--record", nullptr, nullptr, FLAG_RECORD, nullptr, nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE, USAGE_LISTED, nullptr)
 OZEN_FLAG("--allow", nullptr, "NAME", FLAG_ALLOW, "allow", nullptr, REPEAT_NAMED, CMD_RUNS | CMD_BUNDLE | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)

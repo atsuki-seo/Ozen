@@ -174,7 +174,7 @@ typedef struct cli_options {
   bool strict;
   bool no_spans;
   bool rules;
-  bool help;
+  const char *name;
   strings levels[3];
   unsigned emit;
 } cli_options;
@@ -182,12 +182,14 @@ typedef struct cli_options {
 static ozni_limits limits;
 static ozni_settings settings;
 static cli_options opt;
-static const char *level_names[64];
-static uint8_t level_kinds[64];
-static size_t nlevels;
+static const char **level_names;
+static uint8_t *level_kinds;
+static const char **level_flags;
+static size_t nlevels, level_cap;
 
 typedef enum flag_kind : uint8_t {
   FLAG_VALUE,
+  FLAG_LIST,
   FLAG_STRICT,
   FLAG_RECORD,
   FLAG_FIXES,
@@ -205,6 +207,11 @@ typedef enum flag_kind : uint8_t {
   FLAG_NO_SPANS,
   FLAG_RULES,
 } flag_kind;
+
+typedef enum repeat_rule : uint8_t {
+  REPEAT_ONCE,
+  REPEAT_NAMED,
+} repeat_rule;
 
 typedef enum usage_place : uint8_t {
   USAGE_LISTED,
@@ -231,12 +238,13 @@ static const struct flag_row {
   const char *short_name;
   const char *value;
   flag_kind kind;
+  repeat_rule repeat;
   usage_place usage;
   uint32_t commands;
   const char **slot;
 } flag_rows[] = {
 #define OZEN_FLAG(LONG, SHORT, VALUE, KIND, FIELD, SLOT, REPEAT, COMMANDS, HIDDEN, LINE)                              \
-  {LINE, LONG, SHORT, VALUE, KIND, HIDDEN, COMMANDS, SLOT},
+  {LINE, LONG, SHORT, VALUE, KIND, REPEAT, HIDDEN, COMMANDS, SLOT},
 #include "flags.def"
 };
 
@@ -367,7 +375,142 @@ static bool parse_number(const char *s, unsigned long long *out) {
   return true;
 }
 
-static int take_options(int argc, char **argv, heap *h) {
+static int refuse(const struct flag_row *row, const char *what) {
+  fprintf(stderr, "cli: %s %s\n", row->flag, what);
+  return -2;
+}
+
+static size_t item_length(const char *item) {
+  const char *comma = strchr(item, ',');
+  return comma != nullptr ? (size_t)(comma - item) : strlen(item);
+}
+
+static int list_refusal(const struct flag_row *row, const char *list) {
+  for (const char *item = list;; item += item_length(item) + 1) {
+    size_t len = item_length(item);
+    if (len == 0) {
+      return refuse(row, "names nothing");
+    }
+    for (const char *prev = list; prev < item; prev += item_length(prev) + 1) {
+      if (item_length(prev) == len && strncmp(prev, item, len) == 0) {
+        fprintf(stderr, "cli: %s names %.*s twice\n", row->flag, (int)len, item);
+        return -2;
+      }
+    }
+    if (item[len] == '\0') {
+      return 0;
+    }
+  }
+}
+
+static const char *diagnostic_of(const char *text) {
+  ozni_diag_id id;
+  return ozni_diag_lookup(text, strlen(text), &id) ? ozni_diag_name(id) : text;
+}
+
+static int add_level(const struct flag_row *row, const char *name) {
+  const char *diagnostic = diagnostic_of(name);
+  for (size_t k = 0; k < nlevels; k++) {
+    if (strcmp(diagnostic_of(level_names[k]), diagnostic) != 0) {
+      continue;
+    }
+    if (level_flags[k] == row->flag) {
+      fprintf(stderr, "cli: %s given twice to %s\n", diagnostic, row->flag);
+    } else {
+      fprintf(stderr, "cli: %s given to %s and %s\n", diagnostic, level_flags[k], row->flag);
+    }
+    return -2;
+  }
+  if (nlevels == level_cap) {
+    size_t cap = level_cap == 0 ? 16 : level_cap * 2;
+    const char **names = realloc(level_names, cap * sizeof *names);
+    if (names == nullptr) {
+      return -1;
+    }
+    level_names = names;
+    uint8_t *kinds = realloc(level_kinds, cap * sizeof *kinds);
+    if (kinds == nullptr) {
+      return -1;
+    }
+    level_kinds = kinds;
+    const char **flags = realloc(level_flags, cap * sizeof *flags);
+    if (flags == nullptr) {
+      return -1;
+    }
+    level_flags = flags;
+    level_cap = cap;
+  }
+  int level = row->kind == FLAG_ALLOW ? OZNI_LEVEL_ALLOW : row->kind == FLAG_WARN ? OZNI_LEVEL_WARN : OZNI_LEVEL_DENY;
+  level_names[nlevels] = name;
+  level_kinds[nlevels] = (uint8_t)level;
+  level_flags[nlevels++] = row->flag;
+  if (!push_string(&opt.levels[level], name)) {
+    return -1;
+  }
+  settings.level_names = level_names;
+  settings.level_kinds = level_kinds;
+  settings.nlevels = nlevels;
+  return 0;
+}
+
+static int take_emit(const char *list) {
+  static const struct {
+    const char *name;
+    unsigned bit;
+  } kinds[] = {
+#define OZNI_EMIT(name, bit, key) {#name, bit},
+#include "emit.def"
+#undef OZNI_EMIT
+  };
+  for (const char *item = list;; item += item_length(item) + 1) {
+    size_t len = item_length(item);
+    bool known = false;
+    for (size_t k = 0; k < sizeof kinds / sizeof kinds[0]; k++) {
+      if (strlen(kinds[k].name) == len && strncmp(item, kinds[k].name, len) == 0) {
+        opt.emit |= kinds[k].bit;
+        known = true;
+      }
+    }
+    if (!known) {
+      return -1;
+    }
+    if (item[len] == '\0') {
+      return 0;
+    }
+  }
+}
+
+static int help_first(int argc, char **argv) {
+  bool help = false;
+  const char *unknown = nullptr;
+  for (int i = 1; i < argc; i++) {
+    const char *a = argv[i];
+    if (a[0] != '-' || strcmp(a, "-") == 0 || find_command(a, nullptr) != nullptr) {
+      continue;
+    }
+    const struct flag_row *row = find_flag(a);
+    if (row == nullptr) {
+      unknown = unknown != nullptr ? unknown : a;
+      continue;
+    }
+    help = help || row->kind == FLAG_HELP;
+    if (row->value != nullptr && i + 1 < argc && find_flag(argv[i + 1]) == nullptr) {
+      i++;
+    }
+  }
+  if (!help) {
+    return -1;
+  }
+  if (unknown != nullptr) {
+    fprintf(stderr, "cli: unknown option: %s\n", unknown);
+    return 2;
+  }
+  put_usage(stdout);
+  return 0;
+}
+
+static int take_options(int argc, char **argv, heap *h, bool init) {
+  bool seen[sizeof flag_rows / sizeof flag_rows[0]] = {false};
   int out = 1;
   for (int i = 1; i < argc; i++) {
     const char *a = argv[i];
@@ -376,17 +519,36 @@ static int take_options(int argc, char **argv, heap *h) {
       continue;
     }
     const struct flag_row *row = find_flag(a);
-    if (row == nullptr || row->kind == FLAG_NAME) {
+    if (row == nullptr || (row->kind == FLAG_NAME && !init)) {
       fprintf(stderr, "cli: unknown option: %s\n", a);
       return -2;
     }
-    if (row->value != nullptr && i + 1 >= argc) {
+    if (init && row->kind != FLAG_NAME && row->kind != FLAG_HELP) {
       return -1;
     }
-    unsigned long long v = 0;
+    if (row->repeat == REPEAT_ONCE && seen[row - flag_rows]) {
+      return refuse(row, "given twice");
+    }
+    seen[row - flag_rows] = true;
+    const char *v = nullptr;
+    if (row->value != nullptr) {
+      if (i + 1 >= argc || find_flag(argv[i + 1]) != nullptr) {
+        return refuse(row, "needs a value");
+      }
+      v = argv[++i];
+      if (*v == '\0') {
+        return refuse(row, "names nothing");
+      }
+      if ((row->kind == FLAG_LIST || row->kind == FLAG_EMIT) && list_refusal(row, v) != 0) {
+        return -2;
+      }
+    }
+    unsigned long long n = 0;
+    int rc = 0;
     switch (row->kind) {
     case FLAG_VALUE:
-      *row->slot = argv[++i];
+    case FLAG_LIST:
+      *row->slot = v;
       break;
     case FLAG_STRICT:
       opt.strict = true;
@@ -399,7 +561,6 @@ static int take_options(int argc, char **argv, heap *h) {
       settings.fixes = true;
       break;
     case FLAG_HELP:
-      opt.help = true;
       break;
     case FLAG_NO_SPANS:
       opt.no_spans = true;
@@ -408,70 +569,39 @@ static int take_options(int argc, char **argv, heap *h) {
       opt.rules = true;
       break;
     case FLAG_NAME:
+      opt.name = v;
       break;
     case FLAG_ALLOW:
     case FLAG_WARN:
-    case FLAG_DENY: {
-      int level = row->kind == FLAG_ALLOW ? OZNI_LEVEL_ALLOW : row->kind == FLAG_WARN ? OZNI_LEVEL_WARN : OZNI_LEVEL_DENY;
-      if (nlevels >= sizeof level_names / sizeof level_names[0]) {
-        return -1;
-      }
-      level_names[nlevels] = argv[++i];
-      level_kinds[nlevels++] = (uint8_t)level;
-      if (!push_string(&opt.levels[level], argv[i])) {
-        return -1;
-      }
-      settings.level_names = level_names;
-      settings.level_kinds = level_kinds;
-      settings.nlevels = nlevels;
+    case FLAG_DENY:
+      rc = add_level(row, v);
       break;
-    }
-    case FLAG_EMIT: {
-      static const struct {
-        const char *name;
-        unsigned bit;
-      } kinds[] = {
-#define OZNI_EMIT(name, bit, key) {#name, bit},
-#include "emit.def"
-#undef OZNI_EMIT
-      };
-      char list[256];
-      snprintf(list, sizeof list, "%s", argv[++i]);
-      for (char *rest = nullptr, *tok = strtok_r(list, ",", &rest); tok != nullptr; tok = strtok_r(nullptr, ",", &rest)) {
-        bool known = false;
-        for (size_t k = 0; k < sizeof kinds / sizeof kinds[0]; k++) {
-          if (strcmp(tok, kinds[k].name) == 0) {
-            opt.emit |= kinds[k].bit;
-            known = true;
-          }
-        }
-        if (!known) {
-          return -1;
-        }
-      }
+    case FLAG_EMIT:
+      rc = take_emit(v);
       break;
-    }
     case FLAG_MAX_INPUT_BYTES:
     case FLAG_MAX_DEPTH:
     case FLAG_MAX_NODES:
     case FLAG_MAX_STEPS:
     case FLAG_FAIL_ALLOC_AT:
-      if (!parse_number(argv[i + 1], &v)) {
+      if (!parse_number(v, &n)) {
         return -1;
       }
-      i++;
       if (row->kind == FLAG_MAX_INPUT_BYTES) {
-        limits.input_bytes = (size_t)v;
+        limits.input_bytes = (size_t)n;
       } else if (row->kind == FLAG_MAX_DEPTH) {
-        limits.depth = (uint32_t)(v > UINT32_MAX ? UINT32_MAX : v);
+        limits.depth = (uint32_t)(n > UINT32_MAX ? UINT32_MAX : n);
       } else if (row->kind == FLAG_MAX_NODES) {
-        limits.nodes = (uint32_t)(v > UINT32_MAX ? UINT32_MAX : v);
+        limits.nodes = (uint32_t)(n > UINT32_MAX ? UINT32_MAX : n);
       } else if (row->kind == FLAG_MAX_STEPS) {
-        limits.steps = v;
+        limits.steps = n;
       } else {
-        h->fail_at = (unsigned long)v;
+        h->fail_at = (unsigned long)n;
       }
       break;
+    }
+    if (rc != 0) {
+      return rc;
     }
   }
   if (opt.format != nullptr && strcmp(opt.format, "text") != 0 && strcmp(opt.format, "json") != 0 &&
@@ -1641,16 +1771,12 @@ static bool is_package_name(const char *s) {
 }
 
 static int init(int n, char **args) {
-  const char *dir = nullptr, *name = nullptr;
+  const char *dir = nullptr, *name = opt.name;
   for (int k = 0; k < n; k++) {
-    const struct flag_row *row = find_flag(args[k]);
-    if (row != nullptr && row->kind == FLAG_NAME && k + 1 < n) {
-      name = args[++k];
-    } else if (args[k][0] == '-' || dir != nullptr) {
+    if (args[k][0] == '-' || dir != nullptr) {
       return usage();
-    } else {
-      dir = args[k];
     }
+    dir = args[k];
   }
   char folder[4096], base[4096];
   if (dir != nullptr) {
@@ -1728,27 +1854,21 @@ static int init(int n, char **args) {
 }
 
 int main(int argc, char **argv) {
-  const struct command_row *command = argc >= 2 ? find_command(argv[1], argc >= 3 ? argv[2] : nullptr) : nullptr;
-  if (command != nullptr && command->bit == CMD_INIT) {
-    for (int i = 2; i < argc; i++) {
-      const struct flag_row *row = find_flag(argv[i]);
-      if (row != nullptr && row->kind == FLAG_HELP) {
-        put_usage(stdout);
-        return 0;
-      }
-    }
-    return init(argc - 2, argv + 2);
+  int help = help_first(argc, argv);
+  if (help >= 0) {
+    return help;
   }
+  const struct command_row *command = argc >= 2 ? find_command(argv[1], argc >= 3 ? argv[2] : nullptr) : nullptr;
+  bool init_command = command != nullptr && command->bit == CMD_INIT;
   heap h = {0, 0};
   ozni_allocator a = {heap_alloc, heap_release, &h};
   limits = ozni_default_limits();
-  int n = take_options(argc, argv, &h);
+  int n = take_options(argc, argv, &h, init_command);
   if (n == -2) {
     return 2;
   }
-  if (opt.help) {
-    put_usage(stdout);
-    return 0;
+  if (init_command) {
+    return n < 2 ? usage() : init(n - 2, argv + 2);
   }
   if (n < 2) {
     return usage();
