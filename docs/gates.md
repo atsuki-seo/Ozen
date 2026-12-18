@@ -128,7 +128,10 @@ no other struct has a member of a part's name (rule `parts`); a file names no pa
 right, but in the initializer of `struct sema` (`reach`); and a file of the output or the driver
 layer writes no member through a part of another layer, by an assignment, `++`, `--`, `&`, a
 designated initializer or `ozni_table_push`, `ozni_table_truncate` or `ozni_table_at` (`write`). `scripts/check-tables.py` (`G-CORE-TABLES`) compares the
-tables of the core with the tables of the reference and the bindings that repeat them.
+tables of the core with the tables of the reference and the bindings that repeat them, and wants
+each row of `core/src/fields.def` and `core/src/estimate_fields.def` to end with its identifier,
+its owner with the dots as underscores and then its name (`ingredient_props_density`), given to
+no other row.
 `scripts/rules_core.py state` (`G-CORE-STATE`) keeps the states of a food in
 `core/src/state.c`: each function of
 [scripts/state-functions.txt](../scripts/state-functions.txt) is defined in `state.c` and in
@@ -261,7 +264,9 @@ runs every `check` context of the golden tests with each value of `--emit` and e
 that makes a value unknown to go through `ozni_sema_unknown`, which reports it, or to be a line
 of [scripts/unknown-exceptions.txt](../scripts/unknown-exceptions.txt) with its reason.
 `G-CORE-UNREAD-FIELDS` (`scripts/rules_core.py unread-fields`) wants every field of
-`core/src/fields.def` and `core/src/estimate_fields.def` to be read by the core, or to be a line of
+`core/src/fields.def` and `core/src/estimate_fields.def` to be read by the core (its name is a
+string literal of the core, or the identifier of a row of that name is named, as `OZNI_F_ID`,
+`FIELD(ID)` or `EST_FIELD(ID)`), or to be a line of
 [scripts/unread-fields.txt](../scripts/unread-fields.txt) with its reason.
 
 `scripts/safety-sweep.py --ozen OZEN` checks that no error in the safety material makes a
@@ -305,6 +310,13 @@ them, which are not in the default set. The sweep ends
   `scripts/build-plain.sh` and the `nofloat` check of `scripts/rules_core.py`, which compiles
   the core's files alone. A folder of sources to scan, as `ci.yml` passes `core/src` to
   `scripts/check-c23-subset.sh`, is not an include folder.
+- `G-CORE-FIELD-NAMES` (`scripts/rules_core.py field-names`): no `.c` file of the check, the
+  analysis, the schedule or the driver gives a field's name of `core/src/fields.def` or
+  `core/src/estimate_fields.def` as a string literal to a field accessor or to a text comparison
+  (`str_is`, `str_eq`, `ozni_strcmp`). The accessors take the row's identifier (`ozni_field_id`,
+  so a misspelt field does not compile), and a function that takes any name is given
+  `FIELD(ID)` or `EST_FIELD(ID)`. `lex.c` and `parse.c` compare the grammar's keywords and the
+  output layer writes JSON keys, so they are not read; a diagnostic's argument is no such call.
 - The core calls no C library function but those of
   [scripts/core-libc-allowed.txt](../scripts/core-libc-allowed.txt) (`G-CORE-LIBC-CALLS` reads the
   sources, `G-CORE-PURE` the four libraries).

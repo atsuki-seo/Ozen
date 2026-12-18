@@ -773,6 +773,61 @@ def allergen_dirt(r):
             for d in decls for at, name in d["leaves"] if name in dirts])
 
 
+FIELD_ACCESSORS = ("field_first", "field_on", "field_names", "dish_field", "kind_prop", "child_named", "ref_child",
+                   "written_doneness", "same_members", "field_string", "un_field", "ozni_sema_section_field",
+                   "ozni_sema_child_section", "ozni_sema_food_prop", "ozni_sema_part_prop")
+FIELD_COMPARISONS = ("str_is", "str_eq", "ozni_strcmp")
+COMMENT = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|/\*.*?\*/|//[^\n]*', re.S)
+
+
+def call_args(text, start):
+    """The arguments of the call whose parenthesis opens at start, as (offset, text), split at its own commas."""
+    args, depth, at, i = [], 0, start + 1, start
+    while i < len(text):
+        ch = text[i]
+        if ch in "\"'":
+            i += 1
+            while i < len(text) and text[i] != ch:
+                i += 2 if text[i] == "\\" else 1
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+            if depth == 0:
+                args.append((at, text[at:i]))
+                return args
+        elif ch == "," and depth == 1:
+            args.append((at, text[at:i]))
+            at = i + 1
+        i += 1
+    return args
+
+
+def field_names(r):
+    names = set()
+    for d in ("core/src/fields.def", "core/src/estimate_fields.def"):
+        names |= {m.group(1) for m in (re.match(r'OZNI_FIELD\("[^"]*", "([^"]*)"', l)
+                                       for l in (rulelib.read(d, "") or "").split("\n")) if m}
+    r.ge1("names of the field tables", len(names))
+    rows = [l.split("\t") for l in rulelib.lines("scripts/layers.txt") if l.strip() and not l.startswith("#")]
+    # lex.c and parse.c compare the grammar's keywords, some of which are fields' names (uses, takes).
+    files = sorted(row[0] for row in rows if len(row) == 2 and row[1] in ("check", "analysis", "schedule", "driver")
+                   and row[0].startswith("core/src/") and row[0].endswith(".c")
+                   and row[0] not in ("core/src/lex.c", "core/src/parse.c"))
+    call = re.compile(r"\b(%s)\s*\(" % "|".join(FIELD_ACCESSORS + FIELD_COMPARISONS))
+    found = []
+    for path in files:
+        text = COMMENT.sub(lambda m: m.group(0) if m.group(0)[0] in "\"'" else re.sub(r"[^\n]", " ", m.group(0)),
+                          rulelib.read(path, "") or "")
+        for m in call.finditer(text):
+            for at, arg in call_args(text, m.end() - 1):
+                lit = re.fullmatch(r'\s*"(\w+)"\s*', arg)
+                if lit and lit.group(1) in names:
+                    found.append('%s:%d: %s("%s")' % (path, text.count("\n", 0, at + arg.index('"')) + 1, m.group(1),
+                                                         lit.group(1)))
+    r.none("field names written as literals in calls of the field accessors and the comparisons", len(files), found)
+
+
 def unread_fields(r):
     rows = []
     for d in ("core/src/fields.def", "core/src/estimate_fields.def"):
@@ -806,7 +861,7 @@ COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names, "includes": includes,
     "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "speed": speed, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
-    "unread-fields": unread_fields, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
+    "unread-fields": unread_fields, "field-names": field_names, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
 }
 
 if __name__ == "__main__":
