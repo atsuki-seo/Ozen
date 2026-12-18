@@ -1,4 +1,5 @@
-// args: check --allow SAF --warn SAF
+// args: check --allow SAF
+// args: check --warn SAF
 recipe porkShabu {
   ingredients { pork: 200 g }
   let sliced = cut(pork, style: slice)
