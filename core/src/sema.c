@@ -1,14 +1,6 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include "sema_int.h"
 
-ozni_str ozni_sema_after_head(ozni_str x, const char *name, char open) {
-  size_t n = strlen(name);
-  if (!str_starts(x, name) || x.len == n || x.p[n] != open) {
-    return (ozni_str){nullptr, 0};
-  }
-  return (ozni_str){x.p + n + 1, x.len - (uint32_t)n - 1};
-}
-
 ozni_index ozni_sema_intern(sema *s, const char *p, size_t n) {
   ozni_index id = 0;
   if (!ozni_intern_put(s->c->names, p, n, &id)) {

@@ -584,7 +584,6 @@ typedef struct saved_entry {
 typedef enum dish_read : uint8_t { READ_OTHER, READ_SERVINGS, READ_MASS, READ_VOLUME, READ_MASS_OF, READ_NONE } dish_read;
 
 /* sema.c */
-ozni_str ozni_sema_after_head(ozni_str x, const char *name, char open);
 ozni_index ozni_sema_intern(sema *s, const char *p, size_t n);
 void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, const ozni_str *args,
                     uint16_t nargs);

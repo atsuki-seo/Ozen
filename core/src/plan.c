@@ -605,6 +605,16 @@ static_assert((int)OZNI_LANG_N_Preference == OZNI_PREFER_COUNT && OZNI_PREFER_FE
               LANG_INDEX(Preference, fewerWashes, fewerTools) == OZNI_PREFER_FEWER_TOOLS &&
               LANG_INDEX(Preference, fewerWashes, steadyPace) == OZNI_PREFER_STEADY_PACE);
 
+static bool burner_mode(sema *s, const ozni_ir_req *req) {
+  const ozni_node *ref = nd(s, req->file, req->type);
+  const ozni_node *args = ref->first != 0 ? nd(s, req->file, ref->first) : nullptr;
+  const ozni_node *alt =
+      args != nullptr && args->kind == OZNI_N_TypeArgs && args->first != 0 ? nd(s, req->file, args->first) : nullptr;
+  const ozni_node *mode = alt != nullptr && alt->next == 0 && alt->first != 0 ? nd(s, req->file, alt->first) : nullptr;
+  return str_is(S(s, ref->text), LANG(HeatSource)) && mode != nullptr && mode->next == 0 &&
+         mode->kind == OZNI_N_BareArg && str_is(S(s, mode->text), LANG_OF(HeatSource, stovetop));
+}
+
 static bool hot_enough(sema *s, const sched_unit *su, const ozni_ir_req *req) {
   for (ozni_index k = 0; req->heated && req->level == 0 && k < ozni_table_count(s->config.kentries); k++) {
     const kentry *e = ozni_table_get(s->config.kentries, k);
@@ -770,8 +780,7 @@ static void add_req_groups(sema *s, plan_build *pb, const ozni_ir_node *node, ui
     g.level = req->level;
     ozni_str rt = S(s, req->text);
     g.on_burner = req->heated && !str_starts(rt, LANG(HeatSource));
-    ozni_str mode = ozni_sema_after_head(rt, LANG(HeatSource), '<');
-    g.burner = mode.len >= 9 && memcmp(mode.p, "stovetop>", 9) == 0;
+    g.burner = burner_mode(s, req);
     g.kind = nd(s, req->file, req->type)->text;
     ozni_index washer = named(s, LANG(Dishwasher));
     for (ozni_index u = 0; u < ozni_table_count(pb->units); u++) {
