@@ -52,6 +52,7 @@ core/src/sema.c	check
 core/src/units.c	check
 core/src/food.c	check
 core/src/ir_record.c	check
+core/src/allergen.c	check
 core/src/sema.h	check
 core/src/sema_int.h	check
 core/src/state.c	check

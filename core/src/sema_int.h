@@ -514,8 +514,6 @@ void ozni_sema_possible_since(sema *s, ozni_index from);
 ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind);
 bool ozni_sema_narrating(const sema *s);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
-void ozni_sema_add_allergen_kind(sema *s, food *into, ozni_index kind);
-void ozni_sema_add_decl_allergens(sema *s, food *into, ozni_index file, ozni_index decl);
 bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out);
 bool ozni_sema_options_field(sema *s, const char *fname, ozni_qty *out);
 void ozni_sema_check_kitchens(sema *s);
@@ -528,14 +526,12 @@ value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *
 bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
                        uint32_t np);
 uint32_t ozni_sema_variant_list(sema *s, ozni_index afile, ozni_index anode, act_ref *out, uint32_t cap);
-uint32_t ozni_sema_food_allergens(sema *s, const food *f, ozni_index *out, uint32_t cap);
-bool ozni_sema_food_allergen(sema *s, const food *f, ozni_index kind);
-bool ozni_sema_allergen_req(sema *s, ozni_index file, ozni_index type);
 void ozni_sema_wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index anode, const act_ref *vars,
                            uint32_t nv, const value *params, const ozni_index *pnames, uint32_t np);
 void ozni_sema_eval_block(sema *s, ozni_index block);
 uint8_t ozni_sema_annotation_timing(sema *s, ozni_index file, ozni_index annotation, ozni_rat *limit, ozni_index *on);
 uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on);
+uint32_t ozni_sema_held_allergens(sema *s, const value *v, ozni_index *kinds, uint32_t nk);
 bool ozni_sema_has_serve(const sema *s, ozni_index file, const ozni_node *entry);
 void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index entry);
 void ozni_sema_no_plating(sema *s, ozni_index file, const ozni_node *entry);
@@ -736,6 +732,15 @@ void ozni_sema_report_ended_items(sema *s, ozni_index list_node, const value *v)
 void ozni_sema_track(sema *s, const value *v, ozni_span span, ozni_index name);
 void ozni_sema_add_once(sema *s, ozni_table **set, ozni_index item);
 void ozni_sema_add_derived(sema *s, food *f, ozni_index trait);
+
+/* allergen.c */
+void ozni_sema_add_allergen_kind(sema *s, food *into, ozni_index kind);
+void ozni_sema_add_decl_allergens(sema *s, food *into, ozni_index file, ozni_index decl);
+uint32_t ozni_sema_food_allergens(sema *s, const food *f, ozni_index *out, uint32_t cap);
+bool ozni_sema_food_allergen(sema *s, const food *f, ozni_index kind);
+bool ozni_sema_allergen_req(sema *s, ozni_index file, ozni_index type);
+void ozni_sema_collect_allergens(sema *s, const food *f);
+void ozni_sema_plate_allergens(sema *s, const ozni_node *plate, const ozni_node *item, const value *v);
 
 /* state.c */
 void ozni_sema_check_axes(sema *s);
