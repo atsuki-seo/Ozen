@@ -1,0 +1,6 @@
+// args: debug definitions
+unit lump = 100 g
+unit cupful : Mass = 100 g
+unit heap = 3 lump
+unit flow = 1 ml/min
+unit pair = 2 pcs

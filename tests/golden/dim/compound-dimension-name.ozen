@@ -1,0 +1,10 @@
+ingredient Syrup {
+  axes: form, surface, temp
+  initial: { temp: room }
+  props { density: 2 g/min }
+}
+ingredient Honey {
+  axes: form, surface, temp
+  initial: { temp: room }
+  props { density: 2 g/min/ml }
+}

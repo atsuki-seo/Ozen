@@ -1,0 +1,4 @@
+error TYP001 dimension derived-unit-field.ozen:6:23-6:30 args=["Time", "Mass/Count"]: dimension
+error TYP001 dimension derived-unit-field.ozen:11:23-11:29 args=["Time", "Mass/Count"]: dimension
+result error errors=2 warnings=0 infos=0
+exit 1

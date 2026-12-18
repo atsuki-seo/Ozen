@@ -1,0 +1,32 @@
+// args: check --kitchen home
+unit lump = 100 g
+unit heap = 3 lump
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props { unitWeight: 1 heap }
+  estimates {
+    heating {
+      simmer {
+        heatUp: 1 heap
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+kitchen home {
+  places {
+    stove: IHStove
+    counter: Counter
+  }
+  tools {
+    pot: Pot { capacity: 1 heap }
+    board: CuttingBoard
+    knife: Knife
+  }
+}
+recipe chain {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}

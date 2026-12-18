@@ -1,0 +1,12 @@
+unit stick = 1 min
+unit tick : Time = 1 min
+ingredient Lump {
+  axes: form, surface, temp
+  initial: { temp: room }
+  props { unitWeight: 2 stick }
+}
+ingredient Nub {
+  axes: form, surface, temp
+  initial: { temp: room }
+  props { unitWeight: 2 tick }
+}

@@ -1,0 +1,6 @@
+unit a : Mass = 2 b
+unit b : Mass = 3 a
+recipe tea {
+  ingredients { water: 200 ml }
+  let poured = water
+}

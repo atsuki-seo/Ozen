@@ -1,0 +1,8 @@
+error TYP001 dimension derived-unit-chain.ozen:7:23-7:29 args=["Mass", "Mass/Count"]: dimension
+warning EST004 estimatesFieldType derived-unit-chain.ozen:11:17-11:23 args=["heatUp", "Time", "Mass"]: estimates field type
+error TYP001 dimension derived-unit-chain.ozen:24:26-24:32 args=["Mass", "Volume"]: dimension
+error SAF008 safetyUnknown derived-unit-chain.ozen:30:17-30:28 args=["Taro", "TYP001"]: safety unknown
+warning SCH012 durationUnknown derived-unit-chain.ozen:31:14-31:73 args=["simmer"]: duration unknown
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=2 infos=0
+exit 1
