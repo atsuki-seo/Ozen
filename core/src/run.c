@@ -83,6 +83,7 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   if (s->eval.is_entry) {
     ozni_sema_level_assumptions(s, m->file, n);
   }
+  ozni_sema_finish_entry(s);
   settle_estimates(s);
   if ((s->outputs->steps || s->outputs->requires) && s->outputs->out != nullptr) {
     ozni_buf_puts(s->outputs->out, n->kind == OZNI_N_Menu ? "menu " : "recipe ");
@@ -116,8 +117,6 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
       write_schedule(s, &o, n->text);
     }
   }
-  settle_estimates(s);
-  ozni_sema_finish_entry(s);
   if (s->narration.failed) {
     s->c->oom = true;
   } else if (s->outputs->steps && s->outputs->out != nullptr && s->narration.len > 0) {
