@@ -127,25 +127,8 @@ static bool starts_with(const char *s, const char *prefix) { return ozni_strncmp
 static bool admit(ozni_ctx *c, ozni_index file) {
   const ozni_source *s = &c->srcs[file];
   if (file < c->nuser && s->len > c->lim.input_bytes) {
-    char a[24], b[24];
-    size_t na = 0, nb = 0;
-    uint64_t v = s->len, w = c->lim.input_bytes;
-    char rev[24];
-    do {
-      rev[na++] = (char)('0' + v % 10);
-      v /= 10;
-    } while (v != 0);
-    for (size_t i = 0; i < na; i++) {
-      a[i] = rev[na - 1 - i];
-    }
-    do {
-      rev[nb++] = (char)('0' + w % 10);
-      w /= 10;
-    } while (w != 0);
-    for (size_t i = 0; i < nb; i++) {
-      b[i] = rev[nb - 1 - i];
-    }
-    ozni_str args[2] = {{a, (uint32_t)na}, {b, (uint32_t)nb}};
+    char a[20], b[20];
+    ozni_str args[2] = {{a, ozni_u64_digits(a, s->len)}, {b, ozni_u64_digits(b, c->lim.input_bytes)}};
     ozni_diag_add(c, OZNI_D_SYN_inputTooLarge, (ozni_span){file, 0, 0}, 0, args, 2);
     return false;
   }
@@ -1069,17 +1052,8 @@ static found lookup_global(walker *w, ozni_index name, ozni_index file, const oz
       return (found){F_OTHER, NONE, NONE};
     }
     if (++pr->c->steps_used > pr->c->lim.steps) {
-      char num[24], rev[24];
-      size_t n = 0;
-      uint64_t v = pr->c->lim.steps;
-      do {
-        rev[n++] = (char)('0' + v % 10);
-        v /= 10;
-      } while (v != 0);
-      for (size_t k = 0; k < n; k++) {
-        num[k] = rev[n - 1 - k];
-      }
-      ozni_str arg = {num, (uint32_t)n};
+      char num[20];
+      ozni_str arg = {num, ozni_u64_digits(num, pr->c->lim.steps)};
       diag_node(pr, OZNI_D_MAC_fuelExhausted, file, at, &arg, 1);
       pr->c->limit_hit = true;
       return (found){F_OTHER, NONE, NONE};
@@ -1318,17 +1292,8 @@ static bool enter_depth(walker *w, ozni_index file, const ozni_node *n) {
     return false;
   }
   if (++w->depth > limit) {
-    char num[24], rev[24];
-    size_t len = 0;
-    uint32_t v = limit;
-    do {
-      rev[len++] = (char)('0' + v % 10);
-      v /= 10;
-    } while (v != 0);
-    for (size_t k = 0; k < len; k++) {
-      num[k] = rev[len - 1 - k];
-    }
-    ozni_str arg = {num, (uint32_t)len};
+    char num[20];
+    ozni_str arg = {num, ozni_u64_digits(num, limit)};
     diag_node(w->pr, OZNI_D_MAC_depthExceeded, file, n, &arg, 1);
     c->limit_hit = true;
     w->depth--;

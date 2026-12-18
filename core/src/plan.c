@@ -53,16 +53,10 @@ static ozni_index unit_label(sema *s, ozni_index entry, uint32_t number) {
   ozni_copy(buf, en.p, en.len);
   size_t len = en.len;
   buf[len++] = '#';
-  char rev[12];
-  size_t nd_len = 0;
-  do {
-    rev[nd_len++] = (char)('0' + number % 10);
-    number /= 10;
-  } while (number != 0);
-  while (nd_len > 0) {
-    buf[len++] = rev[--nd_len];
-  }
-  return ozni_sema_intern(s, buf, len);
+  char num[20];
+  uint32_t n = ozni_u64_digits(num, number);
+  ozni_copy(buf + len, num, n);
+  return ozni_sema_intern(s, buf, len + n);
 }
 
 static bool kind_prop(sema *s, ozni_index kfile, ozni_index knode, ozni_field_id key, ozni_qty *out, uint32_t depth) {
@@ -546,19 +540,6 @@ static ozni_index calibration_for(sema *s, const ozni_ir_req *req) {
   return 0;
 }
 
-static void put_count(char *buf, size_t *len, uint32_t x) {
-  char rev[16];
-  size_t n = 0;
-  do {
-    rev[n++] = (char)('0' + x % 10);
-    x /= 10;
-  } while (x != 0);
-  *len = 0;
-  while (n > 0) {
-    buf[(*len)++] = rev[--n];
-  }
-}
-
 static void schedule_order(sema *s, sched_out *o) {
   const ozni_sched *p = &o->plan;
   uint32_t total = p->ntasks + p->nextras + o->nholds;
@@ -865,11 +846,9 @@ static void add_req_groups(sema *s, plan_build *pb, const ozni_ir_node *node, ui
         for (uint32_t r2 = r + 1; r2 < nreqs; r2++) {
           needed += ((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, first_req + r2))->text == req->text;
         }
-        char need_txt[16], have_txt[16];
-        size_t nl, hl;
-        put_count(need_txt, &nl, needed);
-        put_count(have_txt, &hl, g.nunits);
-        ozni_str args[3] = {text, {need_txt, (uint32_t)nl}, {have_txt, (uint32_t)hl}};
+        char need_txt[20], have_txt[20];
+        ozni_str args[3] = {
+            text, {need_txt, ozni_u64_digits(need_txt, needed)}, {have_txt, ozni_u64_digits(have_txt, g.nunits)}};
         diag_node(s, OZNI_D_SCH_capacityShortage, node->file, nd(s, node->file, node->src), args, 3);
       }
       continue;
@@ -1326,12 +1305,10 @@ static void report_hold_capacity(sema *s, const plan_build *pb, const sched_hold
                       : 0;
       }
       if (holds[h].unit == u && active > (uint64_t)capacity.v.lo.num) {
-        char need_txt[16], have_txt[16];
-        size_t nl, hl;
-        put_count(need_txt, &nl, active);
-        put_count(have_txt, &hl, (uint32_t)capacity.v.lo.num);
-        ozni_str args[3] = {S(s, nd(s, su->kfile, su->knode)->text), {need_txt, (uint32_t)nl},
-                            {have_txt, (uint32_t)hl}};
+        char need_txt[20], have_txt[20];
+        ozni_str args[3] = {S(s, nd(s, su->kfile, su->knode)->text),
+                            {need_txt, ozni_u64_digits(need_txt, active)},
+                            {have_txt, ozni_u64_digits(have_txt, (uint32_t)capacity.v.lo.num)}};
         diag_node(s, OZNI_D_SCH_capacityShortage, holds[h].file, nd(s, holds[h].file, holds[h].plate), args, 3);
         break;
       }

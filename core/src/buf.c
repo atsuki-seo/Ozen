@@ -31,18 +31,22 @@ void ozni_buf_put(ozni_buf *b, const char *s, size_t n) {
 
 void ozni_buf_puts(ozni_buf *b, const char *s) { ozni_buf_put(b, s, strlen(s)); }
 
-void ozni_buf_putu(ozni_buf *b, uint64_t v) {
-  char rev[24];
-  size_t n = 0;
+uint32_t ozni_u64_digits(char out[20], uint64_t v) {
+  char rev[20];
+  uint32_t n = 0;
   do {
     rev[n++] = (char)('0' + v % 10);
     v /= 10;
   } while (v != 0);
-  char out[24];
-  for (size_t i = 0; i < n; i++) {
+  for (uint32_t i = 0; i < n; i++) {
     out[i] = rev[n - 1 - i];
   }
-  ozni_buf_put(b, out, n);
+  return n;
+}
+
+void ozni_buf_putu(ozni_buf *b, uint64_t v) {
+  char out[20];
+  ozni_buf_put(b, out, ozni_u64_digits(out, v));
 }
 
 void ozni_buf_quoted(ozni_buf *b, const char *s, size_t n) {

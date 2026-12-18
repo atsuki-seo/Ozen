@@ -374,19 +374,6 @@ static ozni_span requires_entry(const levels *l, ozni_index pkg) {
   return (ozni_span){root->file, 0, 0};
 }
 
-static uint32_t decimal(uint32_t v, char *num) {
-  char rev[12];
-  uint32_t len = 0;
-  do {
-    rev[len++] = (char)('0' + v % 10);
-    v /= 10;
-  } while (v != 0);
-  for (uint32_t k = 0; k < len; k++) {
-    num[k] = rev[len - 1 - k];
-  }
-  return len;
-}
-
 static void report_dependencies(levels *l) {
   ozni_project *pr = l->pr;
   ozni_index total = ozni_table_count(pr->c->diags), np = ozni_table_count(pr->packages);
@@ -409,9 +396,9 @@ static void report_dependencies(levels *l) {
     if (errors[p] == 0) {
       continue;
     }
-    char num[12];
+    char num[20];
     ozni_str args[2] = {text_of(pr->c, ((const ozni_package *)ozni_table_get(pr->packages, p))->name),
-                        {num, decimal(errors[p], num)}};
+                        {num, ozni_u64_digits(num, errors[p])}};
     if (!ozni_diag_add(pr->c, OZNI_D_PKG_dependencyErrors, requires_entry(l, p), 0, args, 2)) {
       pr->c->oom = true;
     }

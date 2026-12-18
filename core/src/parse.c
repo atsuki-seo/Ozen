@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "ast.h"
+#include "buf.h"
 #include "lang.h"
 #include "lex.h"
 #include "text.h"
@@ -60,18 +61,8 @@ static ozni_index node(parser *p, ozni_node_kind kind, uint32_t start) {
     return 0;
   }
   if (p->file < p->c->nuser && ++p->c->nodes_used > p->c->lim.nodes) {
-    char num[24];
-    size_t n = 0;
-    char rev[24];
-    uint64_t v = p->c->lim.nodes;
-    do {
-      rev[n++] = (char)('0' + v % 10);
-      v /= 10;
-    } while (v != 0);
-    for (size_t k = 0; k < n; k++) {
-      num[k] = rev[n - 1 - k];
-    }
-    ozni_str arg = {num, (uint32_t)n};
+    char num[20];
+    ozni_str arg = {num, ozni_u64_digits(num, p->c->lim.nodes)};
     if (!ozni_diag_add(p->c, OZNI_D_MAC_nodeLimit, (ozni_span){p->file, start, start}, 0, &arg, 1)) {
       p->oom = true;
     }
@@ -191,18 +182,8 @@ static bool enter(parser *p) {
   uint32_t limit = p->file < p->c->nuser ? p->c->lim.depth : ozni_default_limits().depth;
   if (++p->depth > limit) {
     if (!p->depth_reported) {
-      char num[24];
-      size_t n = 0;
-      char rev[24];
-      uint32_t v = limit;
-      do {
-        rev[n++] = (char)('0' + v % 10);
-        v /= 10;
-      } while (v != 0);
-      for (size_t k = 0; k < n; k++) {
-        num[k] = rev[n - 1 - k];
-      }
-      ozni_str arg = {num, (uint32_t)n};
+      char num[20];
+      ozni_str arg = {num, ozni_u64_digits(num, limit)};
       diag_at(p, OZNI_D_SYN_nestingTooDeep, cur(p)->start, cur(p)->end, &arg, 1);
       p->depth_reported = true;
     }

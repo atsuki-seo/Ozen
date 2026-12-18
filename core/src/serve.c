@@ -220,16 +220,8 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
       }
     }
     if (i > 0 && from_this > 0) {
-      char num[16];
-      size_t len = 0;
-      char rev[16];
-      for (uint32_t x = from_this; len == 0 || x != 0; x /= 10) {
-        rev[len++] = (char)('0' + x % 10);
-      }
-      for (size_t j = 0; j < len; j++) {
-        num[j] = rev[len - 1 - j];
-      }
-      ozni_str args[2] = {S(s, names[i]), {num, (uint32_t)len}};
+      char num[20];
+      ozni_str args[2] = {S(s, names[i]), {num, ozni_u64_digits(num, from_this)}};
       diag_node(s, OZNI_D_KIT_vesselSubstituted, s->eval.file, pn, args, 2);
     }
   }
@@ -240,25 +232,12 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
       ozni_buf_puts(&b, i == 0 ? "" : " or ");
       ozni_buf_put(&b, nm.p, nm.len);
     }
-    char need_txt[16], have_txt[16], rev[16];
-    size_t nl = 0, hl = 0, len = 0;
-    for (uint32_t x = need; len == 0 || x != 0; x /= 10) {
-      rev[len++] = (char)('0' + x % 10);
-    }
-    while (len > 0) {
-      need_txt[nl++] = rev[--len];
-    }
-    for (uint32_t x = have; len == 0 || x != 0; x /= 10) {
-      rev[len++] = (char)('0' + x % 10);
-    }
-    while (len > 0) {
-      have_txt[hl++] = rev[--len];
-    }
+    char need_txt[20], have_txt[20];
+    uint32_t nl = ozni_u64_digits(need_txt, need), hl = ozni_u64_digits(have_txt, have);
     if (b.failed) {
       s->c->oom = true;
     } else {
-      ozni_str args[3] = {{b.p != nullptr ? b.p : "", (uint32_t)b.len}, {need_txt, (uint32_t)nl},
-                          {have_txt, (uint32_t)hl}};
+      ozni_str args[3] = {{b.p != nullptr ? b.p : "", (uint32_t)b.len}, {need_txt, nl}, {have_txt, hl}};
       diag_node(s, OZNI_D_KIT_vesselShortage, s->eval.file, pn, args, 3);
     }
     ozni_buf_discard(&b);

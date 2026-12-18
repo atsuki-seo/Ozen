@@ -923,18 +923,8 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n, vessel_hint *vh, need_n
       counts[j] = total / k + (j < total % k ? 1 : 0);
     }
     if (s->eval.is_entry) {
-      char num[24];
-      size_t len = 0;
-      char rev[24];
-      uint32_t v = total;
-      do {
-        rev[len++] = (char)('0' + v % 10);
-        v /= 10;
-      } while (v != 0);
-      for (size_t i = 0; i < len; i++) {
-        num[i] = rev[len - 1 - i];
-      }
-      ozni_str args[2] = {S(s, n->text), {num, (uint32_t)len}};
+      char num[20];
+      ozni_str args[2] = {S(s, n->text), {num, ozni_u64_digits(num, total)}};
       diag_node(s, OZNI_D_ASM_evenChoice, s->eval.file, n, args, 2);
     }
   }

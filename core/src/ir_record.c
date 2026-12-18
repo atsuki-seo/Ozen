@@ -3,19 +3,9 @@
 #include "sema_int.h"
 
 ozni_index ozni_sema_step_ref(sema *s) {
-  char buf[24];
-  size_t n = 0;
-  char rev[24];
-  uint32_t v = s->eval.step_no;
-  do {
-    rev[n++] = (char)('0' + v % 10);
-    v /= 10;
-  } while (v != 0);
+  char buf[21];
   buf[0] = '%';
-  for (size_t k = 0; k < n; k++) {
-    buf[k + 1] = rev[n - 1 - k];
-  }
-  return ozni_sema_intern(s, buf, n + 1);
+  return ozni_sema_intern(s, buf, ozni_u64_digits(buf + 1, s->eval.step_no) + 1);
 }
 
 ozni_index ozni_sema_record_step(sema *s, ozni_index action, const value *args, uint32_t nargs, const ozni_index *names,
