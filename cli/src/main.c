@@ -248,6 +248,29 @@ static const struct flag_row {
 #include "flags.def"
 };
 
+enum : unsigned {
+#define OZEN_FORMAT(ID, NAME, BIT) ID = 1u << (BIT),
+#include "flags.def"
+};
+
+static const struct format_row {
+  const char *name;
+  unsigned bit;
+} format_rows[] = {
+#define OZEN_FORMAT(ID, NAME, BIT) {NAME, ID},
+#include "flags.def"
+};
+
+static const struct form_row {
+  const char *flag;
+  uint32_t commands;
+  unsigned formats;
+  const char *message;
+} form_rows[] = {
+#define OZEN_FORM(LONG, COMMANDS, FORMATS, MESSAGE) {LONG, COMMANDS, FORMATS, MESSAGE},
+#include "flags.def"
+};
+
 typedef enum renderer_arg : uint8_t {
 #define OZEN_RENDERER_ARG(ID, TEXT) ID,
 #include "flags.def"
@@ -344,18 +367,29 @@ static void put_commands(FILE *f, uint32_t commands) {
   }
 }
 
-static int unread_flag(uint32_t cmd) {
-  bool after = false;
-  for (size_t k = 0; k < sizeof flag_rows / sizeof flag_rows[0]; k++) {
-    const struct flag_row *row = &flag_rows[k];
-    after = after || (row->line != nullptr && strncmp(row->line, "render:", 7) == 0);
-    if (!after || row->slot == nullptr || *row->slot == nullptr || (row->commands & cmd) != 0) {
-      continue;
+static unsigned format_bit(const char *name) {
+  for (size_t k = 0; k < sizeof format_rows / sizeof format_rows[0]; k++) {
+    if (strcmp(name, format_rows[k].name) == 0) {
+      return format_rows[k].bit;
     }
+  }
+  return 0;
+}
+
+static int unread_flag(const struct flag_row *row, uint32_t cmd, const char *value, const char *format) {
+  if ((row->commands & cmd) == 0) {
     fprintf(stderr, "cli: %s applies to ", row->flag);
     put_commands(stderr, row->commands);
     fputs(" only\n", stderr);
-    return 2;
+    return -2;
+  }
+  unsigned bit = format_bit(row->slot == &opt.format ? value : format);
+  for (size_t k = 0; k < sizeof form_rows / sizeof form_rows[0]; k++) {
+    const struct form_row *form = &form_rows[k];
+    if (strcmp(form->flag, row->flag) == 0 && (form->commands & cmd) != 0 && bit != 0 && (form->formats & bit) == 0) {
+      fprintf(stderr, "cli: %s\n", form->message);
+      return -2;
+    }
   }
   return 0;
 }
@@ -480,51 +514,68 @@ static int take_emit(const char *list) {
   }
 }
 
-static int help_first(int argc, char **argv) {
-  bool help = false;
-  const char *unknown = nullptr;
+typedef struct scanned {
+  bool help;
+  const char *unknown;
+  const struct command_row *command;
+  const char *format;
+} scanned;
+
+static bool positional(const char *a) { return a[0] != '-' || strcmp(a, "-") == 0 || find_command(a, nullptr) != nullptr; }
+
+static scanned scan_args(int argc, char **argv) {
+  scanned s = {false, nullptr, nullptr, nullptr};
+  const char *words[2] = {nullptr, nullptr};
+  int nwords = 0;
   for (int i = 1; i < argc; i++) {
     const char *a = argv[i];
-    if (a[0] != '-' || strcmp(a, "-") == 0 || find_command(a, nullptr) != nullptr) {
+    if (positional(a)) {
+      if (nwords < 2) {
+        words[nwords++] = a;
+      }
       continue;
     }
     const struct flag_row *row = find_flag(a);
     if (row == nullptr) {
-      unknown = unknown != nullptr ? unknown : a;
+      s.unknown = s.unknown != nullptr ? s.unknown : a;
       continue;
     }
-    help = help || row->kind == FLAG_HELP;
+    s.help = s.help || row->kind == FLAG_HELP;
     if (row->value != nullptr && i + 1 < argc && find_flag(argv[i + 1]) == nullptr) {
+      s.format = row->slot == &opt.format && s.format == nullptr ? argv[i + 1] : s.format;
       i++;
     }
   }
-  if (!help) {
+  s.command = words[0] != nullptr ? find_command(words[0], words[1]) : nullptr;
+  s.format = s.format != nullptr ? s.format : format_rows[0].name;
+  return s;
+}
+
+static int help_first(const scanned *s) {
+  if (!s->help) {
     return -1;
   }
-  if (unknown != nullptr) {
-    fprintf(stderr, "cli: unknown option: %s\n", unknown);
+  if (s->unknown != nullptr) {
+    fprintf(stderr, "cli: unknown option: %s\n", s->unknown);
     return 2;
   }
   put_usage(stdout);
   return 0;
 }
 
-static int take_options(int argc, char **argv, heap *h, bool init) {
+static int take_options(int argc, char **argv, heap *h, const scanned *s) {
   bool seen[sizeof flag_rows / sizeof flag_rows[0]] = {false};
   int out = 1;
   for (int i = 1; i < argc; i++) {
     const char *a = argv[i];
-    if (a[0] != '-' || strcmp(a, "-") == 0 || find_command(a, nullptr) != nullptr) {
+    if (positional(a)) {
       argv[out++] = argv[i];
       continue;
     }
     const struct flag_row *row = find_flag(a);
-    if (row == nullptr || (row->kind == FLAG_NAME && !init)) {
+    if (row == nullptr) {
       fprintf(stderr, "cli: unknown option: %s\n", a);
       return -2;
-    }
-    if (init && row->kind != FLAG_NAME && row->kind != FLAG_HELP) {
-      return -1;
     }
     if (row->repeat == REPEAT_ONCE && seen[row - flag_rows]) {
       return refuse(row, "given twice");
@@ -542,6 +593,9 @@ static int take_options(int argc, char **argv, heap *h, bool init) {
       if ((row->kind == FLAG_LIST || row->kind == FLAG_EMIT) && list_refusal(row, v) != 0) {
         return -2;
       }
+    }
+    if (s->command != nullptr && unread_flag(row, s->command->bit, v, s->format) != 0) {
+      return -2;
     }
     unsigned long long n = 0;
     int rc = 0;
@@ -604,8 +658,7 @@ static int take_options(int argc, char **argv, heap *h, bool init) {
       return rc;
     }
   }
-  if (opt.format != nullptr && strcmp(opt.format, "text") != 0 && strcmp(opt.format, "json") != 0 &&
-      strcmp(opt.format, "sarif") != 0) {
+  if (opt.format != nullptr && format_bit(opt.format) == 0) {
     return -1;
   }
   if (opt.estimates != nullptr && strcmp(opt.estimates, "on") != 0 && strcmp(opt.estimates, "off") != 0) {
@@ -1854,31 +1907,27 @@ static int init(int n, char **args) {
 }
 
 int main(int argc, char **argv) {
-  int help = help_first(argc, argv);
+  scanned s = scan_args(argc, argv);
+  int help = help_first(&s);
   if (help >= 0) {
     return help;
   }
-  const struct command_row *command = argc >= 2 ? find_command(argv[1], argc >= 3 ? argv[2] : nullptr) : nullptr;
-  bool init_command = command != nullptr && command->bit == CMD_INIT;
   heap h = {0, 0};
   ozni_allocator a = {heap_alloc, heap_release, &h};
   limits = ozni_default_limits();
-  int n = take_options(argc, argv, &h, init_command);
+  int n = take_options(argc, argv, &h, &s);
   if (n == -2) {
     return 2;
-  }
-  if (init_command) {
-    return n < 2 ? usage() : init(n - 2, argv + 2);
   }
   if (n < 2) {
     return usage();
   }
-  command = find_command(argv[1], n >= 3 ? argv[2] : nullptr);
-  if (unread_flag(command != nullptr ? command->bit : 0) != 0) {
-    return 2;
-  }
+  const struct command_row *command = find_command(argv[1], n >= 3 ? argv[2] : nullptr);
   if (command == nullptr) {
     return usage();
+  }
+  if (command->bit == CMD_INIT) {
+    return init(n - 2, argv + 2);
   }
   int skip = strchr(command->name, ' ') != nullptr ? 3 : 2;
   int nargs = n - skip;

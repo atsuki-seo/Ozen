@@ -159,8 +159,13 @@ followed by its output, which a row of `G-DOCS-EXAMPLES` runs, and no diagnostic
 `reference/*.md` to reach a tracked file, and its anchor a heading of that file.
 
 The command's flags, its commands and the arguments `render` passes to the renderer are the
-rows of one registry, `cli/src/flags.def`, which `scripts/cli_flags.py` reads for every script;
-the comparison tools take from it the flags that take a value. `scripts/check-cli-flags.py`
+rows of one registry, `cli/src/flags.def`, which `scripts/cli_flags.py` reads for every script.
+A flag's row lists the commands that read it, and a row `OZEN_FORM` the formats in which a
+command reads it (`check` reads `--emit` with JSON only); the command refuses a flag outside
+them before anything runs. The comparison tools take from the registry the flags that take a
+value, and give each run only the flags its command reads in its format
+(`cli_flags.kept_argv`), so a context's flag does not reach a path that would refuse it.
+`scripts/check-cli-flags.py`
 wants, for every flag, a line of `tests/cli/flag-cases.tsv` for each of four aspects: `twice`
 (the flag given twice), `empty` (a value that names nothing), `unknown` (a value that names
 nothing known) and `unread` (a command that does not read the flag). A line is a case,
@@ -172,7 +177,9 @@ passed flags of `scripts/run-golden.sh` to name registry flags only, a line of t
 every command row and the reverse, and every renderer argument a key of `renderers/cli.mjs`;
 it prints how many `n/a` lines give each reason. `tests/cli/flag-matrix.sh`, a case of
 `G-CLI-TESTS`, runs each case in a project of its own, a package with one recipe, and wants
-its exit status and a first line of its output that matches `MESSAGE`, a regular expression.
+its exit status and a first line of its output that matches `MESSAGE`, a regular expression;
+then it gives each flag to every command its row does not list and wants the refusal
+`cli: FLAG applies to …` with exit 2 and the folder unchanged.
 
 A change that must not change any output, such as a move between files, is checked with
 `scripts/compare-outputs.py`: `scripts/build-plain.sh REV DIR` builds the command of a
