@@ -4,16 +4,3 @@
 # saying why the test passes at its own commit. `check-red-first.sh --lint` (G-REPO-EXCEPTIONS) refuses another form
 # and fails on a stale line: one whose commit adds no expectation, or is an ancestor of the newest v* tag that is an
 # ancestor of HEAD, so the commit after a release tag removes the lines the tag made stale.
-833aafaf60be5a0fedd6bf599559203b593d7dff cannot fail first because the goldens pin the printed lines of debug fields and debug annotations, which the new columns of the tables must leave as they are
-f1fc5314583b4a683be317368a1204b4cf083ff4 cannot fail first because these goldens pin outputs that the one check of keys written twice must leave unchanged
-00652f97f62f4f6a7819f87af863955672f9b74c cannot fail first because an annotation or options block already left a stop unrelaxed at the range start, and this golden pins that the category rows keep it so
-283d546b5fa5a50a4f3423c738709fedc27d84e4 cannot fail first because it moves a case of levels/stops-fixed, whose fix came before, into the folder of removed syntax
-c1b893e7213955283eabc22872e5bca857edd295 cannot fail first because no declaration that no recipe uses, warns or holds a recipe error gave SAF008 before, and the golden pins that SAF008 leaves them so
-92b0bdb6d3650c404f14145febcf6feff7203a9c cannot fail first because an error in a known field other than diners never gave SAF008, and the golden pins that the diners stay known
-1f686e32df7479db81bfb26cbdac79d87441f669 cannot fail first because no dependency gave a line before PKG015, and the golden pins that warnings alone still give none
-e76a21ec60d19c83c6c356a5f2cec839789482ba cannot fail first because a dependency's syntax error stops the checks before PKG015 is counted, and P1-2 already kept it fixed
-b73de65cf6d6a9825df9701b4e0a240b26bd4782 cannot fail first because a bundle file has no root package, so P2-1's marks already showed SAF008 for its dependency's module
-fdfcd73c0a4b36b930577d1aeae30f064ad6585f cannot fail first because a food that writes leaves: allergen already got each allergen mark once, and the golden pins that the dirt from the trait adds no second
-8e6c4611c00edb37ea5c546f966cce7a9ad8e937 cannot fail first because a food bought and bound before choose never carried a range, and the golden pins that the make's range does not reach it
-1739414c189a6f35081a20a4f1077c73d2273324 cannot fail first because a food divided by a number or by an amount and arithmetic on quantities never gave an error, and the golden pins that TYP043 leaves them
-db39f583ed2282fccd744f19e6c2f1dfc1bd4f66 cannot fail first because a dependency's own annotations already decided which of its errors were hidden, and the golden pins that the PKG015 count follows them
