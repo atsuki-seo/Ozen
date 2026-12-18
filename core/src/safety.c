@@ -20,7 +20,8 @@ static const ozni_node *node(const ozni_project *pr, ozni_index file, ozni_index
 }
 
 static bool material_kind(ozni_node_kind k) {
-  return k == OZNI_N_Ingredient || k == OZNI_N_Trait || k == OZNI_N_Kind || k == OZNI_N_Dirt || k == OZNI_N_Rule;
+  return k == OZNI_N_Ingredient || k == OZNI_N_Alias || k == OZNI_N_Trait || k == OZNI_N_Kind || k == OZNI_N_Dirt ||
+         k == OZNI_N_Rule;
 }
 
 static bool holds(ozni_span outer, ozni_span inner) {

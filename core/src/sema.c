@@ -5819,10 +5819,15 @@ static void broken_walk(sema *s, ozni_index file, ozni_index decl, ozni_safety_c
   const ozni_node *n = nd(s, file, decl);
   for (ozni_index c = depth <= OZNI_LV_typeDepth ? n->first : 0; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *cn = nd(s, file, c);
-    ozni_index tf, tn;
-    if (cn->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, file, cn->text, &tf, &tn) &&
-        (nd(s, tf, tn)->kind == OZNI_N_Trait || nd(s, tf, tn)->kind == OZNI_N_Kind)) {
-      broken_walk(s, tf, tn, best, found, depth + 1);
+    bool members = n->kind == OZNI_N_Alias && cn->kind == OZNI_N_UnionType;
+    for (ozni_index m = members ? cn->first : c; m != 0; m = members ? nd(s, file, m)->next : 0) {
+      const ozni_node *mn = nd(s, file, m);
+      ozni_index tf, tn;
+      if (mn->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, file, mn->text, &tf, &tn) &&
+          (nd(s, tf, tn)->kind == OZNI_N_Trait || nd(s, tf, tn)->kind == OZNI_N_Kind ||
+           nd(s, tf, tn)->kind == OZNI_N_Alias)) {
+        broken_walk(s, tf, tn, best, found, depth + 1);
+      }
     }
   }
   ozni_index leaves = n->kind == OZNI_N_Ingredient ? field_first(s, file, decl, "leaves") : 0;
@@ -5856,6 +5861,12 @@ static void report_unknown(sema *s, ozni_index what, ozni_index file, const ozni
 static void food_unknown(sema *s, const food *f, ozni_index what, const ozni_node *at, ozni_span written) {
   ozni_safety_cause cause, other;
   bool found = f->file == NONE ? ozni_safety_cause_in(s->pr, written, &cause) : decl_cause(s, f->file, f->node, &cause);
+  ozni_index af, an;
+  if (ozni_sema_find_from(s, s->file, what, &af, &an) && nd(s, af, an)->kind == OZNI_N_Alias &&
+      decl_cause(s, af, an, &other) && (!found || ozni_safety_before(s->pr, &other, &cause))) {
+    cause = other;
+    found = true;
+  }
   for (uint32_t k = 0; k < f->ncands; k++) {
     if (f->cands[k].file != NONE && decl_cause(s, f->cands[k].file, f->cands[k].node, &other) &&
         (!found || ozni_safety_before(s->pr, &other, &cause))) {
