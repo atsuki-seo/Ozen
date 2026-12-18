@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cli_flags  # noqa: E402
 import rulelib  # noqa: E402
 
 OZ = "build/core-gcc-release/ozen"
@@ -356,12 +357,11 @@ def estimates_docs(r):
                         if not re.search(r"\b%s\b" % p, text)])
 
 
-def flag_rows(path="cli/src/flags.def"):
+def flag_rows(path=cli_flags.PATH):
     """The (flag, value) of each row of the flag registry that the usage lists among the options, value None when the
     row takes none."""
-    return [(m.group(1), m.group(2)) for m in
-            re.finditer(r'^OZEN_FLAG\("(--[a-z-]+)", (?:nullptr|"[^"]*"), (?:nullptr|"([^"]*)"), .*, USAGE_LISTED, '
-                        r'(?:nullptr|"[^"]*")\)$', rulelib.read(path, ""), re.M)]
+    return [(f["flag"], f["value"]) for f in cli_flags.parse(rulelib.read(path, "")).flags
+            if f["hidden"] == "USAGE_LISTED"]
 
 
 def annotation_targets(path="core/src/annotations.def"):

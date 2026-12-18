@@ -6,6 +6,10 @@ import os
 import re
 import sys
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cli_flags  # noqa: E402
+
 BINDING_MASKS = ["bindings/wasm/node-run.mjs", "bindings/wasm/worker.js", "bindings/linux/main.swift",
                  "bindings/android/test/JvmTest.java"]
 BINDING_RUNS = ["bindings/wasm/worker-test.sh", "bindings/linux/swift-test.sh", "bindings/android/jvm-test.sh",
@@ -43,15 +47,6 @@ def md_table(text, after):
 
 def emit_rows(root):
     return [(n, int(b)) for n, b in re.findall(r'^OZNI_EMIT\((\w+), *(\d+),', read(root, "core/src/emit.def"), re.M)]
-
-
-def flag_rows(flags):
-    rows = []
-    for cells in re.finditer(r'^OZEN_FLAG\("([^"]+)", (nullptr|"[^"]*"), (?:nullptr|"[^"]*"), \w+, (nullptr|"[^"]*"), '
-                             r'(nullptr|&opt\.\w+),', flags, re.M):
-        g = [None if c == "nullptr" else c.strip('"') for c in cells.groups()]
-        rows.append({"flag": g[0], "short": g[1], "field": g[2], "slot": g[3] and g[3][len("&opt."):]})
-    return rows
 
 
 def options_table(ref):
@@ -106,8 +101,8 @@ def main():
     table = options_table(ref)
     named = [f for fs, _, _ in table for f in fs]
     main_c = read(root, "cli/src/main.c")
-    registry = read(root, "cli/src/flags.def")
-    rows = [r for r in flag_rows(registry) if r["field"]]
+    registry = cli_flags.parse(read(root, cli_flags.PATH)).flags
+    rows = [r for r in registry if r["field"]]
     for f in fields:
         if f not in named:
             differ("options fields", f"{f} of type Options has no row in the Options table of reference/language.md")
@@ -142,7 +137,7 @@ def main():
     counts["conditions"] = len(conditions)
     m = re.search(r"static bool condition_flags\(void\) \{(.*?)\n\}", main_c, re.S)
     slots = re.findall(r"opt\.(\w+) != nullptr", m.group(1)) if m else []
-    by_slot = {r["slot"]: r["field"] for r in flag_rows(registry) if r["slot"]}
+    by_slot = {r["slot"]: r["field"] for r in registry if r["slot"]}
     flagged = [by_slot.get(s, f"opt.{s}") for s in slots]
     if sorted(conditions) != sorted(flagged):
         differ("conditions", f"core/src/sema.c has {', '.join(conditions)}; condition_flags of cli/src/main.c has "
