@@ -1,0 +1,12 @@
+ingredient Katsuobushi : Seasoning { axes: form, surface, temp; initial: { temp: room } }
+recipe stockBase @allow(unended) {
+  ingredients {
+    kombu: Wakame 10 g
+  }
+}
+recipe porkBase @allow(undefined) {
+  ingredients {
+    pork: Porc 10 g
+  }
+  discard(pork)
+}

@@ -1,0 +1,10 @@
+error SAF008 safetyUnknown deps/dashi/stock.ozen:9:5-9:20 args=["Porc", "NAM001"]: safety unknown
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: critical path
+result error errors=2 warnings=0 infos=1
+exit 1
+error SAF008 safetyUnknown deps/dashi/stock.ozen:9:5-9:20 args=["Porc", "NAM001"]: safety unknown
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: critical path
+result error errors=2 warnings=0 infos=1
+exit 1
