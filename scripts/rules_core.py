@@ -570,6 +570,22 @@ def bundle_stable(r):
 SPEED_FACTOR, SPEED_SLACK, SPEED_RUNS = 1.5, 0.01, 5
 SPEED_COMMANDS = (("build of samples/T1", "samples/T1", ["build"]),
                   ("check of output-contains", ".", ["check", "tests/golden/menus/output-contains.ozen"]))
+# One simmer of more than 64 items is MAC005, and 160 chains in pots of 40 run out of the scheduler's fuel, so 80
+# chains in two pots is the largest recipe of this shape whose check succeeds.
+SPEED_CHAINS, SPEED_POT = 80, 40
+
+
+def chains_recipe(n=SPEED_CHAINS, pot=SPEED_POT):
+    """A recipe of n chains of a peeled and sliced onion, simmered in pots of pot, the pots simmered together."""
+    out = ["recipe big(servings: 4) {", "  ingredients {"]
+    out += ["    onion%d: Onion 0.5 pcs per serving" % i for i in range(n)]
+    out.append("  }")
+    out += ["  let s%d = onion%d |> peel |> cut(slice, 3 mm)" % (i, i) for i in range(n)]
+    pots = [range(k, min(k + pot, n)) for k in range(0, n, pot)]
+    out += ["  let g%d = simmer([%s], 20 min)" % (j, ", ".join("s%d" % i for i in p)) for j, p in enumerate(pots)]
+    out.append("  let all = simmer([%s], 5 min)" % ", ".join("g%d" % j for j in range(len(pots))))
+    out.append("}")
+    return "\n".join(out) + "\n"
 
 
 def previous_tag():
@@ -614,11 +630,16 @@ def speed(r):
                 r.want("build-plain.sh %s" % rev, False, "exit %d: %s" % (st, log.strip()[-200:]))
                 return
             sides[name] = (os.path.join(out, "ozen"), tree)
-        for label, cwd, args in SPEED_COMMANDS:
+        chains = os.path.join(w, "chains-%d.ozen" % SPEED_CHAINS)
+        with open(chains, "w", encoding="utf-8") as fh:
+            fh.write(chains_recipe())
+        commands = [(label, cwd, args, False) for label, cwd, args in SPEED_COMMANDS]
+        commands.append(("check of the recipe of %d chains" % SPEED_CHAINS, ".", ["check", chains], True))
+        for label, cwd, args, exit0 in commands:
             t_tag, s_tag = best_time(sides[tag][0], os.path.join(sides[tag][1], cwd), args)
             t_head, s_head = best_time(sides["HEAD"][0], os.path.join(sides["HEAD"][1], cwd), args)
             limit = SPEED_FACTOR * t_tag + SPEED_SLACK
-            r.want(label, t_head <= limit and s_head == s_tag,
+            r.want(label, t_head <= limit and s_head == s_tag and (not exit0 or s_head == {0}),
                    "HEAD %.3f s, %s %.3f s, at most %.3f s; exit %s and %s"
                    % (t_head, tag, t_tag, limit, "/".join(map(str, sorted(s_head))), "/".join(map(str, sorted(s_tag)))))
     finally:
