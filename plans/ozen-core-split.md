@@ -709,6 +709,30 @@ one job are gone, so plans E and F change one place where they would have change
   0 0`; `G-CORE-LAYERS` `layers: 93 files, 4562 edges, 0 findings, 0 malformed`; `G-CORE-UNKNOWNS` `unknowns: 14
   sites, 13 excused, 0 unexcused, 0 stale`; `G-CS-ORDER` `order: 30 calls, 20 late` (P3-4's). The sizes: `run.c` 196
   lines, `entry.c` 269, `sema.c` 136, `sema_int.h` 1,076.
+- **Found by P3-4.** The checks that followed the schedule in `eval_entry` (`ozni_sema_wrap_entry`,
+  `ozni_sema_no_plating`, `ozni_sema_level_assumptions`, `ozni_sema_finish_entry`) narrate and report diagnostics
+  only. They make no estimate request, add no unstated time, tick no step and do not set `limit_hit`, and the second
+  `settle_estimates` found nothing to settle. A harness build of P3-4's parent (`9f97a77c`) checked this with `abort()`
+  in two places. The first was where any of the steps used, the count of requests, the count of unstated times or
+  `limit_hit` changed between the first of those checks and the end of `ozni_sema_finish_entry`. The second was where
+  a request or an unstated time was still waiting at the second `settle_estimates`. Run through the comparison over
+  `tests/golden`, `samples` and `renderers/test/inputs`, it gave 0 aborts (`compare: 2922 contexts, 87271 runs, 0
+  differ, …`). A control with the first mark taken before the schedule aborts on `tests/golden/limits/steps-exact`
+  (exit 134). The schedule reads the diagnostics only from the count it starts at (`ozni_sema_schedule_entry`'s and
+  `schedule_unknown`'s `from`), so a check's diagnostic moved before it is neither cut nor lowered, just as it was not
+  after it. The heading `recipe NAME` is written just before the requirements. The outputs and the schedule share one
+  test of the entry, the local `shown`. After P3-4: `G-CS-ORDER` `order: 29 calls, 1 late` (`ozni_limit_steps`,
+  §4.9); `G-CS-SAME` `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `run.c` 194
+  lines.
+- **Found by P3-4's breaks (§5.3, S1 order).** A diagnostic reported between the two runs of `schedule_unknown`
+  (`ozni_sema_diag(s, OZNI_D_ASM_unlimitedEquipment, …)` after the first truncation) makes `G-CS-SAME` fail: 2,906
+  `differ:` lines, the first `tests/golden/actiondef/joins-timed.ozen | check.estimates-off`. Two diagnostics at one
+  position and code reported in the other order do not, when their arguments differ. Reversing the loop of
+  `ozni_sema_check_soil`, which reaches `tests/golden/safety/soil-served.ozen` (two `SAF007 soilServed` at each of
+  four positions), gives `0 differ`, because the render sorts by the arguments too (§3, "Diagnostics'
+  order") and no output shows the order of creation. So the break of S1's order row needs two diagnostics that are
+  equal in file, start, code and arguments (they differ in the end or the trail), or the row says that the
+  comparison shows the order only through the sort's key.
 - **Red-first**: `scripts/check-red-first.sh` (`G-REPO-RED-FIRST`) reads the expected files a commit adds
   (`:17`–`:35`: goldens' `.out`, samples' `expect.yaml`, the renderer's tests, `tests/cli/*.sh`, `tests/props/*.py`
   and new lines of `tests/cli/flag-cases.tsv`), not the cases added to a `scripts/test-*.sh`; a line of
@@ -1039,6 +1063,21 @@ times of the IR's nodes and variants into `irb.graph` and `irb.time_slots` (`pla
 `asks.unstated_times` (`ozni_sema_unknown_times`). Each layer writes its own part (`settled`, `sched`, `outputs`)
 and, through `ozni_sema_site_enter` and `ozni_sema_site_leave`, the check's place; no other write of a part of the
 check is in `estimate_stage.c`, `plan.c` or `run.c`.
+
+P3-4 changed no output and leaves one call of `eval_entry` out of the layers' order: `ozni_limit_steps`
+(`limits.c`, the check), which reports `MAC001` at the entry's name when the steps used pass the limit, comes after
+`ozni_sema_schedule_entry`, because the schedule's own work counts in those steps (`sched.c`'s `*steps_used +=
+work`). Called before the schedule, it misses that work: `tests/golden/limits/steps-unknown-time` (`check --entry
+dinner --kitchen home --options today --estimates off --max-steps 100`) loses its `error MAC001 fuelExhausted
+steps-unknown-time.ozen:12:6-12:12 args=["100"]` and exits 0 instead of 1. Called at the end of
+`ozni_sema_schedule_entry` instead (the schedule calling a check, a call to its left; `plan.c` includes `limit.h`),
+the outputs are the same (a scratch build of P3-4's last commit: `compare: 2922 contexts, 87271 runs, 0 differ, 0
+allowed, 0 stale, 0.0% allowed`), and `eval_entry` would then have no call out of order. That is a change of `plan.c`,
+outside P3-4's file, so it is left for plan E (decided at P3-4, 2026-12-19: D13 lets a call stay when §4.9 names it with its input). Every other call moved, one commit each, each at
+`G-CS-SAME` `0 differ`: the heading to the outputs' stage; `ozni_sema_wrap_entry`, `ozni_sema_no_plating` and
+`ozni_sema_level_assumptions` before the estimates; `ozni_sema_finish_entry` before the estimates, with the second
+`settle_estimates` removed; the schedule before the outputs. `G-CS-ORDER` gives `order: 29 calls, 1 late`, so the
+layer check gains no rule for the driver's order (D13).
 
 ### 4.10 Where the code goes
 
