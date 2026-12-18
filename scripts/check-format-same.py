@@ -3,6 +3,7 @@
 
 import argparse
 import concurrent.futures
+import itertools
 import json
 import os
 import re
@@ -15,12 +16,15 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cli_flags  # noqa: E402
 
-VALUED = cli_flags.valued(cli_flags.read())
+REGISTRY = cli_flags.read()
+VALUED = cli_flags.valued(REGISTRY)
 CHOOSING = {"--entry", "--kitchen", "-k", "--options", "--record", "--allow", "--deny", "--warn", "-s",
             "--servings", "-c", "--cooks", "-t", "--serve-at", "--cleanup", "--prefer", "--strict", "--estimates"}
 # An allocation count differs between the formats, so a failing allocation is not compared.
 DROPPED = {"--format", "-o", "--output", "--fail-alloc-at"}
 HEAD = re.compile(r"^(?:error|warning|info) (\S+) \S+ (\S+:\d+:\d+-\d+:\d+)")
+ENTRY = re.compile(r"entry \S+ (\S+)\n")
+NODE_STAND_IN = "#!/bin/sh\ncat > /dev/null\necho 'node started'\n"
 
 
 def entries(top):
@@ -135,9 +139,9 @@ def from_sarif(text):
     return sorted(found, key=repr)
 
 
-def run(ozen, rundir, argv, timeout, both=False):
+def run(ozen, rundir, argv, timeout, both=False, env=None):
     try:
-        proc = subprocess.run([ozen, *argv], cwd=rundir, capture_output=True, timeout=timeout)
+        proc = subprocess.run([ozen, *argv], cwd=rundir, capture_output=True, timeout=timeout, env=env)
     except subprocess.TimeoutExpired:
         return None, None
     out = proc.stdout.decode("utf-8", "replace")
@@ -156,7 +160,41 @@ def first_difference(name, want, got):
     return f"{name} repeats a diagnostic a different number of times"
 
 
-def compare(job, ozen, timeout):
+def read_by(command, argv):
+    flags, targets, k = [], [], 1
+    while k < len(argv):
+        valued = argv[k] in VALUED and k + 1 < len(argv)
+        row = REGISTRY.find(argv[k])
+        if row is None or command in row["commands"]:
+            (flags if argv[k].startswith("-") else targets).extend(argv[k:k + 2] if valued else [argv[k]])
+        k += 2 if valued else 1
+    return flags, targets
+
+
+def render_lane(label, ozen, rundir, argv, timeout, env):
+    flags, targets = read_by("render", argv)
+    want_argv, want = ["check", *flags, *targets], None
+    if "--entry" not in flags:
+        want_argv = ["debug", "entry", *[w for part in read_by("debug entry", argv) for w in part]]
+        want = run(ozen, rundir, want_argv, timeout)
+        m = ENTRY.fullmatch(want[1]) if want[0] == 0 else None
+        if m:
+            want_argv, want = ["check", *flags, "--entry", m.group(1), *targets], None
+    want = want or run(ozen, rundir, want_argv, timeout)
+    got = run(ozen, rundir, ["render", *flags, *targets], timeout, env=env)
+    if want[0] is None or got[0] is None:
+        return f"{label}: timed out"
+    if want[0] == 0:
+        want = (0, "node started\n")
+    if got == want:
+        return None
+    pairs = itertools.zip_longest(want[1].splitlines(), got[1].splitlines(), fillvalue="")
+    n, w, g = next(((n, w, g) for n, (w, g) in enumerate(pairs, 1) if w != g), (0, "", ""))
+    where = f"line {n}: {g!r} for {w!r}" if n else f"exit {got[0]} for {want[0]}"
+    return f"{label}: render differs from {' '.join(want_argv)}: {where}"
+
+
+def compare(job, ozen, timeout, env):
     kind, label, rundir, argv = job
     if kind == "bundle":
         status, checked = run(ozen, rundir, ["check", "--entry", argv], timeout, both=True)
@@ -170,7 +208,7 @@ def compare(job, ozen, timeout):
         if status != 0 and from_text(checked) != from_text(bundled):
             return f"{label}: {first_difference('bundle', from_text(checked), from_text(bundled))}"
         return None
-    _, text = run(ozen, rundir, [*argv, "--format", "text"], timeout, both=True)
+    status, text = run(ozen, rundir, [*argv, "--format", "text"], timeout, both=True)
     _, as_json = run(ozen, rundir, [*argv, "--format", "json"], timeout)
     _, as_sarif = run(ozen, rundir, [*argv, "--format", "sarif"], timeout)
     if text is None or as_json is None or as_sarif is None:
@@ -183,7 +221,7 @@ def compare(job, ozen, timeout):
             return f"{label}: the {name} output is not read"
         if got != want:
             return f"{label}: {first_difference(name, want, got)}"
-    return None
+    return render_lane(label, ozen, rundir, argv, timeout, env) if status != 0 else None
 
 
 def main():
@@ -204,8 +242,15 @@ def main():
             found = golden_input(entry)
             if found:
                 jobs.append(("check", *found))
-    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
-        problems = [p for p in pool.map(lambda j: compare(j, ozen, a.timeout), jobs) if p]
+    with tempfile.TemporaryDirectory() as tmp:
+        node, renderer = os.path.join(tmp, "node"), os.path.join(tmp, "renderer.mjs")
+        with open(node, "w", encoding="utf-8") as f:
+            f.write(NODE_STAND_IN)
+        os.chmod(node, 0o755)
+        open(renderer, "w").close()
+        env = {**os.environ, "OZEN_NODE": node, "OZEN_RENDERER": renderer}
+        with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
+            problems = [p for p in pool.map(lambda j: compare(j, ozen, a.timeout, env), jobs) if p]
     for p in problems:
         print(p)
     print(f"formats: {len(jobs)} inputs, {len(problems)} differ")
