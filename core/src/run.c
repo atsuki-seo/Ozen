@@ -21,7 +21,7 @@ static void write_schedule(sema *s, const sched_out *o, ozni_index name) {
       ozni_buf_json(s->out, nm.p, nm.len);
       ozni_buf_puts(s->out, ",\"schedule\":");
     }
-    ozni_sema_schedule_json(s, o);
+    ozni_sema_schedule_json(s, o, s->out);
     if (s->c->set.api) {
       ozni_buf_puts(s->out, "}");
     }
@@ -119,13 +119,13 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   }
   settle_estimates(s);
   if (s->requires && s->out != nullptr) {
-    ozni_sema_put_requirements(s);
+    ozni_sema_put_requirements(s, s->out);
   }
   if (s->ir_print && s->out != nullptr && (s->c->set.entry == nullptr || s->is_entry)) {
-    ozni_sema_ir_dump(s, n->text);
+    ozni_sema_ir_dump(s, n->text, s->out);
   }
   if (s->record_print && s->entry_is_recipe && s->out != nullptr && (s->c->set.entry == nullptr || s->is_entry)) {
-    ozni_sema_record_dump(s, m, n);
+    ozni_sema_record_dump(s, m, n, s->out);
   }
   if (s->c->record_json != nullptr && s->entry_is_recipe && (s->c->set.entry == nullptr || s->is_entry)) {
     ozni_sema_record_json(s, m, n);

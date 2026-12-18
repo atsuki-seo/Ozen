@@ -6,8 +6,7 @@
 #include "sema_int.h"
 #include "text.h"
 
-void ozni_sema_put_requirements(sema *s) {
-  ozni_buf *b = s->out;
+void ozni_sema_put_requirements(sema *s, ozni_buf *b) {
   uint32_t n = ozni_table_count(s->reqs);
   ozni_index order[64];
   for (uint32_t k = 0; k < n && k < 64; k++) {
@@ -385,8 +384,7 @@ static void put_ir_text(sema *s, ozni_buf *b, ozni_index k, ozni_str text, ozni_
   ozni_buf_put(b, text.p + from, text.len - from);
 }
 
-void ozni_sema_ir_dump(sema *s, ozni_index name) {
-  ozni_buf *b = s->out;
+void ozni_sema_ir_dump(sema *s, ozni_index name, ozni_buf *b) {
   static const char *const words[] = {"in", "buy", "op", "choose", "plate", "wave"};
   ozni_str nm = S(s, name);
   ozni_buf_puts(b, "ir ");

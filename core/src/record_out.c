@@ -125,8 +125,7 @@ static void coverage_text(sema *s, ozni_index file, ozni_index recnode, ozni_buf
 
 static const char *const slot_names[] = {"servings", "ingredient", "amount", "step", "argument", "duration"};
 
-void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n) {
-  ozni_buf *b = s->out;
+void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n, ozni_buf *b) {
   ozni_str name = S(s, n->text);
   ozni_buf_puts(b, "record ");
   ozni_buf_put(b, name.p, name.len);

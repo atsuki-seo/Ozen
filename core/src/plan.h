@@ -64,7 +64,7 @@ bool ozni_sema_use_wait(const sema *s, const sched_out *o, const use_limit *lim,
                         ozni_rat *wait);
 bool ozni_sema_schedule_entry(sema *s, sched_out *o);
 void ozni_sema_unknown_times(sema *s);
-void ozni_sema_schedule_json(sema *s, const sched_out *o);
+void ozni_sema_schedule_json(sema *s, const sched_out *o, ozni_buf *b);
 void ozni_sema_schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf *b);
 void ozni_sema_steps_json(sema *s, const sched_out *o, ozni_index name);
 

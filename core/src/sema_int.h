@@ -898,13 +898,13 @@ void ozni_sema_check_duplicates(sema *s, bool std);
 void ozni_sema_check_value_args(sema *s, ozni_index file, ozni_index decl);
 
 /* ir_out.c */
-void ozni_sema_put_requirements(sema *s);
+void ozni_sema_put_requirements(sema *s, ozni_buf *b);
 void ozni_sema_ir_json(sema *s, ozni_index name);
-void ozni_sema_ir_dump(sema *s, ozni_index name);
+void ozni_sema_ir_dump(sema *s, ozni_index name, ozni_buf *b);
 void ozni_sema_put_json_rat(ozni_buf *b, ozni_rat r);
 
 /* record_out.c */
-void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n);
+void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n, ozni_buf *b);
 void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n);
 
 static inline const ozni_node *nd(const sema *s, ozni_index file, ozni_index i) {

@@ -31,8 +31,7 @@ static void put_json_str(ozni_buf *b, ozni_str v) {
   ozni_buf_puts(b, "\"");
 }
 
-void ozni_sema_schedule_json(sema *s, const sched_out *o) {
-  ozni_buf *b = s->out;
+void ozni_sema_schedule_json(sema *s, const sched_out *o, ozni_buf *b) {
   const ozni_sched *p = &o->plan;
   static const char *const categories[] = {"other", "tool", "place", "vessel"};
   ozni_buf_puts(b, "{\"schemaVersion\":1,\"cooks\":");
