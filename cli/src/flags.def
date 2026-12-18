@@ -5,8 +5,14 @@
 #ifndef OZEN_COMMAND_SET
 #define OZEN_COMMAND_SET(ID, COMMANDS)
 #endif
+#ifndef OZEN_FORMAT
+#define OZEN_FORMAT(ID, NAME, BIT)
+#endif
 #ifndef OZEN_FLAG
 #define OZEN_FLAG(LONG, SHORT, VALUE, KIND, FIELD, SLOT, REPEAT, COMMANDS, HIDDEN, LINE)
+#endif
+#ifndef OZEN_FORM
+#define OZEN_FORM(LONG, COMMANDS, FORMATS, MESSAGE)
 #endif
 #ifndef OZEN_RENDERER_ARG
 #define OZEN_RENDERER_ARG(ID, TEXT)
@@ -38,26 +44,29 @@ OZEN_COMMAND_SET(CMD_PROJECT_DEBUG, CMD_DEBUG_DEFINITIONS | CMD_DEBUG_MODULES | 
 OZEN_COMMAND_SET(CMD_RUNS, CMD_CHECK | CMD_BUILD | CMD_RENDER | CMD_CHECKING_DEBUG)
 OZEN_COMMAND_SET(CMD_CORE, CMD_RUNS | CMD_BUNDLE | CMD_UNBUNDLE | CMD_DEBUG_AST | CMD_PROJECT_DEBUG | CMD_DEBUG_EMBEDDED_STD | CMD_DEBUG_EMBEDDED_ESTIMATES | CMD_DEBUG_ANNOTATIONS | CMD_DEBUG_FIELDS | CMD_DEBUG_STD_CHECK)
 OZEN_COMMAND_SET(CMD_EVERY, CMD_CORE | CMD_INIT | CMD_DEBUG_OPTIONS | CMD_VERSION)
+OZEN_FORMAT(FORMAT_TEXT, "text", 0)
+OZEN_FORMAT(FORMAT_JSON, "json", 1)
+OZEN_FORMAT(FORMAT_SARIF, "sarif", 2)
 OZEN_FLAG("--help", "-h", nullptr, FLAG_HELP, nullptr, nullptr, REPEAT_ONCE, CMD_EVERY, USAGE_IN_COMMAND, nullptr)
 OZEN_FLAG("--name", nullptr, "NAME", FLAG_NAME, nullptr, nullptr, REPEAT_ONCE, CMD_INIT, USAGE_IN_COMMAND, nullptr)
 OZEN_FLAG("--no-spans", nullptr, nullptr, FLAG_NO_SPANS, nullptr, nullptr, REPEAT_ONCE, CMD_DEBUG_AST, USAGE_IN_COMMAND, nullptr)
 OZEN_FLAG("--rules", nullptr, nullptr, FLAG_RULES, nullptr, nullptr, REPEAT_ONCE, CMD_DEBUG_AST, USAGE_IN_COMMAND, nullptr)
-OZEN_FLAG("--kitchen", "-k", "NAME|FILE", FLAG_VALUE, nullptr, &opt.kitchen, REPEAT_ONCE, CMD_RUNS, USAGE_LISTED, "options: ")
-OZEN_FLAG("--options", nullptr, "NAME|FILE", FLAG_VALUE, nullptr, &opt.options, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
+OZEN_FLAG("--kitchen", "-k", "NAME|FILE", FLAG_VALUE, nullptr, &opt.kitchen, REPEAT_ONCE, CMD_RUNS | CMD_PROJECT_DEBUG, USAGE_LISTED, "options: ")
+OZEN_FLAG("--options", nullptr, "NAME|FILE", FLAG_VALUE, nullptr, &opt.options, REPEAT_ONCE, CMD_RUNS | CMD_PROJECT_DEBUG | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
 OZEN_FLAG("--entry", nullptr, "NAME", FLAG_VALUE, nullptr, &opt.entry, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_DEBUG_ENTRY, USAGE_LISTED, nullptr)
-OZEN_FLAG("--servings", "-s", "N", FLAG_VALUE, "servings", &opt.servings, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
-OZEN_FLAG("--cooks", "-c", "N", FLAG_VALUE, "cooks", &opt.cooks, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
-OZEN_FLAG("--serve-at", "-t", "TIME", FLAG_VALUE, "serveAt", &opt.serve_at, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, "         ")
-OZEN_FLAG("--cleanup", nullptr, "MODE", FLAG_VALUE, "cleanup", &opt.cleanup, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
-OZEN_FLAG("--prefer", nullptr, "A,B", FLAG_LIST, "prefer", &opt.prefer, REPEAT_ONCE, CMD_RUNS | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
+OZEN_FLAG("--servings", "-s", "N", FLAG_VALUE, "servings", &opt.servings, REPEAT_ONCE, CMD_RUNS | CMD_PROJECT_DEBUG | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
+OZEN_FLAG("--cooks", "-c", "N", FLAG_VALUE, "cooks", &opt.cooks, REPEAT_ONCE, CMD_RUNS | CMD_PROJECT_DEBUG | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
+OZEN_FLAG("--serve-at", "-t", "TIME", FLAG_VALUE, "serveAt", &opt.serve_at, REPEAT_ONCE, CMD_RUNS | CMD_PROJECT_DEBUG | CMD_DEBUG_OPTIONS, USAGE_LISTED, "         ")
+OZEN_FLAG("--cleanup", nullptr, "MODE", FLAG_VALUE, "cleanup", &opt.cleanup, REPEAT_ONCE, CMD_RUNS | CMD_PROJECT_DEBUG | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
+OZEN_FLAG("--prefer", nullptr, "A,B", FLAG_LIST, "prefer", &opt.prefer, REPEAT_ONCE, CMD_RUNS | CMD_PROJECT_DEBUG | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
 OZEN_FLAG("--strict", nullptr, nullptr, FLAG_STRICT, "strict", nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
-OZEN_FLAG("--record", nullptr, nullptr, FLAG_RECORD, nullptr, nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE, USAGE_LISTED, nullptr)
+OZEN_FLAG("--record", nullptr, nullptr, FLAG_RECORD, nullptr, nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_PROJECT_DEBUG, USAGE_LISTED, nullptr)
 OZEN_FLAG("--allow", nullptr, "NAME", FLAG_ALLOW, "allow", nullptr, REPEAT_NAMED, CMD_RUNS | CMD_BUNDLE | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
 OZEN_FLAG("--warn", nullptr, "NAME", FLAG_WARN, "warn", nullptr, REPEAT_NAMED, CMD_RUNS | CMD_BUNDLE | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
 OZEN_FLAG("--deny", nullptr, "NAME", FLAG_DENY, "deny", nullptr, REPEAT_NAMED, CMD_RUNS | CMD_BUNDLE | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
 OZEN_FLAG("--format", nullptr, "text|json|sarif", FLAG_VALUE, nullptr, &opt.format, REPEAT_ONCE, CMD_CHECK | CMD_BUILD | CMD_DEBUG_SCHEDULE, USAGE_LISTED, "         ")
 OZEN_FLAG("--emit", nullptr, "LIST", FLAG_EMIT, nullptr, nullptr, REPEAT_ONCE, CMD_CHECK, USAGE_LISTED, nullptr)
-OZEN_FLAG("--fixes", nullptr, nullptr, FLAG_FIXES, nullptr, nullptr, REPEAT_ONCE, CMD_CHECK | CMD_CHECKING_DEBUG, USAGE_LISTED, nullptr)
+OZEN_FLAG("--fixes", nullptr, nullptr, FLAG_FIXES, nullptr, nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE, USAGE_LISTED, nullptr)
 OZEN_FLAG("--estimates", nullptr, "on|off", FLAG_VALUE, "estimates", &opt.estimates, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_DEBUG_OPTIONS, USAGE_LISTED, nullptr)
 OZEN_FLAG("--max-input-bytes", nullptr, "N", FLAG_MAX_INPUT_BYTES, nullptr, nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_UNBUNDLE | CMD_PROJECT_DEBUG | CMD_DEBUG_AST, USAGE_LISTED, "         ")
 OZEN_FLAG("--max-depth", nullptr, "N", FLAG_MAX_DEPTH, nullptr, nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_PROJECT_DEBUG, USAGE_LISTED, nullptr)
@@ -69,6 +78,10 @@ OZEN_FLAG("--lang", nullptr, "ja|en", FLAG_VALUE, nullptr, &opt.lang, REPEAT_ONC
 OZEN_FLAG("--dialect", nullptr, "NAME", FLAG_VALUE, nullptr, &opt.dialect, REPEAT_ONCE, CMD_RENDER, USAGE_LISTED, nullptr)
 OZEN_FLAG("--stage", nullptr, "NAME", FLAG_VALUE, nullptr, &opt.stage, REPEAT_ONCE, CMD_RENDER, USAGE_LISTED, nullptr)
 OZEN_FLAG("--output", "-o", "FILE", FLAG_VALUE, nullptr, &opt.output, REPEAT_ONCE, CMD_RENDER | CMD_BUNDLE | CMD_UNBUNDLE, USAGE_LISTED, nullptr)
+OZEN_FORM("--format", CMD_BUILD, FORMAT_SARIF, "build takes --format sarif only")
+OZEN_FORM("--format", CMD_DEBUG_SCHEDULE, FORMAT_TEXT | FORMAT_JSON, "debug schedule takes --format text and json only")
+OZEN_FORM("--emit", CMD_CHECK, FORMAT_JSON, "--emit applies to check --format json only")
+OZEN_FORM("--fixes", CMD_CHECK, FORMAT_TEXT, "--fixes applies to text output only")
 OZEN_RENDERER_ARG(RENDERER_KIND, "--kind")
 OZEN_RENDERER_ARG(RENDERER_LANG, "--lang")
 OZEN_RENDERER_ARG(RENDERER_DIALECT, "--dialect")
@@ -79,5 +92,7 @@ OZEN_RENDERER_ARG(RENDERER_PROJECT, "--project")
 OZEN_RENDERER_ARG(RENDERER_DEP, "--dep")
 #undef OZEN_COMMAND
 #undef OZEN_COMMAND_SET
+#undef OZEN_FORMAT
 #undef OZEN_FLAG
+#undef OZEN_FORM
 #undef OZEN_RENDERER_ARG

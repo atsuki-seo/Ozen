@@ -11,6 +11,11 @@ import subprocess
 import sys
 import tempfile
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cli_flags  # noqa: E402
+
+REGISTRY = cli_flags.read()
 TEXT_DIAG = re.compile(r"^(error|warning|info) ([A-Z]{3}[0-9]{3}) \S+ \S*?:(\d+):(\d+)-(\d+):(\d+)(?:[ :]|$)")
 TEXT_RESULT = re.compile(r"^result (\S+) ")
 OUTPUT_FLAGS = {"--format", "--emit"}
@@ -92,7 +97,7 @@ def without_entry(args):
 
 
 def run(ozen, cwd, argv, timeout):
-    p = subprocess.run([ozen, *argv], cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    p = subprocess.run([ozen, *cli_flags.kept_argv(REGISTRY, argv)], cwd=cwd, capture_output=True, text=True, timeout=timeout)
     return p.returncode, p.stdout
 
 
@@ -102,7 +107,7 @@ def one(ozen, kinds, path, args, timeout):
     sets = [[]] + [[k] for k in kinds] + [[",".join(kinds)]]
     seen = {}
     for fmt in ("text", "json", "sarif"):
-        for emit in sets:
+        for emit in sets if fmt == "json" else [[]]:
             argv = ["check", *args, "--format", fmt] + (["--emit", emit[0]] if emit else []) + [name]
             code, out = run(ozen, cwd, argv, timeout)
             runs += 1

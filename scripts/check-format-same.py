@@ -161,14 +161,16 @@ def first_difference(name, want, got):
 
 
 def read_by(command, argv):
-    flags, targets, k = [], [], 1
-    while k < len(argv):
-        valued = argv[k] in VALUED and k + 1 < len(argv)
-        row = REGISTRY.find(argv[k])
-        if row is None or command in row["commands"]:
-            (flags if argv[k].startswith("-") else targets).extend(argv[k:k + 2] if valued else [argv[k]])
+    words, flags, targets, k = cli_flags.kept(REGISTRY, command, argv[1:]), [], [], 0
+    while k < len(words):
+        valued = words[k] in VALUED and k + 1 < len(words)
+        (flags if words[k].startswith("-") else targets).extend(words[k:k + 2] if valued else [words[k]])
         k += 2 if valued else 1
     return flags, targets
+
+
+def in_format(argv, fmt):
+    return cli_flags.kept_argv(REGISTRY, [*argv, "--format", fmt])
 
 
 def render_lane(label, ozen, rundir, argv, timeout, env):
@@ -208,9 +210,9 @@ def compare(job, ozen, timeout, env):
         if status != 0 and from_text(checked) != from_text(bundled):
             return f"{label}: {first_difference('bundle', from_text(checked), from_text(bundled))}"
         return None
-    status, text = run(ozen, rundir, [*argv, "--format", "text"], timeout, both=True)
-    _, as_json = run(ozen, rundir, [*argv, "--format", "json"], timeout)
-    _, as_sarif = run(ozen, rundir, [*argv, "--format", "sarif"], timeout)
+    status, text = run(ozen, rundir, in_format(argv, "text"), timeout, both=True)
+    _, as_json = run(ozen, rundir, in_format(argv, "json"), timeout)
+    _, as_sarif = run(ozen, rundir, in_format(argv, "sarif"), timeout)
     if text is None or as_json is None or as_sarif is None:
         return f"{label}: timed out"
     want = from_text(text)

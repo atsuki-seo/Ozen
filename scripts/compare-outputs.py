@@ -19,7 +19,8 @@ import cli_flags  # noqa: E402
 EMITS = ["ir", "schedule", "steps", "signatures", "definitions", "types", "record"]
 OUTPUT_VALUED = {"--format", "--emit", "--estimates", "-o", "--output", "--kind", "--lang", "--dialect", "--stage"}
 OUTPUT_BARE = {"--record", "--strict", "--fixes", "--no-spans", "--rules"}
-VALUED = cli_flags.valued(cli_flags.read())
+REGISTRY = cli_flags.read()
+VALUED = cli_flags.valued(REGISTRY)
 COMMANDS = {"check", "build", "render", "bundle", "unbundle", "init"}
 
 CONTEXT_PATHS = {
@@ -31,8 +32,6 @@ CONTEXT_PATHS = {
     "check.mask-bindings": ["check", "--format", "json", "--emit", "ir,schedule,steps,definitions"],
     "check.mask-bindings-types": ["check", "--format", "json", "--emit", "ir,schedule,steps,definitions,types"],
     "check.mask-golden-json": ["check", "--format", "json", "--emit", "ir,schedule,steps,signatures,definitions,types"],
-    "check.text.emit-schedule": ["check", "--emit", "schedule"],
-    "check.text.emit-steps": ["check", "--emit", "steps"],
     "check.estimates-on": ["check", "--estimates", "on"],
     "check.estimates-off": ["check", "--estimates", "off"],
     "check.json.estimates-off": ["check", "--format", "json", "--estimates", "off", "--emit", "ir,schedule,steps"],
@@ -200,7 +199,8 @@ def plan_runs(inputs, tree):
             for ctx in seen:
                 cid = " ".join([rel, *ctx])
                 for name, head in CONTEXT_PATHS.items():
-                    runs.append(Run(cid, name, folder, [*head, *ctx, *target], private=head[0] in WRITERS))
+                    argv = [*cli_flags.kept_argv(REGISTRY, [*head, *ctx]), *target]
+                    runs.append(Run(cid, name, folder, argv, private=head[0] in WRITERS))
             for line in lines:
                 words = line.split()
                 runs.append(Run(" ".join([rel, *context_of(line)]), "as-written: " + line, folder, [*words, *target],
