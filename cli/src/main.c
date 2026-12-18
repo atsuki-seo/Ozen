@@ -518,7 +518,7 @@ static int load_project(project *p, const char *file, bool allow_empty) {
     p->srcs = calloc(3, sizeof *p->srcs);
     return p->srcs == nullptr ? 2 : 0;
   }
-  if (file != nullptr && stat_file(file)) {
+  if (file != nullptr && stat_file(file) && !stat_file("package.ozen")) {
     if (!push_string(&p->paths, file)) {
       return 2;
     }
@@ -548,28 +548,53 @@ static int load_project(project *p, const char *file, bool allow_empty) {
   return 0;
 }
 
-static size_t skip_space(const char *t, size_t n, size_t i) {
-  while (i < n) {
-    if (t[i] == ' ' || t[i] == '\t' || t[i] == '\r' || t[i] == '\n') {
-      i++;
-    } else if (i + 1 < n && t[i] == '/' && t[i + 1] == '/') {
-      while (i < n && t[i] != '\n') {
-        i++;
-      }
-    } else {
-      break;
+static int load_files(project *p, int nargs, char **args) {
+  bool any = false;
+  for (int i = 0; i < nargs; i++) {
+    any = any || stat_file(args[i]);
+  }
+  if (!any) {
+    fputs("ozen: no FILE given and no package.ozen in this folder\n", stderr);
+    return 2;
+  }
+  for (int i = 0; i < nargs; i++) {
+    if (!stat_file(args[i])) {
+      fprintf(stderr, "ozen: cannot read %s\n", args[i]);
+      return 2;
+    }
+    if (!push_string(&p->paths, args[i])) {
+      return 2;
     }
   }
-  return i;
+  qsort(p->paths.items, p->paths.n, sizeof *p->paths.items, cmp_path);
+  p->srcs = calloc(p->paths.n + 3, sizeof *p->srcs);
+  if (p->srcs == nullptr) {
+    return 2;
+  }
+  for (size_t i = 0; i < p->paths.n; i++) {
+    size_t len = 0;
+    char *text = read_file(p->paths.items[i], &len);
+    if (text == nullptr) {
+      fprintf(stderr, "ozen: cannot read %s\n", p->paths.items[i]);
+      return 2;
+    }
+    p->srcs[p->n++] = (ozni_source){p->paths.items[i], text, len};
+  }
+  return 0;
 }
 
-static bool ident_char(char c) {
-  return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
+static bool target_ok(const char *arg) {
+  if (arg != nullptr && strchr(arg, ':') != nullptr) {
+    fputs("cli: use a module path, not file:name\n", stderr);
+    return false;
+  }
+  return true;
 }
 
-static bool word_at(const char *t, size_t n, size_t i, const char *w) {
-  size_t k = strlen(w);
-  return i + k <= n && memcmp(t + i, w, k) == 0 && (i + k == n || !ident_char(t[i + k]));
+static const char *core_target(const char *target) {
+  const char *t = target != nullptr && strncmp(target, "./", 2) == 0 ? target + 2 : target;
+  bool alone = t != nullptr && stat_file(t) && !stat_file("package.ozen");
+  return alone || (t != nullptr && strcmp(t, "package.ozen") == 0) ? nullptr : target;
 }
 
 typedef struct config_text {
@@ -754,9 +779,10 @@ static void run_free(run_inputs *in) {
   free(in->options);
 }
 
-static int run_prepare(project *p, const char *entry, run_inputs *in) {
+static int run_prepare(project *p, const char *entry, const char *target, run_inputs *in) {
   *in = (run_inputs){.set = settings};
   in->set.entry = entry;
+  in->set.target = target;
   config_text kitchen = {0}, base = {0};
   int rc = 0;
   if (opt.kitchen != nullptr) {
@@ -795,10 +821,10 @@ static int run_prepare(project *p, const char *entry, run_inputs *in) {
   return rc;
 }
 
-static int text_run(const ozni_allocator *a, project *p, ozni_mode mode, const char *entry, char **text_out,
-                    int *errors_out) {
+static int text_run(const ozni_allocator *a, project *p, ozni_mode mode, const char *entry, const char *target,
+                    char **text_out, int *errors_out) {
   run_inputs in;
-  int rc = run_prepare(p, entry, &in);
+  int rc = run_prepare(p, entry, target, &in);
   if (rc != 0) {
     return rc;
   }
@@ -810,12 +836,14 @@ static int text_run(const ozni_allocator *a, project *p, ozni_mode mode, const c
   return -1;
 }
 
-static int json_run(const ozni_allocator *a, project *p, const char *entry, unsigned emit, char **json_out) {
+static int json_run(const ozni_allocator *a, project *p, const char *entry, const char *target, bool pick,
+                    unsigned emit, char **json_out) {
   run_inputs in;
-  int rc = run_prepare(p, entry, &in);
+  int rc = run_prepare(p, entry, target, &in);
   if (rc != 0) {
     return rc;
   }
+  in.set.pick = pick;
   int has_errors = 0;
   *json_out = ozni_run_json(a, &limits, &in.set, p->srcs, p->n + in.extra, emit, &has_errors);
   run_free(&in);
@@ -835,75 +863,6 @@ typedef struct entry_list {
   size_t n;
 } entry_list;
 
-static char *module_of_path(const char *path) {
-  size_t n = strlen(path);
-  if (n > 5 && strcmp(path + n - 5, ".ozen") == 0) {
-    n -= 5;
-  }
-  char *m = malloc(n + 1);
-  if (m == nullptr) {
-    return nullptr;
-  }
-  for (size_t i = 0; i < n; i++) {
-    m[i] = path[i] == '/' ? '.' : path[i];
-  }
-  m[n] = '\0';
-  return m;
-}
-
-static bool is_manifest(const char *path) {
-  size_t n = strlen(path);
-  return n >= 12 && strcmp(path + n - 12, "package.ozen") == 0 && (n == 12 || path[n - 13] == '/');
-}
-
-static void collect_entries(const project *p, entry_list *out) {
-  for (size_t f = 0; f < p->n; f++) {
-    const char *t = p->srcs[f].text, *path = p->srcs[f].path;
-    size_t len = p->srcs[f].len;
-    if (is_manifest(path)) {
-      continue;
-    }
-    for (size_t i = 0; i < len; i++) {
-      if (i > 0 && t[i - 1] != '\n') {
-        continue;
-      }
-      size_t j = word_at(t, len, i, "recipe") ? i + 6 : word_at(t, len, i, "menu") ? i + 4 : len;
-      if (j >= len) {
-        continue;
-      }
-      j = skip_space(t, len, j);
-      size_t k = j;
-      while (k < len && ident_char(t[k])) {
-        k++;
-      }
-      if (k == j) {
-        continue;
-      }
-      entry_ref *items = realloc(out->items, (out->n + 1) * sizeof *items);
-      char *name = malloc(k - j + 1);
-      if (items == nullptr || name == nullptr) {
-        free(name);
-        if (items != nullptr) {
-          out->items = items;
-        }
-        return;
-      }
-      out->items = items;
-      memcpy(name, t + j, k - j);
-      name[k - j] = '\0';
-      out->items[out->n++] = (entry_ref){module_of_path(path), name, 0};
-    }
-  }
-  for (size_t i = 0; i < out->n; i++) {
-    for (size_t k = 0; k < out->n; k++) {
-      out->items[i].count += out->items[i].module != nullptr && out->items[k].module != nullptr &&
-                                     strcmp(out->items[i].module, out->items[k].module) == 0
-                                 ? 1
-                                 : 0;
-    }
-  }
-}
-
 static void free_entries(entry_list *l) {
   for (size_t i = 0; i < l->n; i++) {
     free(l->items[i].module);
@@ -913,92 +872,119 @@ static void free_entries(entry_list *l) {
   *l = (entry_list){0};
 }
 
-static bool module_exists(const project *p, const char *m) {
-  for (size_t f = 0; f < p->n; f++) {
-    char *name = module_of_path(p->srcs[f].path);
-    bool same = name != nullptr && strcmp(name, m) == 0 && !is_manifest(p->srcs[f].path);
-    free(name);
-    if (same) {
-      return true;
-    }
-  }
-  return false;
-}
-
 static int cmp_entry(const void *a, const void *b) {
   const entry_ref *x = a, *y = b;
   int r = strcmp(x->module, y->module);
   return r != 0 ? r : strcmp(x->name, y->name);
 }
 
-static bool split_target(const project *p, const char *arg, char *module, size_t msize, char *name, size_t nsize) {
-  size_t len = strlen(arg);
-  for (size_t k = 1; k <= len; k++) {
-    if (k < len && arg[k] != '.') {
-      continue;
+static char *dup_span(const char *s, size_t n) {
+  char *d = malloc(n + 1);
+  if (d != nullptr) {
+    memcpy(d, s, n);
+    d[n] = '\0';
+  }
+  return d;
+}
+
+static int list_entries(const ozni_allocator *a, project *p, const char *entry, const char *target, bool pick,
+                        entry_list *out) {
+  ozni_settings set = settings;
+  set.entry = entry;
+  set.target = target;
+  set.pick = pick;
+  int has_errors = 0;
+  char *text = ozni_run_text(a, &limits, &set, p->srcs, p->n, OZNI_MODE_ENTRIES, nullptr, &has_errors);
+  if (text == nullptr || has_errors) {
+    return emit_text(a, text, 1);
+  }
+  for (const char *line = text; *line != '\0';) {
+    const char *end = strchr(line, '\n');
+    const char *m = strchr(line, ' ');
+    const char *n = m != nullptr ? strchr(m + 1, ' ') : nullptr;
+    if (end == nullptr || n == nullptr || n > end) {
+      break;
     }
-    char prefix[1024];
-    snprintf(prefix, sizeof prefix, "%.*s", (int)k, arg);
-    if (module_exists(p, prefix)) {
-      snprintf(module, msize, "%s", prefix);
-      snprintf(name, nsize, "%s", k < len ? arg + k + 1 : "");
+    entry_ref *items = realloc(out->items, (out->n + 1) * sizeof *items);
+    if (items == nullptr) {
+      break;
+    }
+    out->items = items;
+    out->items[out->n++] = (entry_ref){dup_span(m + 1, (size_t)(n - m - 1)), dup_span(n + 1, (size_t)(end - n - 1)), 0};
+    line = end + 1;
+  }
+  ozni_free_text(a, text);
+  qsort(out->items, out->n, sizeof *out->items, cmp_entry);
+  for (size_t i = 0; i < out->n; i++) {
+    for (size_t k = 0; k < out->n; k++) {
+      out->items[i].count += strcmp(out->items[i].module, out->items[k].module) == 0 ? 1 : 0;
+    }
+  }
+  return 0;
+}
+
+static bool same_entry(const entry_ref *x, const entry_ref *y) {
+  return strcmp(x->module, y->module) == 0 && strcmp(x->name, y->name) == 0;
+}
+
+static bool names_module(const entry_list *all, const char *arg) {
+  size_t len = strlen(arg);
+  for (size_t i = 0; i < all->n; i++) {
+    const entry_ref *e = &all->items[i];
+    size_t m = strlen(e->module);
+    if (strcmp(e->module, arg) == 0 ||
+        (len > m && strncmp(arg, e->module, m) == 0 && arg[m] == '.' && strcmp(arg + m + 1, e->name) == 0)) {
       return true;
     }
   }
   return false;
 }
 
-static bool in_target(const entry_ref *e, const char *module, bool folder) {
-  size_t mlen = strlen(module);
-  return folder ? strncmp(e->module, module, mlen) == 0 && e->module[mlen] == '.' : strcmp(e->module, module) == 0;
+static bool under_folder(const entry_ref *e, const char *folder) {
+  size_t len = strlen(folder);
+  return strncmp(e->module, folder, len) == 0 && e->module[len] == '.';
 }
 
-static int select_entries(const project *p, const entry_list *all, int nargs, char **args, bool *chosen) {
-  for (size_t i = 0; i < all->n; i++) {
-    chosen[i] = nargs == 0;
+static int select_entries(const ozni_allocator *a, project *p, const entry_list *all, bool package, int nargs,
+                          char **args, bool *chosen) {
+  if (!package || nargs == 0) {
+    entry_list one = {0};
+    int rc = opt.entry != nullptr ? list_entries(a, p, opt.entry, nullptr, false, &one) : 0;
+    for (size_t i = 0; rc == 0 && i < all->n; i++) {
+      chosen[i] = opt.entry == nullptr || (one.n == 1 && same_entry(&all->items[i], &one.items[0]));
+    }
+    free_entries(&one);
+    return rc;
   }
-  for (int a = 0; a < nargs; a++) {
-    const char *arg = args[a];
-    if (strchr(arg, ':') != nullptr) {
-      fputs("cli: use a module path, not file:name\n", stderr);
-      return 2;
-    }
-    char module[1024] = "", name[256] = "";
-    bool folder = false;
-    if (stat_file(arg)) {
-      char *m = module_of_path(arg);
-      snprintf(module, sizeof module, "%s", m != nullptr ? m : "");
-      free(m);
-    } else if (!split_target(p, arg, module, sizeof module, name, sizeof name)) {
-      snprintf(module, sizeof module, "%s", arg);
-      folder = true;
-    }
-    if (name[0] == '\0' && opt.entry != nullptr) {
-      snprintf(name, sizeof name, "%s", opt.entry);
-    }
-    size_t matched = 0;
-    for (size_t i = 0; i < all->n; i++) {
-      matched += in_target(&all->items[i], module, folder) && (name[0] == '\0' || strcmp(all->items[i].name, name) == 0);
-    }
-    if (!folder && name[0] == '\0' && matched > 1) {
-      fputs("cli: several entries; choose one of: ", stderr);
-      bool first = true;
+  for (int k = 0; k < nargs; k++) {
+    const char *arg = args[k];
+    if (core_target(arg) == nullptr) {
       for (size_t i = 0; i < all->n; i++) {
-        if (strcmp(all->items[i].module, module) == 0) {
-          fprintf(stderr, "%s%s", first ? "" : ", ", all->items[i].name);
-          first = false;
-        }
+        chosen[i] = chosen[i] || opt.entry == nullptr || strcmp(all->items[i].name, opt.entry) == 0;
       }
-      fputs("\n", stderr);
-      return 2;
+      continue;
     }
-    if (matched == 0) {
-      fprintf(stderr, "cli: no entry matches %s\n", arg);
-      return 2;
+    size_t under = 0;
+    for (size_t i = 0; !stat_file(arg) && !names_module(all, arg) && i < all->n; i++) {
+      const entry_ref *e = &all->items[i];
+      bool named = opt.entry == nullptr || strcmp(e->name, opt.entry) == 0;
+      under += under_folder(e, arg) && named ? 1 : 0;
     }
-    for (size_t i = 0; i < all->n; i++) {
-      chosen[i] = chosen[i] ||
-                  (in_target(&all->items[i], module, folder) && (name[0] == '\0' || strcmp(all->items[i].name, name) == 0));
+    if (under > 0) {
+      for (size_t i = 0; i < all->n; i++) {
+        const entry_ref *e = &all->items[i];
+        chosen[i] = chosen[i] || (under_folder(e, arg) && (opt.entry == nullptr || strcmp(e->name, opt.entry) == 0));
+      }
+      continue;
+    }
+    entry_list one = {0};
+    int rc = list_entries(a, p, opt.entry, arg, false, &one);
+    for (size_t i = 0; rc == 0 && one.n == 1 && i < all->n; i++) {
+      chosen[i] = chosen[i] || same_entry(&all->items[i], &one.items[0]);
+    }
+    free_entries(&one);
+    if (rc != 0) {
+      return rc;
     }
   }
   return 0;
@@ -1057,13 +1043,12 @@ static void build_one(const ozni_allocator *a, project *p, const entry_ref *e, F
   }
   snprintf(dir, sizeof dir, "out/%s", rel);
   make_dirs(dir);
-  char *diags = nullptr, *sched = nullptr, spec[2048];
-  snprintf(spec, sizeof spec, "%s.%s", e->module, e->name);
-  json_run(a, p, spec, 0, &diags);
-  json_run(a, p, spec, OZNI_EMIT_schedule, &sched);
+  char *diags = nullptr, *sched = nullptr;
+  json_run(a, p, e->name, e->module, false, 0, &diags);
+  json_run(a, p, e->name, e->module, false, OZNI_EMIT_schedule, &sched);
   char *ir = nullptr;
   int errors = 0;
-  int trc = text_run(a, p, OZNI_MODE_IR, spec, &ir, &errors);
+  int trc = text_run(a, p, OZNI_MODE_IR, e->name, e->module, &ir, &errors);
   bool failed = diags == nullptr || result_failed(diags);
   if (diags != nullptr) {
     write_text(dir, "diagnostics.json", diags);
@@ -1099,19 +1084,26 @@ static void build_one(const ozni_allocator *a, project *p, const entry_ref *e, F
 }
 
 static int build(const ozni_allocator *a, int nargs, char **args) {
+  for (int k = 0; k < nargs; k++) {
+    if (!target_ok(args[k])) {
+      return 2;
+    }
+  }
   project p = {0};
-  int rc = load_project(&p, nargs == 1 && stat_file(args[0]) && !stat_file("package.ozen") ? args[0] : nullptr, false);
+  bool package = stat_file("package.ozen");
+  int rc = !package && nargs > 0 ? load_files(&p, nargs, args) : load_project(&p, nullptr, false);
   entry_list all = {0};
   bool *chosen = nullptr;
   if (rc == 0) {
-    collect_entries(&p, &all);
-    qsort(all.items, all.n, sizeof *all.items, cmp_entry);
+    rc = list_entries(a, &p, nullptr, nullptr, false, &all);
+  }
+  if (rc == 0) {
     chosen = calloc(all.n + 1, sizeof *chosen);
-    rc = chosen == nullptr ? 2 : select_entries(&p, &all, nargs, args, chosen);
+    rc = chosen == nullptr ? 2 : select_entries(a, &p, &all, package, nargs, args, chosen);
   }
   if (rc == 0) {
     run_inputs in;
-    rc = run_prepare(&p, nullptr, &in);
+    rc = run_prepare(&p, nullptr, nullptr, &in);
     if (rc == 0) {
       run_free(&in);
     }
@@ -1143,41 +1135,6 @@ static int build(const ozni_allocator *a, int nargs, char **args) {
   free_entries(&all);
   free_project(&p);
   return passed == total ? 0 : 1;
-}
-
-static int pick_entry(const ozni_allocator *a, project *p, int nargs, char **args, char *out, size_t size) {
-  if (nargs == 1) {
-    entry_list all = {0};
-    collect_entries(p, &all);
-    bool *chosen = calloc(all.n + 1, sizeof *chosen);
-    int rc = chosen == nullptr ? 2 : select_entries(p, &all, 1, args, chosen);
-    size_t n = 0;
-    for (size_t i = 0; rc == 0 && i < all.n; i++) {
-      if (chosen[i] && n++ == 0) {
-        snprintf(out, size, "%s", all.items[i].name);
-      }
-    }
-    if (rc == 0 && n != 1) {
-      fprintf(stderr, "cli: %s names %zu entries; choose one with --entry\n", args[0], n);
-      rc = 2;
-    }
-    free(chosen);
-    free_entries(&all);
-    return rc;
-  }
-  if (opt.entry != nullptr) {
-    snprintf(out, size, "%s", opt.entry);
-    return 0;
-  }
-  int has_errors = 0;
-  char *text = ozni_run_text(a, &limits, &settings, p->srcs, p->n, OZNI_MODE_ENTRY, nullptr, &has_errors);
-  const char *sp = text != nullptr && strncmp(text, "entry ", 6) == 0 ? strchr(text + 6, ' ') : nullptr;
-  if (sp == nullptr) {
-    return emit_text(a, text, 1);
-  }
-  snprintf(out, size, "%.*s", (int)strcspn(sp + 1, "\n"), sp + 1);
-  ozni_free_text(a, text);
-  return 0;
 }
 
 static void append_quoted(char **buf, size_t *len, size_t *cap, const char *s) {
@@ -1269,20 +1226,27 @@ static int render(const ozni_allocator *a, int nargs, char **args, const char *a
   if (renderer == nullptr) {
     return 2;
   }
-  const char *target = nargs == 1 && stat_file(args[0]) && !stat_file("package.ozen") ? args[0] : nullptr;
-  project p = {0};
-  char name[256] = "";
-  int rc = load_project(&p, target, false);
-  if (rc == 0) {
-    rc = pick_entry(a, &p, target != nullptr ? 0 : nargs, args, name, sizeof name);
+  const char *target = nargs == 1 ? args[0] : nullptr;
+  if (!target_ok(target)) {
+    free(renderer);
+    return 2;
   }
-  const char *entry = name;
+  project p = {0};
+  int rc = load_project(&p, target, false);
+  entry_list one = {0};
+  if (rc == 0) {
+    rc = list_entries(a, &p, opt.entry, core_target(target), true, &one);
+  }
   char *json = nullptr;
+  if (rc == 0 && one.n != 1) {
+    rc = 2;
+  }
   if (rc == 0) {
     static const unsigned emit = OZNI_EMIT_ir | OZNI_EMIT_schedule | OZNI_EMIT_steps | OZNI_EMIT_definitions | OZNI_EMIT_types;
-    rc = json_run(a, &p, entry, emit, &json);
+    rc = json_run(a, &p, one.items[0].name, one.items[0].module, false, emit, &json);
     rc = rc != -1 ? rc : json == nullptr ? 2 : 0;
   }
+  free_entries(&one);
   char *cmd = nullptr;
   size_t len = 0, cap = 0;
   if (rc == 0) {
@@ -1413,14 +1377,11 @@ static int bundle(const ozni_allocator *a, int nargs, char **args) {
     fputs("cli: bundle needs a package.ozen in this folder\n", stderr);
     return 2;
   }
-  project p = {0};
-  const char *entry = opt.entry;
-  char name[256] = "";
-  int rc = load_project(&p, nullptr, false);
-  if (rc == 0 && nargs == 1) {
-    rc = pick_entry(a, &p, 1, args, name, sizeof name);
-    entry = name;
+  if (!target_ok(nargs == 1 ? args[0] : nullptr)) {
+    return 2;
   }
+  project p = {0};
+  int rc = load_project(&p, nullptr, false);
   strings files = {0};
   ozni_source *phrases = nullptr;
   if (rc == 0 && collect_phrases(&files) != 0) {
@@ -1447,7 +1408,8 @@ static int bundle(const ozni_allocator *a, int nargs, char **args) {
   }
   if (rc == 0) {
     ozni_settings set = settings;
-    set.entry = entry;
+    set.entry = opt.entry;
+    set.target = nargs == 1 ? args[0] : nullptr;
     int has_errors = 0;
     char *text = ozni_bundle_text(a, &limits, &set, p.srcs, p.n, phrases, files.n, &has_errors);
     if (text != nullptr && !has_errors && output[0] != '\0') {
@@ -1588,25 +1550,18 @@ static int check(const ozni_allocator *a, int nargs, char **args, ozni_mode mode
     return usage();
   }
   const char *target = nargs == 1 ? args[0] : nullptr;
-  if (target != nullptr && strchr(target, ':') != nullptr) {
-    fputs("cli: use a module path, not file:name\n", stderr);
+  if (!target_ok(target)) {
     return 2;
   }
   project p = {0};
-  const char *entry = opt.entry;
-  char module[1024] = "", name[256] = "";
-  int rc = load_project(&p, target, mode == OZNI_MODE_DEFINITIONS || mode == OZNI_MODE_ENTRY);
-  if (rc == 0 && target != nullptr && !stat_file(target) &&
-      split_target(&p, target, module, sizeof module, name, sizeof name) && name[0] != '\0') {
-    entry = name;
-  }
+  int rc = load_project(&p, target, target == nullptr && (mode == OZNI_MODE_DEFINITIONS || mode == OZNI_MODE_ENTRY));
   if (rc != 0) {
     free_project(&p);
     return rc;
   }
   if (mode == OZNI_MODE_CHECK && (format_is("json") || format_is("sarif"))) {
     char *out = nullptr;
-    rc = json_run(a, &p, entry, opt.emit, &out);
+    rc = json_run(a, &p, opt.entry, core_target(target), false, opt.emit, &out);
     if (rc == -1 && out == nullptr) {
       fputs("ozen: out of memory\n", stderr);
       rc = 2;
@@ -1624,7 +1579,7 @@ static int check(const ozni_allocator *a, int nargs, char **args, ozni_mode mode
   }
   char *text = nullptr;
   int errors = 0;
-  rc = text_run(a, &p, mode, entry, &text, &errors);
+  rc = text_run(a, &p, mode, opt.entry, core_target(target), &text, &errors);
   if (rc == -1) {
     rc = emit_text(a, text, errors);
   }

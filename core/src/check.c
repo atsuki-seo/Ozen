@@ -61,8 +61,14 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   if (mode == OZNI_MODE_DEFINITIONS) {
     c.set.entry = nullptr;
   }
+  bool plain = c.set.entry == nullptr && c.set.target == nullptr;
+  bool picks = mode == OZNI_MODE_ENTRY || (mode == OZNI_MODE_ENTRIES && c.set.pick);
+  bool strict = mode == OZNI_MODE_ENTRY || (picks && plain);
   ozni_project pr;
   bool loaded = ozni_project_load(&c, srcs, given, &pr);
+  if (mode == OZNI_MODE_ENTRIES && plain && !picks) {
+    c.set.entry = nullptr;
+  }
   if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && mode == OZNI_MODE_STD_CHECK) {
     ozni_defcheck(&pr, true);
     ozni_estimate_check(&pr, true);
@@ -72,9 +78,9 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
                mode == OZNI_MODE_SCHEDULE || mode == OZNI_MODE_RECORD;
   bool parsed = loaded && !c.oom && !pr.syntax_errors && !c.limit_hit;
   bool resolved = true;
-  if (parsed && (mode == OZNI_MODE_CHECK || steps || mode == OZNI_MODE_ENTRIES || mode == OZNI_MODE_DEFINITIONS ||
-                 (mode == OZNI_MODE_ENTRY && !any_error(&c)))) {
-    resolved = ozni_project_entry(&pr, mode == OZNI_MODE_ENTRY);
+  if (parsed && (mode == OZNI_MODE_CHECK || steps || mode == OZNI_MODE_DEFINITIONS ||
+                 (mode == OZNI_MODE_ENTRIES && !strict) || (strict && !any_error(&c)))) {
+    resolved = ozni_project_entry(&pr, picks);
   }
   if (parsed && resolved && (mode == OZNI_MODE_CHECK || steps)) {
     ozni_sema_out what = mode == OZNI_MODE_STEPS      ? OZNI_OUT_STEPS
@@ -102,7 +108,7 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
     done = ozni_render_definitions(&pr, &b);
   } else if (!c.oom && mode == OZNI_MODE_ENTRY && parsed && resolved && !any_error(&c)) {
     done = ozni_render_entry(&pr, &b);
-  } else if (!c.oom && mode == OZNI_MODE_ENTRIES && parsed && resolved) {
+  } else if (!c.oom && mode == OZNI_MODE_ENTRIES && parsed && resolved && (!strict || !any_error(&c))) {
     done = ozni_render_entries(&pr, &b);
   }
   if (done) {

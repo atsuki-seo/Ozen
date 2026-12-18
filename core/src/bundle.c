@@ -400,6 +400,26 @@ static void put_phrases(const bundler *b, ozni_buf *out, const ozni_source *ph, 
   }
 }
 
+static bool entry_shared(bundler *b, const bool *used) {
+  const ozni_project *pr = b->pr;
+  const ozni_module *em = mod(b, pr->entry_mod);
+  ozni_index name = 0;
+  for (ozni_index d = 0; d < ozni_table_count(em->defs); d++) {
+    const ozni_def *e = ozni_table_get(em->defs, d);
+    name = e->node == pr->entry_node ? e->name : name;
+  }
+  size_t n = 0;
+  for (ozni_index mi = 0; mi < ozni_table_count(pr->modules); mi++) {
+    const ozni_module *m = mod(b, mi);
+    for (ozni_index d = 0; used[mi] && d < ozni_table_count(m->defs); d++) {
+      const ozni_def *e = ozni_table_get(m->defs, d);
+      ozni_node_kind k = nd(b, m->file, e->node)->kind;
+      n += e->name == name && (k == OZNI_N_Menu || k == OZNI_N_Recipe) && b->marked[m->file][top_item(b, mi, e->node)] ? 1 : 0;
+    }
+  }
+  return n > 1;
+}
+
 static bool any_error(const ozni_ctx *c) {
   for (ozni_index i = 0; i < ozni_table_count(c->diags); i++) {
     const ozni_diag *d = ozni_table_get(c->diags, i);
@@ -477,7 +497,7 @@ static bool build(bundler *b, ozni_buf *out, const ozni_source *ph, size_t nph) 
     ozni_buf_quoted(out, ev.p, ev.len);
   }
   ozni_buf_puts(out, "\n  entry: ");
-  if (ozni_project_entry_shared(pr, used)) {
+  if (entry_shared(b, used)) {
     put_str(out, str_of(c, mod(b, pr->entry_mod)->name));
     ozni_buf_puts(out, ".");
   }
