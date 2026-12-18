@@ -11,10 +11,11 @@ import subprocess
 import sys
 import tempfile
 
-VALUED = {"--entry", "--kitchen", "-k", "--options", "--allow", "--deny", "--warn", "-s", "--servings", "-c",
-          "--cooks", "-t", "--serve-at", "--cleanup", "--prefer", "--max-depth", "--max-input-bytes", "--max-nodes",
-          "--max-steps", "--fail-alloc-at", "--emit", "--format", "-o", "--output", "--kind", "--lang", "--dialect",
-          "--stage", "--estimates"}
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cli_flags  # noqa: E402
+
+VALUED = cli_flags.valued(cli_flags.read())
 CHOOSING = {"--entry", "--kitchen", "-k", "--options", "--record", "--allow", "--deny", "--warn", "-s",
             "--servings", "-c", "--cooks", "-t", "--serve-at", "--cleanup", "--prefer", "--strict", "--estimates"}
 # An allocation count differs between the formats, so a failing allocation is not compared.

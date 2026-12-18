@@ -12,12 +12,14 @@ import subprocess
 import sys
 import tempfile
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cli_flags  # noqa: E402
+
 EMITS = ["ir", "schedule", "steps", "signatures", "definitions", "types", "record"]
 OUTPUT_VALUED = {"--format", "--emit", "--estimates", "-o", "--output", "--kind", "--lang", "--dialect", "--stage"}
 OUTPUT_BARE = {"--record", "--strict", "--fixes", "--no-spans", "--rules"}
-VALUED = {"--entry", "--kitchen", "-k", "--options", "--allow", "--deny", "--warn", "-s", "--servings", "-c", "--cooks",
-          "-t", "--serve-at", "--cleanup", "--prefer", "--max-depth", "--max-input-bytes", "--max-nodes", "--max-steps",
-          "--fail-alloc-at", "--name"} | OUTPUT_VALUED
+VALUED = cli_flags.valued(cli_flags.read())
 COMMANDS = {"check", "build", "render", "bundle", "unbundle", "init"}
 
 CONTEXT_PATHS = {
