@@ -701,6 +701,13 @@ In the same commit, the sentence of "Found by P2-1" that reads "an error inside 
 
 > an error inside a dish marks nothing (a dish is no kind of D8); an alias was none either until P5-3, which made it
 > one (below).
+- **Found by P5-5.** The first tag `v0.9.0` (at `3c0d5a06`, `Release 0.9.0`) failed its CI (run 50234850768) twice:
+  `G-REPO-RED-FIRST` found every line of `scripts/red-first-exceptions.txt` stale, since plan A's rule read the tag at
+  `HEAD` itself (`check-red-first.sh` now leaves out a tag that points at `HEAD`; the lines leave in the commit after
+  the release, D24), and the Android emulator's golden run gave `duplicates/records` exit 2 on its `render` line (the
+  emulator has no node; the line left the golden). No release was made; the runs were cancelled, the mends pushed,
+  and the tag made again, with `--force-with-lease`, at the mended commit, so `G-SC-RELEASE` (re-decided) wants the
+  tag at `Release 0.9.0` or a commit after it with `VERSION` 0.9.0.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; plans A, G and B1 were written but not carried out, so every line number below is that of `7afe2769`
   and moves with them (P0-1 takes them again), and plan G raises the estimates to `0.5.0` before the range start.
@@ -1232,11 +1239,12 @@ B=""; for c in $(gh run list --workflow ci.yml --branch main --event push -L 20 
 scripts/check-ci-green.sh --sha "$B" --ref refs/heads/main --wait 3000 >/dev/null && c1=ok || c1=failed
 c2=$(gh run list --workflow agents.yml --commit "$(git rev-parse HEAD)" --json conclusion -q '.[0].conclusion')
 [ "$c1" = ok ] && [ "$c2" = success ] && echo "ci: ok" || echo "ci: ci.yml $c1, agents.yml $c2"
-# G-SC-RELEASE (S94): the tag is at the commit "Release 0.9.0", its VERSION is 0.9.0, and the release has assets
+# G-SC-RELEASE (S94): the tag is at the commit "Release 0.9.0" or a commit after it (re-decided at P5-5), its VERSION
+# is 0.9.0, and the release has assets
 r=$(git log --grep '^Release 0.9.0$' -1 --format=%H)
 n=$(gh release view v0.9.0 --json assets -q '.assets | length')
 u=$(gh run list --workflow release.yml --branch v0.9.0 --json conclusion -q '.[0].conclusion')
-[ -n "$r" ] && [ "$(git rev-parse 'v0.9.0^{commit}')" = "$r" ] && [ "$(git show v0.9.0:VERSION)" = 0.9.0 ] &&
+[ -n "$r" ] && git merge-base --is-ancestor "$r" 'v0.9.0^{commit}' && [ "$(git show v0.9.0:VERSION)" = 0.9.0 ] &&
   git show v0.9.0:stdlib/package.ozen | grep -q '^ *version: "0.9.0"' && [ "$u" = success ] &&
   [ "${n:-0}" -ge 1 ] && echo "release: ok" || echo "release: tag, version, run or assets wrong"
 ```
