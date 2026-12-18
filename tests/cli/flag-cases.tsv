@@ -1,0 +1,125 @@
+# FLAG<TAB>ASPECT<TAB>ARGS<TAB>STATUS<TAB>MESSAGE, or FLAG<TAB>ASPECT<TAB>n/a: REASON (docs/gates.md)
+--help	twice	check --help --help	0	^usage: ozen 
+--help	empty	n/a: a switch takes no value
+--help	unknown	n/a: a switch takes no value
+--help	unread	n/a: every command reads --help
+--name	twice	n/a: until Phase 3
+--name	empty	n/a: until Phase 3
+--name	unknown	init --name 1bad	2	^cli: '1bad' cannot be a package name 
+--name	unread	n/a: until Phase 3
+--no-spans	twice	n/a: until Phase 3
+--no-spans	empty	n/a: a switch takes no value
+--no-spans	unknown	n/a: a switch takes no value
+--no-spans	unread	n/a: until Phase 3
+--rules	twice	n/a: until Phase 3
+--rules	empty	n/a: a switch takes no value
+--rules	unknown	n/a: a switch takes no value
+--rules	unread	n/a: until Phase 3
+--kitchen	twice	n/a: until Phase 3
+--kitchen	empty	n/a: until Phase 3
+--kitchen	unknown	check --kitchen nosuch	2	^cli: kitchen not found: nosuch$
+--kitchen	unread	n/a: until Phase 3
+--options	twice	n/a: until Phase 3
+--options	empty	n/a: until Phase 3
+--options	unknown	check --options nosuch	2	^cli: options not found: nosuch$
+--options	unread	n/a: until Phase 3
+--entry	twice	n/a: until Phase 3
+--entry	empty	n/a: until Phase 3
+--entry	unknown	n/a: until Phase 2
+--entry	unread	n/a: until Phase 3
+--servings	twice	n/a: until Phase 3
+--servings	empty	n/a: until Phase 3
+--servings	unknown	check --servings x	1	^error TYP015 type <options>:
+--servings	unread	n/a: until Phase 3
+--cooks	twice	n/a: until Phase 3
+--cooks	empty	n/a: until Phase 3
+--cooks	unknown	check --cooks x	1	^error TYP015 type <options>:
+--cooks	unread	n/a: until Phase 3
+--serve-at	twice	n/a: until Phase 3
+--serve-at	empty	n/a: until Phase 3
+--serve-at	unknown	check --serve-at x	1	^error TYP015 type <options>:
+--serve-at	unread	n/a: until Phase 3
+--cleanup	twice	n/a: until Phase 3
+--cleanup	empty	n/a: until Phase 3
+--cleanup	unknown	check --cleanup x	1	^error TYP013 axisValue <options>:
+--cleanup	unread	n/a: until Phase 3
+--prefer	twice	n/a: until Phase 3
+--prefer	empty	n/a: until Phase 3
+--prefer	unknown	check --prefer x	1	^error TYP013 axisValue <options>:
+--prefer	unread	n/a: until Phase 3
+--strict	twice	n/a: until Phase 3
+--strict	empty	n/a: a switch takes no value
+--strict	unknown	n/a: a switch takes no value
+--strict	unread	n/a: until Phase 3
+--record	twice	n/a: until Phase 3
+--record	empty	n/a: a switch takes no value
+--record	unknown	n/a: a switch takes no value
+--record	unread	n/a: until Phase 3
+--allow	twice	n/a: until Phase 3
+--allow	empty	n/a: until Phase 3
+--allow	unknown	check --allow QQQ	1	^error NAM017 unknownDiagnostic 
+--allow	unread	n/a: until Phase 3
+--warn	twice	n/a: until Phase 3
+--warn	empty	n/a: until Phase 3
+--warn	unknown	check --warn QQQ	1	^error NAM017 unknownDiagnostic 
+--warn	unread	n/a: until Phase 3
+--deny	twice	n/a: until Phase 3
+--deny	empty	n/a: until Phase 3
+--deny	unknown	check --deny QQQ	1	^error NAM017 unknownDiagnostic 
+--deny	unread	n/a: until Phase 3
+--format	twice	n/a: until Phase 3
+--format	empty	n/a: until Phase 3
+--format	unknown	check --format bogus	2	^usage: ozen 
+--format	unread	n/a: until Phase 3
+--emit	twice	n/a: until Phase 3
+--emit	empty	n/a: until Phase 3
+--emit	unknown	check --format json --emit bogus	2	^usage: ozen 
+--emit	unread	n/a: until Phase 3
+--fixes	twice	n/a: until Phase 3
+--fixes	empty	n/a: a switch takes no value
+--fixes	unknown	n/a: a switch takes no value
+--fixes	unread	n/a: until Phase 3
+--estimates	twice	n/a: until Phase 3
+--estimates	empty	n/a: until Phase 3
+--estimates	unknown	check --estimates maybe	2	^usage: ozen 
+--estimates	unread	n/a: until Phase 3
+--max-input-bytes	twice	n/a: until Phase 3
+--max-input-bytes	empty	n/a: until Phase 3
+--max-input-bytes	unknown	check --max-input-bytes x	2	^usage: ozen 
+--max-input-bytes	unread	n/a: until Phase 3
+--max-depth	twice	n/a: until Phase 3
+--max-depth	empty	n/a: until Phase 3
+--max-depth	unknown	check --max-depth x	2	^usage: ozen 
+--max-depth	unread	n/a: until Phase 3
+--max-nodes	twice	n/a: until Phase 3
+--max-nodes	empty	n/a: until Phase 3
+--max-nodes	unknown	check --max-nodes x	2	^usage: ozen 
+--max-nodes	unread	n/a: until Phase 3
+--max-steps	twice	n/a: until Phase 3
+--max-steps	empty	n/a: until Phase 3
+--max-steps	unknown	check --max-steps x	2	^usage: ozen 
+--max-steps	unread	n/a: until Phase 3
+--fail-alloc-at	twice	n/a: until Phase 3
+--fail-alloc-at	empty	n/a: until Phase 3
+--fail-alloc-at	unknown	check --fail-alloc-at x	2	^usage: ozen 
+--fail-alloc-at	unread	n/a: until Phase 3
+--kind	twice	n/a: until Phase 3
+--kind	empty	n/a: until Phase 3
+--kind	unknown	render --kind bogus	2	^render: unknown kind: bogus$
+--kind	unread	check --kind recipe	2	^cli: --kind applies to render only$
+--lang	twice	n/a: until Phase 3
+--lang	empty	n/a: until Phase 3
+--lang	unknown	render --lang xx	0	^<!DOCTYPE html>
+--lang	unread	build --lang ja	2	^cli: --lang applies to render only$
+--dialect	twice	n/a: until Phase 3
+--dialect	empty	n/a: until Phase 3
+--dialect	unknown	render --dialect nosuch	0	^<!DOCTYPE html>
+--dialect	unread	debug ir --dialect plain	2	^cli: --dialect applies to render only$
+--stage	twice	n/a: until Phase 3
+--stage	empty	n/a: until Phase 3
+--stage	unknown	render --stage nosuch	0	^<!DOCTYPE html>
+--stage	unread	bundle --stage raw	2	^cli: --stage applies to render only$
+--output	twice	n/a: until Phase 3
+--output	empty	n/a: until Phase 3
+--output	unknown	n/a: a path names the file to write, not something to look up
+--output	unread	check -o out.txt	2	^cli: --output applies to render, bundle and unbundle only$
