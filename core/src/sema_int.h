@@ -7,6 +7,7 @@
 #include "estimate_req.h"
 #include "lang.h"
 #include "limit.h"
+#include "safety.h"
 #include "sema.h"
 #include "text.h"
 
@@ -534,12 +535,11 @@ ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind);
 bool ozni_sema_narrating(const sema *s);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
 bool ozni_sema_tick(sema *s, ozni_index file, const ozni_node *n);
-value ozni_sema_make_tuple(sema *s, ozni_index ref, food *const *outs, uint32_t n);
-value ozni_sema_eval(sema *s, ozni_index node);
-void ozni_sema_eval_block(sema *s, ozni_index block);
+bool ozni_sema_enter(sema *s, ozni_index file, const ozni_node *n);
 uint8_t ozni_sema_annotation_timing(sema *s, ozni_index file, ozni_index annotation, ozni_rat *limit, ozni_index *on);
 uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on);
 uint32_t ozni_sema_held_allergens(sema *s, const value *v, ozni_index *kinds, uint32_t nk);
+void ozni_sema_eval_serve(sema *s, const ozni_node *serve);
 bool ozni_sema_has_serve(const sema *s, ozni_index file, const ozni_node *entry);
 void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index entry);
 void ozni_sema_no_plating(sema *s, ozni_index file, const ozni_node *entry);
@@ -550,7 +550,11 @@ void ozni_sema_diag_once(sema *s, ozni_diag_id id, ozni_index file, const ozni_n
                          uint16_t nargs);
 void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *rec, value made);
 bool ozni_sema_stands_alone(sema *s, ozni_index file, ozni_index entry);
+value ozni_sema_eval_make(sema *s, const ozni_node *mk);
+value ozni_sema_eval_assemble(sema *s, const ozni_node *n, ozni_index at);
+value ozni_sema_eval_buy(sema *s, const ozni_node *n);
 bool ozni_sema_person_allergic(sema *s, ozni_index file, ozni_index person, ozni_index kind);
+value ozni_sema_eval_choose(sema *s, const ozni_node *n);
 bool ozni_sema_kind_is(sema *s, ozni_index kfile, ozni_index knode, ozni_index name, uint32_t depth);
 void ozni_sema_level_assumptions(sema *s, ozni_index file, const ozni_node *entry);
 bool ozni_sema_record_on(const sema *s, const ozni_module *m);
@@ -798,6 +802,21 @@ bool ozni_sema_foods_fit(sema *s, ozni_index file, ozni_index node, const value 
 bool ozni_sema_sort_fits(sema *s, sort want, ozni_index file, ozni_index node, const value *v);
 bool ozni_sema_one_fits(sema *s, sort_kind want, ozni_index node, const value *v);
 value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_index afile, ozni_index anode);
+
+/* eval.c */
+ozni_index ozni_sema_sub_ref(sema *s, ozni_index ref, int k);
+value ozni_sema_make_tuple(sema *s, ozni_index ref, food *const *outs, uint32_t n);
+value ozni_sema_eval(sema *s, ozni_index node);
+bool ozni_sema_amount_dims(sema *s, ozni_dimvec d);
+bool ozni_sema_serving_count(sema *s, ozni_qty *out);
+bool ozni_sema_decl_cause(sema *s, ozni_index file, ozni_index decl, ozni_safety_cause *cause);
+void ozni_sema_report_unknown(sema *s, ozni_index what, ozni_index file, const ozni_node *at,
+                              const ozni_safety_cause *cause);
+void ozni_sema_food_unknown(sema *s, const food *f, ozni_index what, const ozni_node *at, ozni_span written);
+void ozni_sema_leave_unevaluated(sema *s);
+uint32_t ozni_sema_statement_count(const sema *s, ozni_index file, ozni_index node);
+bool ozni_sema_failed(const sema *s, const value *v);
+void ozni_sema_eval_block(sema *s, ozni_index block);
 
 /* state.c */
 void ozni_sema_check_axes(sema *s);
