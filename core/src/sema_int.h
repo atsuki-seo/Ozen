@@ -209,9 +209,7 @@ typedef struct ir_slot {
 } ir_slot;
 
 struct sema_estimates;
-
 struct sema_sched;
-
 struct sema_outputs;
 
 typedef struct sema_eval {
@@ -338,10 +336,10 @@ typedef struct sema {
   sema_requests asks;
   sema_plates plates;
   sema_washing washing;
-  struct sema_outputs *outputs;
-  struct sema_sched *sched;
-  struct sema_estimates *settled;
   ozni_buf narration;
+  struct sema_estimates *settled;
+  struct sema_sched *sched;
+  struct sema_outputs *outputs;
   bool alt_assigned;
   uint32_t alt_diners;
   bool attend;
