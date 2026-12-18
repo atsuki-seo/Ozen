@@ -224,8 +224,9 @@ expect sweep-rounds-four "$t" "safety_sweep: 1 cases, 1 mutants, 1 silent, 0 exc
 
 t=$(tree)
 want=$(printf '%s\n' syntax-elsewhere limit trait-typo:Allergen trait-typo:Hazard kind-typo:trait kind-typo:diner \
-  food-typo:type food-typo:implicit food-typo:buy field-typo:minDoneness field-typo:leaves value-typo:minDoneness \
-  value-typo:leaves options-typo:diners shadow:traits shadow:leaves shadow:both redeclare plus compare \
+  food-typo:type food-typo:implicit food-typo:buy food-typo:alias field-typo:minDoneness field-typo:leaves \
+  value-typo:minDoneness value-typo:leaves options-typo:diners shadow:traits shadow:leaves shadow:both redeclare \
+  plus compare \
   typearg-first typearg-last allergen-kind initial-before record-key leaves-before leaves-after diners-before \
   diners-after allergies-before allergies-after)
 cases=$((cases + 1))
