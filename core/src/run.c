@@ -51,12 +51,6 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   if (!ozni_sema_begin_entry(s, mi, d)) {
     return;
   }
-  if ((s->outputs->steps || s->outputs->requires) && s->outputs->out != nullptr) {
-    ozni_buf_puts(s->outputs->out, n->kind == OZNI_N_Menu ? "menu " : "recipe ");
-    ozni_str name = S(s, n->text);
-    ozni_buf_put(s->outputs->out, name.p, name.len);
-    ozni_buf_puts(s->outputs->out, "\n");
-  }
   for (ozni_index c = n->first; c != 0; c = nd(s, m->file, c)->next) {
     const ozni_node *cn = nd(s, m->file, c);
     if (cn->kind == OZNI_N_Param) {
@@ -83,6 +77,12 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
     ozni_sema_wrap_plate(s, m->file, d->node);
   }
   settle_estimates(s);
+  if ((s->outputs->steps || s->outputs->requires) && s->outputs->out != nullptr) {
+    ozni_buf_puts(s->outputs->out, n->kind == OZNI_N_Menu ? "menu " : "recipe ");
+    ozni_str name = S(s, n->text);
+    ozni_buf_put(s->outputs->out, name.p, name.len);
+    ozni_buf_puts(s->outputs->out, "\n");
+  }
   if (s->outputs->requires && s->outputs->out != nullptr) {
     ozni_sema_put_requirements(s, s->outputs->out);
   }
