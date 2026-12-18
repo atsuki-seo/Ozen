@@ -828,6 +828,41 @@ one job are gone, so plans E and F change one place where they would have change
   `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-CS-SHAPE` `shape: 0 0 0 0 0
   0 0 0 0 0`; `G-CS-EXTERN` `extern: 446 functions, 1 only in their own file` (still `ozni_sema_limit_diag_at`,
   P5-3's); `G-CS-SURFACE` `surface: 0 0 0 0 0`.
+- **Found by P4-3.** The 16 loops of §3's "Writers" were where §3 lists them, under the names of P2-2's files
+  (`dish.c`'s even choice, `ir_record.c`'s `ozni_sema_step_ref`, `levels.c`'s and `limits.c`'s `static decimal`,
+  `parse.c`'s node and nesting limits, `plan.c`'s `unit_label` and `put_count`, `resolve.c`'s input size (two
+  loops), fuel and depth limits, `sema.c`'s `ozni_sema_limit_diag_at` and `serve.c`'s three counts of vessels, whose
+  division is in the head of a `for`). Each calls `ozni_u64_digits(char out[20], uint64_t v)` (`buf.c`, returning
+  the count as `uint32_t`), which `ozni_buf_putu` uses too; `decimal` (twice) and `put_count` are gone, every buffer
+  holds 20 characters (gcc's array-parameter check wants the 20 the prototype names), a count the range start cast to
+  `uint32_t` keeps its cast, and `limits.c` and `parse.c` include `buf.h`, which no header of theirs reached. The
+  fraction digits are in `units.c` (`:122`, `'0' + (frac / sc) % 10`), not `sema.c`. `put_json_name` (`ir_out.c`)
+  became the extern `ozni_out_json_name`, declared in `sema_int.h`'s group of `ir_out.c`, and `record_out.c`'s
+  `json_name` and its six calls went to it. `G-CORE-WRITERS` (`scripts/rules_core.py writers`, gate `lint`) finds
+  `ozni_out_json_name` among the `.c` files of the output layer of `scripts/layers.txt` and compares every other
+  function of that layer with it as tokens, the names of the parameters and of the locals replaced by their order of
+  appearance and the string literals kept (so a writer of `""` for no name is not a copy); and it reads every tracked
+  `.c` and `.h` file of `core/src` but `buf.c` for a function that stores `'0' + V % 10` and divides `V /= 10`. At
+  P4-3's parent it reports the 16 loops (`16 of 71`) and no `ozni_out_json_name`; after P4-3 `writers: 163 items, 0
+  failed` (1 definition, 91 other functions of the output layer, 71 files) in about 0.15 s. After P4-3:
+  `G-CS-SAME` ``compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed``; `G-CS-SHAPE` `shape: 0 0 0 0 0 0 0 0 0 0`; `G-CS-EXTERN` `extern: 450 functions, 1 only
+  in their own file` (the two new extern functions; still `ozni_sema_limit_diag_at`, P5-3's); `G-CS-SURFACE`
+  `surface: 0 0 0 0 0`.
+- **Found by P4-4.** P3-1 had already made the narration the check's part `narration` (an `ozni_buf`,
+  `part:narration	check`): the check's writers (`ir_record.c`, `eval.c`, `serve.c`, `dish.c`) append to it under
+  `ozni_sema_narrating`, `ozni_sema_begin_entry` and `ozni_sema_end_entry` (`entry.c`) make, discard and reset it,
+  and `run.c` alone reads it, at the end of `eval_entry`, into the driver's buffer when `steps` is asked. So P4-4
+  changed no code: the rule `write` already counts the address of a part (`&s->narration`) and an assignment through
+  it (`s->narration.len = 0`) as writes, and the rule `reach` lets the output and the driver name a part of the check.
+  `scripts/test-check-layers.sh` gained the cases of a part held by value, which no case had: `write-narration` and
+  `write-narration-driver` fail, `narration-check-ok` and `narration-print-driver-ok` pass (66 cases); they pass at
+  the parent as well, as characterization cases of S46. The rules do not refuse an output file that reads
+  `s->narration` and prints it into its own buffer: "only `run.c` prints it" holds by the code (`git grep -n
+  narration -- core/src` names `run.c` alone outside the check), not by a rule; a rule for it would name one part and
+  one file, the form of an exception that the layer check does not take (`docs/gates.md`). §4.4's table, the 12
+  parts and `scripts/layers.txt`'s `part:` lines are unchanged. After P4-4: `G-CORE-LAYERS` ``layers: 94 files, 4616 edges, 0 findings, 0 malformed``;
+  `G-CS-SAME` ``compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed``; `G-CS-TIME` ``build` 0.029 s (v0.9.0 0.027 s), `output-contains` 0.013 s (0.013 s), the 80 chains 0.070 s (0.069 s)`.
+  §5.2 and §7 at P4-3 and P4-4: - P4-3: "`scripts/test-rules-core.sh`: `writers-ok`, `writers-json-name-copy` (the range start's `json_name`),   `writers-json-name-missing`, `writers-digits`, `writers-digits-for`, `writers-buf-ok`, `writers-fraction-ok`,   `writers-two-functions-ok`, `writers-empty-input`". - P4-4: "`G-CORE-LAYERS` with `narration` a part (D14); `scripts/test-check-layers.sh`: `write-narration`,   `write-narration-driver`, `narration-check-ok`, `narration-print-driver-ok`". - P4-3 gains `docs/gates.md` (the goal) and `core/src/sema_int.h` (the prototype of `ozni_out_json_name`). - P4-4: `scripts/test-check-layers.sh` only; no file of `core/src` changed.
 - **Found by P4-2** (the confirmation of §3.1, at `a667e2b1`): 191 string literals of 24 `.c` files of `core/src`
   equalled a field's name (`defcheck.c` 30, `parse.c` 23, `ledger.c` 19, `state.c` 18, `resolve.c` 13, `food.c` 11,
   `estimate_check.c` 9, `keys.c` 9, `defs.c` 7, `lex.c` 7, `plan.c` 7, `estimate.c` 6, and 12 files with 1 to 5); as
@@ -1160,6 +1195,16 @@ names of no other struct of `core/src`.
     layer the check may not include)"; self-tests `field-id-mismatch`, `field-id-collision`, `field-id-missing`.
   - S43: "… a row is read when its name is a literal of the core or the identifier of a row of that name is named"
     (self-test `unread-after-ids`).
+- Corrections of S44 to S46 found by P4-3 and P4-4:
+  - S44: "… a second function of the output layer with its body, its parameters and locals named otherwise, fails
+    `G-CORE-WRITERS` (self-tests `writers-json-name-copy`, written as the range start's `json_name`, and
+    `writers-json-name-missing`)".
+  - S45: "No function that stores `'0' + V % 10` and divides `V /= 10` is in a file of `core/src` but `core/src/buf.c`
+    …; the fraction digits are `units.c`'s (`'0' + (frac / sc) % 10`) (self-tests `writers-digits`,
+    `writers-digits-for`, `writers-buf-ok`, `writers-fraction-ok`, `writers-two-functions-ok`, `writers-empty-input`)".
+  - S46: "… (`G-CORE-LAYERS`, rules `reach` and `write`; self-tests `write-narration`, `write-narration-driver`,
+    `narration-check-ok`, `narration-print-driver-ok`). That no output file prints it is held by the code, not a rule
+    (§3, "Found by P4-4")."
 
 ### 4.7 The definition checks (D19)
 
@@ -1739,6 +1784,13 @@ facts, 4 on paths that could change an output, 2 on §8) was taken as follows:
   identifier `ingredient_props_densty`: `tables: 12 tables, 199 rows, 1 differences`, and two rows of
   `props_density`: `3 differences` (`props_density is the identifier of 2 rows`); S43, the unread rule reading
   literals only: `unread-after-ids` fails and `ingredient.estimates.thickness` is reported unread; each passes once
+  undone.
+- Found by P4-3's and P4-4's breaks: S44, `json_name` put back in `record_out.c`: `writers: 164 items, 1 failed`
+  (`core/src/record_out.c:349: json_name has the body of ozni_out_json_name`); S45, `plan.c`'s `unit_label` of the
+  range start put back: `writers: 163 items, 1 failed` (`core/src/plan.c:59: the digits of number`); S46,
+  `ozni_buf_puts(&s->narration, "schedule\n")` at the start of `plan_out.c`'s `ozni_sema_schedule_text`: `write
+  core/src/plan_out.c narration`, `layers: 94 files, 4617 edges, 1 findings, 0 malformed`; and the rule `write`
+  counting the address only of a member of a part (`&s->eval.values`) fails `write-narration` alone; each passes once
   undone.
 
 ---
