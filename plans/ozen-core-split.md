@@ -681,6 +681,34 @@ one job are gone, so plans E and F change one place where they would have change
   malformed`; `G-CS-SHAPE` `shape: 0 0 6 18 1 7 0 0 14 0`; `G-CS-EXTERN` `extern: 440 functions, 1 only in their
   own file` (still `ozni_sema_limit_diag_at`, P5-3's); `G-CS-SURFACE` `surface: 0 0 0 0 0`. The sizes: `sema.c`
   125 lines, `config.c` 755, `food.c` 1,090, `decl.c` 578, `sema_int.h` 1,034, `run.c` 269.
+- **Found by P3-1.** The members' writers by file at the end of Phase 2 (`240e6c8c`) were taken from the compiler's
+  own parse: libclang's member references of `struct sema` over every `.c` file that includes `sema_int.h`,
+  `estimate.h` or `plan.h` (2,147 accesses; the textual count of `s->NAME` and `s.NAME` matches it in every file,
+  since every pointer to a `sema` is named `s`), a write being an assignment, `++`, `--`, `&`, or a table or buffer
+  call (`ozni_table_push`, `ozni_table_truncate`, `ozni_table_at`, `ozni_buf_*`) on the member. The output layer
+  wrote none; the analysis (`estimate_stage.c`) wrote `est_done` and `estimated_steps`, the results of the requests
+  (`est_requests` through `ozni_table_at`), the times of the IR's nodes and variants, `time_slots`, the origin of a
+  record slot, and `mod`, `file`, `quiet` and `trail`; the schedule (`plan.c`) wrote `time_done` and `unknown_time`,
+  truncated `unstated_times`, and wrote `quiet` and `trail`; the driver (`run.c`) wrote 46 members of the check (the
+  tables of a run, the resets of an entry and the narration) and all of the output requests. An output function read only `out` of
+  the driver's requests (`ir_out.c` 2, `plan_out.c` 1, `record_out.c` 1); `steps`, `requires`, `ir_print`,
+  `schedule`, `record_print` and `ir_keep` were read only in `run.c`. `failed` had no access at all and was removed
+  (114 members). The parts were made one commit each, every access rewritten as `s->PART.NAME` or `s->PART->NAME` by
+  a scratch tool from libclang's references and the lines it lengthened formatted again (clang-format, LLVM at 120
+  columns). `ozni_sema_init`, `ozni_sema_begin_entry` and `ozni_sema_end_entry` are in `entry.c`, and
+  `ozni_sema_site_enter` and `ozni_sema_site_leave`, with the type `sema_site` (`mod`, `file`, `trail`, `quiet`), in
+  `sema.c`. The tables of the plates (`plate_infos`, `use_limits`, `assemble_infos`, `plate_units`, `wave_infos`,
+  `vessel_used`), which `ozni_sema_run` made after the definition checks and `ozni_safety_marks`, are made when the
+  first entry begins, not by `ozni_sema_init`: the definition checks evaluate value arguments
+  (`ozni_decl_check` → `ozni_sema_check_value_args` → … → `ozni_sema_eval`, which reaches `ozni_sema_eval_serve` and
+  `use_within`), so they must still find those tables absent. The heading `recipe NAME` is written after
+  `ozni_sema_begin_entry` instead of between its allocations (D13 moves it further at P3-4). `ozni_sema_std` and
+  `ozni_sema_run` drop the narration left at their end through `ozni_sema_end_entry`. After P3-1, at its last commit: `G-CS-SAME` `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale,
+  0.0% allowed`; `G-CS-SHAPE` `shape: 0 0 6 18 0 7 0 0 0 0`; `G-CS-EXTERN` `extern:
+  445 functions, 1 only in their own file` (still `ozni_sema_limit_diag_at`, P5-3's); `G-CS-SURFACE` `surface: 0 0 0
+  0 0`; `G-CORE-LAYERS` `layers: 93 files, 4562 edges, 0 findings, 0 malformed`; `G-CORE-UNKNOWNS` `unknowns: 14
+  sites, 13 excused, 0 unexcused, 0 stale`; `G-CS-ORDER` `order: 30 calls, 20 late` (P3-4's). The sizes: `run.c` 196
+  lines, `entry.c` 269, `sema.c` 136, `sema_int.h` 1,076.
 - **Red-first**: `scripts/check-red-first.sh` (`G-REPO-RED-FIRST`) reads the expected files a commit adds
   (`:17`–`:35`: goldens' `.out`, samples' `expect.yaml`, the renderer's tests, `tests/cli/*.sh`, `tests/props/*.py`
   and new lines of `tests/cli/flag-cases.tsv`), not the cases added to a `scripts/test-*.sh`; a line of
@@ -862,12 +890,12 @@ File-scope types and data go with the one file that uses them, or to `sema_int.h
 
 ### 4.4 The parts of `struct sema` (D9, D10)
 
-| Part (member) | Type | Layer | Defined in | Members (the same at writing and at the range start) |
+| Part (member) | Type | Layer | Defined in | Members |
 | --- | --- | --- | --- | --- |
-| `eval` | `sema_eval` | check | `sema_int.h` | `mod`, `file`, `scope`, `failed`, `quiet`, `make_depth`, `broken`, `dry`, `trail`, `cframe`, `depth`, `in_decl`, `step_no`, `last`, `last_node`, `untracked`, `values`, `portions`, `reqs`, `variant_acts`, `hold_seq`, `kitchen_missed`, `servings`, `servings_bad`, `is_entry`, `entry_run`, `entry_is_recipe`, `entry_file`, `entry_node` |
+| `eval` | `sema_eval` | check | `sema_int.h` | `mod`, `file`, `scope`, `quiet`, `make_depth`, `broken`, `dry`, `trail`, `cframe`, `depth`, `in_decl`, `step_no`, `last`, `last_node`, `untracked`, `values`, `portions`, `reqs`, `variant_acts`, `hold_seq`, `kitchen_missed`, `servings`, `servings_bad`, `is_entry`, `entry_run`, `entry_is_recipe`, `entry_file`, `entry_node` (28; `failed`, which nothing read or wrote, is removed) |
 | `unitset` | `sema_units` | check | `sema_int.h` | `dims`, `base_unit`, `units`, `unit_stack`, `unit_depth`, `deprecated_unit` |
 | `config` | `sema_config` | check | `sema_int.h` | `kfile`, `knode`, `kentries`, `ofile`, `offile`, `onode`, `oflags`, `otfile`, `otnode`, `options_servings_bad`, `level` |
-| `irb` | `sema_ir` | check | `sema_int.h` | `ir` (as `graph`), `ir_base`, `ir_count`, `ir_meta`, `ir_args`, `ir_groups`, `choices`, `choice_opts`, `choice_no`, `decl_ings`, `group_key`, `wave_no`, `wave_names`, `ir_call_file`, `ir_call_node`, `allergens`, `until_marks`, `cont_marks`, `time_slots` |
+| `irb` | `sema_ir` | check | `sema_int.h` | `graph` (the member `ir`), `ir_base`, `ir_count`, `ir_meta`, `ir_args`, `ir_groups`, `choices`, `choice_opts`, `choice_no`, `decl_ings`, `group_key`, `wave_no`, `wave_names`, `ir_call_file`, `ir_call_node`, `allergens`, `until_marks`, `cont_marks`, `time_slots` |
 | `recs` | `sema_record` | check | `sema_int.h` | `rslots`, `stmt_file`, `stmt_node`, `stmt_counts` |
 | `asks` | `sema_requests` | check | `sema_int.h` | `est_requests`, `unstated_times`, `flow_request` |
 | `plates` | `sema_plates` | check | `sema_int.h` | `plate_infos`, `plate_units`, `assemble_infos`, `wave_infos`, `vessel_used`, `use_limits`, `picks`, `small_seen` |
@@ -878,13 +906,13 @@ File-scope types and data go with the one file that uses them, or to `sema_int.h
 | `outputs` | `struct sema_outputs *` | driver | `run.c` | `out`, `steps`, `requires`, `ir_print`, `schedule`, `record_print`, `ir_keep` |
 | — (notes, D10) | `until_note`, `vessel_hint`, `alt_note`, `need_note` | check | `sema_int.h` | `attend`, `until_unknown`, `until_pending`, `until_request`, `until_axis`, `until_value`, `until_text`, `until_food`, `time_unstated`; `vessel_file`, `vessel_node`, `vessel_note`, `vessel_ok`; `alt_assigned`, `alt_diners`; `volume_bound`, `volume_missing`, `req_missing` |
 
-The table is D9's decided form. P3-1 sets each member's part by its writers (§3.1) and corrects the table: a member
-a right layer writes belongs to that layer's part. At the range start (P0-1) `struct sema` has the same 115 members
-and the layers to the right write the check's members at the writing's places only (§3), so the table stands. The
-part names are member names of no other struct of `core/src` at writing and at the range start (`eval`, `unitset`,
-`config`, `irb`, `recs`, `asks`, `plates`, `washing`, `settled`, `sched` and `outputs` appear nowhere as `->NAME` or
-`.NAME`; `narration` only as this member), and no name of `core/src` is `until_note`, `vessel_hint`, `alt_note` or
-`need_note`.
+P3-1 set each member's part by its writers at the end of Phase 2 (§3, "Found by P3-1"): no member that a layer to
+the right writes is of the check but the results of §4.9 and the check's place, which the analysis and the schedule
+now set through `ozni_sema_site_enter` and `ozni_sema_site_leave`, so the table stands with two corrections: `failed`
+is gone, and the IR is the member `graph` of `irb`. `struct sema` holds `pr`, `c`, the 12 parts in the table's order,
+and, until P3-2 makes them arguments, the 18 notes as members of its own; the rule `parts` (P3-3) holds from then.
+The part names are member names of no other struct of `core/src`, and no name of `core/src` is `until_note`,
+`vessel_hint`, `alt_note` or `need_note`.
 
 - **S25** The members of `struct sema` are `pr`, `c` and the 12 parts of the table, each once (`G-CORE-LAYERS`, rule
   `parts`).
@@ -1002,6 +1030,15 @@ differ, 0 allowed, 0 stale, 0.0% allowed`. `ozni_defcheck` and `ozni_estimate_ch
 (D19): the std's path in `check.c` (`ozni_defcheck`, `ozni_estimate_check`, `ozni_sema_std`) and the project's
 (`ozni_defcheck` at the end of `ozni_project_load`, `resolve.c:1919`; `ozni_estimate_check` in `ozni_sema_run`
 when the estimates are on).
+
+P3-1 changed no output and left for plan F what the analysis and the schedule still write into the check's parts
+after it (taken at the task's last commit with the same tool): the analysis (`estimate_stage.c`) writes the results
+of the requests into `asks.est_requests` (`found`, `first`, `estimated`, `lowered`, through `ozni_table_at`), the
+times of the IR's nodes and variants into `irb.graph` and `irb.time_slots` (`place_time`), and the origin
+`RO_ESTIMATE` of a record slot into `recs.rslots` (`estimate_until`); the schedule (`plan.c`) truncates
+`asks.unstated_times` (`ozni_sema_unknown_times`). Each layer writes its own part (`settled`, `sched`, `outputs`)
+and, through `ozni_sema_site_enter` and `ozni_sema_site_leave`, the check's place; no other write of a part of the
+check is in `estimate_stage.c`, `plan.c` or `run.c`.
 
 ### 4.10 Where the code goes
 
@@ -1632,6 +1669,7 @@ Only three kinds of line: the range start, the phase gates and the end. This pla
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0-2: `G-CS-SAME` against itself `compare: 2916 contexts, 87107 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; push `7a2344dc` (the start); ci.yml run 50324337201 and agents.yml run 50324338935 succeeded.
 - Phase gate P1-5 (after P1-1 to P1-4): `push-local: 53 goals, 53 passed, 0 failed, 11 not run` (a first run failed `G-REPO-VERSION` and the self-test of `scripts/bump-version.sh`: P1-1's `wash/food-key-long.out` wrote the versions as literals, mended by `9785e718` with the goldens' placeholders); `G-CS-SAME` `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-CS-SURFACE` `surface: 0 0 0 0 0`; `G-CS-SHAPE` `shape: 1 1 6 18 1 7 9 0 14 5`; `G-CS-EXTERN` `extern: 317 functions, 1 only in their own file`; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `9785e718`; ci.yml run 50336589288 and agents.yml run 50336589255 succeeded.
+- Phase gate P2-4 (after P2-1 to P2-3): `push-local: 53 goals, 53 passed, 0 failed, 11 not run`; `G-CS-SAME` `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-CS-SURFACE` `surface: 0 0 0 0 0`; `G-CS-SHAPE` `shape: 0 0 6 18 1 7 0 0 14 0`; `G-CS-EXTERN` `extern: 440 functions, 1 only in their own file`; `G-CS-MUTANTS` `mutants: 540 cases, 6148 mutants`, `compare: 21183 contexts, 286454 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `240e6c8c`; ci.yml run 50348404174 and agents.yml run 50348403758 succeeded.
 
 ---
 
