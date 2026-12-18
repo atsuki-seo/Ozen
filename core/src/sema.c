@@ -4241,11 +4241,7 @@ static void uneven_addition(sema *s, const value *items, uint32_t n, ozni_index 
   r->n = m;
 }
 
-static bool enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name);
-
-bool ozni_sema_enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name) { return enum_has(s, ef, en, name); }
-
-static bool enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name) {
+bool ozni_sema_enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name) {
   for (ozni_index v = nd(s, ef, en)->first; v != 0; v = nd(s, ef, v)->next) {
     if (nd(s, ef, v)->kind == OZNI_N_Value && nd(s, ef, v)->text == name) {
       return true;
@@ -4529,7 +4525,7 @@ static bool sort_fits(sema *s, sort want, ozni_index file, ozni_index node, cons
   bool foods = want.kind == SORT_FOOD || want.kind == SORT_FOODS;
   if ((want.kind == SORT_FOOD && v->kind == V_FOOD) || (want.kind == SORT_QTY && v->kind == V_QTY) ||
       (want.kind == SORT_LIST && v->kind == V_LIST) ||
-      (want.kind == SORT_ENUM && v->kind == V_ENUM && enum_has(s, want.efile, want.enode, v->name)) ||
+      (want.kind == SORT_ENUM && v->kind == V_ENUM && ozni_sema_enum_has(s, want.efile, want.enode, v->name)) ||
       (foods && v->kind == V_LIST && foods_fit(s, file, node, v))) {
     return true;
   }
