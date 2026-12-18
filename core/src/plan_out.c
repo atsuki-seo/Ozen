@@ -31,6 +31,22 @@ static void put_json_str(ozni_buf *b, ozni_str v) {
   ozni_buf_puts(b, "\"");
 }
 
+static void put_json_food(sema *s, ozni_buf *b, ozni_sched_food f) {
+  if (f.type == 0) {
+    ozni_buf_puts(b, "null");
+    return;
+  }
+  ozni_str type = S(s, f.type);
+  ozni_buf_puts(b, "\"");
+  ozni_buf_put(b, type.p, type.len);
+  if (f.state != NONE) {
+    ozni_str state = f.state != 0 ? S(s, f.state) : (ozni_str){"-", 1};
+    ozni_buf_puts(b, "/");
+    ozni_buf_put(b, state.p, state.len);
+  }
+  ozni_buf_puts(b, "\"");
+}
+
 static void put_json_rules(sema *s, const sched_out *o, ozni_buf *b) {
   const ozni_sched *p = &o->plan;
   for (ozni_index d = 0; d < ozni_table_count(o->dirts); d++) {
@@ -164,11 +180,7 @@ static void put_json_task_uses(sema *s, const sched_out *o, ozni_buf *b, const o
     ozni_buf_puts(b, ",\"dirt\":");
     put_json_str(b, ozni_sema_dirt_text(s, o, mk->dirt));
     ozni_buf_puts(b, ",\"food\":");
-    if (mk->food != 0) {
-      put_json_str(b, S(s, mk->food));
-    } else {
-      ozni_buf_puts(b, "null");
-    }
+    put_json_food(s, b, mk->food);
     ozni_buf_puts(b, "}");
   }
 }
@@ -202,11 +214,7 @@ static void put_json_task(sema *s, const sched_out *o, ozni_buf *b, uint32_t i) 
   ozni_buf_puts(b, ",\"uses\":[");
   put_json_task_uses(s, o, b, alt);
   ozni_buf_puts(b, "],\"food\":");
-  if (t->food != 0) {
-    put_json_str(b, S(s, t->food));
-  } else {
-    ozni_buf_puts(b, "null");
-  }
+  put_json_food(s, b, t->food);
   ozni_buf_puts(b, ",\"targets\":[");
   bool first = true;
   for (ozni_index k = 0; k < ozni_table_count(o->targets); k++) {

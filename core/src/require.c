@@ -219,20 +219,15 @@ static ozni_index lowest_doneness(sema *s, const food *f) {
   return low;
 }
 
-static ozni_index food_key(sema *s, const food *f) {
+// A food whose TYPE/STATE passed 256 bytes was keyed by its type alone at the range start, and the schedule's JSON
+// prints the key, so the pair keeps that limit (I8-9, plan E).
+static wash_food wash_food_of(sema *s, const food *f) {
   if (f == nullptr) {
-    return 0;
+    return (wash_food){0};
   }
   ozni_index low = lowest_doneness(s, f);
-  ozni_str type = S(s, f->type), state = low != 0 ? S(s, low) : (ozni_str){"-", 1};
-  char buf[256];
-  if (type.len + state.len + 1 > sizeof buf) {
-    return f->type;
-  }
-  ozni_copy(buf, type.p, type.len);
-  buf[type.len] = '/';
-  ozni_copy(buf + type.len + 1, state.p, state.len);
-  return ozni_sema_intern(s, buf, type.len + 1 + state.len);
+  uint32_t state = low != 0 ? S(s, low).len : 1;
+  return (wash_food){f->type, S(s, f->type).len + state + 1 > 256 ? NONE : low};
 }
 
 static void push_mark(sema *s, wmark m) {
@@ -288,9 +283,9 @@ static void leaves_marks(sema *s, ozni_index irn, uint32_t variant, ozni_index f
       }
     }
     if (f == nullptr) {
-      base.food = 0;
-      for (uint32_t k = 0; k < np && base.food == 0; k++) {
-        base.food = params[k].kind == V_FOOD ? food_key(s, params[k].f) : 0;
+      base.food = (wash_food){0};
+      for (uint32_t k = 0; k < np && base.food.type == 0; k++) {
+        base.food = params[k].kind == V_FOOD ? wash_food_of(s, params[k].f) : (wash_food){0};
       }
       ozni_index df, dn;
       if (dirt_found(s, file, what, &df, &dn)) {
@@ -298,7 +293,7 @@ static void leaves_marks(sema *s, ozni_index irn, uint32_t variant, ozni_index f
       }
       continue;
     }
-    base.food = food_key(s, f);
+    base.food = wash_food_of(s, f);
     ozni_index own = f->file != NONE ? field_first(s, f->file, f->node, "leaves") : 0, df, dn;
     bool wrote = false;
     for (ozni_index d = own != 0 ? nd(s, f->file, own)->first : 0; d != 0; d = nd(s, f->file, d)->next) {
@@ -324,7 +319,7 @@ void ozni_sema_wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index
   for (uint32_t k = 0; k < np && in == nullptr; k++) {
     in = params[k].kind == V_FOOD ? params[k].f : nullptr;
   }
-  wnode w = {irn, food_key(s, in), in != nullptr ? in->file : NONE, in != nullptr ? in->node : 0,
+  wnode w = {irn, wash_food_of(s, in), in != nullptr ? in->file : NONE, in != nullptr ? in->node : 0,
              in != nullptr ? in->derived : nullptr, in != nullptr && ozni_sema_food_has(s, in, named(s, LANG(RawEdible)))};
   if (!ozni_table_push(s->washing.wnodes, &w, nullptr)) {
     s->c->oom = true;

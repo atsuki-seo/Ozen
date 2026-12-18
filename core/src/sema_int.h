@@ -464,6 +464,11 @@ typedef struct wrule {
   bool fixed;
 } wrule;
 
+typedef struct wash_food {
+  ozni_index type;
+  ozni_index state;
+} wash_food;
+
 typedef struct wmark {
   ozni_index irn;
   uint32_t variant;
@@ -473,12 +478,12 @@ typedef struct wmark {
   ozni_index allergy;
   ozni_index cfile;
   ozni_index cnode;
-  ozni_index food;
+  wash_food food;
 } wmark;
 
 typedef struct wnode {
   ozni_index irn;
-  ozni_index food;
+  wash_food food;
   ozni_index ffile;
   ozni_index fnode;
   ozni_table *derived;

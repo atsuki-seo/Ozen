@@ -33,7 +33,7 @@ typedef struct state {
 static bool case_matches(const ozni_sched *s, const ozni_sched_case *k, const ozni_sched_mark *m,
                          const ozni_sched_task *l, const ozni_sched_alt *la, uint32_t lg) {
   if (k->when == OZNI_WHEN_SAME_FOOD) {
-    return m->food != 0 && m->food == l->food;
+    return m->food.type != 0 && m->food.type == l->food.type && m->food.state == l->food.state;
   }
   if (k->when == OZNI_WHEN_SAME_TOOL) {
     for (uint32_t i = 0; i < la->nmarks; i++) {

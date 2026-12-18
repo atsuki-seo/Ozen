@@ -893,7 +893,7 @@ static void add_marks(sema *s, plan_build *pb, uint32_t k, const ozni_ir_variant
       const ozni_sched_group *grp = ozni_table_get(pb->groups, alt->first_group + gi);
       const sched_unit *su = ozni_table_get(pb->units, *(const uint32_t *)ozni_table_get(pb->lists, grp->first_unit));
       if (ozni_sema_kind_has(s, su->kfile, su->knode, wm->cfile, nd(s, wm->cfile, wm->cnode), 0)) {
-        ozni_sched_mark mk = {dirt_id(s, pb->dirts, wm), gi, wm->food};
+        ozni_sched_mark mk = {dirt_id(s, pb->dirts, wm), gi, {wm->food.type, wm->food.state}};
         if (!ozni_table_push(pb->marks, &mk, nullptr)) {
           s->c->oom = true;
         }
@@ -995,7 +995,7 @@ static uint32_t make_tasks(sema *s, plan_build *pb, uint32_t *last_number_out) {
     *t = (ozni_sched_task){.first_dep = ozni_table_count(pb->deps),
                            .first_alt = ozni_table_count(pb->alts),
                            .order = node->number,
-                           .food = wn != nullptr ? wn->food : 0,
+                           .food = wn != nullptr ? (ozni_sched_food){wn->food.type, wn->food.state} : (ozni_sched_food){0},
                            .cleanup = node->kind == OZNI_IR_OP && str_is(S(s, node->label), LANG(store))};
     add_alts(s, pb, node, k, t);
     add_deps(s, pb, node, t);

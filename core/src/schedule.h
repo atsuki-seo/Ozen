@@ -26,13 +26,18 @@ typedef struct ozni_sched_alt {
   bool hands;
 } ozni_sched_alt;
 
+typedef struct ozni_sched_food {
+  uint32_t type;
+  uint32_t state;
+} ozni_sched_food;
+
 typedef struct ozni_sched_task {
   uint32_t first_dep;
   uint32_t ndeps;
   uint32_t first_alt;
   uint32_t nalts;
   uint32_t order;
-  uint32_t food;
+  ozni_sched_food food;
   uint64_t targets;
   ozni_rat start;
   ozni_rat end_hi;
@@ -71,7 +76,7 @@ typedef struct ozni_sched_group {
 typedef struct ozni_sched_mark {
   uint32_t dirt;
   uint32_t group;
-  uint32_t food;
+  ozni_sched_food food;
 } ozni_sched_mark;
 
 typedef struct ozni_sched_case {
