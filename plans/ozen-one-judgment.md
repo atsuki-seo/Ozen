@@ -27,8 +27,9 @@
   people with its limit (I8-3), and one table of the built-in functions that types a `takes` as it types a call (I8-6,
   L6). **The limits** (Phase 3): a count read from a quantity reaches its limit with `MAC005` or an error, never a
   smaller number; a name is composed with no fixed buffer; an array of the core is bounded by a limit row or grows
-  (I8-9, L3, plan D's §4.9). **The outputs and the std** (Phase 4): one writer of a JSON string (plan D's §4.9), and the
-  std's heating steps declare the temperature they leave (L8). Phase 5 audits and ends.
+  (I8-9, L3, plan D's §4.9), and a 65th level name of the command line keeps its `SAF002` (plan C's §9). **The outputs
+  and the std** (Phase 4): one writer of a JSON string (plan D's §4.9), the std's heating steps declare the temperature
+  they leave (L8), and the steps' limit is checked by the schedule (plan D's §4.9). Phase 5 audits and ends.
 - Each task ends in a command whose result decides it. The goals `G-OJ-*` (§5) check only what the plan reaches; they
   run by hand and leave with this file. A rule that outlives the plan is a row of `ci/goals.tsv` (§5.1): the
   deciders of `scripts/deciders.txt` (`G-CORE-LAYERS`), the built-ins' cases (`G-CORE-TABLES`), the arrays' bounds
@@ -60,10 +61,10 @@ is released at the end of plan F (Q7).
 
 ### In scope
 
-- **One unit table** (I8-2): the units are resolved once, and the definition checks (`defcheck.c:840`–`:990` at
-  writing), the estimates' data check (`estimate_check.c:126`, `:394`) and the recipes' check read their dimension
-  from that one table (D6); the estimates' data written in a derived unit of the wrong dimension is `EST004` and is
-  not used (D7).
+- **One unit table** (I8-2): the units are resolved once, and the definition checks (`defcheck.c:890`–`:1038` at the
+  range start), the estimates' data check (`estimate_check.c:127`, `:344`) and the recipes' check read their dimension
+  from that one table (D6); the estimates' data written in a derived unit of the wrong dimension is `EST004` and is not
+  used (D7).
 - **One count of people** (I8-3): one function gives an entry's number of people to the plates, the shares and the
   even split of a choice, with a row of `core/src/limits.def` (D9, D15).
 - **One table of built-ins** (I8-6, L6): `core/src/builtins.def` gives the arity, the sorts and the result of each
@@ -71,13 +72,13 @@ is released at the end of plan F (Q7).
 - **One rule of `minDoneness`** (I8-7) and **one check of a default** (I8-8), the parts plan D left because they change
   outputs (D11, D12), and the defaults of an options type's fields (D13).
 - **The limits** (I8-9, L3): the counts read from a quantity (D15, D16), the names and keys composed in fixed
-  buffers, the 512 and 256 bytes plan D kept (D14), a cycle of kinds named (D17), and the arrays of the core bounded by
-  a literal (D18).
+  buffers, the 512 and 256 bytes plan D kept (D14), a cycle of kinds named (D17), the arrays of the core bounded by
+  a literal (D18), and the 64-bit mask of `SAF002` for the command line's levels that plan C handed on (D21).
 - **One JSON string writer** (plan D's §4.9, D19).
 - **The heating steps' temperature** (L8, D20).
 - **The gate of one judgment** (R8.4.3; D8): the deciders of `scripts/deciders.txt`, the built-ins' cases, the
   limits' pairs.
-- **What plan D left for plan E** (D21).
+- **What plans C and D left for plan E** (D21), the call of `ozni_limit_steps` moved to the schedule among them.
 
 ### Out of scope (why)
 
@@ -88,15 +89,16 @@ is released at the end of plan F (Q7).
   outputs): plans F and B2.
 - **A version or a release** (D2).
 - **The entries' cap of 64 and `level_names[64]`**: plan C lifted them (C's S37, S66).
-- **The allergens' text buffers** (I8-1: `sema.c:3627`, `plan.c:188` at writing): plan B2 (its D14).
+- **The allergens' text buffers** (I8-1: `sema.c:3627`, `plan.c:188` at writing): plan B2 (its D14), which removed
+  them.
 - **`repeat`'s count above 100,000 and `repeat 2.5`**: they are reported (`TYP015 type ["Count", "Range"]`, probe
   `oj/rep`), not changed in silence; the argument `Range` is a poor word, named in §8.
 - **`serve: hot`**: whether a dish is still hot when it is served needs a model of cooling, which belongs to the
-  estimates (`docs/concept.md:814`); this plan makes the heating steps declare the temperature they leave and adds no
+  estimates (`docs/concept.md:279`); this plan makes the heating steps declare the temperature they leave and adds no
   serving temperature (D20).
-- **The record's coverage past line 10,000 and the scheduler's bound for an unknown time** (`record_out.c:105`, `:336`;
-  `plan.c:1255`, `10^7 s`): the first is a cap of an output, not of a judgment, named in §8; the second is the
-  scheduler's stand-in for "unbounded" by design (its comment, `plan.c:1250`–`:1253`). The record's `anns[16]` is an
+- **The record's coverage past line 10,000 and the scheduler's bound for an unknown time** (`record_out.c:105`, `:326`;
+  `plan.c:1474`, `10^7 s`): the first is a cap of an output, not of a judgment, named in §8; the second is the
+  scheduler's stand-in for "unbounded" by design (its comment, `plan.c:1469`–`:1471`). The record's `anns[16]` is an
   array of D18's inventory.
 - **A project's own heating actions**: the language infers no temperature from `uses HeatSource`; a project's action
   says `temp` in its output or leaves it (D20).
@@ -140,18 +142,30 @@ is released at the end of plan F (Q7).
   new lints are rows of `ci/goals.tsv` with the gate `plan:plans/ozen-one-judgment.md` from the task that writes them
   and the gate `lint` once every row holds. (Settled by the overview's Plans and the form of plans 7, 8 and D; plan
   A's standing goals replace the plan-local time and public goals.)
+- Re-decided at P0-1 (2026-12-19): the time is `scripts/goals.sh --local G-CORE-SPEED` and the public paths are
+  `OZEN_PUSH_RANGE="$START..HEAD" scripts/goals.sh G-REPO-PUBLIC`, as plans C and D ran them (§5; over an empty range
+  `G-REPO-PUBLIC` fails with "examined nothing", so it runs from P0-2 on). Plan A left no standing comparison, so
+  `G-OJ-SAME` keeps its block. The new lints are rows of `ci/goals.tsv` with the gate `lint` from the task that writes
+  them, named `G-CORE-BOUNDS` and `G-STD-HEAT-TEMP` from the start (D18, D20), and the rules this plan adds to standing
+  lints (`G-CORE-TABLES`' `builtins`, `G-CORE-WRITERS`' escapes, D10, D19) run at those lints' `lint` gate: a goal of
+  a plan gate must carry the plan's prefix (`scripts/check-gates.py lists`: "does not start with `G-OJ-`"), which would
+  mean a rename at the end, and each of these lints holds when its task ends (its done condition), so no row of this
+  plan has a `plan:` gate and S68 holds from the start. Reason: one rule for time and for public paths, the standing
+  goals', and no row renamed for a gate it does not need; plan D decided the same at its P0-1. `G-OJ-ONE`'s letter
+  `i` reads the casts as plan D left them (`s->eval.servings`, and `count_cooks`' `q->`), so it counts the nine
+  readers it counted at writing (§3, §5).
 
 ### D4. Order of the stages [decided]
 
 - **Decision:** the definitions (Phase 1: D6, D7, D11, D12, D13, D17) → people and the built-ins (Phase 2: D9, D10) →
-  the limits (Phase 3: D14, D15, D16, D18) → the outputs and the std (Phase 4: D19, D20) → the audit and the end
-  (Phase 5: D21, D22). The gate of one judgment (D8) grows with each task: each task adds its decider's line to
-  `scripts/deciders.txt` in the commit that leaves one caller path. (Settled by the overview's rule "order the work by
-  what it depends on": the unit table comes first because the definition checks, the defaults (D12) and the counts
-  (D15, which read quantities) read it; the people's count (D9) comes before its limit row (D15); the bounds lint
-  (D18) comes after every array it would refuse has been changed, so it is green on its first commit; the writers
-  and the temperature change many outputs and nothing the other parts read, so they come last, where their lines of
-  §9 do not hide a change of the earlier phases.)
+  the limits (Phase 3: D14, D15, D16, D18, and D21's mask of `SAF002`) → the outputs and the std (Phase 4: D19, D20, and
+  D21's call of `ozni_limit_steps`) → the audit and the end (Phase 5: D22). The gate of one judgment (D8) grows with
+  each task: each task adds its decider's line to `scripts/deciders.txt` in the commit that leaves one caller path.
+  (Settled by the overview's rule "order the work by what it depends on": the unit table comes first because the
+  definition checks, the defaults (D12) and the counts (D15, which read quantities) read it; the people's count (D9)
+  comes before its limit row (D15); the bounds lint (D18) comes after every array it would refuse has been changed, so
+  it is green on its first commit; the writers and the temperature change many outputs and nothing the other parts read,
+  so they come last, where their lines of §9 do not hide a change of the earlier phases.)
 
 ### D5. What plan E does and leaves [decided]
 
@@ -165,45 +179,50 @@ is released at the end of plan F (Q7).
 
 ### D6. Where the one unit table is built [decided]
 
-- Measured at writing: the definition checks run when a project is loaded (`ozni_defcheck`, `resolve.c:1873` for a
-  project, `check.c:61` for the std), before the recipes' check builds its unit table (`ozni_sema_build_units`,
-  `sema.c:604`, called at `run.c:193` and `:223`). `defcheck.c` therefore resolves a unit by itself: `unit_dimension`
-  (`:887`–`:897`) takes the dimension from the unit's written `: Dimension` only, so `unit lump = 100 g` has none and
-  `dimension_of` (`:899`–`:930`) gives up, and `ozni_defcheck_quantity` (`:947`) reports nothing (§3). The estimates'
-  data check calls the same function (`estimate_check.c:126`, `:394`). `debug definitions` and `debug modules` load
-  the project and print its diagnostics without running the recipes' check (`check.c:87`–`:91`), and plan D kept
-  `ozni_defcheck` in the load for that reason (D's D19).
+- Measured at writing, and again at the range start (the lines are the range start's): the definition checks run when
+  a project is loaded (`ozni_defcheck`, `resolve.c:1897` for a project, `check.c:73` for the std), before the recipes'
+  check builds its unit table (`ozni_sema_build_units`, `units.c:480`, called at `run.c:137` and `:158`). `defcheck.c`
+  therefore resolves a unit by itself: `unit_dimension` (`:936`–`:946`) takes the dimension from the unit's written
+  `: Dimension` only, so `unit lump = 100 g` has none and `dimension_of` (`:948`–`:979`) gives up, and
+  `ozni_defcheck_quantity` (`:996`) reports nothing (§3). The estimates' data check calls the same function
+  (`estimate_check.c:127`, `:344`). `debug definitions` and `debug modules` load the project and print its
+  diagnostics without running the recipes' check (`check.c:85`–`:93` runs it for `check` and the step outputs only;
+  `:105`–`:108` print the modules and the definitions), and plan D kept `ozni_defcheck` in the load for that reason
+  (D's D19).
 - **Decision:** the unit table is built once when a project is loaded, by a function of `units.c`
   (`ozni_units_build(ozni_project *)`), called by `ozni_project_load` before `ozni_defcheck` and by the std's path
   before `ozni_defcheck(&pr, true)`; the table (dimensions, base units, units with their factor and dimension vector)
-  belongs to the project, and `struct sema`'s part `unitset` reads it instead of building it. `defcheck.c`'s
-  `dimension` type, `power_of`, `dimension_same`, `unit_named`, `unit_dimension`, `dimension_of` and `dimension_text`
-  are removed, and `ozni_defcheck_quantity` compares the quantity's dimension vector from the table with the wanted
-  type's, and names a dimension in a diagnostic as the recipes' check does (`dim_name_text`, the order of the
-  dimensions' table). The definitions' output (`defs.c:424`–`:430`), which prints a unit's `"dimension"` only when the
-  unit writes `: Dimension`, prints it from the table, so `unit lump = 100 g` prints `"dimension": "Mass"`. The
+  belongs to the project, and `struct sema`'s part `unitset` (`sema_units`, `sema_int.h:247`–`:254`: `dims`,
+  `base_unit`, `units`, and the walk's `unit_stack`, `unit_depth` and `deprecated_unit`) reads it instead of building
+  it. `defcheck.c`'s `dimension` type, `power_of`, `dimension_same`, `unit_named`, `unit_dimension`, `dimension_of` and
+  `dimension_text` are removed, and `ozni_defcheck_quantity` compares the quantity's dimension vector from the table
+  with the wanted type's, and names a dimension in a diagnostic as the recipes' check does (`dim_name_text`, the order
+  of the dimensions' table). The definitions' output (`defs.c:423`–`:430`), which prints a unit's `"dimension"` only
+  when the unit writes `: Dimension`, prints it from the table, so `unit lump = 100 g` prints `"dimension": "Mass"`. The
   diagnostics of a unit's own definition (`TYP004 unitCycle`, `TYP001` of its value, `TYP005 baseUnitChanged`) are
-  reported by the build, once per run. A project whose unit has an error is then refused by every command that reads
-  the load's errors: `bundle` (`bundle.c:557`–`:558`), `debug definitions`, `debug modules` and `debug entry` (changed
+  reported by the build, once per run. A project whose unit has an error is then refused by every command that reads the
+  load's errors: `bundle` (`bundle.c:552`–`:553`), `debug definitions`, `debug modules` and `debug entry` (changed
   outputs, §4.11). (Settled by U2 and U5: the other place, moving the definitions' quantity checks into `decl.c` after
   `ozni_sema_build_units`, would make `debug definitions` and `debug modules` print the definitions of a project whose
-  declaration has a dimension error, an error they report at the range start, and `bundle` would pack it; one table
-  read by every checker at the load is the form U3 names, and the recipes' check stops resolving units a second time.
-  The independent audit of the draft found the alternative's breach.)
+  declaration has a dimension error, an error they report at the range start, and `bundle` would pack it; one table read
+  by every checker at the load is the form U3 names, and the recipes' check stops resolving units a second time. The
+  independent audit of the draft found the alternative's breach.)
 
 ### D7. The estimates' data checked by the one unit table (EST004) [decided]
 
-- **Decision:** the estimates' data check (`ozni_estimate_check`) reads a value's dimension from the one table (D6),
-  in the std's path and in the project's, so a value written in a derived unit of the wrong dimension is `EST004
-  estimatesFieldType [FIELD, WANTED, FOUND]`, as one written in a base unit of the wrong dimension is at writing
-  (`2..4 g` gives `EST004 ["heatUp", "Time", "Mass"]`, probe `oj/i03`); the check runs after the table is built in
-  both paths. A refused value is not used: a section of data with a refused value is marked unusable
-  (`report` sets `e->bad`, `estimate_check.c:60`; `mark_unusable`, `:232`–`:233`), and the models do not read an
-  unusable section, so `heating_model` (`estimate.c:185`, which reads `heatUp`, `at` and `soften` through `field_qty`,
-  `:146`) no longer adds 200..400 g as seconds (the findings' `i03`: `ASM010 ["simmer", "260..520 s", "heating"]` at
-  writing). The models keep no dimension check of their own. With the estimates off, the project's data check does not
-  run (`run.c:228`–`:229`), as at the range start. (Settled by the brief's scope, which asks for the dimension of the estimates' data values to be checked with `EST004`, the existing code `EST004`,
-  and the existing marking of an unusable section.)
+- **Decision:** the estimates' data check (`ozni_estimate_check`) reads a value's dimension from the one table (D6), in
+  the std's path and in the project's, so a value written in a derived unit of the wrong dimension is `EST004
+  estimatesFieldType [FIELD, WANTED, FOUND]`, as one written in a base unit of the wrong dimension is at writing (`2..4
+  g` gives `EST004 ["heatUp", "Time", "Mass"]`, probe `oj/i03`); the check runs after the table is built in both paths.
+  A refused value is not used: a section of data with a refused value is marked unusable (`report` sets `e->bad`,
+  `estimate_check.c:65`–`:66`; `mark_unusable`, `:216`, called at `:233`–`:234`), and the models do not read an unusable
+  section, so `heating_model` (`estimate.c:187`, which reads `heatUp`, `at` and `soften` through `field_qty`, `:146`) no
+  longer adds 200..400 g as seconds (the findings' `i03`: `ASM010 ["simmer", "260..520 s", "heating"]` at writing; at
+  the range start probe `oj/i03` gives `ASM010 ["stewAlone", "680..1120 s", "heating"]` for `2..4 lump` where `2..4 min`
+  gives `600..960 s`). The models keep no dimension check of their own. With the estimates off, the project's data check
+  does not run (`run.c:163`–`:164`), as at the range start. (Settled by the brief's scope, which asks for the dimension
+  of the estimates' data values to be checked with `EST004`, the existing code `EST004`, and the existing marking of an
+  unusable section.)
 
 ### D8. The gate of one judgment [decided]
 
@@ -212,7 +231,8 @@ is released at the end of plan F (Q7).
   per decider of this plan: `ozni_project_find_unit` with 1 caller (the unit table's build; a second resolver must
   call it), the built-ins' lookup with 2 (the call's check and the `takes` typing), the people's count with the number
   of its callers at the end of P2-2, the declarations' minimum doneness with 2 (the definition check and the ledger),
-  the check of a default's fit with 1, and the count function of D15 with its callers' number. The `calls` rule counts
+  the check of a default's fit with 2 (the definition check and the binding of a parameter's default, D12), and the
+  count function of D15 with its callers' number. The `calls` rule counts
   a call inside the function's own body too, so a decider that recurses does it through a `static` helper. Each line's
   reason says which question it decides. A second way that would not
   call the decider is held by the forms §5 checks: `G-OJ-ONE` while the plan runs, and after it the built-ins' names
@@ -224,98 +244,111 @@ is released at the end of plan F (Q7).
 ### D9. One count of people [decided]
 
 - **Decision:** one function of `serve.c`, `ozni_sema_people(sema *s, ozni_qty *out)`, gives an entry's number of
-  people, in the order of `plate_people` at writing (`sema.c:6352`–`:6369`): the entry's `people`, then its
-  `servings`, then the options block's `servings`, then the length of `diners`; with none, the number is unknown. The
-  count of plates (`plate_people`), the share of a plate (`plate_share`, `:6658`–`:6667`, which read only `people` and
-  `servings`) and the even split of a choice (`:7899`–`:7905`, which read only `people`, with its own bound
-  `< 100000`) call it, and so do the check of the diners against the written number (`people_differ`'s caller,
-  `:6975`–`:6987`) and the servings a `make` passes from `people` (`:7528`–`:7546`); their own lookups and bounds are
-  removed, and `plate_people` becomes the plates' call of it. The count is read through the count function of D15 with
-  the row `people`, so `people: 10000` is `MAC005 internalLimit ["people", "9999"]` (not relaxable, plan B2), not one
-  person (the findings' `i06`: `KIT003` for 9,999 people, nothing for 10,000). `MAC005` of a row does not stop the
-  run (`ozni_limit_hit`, `limits.c:30`–`:40`, adds the diagnostic and marks the row; only `MAC001` stops it): past the
-  row the number of people is unknown, so no plate is counted (no `KIT003`), a share is unknown, a choice is not split
-  and a `make` gets no servings from `people`, as for an entry that writes no number. The choice's bound falls from
-  99,999 to 9,999 with the plates'. A share of a `shared` plate stays the whole. (Settled by the brief's scope, one function whose limit is a row of `limits.def` with `MAC005`, and U2: the plates and the
-  shares of one plate read the same number; the order of `plate_people` is the one that reads every source the other
-  two read.)
+  people, in the order of `plate_people` (`serve.c:103`–`:121` at the range start, `sema.c:6352`–`:6369` at writing):
+  the entry's `people`, then its `servings`, then the options block's `servings`, then the length of `diners`; with
+  none, the number is unknown. The count of plates (`plate_people`), the share of a plate (`plate_share`,
+  `serve.c:404`–`:413`, which reads only `people` and `servings`) and the even split of a choice
+  (`ozni_sema_eval_choose`, `dish.c:915`–`:920`, which reads only `people`, with its own bound `< 100000`) call it, and
+  so do the check of the diners against the written number (`ozni_sema_check_diners`, `serve.c:717`–`:739`, which calls
+  `ozni_sema_people_differ` at `:736`) and the servings a `make` passes from `people` (`serve_everyone`,
+  `dish.c:463`–`:490`); their own lookups and bounds are removed, and `plate_people` becomes the plates' call of it. The
+  count is read through the count function of D15 with the row `people`, so `people: 10000` is `MAC005 internalLimit
+  ["people", "9999"]` (not relaxable, plan B2), not one person (the findings' `i06`: `KIT003` for 9,999 people, nothing
+  for 10,000). `MAC005` of a row does not stop the run (`ozni_limit_hit`, `limits.c:19`–`:30`, adds the diagnostic and
+  marks the row; only the fuel, depth and node limits set `limit_hit`, §3): past the row the number of people is
+  unknown, so no plate is counted (no `KIT003`), a share is unknown, a choice is not split and a `make` gets no servings
+  from `people`, as for an entry that writes no number. The choice's bound falls from 99,999 to 9,999 with the plates'.
+  A share of a `shared` plate stays the whole. (Settled by the brief's scope, one function whose limit is a row of
+  `limits.def` with `MAC005`, and U2: the plates and the shares of one plate read the same number; the order of
+  `plate_people` is the one that reads every source the other two read.)
 
 ### D10. One table of the built-ins [decided]
 
 - **Decision:** `core/src/builtins.def` gains a column `RESULT`, the rule of the result's dimension (`SAME` for `ceil`
   and `floor`, `BOTH` for `min` and `max`, `DIMENSIONLESS` for `len`, `VOLUME` for `volume`, `FOOD` for `split`), and
   each row gives its identifier (`OZNI_BI_ceil`, …). One lookup, `ozni_builtin_find(ozni_str name)`, returns the row;
-  the call's check (`eval_builtin`, `sema.c:5349`, `eval.c` after plan D) and the typing of a `takes`
-  (`takes_type_of`, `sema.c:8688`, `decl.c` after plan D) both call it, check the arity, the named arguments and the
-  sorts from the row, and take the result's dimension from `RESULT`. No code of `core/src` compares a built-in's name
-  as text (`str_is(name, "split")`, `str_is(fn, "ceil")`, 11 lines at writing): it compares the row's identifier. The
-  typing of a `takes` reports what the call's check reports, at the same places: `takes ceil(wait, wait, wait)` is
-  `NAM012 arity ["ceil"]` at the first argument too many (the findings' `i07`: nothing at writing), `takes 1 min *
-  ceil(2.5, foo: 1)` is `NAM013 unknownArgument ["ceil", "foo"]` (L6, probe `oj/p06`: nothing at writing), and
-  `takes max(wait)` is `NAM012 arity ["max"]` at the call (`TYP001 dimension ["max(wait)", "Time"]` at writing). The
-  evaluation of a declaration's body stays silent (`s->in_decl`), so each fault is reported once, by the typing.
-  An arity fault makes the result unknown, as in a call, so no `TYP001` of the result follows it (the findings' probe
-  gives `TYP001` for `takes split(x, wait)` and `takes volume(x)` at writing). The resolver's `is_builtin`
-  (`resolve.c:956`–`:967`) reads `builtins.def` with an X macro of four arguments and gains the new columns; it decides
-  only whether a name is a built-in and stays its own reader. `G-CORE-TABLES` gains a rule `builtins`: each row of
-  `builtins.def` has a golden of a recipe's call and one of a `takes` with one argument too many
-  (`tests/golden/builtins/NAME-arity.ozen`, whose `.out` holds the two `NAM012 arity ["NAME"]`), and no `str_is` or
-  `str_eq` compares the name of a call (the variables `name` and `fn` of the two readers, or the text of a call's
-  callee) with a built-in's name; a word that is also a built-in's name in another sense (`keepWarm`'s option `max`,
-  `sema.c:6331`; the property word `volume`, `:7197`) is not such a comparison. The pass line of `G-CORE-TABLES` in
-  `ci/goals.tsv` (`^tables: 10 tables`) follows the new count. (Settled by the brief's scope, both typings made from `builtins.def`, and U2.)
+  the call's check (`eval_builtin`, `eval.c:426`; `sema.c:5349` at writing) and the typing of a `takes`
+  (`takes_type_of`, `decl.c:28`; `sema.c:8688` at writing) both call it, check the arity, the named arguments and the
+  sorts from the row, and take the result's dimension from `RESULT`. No code of `core/src` compares a built-in's name as
+  text (`str_is(name, "split")`, `str_is(fn, "ceil")`, 11 lines at writing and at the range start, 7 of `eval.c` and 4
+  of `decl.c`): it compares the row's identifier. The typing of a `takes` reports what the call's check reports, at the
+  same places: `takes ceil(wait, wait, wait)` is `NAM012 arity ["ceil"]` at the first argument too many (the findings'
+  `i07`: nothing at writing), `takes 1 min * ceil(2.5, foo: 1)` is `NAM013 unknownArgument ["ceil", "foo"]` (L6, probe
+  `oj/p06`: nothing at writing), and `takes max(wait)` is `NAM012 arity ["max"]` at the call (`TYP001 dimension
+  ["max(wait)", "Time"]` at writing). The evaluation of a declaration's body stays silent (`s->eval.in_decl`,
+  `eval.c:448`), so each fault is reported once, by the typing. An arity fault makes the result unknown, as in a call,
+  so no `TYP001` of the result follows it (the findings' probe gives `TYP001` for `takes split(x, wait)` and `takes
+  volume(x)` at writing). The resolver's `is_builtin` (`resolve.c:968`–`:980`) reads `builtins.def` with an X macro of
+  four arguments and gains the new columns; it decides only whether a name is a built-in and stays its own reader.
+  `G-CORE-TABLES` gains a rule `builtins`: each row of `builtins.def` has a golden of a recipe's call and one of a
+  `takes` with one argument too many (`tests/golden/builtins/NAME-arity.ozen`, whose `.out` holds the two `NAM012 arity
+  ["NAME"]`), and no `str_is` or `str_eq` compares the name of a call (the variables `name` and `fn` of the two readers,
+  or the text of a call's callee) with a built-in's name; a word that is also a built-in's name in another sense
+  (`keepWarm`'s option `max`, `serve.c:82`; the property word `volume`, `dish.c:96`) is not such a comparison. The pass
+  line of `G-CORE-TABLES` in `ci/goals.tsv` (`^tables: 12 tables, ([1-9][0-9]*) rows, 0 differences$` at the range
+  start; `10 tables` at writing) follows the new count. (Settled by the brief's scope, both typings made from
+  `builtins.def`, and U2.)
 
 ### D11. One rule of `minDoneness` [decided]
 
 - **Decision:** one function decides the lowest doneness a declaration requires: `ozni_decl_min_doneness`, over the
-  project's declarations (it needs no state of the recipes' check), in `ledger.c`, where
-  `scripts/ledger-functions.txt` wants the one function that reads `Hazard` for `minDoneness`'s default (its role
-  `default`, held by `cand_min_doneness` at writing, `G-CORE-LEDGER`); the line names the new function. It is given an
-  ingredient, an optional part and a depth, and recurses through a `static` helper (D8). It reads the
-  written `minDoneness` (the part's first, then the declaration's), then `Hazard` (as a trait of the declaration or of
-  the part), then the highest of its `contains`. The definition check's rule (an ingredient without the axis
-  `doneness` that requires more than the lowest value is `TYP013 axisValue`, `defcheck.c:1531`–`:1575`) and the
-  ledger's rank (`cand_min_doneness`, `ledger.c:803`–`:837`) both call it; `defcheck.c`'s `cooked_only` and
-  `contains_cooked` (`:1495`–`:1525`) and `written_doneness` are removed. At the limit the function answers as the
-  ledger does at writing (`ledger.c:807`–`:837`): it reads `Hazard` before it tests the depth, and a walk that passes
-  `containsDepth` keeps the rank it has found and reports `MAC005 internalLimit ["containsDepth", "8"]`
-  (`ozni_limit_hit`, once per run). The definition check thereby reports the limit where it answered "no" in silence
-  at writing (probe `oj/contains10`: `C10`, ten levels above a `Hazard` food, gets no `TYP013` and no `MAC005`, while
-  `C1` to `C9` get `TYP013`); the ledger's ranks do not change. Since the load now reports a `MAC005`, `bundle` and the
-  debug commands refuse a project whose declarations hold such a chain (§4.11). The recipes' check's `lowest_doneness` (`sema.c:3566`, the lowest
-  doneness among a food's leaves) is renamed `lowest_leaf_doneness`, since the definition check's `lowest_doneness`
-  (`defcheck.c:1455`, the first value of the axis) means another thing (I8-7). `NAM014` for a `minDoneness` written
-  twice is plan B1's and stays. (Settled by the brief's scope, the parts of I8-7 and I8-8 that change an output, U2, U6: a limit is reported,
-  not answered "no", and the rule of the fewest changes: the ledger's answer at the limit is the one the recipes'
-  results already show.)
+  project's declarations (it needs no state of the recipes' check), in `ledger.c`, where `scripts/ledger-functions.txt`
+  wants the one function that reads `Hazard` for `minDoneness`'s default (its role `default`, held by
+  `cand_min_doneness` at writing, `G-CORE-LEDGER`); the line names the new function. It is given an ingredient, an
+  optional part and a depth, and recurses through a `static` helper (D8). It reads the written `minDoneness` (the part's
+  first, then the declaration's), then `Hazard` (as a trait of the declaration or of the part), then the highest of its
+  `contains`. The definition check's rule (an ingredient without the axis `doneness` that requires more than the lowest
+  value is `TYP013 axisValue`, `min_doneness`, `defcheck.c:1681`–`:1708` at the range start) and the ledger's rank
+  (`cand_min_doneness`, `ledger.c:814`–`:842`) both call it; `defcheck.c`'s `cooked_only` and `contains_cooked`
+  (`:1651`–`:1679`) and `written_doneness` (`:1625`) are removed. At the limit the function answers as the ledger does
+  at writing and at the range start (`ledger.c:820`–`:827`): it reads `Hazard` before it tests the depth, and a walk
+  that passes `containsDepth` keeps the rank it has found and reports `MAC005 internalLimit ["containsDepth", "8"]`
+  (`ozni_limit_hit`, once per run). The definition check thereby reports the limit where it answered "no" in silence at
+  writing (probe `oj/contains10`, the same at the range start: `C10`, ten levels above a `Hazard` food, gets no `TYP013`
+  and no `MAC005`, while `C1` to `C9` get `TYP013`); the ledger's ranks do not change. Since the load now reports a
+  `MAC005`, `bundle` and the debug commands refuse a project whose declarations hold such a chain (§4.11). The recipes'
+  check's `lowest_doneness` (`require.c:206`, the lowest doneness among a food's leaves) is renamed
+  `lowest_leaf_doneness`, since the definition check's `lowest_doneness` (`defcheck.c:1611`, the first value of the
+  axis) means another thing (I8-7). `NAM014` for a `minDoneness` written twice is plan B1's and stays. (Settled by the
+  brief's scope, the parts of I8-7 and I8-8 that change an output, U2, U6: a limit is reported, not answered "no", and
+  the rule of the fewest changes: the ledger's answer at the limit is the one the recipes' results already show.)
 
 ### D12. One check of a default [decided]
 
 - **Decision:** a default is checked for two questions, each in one place. Whether its names exist is answered at the
-  load by `defcheck.c`'s `defaults` (`:609`–`:625`), as at writing, for the defaults of quantity and food types of
-  parameters and of type fields, so `bundle` and the debug commands keep refusing an undefined name in a default.
-  Whether its value fits the declared type is answered by one function of `decl.c`, `ozni_decl_default`, for each
-  default of a parameter (of an action, a recipe, a variant) and of a type's field; it replaces `default_fits`'s
-  caller `check_defaults` (`sema.c:9101`–`:9107`), which checks parameters only. A type's field `avoid:
-  [AllergenKind] = [wheet]` is then `TYP013 axisValue ["AllergenKind", "wheet"]` at `wheet`, as a parameter's default
-  is (probe `oj/avoid`; nothing at writing, the findings' `p24`). An undefined name in a default stays reported once,
-  by the load (probe: `NAM001` once at writing). The independent audit of the draft showed that removing the load's
-  resolution would let `bundle` pack such a project. (Settled by
-  the brief's scope, the two checks of a default (`defcheck.c:609`, `sema.c:9101`), and U3.)
+  load by `defcheck.c`'s `defaults` (`:646`–`:663` at the range start), as at writing, for the defaults of quantity and
+  food types of parameters and of type fields, so `bundle` and the debug commands keep refusing an undefined name in a
+  default. Whether its value fits the declared type is answered by one function of `decl.c`, `ozni_decl_default`, for
+  each default of a parameter (of an action, a recipe, a variant) and of a type's field; it replaces `default_fits`'s
+  caller `check_defaults` (`decl.c:407`–`:413`, called by `ozni_decl_check` at `:566`; `sema.c:9101` at writing), which
+  checks parameters only. A type's field `avoid: [AllergenKind] = [wheet]` is then `TYP013 axisValue ["AllergenKind",
+  "wheet"]` at `wheet`, as a parameter's default is (probe `oj/avoid`; nothing at writing, the findings' `p24`). An
+  undefined name in a default stays reported once, by the load (probe: `NAM001` once at writing). The independent audit
+  of the draft showed that removing the load's resolution would let `bundle` pack such a project. (Settled by the
+  brief's scope, the two checks of a default (`defcheck.c:646`, `decl.c:407`), and U3.)
+- Re-decided at P0-1 (2026-12-19): the fit has a second caller, at writing (`sema.c:7035`) as at the range start:
+  `ozni_sema_eval_param` (`serve.c:741`) asks `ozni_sema_default_fits` (`serve.c:678`–`:690`) quietly, at `:786`,
+  whether an entry's parameter takes its default, and binds it only if it does. That is the same question, so
+  `ozni_decl_default` is the function `ozni_sema_default_fits` becomes, moved to `decl.c`, with two callers: the
+  definition check of every default and the binding of a parameter's default; its line of `scripts/deciders.txt` says
+  2 (D8, S17). Reason: a decider whose line says 1 while a second place asks the same question would leave the second
+  way D8 exists to refuse; the alternative, a second function for the binding, is that second way.
 
 ### D13. The defaults of an options type's fields [decided]
 
-- **Decision:** an options block reads a field it does not write from the nearest type that gives the field a
-  default (its own type, then that type's parents, then `Options`), through the one function that reads an options
-  value (`options_value`, `config.c` after plan D); `options home` below then gives the same `SAF004` as
-  `homeWritten`, and the diners it reads count as people (D9: `people_differ` and the plates see one diner). A count
-  of a type's default (`cooks: Count = 2.5`) is read by the count function of D15 and D16 like a written one, and its
-  diagnostic is at the default. (Decided by the owner, as recommended, 2026-12-17.)
+- **Decision:** an options block reads a field it does not write from the nearest type that gives the field a default
+  (its own type, then that type's parents, then `Options`), through the one function that reads an options value
+  (`options_value`, a `static inline` of `sema_int.h:1005` that reads a block through `ozni_sema_block_value`,
+  `config.c:200`); `options home` below then gives the same `SAF004` as `homeWritten`, and the diners it reads count as
+  people (D9: `ozni_sema_people_differ` and the plates see one diner). A count of a type's default (`cooks: Count =
+  2.5`) is read by the count function of D15 and D16 like a written one, and its diagnostic is at the default. (Decided
+  by the owner, as recommended, 2026-12-17.)
 - Measured at writing (the findings' `p24`, probe `oj/avoid`): `type HomeOptions : Options { diners: [Diner] =
   [Diner { allergies: [wheat] }] }` and `options home : HomeOptions {}` give `result ok` for a toast of naan, where
   `options homeWritten : HomeOptions { diners: [Diner { allergies: [wheat] }] }` gives `SAF004 allergen ["wheat",
   "t"]`: the options block reads a field it does not write from `Options`' own defaults, not from its type's. Plan 7's
-  §8 handed it to the owner.
+  §8 handed it to the owner. At the range start the same (probe `oj/avoid` with `make bananaMilk` and a milk
+  allergy: `home` gives `result ok`, `homeWritten` `SAF004 allergen ["milk", "drink"]`).
 - **Reason:** a default written in a type is written, and dropping it is U5's breach; a diner list dropped in silence
   hides an allergy (U6).
 - **Alternative (not taken):** leave it; a type's field default is checked (D12) but not applied, and §8 keeps naming
@@ -324,33 +357,40 @@ is released at the end of plan F (Q7).
 
 ### D14. Names and keys without a fixed length [decided]
 
-- **Decision:** no name or key of the core is composed in a fixed buffer whose overflow changes a result. The
-  composed names (a capitalized implicit type, `sema.c:5728` and `plan.c:21`; a qualified member, `sema.c:708`; a
-  `Spec` type, `sema.c:2639` and `defs.c:851`; a field name, `sema.c:2927`, `:3368`, `:5309`; a sub-reference,
-  `sema.c:5101`, whose `'0' + k` also breaks at the tenth part (`:5108`); a prefixed name, `sema.c:7060`; a unit's label, `plan.c:43`; a dimension's name, `sema.c:344`; a
-  type's name, `defs.c:802`, `:827`; a module's path, `resolve.c:401`, `:567`; a capitalized item, `resolve.c:1364`;
-  the diagnostic's English name, `render.c:185`; the phrases' language, `bundle.c:745`) are composed in an `ozni_buf`
-  or interned from parts by one helper of `intern.c`, `ozni_intern_join`, with no length limit. The conditions plan D
-  kept on its keys of values (a cut whose text key would hold 512 bytes or more gets no key; a wash mark whose
-  `TYPE/STATE` passes 256 bytes is keyed by its type alone; D's D15) are removed, so its pins `sched/cut-key-long` and
-  `wash/food-key-long` change (§4.11). The lexer's small buffer (`lex.c:136`, which falls back to the arena) allocates
-  from the arena always. (Settled by U5 and the brief's scope, which names the name buffers, and plan D's §4.9, which left the 512
-  and 256 bytes to this plan; the lexer has no limit on a name's length, `core/src/limits.def`.)
+- **Decision:** no name or key of the core is composed in a fixed buffer whose overflow changes a result. The composed
+  names (at the range start: a capitalized implicit type, `eval.c:880` and `plan.c:27`; a qualified member, `food.c:51`;
+  a `Spec` type, `config.c:13` and `defs.c:851`; a field name, `config.c:317`, `require.c:60`, `eval.c:385`; a
+  sub-reference, `eval.c:178`, whose `'0' + k` also breaks at the tenth part (`:184`); a prefixed name, `serve.c:811`; a
+  unit's label, `plan.c:49`; a dimension's name, `units.c:222`; a type's name, `defs.c:802`, `:827`; a module's path,
+  `resolve.c:405`, `:571`; a capitalized item, `resolve.c:1377`; the diagnostic's English name, `render.c:185`; the
+  phrases' language, `bundle.c:733`; the writing's places are §3's) are composed in an `ozni_buf` or interned from parts
+  by one helper of `intern.c`, `ozni_intern_join`, with no length limit. The conditions plan D kept on its keys of
+  values (a cut whose text key would hold 512 bytes or more gets no identity, `text_key_len`, `plan.c:352`, tested at
+  `:381`; a wash mark whose `TYPE/STATE` passes 256 bytes is keyed by its type alone, `wash_food_of`,
+  `require.c:224`–`:231`; D's D15) are removed, so its pins `sched/cut-key-long` and `wash/food-key-long` change
+  (§4.11). The lexer's small buffer (`lex.c:136`, which falls back to the arena) allocates from the arena always.
+  (Settled by U5 and the brief's scope, which names the name buffers, and plan D's §4.9, which left the 512 and 256
+  bytes to this plan; the lexer has no limit on a name's length, `core/src/limits.def`.)
 
 ### D15. The counts read from a quantity and their rows [decided]
 
 - **Decision:** one function, `ozni_sema_count(sema *s, ozni_qty q, ozni_limit_id row, uint32_t *out)`, reads every
   count, and four rows join `core/src/limits.def`: `people` 9999, `kitchenUnits` 99 (the units of one kitchen tool or
-  place, `count` × `burners`), `tableware` 9999 (the count of one entry of `tableware`, `sema.c:6436`, which plates
-  for as many people as `people` allows) and `cooks` 99. Past its row a count is `MAC005 internalLimit [ROW, LIMIT]`
-  (not relaxable, plan B2), and the run goes on with the count unknown: an entry of a kitchen gives no unit (a step
-  that needs it is `KIT002` as for a kitchen without it), a tableware entry no plate, and the cooks the default of
-  `Options` (1). `MAC005` stops no run (`limits.c:30`–`:40`). (Decided by the owner, as recommended, 2026-12-17.)
-- Measured at writing: a tool's `count` is cast to 32 bits (`plan.c:637`, `sema.c:6436`), so `count: 4294967297` is one
-  board (the findings' `i01b`); a kitchen entry gets at most 99 units (`u < 100`, `plan.c:641`) whatever `count` ×
-  `burners` says; `cooks` is cast the same way (`plan.c:654`); `people` passes only below 10,000 for the plates and
-  below 100,000 for a choice (D9). The std types `count: Count in 0.. = 1`, `burners: Count in 1.. = 1` and `cooks:
-  Count in 1.. = 1` (`stdlib/prelude.ozen:854`, `:864`, `:912`) bound them below and not above.
+  place, `count` × `burners`), `tableware` 9999 (the count of one entry of `tableware`, `allocate_vessels`,
+  `serve.c:188`, which plates for as many people as `people` allows) and `cooks` 99. Past its row a count is `MAC005
+  internalLimit [ROW, LIMIT]` (not relaxable, plan B2), and the run goes on with the count unknown: an entry of a
+  kitchen gives no unit (a step that needs it is `KIT002` as for a kitchen without it), a tableware entry no plate, and
+  the cooks the default of `Options` (1). `MAC005` stops no run (`limits.c:19`–`:30`). (Decided by the owner, as
+  recommended, 2026-12-17.)
+- Measured at writing, and again at the range start (the lines are the range start's): a tool's `count` is cast to 32
+  bits (`add_kitchen_units`, `plan.c:748`; `allocate_vessels`, `serve.c:188`), so `count: 4294967297` is one board
+  (the findings' `i01b`; probe `oj/count` at the range start: one `board#1`); a kitchen entry gets at most 99 units
+  (`u < 100`, `plan.c:752`) whatever `count` × `burners` (`:750`) says; `cooks` is cast the same way (`count_cooks`,
+  `plan.c:767`: `cooks: 100` and `--cooks 100` schedule 100 cooks, `cooks: 4294967297` one); `people` passes only below
+  10,000 for the plates and below 100,000 for a choice (D9). The std types `count: Count in 0.. = 1`, `burners: Count
+  in 1.. = 1` and `cooks: Count in 1.. = 1` (`stdlib/prelude.ozen:844`, `:854`, `:902`) bound them below and not
+  above. The context marks a row in one bit of a `uint32_t` (`limits.c:17`, `static_assert(OZNI_LI_COUNT <= 32)`), so
+  the four rows make 16 of 32.
 - **Reason:** the values keep the range start's effective bounds where one exists (9,999 people for the plates, 99
   units), so no input under them changes; `cooks` and tableware had none but the 32-bit cast, and 99 matches the
   units a kitchen can give the cooks work on, 9,999 the plates of the most people.
@@ -362,12 +402,19 @@ is released at the end of plan F (Q7).
 ### D16. A count that is not a whole number [decided]
 
 - **Decision:** the count function of D15 refuses a value that is not a whole number with a new error,
-  `TYP0xx wholeCount [FIELD, VALUE]` ("FIELD counts things and takes a whole number, not VALUE"), at the value; the
+  `TYP045 wholeCount [FIELD, VALUE]` ("FIELD counts things and takes a whole number, not VALUE"), at the value; the
   code is the next of `TYP` at the range start (`TYP044` if plan B2 adds `TYP043 foodArithmetic`, else `TYP043`),
   assigned at P0-1. (Decided by the owner, as recommended, 2026-12-17.)
-- Measured at writing (probe `oj/frac`): `count: 1.5` is one board, `cooks: 2.5` is one cook (`schedule … cooks=1`),
-  and `people: 2.5` falls through to the diners or to one person, each with no diagnostic (`den == 1` tests,
-  `plan.c:637`, `:654`, `sema.c:6355`).
+- Re-decided at P0-1 (2026-12-19): plan B2 added `TYP043 foodArithmetic` (`core/src/diag_codes.def:174`, the last
+  row of `TYP`; `core/src/diag_retired.def` retires no later `TYP`), and P1-4 appends D17's `kindCycle` before P3-1
+  appends this code (D4), so `kindCycle` is `TYP044` and `wholeCount` `TYP045`. Reason: the registry is appended in
+  the order of the commits (`G-CORE-DIAG-APPEND`), and numbering the codes in that order keeps the file's order the
+  codes' order; the alternative, `TYP044` appended after `TYP045`, passes the lint but reads out of order in
+  `reference/diagnostics.md`.
+- Measured at writing (probe `oj/frac`), and again at the range start: `count: 1.5` is one board, `cooks: 2.5` and
+  `--cooks 2.5` are one cook (`schedule … cooks=1`), and `people: 2.5` falls through to the diners or to one person,
+  each with no diagnostic (`den == 1` tests, `plan.c:748`, `:767`, `serve.c:107`; `plan.c:637`, `:654`,
+  `sema.c:6355` at writing).
 - **Reason:** U5: a written 1.5 becomes 1 with no word; the types say `Count`, which is a dimension and takes 1.5, so
   the check of the type cannot say it.
 - **Alternative (not taken):** leave fractions as they are and name them in §8. No new code, no change of an input
@@ -376,18 +423,21 @@ is released at the end of plan F (Q7).
 
 ### D17. A cycle of kinds named [decided]
 
-- **Decision:** a cycle among the parents of traits, kinds and types (`trait A : B`, `trait B : A`; `trait A : A`;
-  `kind KA : KB`, `kind KB : KA`; `type TA : TB`, `type TB : TA`; a cycle of three; a cycle across two modules or a
-  package) is a new error, `TYP0xx kindCycle [NAME, …, NAME]`, the names of the cycle from its first declaration
-  by position (the file's order of the load, then the offset) and back to it, at that declaration, reported once
-  per cycle by the load (as `TYP004 unitCycle` names a cycle of
-  units, `sema.c:513`–`:535`); the walks of the parents (`descends`, `ozni_sema_decl_has_trait`) stop at a declaration of
-  a cycle without `MAC005 typeDepth`. A chain of parents deeper than `typeDepth` (32) and with no cycle keeps its
-  `MAC005` (`limits/internal-typeDepth-over` unchanged). The code is the next of `TYP` after D16's `wholeCount`. At
-  writing a cycle is `MAC005 internalLimit ["typeDepth", "32"]` at `1:1` and nothing
-  else (L3, probe `oj/typecycle`, the findings' `p04`; the audit's probe gives the same for kinds, types and a cycle of
-  three); a cycle of ingredients is `TYP029 declarationKind` already and stays so. (Settled by the brief's scope, a cycle named by a diagnostic of its own, and the form
-  of `unitCycle`.)
+- **Decision:** a cycle among the parents of traits, kinds and types (`trait A : B`, `trait B : A`; `trait A : A`; `kind
+  KA : KB`, `kind KB : KA`; `type TA : TB`, `type TB : TA`; a cycle of three; a cycle across two modules or a package)
+  is a new error, `TYP044 kindCycle [NAME, …, NAME]`, the names of the cycle from its first declaration by position (the
+  file's order of the load, then the offset) and back to it, at that declaration, reported once per cycle by the load
+  (as `TYP004 unitCycle` names a cycle of units, `report_cycle`, `units.c:389`–`:411`); the walks of the parents
+  (`defcheck.c`'s two `descends`, `:767` and `:1593`, and `ozni_sema_decl_has_trait`, `food.c:790`) stop at a
+  declaration of a cycle without `MAC005 typeDepth`. A chain of parents deeper than `typeDepth` (32) and with no cycle
+  keeps its `MAC005` (`limits/internal-typeDepth-over` unchanged). The code was to follow D16's `wholeCount`; it is
+  `TYP044`, the next of `TYP` at the range start, since P1-4 comes before P3-1 (re-decided at P0-1, D16). At writing a
+  cycle is `MAC005 internalLimit ["typeDepth", "32"]` at `1:1` and nothing else (L3, probe `oj/typecycle`, the findings'
+  `p04`; the audit's probe gives the same for kinds, types and a cycle of three); at the range start the same when a
+  walk reaches the cycle (an ingredient of trait `A`), and a cycle that no declaration reaches gives nothing at all
+  (`result ok`), so only a check at the load, not a walk, can name it; a cycle of ingredients is `TYP029
+  declarationKind` already and stays so. (Settled by the brief's scope, a cycle named by a diagnostic of its own, and
+  the form of `unitCycle`.)
 
 ### D18. Arrays bounded by a literal [decided]
 
@@ -404,7 +454,11 @@ is released at the end of plan F (Q7).
   `ozni_ival frac[16]`, `position ps[64]`, `ozni_str args[32]`, …); some are guarded by a row of `limits.def` written
   as a number (`value params[32]` beside `actionParams` 32), some fall back in silence (`frac[16]`: a `contains` of 17
   items has no property, `sema.c:1101`; `args[32]`: a cycle of 33 units is named by its first 32), and some are digit
-  buffers (`char num[24]`).
+  buffers (`char num[24]`). At the range start the same pattern finds 116 (P3-3 takes the inventory again with the
+  lint's first run): plan D's `ozni_u64_digits` made the digit buffers `char num[20]` and `char out[20]` (18 lines with
+  `[20]`, `buf.h:21` among them); `frac[16]` is `contains_prop`'s (`food.c:448`, the test `n == 16` at `:458`);
+  `args[32]` is `report_cycle`'s in `units.c:400` and in `resolve.c:748`; and the part `unitset` holds
+  `unit_stack[256]` (`sema_int.h:251`) beside the row `unitDepth` 256.
 - **Reason:** a literal bound is the form every silent limit of the findings took; a rule on the form, not on a list,
   holds the next one.
 - **Alternative (not taken):** change only the arrays the findings name (`frac[16]`, `args[32]` of the unit cycle, the
@@ -413,20 +467,21 @@ is released at the end of plan F (Q7).
 
 ### D19. One writer of a JSON string [decided]
 
-- **Decision:** `ozni_buf_json` (`core/src/buf.c:63`: `\"`, `\\`, and every other character below U+0020 as
-  `\u00XX`) is the one writer of a JSON string: `jstr` (`defs.c:16`, which writes `\n` and `\t` as two-character
-  escapes) and `put_json_str` (`plan_out.c:28`, which escapes nothing) are removed and their callers call it, and the
-  text diagnostics' `args=[…]` and `fixes=[…]` (`render.c:161`, `:179`, which use `ozni_buf_quoted`) are written by
-  it, since they are JSON arrays: `scripts/check-format-same.py:97`–`:99` decodes them with `json.JSONDecoder`.
-  `ozni_buf_quoted` (`buf.c:48`, `\"`, `\\` and `\n`) stays for the jobs it is right for, an Ozen string literal:
-  the one `bundle` writes into a source (`bundle.c:330`, `:502`–`:522`, `:673`–`:696`) and the one `debug ast` prints
-  for a string node and a bundle's `from` (`render.c:354`, `:371`; the goldens `syntax/multiline-string` and
-  `decl/phrases` print through it and do not change); it is renamed `ozni_buf_ozen_string`. `G-CORE-WRITERS` (plan D)
-  gains a rule: no function of `core/src` outside `buf.c` writes the escape of a quote or of a control character, in
-  a string (`"\\\""`, `"\\u00`) or in a character array (`{'\\', 'u'`, `{'\\', ch}`, `'\\', (char)`). (Settled by plan D's §4.9, which left the four
-  writers to this plan, and U2: one string prints the same in every output; `ozni_buf_json`'s form is the one most JSON
-  outputs already print (the IR, the record and the schedule's names), so it changes the fewest outputs; P4-1 counts
-  the outputs each form would change and writes the numbers in its commit message.)
+- **Decision:** `ozni_buf_json` (`core/src/buf.c:67` at the range start, `:63` at writing: `\"`, `\\`, and every other
+  character below U+0020 as `\u00XX`) is the one writer of a JSON string: `jstr` (`defs.c:16`, which writes `\n` and
+  `\t` as two-character escapes) and `put_json_str` (`plan_out.c:28`, which escapes nothing) are removed and their
+  callers call it, and the text diagnostics' `args=[…]` and `fixes=[…]` (`render.c:161`, `:179`, which use
+  `ozni_buf_quoted`) are written by it, since they are JSON arrays: `scripts/check-format-same.py:102`–`:104` decodes
+  them with `json.JSONDecoder`. `ozni_buf_quoted` (`buf.c:52`, `\"`, `\\` and `\n`) stays for the jobs it is right for,
+  an Ozen string literal: the one `bundle` writes into a source (`bundle.c:331`, `:493`–`:518`, `:661`–`:684`) and the
+  one `debug ast` prints for a string node and a bundle's `from` (`render.c:354`, `:371`; the goldens
+  `syntax/multiline-string` and `decl/phrases` print through it and do not change); it is renamed
+  `ozni_buf_ozen_string`. `G-CORE-WRITERS` (plan D) gains a rule: no function of `core/src` outside `buf.c` writes the
+  escape of a quote or of a control character, in a string (`"\\\""`, `"\\u00`) or in a character array (`{'\\', 'u'`,
+  `{'\\', ch}`, `'\\', (char)`). (Settled by plan D's §4.9, which left the four writers to this plan, and U2: one string
+  prints the same in every output; `ozni_buf_json`'s form is the one most JSON outputs already print (the IR, the record
+  and the schedule's names), so it changes the fewest outputs; P4-1 counts the outputs each form would change and writes
+  the numbers in its commit message.)
 
 ### D20. The heating steps declare the temperature they leave (L8) [decided]
 
@@ -439,11 +494,18 @@ is released at the end of plan F (Q7).
   `stdlib/prelude.ozen` whose output sets `doneness` and whose `uses`, or one of whose variants' `uses`, names
   `HeatSource`, but whose output does not set `temp`. `reference/language.md` (the table of `temp`'s actions and the paragraph of
   `serve:`) and `docs/concept.md` (the reason of `serve:`) say it. (Decided by the owner, as recommended, 2026-12-17.)
+- Re-checked at P0-1 (2026-12-19): plan G moved the paragraphs (the table of the axes, `reference/language.md:414`,
+  names `temp`'s actions `chill`, `freeze`, `warm` and `boilWater`; the sentence on the cooking steps is `:910`; the
+  reason of `serve:` is `docs/concept.md:279`, in "A dish is a type"). `reference/std.md`, which
+  `tools/refgen/refgen.py` generates from `debug definitions` (at writing too), prints each action's signature with
+  its output (`## \`simmer\``, `:496`–`:499`), so the change also generates it again (`G-DOCS-REFERENCE`,
+  `refgen.py --check`), which the decision did not name. The decision holds: the seven actions and their outputs are
+  the writing's (`stdlib/prelude.ozen:709`–`:757`).
 - Measured at writing (the findings' `p08`, probe `oj/temp`): `simmer([water, sliced], 15 min)` leaves `Water` with no
-  `temp` and the onion `doneness: done` only; `reference/language.md:589` says "`simmer`, `fry` and the other steps that
-  cook a food do not change its `temp`". A project's action whose output is `x<doneness: done, temp: hot>` already
-  sets `temp: hot` on every leaf that has the axis (`Mixture<contains Water<temp: hot>, contains Onion<…, temp: hot>>`),
-  so the change needs no core code.
+  `temp` and the onion `doneness: done` only; `reference/language.md:589` (`:910` at the range start) says "`simmer`,
+  `fry` and the other steps that cook a food do not change its `temp`". A project's action whose output is `x<doneness:
+  done, temp: hot>` already sets `temp: hot` on every leaf that has the axis (`Mixture<contains Water<temp: hot>,
+  contains Onion<…, temp: hot>>`), so the change needs no core code.
 - **Reason:** it is a declared result, as `chill` declares `chilled`, in the ledger and not a prediction (the layer
   rule); every leaf of a heated pot is hot, so the axis is set on every leaf that has it, liquids included; the value
   `hot` is the one level the std has between `warm` and `boiling`.
@@ -463,120 +525,204 @@ is released at the end of plan F (Q7).
   of `eval_entry` that D's P3-4 left out of the layers' order, if any, which P0-1 adds to Phase 4 as tasks of their
   own when they change an output and to §1's "Out of scope" otherwise. (Settled by the brief, which puts in plan E's scope every item plan D's §4.9
   leaves to E because it changes an output.)
+- Re-decided at P0-1 (2026-12-19), from plan D's §4.9 as its last commit of code leaves it (`3e7433d5`; D's end commit
+  moves the file and changes no code) and plan C's §9 (`git show d617d995^:plans/ozen-cli-entries.md`):
+  - The four writers (D19), the two definition checks of `minDoneness` (`defcheck.c:1611`–`:1708`,
+    `ledger.c:770`–`:864`; D11) and of the defaults (`defcheck.c:646`, `decl.c:407`; D12), `ozni_defcheck` in
+    `ozni_project_load` (D6), and the 512 and 256 bytes (`text_key_len`, `wash_food_of`; D14) are in scope as written.
+  - D's P3-4 left one call of `eval_entry` out of the layers' order: `ozni_limit_steps` (`run.c:95`), after
+    `ozni_sema_schedule_entry` (`run.c:92`, `plan.c:1528`), whose own work counts in the steps; called at the end of
+    `ozni_sema_schedule_entry` the outputs are the same (D measured `0 differ`). It changes no output, so the rule
+    above would put it out of scope; it is P4-3, a task of its own, instead. Reason: D left it to this plan by name,
+    the move is one call in `plan.c` and one in `run.c`, and out of scope it would keep `eval_entry`'s one late call
+    with no plan to move it; the task's done condition is `G-OJ-SAME` with no line of §9 for it.
+  - Plan C handed on `core/src/levels.c`'s 64-bit mask of the command line's fixed levels (`fixed_levels`,
+    `:462`–`:466`, `by < 64`): a SAF selector given as the 65th or a later level name keeps SAF's severity but prints
+    no `SAF002 fixedSeverity` line, a silent drop of U5. It is in scope: S80 and P3-3, where the mask becomes a table
+    that grows with the level names (D18's third form). Reason: it is the one silent limit an earlier plan handed to
+    this plan's judgment of limits; the alternative, a row of `limits.def` for the level names, would refuse a command
+    line that plan C accepts (C's S66).
 
 ### D22. The end [decided]
 
 - **Decision:** the end commit records the result in §9, moves this file to a line of `plans/README.md` and removes the
-  overview item; the plan's `plan:` rows have become `lint` rows (`G-CORE-BOUNDS` of D18, `G-STD-HEAT-TEMP` of
-  D20) or left; the `G-OJ-*` goals leave with the file. (Settled by the overview's Plans.)
+  overview item; the plan has no `plan:` row (D3, re-decided at P0-1: `G-CORE-BOUNDS` of D18 and `G-STD-HEAT-TEMP`
+  of D20 are `lint` rows from their tasks); the `G-OJ-*` goals leave with the file. (Settled by the overview's Plans.)
 
 ---
-## 3. Facts (2026-12-17, at writing, `HEAD` `7afe2769`; taken again by P0-1 at the range start)
+## 3. Facts (2026-12-17, at writing, `HEAD` `7afe2769`; taken again by P0-1 at the range start, 2026-12-19)
 
-- Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release`, on
-  copies of the inputs in a scratch folder. Plans A, G, B1, B2, C and D run between this writing and the range start:
-  D moves the code of `sema.c` into the files of its §4.3 and the members of `struct sema` into the parts of its §4.4,
-  so every line number below is the writing's, and the file a function lives in at the range start is D's (named here
-  where the plan depends on it). P0-1 takes the map again (§3.1).
+- **At the range start** (P0-1, 2026-12-19, taken at `3e7433d5`, plan D's last commit of code; D's end commit, which
+  records it and moves its file, changes no code, and the range start of §9 has the same code): plans A, G, B1, B2, C
+  and D have ended and `v0.9.0` is the newest tag (`ozen 0.9.0`, the std `0.9.0`, the estimates `0.5.0`). The facts
+  below are the range start's, taken with `scripts/build-core.sh` (the four configurations build: `core-build: 4
+  configs of 4 listed, 0 failed`) on copies of the inputs in a scratch folder; where a number moved, the writing's
+  (`7afe2769`, `ozen 0.8.0`, the estimates `0.4.0`) follows it. The line numbers of §2, §3, §4 and §6 are the range
+  start's but where a sentence says "at writing", and each task finds a place by its name. Every probe of the writing
+  that §2 and §4 rely on gives the same at the range start but one (`oj/typecycle`, below); the outputs of a probe
+  whose input changed are the range start's. What moved since the writing: plan D split `sema.c` into the files of its
+  §4.3 (`units.c`, `food.c`, `ir_record.c`, `ledger.c`, `allergen.c`, `config.c`, `require.c`, `call.c`, `eval.c`,
+  `serve.c`, `dish.c`, `record.c`, `decl.c`, `entry.c`, `sema.c`) and `struct sema` into the parts of its §4.4
+  (`eval`, `unitset`, `config`, `irb`, `recs`, `asks`, `plates`, `washing`, `settled`, `sched`, `outputs`,
+  `narration`), so `s->in_decl` is `s->eval.in_decl` and `s->servings` `s->eval.servings`; it made the definition
+  checks that need the check's state one entry, `ozni_decl_check` (a line of `scripts/deciders.txt`), the field names
+  identifiers (`OZNI_F_*`, `fields.def`'s seventh column, `ozni_field_id`), the decimal digits one function
+  (`ozni_u64_digits(char out[20], …)`, `buf.c`) and the JSON names one (`ozni_out_json_name`, `ir_out.c`), and it left
+  the standing lints `G-CORE-WRITERS`, `G-CORE-FIELD-NAMES`, `G-CORE-SIZE`, `G-CORE-INCLUDES` and `G-CORE-LAYERS`' part
+  rules (`reach`, `write`); plan B2 added `TYP043 foodArithmetic` and removed the allergens' text buffers; plan C made
+  the command's flags one registry (`cli/src/flags.def`, `G-CLI-FLAGS`) and handed on `levels.c`'s 64-bit mask (D21);
+  plan G moved the paragraphs of the documents D20 changes. Plan A's goals this plan uses (D3): `G-CORE-SPEED`,
+  `G-REPO-PUBLIC`, the comparison's summary line `compare: N contexts, M runs, D differ, K allowed, S stale, P% allowed`
+  with its refusal of a `--changed` line of every context that has no rule, and a line of
+  `scripts/red-first-exceptions.txt` as `SHA cannot fail first because REASON`; a goal of a plan gate carries the
+  plan's prefix (`scripts/check-gates.py lists`).
 - **Units, two resolutions** (I8-2): the recipes' check resolves a unit to a factor and a vector of dimensions
-  (`unit_path`, `sema.c:395`–`:438`; `unit_resolve`, `:537`–`:602`; the table built by `ozni_sema_build_units`,
-  `:604`–`:658`, at `run.c:193` for the std and `:223` for a project, after the definition checks). The definition
-  checks resolve it again (`defcheck.c:841`–`:930`): a `dimension` of at most 8 names (`:841`–`:845`; a ninth is
-  dropped, `:918`), and a unit's dimension taken from its written `: Dimension` only (`unit_dimension`, `:887`–`:897`).
-  `ozni_project_find_unit` (`resolve.c:1962`) has two callers, `sema.c:384` and `defcheck.c:879`. `ozni_defcheck_quantity`
-  (`defcheck.c:947`) is called by the definition checks through `quantity` (`:978`; called at `:545`, `:1064`, `:1299`,
-  `:1665`) and by the estimates' data
-  check (`estimate_check.c:126`, `:394`). The estimates' data check runs in the std's path at `check.c:62` (before
-  `ozni_sema_std`) and in a project's at `run.c:229` (after the table, only with the estimates on).
-- **The effect** (probes `oj/i03`, `oj/propunit`): with `unit lump = 100 g`, a `heatUp: 2..4 lump` passes the data
-  check and the step gets `info ASM010 estimatedDuration ["simmer", "260..520 s", "heating"]`, while `heatUp: 2..4 g`
-  gets `warning EST004 estimatesFieldType ["heatUp", "Time", "Mass"]` and the step `SCH012 durationUnknown`; with
-  `unit stick = 1 min`, an ingredient's `props { unitWeight: 2 stick }` passes, while with `unit tick : Time = 1 min`
-  `unitWeight: 2 tick` gets `TYP001 dimension ["Time", "Mass/Count"]`. The recipes' check knows `stick`'s dimension:
-  a pot's `capacity: 3 stick` with `unit stick = 100 g` is `TYP001 ["Mass", "Volume"]` (the findings' `i02`).
-  `heating_model` (`estimate.c:184`–`:201`) adds `heatUp` scaled and `soften` with no dimension test; the values the
-  models read pass `ozni_estimate_value`, the decider of `scripts/deciders.txt` (3 callers).
-- **People, three counts** (I8-3): `plate_people` (`sema.c:6352`–`:6369`) reads `people`, the entry's `servings`, the
+  (`unit_path`, `units.c:271`–`:312`; `unit_resolve`, `:413`–`:478`; the table built by `ozni_sema_build_units`,
+  `:480`–`:532`, at `run.c:137` for the std and `:158` for a project, after the definition checks), into the part
+  `unitset` (`sema_units`, `sema_int.h:247`–`:254`). The definition checks resolve it again (`defcheck.c:890`–`:994`):
+  a `dimension` of at most 8 names (`:890`–`:894`; a ninth is dropped, `:970`), and a unit's dimension taken from its
+  written `: Dimension` only (`unit_dimension`, `:936`–`:946`). `ozni_project_find_unit` (`resolve.c:1986`) has two
+  callers, `units.c:260` (`unit_lookup`) and `defcheck.c:928` (`unit_named`). `ozni_defcheck_quantity`
+  (`defcheck.c:996`) is called by the definition checks through `quantity` (`:1024`; called at `:578`, `:1113`,
+  `:1349`, `:1779`) and by the estimates' data check (`estimate_check.c:127`, `:344`). The estimates' data check runs
+  in the std's path at `check.c:74` (after `ozni_defcheck` at `:73`, before `ozni_sema_std` at `:75`) and in a
+  project's at `run.c:164` (after the table, only with the estimates on, `:163`); a project's `ozni_defcheck` runs at
+  the end of `ozni_project_load` (`resolve.c:1897`).
+- **The effect** (probes `oj/i03`, `oj/propunit`, at the range start): with `unit lump = 100 g`, a `heatUp: 2..4 lump`
+  passes the data check and the step gets `info ASM010 estimatedDuration ["stewAlone", "680..1120 s", "heating"]`
+  where `heatUp: 2..4 min` gives `600..960 s` (200..400 g added as seconds; the writing's input gave `["simmer",
+  "260..520 s", "heating"]`), while `heatUp: 2..4 g` gets `warning EST004 estimatesFieldType ["heatUp", "Time",
+  "Mass"]` and the step `SCH012 durationUnknown`; with `unit stick = 1 min`, an ingredient's `props { unitWeight: 2
+  stick }` passes, while with `unit tick : Time = 1 min` `unitWeight: 2 tick` gets `TYP001 dimension ["Time",
+  "Mass/Count"]`. The recipes' check knows `stick`'s dimension: a pot's `capacity: 3 stick` with `unit stick = 100 g`
+  is `TYP001 ["Mass", "Volume"]` (the findings' `i02`). `heating_model` (`estimate.c:187`–`:203`) adds `heatUp`
+  scaled and `soften` with no dimension test; the values the models read pass `ozni_estimate_value`, a decider of
+  `scripts/deciders.txt` (3 callers).
+- **People, three counts** (I8-3): `plate_people` (`serve.c:103`–`:121`) reads `people`, the entry's `servings`, the
   options' `servings` and the diners, each only when it is a whole number above 0 and below 10,000, and else 1;
-  `plate_share` (`:6658`–`:6667`) reads `people` or `servings` with no bound; a choice's even split
-  (`:7899`–`:7905`) reads `people` below 100,000, else 1. `menu dinner(people: 9999)` with two plates gives `KIT003
-  vesselShortage ["FlatPlate", "9999", "2"]`; `people: 10000` gives nothing (the findings' `i06`); `people: 2.5` gives
-  nothing (probe `oj/ppl`). The literal `"people"` is in `sema.c` 7 times (`ozni_sema_intern(s, "people", 6)`).
+  `plate_share` (`serve.c:404`–`:413`) reads `people` or `servings` with no bound; a choice's even split
+  (`ozni_sema_eval_choose`, `dish.c:915`–`:920`) reads `people` below 100,000, else 1. Probe `oj/ppl` at the range
+  start (`menu dinner(people: N)` with two soup bowls): `people: 9999` gives `KIT003 vesselShortage ["SoupBowl",
+  "9999", "2"]`; `people: 10000` gives nothing (the findings' `i06`); `people: 2.5` gives nothing. The literal
+  `"people"` is in the core 7 times (`serve.c` 5, `dish.c` 2; 5 of them `ozni_sema_intern(s, "people", 6)`), as in the
+  writing's `sema.c`.
 - **Built-ins, two typings** (I8-6, L6): `builtins.def` has 7 rows (`ceil`, `floor`, `min`, `max`, `len`, `volume`,
-  `split`) with a count and two sorts; `builtin_named` (`sema.c:5335`–`:5347`) reads it for the call's check
-  (`eval_builtin`, `:5349`–`:5460`), which reports `NAM012` and `NAM013` except inside a declaration (`if
-  (s->in_decl) continue;`, `:5372`). The typing of a `takes` (`takes_type_of`, `:8688`–`:8743`) names the built-ins as
-  text (`str_is(fn, "min")`, …) and checks no arity: `takes ceil(wait, wait, wait)` gives nothing, while `ceil(2 min,
-  3 min)` in a recipe is `NAM012 arity ["ceil"]` at the second argument (the findings' `i07`); `takes 1 min * ceil(2.5,
-  foo: 1)` gives nothing and the recipe's `ceil(2.5, foo: 1)` `NAM013 ["ceil", "foo"]`; `takes max(wait)` gives `TYP001
-  dimension ["max(wait)", "Time"]` (the findings' `p06`). 11 lines of `core/src` compare a built-in's name as text
-  (`str_is(name|fn, "…")`).
-- **`minDoneness`, two rules** (I8-7): the definition check (`defcheck.c:1455`–`:1575`: `lowest_doneness`,
-  `cooked_only`, `contains_cooked`, `min_doneness`) and the ledger (`ledger.c:769`–`:860`: `doneness_rank`,
-  `cand_written_min`, `cand_min_doneness`, `ozni_sema_min_doneness`). At a `contains` deeper than `containsDepth` (8) the
-  first answers "no" (`:1509`–`:1511`) and the second reports `MAC005` (`:819`–`:822`). Probe `oj/contains10` (`C0` a
-  `Hazard` meat, `C1` to `C10` each containing the one below, none with `doneness`): `TYP013 axisValue ["doneness",
-  "done"]` at `C1` to `C9` and none at `C10`, and `MAC005 ["containsDepth", "8"]` when a recipe uses `C10`. A second
-  `lowest_doneness` (`sema.c:3566`–`:3580`) gives the lowest doneness among a food's leaves.
-- **Defaults, two checks** (I8-8): `defcheck.c`'s `defaults` (`:609`–`:625`) resolves the names of the defaults of
-  parameters and type fields whose type is a quantity or a food; `check_defaults` (`sema.c:9101`–`:9107`) calls
-  `default_fits` for parameters only. Probe `oj/avoid`: an action's `n: AllergenKind = wheet` is `TYP013 axisValue
-  ["AllergenKind", "wheet"]`; a type's field `avoid: [AllergenKind] = [wheet]` gives nothing; an options block of a
-  type whose `diners` has a default reads `Options`' default instead (the findings' `p24`).
+  `split`) with a count and two sorts; `builtin_named` (`eval.c:412`–`:424`, over the `static` table of the type
+  `builtin`, `:406`–`:410`) reads it for the call's check (`eval_builtin`, `:426`–`:536`), which reports `NAM012` and
+  `NAM013` except inside a declaration (`if (s->eval.in_decl) continue;`, `:448`). The typing of a `takes`
+  (`takes_type_of`, `decl.c:28`–`:84`) names the built-ins as text (`str_is(fn, "min")`, …) and checks no arity. Probe
+  `oj/p06` at the range start: `takes ceil(wait, wait, wait)` gives nothing, while `ceil(2 min, 3 min)` in a recipe is
+  `NAM012 arity ["ceil"]` at the second argument (the findings' `i07`); `takes 1 min * ceil(2.5, foo: 1)` gives
+  nothing and the recipe's `ceil(2.5, foo: 1)` `NAM013 ["ceil", "foo"]`; `takes max(wait)` gives `TYP001 dimension
+  ["max(wait)", "Time"]` (the findings' `p06`). 11 lines of `core/src` compare a built-in's name as text
+  (`str_is(name|fn, "…")`: `eval.c` 7, `decl.c` 4).
+- **`minDoneness`, two rules** (I8-7): the definition check (`defcheck.c:1611`–`:1708`: `lowest_doneness`,
+  `written_doneness`, `cooked_only`, `contains_cooked`, `min_doneness`) and the ledger (`ledger.c:770`–`:864`:
+  `doneness_rank`, `cand_written_min`, `cand_min_doneness`, `ozni_sema_min_doneness`). At a `contains` deeper than
+  `containsDepth` (8) the first answers "no" (`:1665`–`:1667`) and the second reports `MAC005` (`:824`–`:826`). Probe
+  `oj/contains10` at the range start (`C0` a `Hazard` meat, `C1` to `C10` each containing the one below, none with
+  `doneness`): `TYP013 axisValue ["doneness", "done"]` at `C1` to `C9` and none at `C10`, under `check` and `debug
+  definitions`, and no `MAC005` when no recipe uses `C10`. A second `lowest_doneness` (`require.c:206`–`:220`) gives
+  the lowest doneness among a food's leaves.
+- **Defaults, two checks** (I8-8): `defcheck.c`'s `defaults` (`:646`–`:663`) resolves the names of the defaults of
+  parameters and type fields whose type is a quantity or a food; `check_defaults` (`decl.c:407`–`:413`, called by
+  `ozni_decl_check` at `:566`) calls `ozni_sema_default_fits` (`serve.c:678`–`:690`) for parameters only, and
+  `ozni_sema_eval_param` (`serve.c:741`) calls it again, quietly, at `:786`, to decide whether an entry's parameter
+  takes its default (D12). Probe `oj/avoid` at the range start: an action's `n: AllergenKind = wheet` is `TYP013
+  axisValue ["AllergenKind", "wheet"]`; a type's field `avoid: [AllergenKind] = [wheet]` gives nothing; an options
+  block of a type whose `diners` has a default reads `Options`' default instead (`home` `result ok`, `homeWritten`
+  `SAF004 allergen ["milk", "drink"]`; the findings' `p24`). The options' values are read by `options_value`
+  (`sema_int.h:1005`, `static inline`) through `ozni_sema_block_value` (`config.c:200`), and the diners by
+  `ozni_sema_diners_list` (`config.c:237`).
 - **Limits** (I8-9, L3): `limits.def` has 12 rows; `G-CORE-LIMIT-PAIRS` (`scripts/check-limit-pairs.py`, CI `checks`)
   wants `tests/golden/limits/internal-ROW-exact.ozen` and `-over.ozen` for each row not bound by an enum of
-  `scripts/limit-bounds.txt`, the `-over` run with `MAC005 internalLimit ["ROW"` and the `-exact` run without it, so a
-  new row needs its pair and nothing else. `ozni_limit_hit` (`limits.c:30`–`:41`) reports a row once per run at `1:1`.
-  A tool's `count` is cast to 32 bits (`plan.c:637`, `sema.c:6436`) and a kitchen entry gives at most 99 units
-  (`u < 100`, `plan.c:641`): `count: 4294967297` is one board (the findings' `i01b`), and `count: 1.5` one board
-  (probe `oj/frac`); `cooks` is cast at `plan.c:654`, and `cooks: 2.5` schedules one cook. 128 arrays of `core/src`
-  have a literal bound above 8 (probe `oj/arrays`, a pattern over the declarations), 22 of them `char buf`, `name` or
-  `tmp` buffers that compose a name and give up in silence when it does not fit (`plan.c:21`, `:43`; `sema.c:344`,
-  `:708`, `:2639`, `:2927`, `:3368`, `:5101`, `:5309`, `:5728`, `:7060`; `defs.c:802`, `:827`, `:851`; `resolve.c:401`,
-  `:567`, `:1364`; `render.c:185`; and the ones plans B2 and D replace: `plan.c:188`, `:334`, `sema.c:3588`, `:3627`). A
-  `contains` of more than 16 items has no property (`frac[16]`, `sema.c:1094`–`:1101`); a unit cycle is named by at
-  most 32 names (`args[32]`, `:524`). A trait cycle is `MAC005 internalLimit ["typeDepth", "32"]` at `1:1` and nothing
-  more (probe `oj/typecycle`; the findings' `p04`); a cycle of ingredients is `TYP029 declarationKind` already, since
-  an ingredient is not a parent (probe `oj/kindcycle`). `repeat 100001` and `repeat 2.5` are `TYP015 type ["Count",
-  "Range"]` (probe `oj/rep`).
-- **Writers** (plan D's §4.9): `ozni_buf_json` (`buf.c:63`) writes `\"`, `\\` and other controls as `\u00XX`;
-  `ozni_buf_quoted` (`buf.c:48`) writes `\"`, `\\` and `\n` and leaves other controls raw, and is used by the text
+  `scripts/limit-bounds.txt` (`allergens` is), the `-over` run with `MAC005 internalLimit ["ROW"` and the `-exact` run
+  without it, so a new row needs its pair and nothing else (`limit-pairs: 20 pairs, 1 excused, 0 not exact, 0 stale`).
+  `ozni_limit_hit` (`limits.c:19`–`:30`) reports a row once per run at `1:1` and marks it in one bit of a `uint32_t`
+  (`static_assert(OZNI_LI_COUNT <= 32)`, `:17`). A tool's `count` is cast to 32 bits (`plan.c:748`, `serve.c:188`) and a
+  kitchen entry gives at most 99 units (`u < 100`, `plan.c:752`): probe `oj/count` at the range start, `count:
+  4294967297` is one board (the findings' `i01b`), and `count: 1.5` one board (probe `oj/frac`); `cooks` is cast at
+  `plan.c:767` (`count_cooks`), and `cooks: 2.5` and `--cooks 2.5` schedule one cook, `cooks: 100` and `--cooks 100` 100
+  cooks, `cooks: 4294967297` one. The pattern of probe `oj/arrays` over the declarations finds 116 arrays of `core/src`
+  with a literal bound above 8 (128 at writing with the same pattern), 20 of them `char` buffers named `buf`, `name`,
+  `tmp`, `small` or `mid` of 32 bytes or more that compose a name and give up in silence when it does not fit
+  (`eval.c:178`, `:385`, `:880`; `food.c:51`; `config.c:13`, `:317`; `require.c:60`; `serve.c:811`; `units.c:222`;
+  `plan.c:27`, `:49`; `defs.c:802`, `:827`, `:851`; `resolve.c:405`, `:571`, `:1377`; `render.c:185`; `bundle.c:733`;
+  `lex.c:136`); the four of the writing that plans B2 and D replaced (`plan.c:188`, `:334`, `sema.c:3588`, `:3627`) are
+  gone. A `contains` of more than 16 items has no property (`frac[16]`, `contains_prop`, `food.c:448`–`:458`); a unit
+  cycle is named by at most 32 names (`args[32]`, `units.c:400`). A trait cycle that a walk reaches (an ingredient of
+  the trait) is `MAC005 internalLimit ["typeDepth", "32"]` at `1:1` and nothing more (probe `oj/typecycle`; the
+  findings' `p04`), and at the range start a cycle that no declaration reaches gives nothing at all (`result ok`); a
+  cycle of ingredients is `TYP029 declarationKind` already, since an ingredient is not a parent (probe `oj/kindcycle`,
+  at writing). `repeat 100001` and `repeat 2.5` are `TYP015 type ["Count", "Range"]` (probe `oj/rep`, at writing; the
+  bound is `count_of`'s, `eval.c:1143`–`:1155`). `levels.c:462`–`:466` marks the command line's fixed levels in a
+  `uint64_t` (`by < 64`), so a 65th level name gets no `SAF002` (plan C, D21). Walks of the syntax tree stop at a depth
+  of 256 or 512 with no diagnostic (`decl.c:369`, `:402`, `:460`, `:504`; `defcheck.c:514`, `:1540`; `entry.c:19`;
+  `state.c:2061`, `:2068`); the parser refuses a nesting deeper than `--max-depth` (256 by default, `ctx.c:5`;
+  `parse.c:182`–`:187`), so only a larger `--max-depth` reaches them, and they are not arrays, which D18 covers.
+- **Writers** (plan D's §4.9): `ozni_buf_json` (`buf.c:67`) writes `\"`, `\\` and other controls as `\u00XX`;
+  `ozni_buf_quoted` (`buf.c:52`) writes `\"`, `\\` and `\n` and leaves other controls raw, and is used by the text
   diagnostics (`render.c:161`, `:179`), by `debug ast` for a string node and a bundle's `from` (`:354`, `:371`) and by
-  `bundle` (8 calls, Ozen source); `jstr` (`defs.c:16`) writes
-  `\n` and `\t` short; `put_json_str` (`plan_out.c:28`) escapes nothing (35 calls of the two). The lexer reads `\"`,
-  `\\` and `\n` in a string and a raw tab, and a `"""` string holds raw line breaks (`lex.c:150`–`:199`); the goldens
-  `syntax/multiline-string` and `decl/phrases` hold such strings and run `debug ast`. `scripts/check-format-same.py:97`–`:99` decodes the
-  text diagnostics' `args=[…]` as JSON.
+  `bundle` (8 calls, Ozen source: `bundle.c:331`, `:493`–`:518`, `:661`–`:684`); `jstr` (`defs.c:16`–`:42`) writes
+  `\n` and `\t` short; `put_json_str` (`plan_out.c:28`) escapes nothing (33 calls of the two: `defs.c` 10,
+  `plan_out.c` 23; 35 at writing). The lexer reads `\"`, `\\` and `\n` in a string and a raw tab, and a `"""` string
+  holds raw line breaks (`lex.c:150`–`:199`); the goldens `syntax/multiline-string` and `decl/phrases` hold such
+  strings and run `debug ast`. `scripts/check-format-same.py:102`–`:104` decodes the text diagnostics' `args=[…]` as
+  JSON. `G-CORE-WRITERS` (plan D, `scripts/rules_core.py writers`, gate `lint`) compares each function of the output
+  layer with `ozni_out_json_name` and refuses a digit loop outside `buf.c` (`writers: 163 items, 0 failed`); D19's
+  escape rule joins it.
 - **Temperature** (L8): the std's `axis temp : level { frozen, chilled, room, warm, hot, boiling }`
-  (`stdlib/prelude.ozen:28`); the actions that set `temp` are `boilWater` (`boiling`), `warm`, `chill` and `freeze`
-  (`:768`–`:820`); the seven that set `doneness` over a heat source are `fry`, `simmer`, `deepFry`, `boil`,
-  `boilFromCold`, `parboil` and `cookRice` (`:719`–`:767`). 735 of the 1,894 tracked inputs of `tests/golden` and
-  `samples` call one of the seven. `reference/language.md:204` lists the actions that change `temp`, `:589` says the
-  cooking steps do not, and `docs/concept.md:814` gives it as the reason `serve:` takes only `chilled` and `frozen`.
-  `debug steps` and `debug ir` print the states of a step's types; the JSON IR (`--emit ir,types`) and the record print
-  a type without its states (probe `oj/temp` and the audit's probe). Of the golden outputs, 64 hold a line of a heating
-  step with `doneness: done` or `par`, and 152 hold `doneness: done` or `par` (the audit's count).
-- **The readers of a count and of people**: `count` of a tool or place (`plan.c:637`) and of tableware
-  (`sema.c:6436`), `burners` (`plan.c:639`), `cooks` (`plan.c:654`), `people` (`sema.c:6355`, `:6663`, `:6977`, `:7532`,
-  `:7900`). The CLI's `--cooks N` and `-s N` make an options block `cli` with `cooks: N` or `servings: N`
-  (`cli/src/main.c:641`–`:646`). `MAC005` of a row does not stop the run: `ozni_limit_hit` (`limits.c:30`–`:40`) adds the
-  diagnostic and marks the row, and only `MAC001` sets `c->limit_hit`, which `check.c:67` reads.
+  (`stdlib/prelude.ozen:28`); the actions that set `temp` are `boilWater` (`boiling`, `:758`), `warm` (`:767`),
+  `chill` (`:802`) and `freeze` (`:806`); the seven that set `doneness` over a heat source are `cookRice` (`:709`),
+  `fry` (`:727`), `simmer` (`:732`), `deepFry` (`:737`), `boil` (`:743`), `boilFromCold` (`:748`) and `parboil`
+  (`:753`). 734 of the 2,061 tracked inputs of `tests/golden` and `samples` call one of the seven (`\b(NAME)\(` over the
+  `.ozen` files; 725 of 1,894 at writing with the same pattern, given as 735 there). `reference/language.md:414`
+  lists the actions that change `temp`, `:910` says the cooking steps do not, and `docs/concept.md:279` (in "A dish
+  is a type") gives the reason `serve:` takes only `chilled` and `frozen`; `reference/std.md`, generated by
+  `tools/refgen/refgen.py` from `debug definitions` (`G-DOCS-REFERENCE`), prints each action's output (`:496`–`:499`
+  for `simmer`). `debug steps` and `debug ir` print the states of a step's types; the JSON IR (`--emit ir,types`) and
+  the record print a type without its states (probe `oj/temp` and the audit's probe, at writing). Of the golden
+  outputs, 64 hold a line of a heating step with `doneness: done` or `par`, and 153 hold `doneness: done` or `par`
+  (152 at writing).
+- **The readers of a count and of people**: `count` of a tool or place (`plan.c:748`, `add_kitchen_units`) and of
+  tableware (`serve.c:188`, `allocate_vessels`), `burners` (`plan.c:750`), `cooks` (`plan.c:767`), `people`
+  (`serve.c:106`, `:409`, `:726`; `dish.c:471`, `:916`). The command's `--cooks N` and `-s N`
+  (`cli/src/flags.def:57`–`:58`) make an options block with `cooks: N` or `servings: N` (printed as `<options>`).
+  `MAC005` of a row does not stop the run: `ozni_limit_hit` (`limits.c:19`–`:30`) adds the diagnostic and marks the row;
+  `c->limit_hit`, which `check.c:72` and `:79` read, is set only by the fuel, depth and node limits (`limits.c:40`,
+  `sema.c:82`, `resolve.c:1058`, `:1298`, `parse.c:69`).
 - **The load's readers**: `bundle` runs `ozni_project_load` and packs a project only when the load has no error
-  (`bundle.c:557`–`:558`); `debug definitions`, `debug modules` and `debug entry` print the load's diagnostics.
-- **The definitions' output**: `defs.c:424`–`:430` prints a unit's `"dimension"` only when the unit writes `:
+  (`bundle.c:552`–`:553`); `debug definitions`, `debug modules` and `debug entry` print the load's diagnostics
+  (`check.c:105`–`:110`).
+- **The definitions' output**: `defs.c:423`–`:430` prints a unit's `"dimension"` only when the unit writes `:
   Dimension`. `scripts/ledger-functions.txt` wants `cand_min_doneness` in `ledger.c` with the role `default` (the one
-  reader of `Hazard` for `minDoneness`'s default), which `G-CORE-LEDGER` counts. `resolve.c:956`–`:967` reads
-  `builtins.def` with an X macro of four arguments (`is_builtin`). `G-CORE-TABLES`' pass line is `^tables: 10 tables`.
-- **The registry of a new code**: `core/src/diag_codes.def` (append after the category's last; `TYP042` and `NAM024`
-  are the last at writing, and plan B2 may add `TYP043 foodArithmetic`), `core/tests/diag-names.txt`,
+  reader of `Hazard` for `minDoneness`'s default), defined in no other file of the check that includes `sema_int.h`,
+  which `G-CORE-LEDGER` counts. `resolve.c:968`–`:980` reads `builtins.def` with an X macro of four arguments
+  (`is_builtin`). `G-CORE-TABLES`' pass line is `^tables: 12 tables, ([1-9][0-9]*) rows, 0 differences$` (`tables: 12
+  tables, 199 rows, 0 differences`; `10 tables` at writing).
+- **The registry of a new code**: `core/src/diag_codes.def` (append after the category's last; `TYP043
+  foodArithmetic`, which plan B2 added, and `NAM024` are the last at the range start), `core/tests/diag-names.txt`,
   `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs` and the generated `reference/diagnostics.md` and
-  `reference/ai-guide.md`, which `G-CORE-DIAG-REGISTRY` and `G-CORE-DIAG-APPEND` check.
-- **The gate's tools**: `scripts/deciders.txt` has one line (`ozni_estimate_value 3`), read by `G-CORE-LAYERS`' rule
-  `calls` (`scripts/check-layers.py:226`–`:243`); `scripts/check-tables.py` (`G-CORE-TABLES`) reads the core's tables;
-  `scripts/rules_core.py` and `scripts/rules_docs.py` hold the lints with their self-tests in
-  `scripts/test-rules-core.sh` and `scripts/test-rules-docs.sh`. `scripts/goals.sh --lint` runs 44 goals in about 7 s
-  (Q12's budget is 10 s).
-- **The plan's goals at writing** (§5's blocks on `7afe2769`): `G-OJ-ONE` prints `one: 7 11 5 1 6 35 24 2 9`.
+  `reference/ai-guide.md`, which `G-CORE-DIAG-REGISTRY` and `G-CORE-DIAG-APPEND` check; `G-CORE-DIAG-APPEND` refuses a
+  code inserted before a later code of its category, so the codes are numbered in the order of their tasks (D16).
+- **The gate's tools**: `scripts/deciders.txt` has two lines (`ozni_estimate_value 3`, and `ozni_decl_check 2`, which
+  plan D added), read by `G-CORE-LAYERS`' rule `calls` (`scripts/check-layers.py:306`–`:322`; `layers: 94 files, 4616
+  edges, 0 findings, 0 malformed`), which counts the calls in the `.c` files with the preprocessor's lines removed;
+  `scripts/check-tables.py` (`G-CORE-TABLES`) reads the core's tables; `scripts/rules_core.py` and
+  `scripts/rules_docs.py` hold the lints with their self-tests in `scripts/test-rules-core.sh` and
+  `scripts/test-rules-docs.sh`. A new function reads a field of `fields.def` by its identifier (`OZNI_F_*`,
+  `FIELD(ID)`), since `G-CORE-FIELD-NAMES` refuses a field's name as a literal given to an accessor; `G-CORE-SIZE`
+  caps a `.c` file at 2,500 lines (the longest: `parse.c` 2,442, `resolve.c` 2,264, `state.c` 2,087, `defcheck.c`
+  1,949). `scripts/goals.sh --lint` runs 55 goals in about 7.9 s at a load average near 6 (`lint: 55 goals, 7918
+  ms`; Q12's budget is 10 s, which plan D measured passed under a heavy load).
+- **The plan's goals at the range start** (§5's blocks with `START` set to `HEAD`, the comparisons against
+  themselves): `G-OJ-ONE` `one: 7 11 5 1 6 33 20 2 9` (at writing, on `7afe2769`, `one: 7 11 5 1 6 35 24 2 9`: `f`
+  has two calls of `put_json_str` fewer after plan D's P4-1, `g` four buffers fewer after plans B2 and D, and `i`
+  counts the same nine readers with the pattern re-read for plan D's names, D3; the writing's pattern gives 7);
+  `G-OJ-SURFACE` `surface: 0 0 0 0`; `G-OJ-SAME` `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale,
+  0.0% allowed`; `G-OJ-LINT` exit 0 with no `FAIL` line; `G-OJ-LINT-TIME` `lint-time: ok`; `G-CORE-SPEED` `goal
+  G-CORE-SPEED: pass` (`speed: 3 items, 0 failed`). `G-OJ-CI` and `G-REPO-PUBLIC` run from P0-2: the range start's code
+  was not pushed when P0-1 took these, and `G-REPO-PUBLIC` over an empty range fails ("examined nothing").
 
 ### 3.1 To confirm at the start of a phase
 
@@ -592,8 +738,11 @@ is released at the end of plan F (Q7).
   under `debug definitions` and `debug modules`, for D6's lines of §9.
 - P2-2: the inputs of the comparison on which the three people counts of §3 disagree (the harness of P2-2), each named
   in §9.
-- P3-3: the inventory of arrays at the start of the task (`G-CORE-BOUNDS`' first run lists them).
-- P4-2: whether plan G moved the paragraphs of `reference/language.md` and `docs/concept.md` that D20 changes.
+- P3-3: the inventory of arrays at the start of the task (`G-CORE-BOUNDS`' first run lists them; 116 by §3's pattern
+  at the range start), and the readers of `levels.c`'s `fixed_levels` (D21, S80).
+- P4-2: whether plan G moved the paragraphs of `reference/language.md` and `docs/concept.md` that D20 changes (it
+  did; P0-1 wrote the places of the range start in D20, with `reference/std.md`), and the places again at the task's
+  start.
 
 ---
 
@@ -664,8 +813,8 @@ code, and each of its differences from the old `.out` is one that a line of §9 
 - **S16** A default naming an undefined name (`n: Time = later`) is `NAM001 undefined ["later"]` once, at `later`, from
   the load, in `check` and in `debug definitions` (golden `defs/default-undefined`, a pin: the range start gives the
   same).
-- **S17** `check_defaults` is gone, the fit of every default is checked by `ozni_decl_default`, which has one caller
-  (`scripts/deciders.txt`; `G-OJ-ONE` h = 0).
+- **S17** `check_defaults` is gone, the fit of every default is checked by `ozni_decl_default`, which has two callers,
+  the definition check and the binding of a parameter's default (`scripts/deciders.txt`; `G-OJ-ONE` h = 0).
 - **S18** On every input of the comparison, the diagnostics of the defaults of parameters are as at the range start in
   every command (`G-OJ-SAME`: no line for them).
 - **S19** (D13) `options home : HomeOptions {}`, whose type's `diners` default holds a diner allergic to
@@ -728,7 +877,7 @@ code, and each of its differences from the old `.out` is one that a line of §9 
 - **S74** A tableware entry `FlatPlate { count: 9999 }` gives no `MAC005` and `count: 10000` gives `MAC005 ["tableware",
   "9999"]` (goldens `limits/internal-tableware-exact`, a pin, and `-over`).
 - **S37** (D16) `count: 1.5`, `burners: 1.5`, `cooks: 2.5`, `people: 2.5` and `--cooks 2.5` are each
-  `TYP0xx wholeCount [FIELD, VALUE]` at the value (golden `kitchen/count-not-whole`), and an options type's default
+  `TYP045 wholeCount [FIELD, VALUE]` at the value (golden `kitchen/count-not-whole`), and an options type's default
   `cooks: Count = 2.5` read by a block that does not write `cooks` gives it at the default (D13); a whole count is
   unchanged.
 - **S38** `ozni_sema_count` is the only reader of a count (`scripts/deciders.txt` with its callers' number), and no
@@ -740,9 +889,10 @@ code, and each of its differences from the old `.out` is one that a line of §9 
 - **S41** No `char` array of a name (`buf`, `name`, `tmp`, `small`, `mid`) with a literal bound of 32 or more is in
   `core/src` (`G-OJ-ONE` g = 0); the names are interned through `ozni_intern_join`.
 - **S75** A kitchen entry's field whose name has 64 letters is read, as one of 63 is (golden `names/long-field`; the
-  buffers of 64 bytes at `sema.c:2927`, `:5309`), and a project's action of ten outputs gives each output its
-  reference `.1` to `.10`, as one of nine does (golden `names/ten-outputs`; `sub_ref`'s `'0' + k`, `sema.c:5108`, and
-  `outs[9]`); P3-2 records the range start's output of both in §3.
+  buffers of 64 bytes at `config.c:317`, `require.c:60`, `eval.c:385`; `sema.c:2927`, `:3368`, `:5309` at writing), and
+  a project's action of ten outputs gives each output its reference `.1` to `.10`, as one of nine does (golden
+  `names/ten-outputs`; `ozni_sema_sub_ref`'s `'0' + k`, `eval.c:184`, and `outs[9]` of `ozni_sema_butcher`,
+  `require.c:457`); P3-2 records the range start's output of both in §3.
 - **S42** Plan D's pins change as D14 says: in `sched/cut-key-long` the two identical cuts whose text key holds 512
   bytes are one task, like the two of 511 bytes; in `wash/food-key-long` the wash mark whose `TYPE/STATE` holds 257
   bytes is keyed by its type and state, like the one of 256 (two lines of §9).
@@ -750,7 +900,7 @@ code, and each of its differences from the old `.out` is one that a line of §9 
   `quantity/contains-many`; at the range start the property is unknown).
 - **S44** A cycle of 33 units is `TYP004 unitCycle` with the 33 names and the first again (golden `dim/unit-cycle-long`;
   at the range start the first 32).
-- **S45** `trait A : B` and `trait B : A` give `TYP0xx kindCycle ["A", "B", "A"]` at `A`, and no `MAC005` (golden
+- **S45** `trait A : B` and `trait B : A` give `TYP044 kindCycle ["A", "B", "A"]` at `A`, and no `MAC005` (golden
   `defs/trait-cycle`); `trait A : A` gives `kindCycle ["A", "A"]`; a cycle of three traits names the three; two
   cycles in one file give one `kindCycle` each (same golden).
 - **S76** `kind KA : KB`, `kind KB : KA` and `type TA : TB`, `type TB : TA` each give `kindCycle` (golden
@@ -769,6 +919,10 @@ code, and each of its differences from the old `.out` is one that a line of §9 
   whose bound became a row's constant reports that row's `MAC005` past it, and a table grows (`G-OJ-SAME`, no line for
   them; `G-CORE-OOM` over the new tables, and the fuzz job, which runs on CI's schedule, by `gh workflow run` at
   P3-4).
+- **S80** (D21) A SAF selector given on the command line as the 65th level name prints `info SAF002 fixedSeverity
+  ["undercooked"]` at `1:1`, as one given as the 64th does (golden `levels/saf-fixed-65` over a recipe with a
+  `SAF001`, `// args: check` with 64 other `--deny NAME` before `--allow undercooked`, and a second `// args:` line with
+  63); at the range start the 65th prints none and the 64th prints it (probe `oj/saf65`; plan C's §9).
 
 ### 4.7 One writer of a JSON string (D19)
 
@@ -839,16 +993,16 @@ code, and each of its differences from the old `.out` is one that a line of §9 
 
 | Kind | IDs and paths |
 | --- | --- |
-| Diagnostic codes | `TYP0xx kindCycle` (D17); `TYP0xx wholeCount` (D16); numbers assigned at P0-1 |
+| Diagnostic codes | `TYP044 kindCycle` (D17, P1-4); `TYP045 wholeCount` (D16, P3-1); assigned at P0-1 |
 | Rows of `core/src/limits.def` | `people` 9999, `kitchenUnits` 99, `tableware` 9999, `cooks` 99 (D15) |
 | Columns of `core/src/builtins.def` | `RESULT` and the row's identifier (D10); its readers `eval.c`, `decl.c` and `resolve.c`'s `is_builtin` |
-| Lines of `scripts/deciders.txt` | `ozni_project_find_unit` 1, `ozni_builtin_find` 2, `ozni_sema_people` K, `ozni_decl_min_doneness` 2, `ozni_decl_default` 1, `ozni_sema_count` K; `scripts/ledger-functions.txt`'s role `default` names `ozni_decl_min_doneness` |
+| Lines of `scripts/deciders.txt` | `ozni_project_find_unit` 1, `ozni_builtin_find` 2, `ozni_sema_people` K, `ozni_decl_min_doneness` 2, `ozni_decl_default` 2, `ozni_sema_count` K; `scripts/ledger-functions.txt`'s role `default` names `ozni_decl_min_doneness` |
 | Lint rules | `check-tables.py builtins` (`G-CORE-TABLES`), `rules_core.py bounds` (`G-CORE-BOUNDS`, D18), `rules_docs.py heat-temp` (`G-STD-HEAT-TEMP`, D20), `rules_core.py writers`' escape rule (`G-CORE-WRITERS`) |
 | Functions added | `ozni_units_build` (D6), `ozni_decl_min_doneness`, `ozni_decl_default`, `ozni_builtin_find`, `ozni_sema_people`, `ozni_sema_count`, `ozni_intern_join` |
 | Functions removed | `defcheck.c`: `power_of`, `dimension_same`, `unit_named`, `unit_dimension`, `dimension_of`, `dimension_text`, `cooked_only`, `contains_cooked`, `written_doneness`; `sema.c` (D's files): `check_defaults`, the own lookups of `plate_people` and `plate_share`, `builtin_named`, `cand_min_doneness` (replaced), `capitalized`'s and `prefixed`'s buffers; `defs.c`: `jstr`; `plan_out.c`: `put_json_str` |
 | Renamed | `lowest_doneness` of the recipes' check → `lowest_leaf_doneness`; `ozni_buf_quoted` → `ozni_buf_ozen_string` |
 | The std | the outputs of `simmer`, `boil`, `boilFromCold`, `parboil`, `fry`, `deepFry`, `cookRice` (`stdlib/prelude.ozen`) |
-| Documents | `reference/language.md` (`temp`, the built-ins in `takes`), `docs/concept.md` (`serve:`), `docs/gates.md` (the deciders, the bounds lint, the heat lint), `reference/diagnostics.md` and `reference/ai-guide.md` (generated) |
+| Documents | `reference/language.md` (`temp`, the built-ins in `takes`), `docs/concept.md` (`serve:`), `docs/gates.md` (the deciders, the bounds lint, the heat lint), `reference/diagnostics.md`, `reference/ai-guide.md` and `reference/std.md` (generated) |
 | Phrases | the new codes' keys in `phrases/en.ftl` and `phrases/ja.ftl` |
 
 ### 4.11 The changed outputs (predicted; §9 holds the lines)
@@ -877,7 +1031,9 @@ code, and each of its differences from the old `.out` is one that a line of §9 
   boiling` made `hot`, a `TYP042` whose found temperature becomes `hot`, a `Liquid` that thaws), each with its reason;
   the std's definitions in `debug definitions`, `--emit definitions`, `--emit signatures`, `debug embedded-std` and the
   renderer's definitions (one `same-diff:` line each). P4-2 confirms the paths first with a scratch build whose
-  prelude has the change, before it writes the lines.
+  prelude has the change, before it writes the lines. `reference/std.md` is generated again (not an output of the
+  comparison; `G-DOCS-REFERENCE`).
+- D21: S80's golden (one `new golden:` line); the move of `ozni_limit_steps` (P4-3) changes none.
 
 ### 4.12 Where the code goes
 
@@ -885,15 +1041,16 @@ code, and each of its differences from the old `.out` is one that a line of §9 
 | --- | --- |
 | D6, D7 | `core/src/units.c` (`ozni_units_build`), `core/src/resolve.c` (`ozni_project_load` calls it), `core/src/check.c` (the std's path), `core/src/defcheck.c`, `core/src/defs.c` (the unit's dimension), `core/src/estimate_check.c` (the quantity's dimension only), `core/src/run.c` (no second build), `core/src/sema_int.h` (`unitset` reads the project's table), `core/src/ozni.h` or `resolve.h` (the table in `ozni_project`), `scripts/deciders.txt`, goldens of `dim/`, `estimates/`, `bundle/` |
 | D11 | `core/src/ledger.c` (`ozni_decl_min_doneness`), `core/src/defcheck.c`, the file of the leaves' helper (`lowest_leaf_doneness`), `scripts/ledger-functions.txt`, `scripts/deciders.txt`, goldens `defs/min-doneness-deep`, `bundle/contains-deep` |
-| D12, D13 | `core/src/decl.c` (`ozni_decl_default`), `core/src/defcheck.c` (type fields' names), `core/src/config.c` (`options_value`), `scripts/deciders.txt`, goldens of `defs/`, `safety/` |
+| D12, D13 | `core/src/decl.c` (`ozni_decl_default`), `core/src/serve.c` (`ozni_sema_default_fits`, which becomes it, and its call in `ozni_sema_eval_param`), `core/src/defcheck.c` (type fields' names), `core/src/sema_int.h` (`options_value`) and `core/src/config.c` (`ozni_sema_block_value`, `ozni_sema_diners_list`), `scripts/deciders.txt`, goldens of `defs/`, `safety/` |
 | D17 | `core/src/resolve.c` or `core/src/defcheck.c` (the cycle at load), `core/src/ledger.c`, `core/src/food.c` and `defcheck.c` (the walks stop), `core/src/diag_codes.def` and the registry of §3, goldens `defs/trait-cycle`, `defs/kind-type-cycle`, `modules/kind-cycle` |
 | D10 | `core/src/builtins.def`, `core/src/eval.c`, `core/src/decl.c`, `core/src/resolve.c` (`is_builtin`), `scripts/check-tables.py`, `scripts/test-check-tables.sh`, `ci/goals.tsv` (`G-CORE-TABLES`' pass line), `scripts/deciders.txt`, `tests/golden/builtins/*` (new folder), `reference/language.md` (built-ins in `takes`) |
 | D9 | `core/src/serve.c`, `core/src/dish.c`, `scripts/deciders.txt`, goldens of `people/`, `limits/` |
 | D15, D16 | `core/src/limits.def`, `core/src/serve.c` (`ozni_sema_count`), `core/src/plan.c`, `core/src/config.c`, the registry of §3 (D16), goldens of `limits/`, `kitchen/` |
-| D14 | `core/src/intern.c` and `intern.h` (`ozni_intern_join`), the files of §3's 22 buffers, `core/src/lex.c`, `core/src/plan.c` and `core/src/require.c` (plan D's keys), goldens of `names/`, `quantity/`, `dim/` |
+| D14 | `core/src/intern.c` and `intern.h` (`ozni_intern_join`), the files of §3's 20 buffers, `core/src/lex.c`, `core/src/plan.c` and `core/src/require.c` (plan D's keys), goldens of `names/`, `quantity/`, `dim/` |
 | D18 | `scripts/rules_core.py` (`bounds`), `scripts/test-rules-core.sh`, `ci/goals.tsv`, `core/src/buf.h` (`OZNI_U64_DIGITS`), the files of the inventory, `docs/gates.md` |
 | D19 | `core/src/buf.c`, `core/src/buf.h`, `core/src/defs.c`, `core/src/plan_out.c`, `core/src/render.c`, `core/src/bundle.c`, `scripts/rules_core.py` (`writers`), `scripts/test-rules-core.sh`, goldens of `diag/`, `decl/`, `sched/`, `tests/cli/bundle-string-escapes.sh` |
-| D20 | `stdlib/prelude.ozen`, `scripts/rules_docs.py` (`heat-temp`), `scripts/test-rules-docs.sh`, `ci/goals.tsv`, `reference/language.md`, `docs/concept.md`, `docs/gates.md`, `stdlib/README.md` if it lists the outputs, goldens of `state/`, `dish/`, the existing goldens and samples whose outputs change |
+| D20 | `stdlib/prelude.ozen`, `scripts/rules_docs.py` (`heat-temp`), `scripts/test-rules-docs.sh`, `ci/goals.tsv`, `reference/language.md`, `docs/concept.md`, `docs/gates.md`, `reference/std.md` (generated by `tools/refgen/refgen.py`), `stdlib/README.md` if it lists the outputs, goldens of `state/`, `dish/`, the existing goldens and samples whose outputs change |
+| D21 | `core/src/levels.c` (`fixed_levels`, S80), goldens `levels/saf-fixed-65`; `core/src/plan.c` and `core/src/run.c` (`ozni_limit_steps`, P4-3) |
 
 ---
 
@@ -912,8 +1069,8 @@ to 0, and the last gate wants every number 0.
 | `G-OJ-SURFACE` | the second block below | `surface: 0 0 0 0` (S64) |
 | `G-OJ-ONE` | the second block below | `one: 0 0 0 0 0 0 0 0 0` at the last gate; each task names its letters (S5, S12, S14, S17, S26, S31, S38, S41, S55) |
 | `G-OJ-LINT-TIME` | the third block below | `lint-time: ok` (S66) |
-| `G-REPO-PUBLIC` | plan A's standing lint | passes (no personal path in a line the range adds) |
-| `G-CORE-SPEED` | plan A's standing CI goal, `scripts/goals.sh --local G-CORE-SPEED` at the gates | passes (S67) |
+| `G-REPO-PUBLIC` | plan A's standing lint over the range, `OZEN_PUSH_RANGE="$START..HEAD" scripts/goals.sh G-REPO-PUBLIC`, from P0-2 | `goal G-REPO-PUBLIC: pass` (no personal path in a line the range adds) |
+| `G-CORE-SPEED` | plan A's standing CI goal, `scripts/goals.sh --local G-CORE-SPEED` at the gates | `goal G-CORE-SPEED: pass` (S67) |
 
 ```bash
 OJ=plans/ozen-one-judgment.md
@@ -957,7 +1114,7 @@ e=$(git grep -hcE '\b(cooked_only|contains_cooked)\(' -- core/src/defcheck.c | s
 f=$(git grep -hcE '\b(jstr|put_json_str)\(' -- 'core/src/*.c' | sum)
 g=$(git grep -hcE '^\s+char (buf|name|tmp|small|mid)\[([0-9]{3,}|[3-9][0-9])\];' -- 'core/src/*.c' | sum)
 h=$(git grep -hcE '\bcheck_defaults\(' -- 'core/src/*.c' | sum)
-i=$(git grep -hcE '\bu < 100\b|\(uint32_t\)(count|burners|q|pv\.q|s->servings)\.v\.lo\.num' -- 'core/src/*.c' | sum)
+i=$(git grep -hcE '\bu < 100\b|\(uint32_t\)(count|burners|q|pv\.q|s->eval\.servings)\.v\.lo\.num|\(uint32_t\)q->v\.lo\.num' -- 'core/src/*.c' | sum)
 echo "one: $a $b $c $d $e $f $g $h $i"
 ```
 
@@ -985,7 +1142,8 @@ def best(cmd):
 def keys(path):
     return set(re.findall(r"\"([\w-]+)\":", open(path).read()))
 whole, _ = best(["scripts/goals.sh", "--lint"])
-new = [best(["python3", "-B", "scripts/check-layers.py"]), best(["python3", "-B", "scripts/check-tables.py"])]
+new = [best(["python3", "-B", "scripts/check-layers.py"]), best(["python3", "-B", "scripts/check-tables.py"]),
+       best(["python3", "-B", "scripts/rules_core.py", "writers"])]
 new += [best(["python3", "-B", "scripts/rules_core.py", "bounds"])] if "bounds" in keys("scripts/rules_core.py") else []
 new += [best(["python3", "-B", "scripts/rules_docs.py", "heat-temp"])] if "heat-temp" in keys("scripts/rules_docs.py") else []
 ok = whole <= 10 and all(t <= 1 and c == 0 for t, c in new)
@@ -993,6 +1151,9 @@ print("lint-time: ok" if ok else "lint-time: %.2f s; new lints %s" % (whole, ["%
 ```
 
 At writing (`7afe2769`), `G-OJ-ONE` prints `one: 7 11 5 1 6 35 24 2 9` and `G-OJ-SURFACE` against itself `surface: 0 0 0 0`.
+At the range start (§3), `G-OJ-ONE` prints `one: 7 11 5 1 6 33 20 2 9` (letter `i` read for plan D's names, D3),
+`G-OJ-SURFACE` `surface: 0 0 0 0`, `G-OJ-SAME` `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0%
+allowed` and `G-OJ-LINT-TIME` `lint-time: ok`.
 
 ### 5.1 Standing goals this plan adds or changes
 
@@ -1027,13 +1188,13 @@ copy, written as one line of the commit message.
 | goldens `estimates/unit-derived-dimension`, `dim/derived-unit-field`, `dim/derived-unit-chain`, `dim/unit-cycle-definitions`, `dim/derived-unit-definitions`, `dim/compound-dimension-name`, `bundle/unit-error`; the comparison's `build` and `*.estimates-off` paths of the first | S1–S4, S7, S9, S70, S71, S79 | P1-1 |
 | the line `ozni_project_find_unit 1 …` of `scripts/deciders.txt`; `G-OJ-ONE` a | S5 | P1-1 |
 | golden `defs/min-doneness-deep` (under `check` and `debug definitions`), `bundle/contains-deep`; the ranks' harness (old and new rank side by side over the comparison's inputs, 0 stops); the line `ozni_decl_min_doneness 2 …` and the role line of `scripts/ledger-functions.txt`; `G-OJ-ONE` d, e | S10–S14, S72 | P1-2 |
-| goldens `defs/type-field-default`, `safety/options-type-default` (D13); the pin `defs/default-undefined`; the line `ozni_decl_default 1 …`; `G-OJ-ONE` h | S15–S20 | P1-3 |
+| goldens `defs/type-field-default`, `safety/options-type-default` (D13); the pin `defs/default-undefined`; the line `ozni_decl_default 2 …`; `G-OJ-ONE` h | S15–S20 | P1-3 |
 | goldens `defs/trait-cycle`, `defs/kind-type-cycle`, `modules/kind-cycle`; the registry of the new code | S45, S46, S65, S76 | P1-4 |
 | goldens `builtins/ceil-arity`, `builtins/ceil-named`, `builtins/max-arity`, `builtins/len-arity` and one `NAME-arity` per row; `scripts/test-check-tables.sh`: `builtin-no-golden`, `builtin-one-form`, `builtin-text-compare`, `builtin-other-word-ok` (`keepWarm`'s `max`, the property `volume`), `builtin-ok`; the line `ozni_builtin_find 2 …`; `G-OJ-ONE` b; S78's grep of `reference/language.md` | S21–S27, S78 | P2-1 |
 | goldens `limits/internal-people-over`, `people/choose-people-over`, `people/make-people-over`, `people/cli-servings-over`; the pin `limits/internal-people-exact`; the people's harness (the old counts and the new one side by side, the disagreements listed); the line `ozni_sema_people K …`; `G-OJ-ONE` c | S28–S32, S73 | P2-2 |
 | goldens `limits/internal-kitchenUnits-over`, `limits/internal-cooks-over`, `limits/internal-tableware-over`, `kitchen/count-huge`, `kitchen/count-burners`, `kitchen/cooks-huge`, `kitchen/cli-cooks-over`, `kitchen/count-not-whole` (D16); the pins `limits/internal-kitchenUnits-exact`, `-cooks-exact`, `-tableware-exact`; the line `ozni_sema_count K …`; `G-OJ-ONE` i | S33–S38, S47, S74 | P3-1 |
 | goldens `names/long-implicit-type`, `names/long-member`, `names/long-field`, `names/ten-outputs`, `quantity/contains-many`, `dim/unit-cycle-long`; plan D's pins changed; `G-OJ-ONE` g | S39–S44, S75 | P3-2 |
-| `scripts/test-rules-core.sh`: `bounds-literal`, `bounds-header`, `bounds-param`, `bounds-eight-ok`, `bounds-row-ok`, `bounds-digits-ok`; `G-CORE-BOUNDS`; S78's grep of `docs/gates.md` | S48, S49, S78 | P3-3 |
+| `scripts/test-rules-core.sh`: `bounds-literal`, `bounds-header`, `bounds-param`, `bounds-eight-ok`, `bounds-row-ok`, `bounds-digits-ok`; `G-CORE-BOUNDS`; S78's grep of `docs/gates.md`; golden `levels/saf-fixed-65` (D21) | S48, S49, S78, S80 | P3-3 |
 | goldens `diag/escapes-text`, `decl/phrases-escapes`, `sched/label-quote-json`; `tests/cli/bundle-string-escapes.sh` (a pin); `scripts/test-rules-core.sh`: `writers-escape-copy`, `writers-escape-array`, `writers-buf-escape-ok`; `G-OJ-ONE` f | S50–S55, S77 | P4-1 |
 | goldens `state/heat-temp`, `state/heat-temp-actions`, `dish/serve-chilled-heated`, `state/heat-thaws`, `state/heat-temp-project`; `scripts/test-rules-docs.sh`: `heat-temp-missing`, `heat-temp-warm-ok`, `heat-temp-no-heat-ok`; `G-DOCS-EXAMPLES` | S56–S62 | P4-2 |
 | `G-OJ-SAME`, `G-OJ-SURFACE`, `G-REPO-PUBLIC`, `G-CORE-SPEED`, `G-CORE-SAFETY-SWEEP` at each gate; `G-OJ-LINT-TIME` from P3-4 | S63, S64, S66, S67 | every gate |
@@ -1098,6 +1259,7 @@ caps out of scope, and whether the dishes P4-2's comparison lists are hot.
 | S42 | boundary | plan D's pins `sched/cut-key-long`, `wash/food-key-long` (two lines of §9) | keep the 512-byte condition | P3-2 |
 | S43 | boundary | golden `quantity/contains-many` (16 and 17) | keep `frac[16]` | P3-2 |
 | S44 | boundary | golden `dim/unit-cycle-long` | keep `args[32]` | P3-2 |
+| S80 | boundary | golden `levels/saf-fixed-65` (the 64th and the 65th name) | keep `by < 64` in `levels.c` | P3-3 |
 | S45 | normal | golden `defs/trait-cycle` | report the cycle with `MAC005` | P1-4 |
 | S76 | data, order | goldens `defs/kind-type-cycle`, `modules/kind-cycle` | look for cycles among traits only; order by offset alone | P1-4 |
 | S46 | unchanged | `G-OJ-SAME` on `limits/internal-typeDepth-*` | treat a long chain as a cycle | P1-4 |
@@ -1192,8 +1354,8 @@ that accepts it (`G-OJ-SAME` run on the scratch build first, with 0 differ); the
 | ID | Task | Done when |
 | --- | --- | --- |
 | P3-1 | D15, D16: the goldens of S34–S37, S74 first and the pins of S33, S36, S74; `ozni_sema_count` and its callers (`count` of tools, places and tableware, `burners`, `cooks`, and `ozni_sema_people`), the rows `kitchenUnits`, `tableware` and `cooks`, the code `wholeCount` with its registry (D16); the line of `scripts/deciders.txt` (S33–S38, S47, S65) | the goldens fail at the parent and pass; `G-OJ-ONE` i is 0; `G-CORE-LIMIT-PAIRS`; `G-CORE-DIAG-REGISTRY`; `G-CORE-LAYERS`; `G-OJ-SAME` |
-| P3-2 | D14: the goldens of S39, S40, S43, S44, S75 first; `ozni_intern_join` and the 23 buffers of §3 (less those B2 and D removed) composed without a fixed length; the lexer's buffer; plan D's key conditions removed, its two pins' lines of §9; `frac[16]` and `args[32]` made tables (S39–S44) | the goldens fail at the parent and pass; `G-OJ-ONE` g is 0; `G-CORE-OOM` (`scripts/goals.sh --local G-CORE-OOM`); `G-OJ-SAME` |
-| P3-3 | D18: the confirmation of §3.1 for P3-3; the cases of `bounds` first; each array of the inventory changed to a row's constant, `OZNI_U64_DIGITS` or a table; `rules_core.py bounds` and its row of `ci/goals.tsv` (gate `plan:plans/ozen-one-judgment.md`); the paragraph of `docs/gates.md` (S48, S49) | the cases fail at the parent and pass; `G-CORE-BOUNDS` (`bounds: N arrays, 0 findings`); `G-CORE-OOM` (`scripts/goals.sh --local G-CORE-OOM`); `G-OJ-SAME` |
+| P3-2 | D14: the goldens of S39, S40, S43, S44, S75 first; `ozni_intern_join` and the 20 buffers of §3 composed without a fixed length; the lexer's buffer; plan D's key conditions removed, its two pins' lines of §9; `frac[16]` and `args[32]` made tables (S39–S44) | the goldens fail at the parent and pass; `G-OJ-ONE` g is 0; `G-CORE-OOM` (`scripts/goals.sh --local G-CORE-OOM`); `G-OJ-SAME` |
+| P3-3 | D18: the confirmation of §3.1 for P3-3; the cases of `bounds` first; each array of the inventory changed to a row's constant, `OZNI_U64_DIGITS` or a table; the golden of S80 first, then `levels.c`'s `fixed_levels` made a table of the level names' marks (D21); `rules_core.py bounds` and its row of `ci/goals.tsv` (gate `lint`, D3); the paragraph of `docs/gates.md` (S48, S49, S80) | the cases and the golden fail at the parent and pass; `G-CORE-BOUNDS` (`bounds: N arrays, 0 findings`); `G-CORE-OOM` (`scripts/goals.sh --local G-CORE-OOM`); `G-OJ-SAME` |
 | P3-4 | Phase gate, with `G-OJ-LINT-TIME` and the fuzz job started by `gh workflow run ci.yml --ref main` | `G-OJ-PUSH`, `G-OJ-SAME`, `G-OJ-SURFACE`, `G-REPO-PUBLIC`, `G-CORE-SPEED`, `G-OJ-LINT-TIME`, `G-OJ-CI`; the started run's `fuzz` job succeeded (`gh run view RUN --json jobs`) |
 
 ### Phase 4 — the outputs and the std
@@ -1201,8 +1363,9 @@ that accepts it (`G-OJ-SAME` run on the scratch build first, with 0 differ); the
 | ID | Task | Done when |
 | --- | --- | --- |
 | P4-1 | D19: the goldens of S50, S52, S53 and the cases of `writers` first, and the pin of S54; `ozni_buf_json` as the one writer of a JSON string, `jstr` and `put_json_str` removed, the text diagnostics written by it, `ozni_buf_ozen_string` for `bundle`; the escape rule of `rules_core.py writers`; §9's lines for every input P4-1 finds (S50–S55) | the goldens and cases fail at the parent and pass; `G-OJ-ONE` f is 0; `G-API-FORMATS`; `G-API-EMIT-SAME`; `G-CORE-WRITERS`; `G-OJ-SAME` |
-| P4-2 | D20: the confirmation of §3.1 for P4-2; the paths of §4.11's D20 confirmed with a scratch build of the changed prelude; the goldens of S56–S60 and the cases of `heat-temp` first; the existing goldens' and samples' outputs (about 64 `.out` files, and `samples/*/expect.yaml` where they print a heated type) before the code, as §6's order says; the seven actions' outputs; `rules_docs.py heat-temp` and its row (gate `plan:plans/ozen-one-judgment.md`); `reference/language.md`, `docs/concept.md` (and `stdlib/README.md` if it lists the outputs); §9's lines of §4.11 for D20 (S56–S62) | the goldens and cases fail at the parent and pass; `G-STD-HEAT-TEMP`; `G-STD-CHECK`; `G-DOCS-EXAMPLES`; `G-OJ-SURFACE`; `G-OJ-SAME` |
-| P4-3 | Phase gate | `G-OJ-PUSH`, `G-OJ-SAME`, `G-OJ-SURFACE`, `G-REPO-PUBLIC`, `G-CORE-SPEED`, `G-OJ-LINT-TIME`, `G-OJ-CI` |
+| P4-2 | D20: the confirmation of §3.1 for P4-2; the paths of §4.11's D20 confirmed with a scratch build of the changed prelude; the goldens of S56–S60 and the cases of `heat-temp` first; the existing goldens' and samples' outputs (about 64 `.out` files, and `samples/*/expect.yaml` where they print a heated type) before the code, as §6's order says; the seven actions' outputs; `rules_docs.py heat-temp` and its row (gate `lint`, D3); `reference/language.md`, `docs/concept.md` (and `stdlib/README.md` if it lists the outputs); `reference/std.md` generated again (`python3 -B tools/refgen/refgen.py`); §9's lines of §4.11 for D20 (S56–S62) | the goldens and cases fail at the parent and pass; `G-STD-HEAT-TEMP`; `G-STD-CHECK`; `G-DOCS-EXAMPLES`; `G-DOCS-REFERENCE`; `G-OJ-SURFACE`; `G-OJ-SAME` |
+| P4-3 | D21: `ozni_limit_steps` called at the end of `ozni_sema_schedule_entry` (`plan.c`) instead of after it in `eval_entry` (`run.c:95`), with the entry's name span the call has now; no output changes | `git grep -c ozni_limit_steps -- core/src/run.c` is 0; `tests/golden/limits/steps-unknown-time` keeps its `MAC001`; `G-CORE-LAYERS`; `G-OJ-SAME` with no line of §9 for it |
+| P4-4 | Phase gate | `G-OJ-PUSH`, `G-OJ-SAME`, `G-OJ-SURFACE`, `G-REPO-PUBLIC`, `G-CORE-SPEED`, `G-OJ-LINT-TIME`, `G-OJ-CI` |
 
 ### Phase 5 — audit and end
 
@@ -1210,7 +1373,7 @@ that accepts it (`G-OJ-SAME` run on the scratch build first, with 0 differ); the
 | --- | --- | --- |
 | P5-1 | Audit: a subagent reads §1, §4, §8, the table of §4.10, the goldens and cases written, and lists claims and aspects missing from §5.3 and items of §8 a command could decide; each is added or answered at the end of §5.3, and a fault it finds is fixed with its test first | the two commands of §5.3's check give nothing and 0; the goals of each fix |
 | P5-2 | Last gate | `G-OJ-PUSH`, `G-OJ-SAME`, `G-OJ-SURFACE`, `G-OJ-ONE` all 0, `G-REPO-PUBLIC`, `G-CORE-SPEED`, `G-OJ-LINT-TIME`, `G-CORE-SAFETY-SWEEP`, `G-OJ-CI` |
-| P5-3 | The commit that records the end in §9, turns the plan's `plan:` rows into `lint` rows, moves this file to a line of `plans/README.md` and removes the overview item; push (D22, S68) | after it, `test ! -e plans/ozen-one-judgment.md`, `grep -c 'ozen-one-judgment' .rulesync/rules/overview.md` is 0, `grep -c 'ozen-one-judgment.md' plans/README.md` is 1, `grep -c 'plan:plans/ozen-one-judgment.md' ci/goals.tsv` is 0, `G-OJ-LINT`, `G-REPO-PUBLIC`, and `G-OJ-CI` |
+| P5-3 | The commit that records the end in §9, moves this file to a line of `plans/README.md` and removes the overview item; push (D22, S68) | after it, `test ! -e plans/ozen-one-judgment.md`, `grep -c 'ozen-one-judgment' .rulesync/rules/overview.md` is 0, `grep -c 'ozen-one-judgment.md' plans/README.md` is 1, `grep -c 'plan:plans/ozen-one-judgment.md' ci/goals.tsv` is 0, `G-OJ-LINT`, `G-REPO-PUBLIC`, and `G-OJ-CI` |
 
 §5.3's check (the plan's own consistency, run at P0-1 and P5-1):
 
@@ -1238,12 +1401,13 @@ sed -n '/^## 8\./,/^## 9\./p' plans/ozen-one-judgment.md | grep '^- ' | grep -vc
 | P2-3 | P2-1, P2-2 | this file (§9) |
 | P3-1 | P2-3; D15, D16 | `core/src/serve.c`, `core/src/plan.c`, `core/src/config.c`, `core/src/limits.def`, the registry of §3 (D16), `tests/golden/limits/internal-kitchenUnits-*`, `internal-cooks-*`, `internal-tableware-*`, the new goldens of `tests/golden/kitchen/`, `scripts/red-first-exceptions.txt`, `scripts/deciders.txt`, this file (§9) |
 | P3-2 | P3-1 | `core/src/intern.c`, `core/src/intern.h`, the files of §3's name buffers, `core/src/lex.c`, `core/src/plan.c`, `core/src/require.c`, `core/src/food.c` (`frac`), `core/src/units.c` (`args`), `core/src/eval.c` (`sub_ref`), `tests/golden/names/*`, `quantity/contains-many.*`, `dim/unit-cycle-long.*`, this file (§9) |
-| P3-3 | P3-2; D18 | `scripts/rules_core.py`, `scripts/test-rules-core.sh`, `ci/goals.tsv`, `core/src/buf.h`, the files of the inventory, `docs/gates.md` |
+| P3-3 | P3-2; D18, D21 | `scripts/rules_core.py`, `scripts/test-rules-core.sh`, `ci/goals.tsv`, `core/src/buf.h`, the files of the inventory, `core/src/levels.c`, `tests/golden/levels/saf-fixed-65.*`, `docs/gates.md`, this file (§9) |
 | P3-4 | P3-3 | this file (§9) |
 | P4-1 | P3-4 | `core/src/buf.c`, `core/src/buf.h`, `core/src/defs.c`, `core/src/plan_out.c`, `core/src/render.c`, `core/src/bundle.c`, `scripts/rules_core.py` (`writers`), `scripts/test-rules-core.sh`, `tests/golden/diag/escapes-text.*`, `decl/phrases-escapes.*`, `sched/label-quote-json.*`, `tests/cli/bundle-string-escapes.sh`, `scripts/red-first-exceptions.txt`, the existing goldens whose outputs change, this file (§9) |
-| P4-2 | P3-4; D20 | `stdlib/prelude.ozen`, `stdlib/README.md`, `scripts/rules_docs.py`, `scripts/test-rules-docs.sh`, `ci/goals.tsv`, `reference/language.md`, `docs/concept.md`, `docs/gates.md`, `tests/golden/state/heat-*`, `dish/serve-chilled-heated.*`, the existing goldens' `.out` and samples' `expect.yaml` that change, this file (§9) |
-| P4-3 | P4-1, P4-2 | this file (§9) |
-| P5-1 | P4-3 | this file; for its findings, the files of the part they concern |
+| P4-2 | P3-4; D20 | `stdlib/prelude.ozen`, `stdlib/README.md`, `scripts/rules_docs.py`, `scripts/test-rules-docs.sh`, `ci/goals.tsv`, `reference/language.md`, `docs/concept.md`, `docs/gates.md`, `reference/std.md`, `tests/golden/state/heat-*`, `dish/serve-chilled-heated.*`, the existing goldens' `.out` and samples' `expect.yaml` that change, this file (§9) |
+| P4-3 | P4-2; D21 | `core/src/plan.c`, `core/src/run.c` |
+| P4-4 | P4-1, P4-2, P4-3 | this file (§9) |
+| P5-1 | P4-4 | this file; for its findings, the files of the part they concern |
 | P5-2 | P5-1 | this file (§9) |
 | P5-3 | P5-2 | this file, `plans/README.md`, `.rulesync/rules/overview.md`, the generated agent files, `ci/goals.tsv` |
 
@@ -1252,7 +1416,7 @@ and P2-2 touch no file in common but `scripts/deciders.txt` (one line each) and 
 and run beside each other, each in its own worktree; the second to finish rebases. Phase 3 runs in order: P3-1's
 count function is what P3-3's inventory bounds, and P3-2 and P3-3 edit the same arrays. P4-1 and P4-2 both change
 existing goldens' outputs and run in order, P4-1 first, so that P4-2's expected outputs are made by a build with
-P4-1's writer.
+P4-1's writer; P4-3 changes no output and follows them.
 
 ---
 
@@ -1272,6 +1436,20 @@ goals `G-OJ-PUSH` does not run on this machine, as plan 8's §9 lists them), the
 Changed output: CONTEXT | PATH | REASON`, the order `scripts/compare-outputs.py` reads, written by the task that changes
 them) and the end. Facts found
 while working change §3, §4 and §5 directly.
+
+- Range start: e4bdf2fdb27a2ec7c3dfd1de2054f2076c92b1fe
+- Not run on this machine (`G-OJ-PUSH`), the 11 goals of CI-only tools:
+  - `G-REPO-TOOLS (need pinned)`
+  - `G-REPO-TOOLS-CI (need env:OZEN_ARTIFACTS)`
+  - `G-PLAT-LINUX (need swiftc java javac)`
+  - `G-PLAT-WASM (need google-chrome)`
+  - `G-REND-BROWSER-SAFE (need google-chrome)`
+  - `self-test bindings/android/emulator-test.sh of gate (need javac)`
+  - `self-test bindings/android/jvm-test.sh of gate (need swiftc)`
+  - `self-test bindings/linux/swift-test.sh of gate (need swiftc)`
+  - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
+  - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
+  - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 
 ---
 
