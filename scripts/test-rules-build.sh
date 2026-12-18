@@ -206,9 +206,33 @@ put scripts/check-record-origins.py <<'PY'
 import os
 print("record-origins: %s outputs, 0 problems, 0 enumeration values unseen" % os.environ.get("FAKE_R", "20"))
 PY
-expect api-schema-pass 0 "api-schema: 25 items, 0 failed" api-schema
-expect api-schema-few-records 1 "api-schema: 24 items, 1 failed" api-schema FAKE_R=19
-expect api-schema-empty-input 1 "api-schema: 23 items, 1 failed" api-schema FAKE_N=0
+put tools/jsoncheck/validate.py <<PY
+import os, sys
+if sys.argv[1:2] == ["--schema"]:
+    os.execvp("python3", ["python3", "-B", "$here/../tools/jsoncheck/validate.py"] + sys.argv[1:])
+print("json: %s files, 0 invalid" % os.environ.get("FAKE_N", "2"))
+PY
+mkdir -p "$repo/schemas"
+cp "$here/../schemas/index.schema.json" "$repo/schemas/" 2>/dev/null || true
+touchf samples/s/package.ozen
+put build/core-gcc-release/ozen <<'SH'
+#!/bin/sh
+d='{"schemaVersion":1,"entries":[{"module":"a","entry":"a","status":"ok","errors":0,"warnings":0,"infos":1,"dir":"a"}]}'
+[ "$1" = build ] || exit 2
+[ -n "${FAKE_NO_INDEX-}" ] && exit 1
+mkdir -p out
+printf '%s\n' "${FAKE_INDEX-$d}" > out/index.json
+echo "build: 1 entries, 1 passed"
+SH
+expect api-schema-pass 0 "api-schema: 28 items, 0 failed" api-schema
+expect api-schema-few-records 1 "api-schema: 27 items, 1 failed" api-schema FAKE_R=19
+expect api-schema-empty-input 1 "api-schema: 26 items, 1 failed" api-schema FAKE_N=0
+expect index-schema-broken 1 "api-schema: 27 items, 1 failed" api-schema FAKE_INDEX='{"schemaVersion":1}'
+expect index-schema-no-status 1 "api-schema: 27 items, 1 failed" api-schema \
+  FAKE_INDEX='{"schemaVersion":1,"entries":[{"module":"a","entry":"a","errors":0,"warnings":0,"infos":1,"dir":"a"}]}'
+expect index-schema-extra-key 1 "api-schema: 27 items, 1 failed" api-schema \
+  FAKE_INDEX='{"schemaVersion":1,"entries":[{"module":"a","entry":"a","status":"ok","errors":0,"warnings":0,"infos":1,"dir":"a","path":"a"}]}'
+expect index-missing 1 "api-schema: 27 items, 2 failed" api-schema FAKE_NO_INDEX=1
 
 new
 mkdir -p "$repo/tests/golden/a" "$repo/samples/s"
