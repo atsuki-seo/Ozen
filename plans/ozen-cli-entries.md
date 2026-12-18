@@ -136,7 +136,10 @@ its cases, so a new flag cannot arrive without them.
   the plan does not touch (§4.15). The plan's goals run by hand at the tasks and the phase gates; the lint
   `G-CLI-FLAGS` is a row of `ci/goals.tsv` with the gate `plan:plans/ozen-cli-entries.md` from P1-3 and the gate
   `lint` from P3-3, when every row of its table holds (S7). (Settled by the overview's Plans and the form of plans 7
-  and 8.)
+  and 8.) (Re-decided in the campaign, 2026-12-18: `check-gates.py lists` wants a goal of a plan gate to carry the
+  plan's prefix, as plan B1 found, so the row is `G-CE-CLI-FLAGS` with the plan gate from P1-3 and becomes
+  `G-CLI-FLAGS` at `lint` at P3-3; plan A's standing `G-CORE-SPEED` and `G-REPO-PUBLIC` replace `G-CE-TIME`'s and
+  `G-CE-PUBLIC`'s blocks, §5.)
 
 ### D4. Order of the stages [decided]
 
@@ -444,6 +447,19 @@ its cases, so a new flag cannot arrive without them.
 
 ## 3. Facts (2026-12-17, at writing; taken again by P0-1 at the range start)
 
+- **At the range start** (P0-1, `a12ebfd0`): plans A, G, B1 and B2 ended and `v0.9.0` is published (2026-12-18, 4
+  assets; the estimates `0.5.0`). The line numbers below are `7afe2769`'s; each task finds a place by its name.
+  `tests/cli` has 61 cases (B1 and B2 added four); `cli/src/main.c`'s `flag_rows` has 27 rows. Plan A's
+  `run-cli-tests.sh --only NAME` and red-first's run of a new test at the end of its range (`cannot run`, `gone`) are
+  on `main` (D22 finds them done); a line of `scripts/red-first-exceptions.txt` is `SHA cannot fail first because
+  REASON` and names a commit after the one that adds it (the list is empty after the release); a `--changed` line of
+  every context needs `except`, `info-only`, `same-diff:` or `mask REGEX:`; a goal of a plan gate carries the plan's
+  prefix (so `G-CE-CLI-FLAGS` until P3-3, D3 re-decided); A's `G-CORE-SPEED` and `G-REPO-PUBLIC` replace `G-CE-TIME`
+  and `G-CE-PUBLIC` (D3); every subcommand of `scripts/rules_*.py` ends `NAME: N items, F failed`. B1 made a key
+  written twice `NAM014` at load (`ozni_project_load`), which stops `debug definitions`, `render` and `bundle`; B2
+  made `SAF008`, `PKG015`, `NAM024`, `TYP043` and the `SYN`/`MAC` stops fixed, and `render` of a project with a load
+  error prints it and exits 1. B2's P3-1 changed `dependency_at` (file 0's empty span is the project's), which
+  `bundle` with no entry (`NAM009`) now shows. Rules of the language go to `reference/` (`G-DOCS-ONE-PLACE`).
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release`, on
   copies of `samples/curryRice`, `samples/T1` and of the findings' inputs in a scratch folder. Plans A, G, B1 and B2
   run between this writing and the range start; P0-1 takes these facts again and corrects what moved.
@@ -879,9 +895,9 @@ of §6.
 | `G-CE-PUSH` | `scripts/goals.sh --push-local` | `push-local: N goals, N passed, 0 failed, S not run`, and the `not run:` lines are those §9 records at P0-1 |
 | `G-CE-CI` | the third block below | `ci: ok`; for a push of `plans/` only (`ci.yml` ignores `plans/**`), the `agents.yml` run of `HEAD` and the `ci.yml` run of the last commit outside `plans/` |
 | `G-CE-SAME` | the first block below | one line `compare: N contexts, M runs, 0 differ, K allowed, 0 stale`, with no `removed:` or `stale:` line (S56), each output that differs counted for its one most specific line; `K` is 0 before Phase 2 |
-| `G-CE-TIME` | the first block below | `time: ok` (S59) |
+| `G-CE-TIME` | `scripts/goals.sh --local G-CORE-SPEED` (plan A's standing goal, D3) | `goal G-CORE-SPEED: pass` (S59) |
 | `G-CE-SURFACE` | the second block below | `surface: 0 0 0` (S57, S60) |
-| `G-CE-PUBLIC` | the third block below | `public: 0 0` (S58) |
+| `G-CE-PUBLIC` | `OZEN_PUSH_RANGE="$START..HEAD" scripts/goals.sh G-REPO-PUBLIC` (plan A's standing goal, D3) | `goal G-REPO-PUBLIC: pass` (S58) |
 | `G-CE-CLI` | `scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli` | `cli: N cases, 0 failed, 0 skipped`, N at least the range start's count plus the cases §5.2 adds |
 | `G-CE-FLAGS` | `python3 -B scripts/check-cli-flags.py` | `cli-flags: 31 flags, 124 aspects, 0 missing, 0 stale, 0 unregistered` (S3, S4, S6, S7, S62, S63; 31 is §3's count, corrected by P0-1) |
 
@@ -897,18 +913,7 @@ sed -n 's/^- Changed output: //p' "$CE" > "$w/changed.txt"
 python3 -B scripts/compare-outputs.py --base-inputs "$w/start" --changed "$w/changed.txt" \
   "$w/base/ozen" "$w/new/ozen" tests/golden samples renderers/test/inputs | grep -E '^(removed|stale|compare): '
 
-# G-CE-TIME (S59): 5 runs each of build on samples/T1 and of check on menus/output-contains; best time of each
-big=tests/golden/menus/output-contains.ozen
-t() { python3 -c 'import subprocess,sys,time
-b=min((lambda s:(subprocess.run(sys.argv[1:],capture_output=True),time.perf_counter()-s)[1])(time.perf_counter()) for _ in range(5)); print(b)' "$@"; }
-tb=$(cd "$w/start/samples/T1" && t "$w/base/ozen" build) tn=$(cd samples/T1 && t "$w/new/ozen" build)
-gb=$(cd "$w/start" && t "$w/base/ozen" check "$big") gn=$(t "$w/new/ozen" check "$big")
-(cd "$w/start/samples/T1" && "$w/base/ozen" build >/dev/null 2>&1); eb=$?
-(cd samples/T1 && "$w/new/ozen" build >/dev/null 2>&1); en=$?
-(cd "$w/start" && "$w/base/ozen" check "$big" >/dev/null 2>&1); cb=$?
-"$w/new/ozen" check "$big" >/dev/null 2>&1; cn=$?
-rm -rf samples/T1/out "$w/start/samples/T1/out"
-python3 -c "import sys; a=list(map(float,sys.argv[1:5])); e=sys.argv[5:]; ok=e[0]=='0' and e[1]=='0' and e[2]==e[3]; print('time: ok' if ok and a[1]<=1.5*a[0]+0.01 and a[3]<=1.5*a[2]+0.01 else 'time: slow or failed %s %s' % (a, e))" "$tb" "$tn" "$gb" "$gn" "$eb" "$en" "$cb" "$cn"
+# G-CE-TIME is plan A's G-CORE-SPEED (the table above, D3)
 git worktree remove --force "$w/start"
 rm -rf "$w"
 ```
@@ -936,10 +941,7 @@ B=""; for c in $(gh run list --workflow ci.yml --branch main --event push -L 20 
 scripts/check-ci-green.sh --sha "$B" --ref refs/heads/main --wait 3000 >/dev/null && c1=ok || c1=failed
 c2=$(gh run list --workflow agents.yml --commit "$(git rev-parse HEAD)" --json conclusion -q '.[0].conclusion')
 [ "$c1" = ok ] && [ "$c2" = success ] && echo "ci: ok" || echo "ci: ci.yml $c1, agents.yml $c2"
-# G-CE-PUBLIC (S58): no personal path in a commit message or in a line the range adds outside plans/
-p1=$(git log "$START..HEAD" --format=%B | grep -cE '/hom[e]/|ipsj[8]9')
-p2=$(git diff "$START" HEAD -- ':!plans' | grep '^+' | grep -cE '/hom[e]/|ipsj[8]9')
-echo "public: $p1 $p2"
+# G-CE-PUBLIC is plan A's G-REPO-PUBLIC over the range (the table above, D3)
 ```
 
 `G-CE-SAME` runs the range start's comparison tool's paths as `HEAD`'s tool lists them: the two text emit paths that
@@ -1230,6 +1232,20 @@ and P2-2 its caller; P2-3 reads the entry P2-2 resolves.
 Only four kinds of line: the range start, the phase gates, the changed outputs (`- Changed output: CONTEXT | PATH |
 REASON`, the order `scripts/compare-outputs.py` reads, written by the task that changes them) and the end. Facts found
 while working change §3, §4 and §5 directly.
+
+- Range start: a12ebfd096e645a6a7c06e2a918e7d4b35853057
+- Not run on this machine (`G-CE-PUSH`), the 11 goals of CI-only tools:
+  - `G-REPO-TOOLS (need pinned)`
+  - `G-REPO-TOOLS-CI (need env:OZEN_ARTIFACTS)`
+  - `G-PLAT-LINUX (need swiftc java javac)`
+  - `G-PLAT-WASM (need google-chrome)`
+  - `G-REND-BROWSER-SAFE (need google-chrome)`
+  - `self-test bindings/android/emulator-test.sh of gate (need javac)`
+  - `self-test bindings/android/jvm-test.sh of gate (need swiftc)`
+  - `self-test bindings/linux/swift-test.sh of gate (need swiftc)`
+  - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
+  - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
+  - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 
 ---
 
