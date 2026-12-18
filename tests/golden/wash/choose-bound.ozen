@@ -1,0 +1,57 @@
+// args: debug schedule --entry lunchBound --kitchen home --options wheatFree
+// args: debug schedule --entry lunchWritten --kitchen home --options wheatFree
+// args: check --format json --emit schedule --entry lunchBound --kitchen home --options wheatFree
+// args: check --format json --emit schedule --entry lunchThree --kitchen home --options threeDiners
+recipe naanPart {
+  ingredients {
+    naan: 1 pcs
+  }
+  let torn = cut(naan, style: slice)
+}
+recipe salad {
+  ingredients {
+    cabbage: 100 g
+  }
+  let leaf = cut(cabbage, style: slice)
+}
+recipe cucumberSticks {
+  ingredients {
+    cucumber: 100 g
+  }
+  let sticks = cut(cucumber, style: slice)
+}
+menu lunchBound(people: 2) {
+  let naanDish = make naanPart
+  let greens = make salad
+  let side = choose perPerson from { naanDish, greens }
+  serve main {
+    plate perPerson on Donburi { side }
+  }
+}
+menu lunchWritten(people: 2) {
+  let side = choose perPerson from { make naanPart, make salad }
+  serve main {
+    plate perPerson on Donburi { side }
+  }
+}
+menu lunchThree(people: 3) {
+  let naanDish = make naanPart
+  let greens = make salad
+  let sticks = make cucumberSticks
+  let side = choose perPerson from { naanDish, greens, sticks }
+  serve main {
+    plate perPerson on Donburi { side }
+  }
+}
+options wheatFree {
+  diners: [Diner { picks: [naanPart] }, Diner { picks: [salad], allergies: [wheat] }]
+}
+options threeDiners {
+  diners: [Diner { picks: [naanPart] }, Diner { picks: [salad], allergies: [wheat] }, Diner { picks: [cucumberSticks] }]
+}
+kitchen home {
+  tools {
+    board: CuttingBoard
+    knife: Knife
+  }
+}
