@@ -387,7 +387,22 @@ def value_arg_names():
 def string_literals(path):
     text = rulelib.read(path, "") or ""
     token = re.compile(r"/\*.*?\*/|//[^\n]*|'(?:\\.|[^'\\\n])+'|\"((?:\\.|[^\"\\\n])*)\"", re.S)
-    return [(text.count("\n", 0, m.start()) + 1, m.group(1)) for m in token.finditer(text) if m.group(1) is not None]
+    return [(text.count("\n", 0, m.start()) + 1, m.group(1), text[text.rfind("\n", 0, m.start()) + 1:m.start()])
+            for m in token.finditer(text) if m.group(1) is not None]
+
+
+def check_files():
+    rows = [l.split("\t") for l in rulelib.lines("scripts/layers.txt") if l.strip() and not l.startswith("#")]
+    return sorted(row[0] for row in rows if len(row) == 2 and row[1] == "check" and
+                  row[0].startswith("core/src/") and row[0].endswith(".c"))
+
+
+def defined_elsewhere(names, home):
+    # keys.c and plan.c have statics named as functions of the states (same_place, same_args): only the files of
+    # struct sema count.
+    files = [path for path in check_files() if path != home and
+             re.search(r'^#include "sema_int\.h"', rulelib.read(path, "") or "", re.M)]
+    return ["%s: %s" % (path, n) for path in files for n in sorted(defined_functions(path)) if n in names]
 
 
 def state(r):
@@ -395,14 +410,18 @@ def state(r):
     names = [row[0] for row in rows]
     matchers = [row[0] for row in rows if row[1:] == ["matcher"]]
     parts = [row[0] for row in rows if row[1:] == ["part"]]
-    bodies = {path: function_bodies(path) for path in ("core/src/state.c", "core/src/sema.c")}
-    in_state = set(bodies["core/src/state.c"])
-    in_sema = set(bodies["core/src/sema.c"])
+    files = check_files()
+    r.want("core/src/state.c is a file of the check in scripts/layers.txt", "core/src/state.c" in files)
+    bodies = {path: function_bodies(path) for path in files}
+    in_state = set(function_bodies("core/src/state.c"))
     r.none("listed functions not defined in core/src/state.c", names, [n for n in names if n not in in_state])
-    r.none("listed functions defined in core/src/sema.c", names, [n for n in names if n in in_sema])
+    r.none("listed functions defined in another file of the check of the entries", names,
+           defined_elsewhere(names, "core/src/state.c"))
     args = value_arg_names()
-    named = ["%s:%d: \"%s\"" % (path, line, text) for path in ("core/src/state.c", "core/src/sema.c")
-             for line, text in string_literals(path) if text in args]
+    # the name a food's property is read by is a field of fields.def, which may share a value argument's name ("size")
+    prop = re.compile(r"\bozni_sema_food_prop\s*\([^;\"]*$")
+    named = ["%s:%d: \"%s\"" % (path, line, text) for path in files
+             for line, text, before in string_literals(path) if text in args and not prop.search(before)]
     r.none("value arguments named by a literal", args, named)
     r.eq("matchers in the list", 1, len(matchers))
     calls = ["%s: %s calls %s" % (path, fn, part) for path in sorted(bodies) for fn, texts in sorted(bodies[path].items())
@@ -414,15 +433,17 @@ def state(r):
 def ledger(r):
     rows = [l.split() for l in rulelib.lines("scripts/ledger-functions.txt") if l.strip() and not l.startswith("#")]
     names = [row[0] for row in rows]
+    files = check_files()
+    r.want("core/src/ledger.c is a file of the check in scripts/layers.txt", "core/src/ledger.c" in files)
     in_ledger = defined_functions("core/src/ledger.c")
-    in_sema = defined_functions("core/src/sema.c")
     r.none("listed functions not defined in core/src/ledger.c", names, [n for n in names if n not in in_ledger])
-    r.none("listed functions defined in core/src/sema.c", names, [n for n in names if n in in_sema])
+    r.none("listed functions defined in another file of the check of the entries", names,
+           defined_elsewhere(names, "core/src/ledger.c"))
     volumes = [row[0] for row in rows if row[1:] == ["volume"]]
     masses = [row[0] for row in rows if row[1:] == ["mass"]]
     r.eq("functions marked volume", 1, len(volumes))
     r.eq("functions marked mass", 1, len(masses))
-    bodies = [(path, fn, body) for path in ("core/src/ledger.c", "core/src/sema.c")
+    bodies = [(path, fn, body) for path in files
               for fn, texts in sorted(function_bodies(path, literals=True).items()) for body in texts]
     convert = ["%s: %s" % (path, fn) for path, fn, body in bodies if fn not in volumes + masses
                and re.search(r"\bdensity\b", body) and re.search(r"\bLANG\(Volume\)", body)]

@@ -136,6 +136,14 @@ sed -i 's/ || opt.cleanup != nullptr//' "$r/cli/src/main.c"
 expect conditions-differ 1 "$one" "conditions: core/src/sema.c has servings, cleanup; condition_flags of cli/src/main.c has servings"
 
 fresh
+mv "$r/core/src/sema.c" "$r/core/src/config.c"
+expect conditions-other-file 0 "$agree"
+
+fresh
+cp "$r/core/src/sema.c" "$r/core/src/config.c"
+expect conditions-two-files 1 "$one" "conditions: conditions[] is defined in 2 files of core/src: core/src/config.c, core/src/sema.c"
+
+fresh
 sed -i 's/ (needs a kitchen)//' "$r/reference/language.md"
 expect needs-differs 1 "$one" "needs a kitchen: stdlib/prelude.ozen marks cleanup with @needs(kitchen); reference/language.md marks nothing"
 

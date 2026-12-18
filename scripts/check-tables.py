@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 import argparse
+import glob
 import os
 import re
 import sys
@@ -132,15 +133,23 @@ def main():
         if f'"{g}"' in main_c:
             differ("options flags", f'"{g}" is written in cli/src/main.c, outside cli/src/flags.def')
 
-    m = re.search(r"conditions\[\] = \{([^}]*)\}", read(root, "core/src/sema.c"))
-    conditions = strings(m.group(1)) if m else []
+    found = []
+    for path in sorted(glob.glob(os.path.join(root, "core/src/*.c"))):
+        rel = os.path.relpath(path, root)
+        m = re.search(r"conditions\[\] = \{([^}]*)\}", read(root, rel))
+        if m:
+            found.append((rel, strings(m.group(1))))
+    conditions = found[0][1] if found else []
     counts["conditions"] = len(conditions)
     m = re.search(r"static bool condition_flags\(void\) \{(.*?)\n\}", main_c, re.S)
     slots = re.findall(r"opt\.(\w+) != nullptr", m.group(1)) if m else []
     by_slot = {r["slot"]: r["field"] for r in registry if r["slot"]}
     flagged = [by_slot.get(s, f"opt.{s}") for s in slots]
-    if sorted(conditions) != sorted(flagged):
-        differ("conditions", f"core/src/sema.c has {', '.join(conditions)}; condition_flags of cli/src/main.c has "
+    if len(found) != 1:
+        differ("conditions", f"conditions[] is defined in {len(found)} files of core/src"
+               + (": " + ", ".join(p for p, _ in found) if found else ""))
+    elif sorted(conditions) != sorted(flagged):
+        differ("conditions", f"{found[0][0]} has {', '.join(conditions)}; condition_flags of cli/src/main.c has "
                f"{', '.join(flagged)}")
 
     needs = re.findall(r"^\s+(\w+):[^\n]*@needs\(kitchen\)", block, re.M)

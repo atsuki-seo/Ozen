@@ -430,27 +430,42 @@ state_repo() {
   printf 'axis shape : { whole, cut(style: CutStyle, size: Length) }\naxis prep : set { washed, soaked(time: Time) }\n' > "$r/stdlib/prelude.ozen"
   printf 'void ozni_sema_apply_until(sema *s,\n                           int x) {\n}\n\nstatic void leaf_effects(sema *s) {\n}\n' > "$r/core/src/state.c"
   printf 'static bool alts_ok(sema *s) {\n  return s->c != %s;\n}\n\nbool ozni_sema_matches(sema *s, unsigned mode) {\n  return alts_ok(s);\n}\n' "'{'" >> "$r/core/src/state.c"
-  printf 'void ozni_sema_apply_until(sema *s,\n                           int x);\n/* static void leaf_effects(sema *s) { */\nstatic void call_action(sema *s) {\n  ozni_sema_apply_until(s, 1);\n  /* alts_ok(s) */\n  ozni_sema_matches(s, 0);\n}\n' > "$r/core/src/sema.c"
+  printf '#include "sema_int.h"\nvoid ozni_sema_apply_until(sema *s,\n                           int x);\n/* static void leaf_effects(sema *s) { */\nstatic void call_action(sema *s) {\n  ozni_sema_apply_until(s, 1);\n  /* alts_ok(s) */\n  ozni_sema_matches(s, 0);\n}\n' > "$r/core/src/sema.c"
+  printf 'core/src/sema.c\tcheck\ncore/src/state.c\tcheck\ncore/src/units.c\tcheck\ncore/src/call.c\tcheck\ncore/src/eval.c\tcheck\ncore/src/plan.c\tschedule\n' > "$r/scripts/layers.txt"
   printf '%s\n' "$r"
 }
 r=$(state_repo)
-expect state-clean "$r" 0 "state: 13 items, 0 failed" state
+expect state-clean "$r" 0 "state: 14 items, 0 failed" state
 r=$(state_repo); printf 'void ozni_sema_apply_until(sema *s, int x) {\n}\n' >> "$r/core/src/sema.c"
-expect state-defined-in-sema "$r" 1 "state: 13 items, 1 failed" state
+expect state-defined-in-sema "$r" 1 "state: 14 items, 1 failed" state
 r=$(state_repo); printf 'static void leaf_effects(sema *s) {\n}\n' > "$r/core/src/state.c"
-expect state-not-in-state "$r" 1 "state: 13 items, 1 failed" state
+expect state-not-in-state "$r" 1 "state: 14 items, 1 failed" state
 r=$(state_repo); printf 'static void leaf_effects(sema *s) {\n  if (str_is(S(s, name), "size")) {\n  }\n}\n' >> "$r/core/src/state.c"
-expect state-literal-arg "$r" 1 "state: 13 items, 1 failed" state
+expect state-literal-arg "$r" 1 "state: 14 items, 1 failed" state
 r=$(state_repo); printf 'static void put(sema *s) {\n  /* "time" */ puts("with: \\"x\\"");\n}\n' >> "$r/core/src/sema.c"
-expect state-literal-in-comment "$r" 0 "state: 13 items, 0 failed" state
+expect state-literal-in-comment "$r" 0 "state: 14 items, 0 failed" state
 r=$(state_repo); printf 'bool ozni_sema_output_satisfies(sema *s, unsigned mode) {\n  return alts_ok(s);\n}\n' >> "$r/core/src/state.c"
-expect state-two-matchers "$r" 1 "state: 13 items, 1 failed" state
+expect state-two-matchers "$r" 1 "state: 14 items, 1 failed" state
 r=$(state_repo); printf 'static bool output_fits(sema *s) {\n  return alts_ok(s);\n}\n' >> "$r/core/src/sema.c"
-expect state-part-called-in-sema "$r" 1 "state: 13 items, 1 failed" state
+expect state-part-called-in-sema "$r" 1 "state: 14 items, 1 failed" state
 r=$(state_repo); printf 'leaf_effects matcher\n' >> "$r/scripts/state-functions.txt"
-expect state-two-listed-matchers "$r" 1 "state: 15 items, 1 failed" state
+expect state-two-listed-matchers "$r" 1 "state: 16 items, 1 failed" state
+r=$(state_repo); printf '#include "sema_int.h"\n\nstatic void bind(sema *s) {\n}\n\nstatic void leaf_effects(sema *s) {\n}\n' > "$r/core/src/units.c"
+expect state-elsewhere "$r" 1 "state: 14 items, 1 failed" state
+r=$(state_repo); printf '#include "keys.h"\n\nstatic void leaf_effects(const key_row *k) {\n}\n' > "$r/core/src/units.c"
+expect state-homonym-ok "$r" 0 "state: 14 items, 0 failed" state
+r=$(state_repo); printf 'static void call_args(sema *s) {\n  if (str_is(S(s, name), "time")) {\n  }\n}\n' > "$r/core/src/call.c"
+expect state-literal-other-file "$r" 1 "state: 14 items, 1 failed" state
+r=$(state_repo); printf 'static void plan_args(sema *s) {\n  if (str_is(S(s, name), "time")) {\n  }\n}\n' > "$r/core/src/plan.c"
+expect state-literal-other-layer-ok "$r" 0 "state: 14 items, 0 failed" state
+r=$(state_repo); printf 'static bool whole_size(sema *s, const food *f, ozni_qty *q) {\n  return ozni_sema_food_prop(s, f, "size", q);\n}\n' > "$r/core/src/call.c"
+expect state-literal-food-prop-ok "$r" 0 "state: 14 items, 0 failed" state
+r=$(state_repo); printf 'static bool eval_alt(sema *s) {\n  return alts_ok(s);\n}\n' > "$r/core/src/eval.c"
+expect state-matcher-part-other-file "$r" 1 "state: 14 items, 1 failed" state
+r=$(state_repo); sed -i '/state.c/d' "$r/scripts/layers.txt"
+expect state-not-of-check "$r" 1 "state: 14 items, 1 failed" state
 r=$(new_repo)
-expect state-empty-input "$r" 1 "state: 1 items, 5 failed" state
+expect state-empty-input "$r" 1 "state: 2 items, 6 failed" state
 
 # unit with ctest
 r=$(new_repo); configs "$r"
@@ -529,27 +544,38 @@ ledger_repo() {
   printf 'bool ozni_sema_to_volume(sema *s, const food *f) {\n  ozni_qty d;\n  return dim_named(s, LANG(Volume)) >= 0 && ozni_sema_to_mass(s, f) && ozni_sema_food_prop(s, f, "density", &d);\n}\n' >> "$r/core/src/ledger.c"
   printf 'static void check_cooked_one(sema *s, const food *f) {\n  ozni_sema_min_doneness(s, f);\n}\n' >> "$r/core/src/ledger.c"
   printf 'static int cand_min_doneness(sema *s, const cand *c) {\n  return cand_written(s, c, named(s, LANG(Hazard)));\n}\n' >> "$r/core/src/ledger.c"
-  printf 'void ozni_sema_finish_entry(sema *s,\n                           int x);\n/* static void report_unused(sema *s) { */\nstatic void end_entry(sema *s) {\n  ozni_sema_finish_entry(s, 1);\n}\n' > "$r/core/src/sema.c"
+  printf '#include "sema_int.h"\nvoid ozni_sema_finish_entry(sema *s,\n                           int x);\n/* static void report_unused(sema *s) { */\nstatic void end_entry(sema *s) {\n  ozni_sema_finish_entry(s, 1);\n}\n' > "$r/core/src/sema.c"
+  printf 'core/src/sema.c\tcheck\ncore/src/ledger.c\tcheck\ncore/src/serve.c\tcheck\ncore/src/dish.c\tcheck\ncore/src/plan.c\tschedule\n' > "$r/scripts/layers.txt"
   printf '%s\n' "$r"
 }
 r=$(ledger_repo)
-expect ledger-clean "$r" 0 "ledger: 23 items, 0 failed" ledger
+expect ledger-clean "$r" 0 "ledger: 24 items, 0 failed" ledger
 r=$(ledger_repo); printf 'static void report_unused(sema *s) {\n}\n' >> "$r/core/src/sema.c"
-expect ledger-defined-in-sema "$r" 1 "ledger: 24 items, 1 failed" ledger
+expect ledger-defined-in-sema "$r" 1 "ledger: 25 items, 1 failed" ledger
 r=$(ledger_repo); sed -i 's/^static void report_unused(/static void report_other(/' "$r/core/src/ledger.c"
-expect ledger-not-in-ledger "$r" 1 "ledger: 23 items, 1 failed" ledger
+expect ledger-not-in-ledger "$r" 1 "ledger: 24 items, 1 failed" ledger
 r=$(ledger_repo); printf 'static void plate_capacity(sema *s, const food *f) {\n  ozni_qty d;\n  if (dim_named(s, LANG(Volume)) >= 0 && ozni_sema_food_prop(s, f, "density", &d)) {\n  }\n}\n' >> "$r/core/src/sema.c"
-expect ledger-two-volumes "$r" 1 "ledger: 24 items, 1 failed" ledger
+expect ledger-two-volumes "$r" 1 "ledger: 25 items, 1 failed" ledger
 r=$(ledger_repo); printf 'report_unused volume\n' >> "$r/scripts/ledger-functions.txt"
-expect ledger-two-marked-volumes "$r" 1 "ledger: 25 items, 1 failed" ledger
+expect ledger-two-marked-volumes "$r" 1 "ledger: 26 items, 1 failed" ledger
 r=$(ledger_repo); printf 'static void plate_capacity(sema *s, const food *f) {\n  /* the density of LANG(Volume) */\n  ozni_sema_to_volume(s, f);\n}\n' >> "$r/core/src/sema.c"
-expect ledger-volume-in-comment "$r" 0 "ledger: 24 items, 0 failed" ledger
+expect ledger-volume-in-comment "$r" 0 "ledger: 25 items, 0 failed" ledger
 r=$(ledger_repo); sed -i 's/  ozni_sema_min_doneness(s, f);/  ozni_sema_food_has(s, f, named(s, LANG(Hazard)));/' "$r/core/src/ledger.c"
-expect ledger-hazard-in-edibility "$r" 1 "ledger: 23 items, 1 failed" ledger
+expect ledger-hazard-in-edibility "$r" 1 "ledger: 24 items, 1 failed" ledger
 r=$(ledger_repo); printf 'report_unused default\n' >> "$r/scripts/ledger-functions.txt"
-expect ledger-two-defaults "$r" 1 "ledger: 25 items, 1 failed" ledger
+expect ledger-two-defaults "$r" 1 "ledger: 26 items, 1 failed" ledger
+r=$(ledger_repo); printf '#include "sema_int.h"\n\nstatic void report_unused(sema *s) {\n}\n' > "$r/core/src/dish.c"
+expect ledger-elsewhere "$r" 1 "ledger: 25 items, 1 failed" ledger
+r=$(ledger_repo); printf 'static void plate_capacity(sema *s, const food *f) {\n  ozni_qty d;\n  if (dim_named(s, LANG(Volume)) >= 0 && ozni_sema_food_prop(s, f, "density", &d)) {\n  }\n}\n' > "$r/core/src/serve.c"
+expect ledger-density-other-file "$r" 1 "ledger: 25 items, 1 failed" ledger
+r=$(ledger_repo); printf 'static void plate_capacity(sema *s, const food *f) {\n  ozni_qty d;\n  if (dim_named(s, LANG(Volume)) >= 0 && ozni_sema_food_prop(s, f, "density", &d)) {\n  }\n}\n' > "$r/core/src/plan.c"
+expect ledger-density-other-layer-ok "$r" 0 "ledger: 24 items, 0 failed" ledger
+r=$(ledger_repo); printf '#include "sema_int.h"\n\nstatic void check_cooked_one(sema *s, const food *f) {\n  ozni_sema_food_has(s, f, named(s, LANG(Hazard)));\n}\n' > "$r/core/src/serve.c"
+expect ledger-hazard-other-file "$r" 1 "ledger: 25 items, 2 failed" ledger
+r=$(ledger_repo); sed -i '/ledger.c/d' "$r/scripts/layers.txt"
+expect ledger-not-of-check "$r" 1 "ledger: 18 items, 1 failed" ledger
 r=$(new_repo)
-expect ledger-empty-input "$r" 1 "ledger: 3 items, 7 failed" ledger
+expect ledger-empty-input "$r" 1 "ledger: 4 items, 8 failed" ledger
 
 cases=$((cases + 1))
 r=$(new_repo)
