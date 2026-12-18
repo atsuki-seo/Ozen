@@ -755,6 +755,37 @@ its cases, so a new flag cannot arrive without them.
     did not change); P3-3 touched `cli/src/flags.def`, `cli/src/main.c`, `tests/cli/help-registry.sh`,
     `tests/cli/version.sh` (new), `ci/goals.tsv` and `docs/gates.md` (§7's row lacks `docs/gates.md`; the table did not
     change); no file of `core/`.
+- **Found by P4-1.**
+  - The confirmation of §3.1 for P4-1: `grep -n 'entry' docs/concept.md` prints nothing (`grep -ci 'entry\|entries'`
+    is 0), so plan G left no entry rule there and `docs/concept.md` does not change. The other documents that state
+    an entry rule are `cli/README.md` and `reference/language.md`; `reference/ai-guide.md:68` and `:154` and
+    `reference/agents-template.md` stay true.
+  - `cli/README.md` already had the table of the `--emit` values with the key each adds (plan G), so
+    `tests/cli/readme-emit.sh` passed at its own commit (`27ad0a05`) and is a line of
+    `scripts/red-first-exceptions.txt`; removing `record`'s row makes it fail. The README's `--emit` paragraph said
+    "On SARIF, on text output and on other commands it changes nothing" and its `--fixes` paragraph "It acts on `check`
+    and on the `debug` modes", both untrue after P3-2; both were rewritten with the rules paragraph.
+  - `G-DOCS-EXAMPLES`' count for `cli/README.md` was 6 at P4-1 (plan G had added examples), not 2 as §3 and S55 say:
+    the new example makes it 7 (`ci/goals.tsv`), not 3.
+  - The README's block of commands is the usage's 19 command lines (with `ozen --version` and `ozen --help`, which
+    `readme-usage.sh` reads as command lines of `--help`), each with a comment.
+  - `tools/jsoncheck/validate.py --schema FILE DIR` labels its summary `sarif: N files, M invalid` whatever the
+    schema, and `tools/` is outside the plan's files (S57), so `api_schema`'s pattern for the index is
+    `^sarif: ([1-9][0-9]*) files, 0 invalid$`; `api_schema` also wants as many files validated as samples built (a
+    sample whose build writes no index fails). All 12 samples have a `package.ozen`; `G-API-SCHEMA` adds 25 items (12 samples built, 12 files valid, 1 count).
+  - `build_one` writes `module`, `entry` and `dir` through `put_json_string` (`"` and `\` escaped, a byte below 0x20
+    as `\u00XX`); the probe on a package with `a"b.ozen` and `c\d/e.ozen` gave invalid JSON at the parent. No input of
+    the comparison has such a name, so no output changes (§4.14 Phase 4 holds).
+  Corrections of §4 found there:
+  - S51: the case `index-schema-broken` is four cases of `scripts/test-rules-build.sh`: `index-schema-broken` (no
+    `entries`), `index-schema-no-status`, `index-schema-extra-key` and `index-missing` (a build that writes no
+    index); the existing `api-schema-*` cases count 3 items more.
+  - S55: the count of `cli/README.md`'s examples goes from 6 to 7.
+  - §4.15 and `G-CE-SURFACE`: P4-1 touched `schemas/index.schema.json` (new), `scripts/rules_build.py`,
+    `scripts/test-rules-build.sh`, `cli/src/main.c` (`put_json_string`, `build_one`), `cli/README.md`,
+    `ci/goals.tsv`, `reference/language.md` (one row), `tests/cli/out-index-escape.sh`, `tests/cli/readme-usage.sh`,
+    `tests/cli/readme-emit.sh` (new) and `scripts/red-first-exceptions.txt` (§7's row of P4-1 lacks the last); no
+    file of `core/`, and not `docs/concept.md`.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release`, on
   copies of `samples/curryRice`, `samples/T1` and of the findings' inputs in a scratch folder. Plans A, G, B1 and B2
   run between this writing and the range start; P0-1 takes these facts again and corrects what moved.
