@@ -234,6 +234,24 @@ check "a value row that names another axis" 1 \
   "not declared: done (a value of shape)"
 
 fresh
+printf 'trait HeatSource : Capability {\n  modes: stovetop, oven\n}\n' >> "$work/case/std/prelude.ozen"
+echo 'OZNI_LANG(stovetop, value, HeatSource, "a mode of a trait")' >> "$work/case/table.def"
+check "a mode of a trait" 0 "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
+
+fresh
+printf 'trait HeatSource : Capability {\n  modes: stovetop, oven\n}\n' >> "$work/case/std/prelude.ozen"
+echo 'static bool f(Str name) { return str_is(name, "oven"); }' >> "$work/case/core/sema.c"
+check "a literal that names a mode of a trait" 1 \
+  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 1 excused, 0 stale" 'sema.c:7: "oven"'
+
+fresh
+printf 'trait HeatSource : Capability {\n  modes: stovetop, oven\n}\n' >> "$work/case/std/prelude.ozen"
+echo 'OZNI_LANG(grill, value, HeatSource, "a name that is no mode of the trait")' >> "$work/case/table.def"
+check "a value row that is no mode of the trait" 1 \
+  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
+  "not declared: grill (a value of HeatSource)"
+
+fresh
 sed -i 's/^enum Preference { fewerWashes, lessWaiting }/enum Preference { fewerWashes, lessWaiting, speed }/' \
   "$work/case/std/prelude.ozen"
 check "a value of Preference that only the library has" 1 \
