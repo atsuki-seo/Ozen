@@ -2820,7 +2820,7 @@ kitchen bare {
 }
 ```
 
-<!-- run: ozen check -k bare main -->
+<!-- run: ozen check -k bare -->
 ```text
 error KIT001 noVariant main.ozen:8:13-8:25 args=["warm", "microwave, toaster, pan, oven, steamer"]: no variant
 result error errors=1 warnings=0 infos=0
