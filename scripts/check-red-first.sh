@@ -44,7 +44,7 @@ check_list() {
   local -A seen=()
   [ -f "$list" ] || return 0
   files=1
-  mapfile -t tags < <(merged_tags)
+  mapfile -t tags < <(comm -23 <(merged_tags | sort) <(git tag --points-at HEAD --list 'v*' | sort) | sort -rV)
   [ ${#tags[@]} -eq 0 ] || tag=${tags[0]}
   local form='^([0-9a-f]{40}) cannot fail first because (.+)$'
   while IFS= read -r line || [ -n "$line" ]; do
