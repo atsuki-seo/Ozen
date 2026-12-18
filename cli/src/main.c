@@ -940,6 +940,8 @@ static bool names_module(const entry_list *all, const char *arg) {
   return false;
 }
 
+static bool entry_named(const entry_ref *e) { return opt.entry == nullptr || strcmp(e->name, opt.entry) == 0; }
+
 static bool under_folder(const entry_ref *e, const char *folder) {
   size_t len = strlen(folder);
   return strncmp(e->module, folder, len) == 0 && e->module[len] == '.';
@@ -960,20 +962,17 @@ static int select_entries(const ozni_allocator *a, project *p, const entry_list 
     const char *arg = args[k];
     if (core_target(arg) == nullptr) {
       for (size_t i = 0; i < all->n; i++) {
-        chosen[i] = chosen[i] || opt.entry == nullptr || strcmp(all->items[i].name, opt.entry) == 0;
+        chosen[i] = chosen[i] || entry_named(&all->items[i]);
       }
       continue;
     }
     size_t under = 0;
     for (size_t i = 0; !stat_file(arg) && !names_module(all, arg) && i < all->n; i++) {
-      const entry_ref *e = &all->items[i];
-      bool named = opt.entry == nullptr || strcmp(e->name, opt.entry) == 0;
-      under += under_folder(e, arg) && named ? 1 : 0;
+      under += under_folder(&all->items[i], arg) && entry_named(&all->items[i]) ? 1 : 0;
     }
     if (under > 0) {
       for (size_t i = 0; i < all->n; i++) {
-        const entry_ref *e = &all->items[i];
-        chosen[i] = chosen[i] || (under_folder(e, arg) && (opt.entry == nullptr || strcmp(e->name, opt.entry) == 0));
+        chosen[i] = chosen[i] || (under_folder(&all->items[i], arg) && entry_named(&all->items[i]));
       }
       continue;
     }
