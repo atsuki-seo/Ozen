@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 158 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 159 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -981,6 +981,13 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Severity: error
 - Fixed: yes
 - Message: The package <arg1> has <arg2> errors; check it on its own (ozen check in its folder)
+
+## TYP043 `foodArithmetic`
+
+- Category: TYP
+- Severity: error
+- Fixed: yes
+- Message: <arg1> does not combine foods; use mix([a, b]) or another action
 
 ## Retired codes
 

@@ -402,6 +402,7 @@ diag-hazard-wait = { $arg1 } waits { $arg2 } in a row, longer than the { $arg3 }
 diag-liquid-boils-away = { $arg1 } uncovered for { $arg2 } boils its liquid away, which lasts { $arg3 } by the estimates; cover the pot, add liquid, or shorten the time
 diag-safety-unknown = The safety of { $arg1 } cannot be checked because of the error { $arg2 }; fix that error
 diag-dependency-errors = The package { $arg1 } has { $arg2 } errors; check it on its own (ozen check in its folder)
+diag-food-arithmetic = { $arg1 } does not combine foods; use mix([a, b]) or another action
 
 ## Text parts
 heading-ingredients = Ingredients

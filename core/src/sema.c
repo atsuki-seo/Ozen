@@ -5122,6 +5122,16 @@ static value divide_food(sema *s, const ozni_node *n, value l, value r) {
   return pv;
 }
 
+static bool holds_food(vkind k) { return k == V_FOOD || k == V_LIST || k == V_CHOICE; }
+
+static value food_arithmetic(sema *s, const ozni_node *n, value *l, value *r) {
+  ozni_str args[2] = {S(s, n->text), word(kind_word(holds_food(l->kind) ? l->kind : r->kind))};
+  diag_node(s, OZNI_D_TYP_foodArithmetic, s->file, n, args, 2);
+  refuse(s, l);
+  refuse(s, r);
+  return unknown();
+}
+
 static value eval_binary(sema *s, const ozni_node *n) {
   ozni_str op = S(s, n->text);
   value l = eval(s, n->first);
@@ -5130,9 +5140,16 @@ static value eval_binary(sema *s, const ozni_node *n) {
       return l;
     }
     value r = eval(s, nd(s, s->file, n->first)->next);
+    if (holds_food(r.kind)) {
+      return food_arithmetic(s, n, &l, &r);
+    }
     return r.kind == V_BOOL || r.kind == V_UNDECIDED ? r : unknown();
   }
   value r = eval(s, nd(s, s->file, n->first)->next);
+  bool divided = l.kind == V_FOOD && (r.kind == V_QTY || r.kind == V_UNKNOWN) && str_is(op, "/");
+  if ((holds_food(l.kind) || holds_food(r.kind)) && !divided) {
+    return food_arithmetic(s, n, &l, &r);
+  }
   if (l.kind == V_NONE || r.kind == V_NONE) {
     sort_fits(s, (sort){.kind = l.kind == V_NONE ? SORT_QTY : SORT_NONE}, s->file, n->first, &l);
     sort_fits(s, (sort){.kind = r.kind == V_NONE ? SORT_QTY : SORT_NONE}, s->file, nd(s, s->file, n->first)->next, &r);

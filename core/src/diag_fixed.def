@@ -2,5 +2,6 @@
 OZNI_DIAG_FIXED(NAM014, "a key written twice leaves one of its values unread, so a relaxed run could drop a diner or a state")
 OZNI_DIAG_FIXED(NAM024, "a name the compiler or the std's ingredients hold, taken again, hides the safety material the std gives it")
 OZNI_DIAG_FIXED(PKG015, "a dependency with errors leaves the safety of what the project takes from it unchecked, so a relaxed run would hide that")
+OZNI_DIAG_FIXED(TYP043, "arithmetic on a food leaves the food out of every step, so a relaxed run would drop its safety judgements")
 OZNI_DIAG_FIXED_CATEGORY(SYN, "a syntax error stops the checks or leaves a removed form unread, so a relaxed run would drop the judgements it hides")
 OZNI_DIAG_FIXED_CATEGORY(MAC, "a limit stops or cuts the checks, so a relaxed run would drop the judgements they did not reach")

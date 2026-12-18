@@ -413,6 +413,7 @@ diag-hazard-wait = { $arg1 }を続けて { $arg2 } 置いており、推定で�
 diag-liquid-boils-away = ふたをせずに { $arg2 } { $arg1 }と、推定で { $arg3 } しかもたない液体がなくなります。ふたをするか、液体を足すか、時間を短くしてください
 diag-safety-unknown = { $arg1 } の安全を確かめられません（{ $arg2 } の誤りのため）。その誤りを直してください
 diag-dependency-errors = パッケージ { $arg1 } に誤りが { $arg2 } 件あります。そのフォルダで ozen check を実行して、単独で確かめてください
+diag-food-arithmetic = { $arg1 } では食材を合わせられません。mix([a, b]) などの動作を使ってください
 
 ## 文章の部品
 heading-ingredients = 材料

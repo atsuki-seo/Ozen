@@ -303,6 +303,7 @@ export const ARG_KINDS = {
   liquidBoilsAway: ['action', 'duration', 'duration'],
   safetyUnknown: ['name', 'name'],
   dependencyErrors: ['name', 'value'],
+  foodArithmetic: ['name', 'name'],
 };
 
 export function termText(ph, kind, x, opts = {}) {
