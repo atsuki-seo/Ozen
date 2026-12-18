@@ -184,7 +184,7 @@ static void check_part_names(sema *s, ozni_index file, ozni_index decl) {
   }
 }
 
-void ozni_sema_load_rules(sema *s) {
+static void load_rules(sema *s) {
   s->wrules = ozni_table_new(s->c->arena, sizeof(wrule));
   if (s->wrules == nullptr) {
     s->c->oom = true;
@@ -523,7 +523,7 @@ static void reversed_ranges(sema *s) {
   }
 }
 
-void ozni_sema_check_definitions(sema *s, bool std) {
+void ozni_decl_check(sema *s, bool std) {
   check_codes(s, std);
   if (!std) {
     reversed_ranges(s);
@@ -572,4 +572,7 @@ void ozni_sema_check_definitions(sema *s, bool std) {
     }
   }
   ozni_sema_check_duplicates(s, std);
+  if (!std) {
+    load_rules(s);
+  }
 }

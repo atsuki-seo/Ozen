@@ -1,3 +1,4 @@
 # NAME<TAB>CALLS<TAB>REASON: a function that alone decides a question, and the number of places that call it
 # (G-CORE-LAYERS). A second way of deciding the question would add a call or bypass the function.
 ozni_estimate_value	3	the one test of whether a value of an estimates property is used: the check of the data reports what it refuses, and the rise and the windows of waiting read only what it accepts
+ozni_decl_check	2	the one entry to the definition checks that need the check's state: the std's check and a project's run each call it once, so both paths run the same checks in one order

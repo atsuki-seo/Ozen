@@ -844,8 +844,7 @@ void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode
 void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header);
 
 /* decl.c */
-void ozni_sema_load_rules(sema *s);
-void ozni_sema_check_definitions(sema *s, bool std);
+void ozni_decl_check(sema *s, bool std);
 
 /* entry.c */
 bool ozni_sema_entry_listed(ozni_table *refs, ozni_index file, ozni_index node);
