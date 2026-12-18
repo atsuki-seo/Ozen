@@ -36,7 +36,7 @@ want "$checked" "$(printf '%s\n%s\n%s' \
   'info ASM005 defaultServings soup.ozen:13:8-13:16 args=["4"]: default servings' \
   'info ASM007 provisionalValue soup.ozen:13:38-13:55 args=["plate"]: provisional value' \
   'error KIT003 vesselShortage soup.ozen:13:38-13:55 args=["SoupBowl", "4", "2"]: vessel shortage')" "check"
-want "$(lines check --emit ir)" "$checked" "check --emit ir against check"
+want "$(lines check --format text)" "$checked" "check --format text against check"
 want "$(lines debug ir)" "$checked" "debug ir against check"
 want "$(lines debug steps)" "$checked" "debug steps against check"
 plain=$(listed) || fail "the JSON output is not read"
