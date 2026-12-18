@@ -5,3 +5,5 @@
 # and fails on a stale line: one whose commit adds no expectation, or is an ancestor of the newest v* tag that is an
 # ancestor of HEAD, so the commit after a release tag removes the lines the tag made stale.
 47fb0538abfcfef91544debdaa6aae71cb37e1ff cannot fail first because its lines pin how the range start answers, which no commit before it changes
+e6d8d462dbe5ca2df6f772ab220115ae35f75ebe cannot fail first because it pins the whole-project check that the entry resolution must leave unchanged
+91e4fcbb85b6d9c9d4d98f4b5b453b2d2cd0f98b cannot fail first because the core already resolved the default entry and the bundle field before the command used it
