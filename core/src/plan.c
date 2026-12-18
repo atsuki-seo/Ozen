@@ -8,12 +8,17 @@
 #include "sema_int.h"
 #include "text.h"
 
-static bool until_marked(const sema *s, ozni_index irn) {
+static const until_mark *until_of(const sema *s, ozni_index irn) {
   const until_mark *um = nullptr;
   for (ozni_index m = 0; s->irb.until_marks != nullptr && m < ozni_table_count(s->irb.until_marks); m++) {
     const until_mark *mm = ozni_table_get(s->irb.until_marks, m);
     um = mm->irn == irn ? mm : um;
   }
+  return um;
+}
+
+static bool until_marked(const sema *s, ozni_index irn) {
+  const until_mark *um = until_of(s, irn);
   return um != nullptr && um->value != 0;
 }
 
@@ -341,24 +346,20 @@ const plate_info *ozni_sema_plate_info_for(const sema *s, ozni_index irn) {
   return nullptr;
 }
 
-static ozni_index cut_key(sema *s, const ozni_ir_node *node) {
-  bool cutting = false;
-  for (uint32_t r = 0; r < node->nreqs; r++) {
-    cutting =
-        cutting || str_is(S(s, ((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, node->first_req + r))->text),
-                          LANG(CuttingSurface));
-  }
-  if (!cutting || node->kind != OZNI_IR_OP) {
-    return 0;
-  }
-  ozni_str label = S(s, node->label), text = S(s, node->text);
-  char buf[512];
-  size_t len = 0;
-  for (size_t i = 0; i < label.len && len < sizeof buf; i++) {
-    buf[len++] = label.p[i];
-  }
+typedef struct cut_id {
+  const ozni_ir_node *node;
+  const ir_meta *meta;
+  const until_mark *until;
+  bool slot;
+} cut_id;
+
+// The range start keyed a cut by its label and its text without references and output in 512 bytes, and gave a
+// longer one no key; the identity keeps that limit, which the schedule shows (I8-9, plan E).
+static uint32_t text_key_len(sema *s, const ozni_ir_node *node) {
+  ozni_str text = S(s, node->text);
+  uint32_t len = S(s, node->label).len;
   bool output = false;
-  for (size_t i = 0; i < text.len && len < sizeof buf; i++) {
+  for (size_t i = 0; i < text.len; i++) {
     if (text.p[i] == '%') {
       while (i + 1 < text.len && ((text.p[i + 1] >= '0' && text.p[i + 1] <= '9') || text.p[i + 1] == '.')) {
         i++;
@@ -371,11 +372,74 @@ static ozni_index cut_key(sema *s, const ozni_ir_node *node) {
     if (text.p[i] == '[') {
       output = false;
     }
-    if (!output) {
-      buf[len++] = text.p[i];
+    len += output ? 0 : 1;
+  }
+  return len;
+}
+
+static cut_id cut_identity(sema *s, ozni_index irn, const ozni_ir_node *node) {
+  bool cutting = false;
+  for (uint32_t r = 0; r < node->nreqs; r++) {
+    cutting =
+        cutting || str_is(S(s, ((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, node->first_req + r))->text),
+                          LANG(CuttingSurface));
+  }
+  if (!cutting || node->kind != OZNI_IR_OP || text_key_len(s, node) >= 512) {
+    return (cut_id){0};
+  }
+  cut_id id = {.node = node, .until = until_of(s, irn)};
+  for (ozni_index m = 0; s->irb.ir_meta != nullptr && m < ozni_table_count(s->irb.ir_meta); m++) {
+    const ir_meta *mm = ozni_table_get(s->irb.ir_meta, m);
+    id.meta = mm->irn == irn ? mm : id.meta;
+  }
+  for (ozni_index k = 0; s->irb.time_slots != nullptr && k < ozni_table_count(s->irb.time_slots); k++) {
+    const ir_slot *t = ozni_table_get(s->irb.time_slots, k);
+    id.slot = id.slot || (t->node == irn - 1 && t->variant == NONE);
+  }
+  return id;
+}
+
+static bool same_ir_args(const sema *s, const ir_meta *a, const ir_meta *b) {
+  uint32_t na = a != nullptr ? a->nargs + a->nunstated : 0, nb = b != nullptr ? b->nargs + b->nunstated : 0;
+  if (na != nb || (a != nullptr && b != nullptr && a->nargs != b->nargs)) {
+    return false;
+  }
+  for (uint32_t k = 0; k < na; k++) {
+    const ir_arg *x = ozni_table_get(s->irb.ir_args, a->first_arg + k);
+    const ir_arg *y = ozni_table_get(s->irb.ir_args, b->first_arg + k);
+    if (x->name != y->name || x->value != y->value) {
+      return false;
     }
   }
-  return len < sizeof buf ? ozni_sema_intern(s, buf, len) : 0;
+  return true;
+}
+
+static ozni_index input_type(const sema *s, const ozni_ir_node *node, uint32_t k) {
+  return *(const ozni_index *)ozni_table_get(s->irb.input_types, node->first_input + k);
+}
+
+static bool same_cut(const sema *s, const cut_id *a, const cut_id *b) {
+  const ozni_ir_node *x = a->node, *y = b->node;
+  if (x->label != y->label || x->ninputs != y->ninputs || x->nreqs != y->nreqs || x->unattended != y->unattended ||
+      a->slot != b->slot ||
+      (!a->slot && (ozni_rat_cmp(x->time_lo, y->time_lo) != 0 || ozni_rat_cmp(x->time_hi, y->time_hi) != 0))) {
+    return false;
+  }
+  for (uint32_t k = 0; k < x->ninputs; k++) {
+    const ozni_ir_input *ix = ozni_table_get(s->irb.graph.inputs, x->first_input + k);
+    const ozni_ir_input *iy = ozni_table_get(s->irb.graph.inputs, y->first_input + k);
+    if (ix->divisor != iy->divisor || input_type(s, x, k) != input_type(s, y, k)) {
+      return false;
+    }
+  }
+  for (uint32_t r = 0; r < x->nreqs; r++) {
+    if (((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, x->first_req + r))->text !=
+        ((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, y->first_req + r))->text) {
+      return false;
+    }
+  }
+  const until_mark none = {0}, *ux = a->until != nullptr ? a->until : &none, *uy = b->until != nullptr ? b->until : &none;
+  return ux->axis == uy->axis && ux->value == uy->value && same_ir_args(s, a->meta, b->meta);
 }
 
 static ozni_str held_text(sema *s, ozni_index file, ozni_index holder) {
@@ -651,7 +715,7 @@ typedef struct plan_build {
   ozni_table *dirts;
   ozni_table *cases;
   ozni_table *targets;
-  ozni_index *cut_keys;
+  cut_id *cuts;
   uint32_t *merged;
   ozni_sched_dirt *dirt_array;
   uint32_t *dep_array;
@@ -680,9 +744,9 @@ static bool alloc_build(sema *s, plan_build *pb) {
   pb->dirts = ozni_table_new(s->c->arena, sizeof(sched_dirt));
   pb->cases = ozni_table_new(s->c->arena, sizeof(ozni_sched_case));
   pb->targets = ozni_table_new(s->c->arena, sizeof(sched_target));
-  pb->cut_keys = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *pb->cut_keys);
+  pb->cuts = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *pb->cuts);
   pb->merged = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *pb->merged);
-  if (pb->cut_keys == nullptr || pb->merged == nullptr) {
+  if (pb->cuts == nullptr || pb->merged == nullptr) {
     s->c->oom = true;
     return false;
   }
@@ -892,11 +956,12 @@ static void add_deps(sema *s, plan_build *pb, const ozni_ir_node *node, ozni_sch
   }
 }
 
-static void merge_cut(sema *s, plan_build *pb, const ozni_ir_node *node, ozni_sched_task *t, uint32_t ntasks) {
-  ozni_index key = t->ndeps == 0 ? cut_key(s, node) : 0;
+static void merge_cut(sema *s, plan_build *pb, ozni_index irn, const ozni_ir_node *node, ozni_sched_task *t,
+                      uint32_t ntasks) {
+  cut_id key = t->ndeps == 0 ? cut_identity(s, irn, node) : (cut_id){0};
   pb->merged[ntasks] = UINT32_MAX;
-  for (uint32_t i = 0; key != 0 && i < ntasks; i++) {
-    if (pb->cut_keys[i] != key || pb->merged[i] != UINT32_MAX) {
+  for (uint32_t i = 0; key.node != nullptr && i < ntasks; i++) {
+    if (pb->cuts[i].node == nullptr || pb->merged[i] != UINT32_MAX || !same_cut(s, &pb->cuts[i], &key)) {
       continue;
     }
     ozni_sched_alt *only = ozni_table_at(pb->alts, t->first_alt);
@@ -910,10 +975,10 @@ static void merge_cut(sema *s, plan_build *pb, const ozni_ir_node *node, ozni_sc
     }
     t->ndeps = 1;
     pb->merged[ntasks] = i;
-    key = 0;
+    key = (cut_id){0};
     break;
   }
-  pb->cut_keys[ntasks] = key;
+  pb->cuts[ntasks] = key;
 }
 
 static uint32_t make_tasks(sema *s, plan_build *pb, uint32_t *last_number_out) {
@@ -934,7 +999,7 @@ static uint32_t make_tasks(sema *s, plan_build *pb, uint32_t *last_number_out) {
                            .cleanup = node->kind == OZNI_IR_OP && str_is(S(s, node->label), LANG(store))};
     add_alts(s, pb, node, k, t);
     add_deps(s, pb, node, t);
-    merge_cut(s, pb, node, t, ntasks);
+    merge_cut(s, pb, s->irb.ir_base + k + 1, node, t, ntasks);
     pb->task_of[k] = ntasks;
     pb->node_of[ntasks++] = k;
   }

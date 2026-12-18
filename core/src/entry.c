@@ -159,6 +159,7 @@ static bool ir_tables(sema *s) {
                            ozni_table_new(a, sizeof(ozni_ir_req)), ozni_table_new(a, sizeof(ozni_ir_variant))};
   s->irb.ir_meta = ozni_table_new(a, sizeof(ir_meta));
   s->irb.ir_args = ozni_table_new(a, sizeof(ir_arg));
+  s->irb.input_types = ozni_table_new(a, sizeof(ozni_index));
   s->irb.choices = ozni_table_new(a, sizeof(choice));
   s->irb.ir_groups = ozni_table_new(a, sizeof(ir_group));
   s->irb.decl_ings = ozni_table_new(a, sizeof(decl_ing));
@@ -168,8 +169,9 @@ static bool ir_tables(sema *s) {
   s->narration = (ozni_buf){.a = s->c->allocator};
   return s->irb.graph.nodes != nullptr && s->irb.graph.inputs != nullptr && s->irb.graph.reqs != nullptr &&
          s->irb.graph.variants != nullptr && s->irb.ir_meta != nullptr && s->irb.ir_args != nullptr &&
-         s->irb.choices != nullptr && s->irb.ir_groups != nullptr && s->irb.decl_ings != nullptr &&
-         s->irb.choice_opts != nullptr && s->washing.wmarks != nullptr && s->washing.wnodes != nullptr;
+         s->irb.input_types != nullptr && s->irb.choices != nullptr && s->irb.ir_groups != nullptr &&
+         s->irb.decl_ings != nullptr && s->irb.choice_opts != nullptr && s->washing.wmarks != nullptr &&
+         s->washing.wnodes != nullptr;
 }
 
 bool ozni_sema_init(sema *s, ozni_project *pr, bool std, struct sema_estimates *settled, struct sema_sched *sched,

@@ -191,6 +191,13 @@ void ozni_sema_ir_put_ref(sema *s, ozni_buf *b, food *f) {
   ozni_ir_input in = {n, f->irpart, f->irdiv, 0, 0};
   if (!ozni_table_push(s->irb.graph.inputs, &in, nullptr)) {
     s->c->oom = true;
+    return;
+  }
+  ozni_buf t = {.a = s->c->allocator};
+  ozni_sema_put_food_type(s, &t, f);
+  ozni_index type = ozni_sema_ir_text(s, &t);
+  if (!ozni_table_push(s->irb.input_types, &type, nullptr)) {
+    s->c->oom = true;
   }
 }
 

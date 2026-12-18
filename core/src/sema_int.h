@@ -272,6 +272,7 @@ typedef struct sema_ir {
   uint32_t ir_count;
   ozni_table *ir_meta;
   ozni_table *ir_args;
+  ozni_table *input_types;
   ozni_table *ir_groups;
   ozni_table *choices;
   ozni_table *choice_opts;
