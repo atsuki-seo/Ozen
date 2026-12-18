@@ -76,14 +76,16 @@ bool ozni_sema_ival_mul(ozni_ival a, ozni_ival b, ozni_ival *out) {
   return true;
 }
 
-int ozni_sema_dim_index(const sema *s, ozni_index name) {
-  for (ozni_index k = 0; k < ozni_table_count(s->unitset.dims); k++) {
-    if (*(const ozni_index *)ozni_table_get(s->unitset.dims, k) == name) {
+int ozni_units_dim_index(const ozni_units *u, ozni_index name) {
+  for (ozni_index k = 0; k < ozni_table_count(u->dims); k++) {
+    if (*(const ozni_index *)ozni_table_get(u->dims, k) == name) {
       return (int)k;
     }
   }
   return -1;
 }
+
+int ozni_sema_dim_index(const sema *s, ozni_index name) { return ozni_units_dim_index(s->unitset.table, name); }
 
 void ozni_sema_put_rat(ozni_buf *b, ozni_rat r) {
   if (r.num < 0) {
@@ -145,9 +147,9 @@ void ozni_sema_put_dims(sema *s, ozni_buf *b, ozni_dimvec d) {
       }
       ozni_buf_puts(b, pass == 1 ? "/" : first ? "" : "*");
       first = false;
-      ozni_index unit = s->unitset.base_unit[k];
+      ozni_index unit = s->unitset.table->base_unit[k];
       ozni_str name =
-          unit != 0 ? S(s, unit) : S(s, *(const ozni_index *)ozni_table_get(s->unitset.dims, (ozni_index)k));
+          unit != 0 ? S(s, unit) : S(s, *(const ozni_index *)ozni_table_get(s->unitset.table->dims, (ozni_index)k));
       ozni_buf_put(b, name.p, name.len);
       int mag = e < 0 ? -e : e;
       if (mag > 1) {
@@ -215,9 +217,13 @@ void ozni_sema_put_qty_arg(sema *s, ozni_buf *b, ozni_qty q) {
   }
 }
 
-ozni_index ozni_sema_dim_name_text(sema *s, ozni_dimvec d) {
+ozni_index ozni_units_dim_name(const ozni_project *pr, ozni_dimvec d) {
+  ozni_index id = 0;
   if (ozni_sema_dimensionless(d)) {
-    return ozni_sema_intern(s, "Dimensionless", 13);
+    if (!ozni_intern_put(pr->c->names, "Dimensionless", 13, &id)) {
+      pr->c->oom = true;
+    }
+    return id;
   }
   char buf[128];
   size_t n = 0;
@@ -230,7 +236,7 @@ ozni_index ozni_sema_dim_name_text(sema *s, ozni_dimvec d) {
       }
       const char *sep = pass == 1 ? "/" : first ? "" : "*";
       first = false;
-      ozni_str name = S(s, *(const ozni_index *)ozni_table_get(s->unitset.dims, (ozni_index)k));
+      ozni_str name = ozni_intern_get(pr->c->names, *(const ozni_index *)ozni_table_get(pr->units->dims, (ozni_index)k));
       if (n + strlen(sep) + name.len + 4 >= sizeof buf) {
         break;
       }
@@ -240,12 +246,52 @@ ozni_index ozni_sema_dim_name_text(sema *s, ozni_dimvec d) {
       n += name.len;
     }
   }
-  return ozni_sema_intern(s, buf, n);
+  if (!ozni_intern_put(pr->c->names, buf, n, &id)) {
+    pr->c->oom = true;
+  }
+  return id;
 }
 
-static unit_info *unit_for(sema *s, ozni_index mod, ozni_index def) {
-  for (ozni_index k = 0; k < ozni_table_count(s->unitset.units); k++) {
-    unit_info *u = ozni_table_at(s->unitset.units, k);
+ozni_index ozni_sema_dim_name_text(sema *s, ozni_dimvec d) { return ozni_units_dim_name(s->pr, d); }
+
+typedef struct unit_info {
+  ozni_index name;
+  ozni_index mod;
+  ozni_index def;
+  ozni_index file;
+  ozni_index node;
+  uint8_t state;
+  bool ok;
+  bool base;
+  bool written;
+  ozni_dimvec d;
+  ozni_ival f;
+} unit_info;
+
+/* A walk of the units' definitions: the build resolves each unit once, with the units it is resolving on the stack; a
+   reader of the built table walks with no stack and resolves nothing. */
+typedef struct unit_walk {
+  const ozni_project *pr;
+  ozni_index *stack;
+  uint32_t depth;
+} unit_walk;
+
+static const ozni_node *unit_node(const unit_walk *w, ozni_index file, ozni_index i) {
+  return ozni_project_node(w->pr, file, i);
+}
+
+static ozni_str unit_text(const unit_walk *w, ozni_index id) { return ozni_intern_get(w->pr->c->names, id); }
+
+static void unit_diag(const unit_walk *w, ozni_diag_id id, ozni_index file, const ozni_node *n, const ozni_str *args,
+                      uint16_t nargs) {
+  if (!ozni_diag_add(w->pr->c, id, (ozni_span){file, n->span.start, n->span.end}, 0, args, nargs)) {
+    w->pr->c->oom = true;
+  }
+}
+
+static unit_info *unit_for(const unit_walk *w, ozni_index mod, ozni_index def) {
+  for (ozni_index k = 0; k < ozni_table_count(w->pr->units->units); k++) {
+    unit_info *u = ozni_table_at(w->pr->units->units, k);
     if (u->mod == mod && u->def == def) {
       return u;
     }
@@ -253,14 +299,14 @@ static unit_info *unit_for(sema *s, ozni_index mod, ozni_index def) {
   return nullptr;
 }
 
-static bool unit_resolve(sema *s, unit_info *u);
+static bool unit_resolve(unit_walk *w, unit_info *u);
 
-static bool unit_lookup(sema *s, ozni_index mod, ozni_index name, unit_info **out) {
+static bool unit_lookup(const unit_walk *w, ozni_index mod, ozni_index name, unit_info **out) {
   ozni_index m, d;
-  if (!ozni_project_find_unit(s->pr, mod, name, &m, &d)) {
+  if (!ozni_project_find_unit(w->pr, mod, name, &m, &d)) {
     return false;
   }
-  unit_info *u = unit_for(s, m, d);
+  unit_info *u = unit_for(w, m, d);
   if (u == nullptr) {
     return false;
   }
@@ -268,9 +314,11 @@ static bool unit_lookup(sema *s, ozni_index mod, ozni_index name, unit_info **ou
   return true;
 }
 
-static bool unit_path(sema *s, ozni_index mod, ozni_str path, ozni_ival *f, ozni_dimvec *d, ozni_str *bad) {
+static bool unit_path(unit_walk *w, ozni_index mod, ozni_str path, ozni_ival *f, ozni_dimvec *d, ozni_str *bad,
+                      ozni_index *deprecated) {
   *f = (ozni_ival){ozni_rat_int(1), ozni_rat_int(1)};
   memset(d, 0, sizeof *d);
+  *deprecated = 0;
   if (str_is(path, "%")) {
     ozni_rat pct;
     if (ozni_rat_make(1, 100, &pct) != OZNI_OK) {
@@ -285,18 +333,22 @@ static bool unit_path(sema *s, ozni_index mod, ozni_str path, ozni_ival *f, ozni
     if (i < path.len && path.p[i] != '/') {
       continue;
     }
-    ozni_index name = ozni_sema_intern(s, path.p + start, i - start);
+    ozni_index name = 0;
+    if (!ozni_intern_put(w->pr->c->names, path.p + start, i - start, &name)) {
+      w->pr->c->oom = true;
+    }
     unit_info *u = nullptr;
-    if (!unit_lookup(s, mod, name, &u)) {
+    if (!unit_lookup(w, mod, name, &u)) {
       *bad = (ozni_str){path.p + start, (uint32_t)(i - start)};
       return false;
     }
-    if (!unit_resolve(s, u)) {
+    if (!(u->state == 2 ? u->ok : w->stack != nullptr && unit_resolve(w, u))) {
       return false;
     }
-    for (ozni_index c = nd(s, u->file, u->node)->first; c != 0; c = nd(s, u->file, c)->next) {
-      if (nd(s, u->file, c)->kind == OZNI_N_Annotation && str_is(S(s, nd(s, u->file, c)->text), "deprecated")) {
-        s->unitset.deprecated_unit = u->name;
+    for (ozni_index c = unit_node(w, u->file, u->node)->first; c != 0; c = unit_node(w, u->file, c)->next) {
+      if (unit_node(w, u->file, c)->kind == OZNI_N_Annotation &&
+          str_is(unit_text(w, unit_node(w, u->file, c)->text), "deprecated")) {
+        *deprecated = u->name;
       }
     }
     ozni_ival nf;
@@ -311,51 +363,93 @@ static bool unit_path(sema *s, ozni_index mod, ozni_str path, ozni_ival *f, ozni
   return true;
 }
 
+bool ozni_units_path(const ozni_project *pr, ozni_index mod, ozni_str path, ozni_ival *f, ozni_dimvec *d, ozni_str *bad,
+                     ozni_index *deprecated) {
+  unit_walk w = {.pr = pr};
+  return unit_path(&w, mod, path, f, d, bad, deprecated);
+}
+
+bool ozni_units_type(const ozni_project *pr, ozni_str type, ozni_dimvec *d) {
+  memset(d, 0, sizeof *d);
+  if (str_is(type, "Dimensionless")) {
+    return true;
+  }
+  size_t start = 0;
+  for (size_t i = 0; i <= type.len; i++) {
+    if (i < type.len && type.p[i] != '/') {
+      continue;
+    }
+    ozni_index name = 0;
+    if (!ozni_intern_put(pr->c->names, type.p + start, i - start, &name)) {
+      pr->c->oom = true;
+      return false;
+    }
+    int k = ozni_units_dim_index(pr->units, name);
+    if (k < 0) {
+      return false;
+    }
+    d->e[k] = (int8_t)(d->e[k] + (start == 0 ? 1 : -1));
+    start = i + 1;
+  }
+  return true;
+}
+
+ozni_index ozni_units_dimension(const ozni_project *pr, ozni_index file, ozni_index node) {
+  for (ozni_index k = 0; pr->units != nullptr && k < ozni_table_count(pr->units->units); k++) {
+    const unit_info *u = ozni_table_get(pr->units->units, k);
+    if (u->file == file && u->node == node) {
+      return u->ok || u->written ? ozni_units_dim_name(pr, u->d) : 0;
+    }
+  }
+  return 0;
+}
+
 static void ozni_sema_unknown(sema *s, ozni_qty *q, ozni_diag_id id, ozni_index file, const ozni_node *at,
                               const ozni_str *args, uint16_t nargs) {
   *q = (ozni_qty){0};
   diag_node(s, id, file, at, args, nargs);
 }
 
-bool ozni_sema_qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node, ozni_qty *out, bool report) {
-  const ozni_node *n = nd(s, file, node);
+/* The quantity a literal writes, read through the walk W; S, when not null, reports what it refuses. */
+static bool qty_parts(unit_walk *w, sema *s, ozni_index mod, ozni_index file, ozni_index node, ozni_qty *out) {
+  const ozni_node *n = unit_node(w, file, node);
   *out = (ozni_qty){0};
   bool first = true;
-  for (ozni_index c = n->first; c != 0; c = nd(s, file, c)->next) {
-    const ozni_node *part = nd(s, file, c);
+  for (ozni_index c = n->first; c != 0; c = unit_node(w, file, c)->next) {
+    const ozni_node *part = unit_node(w, file, c);
     if (part->kind != OZNI_N_QtyPart) {
       continue;
     }
-    ozni_str amount = S(s, part->text), unit = S(s, part->text2);
+    ozni_str amount = unit_text(w, part->text), unit = unit_text(w, part->text2);
     ozni_ival a, f;
     ozni_dimvec d;
     ozni_str bad = {"", 0};
+    ozni_index deprecated = 0;
     if (!ozni_sema_ival_parse(amount.p, amount.len, &a)) {
-      if (report) {
+      if (s != nullptr) {
         ozni_str arg = src_text(s, file, n);
         ozni_sema_unknown(s, out, OZNI_D_TYP_undeterminedValue, file, n, &arg, 1);
       }
       return false;
     }
     if (ozni_rat_cmp(a.lo, a.hi) > 0) {
-      if (report) {
+      if (s != nullptr) {
         ozni_str arg = src_text(s, file, n);
         ozni_sema_unknown(s, out, OZNI_D_TYP_reversedRange, file, n, &arg, 1);
       }
       return false;
     }
-    s->unitset.deprecated_unit = 0;
-    if (!unit_path(s, mod, unit, &f, &d, &bad)) {
-      if (report && bad.len > 0) {
+    if (!unit_path(w, mod, unit, &f, &d, &bad, &deprecated)) {
+      if (s != nullptr && bad.len > 0) {
         ozni_sema_unknown(s, out, OZNI_D_NAM_unknownUnit, file, n, &bad, 1);
-      } else if (report) {
+      } else if (s != nullptr) {
         ozni_str arg = src_text(s, file, n);
         ozni_sema_unknown(s, out, OZNI_D_TYP_undeterminedValue, file, n, &arg, 1);
       }
       return false;
     }
-    if (report && s->unitset.deprecated_unit != 0 && file < s->c->nuser) {
-      ozni_str arg = S(s, s->unitset.deprecated_unit);
+    if (s != nullptr && deprecated != 0 && file < s->c->nuser) {
+      ozni_str arg = S(s, deprecated);
       diag_node(s, OZNI_D_PKG_deprecated, file, n, &arg, 1);
     }
     ozni_ival v;
@@ -367,7 +461,7 @@ bool ozni_sema_qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node,
       out->d = d;
       first = false;
     } else if (!dims_equal(out->d, d)) {
-      if (report) {
+      if (s != nullptr) {
         ozni_str args[2] = {S(s, ozni_sema_dim_name_text(s, out->d)), S(s, ozni_sema_dim_name_text(s, d))};
         diag_node(s, OZNI_D_TYP_dimension, file, n, args, 2);
       }
@@ -384,15 +478,20 @@ bool ozni_sema_qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node,
   return out->known;
 }
 
-static unit_info *stack_unit(sema *s, uint32_t k) { return ozni_table_at(s->unitset.units, s->unitset.unit_stack[k]); }
+bool ozni_sema_qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node, ozni_qty *out, bool report) {
+  unit_walk w = {.pr = s->pr};
+  return qty_parts(&w, report ? s : nullptr, mod, file, node, out);
+}
 
-static void report_cycle(sema *s, uint32_t from) {
-  uint32_t n = s->unitset.unit_depth;
+static unit_info *stack_unit(const unit_walk *w, uint32_t k) { return ozni_table_at(w->pr->units->units, w->stack[k]); }
+
+static void report_cycle(unit_walk *w, uint32_t from) {
+  uint32_t n = w->depth;
   uint32_t best = from;
   for (uint32_t k = from; k < n; k++) {
-    unit_info *a = stack_unit(s, k), *b = stack_unit(s, best);
-    if (a->file < b->file ||
-        (a->file == b->file && nd(s, a->file, a->node)->span.start < nd(s, b->file, b->node)->span.start)) {
+    unit_info *a = stack_unit(w, k), *b = stack_unit(w, best);
+    if (a->file < b->file || (a->file == b->file && unit_node(w, a->file, a->node)->span.start <
+                                                        unit_node(w, b->file, b->node)->span.start)) {
       best = k;
     }
   }
@@ -400,76 +499,78 @@ static void report_cycle(sema *s, uint32_t from) {
   ozni_str args[32];
   uint16_t nargs = 0;
   for (uint32_t k = 0; k <= len && nargs < 32; k++) {
-    args[nargs++] = S(s, stack_unit(s, from + (best - from + k) % len)->name);
+    args[nargs++] = unit_text(w, stack_unit(w, from + (best - from + k) % len)->name);
   }
-  unit_info *at = stack_unit(s, best);
-  diag_node(s, OZNI_D_TYP_unitCycle, at->file, nd(s, at->file, at->node), args, nargs);
+  unit_info *at = stack_unit(w, best);
+  unit_diag(w, OZNI_D_TYP_unitCycle, at->file, unit_node(w, at->file, at->node), args, nargs);
   for (uint32_t k = from; k < n; k++) {
-    stack_unit(s, k)->ok = false;
-    stack_unit(s, k)->state = 2;
+    stack_unit(w, k)->ok = false;
+    stack_unit(w, k)->state = 2;
   }
 }
 
-static bool unit_resolve(sema *s, unit_info *u) {
+static bool unit_resolve(unit_walk *w, unit_info *u) {
   if (u->state == 2) {
     return u->ok;
   }
+  const ozni_table *units = w->pr->units->units;
   ozni_index self = 0;
-  for (ozni_index k = 0; k < ozni_table_count(s->unitset.units); k++) {
-    if (ozni_table_at(s->unitset.units, k) == u) {
+  for (ozni_index k = 0; k < ozni_table_count(units); k++) {
+    if (ozni_table_get(units, k) == u) {
       self = k;
     }
   }
   if (u->state == 1) {
-    for (uint32_t k = 0; k < s->unitset.unit_depth; k++) {
-      if (s->unitset.unit_stack[k] == self) {
-        report_cycle(s, k);
+    for (uint32_t k = 0; k < w->depth; k++) {
+      if (w->stack[k] == self) {
+        report_cycle(w, k);
         break;
       }
     }
     return false;
   }
-  if (s->unitset.unit_depth >= OZNI_LV_unitDepth) {
-    ozni_limit_hit(s->c, OZNI_LI_unitDepth);
+  if (w->depth >= OZNI_LV_unitDepth) {
+    ozni_limit_hit(w->pr->c, OZNI_LI_unitDepth);
     return false;
   }
   u->state = 1;
-  s->unitset.unit_stack[s->unitset.unit_depth++] = self;
-  const ozni_node *n = nd(s, u->file, u->node);
+  w->stack[w->depth++] = self;
+  const ozni_node *n = unit_node(w, u->file, u->node);
   int dim = -1;
   ozni_index valnode = 0;
-  for (ozni_index c = n->first; c != 0; c = nd(s, u->file, c)->next) {
-    const ozni_node *cn = nd(s, u->file, c);
+  for (ozni_index c = n->first; c != 0; c = unit_node(w, u->file, c)->next) {
+    const ozni_node *cn = unit_node(w, u->file, c);
     if (cn->kind == OZNI_N_TypeRef) {
-      dim = ozni_sema_dim_index(s, cn->text);
+      dim = ozni_units_dim_index(w->pr->units, cn->text);
     } else if (cn->kind == OZNI_N_Base || cn->kind == OZNI_N_Quantity) {
       valnode = c;
     }
   }
-  bool ok = false;
-  if (valnode != 0 && nd(s, u->file, valnode)->kind == OZNI_N_Base && dim >= 0) {
-    u->base = true;
+  if (dim >= 0) {
+    u->written = true;
     memset(&u->d, 0, sizeof u->d);
     u->d.e[dim] = 1;
+  }
+  bool ok = false;
+  if (valnode != 0 && unit_node(w, u->file, valnode)->kind == OZNI_N_Base && dim >= 0) {
+    u->base = true;
     u->f = (ozni_ival){ozni_rat_int(1), ozni_rat_int(1)};
     ok = true;
-  } else if (valnode != 0 && nd(s, u->file, valnode)->kind == OZNI_N_Quantity) {
+  } else if (valnode != 0 && unit_node(w, u->file, valnode)->kind == OZNI_N_Quantity) {
     ozni_qty q;
-    if (ozni_sema_qty_of(s, u->mod, u->file, valnode, &q, false)) {
-      u->d = q.d;
-      if (dim >= 0) {
-        memset(&u->d, 0, sizeof u->d);
-        u->d.e[dim] = 1;
+    if (qty_parts(w, nullptr, u->mod, u->file, valnode, &q)) {
+      if (dim < 0) {
+        u->d = q.d;
       }
       if (!dims_equal(q.d, u->d)) {
-        ozni_str args[2] = {S(s, ozni_sema_dim_name_text(s, q.d)), S(s, ozni_sema_dim_name_text(s, u->d))};
-        diag_node(s, OZNI_D_TYP_dimension, u->file, nd(s, u->file, valnode), args, 2);
+        ozni_str args[2] = {unit_text(w, ozni_units_dim_name(w->pr, q.d)), unit_text(w, ozni_units_dim_name(w->pr, u->d))};
+        unit_diag(w, OZNI_D_TYP_dimension, u->file, unit_node(w, u->file, valnode), args, 2);
       }
       u->f = q.v;
       ok = true;
     }
   }
-  s->unitset.unit_depth--;
+  w->depth--;
   if (u->state != 2) {
     u->state = 2;
     u->ok = ok;
@@ -477,38 +578,50 @@ static bool unit_resolve(sema *s, unit_info *u) {
   return u->ok;
 }
 
-void ozni_sema_build_units(sema *s) {
-  ozni_index nm = ozni_table_count(s->pr->modules);
+bool ozni_units_build(ozni_project *pr) {
+  ozni_units *t = ozni_arena_alloc(pr->c->arena, sizeof *t);
+  if (t == nullptr) {
+    return false;
+  }
+  *t = (ozni_units){.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index)),
+                    .units = ozni_table_new(pr->c->arena, sizeof(unit_info))};
+  if (t->dims == nullptr || t->units == nullptr) {
+    return false;
+  }
+  pr->units = t;
+  ozni_index nm = ozni_table_count(pr->modules);
   for (int pass = 0; pass < 2; pass++) {
     for (ozni_index mi = 0; mi < nm; mi++) {
-      const ozni_module *m = mod_at(s, mi);
+      const ozni_module *m = ozni_project_module(pr, mi);
       if (m->is_std != (pass == 0)) {
         continue;
       }
       for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
         const ozni_def *e = ozni_table_get(m->defs, d);
-        const ozni_node *n = nd(s, m->file, e->node);
-        if (n->kind == OZNI_N_Name && ozni_table_count(s->unitset.dims) >= OZNI_LV_dimensions &&
-            ozni_sema_dim_index(s, e->name) < 0) {
-          ozni_limit_hit(s->c, OZNI_LI_dimensions);
+        const ozni_node *n = ozni_project_node(pr, m->file, e->node);
+        if (n->kind == OZNI_N_Name && ozni_table_count(t->dims) >= OZNI_LV_dimensions &&
+            ozni_units_dim_index(t, e->name) < 0) {
+          ozni_limit_hit(pr->c, OZNI_LI_dimensions);
         }
-        if (n->kind == OZNI_N_Name && ozni_table_count(s->unitset.dims) < OZNI_LV_dimensions &&
-            ozni_sema_dim_index(s, e->name) < 0) {
-          if (!ozni_table_push(s->unitset.dims, &e->name, nullptr)) {
-            s->c->oom = true;
+        if (n->kind == OZNI_N_Name && ozni_table_count(t->dims) < OZNI_LV_dimensions &&
+            ozni_units_dim_index(t, e->name) < 0) {
+          if (!ozni_table_push(t->dims, &e->name, nullptr)) {
+            pr->c->oom = true;
           }
         } else if (n->kind == OZNI_N_Unit) {
-          unit_info u = {e->name, mi, d, m->file, e->node, 0, false, false, {{0}}, {{0, 1}, {0, 1}}};
-          if (!ozni_table_push(s->unitset.units, &u, nullptr)) {
-            s->c->oom = true;
+          unit_info u = {e->name, mi, d, m->file, e->node, 0, false, false, false, {{0}}, {{0, 1}, {0, 1}}};
+          if (!ozni_table_push(t->units, &u, nullptr)) {
+            pr->c->oom = true;
           }
         }
       }
     }
   }
-  for (ozni_index k = 0; k < ozni_table_count(s->unitset.units); k++) {
-    unit_info *u = ozni_table_at(s->unitset.units, k);
-    unit_resolve(s, u);
+  ozni_index stack[OZNI_LV_unitDepth];
+  unit_walk w = {.pr = pr, .stack = stack};
+  for (ozni_index k = 0; k < ozni_table_count(t->units); k++) {
+    unit_info *u = ozni_table_at(t->units, k);
+    unit_resolve(&w, u);
     if (!u->base || !u->ok) {
       continue;
     }
@@ -521,14 +634,16 @@ void ozni_sema_build_units(sema *s) {
     if (dim < 0) {
       continue;
     }
-    if (s->unitset.base_unit[dim] == 0) {
-      s->unitset.base_unit[dim] = u->name;
+    if (t->base_unit[dim] == 0) {
+      t->base_unit[dim] = u->name;
     } else {
-      ozni_str args[3] = {S(s, u->name), S(s, *(const ozni_index *)ozni_table_get(s->unitset.dims, (ozni_index)dim)),
-                          S(s, s->unitset.base_unit[dim])};
-      diag_node(s, OZNI_D_TYP_baseUnitChanged, u->file, nd(s, u->file, u->node), args, 3);
+      ozni_str args[3] = {unit_text(&w, u->name),
+                          unit_text(&w, *(const ozni_index *)ozni_table_get(t->dims, (ozni_index)dim)),
+                          unit_text(&w, t->base_unit[dim])};
+      unit_diag(&w, OZNI_D_TYP_baseUnitChanged, u->file, ozni_project_node(pr, u->file, u->node), args, 3);
     }
   }
+  return !pr->c->oom;
 }
 
 bool ozni_sema_typed_qty(sema *s, ozni_index vfile, ozni_index vnode, ozni_index tfile, ozni_index tnode,

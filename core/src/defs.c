@@ -3,6 +3,7 @@
 
 #include "lang.h"
 #include "resolve.h"
+#include "sema.h"
 #include "text.h"
 
 typedef struct jw {
@@ -421,13 +422,10 @@ static void definition(const jw *w, ozni_index mod, const ozni_module *m, const 
     }
   }
   ozni_buf_puts(b, "]");
-  if (n->kind == OZNI_N_Unit) {
-    for (ozni_index c = n->first; c != 0; c = nd(w, c)->next) {
-      if (nd(w, c)->kind == OZNI_N_TypeRef) {
-        key(w, "dimension", &first);
-        jid(w, nd(w, c)->text);
-      }
-    }
+  ozni_index dimension = n->kind == OZNI_N_Unit ? ozni_units_dimension(w->pr, w->file, d->node) : 0;
+  if (dimension != 0) {
+    key(w, "dimension", &first);
+    jid(w, dimension);
   }
   if (value != 0) {
     key(w, "value", &first);

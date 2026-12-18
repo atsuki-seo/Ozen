@@ -29,7 +29,6 @@ ozni_index ozni_defcheck_intern(checker *k, const char *z);
 bool ozni_defcheck_find_decl(const checker *k, ozni_index from, ozni_index name, decl_ref *out);
 bool ozni_defcheck_axis_has(const checker *k, decl_ref axis, ozni_index value);
 const char *ozni_defcheck_sort_word(ozni_node_kind kind);
-ozni_value_fault ozni_defcheck_quantity(checker *k, const char *type, ozni_index value, bool computed, ozni_buf *b,
-                                        ozni_str *got);
+ozni_value_fault ozni_defcheck_quantity(checker *k, const char *type, ozni_index value, bool computed, ozni_str *got);
 
 #endif

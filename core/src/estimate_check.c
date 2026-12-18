@@ -122,15 +122,13 @@ static void value(est_check *e, const char *type, ozni_index field) {
     if (v->kind == OZNI_N_Annotation) {
       continue;
     }
-    ozni_buf b = {.a = e->k.pr->c->allocator};
     ozni_str got;
-    if (ozni_defcheck_quantity(&e->k, type, c, true, &b, &got) != OZNI_FAULT_NONE) {
+    if (ozni_defcheck_quantity(&e->k, type, c, true, &got) != OZNI_FAULT_NONE) {
       mistyped(e, name, type, got, v, v->span.end);
     } else if (not_positive(e, v)) {
       ozni_str args[2] = {name, source_text(e, v)};
       report(e, OZNI_D_EST_estimatesValueRange, v->span.start, v->span.end, args, 2);
     }
-    ozni_buf_discard(&b);
   }
 }
 
@@ -332,7 +330,7 @@ static void property_value(struct sema *s, est_check *e, ozni_index holder, ozni
   ozni_qty q;
   ozni_est_fault fault = ozni_estimate_value(s, e->k.file, holder, want, &q);
   if (fault == OZNI_EST_FAULT_KIND) {
-    ozni_buf type = {.a = e->k.pr->c->allocator}, b = {.a = e->k.pr->c->allocator};
+    ozni_buf type = {.a = e->k.pr->c->allocator};
     ozni_buf_puts(&type, over);
     if (under != nullptr) {
       ozni_buf_puts(&type, "/");
@@ -341,12 +339,11 @@ static void property_value(struct sema *s, est_check *e, ozni_index holder, ozni
     ozni_buf_put(&type, "", 1);
     ozni_str got = word(ozni_defcheck_sort_word(v->kind));
     if (!type.failed) {
-      ozni_defcheck_quantity(&e->k, type.p, value_of(e, holder), true, &b, &got);
+      ozni_defcheck_quantity(&e->k, type.p, value_of(e, holder), true, &got);
       mistyped(e, key, type.p, got, v, v->span.end);
     } else {
       e->k.pr->c->oom = true;
     }
-    ozni_buf_discard(&b);
     ozni_buf_discard(&type);
   } else if (fault != OZNI_EST_FAULT_NONE) {
     ozni_str args[2] = {key, source_text(e, v)};

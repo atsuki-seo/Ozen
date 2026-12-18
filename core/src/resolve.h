@@ -68,6 +68,7 @@ typedef struct ozni_project {
   struct ozni_safety_table *safety;
   ozni_index entry_mod;
   ozni_index entry_node;
+  struct ozni_units *units;
   bool syntax_errors;
 } ozni_project;
 
@@ -152,6 +153,7 @@ bool ozni_render_entry(ozni_project *pr, ozni_buf *b);
 bool ozni_render_entries(ozni_project *pr, ozni_buf *b);
 [[nodiscard]] bool ozni_apply_levels(ozni_project *pr);
 [[nodiscard]] bool ozni_level_names_std(ozni_project *pr);
+[[nodiscard]] bool ozni_units_build(ozni_project *pr);
 void ozni_defcheck(ozni_project *pr, bool std);
 
 #endif

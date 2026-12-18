@@ -7,6 +7,7 @@
 #include "lang.h"
 #include "limit.h"
 #include "resolve.h"
+#include "sema.h"
 #include "text.h"
 
 static const ozni_node *nd(const checker *k, ozni_index file, ozni_index i) {
@@ -887,117 +888,9 @@ static void mistyped(checker *k, const char *want, const ozni_node *value) {
   report(k, OZNI_D_TYP_type, value, args, 2);
 }
 
-typedef struct dimension {
-  ozni_str name[8];
-  int power[8];
-  uint32_t n;
-} dimension;
-
-static bool same(ozni_str a, ozni_str b) { return a.len == b.len && memcmp(a.p, b.p, a.len) == 0; }
-
-static int power_of(const dimension *d, ozni_str name) {
-  for (uint32_t i = 0; i < d->n; i++) {
-    if (same(d->name[i], name)) {
-      return d->power[i];
-    }
-  }
-  return 0;
-}
-
-static bool dimension_same(const dimension *a, const dimension *b) {
-  for (uint32_t i = 0; i < a->n; i++) {
-    if (power_of(b, a->name[i]) != a->power[i]) {
-      return false;
-    }
-  }
-  for (uint32_t i = 0; i < b->n; i++) {
-    if (power_of(a, b->name[i]) != b->power[i]) {
-      return false;
-    }
-  }
-  return true;
-}
-
-static bool unit_named(checker *k, ozni_str unit, decl_ref *out) {
-  ozni_index id = 0;
-  if (!ozni_intern_put(k->pr->c->names, unit.p, unit.len, &id)) {
-    k->pr->c->oom = true;
-    return false;
-  }
-  ozni_index m, d;
-  if (!ozni_project_find_unit(k->pr, k->mod, id, &m, &d)) {
-    return false;
-  }
-  const ozni_module *dm = ozni_project_module(k->pr, m);
-  *out = (decl_ref){m, dm->file, ((const ozni_def *)ozni_table_get(dm->defs, d))->node};
-  return nd(k, out->file, out->node)->kind == OZNI_N_Unit;
-}
-
-static ozni_str unit_dimension(const checker *k, decl_ref unit) {
-  for (ozni_index c = nd(k, unit.file, unit.node)->first; c != 0; c = nd(k, unit.file, c)->next) {
-    const ozni_node *cn = nd(k, unit.file, c);
-    decl_ref d;
-    if (cn->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, unit.mod, cn->text, &d) &&
-        nd(k, d.file, d.node)->kind == OZNI_N_Name) {
-      return text(k, cn->text);
-    }
-  }
-  return (ozni_str){"", 0};
-}
-
-static bool dimension_of(checker *k, ozni_str path, bool units, dimension *out, ozni_str *unknown) {
-  *out = (dimension){0};
-  *unknown = (ozni_str){"", 0};
-  if (path.len == 0 || is(path, units ? "%" : "Dimensionless")) {
-    return true;
-  }
-  uint32_t start = 0;
-  for (uint32_t i = 0; i <= path.len; i++) {
-    if (i < path.len && path.p[i] != '/') {
-      continue;
-    }
-    ozni_str name = {path.p + start, i - start};
-    decl_ref unit;
-    if (units && !unit_named(k, name, &unit)) {
-      *unknown = name;
-      return false;
-    }
-    name = units ? unit_dimension(k, unit) : name;
-    uint32_t at = 0;
-    while (at < out->n && !same(out->name[at], name)) {
-      at++;
-    }
-    if (name.len == 0 || at == sizeof out->name / sizeof out->name[0]) {
-      return false;
-    }
-    out->name[at] = name;
-    out->power[at] = (at < out->n ? out->power[at] : 0) + (start == 0 ? 1 : -1);
-    out->n += at == out->n;
-    start = i + 1;
-  }
-  return true;
-}
-
-static ozni_str dimension_text(checker *k, const dimension *d, ozni_buf *b) {
-  for (int pass = 0; pass < 2; pass++) {
-    for (uint32_t i = 0; i < d->n; i++) {
-      if (pass == 0 ? d->power[i] > 0 : d->power[i] < 0) {
-        ozni_buf_puts(b, pass == 1 ? "/" : b->len > 0 ? "*" : "");
-        ozni_buf_put(b, d->name[i].p, d->name[i].len);
-      }
-    }
-  }
-  if (b->failed) {
-    k->pr->c->oom = true;
-  }
-  return b->len > 0 && !b->failed ? (ozni_str){b->p, (uint32_t)b->len} : word("Dimensionless");
-}
-
-ozni_value_fault ozni_defcheck_quantity(checker *k, const char *type, ozni_index value, bool computed, ozni_buf *b,
-                                        ozni_str *got) {
+ozni_value_fault ozni_defcheck_quantity(checker *k, const char *type, ozni_index value, bool computed, ozni_str *got) {
   const ozni_node *v = own(k, value);
   ozni_str unit = {"", 0}, bad = {"", 0};
-  dimension found, want;
   if (computed && v->kind == OZNI_N_Call) {
     return OZNI_FAULT_NONE;
   }
@@ -1010,21 +903,23 @@ ozni_value_fault ozni_defcheck_quantity(checker *k, const char *type, ozni_index
       unit = text(k, own(k, c)->text2);
     }
   }
-  if (!dimension_of(k, unit, true, &found, &bad)) {
+  ozni_ival factor;
+  ozni_dimvec found = {{0}}, want;
+  ozni_index deprecated;
+  if (unit.len > 0 && !ozni_units_path(k->pr, k->mod, unit, &factor, &found, &bad, &deprecated)) {
     *got = bad;
     return bad.len > 0 ? OZNI_FAULT_UNIT : OZNI_FAULT_NONE;
   }
-  if (dimension_of(k, word(type), false, &want, &bad) && !dimension_same(&found, &want)) {
-    *got = dimension_text(k, &found, b);
+  if (ozni_units_type(k->pr, word(type), &want) && memcmp(found.e, want.e, sizeof found.e) != 0) {
+    *got = text(k, ozni_units_dim_name(k->pr, found));
     return OZNI_FAULT_DIMENSION;
   }
   return OZNI_FAULT_NONE;
 }
 
 static void quantity(checker *k, const char *type, ozni_index value, bool computed) {
-  ozni_buf b = {.a = k->pr->c->allocator};
   ozni_str got;
-  ozni_value_fault fault = ozni_defcheck_quantity(k, type, value, computed, &b, &got);
+  ozni_value_fault fault = ozni_defcheck_quantity(k, type, value, computed, &got);
   const ozni_node *v = own(k, value);
   if (fault == OZNI_FAULT_SORT) {
     mistyped(k, "Quantity", v);
@@ -1034,7 +929,6 @@ static void quantity(checker *k, const char *type, ozni_index value, bool comput
     ozni_str args[2] = {got, word(type)};
     report(k, OZNI_D_TYP_dimension, v, args, 2);
   }
-  ozni_buf_discard(&b);
 }
 
 static ozni_value_fault one_of_fault(checker *k, const char *type, ozni_index value, ozni_str *got) {

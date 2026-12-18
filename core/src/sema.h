@@ -17,6 +17,22 @@ typedef struct ozni_qty {
   bool known;
 } ozni_qty;
 
+/* The units of a project, resolved once when it is loaded (ozni_units_build): the dimensions in the order they are
+   declared, the std's first, the base unit of each, and each unit with its factor and dimension. The definition
+   checks, the estimates' data check, the recipes' check and the definitions' output read it. */
+typedef struct ozni_units {
+  ozni_table *dims;
+  ozni_index base_unit[OZNI_MAX_DIMS];
+  ozni_table *units;
+} ozni_units;
+
+int ozni_units_dim_index(const ozni_units *u, ozni_index name);
+ozni_index ozni_units_dim_name(const ozni_project *pr, ozni_dimvec d);
+bool ozni_units_path(const ozni_project *pr, ozni_index mod, ozni_str path, ozni_ival *f, ozni_dimvec *d, ozni_str *bad,
+                     ozni_index *deprecated);
+bool ozni_units_type(const ozni_project *pr, ozni_str type, ozni_dimvec *d);
+ozni_index ozni_units_dimension(const ozni_project *pr, ozni_index file, ozni_index node);
+
 typedef enum ozni_ir_kind : uint8_t {
   OZNI_IR_IN,
   OZNI_IR_BUY,

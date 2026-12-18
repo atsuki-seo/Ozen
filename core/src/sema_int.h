@@ -14,19 +14,6 @@
 
 constexpr ozni_index NONE = UINT32_MAX;
 
-typedef struct unit_info {
-  ozni_index name;
-  ozni_index mod;
-  ozni_index def;
-  ozni_index file;
-  ozni_index node;
-  uint8_t state;
-  bool ok;
-  bool base;
-  ozni_dimvec d;
-  ozni_ival f;
-} unit_info;
-
 typedef enum axis_kind : uint8_t { AX_TAGGED, AX_ORDERED, AX_SET, AX_LEVEL } axis_kind;
 
 typedef struct value_args value_args;
@@ -245,12 +232,7 @@ typedef struct sema_eval {
 } sema_eval;
 
 typedef struct sema_units {
-  ozni_table *dims;
-  ozni_index base_unit[OZNI_MAX_DIMS];
-  ozni_table *units;
-  ozni_index unit_stack[256];
-  uint32_t unit_depth;
-  ozni_index deprecated_unit;
+  const ozni_units *table;
 } sema_units;
 
 typedef struct sema_config {
@@ -616,7 +598,6 @@ void ozni_sema_put_qty(sema *s, ozni_buf *b, ozni_qty q);
 void ozni_sema_put_qty_arg(sema *s, ozni_buf *b, ozni_qty q);
 ozni_index ozni_sema_dim_name_text(sema *s, ozni_dimvec d);
 bool ozni_sema_qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node, ozni_qty *out, bool report);
-void ozni_sema_build_units(sema *s);
 bool ozni_sema_typed_qty(sema *s, ozni_index vfile, ozni_index vnode, ozni_index tfile, ozni_index tnode,
                          ozni_qty *out);
 bool ozni_sema_dim_type(const sema *s, ozni_index tfile, ozni_index tnode);

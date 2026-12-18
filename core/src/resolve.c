@@ -1893,6 +1893,9 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
   if (!c->oom) {
     ozni_check_keys(pr, parsed);
   }
+  if (!c->oom && !ozni_units_build(pr)) {
+    c->oom = true;
+  }
   if (!c->oom) {
     ozni_defcheck(pr, false);
   }

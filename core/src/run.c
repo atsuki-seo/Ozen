@@ -134,7 +134,6 @@ bool ozni_sema_std(ozni_project *pr) {
   if (!ozni_sema_init(&s, pr, true, &settled, &sched, &outputs)) {
     return false;
   }
-  ozni_sema_build_units(&s);
   ozni_decl_check(&s, true);
   ozni_estimate_check_sizes(&s, pr, true);
   ozni_sema_end_entry(&s);
@@ -155,7 +154,6 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   if (!ozni_sema_init(&s, pr, false, &settled, &sched, &outputs)) {
     return false;
   }
-  ozni_sema_build_units(&s);
   ozni_sema_check_axes(&s);
   ozni_decl_check(&s, false);
   ozni_sema_check_kitchens(&s);
