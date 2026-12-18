@@ -5326,16 +5326,6 @@ bool ozni_sema_reversed(sema *s, ozni_index file, ozni_index field) {
   return false;
 }
 
-bool ozni_sema_length(sema *s, ozni_dimvec *out) {
-  int k = dim_named(s, "Length");
-  memset(out, 0, sizeof *out);
-  if (k < 0) {
-    return false;
-  }
-  out->e[k] = 1;
-  return true;
-}
-
 bool ozni_sema_dims(sema *s, const char *over, const char *under, ozni_dimvec *out) {
   int a = dim_named(s, over), b = under != nullptr ? dim_named(s, under) : -1;
   memset(out, 0, sizeof *out);
