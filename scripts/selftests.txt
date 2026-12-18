@@ -69,6 +69,8 @@ scripts/check-layers.py fast scripts/test-check-layers.sh
 scripts/check-emit-same.py fast scripts/test-check-emit-same.sh
 scripts/check-unknowns.py fast scripts/test-check-unknowns.sh
 scripts/check-tables.py fast scripts/test-check-tables.sh
+scripts/check-cli-flags.py fast scripts/test-check-cli-flags.sh
+scripts/cli_flags.py fast scripts/test-check-cli-flags.sh
 scripts/build-configs.sh !gcc,clang,nm fast scripts/test-build-configs.sh
 scripts/run-unit.sh fast scripts/test-run-unit.sh
 scripts/run-props.sh fast scripts/test-run-props.sh
