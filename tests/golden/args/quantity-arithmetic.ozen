@@ -1,0 +1,23 @@
+// args: check
+// args: debug ir --entry halves
+recipe halves {
+  ingredients {
+    cabbage: 200 g
+  }
+  let half = cabbage / 2
+  let other = cabbage / 2
+  let both = mix([half, other])
+}
+recipe ratioOfAmount {
+  ingredients {
+    cabbage: 200 g
+  }
+  let ratio = cabbage / 50 g
+  let tossed = mix(cabbage)
+}
+recipe sumOfTimes {
+  let total = 5 min + 3 min
+}
+recipe sumOfDimensions {
+  let total = 5 min + 3 g
+}

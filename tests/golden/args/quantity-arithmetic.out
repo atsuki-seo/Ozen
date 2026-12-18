@@ -1,0 +1,17 @@
+info SCH009 criticalPath quantity-arithmetic.ozen:3:8-3:14 args=["120 s"]: critical path
+info SCH009 criticalPath quantity-arithmetic.ozen:11:8-11:21 args=["120 s"]: critical path
+info SCH009 criticalPath quantity-arithmetic.ozen:18:8-18:18 args=["0 s"]: critical path
+info SCH009 criticalPath quantity-arithmetic.ozen:21:8-21:23 args=["0 s"]: critical path
+error TYP001 dimension quantity-arithmetic.ozen:22:15-22:26 args=["Time", "Mass"]: dimension
+result error errors=1 warnings=0 infos=4
+exit 1
+ir halves
+  %1 = in cabbage : Cabbage 200 g
+  %2 = op combine %1/2, %1/2 : Cabbage, Cabbage -> Mixture<contains Cabbage> 200 g with RawEdible [0 s]
+  %3 = op mix %2 : Mixture<contains Cabbage> -> Mixture<contains Cabbage> 200 g with RawEdible [hands, MixingBowl; 30..120 s]
+info ASM002 noPlating quantity-arithmetic.ozen:3:8-3:14 args=["halves"]: no plating
+info ASM004 unlimitedEquipment quantity-arithmetic.ozen:3:8-3:14: unlimited equipment
+info SCH009 criticalPath quantity-arithmetic.ozen:3:8-3:14 args=["120 s"]: critical path
+info ASM007 provisionalValue quantity-arithmetic.ozen:9:14-9:32 args=["mix"]: provisional value
+result ok errors=0 warnings=0 infos=4
+exit 0
