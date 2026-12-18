@@ -16,3 +16,4 @@ b73de65cf6d6a9825df9701b4e0a240b26bd4782 cannot fail first because a bundle file
 fdfcd73c0a4b36b930577d1aeae30f064ad6585f cannot fail first because a food that writes leaves: allergen already got each allergen mark once, and the golden pins that the dirt from the trait adds no second
 8e6c4611c00edb37ea5c546f966cce7a9ad8e937 cannot fail first because a food bought and bound before choose never carried a range, and the golden pins that the make's range does not reach it
 1739414c189a6f35081a20a4f1077c73d2273324 cannot fail first because a food divided by a number or by an amount and arithmetic on quantities never gave an error, and the golden pins that TYP043 leaves them
+db39f583ed2282fccd744f19e6c2f1dfc1bd4f66 cannot fail first because a dependency's own annotations already decided which of its errors were hidden, and the golden pins that the PKG015 count follows them
