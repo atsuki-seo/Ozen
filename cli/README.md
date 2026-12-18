@@ -7,31 +7,100 @@ the [renderer](../renderers/README.md) through node.
 ## Commands
 
 ```
-ozen init [DIR] [--name NAME]           # a new cookbook: package.ozen and AGENTS.md
-ozen check [OPTIONS] [ENTRY|FILE]       # diagnostics (--format text|json|sarif)
-ozen build [OPTIONS] [ENTRY|FILE...]    # every entry into out/
-ozen render [OPTIONS] [ENTRY|FILE]      # text or HTML through the renderer
-ozen bundle [ENTRY|DIR] [-o FILE]       # one shareable file
-ozen unbundle FILE [-o DIR]             # back to module files
-ozen debug ast|modules|definitions|steps|requires|ir|schedule|entry|options
-ozen debug record [FILE]
-ozen debug annotations                  # each built-in annotation and its targets
-ozen debug fields                       # each field of each kind of declaration, with its type
-ozen debug std-check                    # the definition checks over the embedded std
+ozen init [DIR] [--name NAME]                        # a new cookbook: package.ozen and AGENTS.md
+ozen check [OPTIONS] [ENTRY|FILE]                    # diagnostics (--format text|json|sarif)
+ozen build [OPTIONS] [ENTRY|FILE...]                 # every entry into out/
+ozen render [OPTIONS] [ENTRY|FILE]                   # text or HTML through the renderer
+ozen bundle [ENTRY|DIR] [-o FILE]                    # one shareable file
+ozen unbundle FILE [-o DIR]                          # back to module files
+ozen debug ast [--no-spans] [--rules] FILE           # the syntax tree of one file
+ozen debug modules                                   # each module with its file
+ozen debug definitions [FILE]                        # every definition, as JSON
+ozen debug steps|requires|ir|schedule|record [FILE]  # what the check sees, one view each
+ozen debug entry [--entry NAME] [FILE]               # the entry a command takes
+ozen debug options [OPTIONS]                         # the options block and the condition flags
+ozen debug embedded-std                              # the source of std built into ozen
+ozen debug embedded-estimates                        # the source of the package estimates built into ozen
+ozen debug annotations                               # each built-in annotation and its targets
+ozen debug fields                                    # each field of each kind of declaration, with its type
+ozen debug std-check                                 # the definition checks over the embedded std
+ozen --version                                       # the version
+ozen --help                                          # this usage
 ```
 
-`ozen --help` (or `-h`) prints this usage to standard output and exits 0; a command it does not
-know prints the usage to standard error and exits 2. `ozen --version` prints `ozen` and the
-version. The flags `--kind`, `--lang`, `--dialect`
-and `--stage` belong to `render`, and `--output` (`-o`) to `render`, `bundle` and `unbundle`:
-given to another command, they are refused with exit 2 instead of being ignored.
+The modes of `ozen debug` are described in [Checking](../reference/language.md#checking).
+`ozen --help` (or `-h`) prints this usage to standard output and exits 0, wherever it stands
+among the arguments; a command it does not know prints the usage to standard error and exits 2.
+`ozen --version` prints `ozen` and the version, and takes no other argument.
+
+What is written on the command line is read or refused, never dropped. Before it reads a file,
+the command exits 2 with a `cli:` line for:
+
+- a flag given twice, in its long or short form (`cli: --entry given twice`). `--allow`,
+  `--warn` and `--deny` take one diagnostic each and may be repeated, but one diagnostic, by its
+  name or its code, is given once over the three (`cli: criticalPath given to --deny and --allow`);
+- a valued flag that ends the line or is followed by a flag (`cli: --entry needs a value`), an
+  empty value or an empty item of a list (`cli: --emit names nothing`), and an item of a list
+  named twice (`cli: --emit names ir twice`);
+- a flag the command does not read (`cli: --format applies to check, build and debug schedule
+  only`). The flags `--kind`, `--lang`, `--dialect` and `--stage` belong to `render`, and
+  `--output` (`-o`) to `render`, `bundle` and `unbundle`. Three flags are read only in some
+  forms: `build` takes `--format sarif` only and `debug schedule` `--format text` or `json`;
+  `--emit` applies to `check --format json` only; and `--fixes` is refused with
+  `check --format json` and `--format sarif`.
+
 A long option is written whole: `--kit` is an unknown option, not `--kitchen`, and exits 2.
 
-`ENTRY` is a module path (`menus.dinner`) or a module path and the name of an entry in it
-(`menus.meals.lunch`); a file is chosen with `FILE` and `--entry NAME`, and `FILE:NAME` is refused
-with exit 2. Without a target, `ozen check` and `ozen build` read the package in the current
-folder, and a folder or a module path as the target reads the entries in it, in the order of
-their module names; a module that holds only definitions is checked and builds nothing.
+An entry is a `recipe` or a `menu` of the project's own modules. A target `ENTRY` names one as
+a module path (`menus.dinner`: the one entry of that module) or a module path and the name of
+an entry in it (`menus.meals.lunch`); inside a package, a `FILE` names its module the same way,
+and outside a package a `FILE` is the whole project. `--entry NAME` names an entry by its name or
+by `MODULE.NAME`, and beside a target it chooses among the target's entries; `FILE:NAME` is
+refused with exit 2. Without a target or `--entry`, `ozen check` and the modes of `ozen debug`
+that check read every recipe and menu, while `ozen render`, `ozen bundle` and `ozen debug entry`
+take the only menu, or with no menu the only recipe. Every command finds an entry the same way:
+a target or an `--entry` that names no entry is `noEntry` (NAM010), and one that names several
+is `ambiguousEntry` (NAM009) with each `MODULE.NAME`, printed as the result of the command in its
+format with exit 1. With this package, `ozen check nosuch` prints:
+
+<!-- file: package.ozen -->
+```ozen
+package kitchenBook {
+  version: "0.1.0"
+}
+```
+
+<!-- file: menus/meals.ozen -->
+```ozen
+recipe rice {
+  ingredients {
+    rice: 300 g
+  }
+  let washed = wash(rice)
+  let cooked = simmer(washed, 20 min)
+}
+
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let tea = water |> boilWater
+}
+```
+
+<!-- run: ozen check nosuch -->
+```text
+error NAM010 noEntry menus/meals.ozen:1:1-1:1 args=["nosuch"]: no entry
+result error errors=1 warnings=0 infos=0
+```
+
+`ozen check menus.meals` is `ambiguousEntry` with `menus.meals.rice` and `menus.meals.tea`, and
+`ozen check menus.meals.tea` checks `tea`.
+
+Without a target, `ozen check` and `ozen build` read the package in the current folder, and a
+folder or a module path as the target of `ozen build` builds the entries in it, in the order of
+their module names; `ozen build --entry NAME` builds that entry only. A module that holds only
+definitions is checked and builds nothing.
 `ozen build` empties `out/` and writes, for each entry, `out/MODULE/` (with `ENTRY/` below it
 when the module has several entries) holding `schedule.json`, `ir.txt` and `diagnostics.json`,
 and `out/index.json` lists the entries with their status. It goes on after an entry that
@@ -170,7 +239,14 @@ result JSON.
 
 `--format text|json|sarif` chooses the form of the diagnostics of `check`: one line each and a
 result line (the default), the result JSON, or SARIF. `ozen build --format sarif` also writes
-`diagnostics.sarif` beside each entry's `diagnostics.json`.
+`diagnostics.sarif` beside each entry's `diagnostics.json`, and takes no other value;
+`ozen debug schedule --format json` prints the schedule as JSON, and `debug schedule` takes
+`text` and `json` only.
+
+`out/index.json` follows [`schemas/index.schema.json`](../schemas/index.schema.json)
+(`schemaVersion` 1): `entries` lists each entry built with its `module`, `entry`, `status`
+(`ok` or `error`), the counts `errors`, `warnings` and `infos`, and `dir`, its folder under
+`out/`.
 
 The result JSON follows [`schemas/result.schema.json`](../schemas/result.schema.json)
 (`schemaVersion` 3). It has no floating-point number: a quantity is `{value, unit}`, and a
@@ -188,8 +264,9 @@ diagnostic's name; each result's `ruleId` is the code, and its `level` is the se
 the result JSON goes into the run's `properties`.
 
 `--emit LIST` adds sections to the result JSON of `ozen check --format json`, one for each
-value of the list, separated by commas; a value not in this table is refused with exit 2. On
-SARIF, on text output and on other commands it changes nothing.
+value of the list, separated by commas; a value not in this table is refused with exit 2, and so
+is `--emit` with text or SARIF output or with another command. Each value adds the key of its
+row; `schedule` adds `schedules`, the list of every schedule of the entry.
 
 | Value | Key it adds |
 | --- | --- |
@@ -202,9 +279,10 @@ SARIF, on text output and on other commands it changes nothing.
 | `record` | `record` |
 
 `--fixes` adds the fixes the compiler proposes to each diagnostic line of the text output, as
-`fixes=[...]` before the message; the result JSON and SARIF always carry them. It acts on
-`check` and on the `debug` modes that print diagnostics. With this recipe, whose water has not
-boiled:
+`fixes=[...]` before the message; the result JSON and SARIF always carry them, so
+`ozen check` refuses it with `--format json` and `--format sarif`. `ozen build` (in `ir.txt`),
+`ozen render` and `ozen bundle` (in the lines of a result with an error) and the modes of
+`ozen debug` that check read it too. With this recipe, whose water has not boiled:
 
 <!-- file: potatoes.ozen -->
 ```ozen
@@ -234,9 +312,6 @@ Four limits bound the work of one run; past one, the run reports the error of it
 | `--max-depth N` | the depth of nesting and of evaluation | 256 | `nestingTooDeep` (SYN011), `depthExceeded` (MAC002) |
 | `--max-nodes N` | the nodes the compiler builds | 100000 | `nodeLimit` (MAC003) |
 | `--max-steps N` | the steps of evaluation | 1000000 | `fuelExhausted` (MAC001) |
-
-`--fail-alloc-at N` makes the `N`th allocation fail. It is a hook for the tests of the paths
-that run out of memory, not a flag for use.
 
 ## Bundles
 
