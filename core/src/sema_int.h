@@ -245,6 +245,15 @@ typedef struct sema_eval {
   ozni_index entry_node;
 } sema_eval;
 
+typedef struct sema_units {
+  ozni_table *dims;
+  ozni_index base_unit[OZNI_MAX_DIMS];
+  ozni_table *units;
+  ozni_index unit_stack[256];
+  uint32_t unit_depth;
+  ozni_index deprecated_unit;
+} sema_units;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -256,14 +265,10 @@ typedef struct sema {
   ozni_project *pr;
   ozni_ctx *c;
   sema_eval eval;
+  sema_units unitset;
   struct sema_outputs *outputs;
   struct sema_sched *sched;
   struct sema_estimates *settled;
-  ozni_table *dims;
-  ozni_index base_unit[OZNI_MAX_DIMS];
-  ozni_table *units;
-  ozni_index unit_stack[256];
-  uint32_t unit_depth;
   ozni_buf narration;
   ozni_index kfile;
   ozni_index knode;
@@ -275,7 +280,6 @@ typedef struct sema {
   ozni_index otnode;
   ozni_table *kentries;
   bool options_servings_bad;
-  ozni_index deprecated_unit;
   int level;
   ozni_table *rslots;
   ozni_index stmt_file;

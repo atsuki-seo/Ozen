@@ -175,9 +175,9 @@ bool ozni_sema_init(sema *s, ozni_project *pr, bool std, struct sema_estimates *
                     struct sema_outputs *outputs) {
   ozni_arena *a = pr->c->arena;
   *s = (sema){.pr = pr, .c = pr->c, .settled = settled, .sched = sched, .outputs = outputs};
-  s->dims = ozni_table_new(a, sizeof(ozni_index));
-  s->units = ozni_table_new(a, sizeof(unit_info));
-  if (s->dims == nullptr || s->units == nullptr) {
+  s->unitset.dims = ozni_table_new(a, sizeof(ozni_index));
+  s->unitset.units = ozni_table_new(a, sizeof(unit_info));
+  if (s->unitset.dims == nullptr || s->unitset.units == nullptr) {
     return false;
   }
   if (!std) {
