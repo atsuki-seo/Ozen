@@ -9,3 +9,4 @@ e6d8d462dbe5ca2df6f772ab220115ae35f75ebe cannot fail first because it pins the w
 91e4fcbb85b6d9c9d4d98f4b5b453b2d2cd0f98b cannot fail first because the core already resolved the default entry and the bundle field before the command used it
 4a919ac712cd2af07022d89b8d783eea67ae8b0c cannot fail first because a category beside one of its diagnostics was never the same diagnostic
 27ad0a0560782a3b61a0b620e2758441f0d00360 cannot fail first because the README already had the table of the emit values that plan G wrote
+dd58dc78f4bb684de5847763189a08e194bf5cc9 cannot fail first because the audit pins claims that the code of Phases 2 and 3 already holds
