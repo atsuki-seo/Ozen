@@ -25,6 +25,7 @@ typedef struct ozni_settings {
   const char *options;
   const char *flags;
   const char *entry;
+  const char *target;
   const char *const *level_names;
   const uint8_t *level_kinds;
   const bool *level_named;
@@ -33,6 +34,7 @@ typedef struct ozni_settings {
   bool json;
   bool api;
   bool schedule;
+  bool pick;
   uint8_t estimates;
 } ozni_settings;
 
@@ -104,6 +106,7 @@ typedef enum ozni_mode : uint8_t {
   OZNI_MODE_FIELDS,
   OZNI_MODE_STD_CHECK,
   OZNI_MODE_EMBEDDED_ESTIMATES,
+  OZNI_MODE_ENTRIES,
 } ozni_mode;
 
 char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_settings *set,

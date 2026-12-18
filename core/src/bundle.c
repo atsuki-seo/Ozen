@@ -400,24 +400,6 @@ static void put_phrases(const bundler *b, ozni_buf *out, const ozni_source *ph, 
   }
 }
 
-static bool entry_name(ozni_project *pr, const ozni_allocator *a, ozni_index *out) {
-  ozni_buf tmp = {.a = a};
-  bool ok = false;
-  bool done = ozni_render_entry(pr, pr->c->set.entry, &tmp, &ok);
-  if (!done || !ok || tmp.p == nullptr) {
-    ozni_buf_discard(&tmp);
-    return false;
-  }
-  const char *s = tmp.p, *sp = ozni_memchr(s + 6, ' ', tmp.len - 6);
-  size_t start = sp != nullptr ? (size_t)(sp - s) + 1 : 0, end = tmp.len;
-  while (end > start && s[end - 1] == '\n') {
-    end--;
-  }
-  *out = intern(pr->c, s + start, end - start);
-  ozni_buf_discard(&tmp);
-  return *out != 0;
-}
-
 static bool any_error(const ozni_ctx *c) {
   for (ozni_index i = 0; i < ozni_table_count(c->diags); i++) {
     const ozni_diag *d = ozni_table_get(c->diags, i);
@@ -428,7 +410,7 @@ static bool any_error(const ozni_ctx *c) {
   return false;
 }
 
-static bool build(bundler *b, ozni_index entry, ozni_buf *out, const ozni_source *ph, size_t nph) {
+static bool build(bundler *b, ozni_buf *out, const ozni_source *ph, size_t nph) {
   ozni_project *pr = b->pr;
   ozni_ctx *c = b->c;
   size_t nmod = ozni_table_count(pr->modules), total = 1, biggest = 1;
@@ -454,19 +436,7 @@ static bool build(bundler *b, ozni_index entry, ozni_buf *out, const ozni_source
   if (b->work == nullptr || b->stack == nullptr) {
     return false;
   }
-  for (ozni_index mi = 0; mi < nmod; mi++) {
-    if (!user_module(b, mi)) {
-      continue;
-    }
-    const ozni_module *m = mod(b, mi);
-    for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
-      const ozni_def *e = ozni_table_get(m->defs, d);
-      ozni_node_kind k = nd(b, m->file, e->node)->kind;
-      if (e->name == entry && (k == OZNI_N_Menu || k == OZNI_N_Recipe)) {
-        take(b, mi, top_item(b, mi, e->node));
-      }
-    }
-  }
+  take(b, pr->entry_mod, top_item(b, pr->entry_mod, pr->entry_node));
   while (b->nwork > 0) {
     scan(b, b->work[--b->nwork]);
   }
@@ -507,7 +477,11 @@ static bool build(bundler *b, ozni_index entry, ozni_buf *out, const ozni_source
     ozni_buf_quoted(out, ev.p, ev.len);
   }
   ozni_buf_puts(out, "\n  entry: ");
-  put_str(out, str_of(c, entry));
+  if (ozni_project_entry_shared(pr, used)) {
+    put_str(out, str_of(c, mod(b, pr->entry_mod)->name));
+    ozni_buf_puts(out, ".");
+  }
+  ozni_buf_puts(out, c->set.entry);
   ozni_buf_puts(out, "\n");
   if (pr->root_pkg != NONE) {
     put_from(b, out, pr->root_pkg);
@@ -553,18 +527,10 @@ char *ozni_bundle_text(const ozni_allocator *a, const ozni_limits *lim, const oz
     c.set = *set;
   }
   ozni_project pr;
-  ozni_index entry = 0;
   bool loaded = ozni_project_load(&c, srcs, n, &pr);
-  bool picked = loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && !any_error(&c) && entry_name(&pr, a, &entry);
+  bool picked = loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && !any_error(&c) && ozni_project_entry(&pr, true);
   if (picked) {
-    ozni_str e = str_of(&c, entry);
-    char *copy = ozni_arena_alloc(c.arena, e.len + 1);
-    if (copy != nullptr) {
-      ozni_copy(copy, e.p, e.len);
-      copy[e.len] = '\0';
-      c.set.entry = copy;
-    }
-    loaded = copy != nullptr && ozni_sema_run(&pr, OZNI_OUT_NONE, nullptr, nullptr);
+    loaded = ozni_sema_run(&pr, OZNI_OUT_NONE, nullptr, nullptr);
   }
   if (loaded && !c.oom && !ozni_apply_levels(&pr)) {
     c.oom = true;
@@ -575,7 +541,7 @@ char *ozni_bundle_text(const ozni_allocator *a, const ozni_limits *lim, const oz
   }
   ozni_buf out = {.a = a};
   bundler b = {.pr = &pr, .c = &c};
-  bool done = picked && !c.oom && !any_error(&c) && build(&b, entry, &out, phrases, nphrases);
+  bool done = picked && !c.oom && !any_error(&c) && build(&b, &out, phrases, nphrases);
   char *text = nullptr;
   if (done) {
     text = ozni_buf_finish(&out);

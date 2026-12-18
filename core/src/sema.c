@@ -9580,7 +9580,7 @@ ozni_table *ozni_sema_entry_reached(sema *s) {
     for (ozni_index d = 0; !m->is_std && d < ozni_table_count(m->defs); d++) {
       const ozni_def *e = ozni_table_get(m->defs, d);
       ozni_node_kind k = nd(s, m->file, e->node)->kind;
-      if ((k == OZNI_N_Recipe || k == OZNI_N_Menu) && str_is(ozni_intern_get(s->c->names, e->name), s->c->set.entry)) {
+      if ((k == OZNI_N_Recipe || k == OZNI_N_Menu) && ozni_project_is_entry(s->pr, mi, e->node)) {
         reached_ref r = {m->file, e->node};
         if (!ozni_table_push(refs, &r, nullptr)) {
           s->c->oom = true;

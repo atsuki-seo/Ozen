@@ -41,7 +41,7 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   s->mod = mi;
   s->file = m->file;
   s->step_no = 0;
-  s->is_entry = s->c->set.entry != nullptr && str_is(S(s, n->text), s->c->set.entry);
+  s->is_entry = ozni_project_is_entry(s->pr, mi, d->node);
   s->entry_run = s->is_entry;
   if (s->decl_ings != nullptr) {
     ozni_table_truncate(s->decl_ings, 0);
@@ -252,7 +252,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
     for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
       const ozni_def *e = ozni_table_get(m->defs, d);
       ozni_node_kind k = nd(&s, m->file, e->node)->kind;
-      bool entry = reached == nullptr || str_is(ozni_intern_get(pr->c->names, e->name), pr->c->set.entry);
+      bool entry = reached == nullptr || ozni_project_is_entry(pr, mi, e->node);
       bool alone =
           entry || (ozni_sema_entry_listed(reached, m->file, e->node) && ozni_sema_stands_alone(&s, m->file, e->node));
       if ((k == OZNI_N_Recipe || k == OZNI_N_Menu) && alone) {

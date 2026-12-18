@@ -352,7 +352,7 @@ static void load_bundle(ozni_project *pr, ozni_index file) {
         }
       } else if (f->kind == OZNI_N_Field && str_eq(name, "entry")) {
         const ozni_node *v = f->first != 0 ? node(pr, file, f->first) : nullptr;
-        if (v != nullptr && v->text != 0 && pr->root_pkg == NONE && c->set.entry == nullptr) {
+        if (v != nullptr && v->text != 0 && pr->root_pkg == NONE && c->set.entry == nullptr && c->set.target == nullptr) {
           ozni_str e = str_of(c, v->text);
           char *copy = ozni_arena_alloc(c->arena, e.len + 1);
           if (copy == nullptr) {
@@ -1795,7 +1795,8 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
                        .estimates_pkg = NONE,
                        .estimates_from = NONE,
                        .estimates_to = NONE,
-                       .prelude = NONE};
+                       .prelude = NONE,
+                       .entry_mod = NONE};
   pr->asts = ozni_arena_alloc(c->arena, (total + 1) * sizeof *pr->asts);
   pr->modules = ozni_table_new(c->arena, sizeof(ozni_module));
   pr->packages = ozni_table_new(c->arena, sizeof(ozni_package));
@@ -2083,59 +2084,85 @@ bool ozni_render_modules(const ozni_project *pr, ozni_buf *b) {
   return !b->failed;
 }
 
-bool ozni_render_entry(ozni_project *pr, const char *entry, ozni_buf *b, bool *ok) {
-  ozni_ctx *c = pr->c;
-  *ok = false;
-  ozni_index menus[64], recipes[64];
-  uint32_t nm = 0, nr = 0;
+typedef struct entry_ref {
+  ozni_index mod;
+  ozni_index def;
+  bool menu;
+  ozni_str module;
+  ozni_str name;
+} entry_ref;
+
+static bool own_module(ozni_project *pr, const ozni_module *m) {
+  return !m->is_std && (m->pkg == NONE || m->pkg == pr->root_pkg || P(pr, m->pkg)->bundle);
+}
+
+static ozni_str module_path(ozni_project *pr, const ozni_module *m) {
+  ozni_str s = str_of(pr->c, m->name);
+  if (m->pkg != NONE && m->pkg == pr->root_pkg) {
+    ozni_str pn = str_of(pr->c, P(pr, m->pkg)->name);
+    if (s.len > pn.len + 1 && memcmp(s.p, pn.p, pn.len) == 0 && s.p[pn.len] == '.') {
+      s.p += pn.len + 1;
+      s.len -= pn.len + 1;
+    }
+  }
+  return s;
+}
+
+static bool str_same(ozni_str a, ozni_str b) { return a.len == b.len && memcmp(a.p, b.p, a.len) == 0; }
+
+static bool is_qualified(ozni_str spec, const entry_ref *e) {
+  return spec.len == e->module.len + 1 + e->name.len && memcmp(spec.p, e->module.p, e->module.len) == 0 &&
+         spec.p[e->module.len] == '.' && memcmp(spec.p + e->module.len + 1, e->name.p, e->name.len) == 0;
+}
+
+static bool names_entry(ozni_str spec, const entry_ref *e) { return str_same(spec, e->name) || is_qualified(spec, e); }
+
+static ozni_table *list_entries(ozni_project *pr) {
+  ozni_table *all = ozni_table_new(pr->c->arena, sizeof(entry_ref));
+  if (all == nullptr) {
+    pr->c->oom = true;
+    return nullptr;
+  }
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules); mi++) {
     const ozni_module *m = ozni_table_get(pr->modules, mi);
-    if (m->is_std) {
+    if (!own_module(pr, m)) {
       continue;
     }
     for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
       const ozni_def *e = ozni_table_get(m->defs, d);
       ozni_node_kind k = node(pr, m->file, e->node)->kind;
-      if (entry != nullptr && !str_eq(str_of(c, e->name), entry)) {
-        continue;
-      }
-      if (k == OZNI_N_Menu && nm < 64) {
-        menus[nm++] = e->name;
-      } else if (k == OZNI_N_Recipe && nr < 64) {
-        recipes[nr++] = e->name;
+      entry_ref r = {mi, d, k == OZNI_N_Menu, module_path(pr, m), str_of(pr->c, e->name)};
+      if ((k == OZNI_N_Menu || k == OZNI_N_Recipe) && !ozni_table_push(all, &r, nullptr)) {
+        pr->c->oom = true;
+        return nullptr;
       }
     }
   }
-  ozni_index *pick = nm > 0 ? menus : recipes;
-  uint32_t np = nm > 0 ? nm : nr;
-  if (np == 1) {
-    ozni_buf_puts(b, nm > 0 ? "entry menu " : "entry recipe ");
-    ozni_str s = str_of(c, pick[0]);
-    ozni_buf_put(b, s.p, s.len);
-    ozni_buf_puts(b, "\n");
-    *ok = true;
-    return !b->failed;
+  return all;
+}
+
+static ozni_str qualified(ozni_project *pr, const entry_ref *e) {
+  size_t n = e->module.len + 1 + e->name.len;
+  char *p = ozni_arena_alloc(pr->c->arena, n + 1);
+  if (p == nullptr) {
+    pr->c->oom = true;
+    return (ozni_str){"", 0};
   }
-  if (np == 0) {
-    if (entry != nullptr) {
-      ozni_str arg = {entry, (uint32_t)strlen(entry)};
-      ozni_diag_add(c, OZNI_D_NAM_noEntry, (ozni_span){0, 0, 0}, 0, &arg, 1);
-    } else {
-      ozni_diag_add(c, OZNI_D_NAM_noEntry, (ozni_span){0, 0, 0}, 0, nullptr, 0);
-    }
-    return true;
-  }
-  ozni_str args[64];
-  for (uint32_t k = 0; k < np; k++) {
-    args[k] = str_of(c, pick[k]);
-  }
-  for (uint32_t k = 1; k < np; k++) {
+  ozni_copy(p, e->module.p, e->module.len);
+  p[e->module.len] = '.';
+  ozni_copy(p + e->module.len + 1, e->name.p, e->name.len);
+  p[n] = '\0';
+  return (ozni_str){p, (uint32_t)n};
+}
+
+static void sort_names(ozni_str *args, uint32_t n) {
+  for (uint32_t k = 1; k < n; k++) {
     ozni_str x = args[k];
     uint32_t j = k;
     while (j > 0) {
       ozni_str y = args[j - 1];
-      size_t n = x.len < y.len ? x.len : y.len;
-      int r = memcmp(y.p, x.p, n);
+      size_t len = x.len < y.len ? x.len : y.len;
+      int r = memcmp(y.p, x.p, len);
       if (r < 0 || (r == 0 && y.len <= x.len)) {
         break;
       }
@@ -2144,6 +2171,134 @@ bool ozni_render_entry(ozni_project *pr, const char *entry, ozni_buf *b, bool *o
     }
     args[j] = x;
   }
-  ozni_diag_add(c, OZNI_D_NAM_ambiguousEntry, (ozni_span){0, 0, 0}, 0, args, (uint16_t)np);
+}
+
+static bool target_names(ozni_project *pr, ozni_str target, const entry_ref *e) {
+  const ozni_module *m = ozni_table_get(pr->modules, e->mod);
+  const char *path = pr->c->srcs[m->file].path;
+  return str_eq(target, path) || str_same(target, e->module) || is_qualified(target, e);
+}
+
+static bool resolve_failed(ozni_project *pr, ozni_diag_id id, const ozni_str *args, uint32_t n) {
+  ozni_diag_add(pr->c, id, (ozni_span){0, 0, 0}, 0, args, (uint16_t)n);
+  return false;
+}
+
+bool ozni_project_entry(ozni_project *pr, bool pick) {
+  ozni_ctx *c = pr->c;
+  pr->entry_mod = NONE;
+  pr->entry_node = 0;
+  const char *spec = c->set.entry, *target = c->set.target;
+  if (spec == nullptr && target == nullptr && !pick) {
+    return true;
+  }
+  ozni_table *all = list_entries(pr);
+  if (all == nullptr) {
+    return false;
+  }
+  ozni_str sp = spec != nullptr ? (ozni_str){spec, (uint32_t)strlen(spec)} : (ozni_str){"", 0};
+  ozni_str tg = target != nullptr ? (ozni_str){target, (uint32_t)strlen(target)} : (ozni_str){"", 0};
+  while (tg.len > 2 && tg.p[0] == '.' && tg.p[1] == '/') {
+    tg.p += 2;
+    tg.len -= 2;
+  }
+  bool menus = false;
+  for (ozni_index i = 0; spec == nullptr && target == nullptr && i < ozni_table_count(all); i++) {
+    menus = menus || ((const entry_ref *)ozni_table_get(all, i))->menu;
+  }
+  ozni_index count = ozni_table_count(all);
+  entry_ref **hits = ozni_arena_alloc(c->arena, (count + 1) * sizeof *hits);
+  if (hits == nullptr) {
+    c->oom = true;
+    return false;
+  }
+  uint32_t n = 0;
+  for (ozni_index i = 0; i < count; i++) {
+    entry_ref *e = ozni_table_at(all, i);
+    bool hit = target != nullptr  ? target_names(pr, tg, e) && (spec == nullptr || names_entry(sp, e))
+               : spec != nullptr ? names_entry(sp, e)
+                                 : e->menu == menus;
+    if (hit) {
+      hits[n++] = e;
+    }
+  }
+  if (n == 0) {
+    if (spec == nullptr && target == nullptr) {
+      return resolve_failed(pr, OZNI_D_NAM_noEntry, nullptr, 0);
+    }
+    return resolve_failed(pr, OZNI_D_NAM_noEntry, spec != nullptr ? &sp : &tg, 1);
+  }
+  if (n > 1) {
+    ozni_str *args = ozni_arena_alloc(c->arena, n * sizeof *args);
+    if (args == nullptr) {
+      c->oom = true;
+      return false;
+    }
+    for (uint32_t k = 0; k < n; k++) {
+      args[k] = spec == nullptr && target == nullptr ? hits[k]->name : qualified(pr, hits[k]);
+    }
+    sort_names(args, n);
+    return !c->oom && resolve_failed(pr, OZNI_D_NAM_ambiguousEntry, args, n);
+  }
+  const ozni_module *m = ozni_table_get(pr->modules, hits[0]->mod);
+  pr->entry_mod = hits[0]->mod;
+  pr->entry_node = ((const ozni_def *)ozni_table_get(m->defs, hits[0]->def))->node;
+  char *copy = ozni_arena_alloc(c->arena, hits[0]->name.len + 1);
+  if (copy == nullptr) {
+    c->oom = true;
+    return false;
+  }
+  ozni_copy(copy, hits[0]->name.p, hits[0]->name.len);
+  copy[hits[0]->name.len] = '\0';
+  c->set.entry = copy;
   return true;
+}
+
+bool ozni_project_is_entry(const ozni_project *pr, ozni_index mod, ozni_index node_index) {
+  return pr->entry_mod != NONE && pr->entry_mod == mod && pr->entry_node == node_index;
+}
+
+bool ozni_render_entry(ozni_project *pr, ozni_buf *b) {
+  const ozni_module *m = ozni_table_get(pr->modules, pr->entry_mod);
+  ozni_buf_puts(b, node(pr, m->file, pr->entry_node)->kind == OZNI_N_Menu ? "entry menu " : "entry recipe ");
+  ozni_buf_puts(b, pr->c->set.entry);
+  ozni_buf_puts(b, "\n");
+  return !b->failed;
+}
+
+bool ozni_render_entries(ozni_project *pr, ozni_buf *b) {
+  ozni_table *all = list_entries(pr);
+  for (ozni_index i = 0; all != nullptr && i < ozni_table_count(all); i++) {
+    const entry_ref *e = ozni_table_get(all, i);
+    const ozni_module *m = ozni_table_get(pr->modules, e->mod);
+    if (pr->entry_mod != NONE &&
+        !ozni_project_is_entry(pr, e->mod, ((const ozni_def *)ozni_table_get(m->defs, e->def))->node)) {
+      continue;
+    }
+    ozni_buf_puts(b, e->menu ? "menu " : "recipe ");
+    ozni_buf_put(b, e->module.p, e->module.len);
+    ozni_buf_puts(b, " ");
+    ozni_buf_put(b, e->name.p, e->name.len);
+    ozni_buf_puts(b, "\n");
+  }
+  return all != nullptr && !b->failed;
+}
+
+bool ozni_project_entry_shared(ozni_project *pr, const bool *used) {
+  ozni_table *all = list_entries(pr);
+  uint32_t n = 0;
+  ozni_index name = 0;
+  if (pr->entry_mod != NONE) {
+    const ozni_module *m = ozni_table_get(pr->modules, pr->entry_mod);
+    for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
+      const ozni_def *e = ozni_table_get(m->defs, d);
+      name = e->node == pr->entry_node ? e->name : name;
+    }
+  }
+  for (ozni_index i = 0; all != nullptr && i < ozni_table_count(all); i++) {
+    const entry_ref *e = ozni_table_get(all, i);
+    const ozni_module *m = ozni_table_get(pr->modules, e->mod);
+    n += used[e->mod] && ((const ozni_def *)ozni_table_get(m->defs, e->def))->name == name ? 1 : 0;
+  }
+  return n > 1;
 }

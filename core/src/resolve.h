@@ -66,6 +66,8 @@ typedef struct ozni_project {
   ozni_index estimates_to;
   ozni_index prelude;
   struct ozni_safety_table *safety;
+  ozni_index entry_mod;
+  ozni_index entry_node;
   bool syntax_errors;
 } ozni_project;
 
@@ -144,7 +146,11 @@ bool ozni_project_reserved(const ozni_project *pr, const ozni_module *m, const o
 const ozni_node *ozni_project_node(const ozni_project *pr, ozni_index file, ozni_index i);
 bool ozni_render_definitions(const ozni_project *pr, ozni_buf *b);
 bool ozni_render_public(const ozni_project *pr, ozni_buf *b, unsigned emit);
-bool ozni_render_entry(ozni_project *pr, const char *entry, ozni_buf *b, bool *ok);
+bool ozni_project_entry(ozni_project *pr, bool pick);
+bool ozni_project_is_entry(const ozni_project *pr, ozni_index mod, ozni_index node_index);
+bool ozni_project_entry_shared(ozni_project *pr, const bool *used);
+bool ozni_render_entry(ozni_project *pr, ozni_buf *b);
+bool ozni_render_entries(ozni_project *pr, ozni_buf *b);
 [[nodiscard]] bool ozni_apply_levels(ozni_project *pr);
 [[nodiscard]] bool ozni_level_names_std(ozni_project *pr);
 void ozni_defcheck(ozni_project *pr, bool std);

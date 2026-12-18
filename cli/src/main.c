@@ -1057,12 +1057,13 @@ static void build_one(const ozni_allocator *a, project *p, const entry_ref *e, F
   }
   snprintf(dir, sizeof dir, "out/%s", rel);
   make_dirs(dir);
-  char *diags = nullptr, *sched = nullptr;
-  json_run(a, p, e->name, 0, &diags);
-  json_run(a, p, e->name, OZNI_EMIT_schedule, &sched);
+  char *diags = nullptr, *sched = nullptr, spec[2048];
+  snprintf(spec, sizeof spec, "%s.%s", e->module, e->name);
+  json_run(a, p, spec, 0, &diags);
+  json_run(a, p, spec, OZNI_EMIT_schedule, &sched);
   char *ir = nullptr;
   int errors = 0;
-  int trc = text_run(a, p, OZNI_MODE_IR, e->name, &ir, &errors);
+  int trc = text_run(a, p, OZNI_MODE_IR, spec, &ir, &errors);
   bool failed = diags == nullptr || result_failed(diags);
   if (diags != nullptr) {
     write_text(dir, "diagnostics.json", diags);
@@ -1873,5 +1874,6 @@ int main(int argc, char **argv) {
     return usage();
   }
   int has_errors = 0;
-  return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, mode, nullptr, &has_errors), has_errors);
+  char *text = ozni_run_text(&a, &limits, &settings, nullptr, 0, mode, nullptr, &has_errors);
+  return emit_text(&a, text, has_errors);
 }

@@ -55,6 +55,12 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   if (set != nullptr) {
     c.set = *set;
   }
+  if (entry != nullptr) {
+    c.set.entry = entry;
+  }
+  if (mode == OZNI_MODE_DEFINITIONS) {
+    c.set.entry = nullptr;
+  }
   ozni_project pr;
   bool loaded = ozni_project_load(&c, srcs, given, &pr);
   if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && mode == OZNI_MODE_STD_CHECK) {
@@ -64,7 +70,13 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   }
   bool steps = mode == OZNI_MODE_STEPS || mode == OZNI_MODE_REQUIRES || mode == OZNI_MODE_IR ||
                mode == OZNI_MODE_SCHEDULE || mode == OZNI_MODE_RECORD;
-  if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && (mode == OZNI_MODE_CHECK || steps)) {
+  bool parsed = loaded && !c.oom && !pr.syntax_errors && !c.limit_hit;
+  bool resolved = true;
+  if (parsed && (mode == OZNI_MODE_CHECK || steps || mode == OZNI_MODE_ENTRIES || mode == OZNI_MODE_DEFINITIONS ||
+                 (mode == OZNI_MODE_ENTRY && !any_error(&c)))) {
+    resolved = ozni_project_entry(&pr, mode == OZNI_MODE_ENTRY);
+  }
+  if (parsed && resolved && (mode == OZNI_MODE_CHECK || steps)) {
     ozni_sema_out what = mode == OZNI_MODE_STEPS      ? OZNI_OUT_STEPS
                          : mode == OZNI_MODE_REQUIRES ? OZNI_OUT_REQUIRES
                          : mode == OZNI_MODE_IR       ? OZNI_OUT_IR
@@ -88,15 +100,13 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
     done = ozni_render_modules(&pr, &b);
   } else if (!c.oom && mode == OZNI_MODE_DEFINITIONS && !any_error(&c)) {
     done = ozni_render_definitions(&pr, &b);
-  } else if (!c.oom && mode == OZNI_MODE_ENTRY && !any_error(&c)) {
-    bool ok = false;
-    done = ozni_render_entry(&pr, entry, &b, &ok) && ok;
-    if (!done) {
-      ozni_buf_discard(&b);
-    }
+  } else if (!c.oom && mode == OZNI_MODE_ENTRY && parsed && resolved && !any_error(&c)) {
+    done = ozni_render_entry(&pr, &b);
+  } else if (!c.oom && mode == OZNI_MODE_ENTRIES && parsed && resolved) {
+    done = ozni_render_entries(&pr, &b);
   }
   if (done) {
-    errors = any_error(&c);
+    errors = mode != OZNI_MODE_ENTRIES && any_error(&c);
     out = ozni_buf_finish(&b);
   } else {
     if (!steps || c.oom) {
@@ -131,7 +141,7 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   c.steps_json = (emit & OZNI_EMIT_steps) != 0 ? &steps : nullptr;
   c.record_json = (emit & OZNI_EMIT_record) != 0 ? &record : nullptr;
   bool loaded = ozni_project_load(&c, srcs, n, &pr);
-  if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit) {
+  if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && ozni_project_entry(&pr, c.set.pick)) {
     loaded = ozni_sema_run(&pr, (emit & (OZNI_EMIT_schedule | OZNI_EMIT_steps)) != 0 ? OZNI_OUT_SCHEDULE : OZNI_OUT_NONE, &sched, nullptr);
   }
   if (loaded && !c.oom && !ozni_apply_levels(&pr)) {
