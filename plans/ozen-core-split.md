@@ -1603,6 +1603,8 @@ Only three kinds of line: the range start, the phase gates and the end. This pla
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0-2: `G-CS-SAME` against itself `compare: 2916 contexts, 87107 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; push `7a2344dc` (the start); ci.yml run 50324337201 and agents.yml run 50324338935 succeeded.
+- Phase gate P1-5 (after P1-1 to P1-4): `push-local: 53 goals, 53 passed, 0 failed, 11 not run` (a first run failed `G-REPO-VERSION` and the self-test of `scripts/bump-version.sh`: P1-1's `wash/food-key-long.out` wrote the versions as literals, mended by `9785e718` with the goldens' placeholders); `G-CS-SAME` `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-CS-SURFACE` `surface: 0 0 0 0 0`; `G-CS-SHAPE` `shape: 1 1 6 18 1 7 9 0 14 5`; `G-CS-EXTERN` `extern: 317 functions, 1 only in their own file`; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `9785e718`; ci.yml run 50336589288 and agents.yml run 50336589255 succeeded.
 
 ---
 
