@@ -460,6 +460,20 @@ its cases, so a new flag cannot arrive without them.
   made `SAF008`, `PKG015`, `NAM024`, `TYP043` and the `SYN`/`MAC` stops fixed, and `render` of a project with a load
   error prints it and exits 1. B2's P3-1 changed `dependency_at` (file 0's empty span is the project's), which
   `bundle` with no entry (`NAM009`) now shows. Rules of the language go to `reference/` (`G-DOCS-ONE-PLACE`).
+- **Found by P1-1 and P1-2.** The registry row is `OZEN_FLAG(LONG, SHORT, VALUE, KIND, FIELD, SLOT, REPEAT, COMMANDS,
+  HIDDEN, LINE)` (FIELD the options field a flag replaces, which `check-tables.py` pairs with the reference; SLOT the
+  `&opt.x` it fills); the commands are `OZEN_COMMAND(ID, NAME, BIT)` with five `OZEN_COMMAND_SET`s (CHECKING_DEBUG,
+  PROJECT_DEBUG, RUNS, CORE, EVERY), and the renderer's list is `OZEN_RENDERER_ARG(ID, TEXT)`. HIDDEN is in use already:
+  `USAGE_LISTED` or `USAGE_IN_COMMAND` (`--help`, `--name`, `--no-spans` and `--rules` are named in the commands'
+  lines); Phase 3 adds a third value for `--fail-alloc-at`. `scripts/check-tables.py` and `scripts/rules_docs.py`
+  read `flags.def` now (P1-3's `cli_flags.py` takes their parsers). `unread_flag` keeps the range start's rule until
+  P3-2, and `--name` outside `init` stays `cli: unknown option` until Phase 3. 63 argument forms give the same output
+  and status on both builds. The range start has 60 CLI cases (61 `.sh` files with `lib.sh`). Red-first reads a new
+  line of `tests/cli/flag-cases.tsv` as the kind `table`, run alone with `tests/cli/flag-matrix.sh OZEN TABLE` (with a
+  second argument it runs that table only and skips the loop over the commands a flag is not listed for), first at
+  the end of the range, then at the commit that adds it; blank, `#` and `n/a` lines are no test, a moved line is not
+  new, a line removed later is `gone`. So P1-3's lines that pin the range start's behaviour are green at their commit
+  and need a line of `scripts/red-first-exceptions.txt` in a later commit.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release`, on
   copies of `samples/curryRice`, `samples/T1` and of the findings' inputs in a scratch folder. Plans A, G, B1 and B2
   run between this writing and the range start; P0-1 takes these facts again and corrects what moved.
