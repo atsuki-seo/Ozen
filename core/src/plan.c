@@ -708,8 +708,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
         bool usable = true;
         for (uint32_t r = 0; pass == 0 && var != nullptr && s->config.knode != 0 && r < nreqs && usable; r++) {
           const ozni_ir_req *req = ozni_table_get(s->irb.graph.reqs, first_req + r);
-          usable =
-              str_is(S(s, req->text), LANG(hands)) || ozni_sema_req_met(s, req->file, req->type, nullptr, nullptr, 0);
+          usable = str_is(S(s, req->text), LANG(hands)) ||
+                   ozni_sema_req_met(s, req->file, req->type, nullptr, nullptr, 0, &(need_note){0});
         }
         if (!usable) {
           continue;

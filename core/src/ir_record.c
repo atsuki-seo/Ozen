@@ -229,7 +229,7 @@ static void heat_of(sema *s, ozni_index file, ozni_index holder, ozni_index type
           !ozni_key_first(s->pr, file, nd(s, file, alt)->first, a)) {
         continue;
       }
-      value v = ozni_sema_eval_in(s, file, an->first, params, pnames, np);
+      value v = ozni_sema_eval_in(s, file, an->first, params, pnames, np, nullptr);
       if (v.kind == V_QTY && v.q.known) {
         req->heated = true;
         req->temp = v.q.v.hi;
@@ -254,7 +254,7 @@ ozni_index ozni_sema_takes_in(const sema *s, ozni_index file, ozni_index holder)
 bool ozni_sema_takes_time(sema *s, ozni_index file, ozni_index expr, const value *params, const ozni_index *pnames,
                           uint32_t np, ozni_rat *lo, ozni_rat *hi) {
   s->eval.quiet++;
-  value v = ozni_sema_eval_in(s, file, expr, params, pnames, np);
+  value v = ozni_sema_eval_in(s, file, expr, params, pnames, np, nullptr);
   s->eval.quiet--;
   if (v.kind != V_QTY || !v.q.known) {
     return false;
@@ -273,11 +273,11 @@ void ozni_sema_put_time(sema *s, ozni_buf *b, ozni_rat lo, ozni_rat hi) {
   ozni_sema_put_qty(s, b, shown);
 }
 
-static void time_slot(sema *s, const ozni_buf *b, uint32_t variant, bool timed) {
+static void time_slot(sema *s, const ozni_buf *b, uint32_t variant, bool timed, const until_note *note) {
   if (s->irb.time_slots == nullptr) {
     s->irb.time_slots = ozni_table_new(s->c->arena, sizeof(ir_slot));
   }
-  ir_slot t = {NONE, variant, (uint32_t)b->len, s->time_unstated, s->until_pending, timed};
+  ir_slot t = {NONE, variant, (uint32_t)b->len, note->time_unstated, note->pending, timed};
   if (s->irb.time_slots == nullptr || !ozni_table_push(s->irb.time_slots, &t, nullptr)) {
     s->c->oom = true;
   }
@@ -285,7 +285,7 @@ static void time_slot(sema *s, const ozni_buf *b, uint32_t variant, bool timed) 
 
 void ozni_sema_ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder, ozni_index ofile, ozni_index outer,
                            const value *params, const ozni_index *pnames, uint32_t np, uint32_t variant, ozni_rat *lo,
-                           ozni_rat *hi, bool *unattended, uint32_t *nreqs, bool *provisional) {
+                           ozni_rat *hi, bool *unattended, uint32_t *nreqs, bool *provisional, const until_note *note) {
   bool first = true, timed = false;
   *lo = *hi = ozni_rat_int(0);
   for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
@@ -329,12 +329,12 @@ void ozni_sema_ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index hol
       *provisional = true;
     }
   }
-  if (s->attend) {
+  if (note->attend) {
     *unattended = false;
   }
   ozni_buf_puts(b, first ? "" : "; ");
-  if (s->time_unstated || (s->until_pending && !timed)) {
-    time_slot(s, b, variant, timed);
+  if (note->time_unstated || (note->pending && !timed)) {
+    time_slot(s, b, variant, timed, note);
   } else {
     ozni_sema_put_time(s, b, *lo, *hi);
   }
@@ -391,12 +391,12 @@ ozni_index ozni_sema_ir_simple(sema *s, const char *label, food *const *ins, uin
 
 ozni_index ozni_sema_ir_record_call(sema *s, const ozni_node *act, ozni_index afile, ozni_index anode,
                                     const value *params, const ozni_index *pnames, uint32_t np, const food *out,
-                                    food *const *outs, uint32_t nouts) {
+                                    food *const *outs, uint32_t nouts, const until_note *note) {
   act_ref vars[32];
   uint32_t nv = ozni_sema_variant_list(s, afile, anode, vars, 32);
   ozni_ir_node node = {.kind = nv > 0 ? OZNI_IR_CHOOSE : OZNI_IR_OP,
                        .label = act->text,
-                       .time_unknown = s->time_unstated,
+                       .time_unknown = note->time_unstated,
                        .first_input = ozni_table_count(s->irb.graph.inputs),
                        .first_req = ozni_table_count(s->irb.graph.reqs),
                        .first_variant = ozni_table_count(s->irb.graph.variants),
@@ -419,8 +419,8 @@ ozni_index ozni_sema_ir_record_call(sema *s, const ozni_node *act, ozni_index af
       ozni_sema_put_value(s, &b, &params[k]);
     }
   }
-  if (s->until_text != 0) {
-    ozni_str ut = S(s, s->until_text);
+  if (note->text != 0) {
+    ozni_str ut = S(s, note->text);
     ozni_buf_puts(&b, " until=");
     ozni_buf_put(&b, ut.p, ut.len);
   }
@@ -449,7 +449,7 @@ ozni_index ozni_sema_ir_record_call(sema *s, const ozni_node *act, ozni_index af
   if (nv == 0) {
     ozni_buf_puts(&b, " [");
     ozni_sema_ir_put_uses(s, &b, afile, anode, 0, 0, params, pnames, np, NONE, &node.time_lo, &node.time_hi,
-                          &node.unattended, &node.nreqs, &node.provisional);
+                          &node.unattended, &node.nreqs, &node.provisional, note);
     ozni_buf_puts(&b, "]");
   } else {
     ozni_buf_puts(&b, " { ");
@@ -462,7 +462,7 @@ ozni_index ozni_sema_ir_record_call(sema *s, const ozni_node *act, ozni_index af
       ozni_buf_puts(&b, " [");
       ozni_sema_ir_put_uses(s, &b, vars[k].file, vars[k].node, afile, anode, params, pnames, np,
                             ozni_table_count(s->irb.graph.variants), &v.time_lo, &v.time_hi, &v.unattended, &v.nreqs,
-                            &v.provisional);
+                            &v.provisional, note);
       ozni_buf_puts(&b, "]");
       if (!ozni_table_push(s->irb.graph.variants, &v, nullptr)) {
         s->c->oom = true;
@@ -475,7 +475,7 @@ ozni_index ozni_sema_ir_record_call(sema *s, const ozni_node *act, ozni_index af
   if (s->irb.until_marks == nullptr) {
     s->irb.until_marks = ozni_table_new(s->c->arena, sizeof(until_mark));
   }
-  until_mark um = {at, s->until_axis, s->until_text != 0 ? s->until_value : 0, s->until_food};
+  until_mark um = {at, note->axis, note->text != 0 ? note->value : 0, note->food};
   if (s->irb.until_marks == nullptr || !ozni_table_push(s->irb.until_marks, &um, nullptr)) {
     s->c->oom = true;
   }
@@ -574,7 +574,8 @@ static uint8_t arg_origin(bool set, const value *v, bool has_default, bool until
 
 void ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_index afile, const value *params,
                           const ozni_index *pnames, const ozni_index *pnodes, const bool *set, uint32_t np,
-                          uint32_t dur, const ozni_node *until, ozni_index irn, bool composite, bool variants) {
+                          uint32_t dur, const ozni_node *until, ozni_index irn, bool composite, bool variants,
+                          const until_note *note) {
   if (s->recs.rslots == nullptr || !s->eval.entry_is_recipe || s->eval.make_depth > 0 || s->eval.cframe != nullptr) {
     return;
   }
@@ -607,8 +608,8 @@ void ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_i
   uint8_t d = RO_DEFINITION;
   if (!composite && !variants && has_time) {
     d = time_origin;
-    if (time_origin == RO_UNSTATED && s->until_pending && s->recs.rslots != nullptr) {
-      ((ozni_est_request *)ozni_table_at(s->asks.est_requests, s->until_request - 1))->rslot =
+    if (time_origin == RO_UNSTATED && note->pending && s->recs.rslots != nullptr) {
+      ((ozni_est_request *)ozni_table_at(s->asks.est_requests, note->request - 1))->rslot =
           ozni_table_count(s->recs.rslots);
     }
   }

@@ -372,7 +372,7 @@ static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_inde
   ozni_buf_puts(&b, " [");
   if (ozni_sema_find_def(s, named(s, LANG(plate)), &pf, &pd) && nd(s, pf, pd)->kind == OZNI_N_Action) {
     ozni_sema_ir_put_uses(s, &b, pf, pd, 0, 0, nullptr, nullptr, 0, NONE, &node.time_lo, &node.time_hi,
-                          &node.unattended, &node.nreqs, &node.provisional);
+                          &node.unattended, &node.nreqs, &node.provisional, &(until_note){0});
   }
   ozni_buf_puts(&b, "]");
   node.text = ozni_sema_ir_text(s, &b);
@@ -433,7 +433,7 @@ static ozni_qty plate_share(sema *s, const ozni_node *pn) {
   return s->eval.servings;
 }
 
-void ozni_sema_eval_serve(sema *s, const ozni_node *serve) {
+void ozni_sema_eval_serve(sema *s, const ozni_node *serve, vessel_hint *vh, need_note *needs) {
   ozni_index hold = named(s, LANG(HoldsLiquid));
   if (s->plates.vessel_used != nullptr) {
     ozni_table_truncate(s->plates.vessel_used, 0);
@@ -481,7 +481,7 @@ void ozni_sema_eval_serve(sema *s, const ozni_node *serve) {
       if (item->kind == OZNI_N_On || item->kind == OZNI_N_Annotation) {
         continue;
       }
-      value v = ozni_sema_eval(s, c);
+      value v = ozni_sema_eval(s, c, vh, needs);
       ozni_buf_puts(&line, first_item ? " { " : ", ");
       first_item = false;
       if (v.kind == V_FOOD || v.kind == V_TUPLE || v.kind == V_CHOICE) {

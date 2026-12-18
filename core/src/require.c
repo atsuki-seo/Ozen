@@ -3,7 +3,7 @@
 #include "sema_int.h"
 
 value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *params, const ozni_index *pnames,
-                        uint32_t np) {
+                        uint32_t np, need_note *needs) {
   ozni_index saved_file = s->eval.file, saved_mod = s->eval.mod;
   ozni_table *saved_scope = s->eval.scope;
   s->eval.scope = ozni_table_new(s->c->arena, sizeof(binding));
@@ -22,7 +22,7 @@ value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *
   s->eval.file = file;
   s->eval.mod = ozni_sema_mod_at_node(s, file, node);
   s->eval.in_decl = true;
-  value v = ozni_sema_eval(s, node);
+  value v = ozni_sema_eval(s, node, &(vessel_hint){0}, needs);
   s->eval.in_decl = saved_decl;
   s->eval.file = saved_file;
   s->eval.mod = saved_mod;
@@ -31,10 +31,10 @@ value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *
 }
 
 bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
-                       uint32_t np) {
+                       uint32_t np, need_note *needs) {
   const ozni_node *req = nd(s, rfile, rnode);
   bool unsure = false;
-  s->req_missing = nullptr;
+  needs->req_missing = nullptr;
   if (str_is(S(s, req->text), LANG(hands)) ||
       !ozni_uses_sound(s->pr, ozni_sema_mod_at_node(s, rfile, rnode), rfile, rnode)) {
     return true;
@@ -64,14 +64,14 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
         }
         ozni_copy(buf, field.p, field.len);
         buf[field.len] = '\0';
-        bool bound = s->volume_bound;
-        const food *before = s->volume_missing;
-        s->volume_bound = true;
-        s->volume_missing = nullptr;
-        value need = ozni_sema_eval_in(s, rfile, an->first, params, pnames, np);
-        const food *missing = s->volume_missing;
-        s->volume_bound = bound;
-        s->volume_missing = before;
+        bool bound = needs->volume_bound;
+        const food *before = needs->volume_missing;
+        needs->volume_bound = true;
+        needs->volume_missing = nullptr;
+        value need = ozni_sema_eval_in(s, rfile, an->first, params, pnames, np, needs);
+        const food *missing = needs->volume_missing;
+        needs->volume_bound = bound;
+        needs->volume_missing = before;
         if (!ozni_sema_entry_field(s, e, buf, &have) || need.kind != V_QTY || !need.q.known ||
             !dims_equal(have.d, need.q.d)) {
           continue;
@@ -85,14 +85,14 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
                      (str_is(op, "<=") && ozni_rat_cmp(have.v.hi, need.q.v.lo) > 0);
         if (missing != nullptr && (str_is(op, ">=") ? !fails : fails)) {
           sure = false;
-          s->req_missing = s->req_missing != nullptr ? s->req_missing : missing;
+          needs->req_missing = needs->req_missing != nullptr ? needs->req_missing : missing;
         } else if (fails) {
           ok = false;
         }
       }
     }
     if (ok && sure) {
-      s->req_missing = nullptr;
+      needs->req_missing = nullptr;
       return true;
     }
     unsure = unsure || ok;
@@ -101,13 +101,13 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
 }
 
 static bool variant_met(sema *s, ozni_index vfile, ozni_index vnode, const value *params, const ozni_index *pnames,
-                        uint32_t np) {
+                        uint32_t np, need_note *needs) {
   for (ozni_index u = nd(s, vfile, vnode)->first; u != 0; u = nd(s, vfile, u)->next) {
     if (nd(s, vfile, u)->kind != OZNI_N_Uses || !ozni_key_first(s->pr, vfile, nd(s, vfile, vnode)->first, u)) {
       continue;
     }
     for (ozni_index r = nd(s, vfile, u)->first; r != 0; r = nd(s, vfile, r)->next) {
-      if (nd(s, vfile, r)->kind == OZNI_N_TypeRef && !ozni_sema_req_met(s, vfile, r, params, pnames, np)) {
+      if (nd(s, vfile, r)->kind == OZNI_N_TypeRef && !ozni_sema_req_met(s, vfile, r, params, pnames, np, needs)) {
         return false;
       }
     }
@@ -341,6 +341,7 @@ void ozni_sema_note_requirements(sema *s, ozni_index file, const ozni_node *call
                                  const value *params, const ozni_index *pnames, uint32_t np) {
   act_ref vars[32];
   uint32_t nv = ozni_sema_variant_list(s, afile, anode, vars, 32);
+  need_note needs = {0};
   if (nv == 0) {
     for (ozni_index c = nd(s, afile, anode)->first; c != 0; c = nd(s, afile, c)->next) {
       if (nd(s, afile, c)->kind != OZNI_N_Uses || !ozni_key_first(s->pr, afile, nd(s, afile, anode)->first, c)) {
@@ -351,9 +352,9 @@ void ozni_sema_note_requirements(sema *s, ozni_index file, const ozni_node *call
         if (nd(s, afile, r)->kind != OZNI_N_TypeRef) {
           continue;
         }
-        bool met = ozni_sema_req_met(s, afile, r, params, pnames, np);
-        const food *missing = s->req_missing;
-        s->req_missing = nullptr;
+        bool met = ozni_sema_req_met(s, afile, r, params, pnames, np, &needs);
+        const food *missing = needs.req_missing;
+        needs.req_missing = nullptr;
         ozni_str arg = src_text(s, afile, nd(s, afile, r));
         if (met && missing != nullptr) {
           ozni_sema_volume_unknown(s, call, missing, nd(s, afile, r)->text);
@@ -371,7 +372,7 @@ void ozni_sema_note_requirements(sema *s, ozni_index file, const ozni_node *call
   }
   uint32_t usable = 0;
   for (uint32_t k = 0; k < nv; k++) {
-    if (s->config.knode == 0 || variant_met(s, vars[k].file, vars[k].node, params, pnames, np)) {
+    if (s->config.knode == 0 || variant_met(s, vars[k].file, vars[k].node, params, pnames, np, &needs)) {
       usable |= 1u << k;
     }
   }
@@ -518,7 +519,8 @@ value ozni_sema_butcher(sema *s, const ozni_node *act, ozni_index afile, ozni_in
       s->c->oom = true;
     }
   }
-  ozni_index irn = ozni_sema_ir_record_call(s, act, afile, anode, params, pnames, np, nullptr, outs, n);
+  ozni_index irn =
+      ozni_sema_ir_record_call(s, act, afile, anode, params, pnames, np, nullptr, outs, n, &(until_note){0});
   for (uint32_t k = 0; k < n; k++) {
     outs[k]->irn = irn;
     outs[k]->irpart = k + 1;

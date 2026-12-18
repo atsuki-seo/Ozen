@@ -398,7 +398,7 @@ static value slot_quantity(sema *s, ozni_index file, ozni_index vnode) {
     vnode = nd(s, df, dn)->first;
   }
   s->eval.quiet++;
-  value v = ozni_sema_eval_in(s, file, vnode, nullptr, nullptr, 0);
+  value v = ozni_sema_eval_in(s, file, vnode, nullptr, nullptr, 0, nullptr);
   s->eval.quiet--;
   return v;
 }
@@ -743,7 +743,7 @@ static const value_args *effect_args(sema *s, const axis_state *st, ozni_index a
       }
     } else {
       s->eval.quiet++;
-      one.v = ozni_sema_eval_in(s, afile, w.value, params, pnames, np);
+      one.v = ozni_sema_eval_in(s, afile, w.value, params, pnames, np, nullptr);
       s->eval.quiet--;
       one.given = true;
     }
@@ -1241,7 +1241,7 @@ static ozni_est_part *est_parts(sema *s, const food *in, uint32_t n) {
 }
 
 void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, const ozni_node *act, ozni_index afile,
-                           ozni_index anode, const food *in, food *out, bool has_time, bool timed) {
+                           ozni_index anode, const food *in, food *out, bool has_time, bool timed, until_note *note) {
   const ozni_node *v = until->first != 0 ? nd(s, file, until->first) : nullptr;
   ozni_str text = v != nullptr ? src_text(s, file, v) : (ozni_str){"", 0};
   ozni_str args[2] = {S(s, act->text), text};
@@ -1253,16 +1253,16 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
     want = nd(s, file, nd(s, file, v->first)->next)->text;
   }
   if (v != nullptr && (v->kind == OZNI_N_Vague || v->kind == OZNI_N_Unstated)) {
-    s->attend = true;
-    s->until_unknown = v->kind == OZNI_N_Vague && !timed;
+    note->attend = true;
+    note->unknown = v->kind == OZNI_N_Vague && !timed;
     return;
   }
   if (axis == 0 && v != nullptr && v->kind == OZNI_N_Name && is_cue(s, v->text)) {
-    s->attend = true;
-    s->until_axis = 0;
-    s->until_value = v->text;
-    s->until_text = v->text;
-    s->until_unknown = !timed;
+    note->attend = true;
+    note->axis = 0;
+    note->value = v->text;
+    note->text = v->text;
+    note->unknown = !timed;
     return;
   }
   bool paired = in != nullptr && out != nullptr && leaves(in) == leaves(out) && composite(in) == composite(out);
@@ -1294,11 +1294,11 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
       target = target == 0 && below ? ci->type : target;
     }
   }
-  s->attend = true;
-  s->until_axis = axis;
-  s->until_value = want;
-  s->until_text = ozni_sema_intern(s, text.p, text.len);
-  s->until_food = target;
+  note->attend = true;
+  note->axis = axis;
+  note->value = want;
+  note->text = ozni_sema_intern(s, text.p, text.len);
+  note->food = target;
   if (!has_time) {
     return;
   }
@@ -1323,9 +1323,9 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
   r->n = n;
   r->timed = timed;
   r->record = ozni_sema_record_on(s, mod_at(s, s->eval.mod));
-  s->until_request = ozni_table_count(s->asks.est_requests);
-  s->until_pending = !timed;
-  s->until_unknown = s->until_unknown || !timed;
+  note->request = ozni_table_count(s->asks.est_requests);
+  note->pending = !timed;
+  note->unknown = note->unknown || !timed;
 }
 
 void ozni_sema_written_time(sema *s, ozni_index file, const ozni_node *call, const ozni_node *act, const food *in,
@@ -2007,7 +2007,7 @@ static void check_arg_value(sema *s, ozni_index file, ozni_index anode, ozni_ind
     return;
   }
   value v = vn->kind == OZNI_N_Name ? slot_quantity(s, file, w->value)
-                                     : ozni_sema_eval_in(s, file, w->value, nullptr, nullptr, 0);
+                                    : ozni_sema_eval_in(s, file, w->value, nullptr, nullptr, 0, nullptr);
   if (v.kind == V_QTY) {
     ozni_sema_check_dim(s, v.q, xfile, ptype, file, w->value);
   } else if (vn->kind == OZNI_N_Name) {
