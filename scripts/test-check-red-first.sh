@@ -213,6 +213,15 @@ write_list "$r" "$old $why"
 expect stale-red-first-exceptions-newest-tag "$r" "red-first-exceptions: 1 files, 1 lines, 0 refused, 1 stale" 1 \
   "stale: $list:2: $old is an ancestor of v0.10.0" --lint
 
+# S21: a tag at HEAD itself (the release commit, while its CI runs) makes no line stale.
+r=$(new_repo)
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
+old=$(sha_of "$r" HEAD)
+commit_file "$r" lib/impl.txt ok
+git -C "$r" tag v0.1.0
+write_list "$r" "$old $why"
+expect stale-red-first-exceptions-tag-at-head "$r" "red-first-exceptions: 1 files, 1 lines, 0 refused, 0 stale" 0 - --lint
+
 # S85: a line whose commit adds no expectation is stale.
 r=$(new_repo)
 commit_file "$r" lib/impl.txt ok
