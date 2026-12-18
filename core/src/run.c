@@ -48,21 +48,7 @@ static void settle_estimates(sema *s) {
 static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   const ozni_module *m = mod_at(s, mi);
   const ozni_node *n = nd(s, m->file, d->node);
-  s->mod = mi;
-  s->file = m->file;
-  s->step_no = 0;
-  s->is_entry = ozni_project_is_entry(s->pr, mi, d->node);
-  s->entry_run = s->is_entry;
-  if (s->decl_ings != nullptr) {
-    ozni_table_truncate(s->decl_ings, 0);
-  }
-  s->entry_file = m->file;
-  s->entry_node = d->node;
-  s->small_seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
-  s->picks = ozni_table_new(s->c->arena, sizeof(pick_range));
-  s->scope = ozni_table_new(s->c->arena, sizeof(binding));
-  if (s->scope == nullptr) {
-    s->c->oom = true;
+  if (!ozni_sema_begin_entry(s, mi, d)) {
     return;
   }
   if ((s->outputs->steps || s->outputs->requires) && s->outputs->out != nullptr) {
@@ -71,37 +57,6 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
     ozni_buf_put(s->outputs->out, name.p, name.len);
     ozni_buf_puts(s->outputs->out, "\n");
   }
-  s->portions = ozni_table_new(s->c->arena, sizeof(food *));
-  s->values = ozni_table_new(s->c->arena, sizeof(tracked));
-  s->untracked = 0;
-  s->reqs = ozni_table_new(s->c->arena, sizeof(ozni_index));
-  s->variant_acts = ozni_table_new(s->c->arena, sizeof(act_ref));
-  s->wave_names = ozni_table_new(s->c->arena, sizeof(ozni_index));
-  s->wave_no = 0;
-  s->choice_no = 0;
-  s->ir_count = 0;
-  s->ir_base = ozni_table_count(s->ir.nodes);
-  s->entry_is_recipe = n->kind == OZNI_N_Recipe;
-  if (s->stmt_counts != nullptr) {
-    ozni_table_truncate(s->stmt_counts, 0);
-  }
-  if (s->rslots != nullptr) {
-    ozni_table_truncate(s->rslots, 0);
-    ozni_sema_rslot_add(s, (rslot){RS_SERVINGS, ozni_sema_servings_origin(s, m->file, n), 0, 0, 0, m->file, d->node});
-  }
-  if (s->wave_names == nullptr) {
-    s->c->oom = true;
-    return;
-  }
-  s->last = unknown();
-  s->last_node = 0;
-  s->broken = false;
-  if (s->portions == nullptr || s->reqs == nullptr || s->variant_acts == nullptr) {
-    s->c->oom = true;
-    return;
-  }
-  s->servings = (ozni_qty){0};
-  s->servings_bad = s->options_servings_bad;
   for (ozni_index c = n->first; c != 0; c = nd(s, m->file, c)->next) {
     const ozni_node *cn = nd(s, m->file, c);
     if (cn->kind == OZNI_N_Param) {
@@ -170,44 +125,21 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   } else if (s->outputs->steps && s->outputs->out != nullptr && s->narration.len > 0) {
     ozni_buf_put(s->outputs->out, s->narration.p, s->narration.len);
   }
-  ozni_buf_discard(&s->narration);
-  s->narration = (ozni_buf){.a = s->c->allocator};
-  s->is_entry = false;
-  s->entry_run = false;
-}
-
-static bool ir_tables(sema *s) {
-  ozni_arena *a = s->c->arena;
-  s->ir = (ozni_ir){ozni_table_new(a, sizeof(ozni_ir_node)), ozni_table_new(a, sizeof(ozni_ir_input)),
-                    ozni_table_new(a, sizeof(ozni_ir_req)), ozni_table_new(a, sizeof(ozni_ir_variant))};
-  s->ir_meta = ozni_table_new(a, sizeof(ir_meta));
-  s->ir_args = ozni_table_new(a, sizeof(ir_arg));
-  s->choices = ozni_table_new(a, sizeof(choice));
-  s->ir_groups = ozni_table_new(a, sizeof(ir_group));
-  s->decl_ings = ozni_table_new(a, sizeof(decl_ing));
-  s->choice_opts = ozni_table_new(a, sizeof(choice_opt));
-  s->wmarks = ozni_table_new(a, sizeof(wmark));
-  s->wnodes = ozni_table_new(a, sizeof(wnode));
-  s->narration = (ozni_buf){.a = s->c->allocator};
-  return s->ir.nodes != nullptr && s->ir.inputs != nullptr && s->ir.reqs != nullptr && s->ir.variants != nullptr &&
-         s->ir_meta != nullptr && s->ir_args != nullptr && s->choices != nullptr && s->ir_groups != nullptr &&
-         s->decl_ings != nullptr && s->choice_opts != nullptr && s->wmarks != nullptr && s->wnodes != nullptr;
+  ozni_sema_end_entry(s);
 }
 
 bool ozni_sema_std(ozni_project *pr) {
   struct sema_estimates settled = {0};
   struct sema_sched sched = {0};
   struct sema_outputs outputs = {0};
-  sema s = {.pr = pr, .c = pr->c, .settled = &settled, .sched = &sched, .outputs = &outputs};
-  s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
-  s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
-  if (s.dims == nullptr || s.units == nullptr || !ir_tables(&s)) {
+  sema s;
+  if (!ozni_sema_init(&s, pr, true, &settled, &sched, &outputs)) {
     return false;
   }
   ozni_sema_build_units(&s);
   ozni_decl_check(&s, true);
   ozni_estimate_check_sizes(&s, pr, true);
-  ozni_buf_discard(&s.narration);
+  ozni_sema_end_entry(&s);
   return !pr->c->oom;
 }
 
@@ -221,18 +153,8 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
                                  .schedule = what == OZNI_OUT_SCHEDULE,
                                  .record_print = what == OZNI_OUT_RECORD,
                                  .ir_keep = ir};
-  sema s = {.pr = pr, .c = pr->c, .settled = &settled, .sched = &sched, .outputs = &outputs};
-  s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
-  s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
-  if (s.dims == nullptr || s.units == nullptr) {
-    return false;
-  }
-  s.rslots = ozni_table_new(pr->c->arena, sizeof(rslot));
-  s.stmt_counts = ozni_table_new(pr->c->arena, sizeof(stmt_count));
-  if (s.rslots == nullptr || s.stmt_counts == nullptr) {
-    return false;
-  }
-  if (!ir_tables(&s)) {
+  sema s;
+  if (!ozni_sema_init(&s, pr, false, &settled, &sched, &outputs)) {
     return false;
   }
   ozni_sema_build_units(&s);
@@ -245,16 +167,6 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
     ozni_estimate_check_sizes(&s, pr, false);
   }
   if (!ozni_safety_marks(pr)) {
-    return false;
-  }
-  s.plate_infos = ozni_table_new(pr->c->arena, sizeof(plate_info));
-  s.use_limits = ozni_table_new(pr->c->arena, sizeof(use_limit));
-  s.assemble_infos = ozni_table_new(pr->c->arena, sizeof(plate_info));
-  s.plate_units = ozni_table_new(pr->c->arena, sizeof(plate_unit));
-  s.wave_infos = ozni_table_new(pr->c->arena, sizeof(wave_info));
-  s.vessel_used = ozni_table_new(pr->c->arena, sizeof(uint32_t));
-  if (s.plate_infos == nullptr || s.use_limits == nullptr || s.plate_units == nullptr || s.wave_infos == nullptr || s.vessel_used == nullptr ||
-      s.assemble_infos == nullptr) {
     return false;
   }
   ozni_table *reached = pr->c->set.entry != nullptr ? ozni_sema_entry_reached(&s) : nullptr;
@@ -277,7 +189,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   if (outputs.ir_keep != nullptr) {
     *outputs.ir_keep = s.ir;
   }
-  ozni_buf_discard(&s.narration);
+  ozni_sema_end_entry(&s);
   pr->c->level = s.level;
   ozni_sema_report_once(pr->c);
   return !pr->c->oom;

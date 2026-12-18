@@ -856,6 +856,10 @@ void ozni_decl_check(sema *s, bool std);
 bool ozni_sema_entry_listed(ozni_table *refs, ozni_index file, ozni_index node);
 ozni_table *ozni_sema_entry_reached(sema *s);
 void ozni_sema_report_once(ozni_ctx *c);
+bool ozni_sema_init(sema *s, ozni_project *pr, bool std, struct sema_estimates *settled, struct sema_sched *sched,
+                    struct sema_outputs *outputs);
+bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d);
+void ozni_sema_end_entry(sema *s);
 
 /* state.c */
 void ozni_sema_check_axes(sema *s);

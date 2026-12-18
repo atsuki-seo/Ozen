@@ -152,3 +152,117 @@ void ozni_sema_report_once(ozni_ctx *c) {
   }
   ozni_table_truncate(c->diags, kept);
 }
+
+static bool ir_tables(sema *s) {
+  ozni_arena *a = s->c->arena;
+  s->ir = (ozni_ir){ozni_table_new(a, sizeof(ozni_ir_node)), ozni_table_new(a, sizeof(ozni_ir_input)),
+                    ozni_table_new(a, sizeof(ozni_ir_req)), ozni_table_new(a, sizeof(ozni_ir_variant))};
+  s->ir_meta = ozni_table_new(a, sizeof(ir_meta));
+  s->ir_args = ozni_table_new(a, sizeof(ir_arg));
+  s->choices = ozni_table_new(a, sizeof(choice));
+  s->ir_groups = ozni_table_new(a, sizeof(ir_group));
+  s->decl_ings = ozni_table_new(a, sizeof(decl_ing));
+  s->choice_opts = ozni_table_new(a, sizeof(choice_opt));
+  s->wmarks = ozni_table_new(a, sizeof(wmark));
+  s->wnodes = ozni_table_new(a, sizeof(wnode));
+  s->narration = (ozni_buf){.a = s->c->allocator};
+  return s->ir.nodes != nullptr && s->ir.inputs != nullptr && s->ir.reqs != nullptr && s->ir.variants != nullptr &&
+         s->ir_meta != nullptr && s->ir_args != nullptr && s->choices != nullptr && s->ir_groups != nullptr &&
+         s->decl_ings != nullptr && s->choice_opts != nullptr && s->wmarks != nullptr && s->wnodes != nullptr;
+}
+
+bool ozni_sema_init(sema *s, ozni_project *pr, bool std, struct sema_estimates *settled, struct sema_sched *sched,
+                    struct sema_outputs *outputs) {
+  ozni_arena *a = pr->c->arena;
+  *s = (sema){.pr = pr, .c = pr->c, .settled = settled, .sched = sched, .outputs = outputs};
+  s->dims = ozni_table_new(a, sizeof(ozni_index));
+  s->units = ozni_table_new(a, sizeof(unit_info));
+  if (s->dims == nullptr || s->units == nullptr) {
+    return false;
+  }
+  if (!std) {
+    s->rslots = ozni_table_new(a, sizeof(rslot));
+    s->stmt_counts = ozni_table_new(a, sizeof(stmt_count));
+    if (s->rslots == nullptr || s->stmt_counts == nullptr) {
+      return false;
+    }
+  }
+  return ir_tables(s);
+}
+
+static bool plate_tables(sema *s) {
+  ozni_arena *a = s->c->arena;
+  s->plate_infos = ozni_table_new(a, sizeof(plate_info));
+  s->use_limits = ozni_table_new(a, sizeof(use_limit));
+  s->assemble_infos = ozni_table_new(a, sizeof(plate_info));
+  s->plate_units = ozni_table_new(a, sizeof(plate_unit));
+  s->wave_infos = ozni_table_new(a, sizeof(wave_info));
+  s->vessel_used = ozni_table_new(a, sizeof(uint32_t));
+  return s->plate_infos != nullptr && s->use_limits != nullptr && s->plate_units != nullptr &&
+         s->wave_infos != nullptr && s->vessel_used != nullptr && s->assemble_infos != nullptr;
+}
+
+bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
+  const ozni_module *m = mod_at(s, mi);
+  const ozni_node *n = nd(s, m->file, d->node);
+  if (s->plate_infos == nullptr && !plate_tables(s)) {
+    s->c->oom = true;
+    return false;
+  }
+  s->mod = mi;
+  s->file = m->file;
+  s->step_no = 0;
+  s->is_entry = ozni_project_is_entry(s->pr, mi, d->node);
+  s->entry_run = s->is_entry;
+  if (s->decl_ings != nullptr) {
+    ozni_table_truncate(s->decl_ings, 0);
+  }
+  s->entry_file = m->file;
+  s->entry_node = d->node;
+  s->small_seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  s->picks = ozni_table_new(s->c->arena, sizeof(pick_range));
+  s->scope = ozni_table_new(s->c->arena, sizeof(binding));
+  if (s->scope == nullptr) {
+    s->c->oom = true;
+    return false;
+  }
+  s->portions = ozni_table_new(s->c->arena, sizeof(food *));
+  s->values = ozni_table_new(s->c->arena, sizeof(tracked));
+  s->untracked = 0;
+  s->reqs = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  s->variant_acts = ozni_table_new(s->c->arena, sizeof(act_ref));
+  s->wave_names = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  s->wave_no = 0;
+  s->choice_no = 0;
+  s->ir_count = 0;
+  s->ir_base = ozni_table_count(s->ir.nodes);
+  s->entry_is_recipe = n->kind == OZNI_N_Recipe;
+  if (s->stmt_counts != nullptr) {
+    ozni_table_truncate(s->stmt_counts, 0);
+  }
+  if (s->rslots != nullptr) {
+    ozni_table_truncate(s->rslots, 0);
+    ozni_sema_rslot_add(s, (rslot){RS_SERVINGS, ozni_sema_servings_origin(s, m->file, n), 0, 0, 0, m->file, d->node});
+  }
+  if (s->wave_names == nullptr) {
+    s->c->oom = true;
+    return false;
+  }
+  s->last = unknown();
+  s->last_node = 0;
+  s->broken = false;
+  if (s->portions == nullptr || s->reqs == nullptr || s->variant_acts == nullptr) {
+    s->c->oom = true;
+    return false;
+  }
+  s->servings = (ozni_qty){0};
+  s->servings_bad = s->options_servings_bad;
+  return true;
+}
+
+void ozni_sema_end_entry(sema *s) {
+  ozni_buf_discard(&s->narration);
+  s->narration = (ozni_buf){.a = s->c->allocator};
+  s->is_entry = false;
+  s->entry_run = false;
+}

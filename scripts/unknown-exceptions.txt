@@ -1,6 +1,6 @@
 # FILE<TAB>TEXT<TAB>REASON: a place outside ozni_sema_unknown that marks a quantity unknown (G-CORE-UNKNOWNS). TEXT is
 # the whole line without its surrounding blanks; REASON says why nothing written is lost there.
-core/src/run.c	s->servings = (ozni_qty){0};	the servings of each entry start unknown until its parameters are read
+core/src/entry.c	s->servings = (ozni_qty){0};	the servings of each entry start unknown until its parameters are read
 core/src/units.c	*out = (ozni_qty){0};	an out-parameter starts unknown and is filled when its value is read; qty_of reports each failure through ozni_sema_unknown, and the other callers report a value that does not evaluate
 core/src/food.c	*out = (ozni_qty){0};	an out-parameter starts unknown and is filled when its value is read; qty_of reports each failure through ozni_sema_unknown, and the other callers report a value that does not evaluate
 core/src/require.c	o->amount.known = false;	a part with no yield in the data: the amount of the part is not a written value
