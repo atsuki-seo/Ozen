@@ -5,6 +5,11 @@
 #include "schedule.h"
 #include "sema_int.h"
 
+struct sema_sched {
+  uint32_t time_done;
+  ozni_rat unknown_time;
+};
+
 typedef struct sched_hold {
   ozni_rat start;
   ozni_rat end;

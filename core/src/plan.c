@@ -714,8 +714,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
           continue;
         }
         any_usable = true;
-        ozni_sched_alt alt = {.lo = node->time_unknown ? s->unknown_time : var != nullptr ? var->time_lo : node->time_lo,
-                              .hi = node->time_unknown ? s->unknown_time : var != nullptr ? var->time_hi : node->time_hi,
+        ozni_sched_alt alt = {.lo = node->time_unknown ? s->sched->unknown_time : var != nullptr ? var->time_lo : node->time_lo,
+                              .hi = node->time_unknown ? s->sched->unknown_time : var != nullptr ? var->time_hi : node->time_hi,
                               .first_group = ozni_table_count(groups)};
         bool unattended = var != nullptr ? var->unattended : node->unattended;
         alt.hands = !unattended && until_marked(s, s->ir_base + k + 1);
@@ -1225,8 +1225,8 @@ void ozni_sema_unknown_times(sema *s) {
   if (s->unstated_times != nullptr) {
     ozni_table_truncate(s->unstated_times, 0);
   }
-  for (; s->est_requests != nullptr && s->time_done < s->settled->est_done; s->time_done++) {
-    const ozni_est_request *r = ozni_table_get(s->est_requests, s->time_done);
+  for (; s->est_requests != nullptr && s->sched->time_done < s->settled->est_done; s->sched->time_done++) {
+    const ozni_est_request *r = ozni_table_get(s->est_requests, s->sched->time_done);
     if (r->kind != OZNI_EST_UNTIL || r->timed || r->estimated || !r->unstated) {
       continue;
     }
@@ -1271,7 +1271,7 @@ static bool schedule_unknown(sema *s, sched_out *o) {
   ozni_rat far_at = ozni_rat_int(10000000);
   for (uint32_t round = 0;; round++) {
     sched_out far;
-    s->unknown_time = far_at;
+    s->sched->unknown_time = far_at;
     schedule_steps(s, &far);
     ozni_index nfar = ozni_table_count(s->c->diags) - from;
     ozni_diag *seen = nfar > 0 ? ozni_arena_alloc(s->c->arena, nfar * sizeof *seen) : nullptr;
@@ -1283,7 +1283,7 @@ static bool schedule_unknown(sema *s, sched_out *o) {
       seen[k] = *(const ozni_diag *)ozni_table_get(s->c->diags, from + k);
     }
     ozni_table_truncate(s->c->diags, from);
-    s->unknown_time = ozni_rat_int(0);
+    s->sched->unknown_time = ozni_rat_int(0);
     bool made = schedule_steps(s, o);
     ozni_rat twice, next;
     if (made && round == 0 && ozni_rat_add(o->end, o->end, &twice) == OZNI_OK &&

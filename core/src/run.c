@@ -185,7 +185,8 @@ static bool ir_tables(sema *s) {
 
 bool ozni_sema_std(ozni_project *pr) {
   struct sema_estimates settled = {0};
-  sema s = {.pr = pr, .c = pr->c, .settled = &settled};
+  struct sema_sched sched = {0};
+  sema s = {.pr = pr, .c = pr->c, .settled = &settled, .sched = &sched};
   s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
   s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
   if (s.dims == nullptr || s.units == nullptr || !ir_tables(&s)) {
@@ -200,9 +201,11 @@ bool ozni_sema_std(ozni_project *pr) {
 
 bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir *ir) {
   struct sema_estimates settled = {0};
+  struct sema_sched sched = {0};
   sema s = {.pr = pr,
             .c = pr->c,
             .settled = &settled,
+            .sched = &sched,
             .out = out,
             .steps = what == OZNI_OUT_STEPS,
             .requires = what == OZNI_OUT_REQUIRES,
