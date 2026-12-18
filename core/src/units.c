@@ -236,7 +236,8 @@ ozni_index ozni_units_dim_name(const ozni_project *pr, ozni_dimvec d) {
       }
       const char *sep = pass == 1 ? "/" : first ? "" : "*";
       first = false;
-      ozni_str name = ozni_intern_get(pr->c->names, *(const ozni_index *)ozni_table_get(pr->units->dims, (ozni_index)k));
+      ozni_index dim = *(const ozni_index *)ozni_table_get(pr->units->dims, (ozni_index)k);
+      ozni_str name = ozni_intern_get(pr->c->names, dim);
       if (n + strlen(sep) + name.len + 4 >= sizeof buf) {
         break;
       }
@@ -563,7 +564,8 @@ static bool unit_resolve(unit_walk *w, unit_info *u) {
         u->d = q.d;
       }
       if (!dims_equal(q.d, u->d)) {
-        ozni_str args[2] = {unit_text(w, ozni_units_dim_name(w->pr, q.d)), unit_text(w, ozni_units_dim_name(w->pr, u->d))};
+        ozni_str args[2] = {unit_text(w, ozni_units_dim_name(w->pr, q.d)),
+                            unit_text(w, ozni_units_dim_name(w->pr, u->d))};
         unit_diag(w, OZNI_D_TYP_dimension, u->file, unit_node(w, u->file, valnode), args, 2);
       }
       u->f = q.v;
