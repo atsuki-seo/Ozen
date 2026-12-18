@@ -715,8 +715,12 @@ static bool schedule_steps(sema *s, sched_out *out) {
           continue;
         }
         any_usable = true;
-        ozni_sched_alt alt = {.lo = node->time_unknown ? s->sched->unknown_time : var != nullptr ? var->time_lo : node->time_lo,
-                              .hi = node->time_unknown ? s->sched->unknown_time : var != nullptr ? var->time_hi : node->time_hi,
+        ozni_sched_alt alt = {.lo = node->time_unknown ? s->sched->unknown_time
+                                    : var != nullptr   ? var->time_lo
+                                                       : node->time_lo,
+                              .hi = node->time_unknown ? s->sched->unknown_time
+                                    : var != nullptr   ? var->time_hi
+                                                       : node->time_hi,
                               .first_group = ozni_table_count(groups)};
         bool unattended = var != nullptr ? var->unattended : node->unattended;
         alt.hands = !unattended && until_marked(s, s->irb.ir_base + k + 1);
@@ -1328,7 +1332,8 @@ bool ozni_sema_schedule_entry(sema *s, sched_out *o) {
   ozni_index from = ozni_table_count(s->c->diags);
   bool made = unknown_times(s) ? schedule_unknown(s, o) : schedule_steps(s, o);
   bool estimated = false;
-  for (ozni_index k = 0; s->settled->estimated_steps != nullptr && k < ozni_table_count(s->settled->estimated_steps); k++) {
+  for (ozni_index k = 0; s->settled->estimated_steps != nullptr && k < ozni_table_count(s->settled->estimated_steps);
+       k++) {
     estimated = estimated || *(const ozni_index *)ozni_table_get(s->settled->estimated_steps, k) > s->irb.ir_base;
   }
   for (ozni_index k = from; estimated && k < ozni_table_count(s->c->diags); k++) {
