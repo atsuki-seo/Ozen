@@ -323,8 +323,10 @@ one_place_repo() {
   d=$(new_repo)
   mkdir -p "$d/core/src" "$d/cli/src" "$d/reference" "$d/renderers" "$d/stdlib"
   printf 'static const char *const reserved[] = {\n    "and", "if",\n};\n' > "$d/core/src/lex.c"
-  printf '} flag_rows[] = {\n    {"options: ", "--kitchen", "-k", "NAME|FILE", nullptr, FLAG_VALUE, &opt.kitchen},\n    {"render:  ", "--kind", nullptr, "recipe|html", nullptr, FLAG_VALUE, &opt.kind},\n};\n' \
-    > "$d/cli/src/main.c"
+  printf '%s\n' 'OZEN_FLAG("--help", "-h", nullptr, FLAG_HELP, nullptr, nullptr, REPEAT_ONCE, CMD_EVERY, USAGE_IN_COMMAND, nullptr)' \
+    'OZEN_FLAG("--kitchen", "-k", "NAME|FILE", FLAG_VALUE, nullptr, &opt.kitchen, REPEAT_ONCE, CMD_CHECK, USAGE_LISTED, "options: ")' \
+    'OZEN_FLAG("--kind", nullptr, "recipe|html", FLAG_VALUE, nullptr, &opt.kind, REPEAT_ONCE, CMD_RENDER, USAGE_LISTED, "render:  ")' \
+    > "$d/cli/src/flags.def"
   printf 'OZNI_EMIT(ir, 1, "ir")\nOZNI_EMIT(schedule, 2, "schedules")\n' > "$d/core/src/emit.def"
   printf 'OZNI_TARGET(LET, "let")\nOZNI_TARGET(INGREDIENT, "ingredient line")\nOZNI_ANNOTATION("group", PLAIN, ONCE, OZNI_ARGS(),\n                ON_LET)\n' \
     > "$d/core/src/annotations.def"
@@ -345,7 +347,9 @@ d=$(one_place_repo); sed -i 's/^`and`, `if`$/`and`, `if`, `let`/' "$d/reference/
 expect reserved-extra "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
 d=$(one_place_repo); printf 'static const char *const reserved[] = {\n};\n' > "$d/core/src/lex.c"
 expect names-empty "$d" 1 "one-place-names: 11 items, 2 failed" one-place-names
-d=$(one_place_repo); sed -i 's/^};$/    {nullptr, "--lang", nullptr, "ja|en", nullptr, FLAG_VALUE, \&opt.lang},\n};/' "$d/cli/src/main.c"
+d=$(one_place_repo)
+printf '%s\n' 'OZEN_FLAG("--lang", nullptr, "ja|en", FLAG_VALUE, nullptr, &opt.lang, REPEAT_ONCE, CMD_RENDER, USAGE_LISTED, nullptr)' \
+  >> "$d/cli/src/flags.def"
 expect flag-missing "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
 d=$(one_place_repo); sed -i 's/`--kitchen`/`--kitchens`/' "$d/cli/README.md"
 expect flag-prefix "$d" 1 "one-place-names: 13 items, 1 failed" one-place-names
@@ -353,7 +357,7 @@ d=$(one_place_repo); printf 'OZNI_EMIT(types, 32, "types")\n' >> "$d/core/src/em
 expect emit-missing "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
 d=$(one_place_repo); sed -i 's/^| `schedule` | `schedules` |$/| `schedule` | a schedule |/' "$d/cli/README.md"
 expect emit-key-missing "$d" 1 "one-place-names: 13 items, 1 failed" one-place-names
-d=$(one_place_repo); sed -i 's/recipe|html/recipe|html|book/' "$d/cli/src/main.c"
+d=$(one_place_repo); sed -i 's/recipe|html/recipe|html|book/' "$d/cli/src/flags.def"
 expect kind-missing "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
 d=$(one_place_repo); printf 'It also had `@beforeMelts`.\n' >> "$d/reference/language.md"
 expect annotation-undefined "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names

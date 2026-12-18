@@ -29,17 +29,15 @@ type Options {
   check SCH101 tooManyCooks: cooks <= kitchen.floor.capacity else warn
 }
 EOF
+  cat > "$r/cli/src/flags.def" <<'EOF'
+OZEN_COMMAND(CMD_CHECK, "check", 1)
+OZEN_FLAG("--kitchen", "-k", "NAME|FILE", FLAG_VALUE, nullptr, &opt.kitchen, REPEAT_ONCE, CMD_CHECK, USAGE_LISTED, "options: ")
+OZEN_FLAG("--servings", "-s", "N", FLAG_VALUE, "servings", &opt.servings, REPEAT_ONCE, CMD_CHECK, USAGE_LISTED, nullptr)
+OZEN_FLAG("--cleanup", nullptr, "MODE", FLAG_VALUE, "cleanup", &opt.cleanup, REPEAT_ONCE, CMD_CHECK, USAGE_LISTED, nullptr)
+OZEN_FLAG("--allow", nullptr, "NAME", FLAG_ALLOW, "allow", nullptr, REPEAT_NAMED, CMD_CHECK, USAGE_LISTED, nullptr)
+OZEN_FLAG("--warn", nullptr, "NAME", FLAG_WARN, "warn", nullptr, REPEAT_NAMED, CMD_CHECK, USAGE_LISTED, nullptr)
+EOF
   cat > "$r/cli/src/main.c" <<'EOF'
-static const struct flag_row {
-  const char *line;
-} flag_rows[] = {
-    {"options: ", "--kitchen", "-k", "NAME|FILE", nullptr, FLAG_VALUE, &opt.kitchen},
-    {nullptr, "--servings", "-s", "N", "servings", FLAG_VALUE, &opt.servings},
-    {nullptr, "--cleanup", nullptr, "MODE", "cleanup", FLAG_VALUE, &opt.cleanup},
-    {nullptr, "--allow", nullptr, "NAME", "allow", FLAG_ALLOW, nullptr},
-    {nullptr, "--warn", nullptr, "NAME", "warn", FLAG_WARN, nullptr},
-};
-
 static bool condition_flags(void) {
   return opt.servings != nullptr || opt.cleanup != nullptr;
 }
@@ -131,7 +129,7 @@ expect options-flag-differs 1 ' 2 differences$' "options flags: the reference gi
 
 fresh
 printf 'static int strict(const char *a) { return strcmp(a, "--cleanup") == 0; }\n' >> "$r/cli/src/main.c"
-expect options-flag-outside-table 1 "$one" 'options flags: "--cleanup" is written outside flag_rows of cli/src/main.c'
+expect options-flag-outside-table 1 "$one" 'options flags: "--cleanup" is written in cli/src/main.c, outside cli/src/flags.def'
 
 fresh
 sed -i 's/ || opt.cleanup != nullptr//' "$r/cli/src/main.c"
