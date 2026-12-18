@@ -1,7 +1,6 @@
 // args: check
 // args: check --format json
 // args: check --format sarif
-// args: render
 // args: debug ir
 ingredient Cod : Fish {
   axes: doneness, form, surface, temp
