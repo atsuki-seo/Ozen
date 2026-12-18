@@ -514,13 +514,6 @@ void ozni_sema_possible_since(sema *s, ozni_index from);
 ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind);
 bool ozni_sema_narrating(const sema *s);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
-bool ozni_sema_lookup_local(const sema *s, ozni_index name, value *out);
-ozni_table *ozni_sema_list_new(sema *s);
-void ozni_sema_list_push(sema *s, ozni_table *items, const value *v, ozni_index file, ozni_index node);
-bool ozni_sema_use_food(sema *s, const value *v, ozni_index file, const ozni_node *at, ozni_index nfile,
-                        const ozni_node *name);
-void ozni_sema_consume(sema *s, const value *v, ozni_index file, ozni_index argnode);
-void ozni_sema_add_derived(sema *s, food *f, ozni_index trait);
 void ozni_sema_add_allergen_kind(sema *s, food *into, ozni_index kind);
 void ozni_sema_add_decl_allergens(sema *s, food *into, ozni_index file, ozni_index decl);
 bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out);
@@ -729,6 +722,20 @@ void ozni_sema_check_whole_size(sema *s, const food *f, const axis_state *st, co
 void ozni_sema_absorb(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
                       const ozni_index *pnames, const ozni_index *argnodes, uint32_t np, ozni_index file,
                       const ozni_node *call);
+bool ozni_sema_lookup_local(const sema *s, ozni_index name, value *out);
+void ozni_sema_bind(sema *s, ozni_index name, value v);
+bool ozni_sema_first_name(const ozni_index *names, uint32_t k);
+bool ozni_sema_amount_left(const food *f, ozni_qty *out);
+void ozni_sema_insufficient(sema *s, ozni_str name, ozni_qty need, ozni_qty have, ozni_index file, const ozni_node *at);
+ozni_table *ozni_sema_list_new(sema *s);
+void ozni_sema_list_push(sema *s, ozni_table *items, const value *v, ozni_index file, ozni_index node);
+bool ozni_sema_use_food(sema *s, const value *v, ozni_index file, const ozni_node *at, ozni_index nfile,
+                        const ozni_node *name);
+void ozni_sema_consume(sema *s, const value *v, ozni_index file, ozni_index argnode);
+void ozni_sema_report_ended_items(sema *s, ozni_index list_node, const value *v);
+void ozni_sema_track(sema *s, const value *v, ozni_span span, ozni_index name);
+void ozni_sema_add_once(sema *s, ozni_table **set, ozni_index item);
+void ozni_sema_add_derived(sema *s, food *f, ozni_index trait);
 
 /* state.c */
 void ozni_sema_check_axes(sema *s);

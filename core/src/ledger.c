@@ -1173,3 +1173,145 @@ void ozni_sema_finish_entry(sema *s) {
   }
   ozni_sema_report_left(s);
 }
+
+bool ozni_sema_lookup_local(const sema *s, ozni_index name, value *out) {
+  for (ozni_index k = s->scope != nullptr ? ozni_table_count(s->scope) : 0; k > 0; k--) {
+    const binding *b = ozni_table_get(s->scope, k - 1);
+    if (b->name == name) {
+      *out = b->v;
+      return true;
+    }
+  }
+  return false;
+}
+
+void ozni_sema_bind(sema *s, ozni_index name, value v) {
+  binding b = {name, v};
+  if (!ozni_table_push(s->scope, &b, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+bool ozni_sema_first_name(const ozni_index *names, uint32_t k) {
+  for (uint32_t j = 0; j < k; j++) {
+    if (names[j] == names[k]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool ozni_sema_amount_left(const food *f, ozni_qty *out) {
+  ozni_rat left;
+  *out = f->amount;
+  return !f->divided || (ozni_rat_sub(ozni_rat_int(1), f->used, &left) == OZNI_OK &&
+                         ozni_ival_scale(f->amount.v, left, &out->v) == OZNI_OK);
+}
+
+void ozni_sema_insufficient(sema *s, ozni_str name, ozni_qty need, ozni_qty have, ozni_index file,
+                            const ozni_node *at) {
+  ozni_buf nb = {.a = s->c->allocator}, hb = {.a = s->c->allocator};
+  ozni_sema_put_qty_arg(s, &nb, need);
+  ozni_sema_put_qty_arg(s, &hb, have);
+  if (nb.failed || hb.failed) {
+    s->c->oom = true;
+  } else {
+    ozni_str args[3] = {name, {nb.p, (uint32_t)nb.len}, {hb.p, (uint32_t)hb.len}};
+    diag_node(s, OZNI_D_LIN_insufficient, file, at, args, 3);
+  }
+  ozni_buf_discard(&nb);
+  ozni_buf_discard(&hb);
+}
+
+ozni_table *ozni_sema_list_new(sema *s) { return ozni_table_new(s->c->arena, sizeof(list_item)); }
+
+void ozni_sema_list_push(sema *s, ozni_table *items, const value *v, ozni_index file, ozni_index node) {
+  list_item it = {.v = *v, .file = file, .node = node};
+  if (!ozni_table_push(items, &it, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+bool ozni_sema_use_food(sema *s, const value *v, ozni_index file, const ozni_node *at, ozni_index nfile,
+                        const ozni_node *name) {
+  if (v->kind != V_FOOD || v->f == nullptr) {
+    return false;
+  }
+  food *f = v->f;
+  if (f->divided) {
+    ozni_qty have;
+    bool shown = at != nullptr && ozni_sema_amount_left(f, &have);
+    if (shown) {
+      ozni_sema_insufficient(s, src_text(s, nfile, name), f->amount, have, file, at);
+    }
+    f->used = ozni_rat_int(1);
+    f->consumed = true;
+    return shown;
+  }
+  if (f->consumed) {
+    if (at == nullptr) {
+      return false;
+    }
+    ozni_str arg = src_text(s, nfile, name);
+    diag_node(s, OZNI_D_LIN_doubleUse, file, at, &arg, 1);
+    return true;
+  }
+  f->consumed = true;
+  return false;
+}
+
+void ozni_sema_consume(sema *s, const value *v, ozni_index file, ozni_index argnode) {
+  const ozni_node *at = argnode != 0 ? nd(s, file, argnode) : nullptr;
+  ozni_sema_use_food(s, v, file, at, file, at);
+}
+
+void ozni_sema_report_ended_items(sema *s, ozni_index list_node, const value *v) {
+  if (list_node == 0 || nd(s, s->file, list_node)->kind != OZNI_N_List || v->kind != V_LIST || v->items == nullptr) {
+    return;
+  }
+  for (ozni_index k = 0; k < ozni_table_count(v->items); k++) {
+    list_item *item = ozni_table_at(v->items, k);
+    if (item->node != 0 && item->v.kind == V_FOOD && item->v.f != nullptr && item->v.f->consumed &&
+        !item->v.f->divided) {
+      const ozni_node *at = nd(s, item->file, item->node);
+      ozni_str arg = src_text(s, item->file, at);
+      diag_node(s, OZNI_D_LIN_doubleUse, item->file, at, &arg, 1);
+      item->reported = true;
+    }
+  }
+}
+
+void ozni_sema_track(sema *s, const value *v, ozni_span span, ozni_index name) {
+  if (v->kind != V_FOOD || v->f == nullptr || s->values == nullptr || s->untracked > 0) {
+    return;
+  }
+  for (ozni_index k = 0; k < ozni_table_count(s->values); k++) {
+    if (((const tracked *)ozni_table_get(s->values, k))->f == v->f) {
+      return;
+    }
+  }
+  tracked t = {v->f, span, name, s->trail};
+  if (!ozni_table_push(s->values, &t, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+void ozni_sema_add_once(sema *s, ozni_table **set, ozni_index item) {
+  if (*set == nullptr) {
+    *set = ozni_table_new(s->c->arena, sizeof(ozni_index));
+    if (*set == nullptr) {
+      s->c->oom = true;
+      return;
+    }
+  }
+  for (ozni_index k = 0; k < ozni_table_count(*set); k++) {
+    if (*(const ozni_index *)ozni_table_get(*set, k) == item) {
+      return;
+    }
+  }
+  if (!ozni_table_push(*set, &item, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+void ozni_sema_add_derived(sema *s, food *f, ozni_index trait) { ozni_sema_add_once(s, &f->derived, trait); }
