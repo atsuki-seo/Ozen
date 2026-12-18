@@ -34,6 +34,14 @@ which outputs were asked for, a file of the base, check or schedule layer report
 (`G-CORE-STATE`) keeps the functions of the states in `state.c`, and `scripts/rules_core.py ledger`
 (`G-CORE-LEDGER`) keeps the functions of the ledger in `ledger.c`.
 
+The state of the check of an entry is `struct sema` (`src/sema_int.h`): `pr`, `c` and one part for each layer and
+concern, listed with its layer in `scripts/layers.txt` (`part:NAME<TAB>LAYER`). The parts of the check are members
+by value; `settled` (analysis), `sched` (schedule) and `outputs` (driver) point to types that `sema_int.h` declares
+and does not define, so a file of the check that reads one does not compile. A file names no part of a layer to its
+right, and a file of the output or the driver layer writes no member through a part of another layer; the analysis
+and the schedule still store their results in parts of the check, so the rule does not cover them. A note that one
+function leaves for another is an argument, not a member: `until_note`, `vessel_hint`, `alt_note` and `need_note`.
+
 The check reads the text of the sources, so three uses pass it unseen:
 
 - An edge through a table of data: a function pointer stored in a table and called elsewhere is not a name the

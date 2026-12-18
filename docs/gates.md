@@ -122,7 +122,12 @@ Each file of the core and the command belongs to a layer of
 [scripts/layers.txt](../scripts/layers.txt) (see [core/README.md](../core/README.md#layers)).
 `scripts/check-layers.py` (`G-CORE-LAYERS`) checks that a file uses only its own layer and
 the layers to its left, with no file of exceptions. A new file of `core/src` or `cli/src` needs its
-line in `scripts/layers.txt`. `scripts/check-tables.py` (`G-CORE-TABLES`) compares the
+line in `scripts/layers.txt`. It also checks the parts of `struct sema` (`core/src/sema_int.h`): its
+members are `pr`, `c` and the parts that `scripts/layers.txt` lists as `part:NAME<TAB>LAYER`, and
+no other struct has a member of a part's name (rule `parts`); a file names no part of a layer to its
+right, but in the initializer of `struct sema` (`reach`); and a file of the output or the driver
+layer writes no member through a part of another layer, by an assignment, `++`, `--`, `&`, a
+designated initializer or `ozni_table_push`, `ozni_table_truncate` or `ozni_table_at` (`write`). `scripts/check-tables.py` (`G-CORE-TABLES`) compares the
 tables of the core with the tables of the reference and the bindings that repeat them.
 `scripts/rules_core.py state` (`G-CORE-STATE`) keeps the states of a food in
 `core/src/state.c`: each function of

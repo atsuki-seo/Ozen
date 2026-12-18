@@ -97,3 +97,18 @@ core/src/api.c	entry
 gen:std_embedded	check
 gen:estimates_embedded	check
 gen:agents_template	entry
+# part:NAME<TAB>LAYER: the layer of each part of struct sema (core/src/sema_int.h), whose other members are pr and
+# c. A file names no part of a layer to its right, and a file of the output or the driver layer writes no member
+# through a part of another layer.
+part:eval	check
+part:unitset	check
+part:config	check
+part:irb	check
+part:recs	check
+part:asks	check
+part:plates	check
+part:washing	check
+part:narration	check
+part:settled	analysis
+part:sched	schedule
+part:outputs	driver

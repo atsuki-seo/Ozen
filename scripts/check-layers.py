@@ -31,6 +31,14 @@ FUNCTION = re.compile(r"^(?:static\s+|inline\s+)*[A-Za-z_][\w \t*]*?\b([A-Za-z_]
 EXTERNAL_FUNCTION = re.compile(r"^(?!static\b|typedef\b|extern\b|struct\b|enum\b|union\b)[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{", re.M)
 EXTERNAL_DATA = re.compile(r"^(?!static\b|extern\b|typedef\b)(?:const\s+)?[A-Za-z_]\w*\s+(?:const\s+)?\**\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*=", re.M)
 DECLARATION = re.compile(r"^(?:extern\s+)?[A-Za-z_][\w \t*]*?\b[A-Za-z_]\w*\s*\([^;{}=]*\)\s*;", re.M)
+SEMA = "core/src/sema_int.h"
+SEMA_FIXED = ("pr", "c")
+# The analysis and the schedule still write their results into the check's parts, so the rule write covers only
+# these layers.
+WRITE_LAYERS = ("output", "driver")
+STRUCT = re.compile(r"\b(?:struct|union)\s+(\w*)\s*\{")
+# The initializer of struct sema names every part, as its declaration does.
+SEMA_INIT = re.compile(r"\(\s*sema\s*\)\s*\{")
 # Comments and literals become blanks of the same length, so that offsets keep their lines; the name of an
 # #include stays, because the rule dir reads it.
 TOKEN = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
@@ -74,6 +82,47 @@ def functions(text):
     return out
 
 
+def struct_members(text):
+    out = []
+    for m in STRUCT.finditer(text):
+        body = text[m.end():body_end(text, m.end() - 1) - 1]
+        flat, depth = [], 0
+        for ch in body:
+            depth += {"{": 1, "}": -1}.get(ch, 0)
+            if depth == 0 and ch != "}":
+                flat.append(ch)
+        names = []
+        for decl in "".join(flat).split(";"):
+            decl = re.sub(r"\[[^\]]*\]|:\s*\d+\s*$", "", decl)
+            for one in decl.split(","):
+                w = re.search(r"\(\s*\*\s*(\w+)\s*\)", one) or re.search(r"(\w+)\s*$", one)
+                if w:
+                    names.append(w.group(1))
+        out.append((m.group(1), names))
+    return out
+
+
+def blank_spans(text, pattern):
+    for m in pattern.finditer(text):
+        end = body_end(text, m.end() - 1)
+        text = text[:m.start()] + re.sub(r"[^\n]", " ", text[m.start():end]) + text[end:]
+    return text
+
+
+def writes(text, part):
+    through = r"(?:->|\.)\s*" + part + r"\s*(?:\.|->)\s*\w+(?:\s*(?:(?:\.|->)\s*\w+|\[[^\]]*\]))*"
+    found = [m.start() for m in re.finditer(through + r"\s*(?:[-+*/%&|^]|<<|>>)?=(?!=)", text)]
+    found += [m.start() for m in re.finditer(through + r"\s*(?:\+\+|--)", text)]
+    found += [m.start() for m in re.finditer(r"(?:\+\+|--)\s*\w+\s*" + through, text)]
+    found += [m.start() for m in re.finditer(r"\.\s*" + part + r"\s*=\s*\{", text)]
+    found += [m.start() for m in re.finditer(r"\bozni_table_(?:push|truncate|at)\s*\(\s*&?\s*\w+\s*" + through, text)]
+    for m in re.finditer(r"&\s*\(?\s*\w+\s*(?:->|\.)\s*" + part + r"\b", text):
+        before = text[:m.start()].rstrip()
+        if not before or before[-1] in "(,=;{}?:!" or re.search(r"\breturn$", before):
+            found.append(m.start())
+    return found
+
+
 def use_text(path, text):
     pieces = [m.group(1) for m in DEFINE.finditer(text)]
     rest = DIRECTIVE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
@@ -103,7 +152,7 @@ def main():
     if tracked.returncode != 0:
         sys.exit("check-layers: git ls-files failed")
     files = [p for p in tracked.stdout.split("\n") if p]
-    layer, gen = {}, {}
+    layer, gen, part_layer = {}, {}, {}
     listed = set()
     for n, line in data_lines(a.layers):
         parts = line.split("\t")
@@ -114,6 +163,9 @@ def main():
         if len(parts) != 2 or parts[1] not in RANK:
             bad(f"{a.layers}:{n}: want PATH<TAB>LAYER with a known layer" +
                 (f", unknown layer {parts[1]}" if len(parts) == 2 else ""))
+            continue
+        if parts[0].startswith("part:"):
+            part_layer[parts[0][len("part:"):]] = parts[1]
             continue
         if parts[0].startswith("gen:"):
             if parts[0] not in GENERATED:
@@ -169,11 +221,32 @@ def main():
                 code_layer[m.group(1)] = m.group(2).lower()
 
     findings, edges = [], 0
+    if not part_layer:
+        bad(f"parts: {a.layers}: no part: line")
+    plain_of = {p: DIRECTIVE.sub("", text[p]) for p in sources}
+    sema_struct = [ms for name, ms in struct_members(plain_of[SEMA]) if name == "sema"] if SEMA in plain_of else []
+    if not sema_struct:
+        bad(f"parts: {SEMA}: no struct sema")
     seen_requests = set()
 
     def hit(rule, p, name, what):
         if (rule, p, name) not in [f[:3] for f in findings]:
             findings.append((rule, p, name, what))
+
+    if sema_struct and part_layer:
+        for name in sema_struct[0]:
+            if name not in SEMA_FIXED and name not in part_layer:
+                hit("parts", SEMA, name, "is a member of struct sema with no part: line in " + a.layers)
+        for name in part_layer:
+            if name not in sema_struct[0]:
+                hit("parts", SEMA, name, "is listed as a part and is no member of struct sema")
+    for p in sources:
+        for struct, members in struct_members(plain_of[p]):
+            for name in members:
+                if name in part_layer and not (p == SEMA and struct == "sema"):
+                    hit("parts", p, name, f"is a part's name and a member of struct {struct or '(no name)'}")
+    part_ref = re.compile(r"(?:->|\.)\s*(" + "|".join(map(re.escape, sorted(part_layer, key=len, reverse=True))) +
+                          r")\b") if part_layer else None
 
     for p in sources:
         here = RANK[layer[p]]
@@ -215,6 +288,15 @@ def main():
                 at = code_layer.get(code, diag_layer.get(m.group(1)))
                 if at is not None and at != layer[p]:
                     hit("at", p, m.group(0), f"reports {code}, a diagnostic of the {at} layer")
+        if part_ref:
+            for m in part_ref.finditer(blank_spans(plain, SEMA_INIT)):
+                there = part_layer[m.group(1)]
+                if RANK[there] > here:
+                    hit("reach", p, m.group(1), f"names the part {m.group(1)} of the {there} layer")
+            if layer[p] in WRITE_LAYERS:
+                for name, there in part_layer.items():
+                    if there != layer[p] and writes(plain, re.escape(name)):
+                        hit("write", p, name, f"writes through the part {name} of the {there} layer")
         if layer[p] == "check":
             for s, e, fn in functions(plain):
                 for name, pattern in REQUESTS.items():

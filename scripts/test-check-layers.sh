@@ -39,10 +39,43 @@ int ozni_out(void) {
   return printing(s) + ir_on(s) + (s->c->steps_json != nullptr) + (s->c->record_json != nullptr) + s->schedule + ozni_est() + OZNI_D_COUNT;
 }
 EOF
+  cat > "$r/core/src/sema_int.h" <<'EOF'
+typedef struct sema_eval {
+  int values;
+  int portions;
+} sema_eval;
+typedef struct sema_units {
+  int dims;
+} sema_units;
+typedef struct sema_config {
+  int level;
+} sema_config;
+typedef struct sema_ir {
+  int ir_count;
+} sema_ir;
+typedef struct sema_requests {
+  int *unstated_times;
+} sema_requests;
+struct sema_sched;
+struct sema_outputs;
+typedef struct sema {
+  int *pr;
+  int *c;
+  sema_eval eval;
+  sema_units unitset;
+  sema_config config;
+  sema_ir irb;
+  sema_requests asks;
+  struct sema_sched *sched;
+  struct sema_outputs *outputs;
+} sema;
+EOF
   printf 'int recipe_run(void);\n' > "$r/core/include/ozen.h"
   printf '#include "agents_template.h"\nint main(void) { return ozni_out() + ozni_std_file_count; }\n' > "$r/cli/src/main.c"
-  printf 'core/src/base.h\tbase\ncore/src/base.c\tbase\ncore/src/base2.c\tbase\ncore/src/diag_codes.def\tbase\ncore/src/diag_layers.def\tbase\ncore/src/chk.c\tcheck\ncore/src/est.c\tanalysis\ncore/src/out.h\toutput\ncore/src/out.c\toutput\ncore/include/ozen.h\tentry\ncli/src/main.c\tentry\ngen:std_embedded\tcheck\ngen:estimates_embedded\tcheck\ngen:agents_template\tentry\n' \
+  printf 'core/src/base.h\tbase\ncore/src/base.c\tbase\ncore/src/base2.c\tbase\ncore/src/diag_codes.def\tbase\ncore/src/diag_layers.def\tbase\ncore/src/chk.c\tcheck\ncore/src/est.c\tanalysis\ncore/src/out.h\toutput\ncore/src/out.c\toutput\ncore/src/sema_int.h\tcheck\ncore/include/ozen.h\tentry\ncli/src/main.c\tentry\ngen:std_embedded\tcheck\ngen:estimates_embedded\tcheck\ngen:agents_template\tentry\n' \
     > "$r/scripts/layers.txt"
+  printf 'part:eval\tcheck\npart:unitset\tcheck\npart:config\tcheck\npart:irb\tcheck\npart:asks\tcheck\npart:sched\tschedule\npart:outputs\tdriver\n' \
+    >> "$r/scripts/layers.txt"
   printf '# NAME<TAB>CALLS<TAB>REASON\n' > "$r/scripts/deciders.txt"
 }
 
@@ -60,7 +93,7 @@ expect() {
     failed=$((failed + 1))
   fi
 }
-pass_line='^layers: 11 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
+pass_line='^layers: 12 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
 
 fresh
 expect edge-left 0 "$pass_line"
@@ -69,7 +102,7 @@ expect ask-in-output-ok 0 "$pass_line"
 fresh
 printf 'int ozni_base3(void) { return ozni_base2() + ozni_base(); }\n' > "$r/core/src/base3.c"
 printf 'core/src/base3.c\tbase\n' >> "$r/scripts/layers.txt"
-expect edge-same 0 '^layers: 12 files, [1-9][0-9]* edges, 0 findings, '
+expect edge-same 0 '^layers: 13 files, [1-9][0-9]* edges, 0 findings, '
 
 fresh
 printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
@@ -102,7 +135,7 @@ fresh
 printf 'OZNI_EMIT(ir, 1)\n' > "$r/core/src/emit.def"
 printf 'core/src/emit.def\toutput\n' >> "$r/scripts/layers.txt"
 printf '#define OZNI_EMIT(n, b) b,\nstatic const int bits[] = {\n#include "emit.def"\n};\n' >> "$r/core/src/chk.c"
-expect include-def-right 1 '^layers: 12 files, [1-9][0-9]* edges, 1 findings, ' "dir	core/src/chk.c	emit.def	"
+expect include-def-right 1 '^layers: 13 files, [1-9][0-9]* edges, 1 findings, ' "dir	core/src/chk.c	emit.def	"
 
 fresh
 printf 'int ozni_out2(void) { return OZNI_D_TYP_untilTarget; }\n' >> "$r/core/src/out.c"
@@ -176,7 +209,7 @@ fresh
 cp "$here/../core/src/diag_codes.def" "$here/../core/src/diag_layers.def" "$r/core/src/"
 printf 'int ozni_sch(void) { return OZNI_D_ASM_provisionalValue; }\n' > "$r/core/src/sch.c"
 printf 'core/src/sch.c\tschedule\n' >> "$r/scripts/layers.txt"
-expect code-layer-asm007 0 '^layers: 12 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
+expect code-layer-asm007 0 '^layers: 13 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
 
 fresh
 cp "$here/../core/src/diag_codes.def" "$here/../core/src/diag_layers.def" "$r/core/src/"
@@ -221,7 +254,102 @@ sed -i -e '/#include/d' -e 's/ + ozni_est()//' "$r/core/src/out.c"
 printf 'int main(void) { return 0; }\n' > "$r/cli/src/main.c"
 printf '' > "$r/core/src/base.h"
 printf '' > "$r/core/src/out.h"
-expect no-edges 1 '^layers: 11 files, 0 edges, 0 findings, 0 malformed$'
+expect no-edges 1 '^layers: 12 files, 0 edges, 0 findings, 0 malformed$'
+
+# The parts of struct sema (D21): each member but pr and c is a part of scripts/layers.txt, named nowhere else.
+fresh
+expect parts-ok 0 "$pass_line"
+
+fresh
+sed -i 's/^  int \*c;$/&\n  int extra;/' "$r/core/src/sema_int.h"
+expect parts-unlisted 1 ' 1 findings, ' "parts	core/src/sema_int.h	extra	"
+
+fresh
+printf 'part:eval\tcheck\n' >> "$r/scripts/layers.txt"
+expect parts-twice 1 ' 0 findings, 1 malformed$' "part:eval: listed twice"
+
+fresh
+printf 'part:plates\tcheck\n' >> "$r/scripts/layers.txt"
+expect parts-not-member 1 ' 1 findings, ' "parts	core/src/sema_int.h	plates	"
+
+fresh
+printf 'typedef struct other {\n  int count;\n  int config;\n} other;\n' >> "$r/core/src/base.h"
+expect parts-name-shared 1 ' 1 findings, ' "parts	core/src/base.h	config	"
+
+fresh
+printf 'int ozni_sema_size(void);\n' > "$r/core/src/sema_int.h"
+expect parts-no-struct 1 ' 0 findings, 1 malformed$' "parts: core/src/sema_int.h: no struct sema"
+
+fresh
+sed -i '/^part:/d' "$r/scripts/layers.txt"
+expect parts-none-listed 1 ' 0 findings, 1 malformed$' "parts: scripts/layers.txt: no part: line"
+
+fresh
+sed -i 's/^part:eval\tcheck$/part:eval\tmiddle/' "$r/scripts/layers.txt"
+expect parts-layer-unknown 1 ' 1 findings, 1 malformed$' "unknown layer middle"
+
+# A file names no part of a layer to its right.
+fresh
+printf 'static int late(const sema *s) { return s->sched != nullptr; }\n' >> "$r/core/src/chk.c"
+expect reach-right 1 ' 1 findings, ' "reach	core/src/chk.c	sched	"
+
+fresh
+printf 'static int asked(const sema *s) { return s->outputs != nullptr; }\n' >> "$r/core/src/out.c"
+expect reach-output-driver 1 ' 1 findings, ' "reach	core/src/out.c	outputs	"
+
+fresh
+printf 'int ozni_sch(const sema *s) { return s->irb.ir_count; }\n' > "$r/core/src/sch.c"
+printf 'core/src/sch.c\tschedule\n' >> "$r/scripts/layers.txt"
+expect reach-left-ok 0 '^layers: 13 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
+
+# A file of the output or the driver layer writes no member through a part of another layer.
+driver() {
+  printf 'core/src/run.c\tdriver\n' >> "$r/scripts/layers.txt"
+  printf '%s\n' "$1" > "$r/core/src/run.c"
+}
+fresh
+printf 'void ozni_out_level(sema *s) { s->config.level = 2; }\n' >> "$r/core/src/out.c"
+expect write-assign 1 ' 1 findings, ' "write	core/src/out.c	config	"
+
+fresh
+driver 'void ozni_run(sema *s) { s->irb.ir_count++; }'
+expect write-increment 1 ' 1 findings, ' "write	core/src/run.c	irb	"
+
+fresh
+driver 'void ozni_run(sema *s) { --s->eval.portions; s->irb.ir_count += 2; }'
+expect write-prefix-compound 1 ' 2 findings, ' "write	core/src/run.c	eval	"
+
+fresh
+driver 'void ozni_run(sema *s) { ozni_keep(&s->eval.values); }'
+expect write-address 1 ' 1 findings, ' "write	core/src/run.c	eval	"
+
+fresh
+driver 'void ozni_run(void) { sema s = {0}; s.unitset.dims = 3; }'
+expect write-value-struct 1 ' 1 findings, ' "write	core/src/run.c	unitset	"
+
+fresh
+driver 'void ozni_run(void) { sema s = {.config = {.level = 1}}; ozni_use(&s); }'
+expect write-designated 1 ' 1 findings, ' "write	core/src/run.c	config	"
+
+fresh
+driver 'void ozni_run(sema *s) { ozni_table_truncate(s->asks.unstated_times, 0); }'
+expect write-table-call 1 ' 1 findings, ' "write	core/src/run.c	asks	"
+
+fresh
+driver 'void ozni_run(sema *s) { *(int *)ozni_table_at(s->asks.unstated_times, 0) = 1; }'
+expect write-table-at 1 ' 1 findings, ' "write	core/src/run.c	asks	"
+
+fresh
+driver 'int ozni_run(sema *s, int x) { return x && s->eval.values == 0 && (x & s->irb.ir_count) != s->config.level; }'
+expect write-read-ok 0 '^layers: 13 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
+
+fresh
+printf 'void ozni_chk_level(sema *s) { s->config.level = 2; }\n' >> "$r/core/src/chk.c"
+expect write-own-ok 0 "$pass_line"
+
+fresh
+driver 'void ozni_run(sema *s) { s->outputs->steps = 1; }'
+expect write-own-driver-ok 0 '^layers: 13 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
 
 echo "test-check-layers: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
