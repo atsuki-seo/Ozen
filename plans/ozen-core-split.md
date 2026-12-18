@@ -600,6 +600,19 @@ one job are gone, so plans E and F change one place where they would have change
   `ozni_sema_dish_food`); `ozni_lang_str` is called only through a macro, and `ozni_sema_intern` and
   `ozni_sema_dim_index` are called by `static inline` functions of `sema_int.h` (`named`, `dim_named`).
   `ozni_sema_limit_diag_at` is used by every file of §4.3 after the split.
+- **Found by P1-2.** `G-CS-EXTERN`'s pattern of a header's prototype (`P`) also blanked the statements of a
+  multi-line `static inline` function (`sema_int.h`'s `options_value`), so `ozni_sema_block_value`, which
+  `options_value` calls for `plan.c` and every file of the check, was listed as used in its own file only; the
+  pattern skips an indented line and a line with `=` (re-decided at P1-2, 2026-12-19), and the list at the range start
+  is 11, not 12. P1-2 made nine functions `static` (`ozni_estimates_code`, `ozni_estimate_leaf_time`,
+  `ozni_sema_dish_liquid`, `ozni_sema_dish_serve`, `ozni_is_reserved`, `ozni_rat_from_i128`, `ozni_sema_label`,
+  `ozni_sema_check_result`, `ozni_sema_dish_food`, their names kept so that `G-CS-MOVE` sees the same functions),
+  removed `ozni_sema_length` and collapsed the wrapper: `ozni_sema_enum_has` is now the extern body itself, so D8's
+  case of a taken name does not arise. After it, `extern: 317 functions, 1 only in their own file`
+  (`ozni_sema_limit_diag_at`, shared by §4.3). `ozni_ir_input.divisor` (`sema.h`) is written and never read (S10's
+  unused member, outside P1-2's files: Phase 2 or 3 removes it); `ozni_ir_variant.reserved[2]` is padding that
+  `test_ir.c`'s `static_assert` fixes. `ozni_estimate_check_sizes` (`estimate_check.c`) checks no size since
+  `d6747273`; its name is left to plan F (outside §4.3).
 - **Red-first**: `scripts/check-red-first.sh` (`G-REPO-RED-FIRST`) reads the expected files a commit adds
   (`:17`–`:35`: goldens' `.out`, samples' `expect.yaml`, the renderer's tests, `tests/cli/*.sh`, `tests/props/*.py`
   and new lines of `tests/cli/flag-cases.tsv`), not the cases added to a `scripts/test-*.sh`; a line of
@@ -1037,7 +1050,7 @@ echo "shape: $a $b $c $d $e $f $g $h $i $j"
 python3 -B -c 'import glob, re
 F = re.compile(r"^(?!static\b|typedef\b|extern\b|struct\b|enum\b|union\b)[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{", re.M)
 T = re.compile(r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\\n])*\"", re.S)
-P = re.compile(r"^[^#;{}]*\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*;", re.M)
+P = re.compile(r"^(?![ \t])[^#;{}=]*\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*;", re.M)
 files = glob.glob("core/src/*.[ch]") + glob.glob("cli/src/*.c") + glob.glob("core/tests/**/*.c", recursive=True) + glob.glob("core/fuzz/*.c") + glob.glob("bindings/**/*.c", recursive=True)
 text = {p: T.sub(" ", open(p, errors="replace").read()) for p in files}
 text = {p: (P.sub(" ", t) if p.endswith(".h") else t) for p, t in text.items()}
