@@ -212,6 +212,8 @@ struct sema_estimates;
 
 struct sema_sched;
 
+struct sema_outputs;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -222,6 +224,7 @@ typedef struct sema_site {
 typedef struct sema {
   ozni_project *pr;
   ozni_ctx *c;
+  struct sema_outputs *outputs;
   struct sema_sched *sched;
   struct sema_estimates *settled;
   ozni_table *dims;
@@ -229,10 +232,7 @@ typedef struct sema {
   ozni_table *units;
   ozni_index unit_stack[256];
   uint32_t unit_depth;
-  ozni_buf *out;
   ozni_buf narration;
-  bool steps;
-  bool requires;
   ozni_index mod;
   ozni_index file;
   ozni_table *scope;
@@ -269,15 +269,11 @@ typedef struct sema {
   bool in_decl;
   ozni_index deprecated_unit;
   int level;
-  bool ir_print;
-  bool schedule;
-  bool record_print;
   bool entry_is_recipe;
   ozni_table *rslots;
   ozni_index stmt_file;
   ozni_index stmt_node;
   ozni_table *stmt_counts;
-  ozni_ir *ir_keep;
   ozni_ir ir;
   ozni_index ir_base;
   uint32_t wave_no;

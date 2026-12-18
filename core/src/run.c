@@ -10,6 +10,16 @@
 #include "sema_int.h"
 #include "text.h"
 
+struct sema_outputs {
+  ozni_buf *out;
+  bool steps;
+  bool requires;
+  bool ir_print;
+  bool schedule;
+  bool record_print;
+  ozni_ir *ir_keep;
+};
+
 static void write_schedule(sema *s, const sched_out *o, ozni_index name) {
   if (s->c->steps_json != nullptr) {
     ozni_sema_steps_json(s, o, name);
@@ -17,17 +27,17 @@ static void write_schedule(sema *s, const sched_out *o, ozni_index name) {
   if (s->c->set.json) {
     if (s->c->set.api) {
       ozni_str nm = S(s, name);
-      ozni_buf_puts(s->out, s->out->len > 0 ? ",{\"name\":" : "{\"name\":");
-      ozni_buf_json(s->out, nm.p, nm.len);
-      ozni_buf_puts(s->out, ",\"schedule\":");
+      ozni_buf_puts(s->outputs->out, s->outputs->out->len > 0 ? ",{\"name\":" : "{\"name\":");
+      ozni_buf_json(s->outputs->out, nm.p, nm.len);
+      ozni_buf_puts(s->outputs->out, ",\"schedule\":");
     }
-    ozni_sema_schedule_json(s, o, s->out);
+    ozni_sema_schedule_json(s, o, s->outputs->out);
     if (s->c->set.api) {
-      ozni_buf_puts(s->out, "}");
+      ozni_buf_puts(s->outputs->out, "}");
     }
     return;
   }
-  ozni_sema_schedule_text(s, o, name, s->out);
+  ozni_sema_schedule_text(s, o, name, s->outputs->out);
 }
 
 static void settle_estimates(sema *s) {
@@ -55,11 +65,11 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
     s->c->oom = true;
     return;
   }
-  if ((s->steps || s->requires) && s->out != nullptr) {
-    ozni_buf_puts(s->out, n->kind == OZNI_N_Menu ? "menu " : "recipe ");
+  if ((s->outputs->steps || s->outputs->requires) && s->outputs->out != nullptr) {
+    ozni_buf_puts(s->outputs->out, n->kind == OZNI_N_Menu ? "menu " : "recipe ");
     ozni_str name = S(s, n->text);
-    ozni_buf_put(s->out, name.p, name.len);
-    ozni_buf_puts(s->out, "\n");
+    ozni_buf_put(s->outputs->out, name.p, name.len);
+    ozni_buf_puts(s->outputs->out, "\n");
   }
   s->portions = ozni_table_new(s->c->arena, sizeof(food *));
   s->values = ozni_table_new(s->c->arena, sizeof(tracked));
@@ -118,14 +128,15 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
     ozni_sema_wrap_plate(s, m->file, d->node);
   }
   settle_estimates(s);
-  if (s->requires && s->out != nullptr) {
-    ozni_sema_put_requirements(s, s->out);
+  if (s->outputs->requires && s->outputs->out != nullptr) {
+    ozni_sema_put_requirements(s, s->outputs->out);
   }
-  if (s->ir_print && s->out != nullptr && (s->c->set.entry == nullptr || s->is_entry)) {
-    ozni_sema_ir_dump(s, n->text, s->out);
+  if (s->outputs->ir_print && s->outputs->out != nullptr && (s->c->set.entry == nullptr || s->is_entry)) {
+    ozni_sema_ir_dump(s, n->text, s->outputs->out);
   }
-  if (s->record_print && s->entry_is_recipe && s->out != nullptr && (s->c->set.entry == nullptr || s->is_entry)) {
-    ozni_sema_record_dump(s, m, n, s->out);
+  if (s->outputs->record_print && s->entry_is_recipe && s->outputs->out != nullptr &&
+      (s->c->set.entry == nullptr || s->is_entry)) {
+    ozni_sema_record_dump(s, m, n, s->outputs->out);
   }
   if (s->c->record_json != nullptr && s->entry_is_recipe && (s->c->set.entry == nullptr || s->is_entry)) {
     ozni_sema_record_json(s, m, n);
@@ -139,7 +150,7 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
     uint32_t start, end;
     name_span(n, S(s, n->text), &start, &end);
     ozni_limit_steps(s->c, (ozni_span){m->file, start, end}, s->trail);
-    if (made && s->schedule && s->out != nullptr) {
+    if (made && s->outputs->schedule && s->outputs->out != nullptr) {
       write_schedule(s, &o, n->text);
     }
   }
@@ -156,8 +167,8 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   ozni_sema_finish_entry(s);
   if (s->narration.failed) {
     s->c->oom = true;
-  } else if (s->steps && s->out != nullptr && s->narration.len > 0) {
-    ozni_buf_put(s->out, s->narration.p, s->narration.len);
+  } else if (s->outputs->steps && s->outputs->out != nullptr && s->narration.len > 0) {
+    ozni_buf_put(s->outputs->out, s->narration.p, s->narration.len);
   }
   ozni_buf_discard(&s->narration);
   s->narration = (ozni_buf){.a = s->c->allocator};
@@ -186,7 +197,8 @@ static bool ir_tables(sema *s) {
 bool ozni_sema_std(ozni_project *pr) {
   struct sema_estimates settled = {0};
   struct sema_sched sched = {0};
-  sema s = {.pr = pr, .c = pr->c, .settled = &settled, .sched = &sched};
+  struct sema_outputs outputs = {0};
+  sema s = {.pr = pr, .c = pr->c, .settled = &settled, .sched = &sched, .outputs = &outputs};
   s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
   s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
   if (s.dims == nullptr || s.units == nullptr || !ir_tables(&s)) {
@@ -202,17 +214,14 @@ bool ozni_sema_std(ozni_project *pr) {
 bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir *ir) {
   struct sema_estimates settled = {0};
   struct sema_sched sched = {0};
-  sema s = {.pr = pr,
-            .c = pr->c,
-            .settled = &settled,
-            .sched = &sched,
-            .out = out,
-            .steps = what == OZNI_OUT_STEPS,
-            .requires = what == OZNI_OUT_REQUIRES,
-            .ir_print = what == OZNI_OUT_IR,
-            .schedule = what == OZNI_OUT_SCHEDULE,
-            .record_print = what == OZNI_OUT_RECORD,
-            .ir_keep = ir};
+  struct sema_outputs outputs = {.out = out,
+                                 .steps = what == OZNI_OUT_STEPS,
+                                 .requires = what == OZNI_OUT_REQUIRES,
+                                 .ir_print = what == OZNI_OUT_IR,
+                                 .schedule = what == OZNI_OUT_SCHEDULE,
+                                 .record_print = what == OZNI_OUT_RECORD,
+                                 .ir_keep = ir};
+  sema s = {.pr = pr, .c = pr->c, .settled = &settled, .sched = &sched, .outputs = &outputs};
   s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
   s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
   if (s.dims == nullptr || s.units == nullptr) {
@@ -265,8 +274,8 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
       }
     }
   }
-  if (s.ir_keep != nullptr) {
-    *s.ir_keep = s.ir;
+  if (outputs.ir_keep != nullptr) {
+    *outputs.ir_keep = s.ir;
   }
   ozni_buf_discard(&s.narration);
   pr->c->level = s.level;

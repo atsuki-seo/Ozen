@@ -111,16 +111,16 @@ fresh
 expect diag-count-ok 0 "$pass_line"
 
 fresh
-printf 'static int walk(const sema *s) {\n  return s->out != nullptr;\n}\n' >> "$r/core/src/chk.c"
+printf 'static int walk(const sema *s) {\n  return s->c->steps_json != nullptr;\n}\n' >> "$r/core/src/chk.c"
 expect ask-in-check 1 ' 1 findings, ' "ask	core/src/chk.c	walk	"
 
 fresh
-printf 'static int plan(const sema *s) {\n  return s->schedule ? 1 : 0;\n}\n' >> "$r/core/src/chk.c"
+printf 'static int plan(const sema *s) {\n  return s->c->record_json ? 1 : 0;\n}\n' >> "$r/core/src/chk.c"
 expect ask-other-name 1 ' 1 findings, ' "ask	core/src/chk.c	plan	"
 
 fresh
-sed -i 's/ + s->schedule//' "$r/core/src/out.c"
-expect ask-field-missing 1 '' "ask: fields is found nowhere"
+sed -i 's/ + s->schedule//; s/return s->out != nullptr;/return s->c != nullptr;/' "$r/core/src/out.c"
+expect ask-out-gone-ok 0 "$pass_line"
 
 fresh
 sed -i 's/ + (s->c->record_json != nullptr)//' "$r/core/src/out.c"
