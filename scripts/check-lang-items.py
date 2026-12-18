@@ -89,7 +89,8 @@ def blank(text, strings):
 
 
 def library(folder):
-    """The declarations of the library as {(kind, name)}, and the values of each axis and enum."""
+    """The declarations of the library as {(kind, name)}, and the values of each axis and enum and the modes of each
+    trait."""
     decls, values = set(), {}
     paths = sorted(glob.glob(os.path.join(folder, "**", "*.ozen"), recursive=True))
     if not paths:
@@ -106,7 +107,7 @@ def library(folder):
             if not first:
                 continue
             decls.add((kind, first.group(0)))
-            if kind not in ("axis", "enum"):
+            if kind not in ("axis", "enum", "trait"):
                 continue
             head = text.find("\n", m.start())
             brace = text.find("{", m.start(), len(text) if head < 0 else head)
@@ -124,7 +125,11 @@ def library(folder):
                 elif ch in ")}":
                     depth -= 1
                 if depth == 0 and ch == "\n":
-                    if line.split()[:1] != ["finer"]:
+                    words = line.split()[:1]
+                    if kind == "trait":
+                        if words == ["modes:"]:
+                            found += NAME.findall(line.split(":", 1)[1])
+                    elif words != ["finer"]:
                         found += [w.group(0) for w in map(NAME.match, VALUE_SEP.split(line.strip())) if w]
                     line = ""
                 else:
