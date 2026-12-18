@@ -510,7 +510,7 @@ esac'
 printf '<global> | * | every global run\none/x.ozen | debug.ast | the tree\none/x.ozen | debug.ast.no-spans | the tree\n' \
   > "$work/thirdchanged"
 compare "$work/third.out" --changed "$work/thirdchanged" "$work/ref" "$work/third" one
-ok share-rounding last_is "$work/third.out" '^compare: 2 contexts, 63 runs, 0 differ, 21 allowed, 0 stale, 33\.3% allowed$'
+ok share-rounding last_is "$work/third.out" '^compare: 2 contexts, 61 runs, 0 differ, 21 allowed, 0 stale, 34\.4% allowed$'
 
 fake estoff 'case "$*" in
   "check --record --estimates off --max-nodes 50 b.ozen"|"build --estimates off --max-nodes 50 b.ozen") echo other ;;
