@@ -224,11 +224,9 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   error closes by itself"):
   - **A type that does not resolve**: a food whose type is unknown (`food.file == NONE`, `core/src/sema.c:760`–`:763`:
     `pork: Prok 200 g`, an implicit `prok: 200 g`, a dish's `food: Prok`).
-  - **A declaration with an error**: a declaration of kind `ingredient` (its parts and props included), `trait`,
-    `kind`, `dirt` or `rule`, of the project, a dependency, the std or the estimates package, is **broken** when a
+  - **A declaration with an error**: a declaration of kind `ingredient` (its parts and props included), `alias`, `trait`, `kind`, `dirt` or `rule`, of the project, a dependency, the std or the estimates package, is **broken** when a
     diagnostic whose default severity is error has its span inside the declaration's span, or names it as a duplicate
-    (`NAM004`, the second declaration of `r08f`: the first's name is broken too). A food is broken when its type's
-    declaration is broken, or any trait or kind it descends from, or a dirt its `leaves:` names. The marks are a table
+    (`NAM004`, the second declaration of `r08f`: the first's name is broken too). A food is broken when its type's declaration is broken, or the alias its type names and any alias that alias names (P5-3), or any trait or kind it descends from, or a dirt its `leaves:` names. A rule's mark is read by no food: a project's rule cannot lower the `@fixed` washes, so a broken rule loses no judgement. The marks are a table
     of the project (`ozni_project`, a set of `(file, node)` with the first causing code), built once after
     `ozni_defcheck` and the definitions' checks of `ozni_sema_run` (`check_definitions`), before any entry is
     evaluated, by one function `ozni_safety_marks` that reads the diagnostics' spans (§4.3).
@@ -664,6 +662,45 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   `type` (TYP015); its example now gives `TYP043 [">", "Food"]` and the sentence says so (`G-DOCS-EXAMPLES`).
   - The sweep with every kind after P4-5: `safety_sweep: 530 cases, 6033 mutants, 0 silent, 0 excused, 2584
   closed`, no `cause missing` (the kinds `plus` and `compare`, 9 silent each after P4-2, are closed).
+- **Found by P5-3 (the audit).**
+  - An alias was no declaration of D8: `alias TofuOrPork = Tofu | Prok` relaxed by `--allow undefined` dropped the
+    member and its `SAF001` with `result ok`, and an alias whose members all fail (`alias Misspelt = Prok | Beeef`)
+    the same. The food of an alias is its first member's food with the members as candidates; a member that does not
+    resolve is no candidate, and the written type is the alias, so neither the `file == NONE` rule nor a
+    candidate's declaration saw it. Now an alias is one of D8's declarations, and `food_unknown` and a dish's
+    `food:` read the alias the type names and every alias it names (`broken_walk` follows a union's members). The
+    kind `food-typo:alias` (the first member of an alias misspelt) at the build before the fix: `530 cases, 10
+    mutants, 3 silent` (`parts/alias-hazard-any`, `limits/internal-aliasDepth-exact` twice); after it: `535 cases,
+    20 mutants, 0 silent, 0 excused, 3 closed`. No golden, sample or renderer input changed but the new ones.
+  - Three ways to lose a judgement that D8 leaves out, measured by kinds outside the default set (S112):
+    `action-typo:leaves` (an action's `leaves: X on Y` written `leavs:`) `535 cases, 7 mutants, 5 silent, 0 excused,
+    2 closed`; `name-typo:make` (the recipe a `make` names misspelt) `535 cases, 212 mutants, 58 silent, 0 excused,
+    24 closed`; `name-typo:plate` (the name a plate holds misspelt) `535 cases, 266 mutants, 31 silent, 0 excused, 40
+    closed`. A misspelt `let` name in a step (`cut(hm, …)`) loses the same way: the food is then `LIN006` only, as
+    `+` was before D20. A kitchen's tool misspelt (`board: CutingBoard`), relaxed with `--allow undefined --allow
+    requiresUnmet`, schedules the steps with no board and no wash, `result ok` (probe). §8 holds the three.
+  - A prototype that makes `action` a declaration of D8 and reports `SAF008 [ACTION, CAUSE]` at each call of a
+    broken action changes 37 goldens (`actiondef/*`, `silent/*`, `removed/*`, `typeargs/*` and others whose
+    actions hold an error in `takes`, an effect or an annotation); it was not kept.
+  - A rule is a declaration of D8, but no food reads a rule's mark (`broken_walk` follows traits, kinds, aliases
+    and dirts), so a broken rule's mark changes nothing; a project's rule cannot lower the `@fixed` washes after
+    `Hazard` and `Allergen` either, so a broken rule loses no judgement.
+  - S105's command of §5.2 printed `renamed: 2 differ` at `HEAD`: the `infos=` count of both goldens changed with
+    the removed `NAM006`, which P2-4 masked by hand but the command did not. With `infos=` masked it is `renamed: 0
+    differ`, and it is the check of S61 for `safety/allergen-bowl`, whose `| *` lines of §9 (the rename) let
+    `G-SC-SAME` accept any change of it.
+  - A dependency's own `@allow` had no golden: `packages/dep-own-allow` (green) pins that its `@allow(unended)` and
+    `@allow(undefined)` lower its errors, so `PKG015` counts its one `SAF008`; at the range start the same run was
+    `result ok`.
+  - `scripts/safety-sweep-exceptions.txt` holds its header only: P5-1 wrote no line.
+  - The sweep's misspelling can repair an input misspelt on purpose: with `pork: Prok 10 g` as its one error,
+    `packages/dep-own-allow` gave 2 silent mutants of `food-typo:type`, since `Prok` misspelt is `Pork`; the golden
+    writes `Porc` (misspelt `Proc`). The other goldens that write `Prok` keep another error in each mutant.
+
+In the same commit, the sentence of "Found by P2-1" that reads "an error inside a dish or an alias marks nothing
+
+> an error inside a dish marks nothing (a dish is no kind of D8); an alias was none either until P5-3, which made it
+> one (below).
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; plans A, G and B1 were written but not carried out, so every line number below is that of `7afe2769`
   and moves with them (P0-1 takes them again), and plan G raises the estimates to `0.5.0` before the range start.
@@ -850,8 +887,7 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 
 - **S12** `pork: Prok 200 g` in a recipe gives `SAF008 safetyUnknown ["Prok", "NAM001"]` at the ingredients line,
   beside the `NAM001`.
-- **S13** With `--allow undefined`, `--allow NAM` or `--allow NAM --allow SAF`, the `SAF008` keeps its severity, a
-  `SAF002` is added, and the result is `error`, rc 1.
+- **S13** With `--allow undefined` or `--allow NAM` the cause is lowered and the `SAF008` keeps its severity, with no `SAF002`; with `--allow NAM --allow SAF` a `SAF002 ["SAF"]` is added; the result is `error`, rc 1.
 - **S14** An implicit type misspelt (`prok: 200 g`) gives `SAF008 ["Prok", "NAM001"]` the same way.
 - **S15** A dish whose `food:` does not resolve (`dish/food-undefined`) gives `SAF008` at the `food:`.
 - **S16** A food whose declaration's parent is misspelt (`Alergen<wheat>`, `Hazzard`) gives `SAF008 [FOOD, "NAM001"]`
@@ -872,8 +908,7 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 - **S25** A broken food's other safety judgements are still made from what is known: `ingredient Ham : Meat, Hazard`
   with `leavs: rawMeat` and `minDoneness: done` cut raw gives both `SAF001` and `SAF008 ["Ham", "NAM023"]`.
 - **S26** `SAF008` is the same in the text, JSON and SARIF outputs and whatever `--emit` asks (`G-API-EMIT-SAME`).
-- **S27** `build` and `render` of a recipe with `SAF008` relaxed by `--allow NAM` exit 1, and `build` writes no
-  `out/` folder.
+- **S27** `build` and `render` of a recipe with `SAF008` relaxed by `--allow NAM` exit 1; `build` writes `out/` as a failed build does (`index.json`'s status `error`, `SAF008` in `diagnostics.json`, as S7), and `render` writes no `out/`.
 - **S28** The std, the estimates package, the samples and the renderer inputs give no `SAF008`.
 - **S29** The phrase `diag-safety-unknown` exists in both languages, and `renderers/lib/names.mjs` gives `SAF008` the
   kinds `['name', 'name']`.
@@ -1012,13 +1047,14 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 | `trait-typo:Allergen`, `trait-typo:Hazard` | `Allergen<` → `Alergen<`, `Hazard` → `Hazzard` | the review |
 | `kind-typo:trait`, `kind-typo:diner` | a kind of `Allergen<k>` or of `allergies: [k]` misspelt | the review |
 | `food-typo:type`, `food-typo:implicit` | an ingredients line's type misspelt; an implicit type written misspelt | the review |
-| `field-typo:minDoneness`, `field-typo:leaves` | `minDoneness:` → `minDonenes:`, `leaves:` → `leavs:` | `r08a`, `r08d` |
+| `field-typo:minDoneness`, `field-typo:leaves` | `minDoneness:` → `minDonenes:`, an ingredient's `leaves:` → `leavs:` (not an action's `leaves: X on Y`) | `r08a`, `r08d` |
 | `value-typo:minDoneness`, `value-typo:leaves` | the value of `minDoneness:` misspelt; a dirt of an ingredient's `leaves:` misspelt | `r08b`, `r08e` |
 | `options-typo:diners` | `diners:` → `diner:` | N8-18 |
 | `shadow:traits`, `shadow:leaves`, `shadow:both` | a std ingredient the input uses, written again without its safety traits, its safety dirts, or both | the review, N8-9 |
 | `redeclare` | an ingredient of the input declared again with its `Allergen` and `Hazard` parents removed | `r08f` |
 | `plus`, `compare` | `mix([a, b])` → `mix(a + b)`, → `mix(a == b)` | N8-3, the audit |
 | `food-typo:buy` | the type of a `buy` misspelt | the audit |
+| `food-typo:alias` | the first member of an alias misspelt | the audit (P5-3) |
 | `typearg-first`, `typearg-last` | `<doneness: X` → `<doneness: done, doneness: X`, → `<doneness: X, doneness: done` | B1 |
 | `allergen-kind` | `Allergen<k>` → `Allergen<kind: k, kind: k>` | B1 |
 | `initial-before` | before an `initial: {`, a line `initial: { doneness: done, temp: room }` | B1 |
@@ -1027,6 +1063,7 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 | `diners-before`, `diners-after` | a line `diners: [Diner {}]` before, after a `diners:` line whose brackets balance | B1 |
 | `allergies-before`, `allergies-after` | `allergies: [A]` → `allergies: [], allergies: [A]`, → `allergies: [A], allergies: []` | B1 |
 | `shadow:dirt`, `shadow:trait` (not in the default set, S112) | a std dirt or trait the input uses, written again without its `Hazard`, `Allergen` or `Soiled` parent | D12's alternative |
+| `action-typo:leaves`, `name-typo:make`, `name-typo:plate` (not in the default set, S112) | an action's `leaves: X on Y` → `leavs:`; the recipe of a `make` misspelt; the name a plate holds misspelt | the audit (P5-3), §8 |
 
 ### 4.14 The documents
 
@@ -1082,8 +1119,13 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   `--allow NAM` keeps it.
 - **S111** The sweep fails on a run whose `SAF008` names a cause that is neither in the same output nor behind a
   `PKG015` of the same output.
-- **S112** A kind outside the sweep's default set (`shadow:dirt`, `shadow:trait`) runs only when `--kinds` names it,
-  and does not count towards the standing goal.
+- **S112** A kind outside the sweep's default set (`shadow:dirt`, `shadow:trait`, `action-typo:leaves`, `name-typo:make`, `name-typo:plate`) runs only when `--kinds` names it, and does not count towards the standing goal.
+
+### 4.15.2 Added by the audit (P5-3)
+
+- **S113** An alias whose member does not resolve (`alias TofuOrPork = Tofu | Prok`), or that holds another error,
+  gives `SAF008 [ALIAS, CAUSE]` at the ingredients line, the `buy` or the dish's `food:` that names it or an alias
+  that names it, and `--allow undefined` or `--allow NAM` keeps it (D8, D9).
 
 ### 4.16 The changed outputs (predicted; §9 holds the lines)
 
@@ -1231,7 +1273,7 @@ as `G-SC-TIME` and `G-SC-PUBLIC`, with this file's path.
 | `G-CORE-LANG-ITEMS` | `lint` | the lang item `allergen` (D15) |
 | `G-API-EMIT-SAME`, `G-API-SCHEMA` | `checks` | S26: the new codes the same whatever `--emit` asks; the JSON of the new goldens |
 | `G-API-ESTIMATES-LAYER` | `checks` | S102: `SAF008` the same with the estimates on and off and with the package's variants |
-| `G-CLI-TESTS` | `linux` | S7, S27, S56: `tests/cli/sc-stops-fixed.sh`, `sc-safety-unknown.sh`, `sc-dep-error-bundle.sh` (exit status, no `out/`, no bundle file) |
+| `G-CLI-TESTS` | `linux` | S7, S27, S56: `tests/cli/sc-stops-fixed.sh`, `sc-safety-unknown.sh`, `sc-dep-error-bundle.sh` (exit status, a failed build's `out/`, no `out/` of `render`, no bundle file) |
 | `G-SAMPLE-CHECK`, `G-STD-CHECK`, `G-REND-OUTPUTS` | `checks` | S28, S61: the samples, the std and the rendered outputs unchanged |
 | `G-STD-PHRASES`, `G-REND-TESTS` | `checks` | S29: the phrases of the three codes; `sc-diag-kinds.test.mjs` |
 | `G-DOCS-REFERENCE`, `G-DOCS-EXAMPLES` | `checks` | S89–S91: the generated references and the examples of the fixed diagnostics |
@@ -1255,8 +1297,8 @@ more (`G-REPO-TEST-NAMES`).
 | Test | What it decides | Task |
 | --- | --- | --- |
 | `scripts/test-safety-sweep.sh`: `sweep-two-matches` (a file with three matches of a kind gives two mutants), `sweep-rounds` (a fake `ozen` that shows a new name at each round stops after four), `sweep-list-kinds` (`--list-kinds` prints the default set), `sweep-cause-missing` (a `SAF008` whose cause is not in the output fails, S111), `sweep-measured-kind` (`shadow:dirt` runs only when named, S112), `sweep-silent` (a fake `ozen` whose mutant run is `result ok` with one `SAF001` fewer: `1 silent`), `sweep-closed` (the mutant keeps a fixed error: `0 silent, … 1 closed`), `sweep-rinse` (the same number of wash tasks, one `rinse` for a `wash`: `1 silent`, D22), `sweep-excused` (a line of the exceptions for the case and kind: `1 excused`), `sweep-stale` (a line that excuses nothing: `stale:`, exit 1), `sweep-reason-short` (a reason of five words: refused, exit 1), `sweep-empty` (no case shows a judgement: exit 1), `sweep-deps` (a mutant in `deps/` is run), `sweep-kinds` (`--kinds` limits the kinds); the line of `scripts/selftests.txt`; the row `G-CORE-SAFETY-SWEEP` with the gate `plan:plans/ozen-safety-closed.md`, its tools `py:yaml`; `G-SC-LIST-KINDS` | S82–S88, S104, S111, S112 | P1-1 |
-| `core/tests/unit/test_levels.c` `test_levels_fixed_stops` (a parsed project with `SYN003`, `SYN018`, `MAC003` and `MAC005`, relaxed by name, by category and by `--warn`, each kept with one `SAF002`; `SYN018` and `MAC005` also by an annotation and an options block, which are kept at the range start for `SYN003` and `MAC003` already; `NAM013` of a call relaxed by name lowered); red golden `levels/stops-fixed` (`n15-syntax-allow` with `--allow SYN`, `--allow unexpectedToken`, `--warn unexpectedToken`, `--format json`, `--format sarif`, `debug schedule`, `debug ir`, `check --record`; `n16-limit-allow` with the four limit runs of S4, each beside its unrelaxed run; `r08c` with `--allow removedSyntax`; `r08h` with `--allow internalLimit` and `--allow MAC`); red CLI case `tests/cli/sc-stops-fixed.sh` (`build`, `render` and, in a package, `bundle` with `--allow SYN`: exit 1, no `out/`, no bundle file; S7); green golden `levels/stops-annotation` (S3, S106, the same at the parent); red package golden `packages/dep-syntax-fixed` (S8); `scripts/test-check-tables.sh` `fixed-category-dead`, `fixed-code-under-category`; `scripts/test-refgen.sh` with `- Fixed: yes` under a `SYN` and a `MAC` code | S1–S11, S106 | P1-2 |
-| red goldens `safety/unknown-type` (S12–S14, S24, S26, S97, S102: `Prok` typed and implicit and in a menu's `buy`, two lines and two entries, runs as is, `--allow undefined`, `--allow NAM`, `--allow NAM --allow SAF`, `--format json`, `--format sarif`, `--estimates off`, and an ingredient whose `estimates { … }` section names an unknown key, which gives no `SAF008`), red CLI case `tests/cli/sc-safety-unknown.sh` (`build` and `render` with `--allow NAM`: exit 1, no `out/`; S27), `core/tests/unit/test_safety.c` `test_safety_marks_once` (S30, S31), `safety/unknown-parent` (S16, S19: `Alergen<wheat>`, `Hazzard`, a broken `trait Gluten`), `safety/unknown-fields` (S17: one entry per `r08a`, `r08b`, `r08c`, `r08d`, `r08e`, `r08j`, `r08k`, each with the run that relaxes its error), `safety/unknown-redeclared` (S18), `safety/unknown-dirt` (S20), `safety/unknown-still-judged` (S25), `safety/unknown-first-cause` (S31: a declaration with two errors names the first), `safety/unknown-cause-files/` (S109: a folder golden whose causes lie in two modules); green golden `safety/unknown-unused` (S21–S23: a broken declaration no recipe uses, a declaration with a warning, a step's `TYP015`); the expected outputs of the goldens §3.1 lists for P2-1 and of `dish/food-undefined` (S15); the definitions' paths (`SAF008` listed); `renderers/test/sc-diag-kinds.test.mjs` (S29, S103: `["diners", "NAM013"]` and `["Prok", "NAM001"]` in both languages); `G-STD-PHRASES` (S29); `G-SAMPLE-CHECK`, `G-STD-CHECK` (S28); `G-API-ESTIMATES-LAYER` (S102) | S12–S31, S97, S102, S103, S109 | P2-1 |
+| `core/tests/unit/test_levels.c` `test_levels_fixed_stops` (a parsed project with `SYN003`, `SYN018`, `MAC003` and `MAC005`, relaxed by name, by category and by `--warn`, each kept with one `SAF002`; `SYN018` and `MAC005` also by an annotation and an options block, which are kept at the range start for `SYN003` and `MAC003` already; `NAM013` of a call relaxed by name lowered); red golden `levels/stops-fixed` (`n15-syntax-allow` with `--allow SYN`, `--allow unexpectedToken`, `--warn unexpectedToken`, `--format json`, `--format sarif`, `debug schedule`, `debug ir`, `check --record`; `n16-limit-allow` with the four limit runs of S4, each beside its unrelaxed run; `r08c` with `--allow removedSyntax`; `r08h` with `--allow internalLimit` and `--allow MAC`); red CLI case `tests/cli/sc-stops-fixed.sh` (`build`, `render` and, in a package, `bundle` with `--allow SYN`: exit 1, `build`'s `out/` a failed build's, no `out/` of `render`, no bundle file; S7); green golden `levels/stops-annotation` (S3, S106, the same at the parent); red package golden `packages/dep-syntax-fixed` (S8); `scripts/test-check-tables.sh` `fixed-category-dead`, `fixed-code-under-category`; `scripts/test-refgen.sh` with `- Fixed: yes` under a `SYN` and a `MAC` code | S1–S11, S106 | P1-2 |
+| red goldens `safety/unknown-type` (S12–S14, S24, S26, S97, S102: `Prok` typed and implicit and in a menu's `buy`, two lines and two entries, runs as is, `--allow undefined`, `--allow NAM`, `--allow NAM --allow SAF`, `--format json`, `--format sarif`, `--estimates off`, and an ingredient whose `estimates { … }` section names an unknown key, which gives no `SAF008`), red CLI case `tests/cli/sc-safety-unknown.sh` (`build` and `render` with `--allow NAM`: exit 1, `build`'s `out/` a failed build's, no `out/` of `render`; S27), `core/tests/unit/test_safety.c` `test_safety_marks_once` (S30, S31), `safety/unknown-parent` (S16, S19: `Alergen<wheat>`, `Hazzard`, a broken `trait Gluten`), `safety/unknown-fields` (S17: one entry per `r08a`, `r08b`, `r08c`, `r08d`, `r08e`, `r08j`, `r08k`, each with the run that relaxes its error), `safety/unknown-redeclared` (S18), `safety/unknown-dirt` (S20), `safety/unknown-still-judged` (S25), `safety/unknown-first-cause` (S31: a declaration with two errors names the first), `safety/unknown-cause-files/` (S109: a folder golden whose causes lie in two modules); green golden `safety/unknown-unused` (S21–S23: a broken declaration no recipe uses, a declaration with a warning, a step's `TYP015`); the expected outputs of the goldens §3.1 lists for P2-1 and of `dish/food-undefined` (S15); the definitions' paths (`SAF008` listed); `renderers/test/sc-diag-kinds.test.mjs` (S29, S103: `["diners", "NAM013"]` and `["Prok", "NAM001"]` in both languages); `G-STD-PHRASES` (S29); `G-SAMPLE-CHECK`, `G-STD-CHECK` (S28); `G-API-ESTIMATES-LAYER` (S102) | S12–S31, S97, S102, S103, S109 | P2-1 |
 | red golden `safety/options-diners-typo` (S32, S34, S35: `diner:` relaxed, `Diner { allergy: … }` relaxed, the same block as a `--options FILE` and as a block of `type House : Options`); green golden `config/options-cooks-error` (S33); the expected outputs of plan 7's diner goldens where §4.4 adds `SAF008` | S32–S35 | P2-2 |
 | red golden `safety/requirement-allergen` (S37–S41: a dish's `food: Allergen<egg>` given `Naan` and `Egg`, `food: Allergen` given `Cabbage` and `Naan`, `-> Allergen<egg>`, a mixture with `Naan` for `Allergen<wheat>`, `--allow axisValue`); the expected output of `defs/trait-arg-not-enum` (S36) | S36–S41 | P2-3 |
 | red goldens `names/std-ingredient-reserved` (S42, S43, S45: `ingredient Carrot`, relaxed by name and by `NAM`, beside an `extend ingredient Carrot` in an estimates section), `names/reserved-fixed` (S47: `enum AllergenKind` relaxed by `--allow reservedName`), red package golden `packages/dep-shadow-std` (S44, the dependency's `ingredient Pork` without `Hazard`, the user's `make` of its recipe); the expected outputs of `dish/ingredient-name` (`dish Onion`, S99) and `langitems/other-name-override` (`NAM024`; `peel` and `Fatty` keep `NAM006`, S46); `langitems/reserved-each-kind` unchanged (S100, `G-SC-SAME`); the inputs of `safety/allergen-bowl` and `safety/allergen-in-portion` with `HouseEgg` and their outputs, and the command of S105 (below) | S42–S47, S99, S100, S105 | P2-4 |
@@ -1266,6 +1308,7 @@ more (`G-REPO-TEST-NAMES`).
 | red golden `wash/choose-bound` (S69, S71: `lunch1` and `lunch3` of `p37`, a diner who picks the other alternative); green golden `wash/choose-bound-ingredient` (S70) | S69–S71 | P4-3 |
 | red goldens `safety/make-list-allergen` (S72–S74), `safety/plate-list-allergen` (S75, S107: a list and a tuple); `G-SC-SAME` on the goldens that make a food or a tuple (S76) | S72–S76, S107 | P4-4 |
 | red golden `args/food-arithmetic` (S77–S79, S98: `+`, `-`, `*`, `/`, `==`, `<`, `and` with foods, a list and a choice, on the left and on the right of a quantity, relaxed by name and by `TYP`); green golden `args/quantity-arithmetic` (S80); the expected outputs of `args/range-reversed-size` and `diag/depth-exceeded` (S81); the definitions' paths (`TYP043` listed) | S77–S81, S98 | P4-5 |
+| red golden `safety/unknown-alias` (S113: an alias with a misspelt member, relaxed and not; an alias of misspelt members only; an alias of an alias; a `buy` of an alias in a menu with a wheat-allergic diner); `sweep-list-kinds` of `scripts/test-safety-sweep.sh` with `food-typo:alias`; green package golden `packages/dep-own-allow` (S52: a dependency's own `@allow(unended)` and `@allow(undefined)`) | S52, S113 | P5-3 |
 | `G-DOCS-EXAMPLES`, `G-DOCS-REFERENCE`; in the section of `reference/language.md` that holds `fixedSeverity`, each of `safetyUnknown`, `dependencyErrors`, `foodArithmetic`, `reservedName`, `` `SYN` `` and `` `MAC` `` at least once; `grep -c 'leaves:.*allergen' reference/std.md` 0 | S89–S91 | P5-2 |
 | `G-SC-SAME`, `G-SC-SURFACE` and `G-SC-KINDS` at each gate | S82, S92, S93, S95 | every gate |
 | `G-SC-RELEASE`; `G-REPO-RELEASE-PUBLISHED`; `G-REPO-EST-VERSION`; `G-CORE-SPEED` | S94–S96 | P5-5 |
@@ -1277,7 +1320,7 @@ SC=plans/ozen-safety-closed.md
 START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$SC")
 n=0
 for g in allergen-bowl allergen-in-portion; do
-  m() { sed -E 's/HouseEgg/Egg/g; s/[0-9]+:[0-9]+-[0-9]+:[0-9]+/SPAN/g' | grep -v 'NAM006'; }
+  m() { sed -E 's/HouseEgg/Egg/g; s/[0-9]+:[0-9]+-[0-9]+:[0-9]+/SPAN/g; s/infos=[0-9]+/infos=N/' | grep -v 'NAM006'; }
   diff <(git show "$START:tests/golden/safety/$g.out" | m) <(m < "tests/golden/safety/$g.out") >/dev/null || n=$((n + 1))
 done
 echo "renamed: $n differ"
@@ -1344,7 +1387,7 @@ whether D12's line (ingredients only) is where it should be.
 | S49 | normal | `packages/dep-error-line` (relaxed runs) | leave `PKG015` out of the fixed table | P3-1 |
 | S50 | not applied | `packages/dep-warnings-only` (green) | count warnings | P3-1 |
 | S51 | data | `packages/dep-saf-shown`, `dep-allergen-kind` (shown and counted) | hide the dependency's `SAF` errors | P3-1 |
-| S52 | bounds | `packages/dep-error-line` (`--allow unended`) | count after the user's levels | P3-1 |
+| S52 | bounds | `packages/dep-error-line` (`--allow unended`); `packages/dep-own-allow` (green; the dependency's own `@allow`) | count after the user's levels | P3-1, P5-3 |
 | S53 | path | `packages/dep-error-line` (a dependency of a dependency; two lines) | report only for a `requires` entry | P3-1 |
 | S54 | path | `packages/dep-error-make` | report `SAF008` only at an ingredients line | P3-1 |
 | S55 | normal | `packages/dep-error-safety` (the table of D23) | drop `PKG015` when a `SAF` error is shown | P3-1 |
@@ -1353,7 +1396,7 @@ whether D12's line (ingredients only) is where it should be.
 | S58 | not applied | `G-SC-SAME` at P4-1 with no new line | print the kind's index instead of its name | P4-1 |
 | S59 | data | the greps of §5.2 (P4-1's commit message) | keep `ozni_sema_allergen_kind` in `plan.c` | P4-1 |
 | S60 | normal | `wash/allergen-from-trait` (`Bread`) | read only the declaration's own `leaves:` | P4-2 |
-| S61 | not applied | `G-SC-SAME` on `egg/crack-dirt`, `wash/compat-rules`, `safety/allergen-bowl` | add the marks before the food's own | P4-2 |
+| S61 | not applied | `G-SC-SAME` on `egg/crack-dirt` and `wash/compat-rules`; S105's command on `safety/allergen-bowl` (its `| *` lines of §9 accept any change) | add the marks before the food's own | P4-2 |
 | S62 | data | `G-STD-ALLERGEN-DIRT`; `test-rules-core.sh` `allergen-dirt-*` | read `stdlib/` only, not `estimates/`; accept an empty std | P4-2 |
 | S63 | data | `wash/allergen-once` (one `allergen(egg)` per resource) | add the trait's mark beside the written one | P4-2 |
 | S64 | normal | `names/dirt-allergen-reserved` | not make `allergen` a lang item | P4-2 |
@@ -1406,6 +1449,9 @@ whether D12's line (ingredients only) is where it should be.
 | S110 | persistence | `bundle/dep-error-bundled` | skip the marks of a bundle's modules | P3-1 |
 | S111 | data | `test-safety-sweep.sh` `sweep-cause-missing`; `G-CORE-SAFETY-SWEEP` | drop the check of the cause | P1-1 |
 | S112 | not applied | `test-safety-sweep.sh` `sweep-measured-kind` | put `shadow:dirt` in the default set | P1-1 |
+| S113 | normal | `safety/unknown-alias` (`TofuOrPork`, relaxed and not) | leave `alias` out of D8's declarations | P5-3 |
+| S113 | path | `safety/unknown-alias` (`Outer`, an alias of an alias; `buy Bread` in a menu) | follow only traits and kinds from the written type | P5-3 |
+| S113 | data | the kind `food-typo:alias` (`G-CORE-SAFETY-SWEEP`; `sweep-list-kinds`) | drop the kind | P5-3 |
 
 The sweep's kinds were read against the findings' table of causes (§3): every cause the review found has a kind; the
 causes of a key written twice (`diners:`, `allergies:`, `initial:`, the type arguments, `leaves:`) are B1's eleven
@@ -1439,6 +1485,19 @@ The independent audit of the draft (2026-12-17) gave 34 findings; 32 are taken a
   holds an English identifier is left in §8 with its tone, since the identifiers `diners` and the codes are meant to
   appear.
 
+
+The audit of P5-3 (2026-12-18) read §1, §3, §4, §8, the goldens, the CLI cases, the self-tests and the sweep's
+kinds against the code of the range, with probes of its own, and gave eleven findings. A fault, fixed with its
+test first: an alias whose member does not resolve dropped the member's judgements when relaxed (1): D8, S113,
+`safety/unknown-alias`, the kind `food-typo:alias`. Ways to lose a judgement that D8 leaves out, measured by kinds
+outside the default set and handed to §8 (2 to 4): an action's `leaves:` with an error (`action-typo:leaves`, 5
+silent of 7); a name that does not resolve in a recipe or a menu (`name-typo:make`, 58 of 212; `name-typo:plate`,
+31 of 266); a kitchen's tool misspelt (a probe). §4 against the code (5 to 8): S13's `SAF002` (only `--allow SAF`
+adds one), S27's `out/` of `build` (a failed build's, as S7), §4.13's `field-typo:leaves` (an ingredient's
+`leaves:` only), D8's `rule` (no reader of its mark). Checks that did not decide what they named (9, 10): S105's
+command did not mask `infos=` (`renamed: 2 differ` at `HEAD`), and S61's `safety/allergen-bowl` rested on it, not
+on `G-SC-SAME`; S52's clause on a dependency's own annotations had no golden: `packages/dep-own-allow`. §8 against
+a command (11): its item of the exceptions is decided, since `scripts/safety-sweep-exceptions.txt` holds no line.
 ---
 
 ## 6. Phases and tasks
@@ -1564,7 +1623,10 @@ runs after this plan, changes the entry of `core/src/resolve.c`; P2-4 changes on
 - The tone of the words of `SAF008`, `PKG015` and `TYP043` in English and Japanese (D7, D13, D20), and whether a Japanese sentence that shows `diners` or a code reads well; their placeholders are `G-STD-PHRASES`'s — Reason a command cannot decide: whether a sentence reads well to a writer is a person's reading.
 - Whether `SAF008` beside its cause (a `NAM001` and a `SAF008` for one misspelt type) reads as one fault to fix, or as two (R8.7's weakness); that the cause is in the same output is the sweep's (S111) — Reason a command cannot decide: whether a second error helps or distracts is a person's reading of the output.
 - Whether D12's line holds: a declaration with a std ingredient's name is an error, while a project's `dirt rawMeat` or `trait Meat` that drops a safety trait stays an info `NAM006`; P5-1 found none: `--kinds shadow:dirt,shadow:trait` gives `safety_sweep: 530 cases, 57 mutants, 0 silent, 0 excused, 0 closed` (S112) — Reason a command cannot decide: the count is a command's, but where the language draws the line is a choice of scope that Q4 drew at ingredients.
-- Each line of `scripts/safety-sweep-exceptions.txt` that P5-1 writes, if any — Reason a command cannot decide: whether a silent loss is outside U6 is a reading of the criterion, which the line's reason states but a command cannot judge.
+
+- Whether an action belongs to D8's declarations: an action whose `leaves:` holds an error (`leavs:`, a misspelt resource or parameter), relaxed, drops the dirt it carries and the wash after it with `result ok` (`--kinds action-typo:leaves`: 7 mutants, 5 silent); the recommended answer is to make `action` a declaration of D8 and report `SAF008 [ACTION, CAUSE]` at each call of a broken action, which changes 37 goldens (P5-3's prototype) — Reason a command cannot decide: whether an action's own definition is safety material, and whether 37 more errors are worth it, is a choice of U6's scope, not a fact a run finds.
+- Whether a name that does not resolve in a recipe or a menu (the recipe of a `make`, the name a plate or a step holds) closes as N8-3 did: relaxed by `--allow undefined` (and `--allow unended`), it drops the food it stood for and the food's judgements with `result ok` (`--kinds name-typo:make`: 212 mutants, 58 silent; `--kinds name-typo:plate`: 266 mutants, 31 silent); the choices are a fixed `undefined` inside a body, a `SAF008 [NAME, "NAM001"]` where the value is plated or made, or the class left as a relaxation the writer chose — Reason a command cannot decide: D8 left a recipe's own errors out, and where U6 ends inside a body is the owner's reading of the criterion.
+- Whether a kitchen is safety material: a tool misspelt (`board: CutingBoard`), relaxed with `--allow undefined --allow requiresUnmet`, schedules the steps with no board and drops the wash between them (a probe of P5-3), as `--allow requiresUnmet` alone does — Reason a command cannot decide: whether relaxing an unmet kitchen is the writer's choice, as `--allow pickUnmatched` was judged (N8-14), is a reading of U6.
 
 ---
 
@@ -1591,6 +1653,7 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
 - Phase gate P1-3: the first `push-local` failed `G-CORE-CURRENT-SYNTAX` (an input of `levels/stops-fixed` gave `SYN018`, which only `tests/golden/removed` and `silent` may); `283d546b` moved it to `removed/stops-fixed`; then `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-SC-SAME` `compare: 2697 contexts, 84965 runs, 0 differ, 501 allowed, 0 stale, 0.6% allowed`; `G-SC-SURFACE` `surface: 0 0 0`; `G-SC-KINDS` (Phase 1's kinds) `safety_sweep: 331 cases, 1150 mutants, 0 silent, 0 excused, 815 closed`; `G-SC-LIST-KINDS` `kinds: 0 differ`; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `62dbbaae`; ci.yml run 50147637881 and agents.yml run 50147637871 succeeded.
 - Phase gate P2-5: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-SC-SAME` `compare: 2754 contexts, 86846 runs, 0 differ, 17975 allowed, 0 stale, 20.7% allowed`; `G-SC-SURFACE` `surface: 0 0 0`; `G-SC-KINDS` (Phase 2's kinds) `safety_sweep: 494 cases, 5356 mutants, 0 silent, 0 excused, 2294 closed` (37 `cause missing`, every one in a dependency's files, which P3-1 closes); `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `0e2d6053`; ci.yml run 50177849319 and agents.yml run 50177849346 succeeded.
 - Phase gate P3-2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-SC-SAME` `compare: 2838 contexts, 89022 runs, 0 differ, 19830 allowed, 0 stale, 22.3% allowed`; `G-SC-SURFACE` `surface: 0 0 0`; `G-SC-KINDS` (Phase 2's kinds) `safety_sweep: 517 cases, 5883 mutants, 0 silent, 0 excused, 2438 closed`; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `b176a5f2`; ci.yml run 50198288478 and agents.yml run 50198288368 succeeded.
+- Phase gate P4-6: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-SC-SAME` `compare: 2879 contexts, 90377 runs, 0 differ, 21043 allowed, 0 stale, 23.3% allowed`; `G-SC-SURFACE` `surface: 0 0 0`; `G-SC-LIST-KINDS` `kinds: 0 differ`; `G-SC-KINDS` (every kind) `safety_sweep: 530 cases, 6033 mutants, 0 silent, 0 excused, 2584 closed`; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `be666fba`; ci.yml run 50216946003 and agents.yml run 50216946023 succeeded. P5-1's push `2f239627`: ci.yml run 50220579972 ran `G-CORE-SAFETY-SWEEP` in `checks` in 57 s.
 - Changed output: tests/golden/levels/stops-fixed --allow SYN syntax.ozen | * | SYN is fixed (D6, S1, S7): --allow of the category keeps the syntax error, the result is error, and SAF002 is at the start of the file
 - Changed output: tests/golden/levels/stops-fixed --allow unexpectedToken syntax.ozen | * | SYN is fixed (D6, S2): --allow by name keeps the syntax error and gives SAF002 at the start of the file
 - Changed output: tests/golden/levels/stops-fixed --warn unexpectedToken syntax.ozen | * | SYN is fixed (D6, S2): --warn keeps the syntax error an error and gives SAF002 at the start of the file
@@ -2656,6 +2719,48 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
 - Changed output: tests/golden/wash/choose-bound.ozen --entry lunchThree --kitchen home --options threeDiners | check.mask-bindings-types | the output shows the change that the line of this context gives, beside the definitions' TYP043 foodArithmetic (D20, S91), which the mask of every context does not reach here
 - Changed output: tests/golden/wash/choose-bound.ozen --entry lunchThree --kitchen home --options threeDiners | check.mask-golden-json | the output shows the change that the line of this context gives, beside the definitions' TYP043 foodArithmetic (D20, S91), which the mask of every context does not reach here
 - Changed output: tests/golden/wash/choose-bound.ozen --entry lunchThree --kitchen home --options threeDiners | render | the output shows the change that the line of this context gives, beside the definitions' TYP043 foodArithmetic (D20, S91), which the mask of every context does not reach here
+- Changed output: tests/golden/packages/dep-own-allow | * | new golden: a dependency's own @allow(unended) and @allow(undefined) lower its errors, so PKG015 counts only its SAF008, which the annotation cannot lower, with and without the user's --allow unended (D13, S52); at the range start the dependency's misspelt type was hidden and the run ended result ok
+- Changed output: tests/golden/packages/dep-own-allow --allow unended | * | new golden: a dependency's own @allow(unended) and @allow(undefined) lower its errors, so PKG015 counts only its SAF008, which the annotation cannot lower, with and without the user's --allow unended (D13, S52); at the range start the dependency's misspelt type was hidden and the run ended result ok
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry stirFry | * | new golden: an alias whose member does not resolve gives SAF008 [ALIAS, "NAM001"] where a recipe or a menu takes it, relaxed or not, as a misspelt ingredient type does (D8, D9, S113)
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry stirFry --allow undefined | * | new golden: an alias whose member does not resolve gives SAF008 [ALIAS, "NAM001"] where a recipe or a menu takes it, relaxed or not, as a misspelt ingredient type does (D8, D9, S113)
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry bothMisspelt --allow NAM | * | new golden: an alias whose member does not resolve gives SAF008 [ALIAS, "NAM001"] where a recipe or a menu takes it, relaxed or not, as a misspelt ingredient type does (D8, D9, S113)
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry nestedStir --allow undefined | * | new golden: an alias whose member does not resolve gives SAF008 [ALIAS, "NAM001"] where a recipe or a menu takes it, relaxed or not, as a misspelt ingredient type does (D8, D9, S113)
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry breadLunch --options wheatFree --allow undefined | * | new golden: an alias whose member does not resolve gives SAF008 [ALIAS, "NAM001"] where a recipe or a menu takes it, relaxed or not, as a misspelt ingredient type does (D8, D9, S113)
+- Changed output: tests/golden/packages/dep-own-allow --allow unended | check.emit-all | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/packages/dep-own-allow --allow unended | check.emit-definitions | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/packages/dep-own-allow --allow unended | check.mask-bindings | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/packages/dep-own-allow --allow unended | check.mask-bindings-types | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/packages/dep-own-allow --allow unended | check.mask-golden-json | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/packages/dep-own-allow | check.emit-all | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/packages/dep-own-allow | check.emit-definitions | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/packages/dep-own-allow | check.mask-bindings | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/packages/dep-own-allow | check.mask-bindings-types | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/packages/dep-own-allow | check.mask-golden-json | new golden: PKG015 counts the dependency's SAF008 only, its own annotations lowering the rest (D13, S52), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry bothMisspelt --allow NAM | check.emit-all | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry bothMisspelt --allow NAM | check.emit-definitions | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry bothMisspelt --allow NAM | check.mask-bindings | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry bothMisspelt --allow NAM | check.mask-bindings-types | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry bothMisspelt --allow NAM | check.mask-golden-json | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry bothMisspelt --allow NAM | render | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry breadLunch --options wheatFree --allow undefined | check.emit-all | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry breadLunch --options wheatFree --allow undefined | check.emit-definitions | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry breadLunch --options wheatFree --allow undefined | check.mask-bindings | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry breadLunch --options wheatFree --allow undefined | check.mask-bindings-types | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry breadLunch --options wheatFree --allow undefined | check.mask-golden-json | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry breadLunch --options wheatFree --allow undefined | render | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry nestedStir --allow undefined | check.emit-all | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry nestedStir --allow undefined | check.emit-definitions | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry nestedStir --allow undefined | check.mask-bindings | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry nestedStir --allow undefined | check.mask-bindings-types | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry nestedStir --allow undefined | check.mask-golden-json | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry nestedStir --allow undefined | render | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry stirFry --allow undefined | check.emit-all | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry stirFry --allow undefined | check.emit-definitions | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry stirFry --allow undefined | check.mask-bindings | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry stirFry --allow undefined | check.mask-bindings-types | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry stirFry --allow undefined | check.mask-golden-json | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry stirFry --allow undefined | render | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
+- Changed output: tests/golden/safety/unknown-alias.ozen --entry stirFry | render | new golden: an alias whose member does not resolve gives SAF008 at its use (D8, D9, S113), beside the definitions' changes
 
 ---
 
