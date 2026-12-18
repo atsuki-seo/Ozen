@@ -781,6 +781,45 @@ static const char *core_target(const char *target) {
   return alone || (t != nullptr && strcmp(t, "package.ozen") == 0) ? nullptr : target;
 }
 
+/* The core matches a FILE target with the path from the package's folder; only the file's folder is resolved, so a
+   linked file keeps its own name. */
+static char *package_path(const char *arg) {
+  struct stat st;
+  if (stat(arg, &st) != 0 || !S_ISREG(st.st_mode)) {
+    return nullptr;
+  }
+  const char *slash = strrchr(arg, '/');
+  char dir[4096];
+  snprintf(dir, sizeof dir, "%.*s", slash == nullptr ? 1 : slash == arg ? 1 : (int)(slash - arg),
+           slash == nullptr ? "." : arg);
+  char *real = realpath(dir, nullptr), *root = realpath(".", nullptr), *rel = nullptr;
+  size_t n = root != nullptr ? strlen(root) : 0;
+  if (real != nullptr && root != nullptr && strncmp(real, root, n) == 0 && (real[n] == '\0' || real[n] == '/')) {
+    const char *sub = real[n] == '/' ? real + n + 1 : "";
+    const char *base = slash == nullptr ? arg : slash + 1;
+    size_t len = strlen(sub) + strlen(base) + 2;
+    rel = malloc(len);
+    if (rel != nullptr) {
+      snprintf(rel, len, "%s%s%s", sub, sub[0] != '\0' ? "/" : "", base);
+    }
+  }
+  free(real);
+  free(root);
+  return rel;
+}
+
+static void package_targets(int nargs, char **args) {
+  for (int k = 0; stat_file("package.ozen") && k < nargs; k++) {
+    char *rel = package_path(args[k]);
+    const char *typed = strncmp(args[k], "./", 2) == 0 ? args[k] + 2 : args[k];
+    if (rel != nullptr && strcmp(rel, typed) != 0) {
+      args[k] = rel;
+    } else {
+      free(rel);
+    }
+  }
+}
+
 typedef struct config_text {
   char *text;
   size_t len;
@@ -1958,6 +1997,9 @@ int main(int argc, char **argv) {
   int skip = strchr(command->name, ' ') != nullptr ? 3 : 2;
   int nargs = n - skip;
   char **args = argv + skip;
+  if ((command->bit & (CMD_CHECK | CMD_BUILD | CMD_RENDER | CMD_BUNDLE | CMD_CHECKING_DEBUG | CMD_PROJECT_DEBUG)) != 0) {
+    package_targets(nargs, args);
+  }
   ozni_mode mode = OZNI_MODE_CHECK;
   switch (command->bit) {
   case CMD_CHECK:
