@@ -72,7 +72,7 @@ OZEN_FLAG("--max-input-bytes", nullptr, "N", FLAG_MAX_INPUT_BYTES, nullptr, null
 OZEN_FLAG("--max-depth", nullptr, "N", FLAG_MAX_DEPTH, nullptr, nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_PROJECT_DEBUG, USAGE_LISTED, nullptr)
 OZEN_FLAG("--max-nodes", nullptr, "N", FLAG_MAX_NODES, nullptr, nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_PROJECT_DEBUG, USAGE_LISTED, nullptr)
 OZEN_FLAG("--max-steps", nullptr, "N", FLAG_MAX_STEPS, nullptr, nullptr, REPEAT_ONCE, CMD_RUNS | CMD_BUNDLE | CMD_PROJECT_DEBUG, USAGE_LISTED, nullptr)
-OZEN_FLAG("--fail-alloc-at", nullptr, "N", FLAG_FAIL_ALLOC_AT, nullptr, nullptr, REPEAT_ONCE, CMD_CORE, USAGE_LISTED, nullptr)
+OZEN_FLAG("--fail-alloc-at", nullptr, "N", FLAG_FAIL_ALLOC_AT, nullptr, nullptr, REPEAT_ONCE, CMD_CORE, USAGE_HIDDEN, nullptr)
 OZEN_FLAG("--kind", nullptr, "recipe|schedule|shopping|html|settings", FLAG_VALUE, nullptr, &opt.kind, REPEAT_ONCE, CMD_RENDER, USAGE_LISTED, "render:  ")
 OZEN_FLAG("--lang", nullptr, "ja|en", FLAG_VALUE, nullptr, &opt.lang, REPEAT_ONCE, CMD_RENDER, USAGE_LISTED, nullptr)
 OZEN_FLAG("--dialect", nullptr, "NAME", FLAG_VALUE, nullptr, &opt.dialect, REPEAT_ONCE, CMD_RENDER, USAGE_LISTED, nullptr)

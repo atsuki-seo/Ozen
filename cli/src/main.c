@@ -216,6 +216,7 @@ typedef enum repeat_rule : uint8_t {
 typedef enum usage_place : uint8_t {
   USAGE_LISTED,
   USAGE_IN_COMMAND,
+  USAGE_HIDDEN,
 } usage_place;
 
 enum : uint32_t {
@@ -308,7 +309,7 @@ static void put_usage(FILE *f) {
         "       ozen check [OPTIONS] [ENTRY|FILE]\n"
         "       ozen build [OPTIONS] [ENTRY|FILE...]\n"
         "       ozen render [OPTIONS] [ENTRY|FILE]\n"
-        "       ozen bundle [ENTRY] [-o FILE]\n"
+        "       ozen bundle [ENTRY|DIR] [-o FILE]\n"
         "       ozen unbundle FILE [-o DIR]\n"
         "       ozen debug ast [--no-spans] [--rules] FILE\n"
         "       ozen debug modules\n"
@@ -1912,6 +1913,13 @@ int main(int argc, char **argv) {
   if (help >= 0) {
     return help;
   }
+  for (int i = 1; argc > 2 && i < argc; i++) {
+    const struct command_row *alone = find_command(argv[i], nullptr);
+    if (alone != nullptr && alone->bit == CMD_VERSION) {
+      fprintf(stderr, "cli: %s takes no other argument\n", alone->name);
+      return 2;
+    }
+  }
   heap h = {0, 0};
   ozni_allocator a = {heap_alloc, heap_release, &h};
   limits = ozni_default_limits();
@@ -1945,11 +1953,8 @@ int main(int argc, char **argv) {
   case CMD_UNBUNDLE:
     return unbundle(&a, nargs, args);
   case CMD_VERSION:
-    if (nargs == 0) {
-      puts("ozen " OZEN_VERSION);
-      return 0;
-    }
-    return usage();
+    puts("ozen " OZEN_VERSION);
+    return 0;
   case CMD_DEBUG_AST:
     return debug_ast(&a, nargs, args);
   case CMD_DEBUG_OPTIONS:
