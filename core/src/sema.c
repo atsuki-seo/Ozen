@@ -5969,7 +5969,7 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
   }
 }
 
-void ozni_sema_label(food *f, ozni_index name, ozni_span span) {
+static void ozni_sema_label(food *f, ozni_index name, ozni_span span) {
   if (f != nullptr && f->label == 0) {
     f->label = name;
     f->label_span = span;
@@ -7304,8 +7304,8 @@ void ozni_sema_diag_once(sema *s, ozni_diag_id id, ozni_index file, const ozni_n
   diag_once_at(s, id, file, n->span.start, n->span.end, args, nargs);
 }
 
-void ozni_sema_check_result(sema *s, ozni_index name, ozni_index tfile, ozni_index type, const food *f, ozni_index file,
-                            const ozni_node *at) {
+static void ozni_sema_check_result(sema *s, ozni_index name, ozni_index tfile, ozni_index type, const food *f,
+                                   ozni_index file, const ozni_node *at) {
   if (f == nullptr || f->file == NONE || !ozni_written_sound(s->pr, mod_at_node(s, tfile, type), tfile, type)) {
     return;
   }
@@ -7369,7 +7369,7 @@ static bool result_kind_fits(sema *s, ozni_index file, ozni_index type) {
   return k == OZNI_N_Ingredient || k == OZNI_N_Alias || k == OZNI_N_Trait || k == OZNI_N_Dish;
 }
 
-ozni_index ozni_sema_dish_food(const sema *s, ozni_index dfile, ozni_index dish) {
+static ozni_index ozni_sema_dish_food(const sema *s, ozni_index dfile, ozni_index dish) {
   for (ozni_index c = nd(s, dfile, dish)->first; c != 0; c = nd(s, dfile, c)->next) {
     const ozni_node *cn = nd(s, dfile, c);
     if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), "food") && cn->first != 0 &&

@@ -484,13 +484,13 @@ static const ozni_node *dish_field(sema *s, ozni_index df, ozni_index dn, const 
   return nullptr;
 }
 
-bool ozni_sema_dish_liquid(sema *s, const food *f) {
+static bool ozni_sema_dish_liquid(sema *s, const food *f) {
   ozni_index df, dn;
   const ozni_node *v = dish_of(s, f, &df, &dn) ? dish_field(s, df, dn, "liquid") : nullptr;
   return v != nullptr && v->kind == OZNI_N_Bool && str_is(S(s, v->text), "true");
 }
 
-ozni_index ozni_sema_dish_serve(sema *s, const food *f) {
+static ozni_index ozni_sema_dish_serve(sema *s, const food *f) {
   ozni_index df, dn;
   const ozni_node *v = dish_of(s, f, &df, &dn) ? dish_field(s, df, dn, "serve") : nullptr;
   return v != nullptr && v->kind == OZNI_N_Name &&

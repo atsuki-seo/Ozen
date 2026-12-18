@@ -21,7 +21,7 @@ static ozni_i128 iadd(ozni_i128 a, ozni_i128 b) {
 
 ozni_rat ozni_rat_int(int64_t v) { return (ozni_rat){v, 1}; }
 
-ozni_status ozni_rat_from_i128(ozni_i128 n, ozni_u128 d, ozni_rat *out) {
+static ozni_status ozni_rat_from_i128(ozni_i128 n, ozni_u128 d, ozni_rat *out) {
   if (ozni_u128_is_zero(d)) {
     return OZNI_DIVZERO;
   }

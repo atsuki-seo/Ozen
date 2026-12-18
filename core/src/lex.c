@@ -11,7 +11,7 @@ static const char *const reserved[] = {
     "requires", "serve",  "steps",   "takes", "true",    "uses",   "variant", "where",
 };
 
-bool ozni_is_reserved(const char *s, size_t n) {
+static bool ozni_is_reserved(const char *s, size_t n) {
   for (size_t i = 0; i < sizeof reserved / sizeof reserved[0]; i++) {
     if (strlen(reserved[i]) == n && memcmp(reserved[i], s, n) == 0) {
       return true;

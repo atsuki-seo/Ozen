@@ -541,7 +541,6 @@ uint32_t ozni_sema_variant_list(sema *s, ozni_index afile, ozni_index anode, act
 bool ozni_sema_food_allergen(sema *s, const food *f, ozni_index kind);
 bool ozni_sema_allergen_req(sema *s, ozni_index file, ozni_index type);
 void ozni_sema_rslot_add(sema *s, rslot r);
-void ozni_sema_label(food *f, ozni_index name, ozni_span span);
 void ozni_sema_eval_block(sema *s, ozni_index block);
 uint8_t ozni_sema_annotation_timing(sema *s, ozni_index file, ozni_index annotation, ozni_rat *limit, ozni_index *on);
 uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on);
@@ -553,8 +552,6 @@ bool ozni_sema_runny(sema *s, const food *f);
 void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozni_index holder);
 void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req *req);
 bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni_qty *load, ozni_qty *cap);
-bool ozni_sema_dish_liquid(sema *s, const food *f);
-ozni_index ozni_sema_dish_serve(sema *s, const food *f);
 void ozni_sema_check_serve_temp(sema *s, const ozni_node *item, const food *f);
 uint8_t ozni_sema_dish_hold(sema *s, const food *f);
 void ozni_sema_check_serve_hold(sema *s, ozni_index plate, ozni_index item, const food *f);
@@ -584,10 +581,7 @@ void ozni_sema_no_plating(sema *s, ozni_index file, const ozni_node *entry);
 void ozni_sema_wrap_entry(sema *s, ozni_index file, const ozni_node *entry);
 void ozni_sema_check_diners(sema *s, const ozni_node *entry);
 void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param);
-void ozni_sema_check_result(sema *s, ozni_index name, ozni_index tfile, ozni_index type, const food *f, ozni_index file,
-                            const ozni_node *at);
 void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *rec, value made);
-ozni_index ozni_sema_dish_food(const sema *s, ozni_index dfile, ozni_index dish);
 bool ozni_sema_stands_alone(sema *s, ozni_index file, ozni_index entry);
 bool ozni_sema_person_allergic(sema *s, ozni_index file, ozni_index person, ozni_index kind);
 bool ozni_sema_kind_is(sema *s, ozni_index kfile, ozni_index knode, ozni_index name, uint32_t depth);

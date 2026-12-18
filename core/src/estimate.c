@@ -9,7 +9,7 @@
 #include "estimate_items.def"
 #undef OZNI_LANG
 
-bool ozni_estimates_code(ozni_diag_id id) {
+static bool ozni_estimates_code(ozni_diag_id id) {
   return ozni_diag_layer(id) == OZNI_LAYER_ANALYSIS;
 }
 
@@ -276,8 +276,9 @@ static rise_kind rise_of(const reading *r, ozni_index heat, const ozni_est_part 
   return RISE_FOUND;
 }
 
-bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
-                             const ozni_est_part *part, ozni_est_sources *used, ozni_ival *out) {
+static bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action,
+                                    ozni_index stage, const ozni_est_part *part, ozni_est_sources *used,
+                                    ozni_ival *out) {
   reading r = {s, c, pr, used};
   ozni_index file, section;
   if (part->file == UINT32_MAX || !ozni_project_estimates(pr, part->file, part->node, &file, &section)) {

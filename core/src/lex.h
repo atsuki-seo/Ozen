@@ -52,6 +52,5 @@ typedef struct ozni_token {
 } ozni_token;
 
 [[nodiscard]] bool ozni_lex(ozni_ctx *c, ozni_index file, ozni_table *tokens);
-bool ozni_is_reserved(const char *s, size_t n);
 
 #endif

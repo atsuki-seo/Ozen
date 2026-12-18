@@ -33,7 +33,6 @@ typedef enum ozni_status : uint8_t { OZNI_OK, OZNI_OVERFLOW, OZNI_DIVZERO } ozni
 constexpr int64_t OZNI_RAT_MAX = INT64_MAX;
 
 ozni_rat ozni_rat_int(int64_t v);
-[[nodiscard]] ozni_status ozni_rat_from_i128(ozni_i128 n, ozni_u128 d, ozni_rat *out);
 [[nodiscard]] ozni_status ozni_rat_make(int64_t n, int64_t d, ozni_rat *out);
 [[nodiscard]] ozni_status ozni_rat_add(ozni_rat a, ozni_rat b, ozni_rat *out);
 [[nodiscard]] ozni_status ozni_rat_sub(ozni_rat a, ozni_rat b, ozni_rat *out);
