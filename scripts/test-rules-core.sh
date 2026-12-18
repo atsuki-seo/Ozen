@@ -741,6 +741,131 @@ expect field-literal-other-word-ok "$r" 0 "field-names: 5 items, 0 failed" field
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/layers.txt"; commit "$r"
 expect field-names-empty-input "$r" 1 "field-names: 0 items, 2 failed" field-names
 
+# writers: one function of the output layer writes a name as JSON, and only core/src/buf.c turns an integer into
+# decimal digits
+writers_repo() {
+  local r
+  r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
+  printf 'core/src/buf.c\tbase\ncore/src/units.c\tcheck\ncore/src/plan.c\tschedule\n' > "$r/scripts/layers.txt"
+  printf 'core/src/ir_out.c\toutput\ncore/src/record_out.c\toutput\n' >> "$r/scripts/layers.txt"
+  printf 'void ozni_buf_putu(ozni_buf *b, uint64_t v) { char out[20]; ozni_buf_put(b, out, ozni_u64_digits(out, v)); }\n' \
+    > "$r/core/src/buf.c"
+  printf 'static uint64_t whole(uint64_t v) { return v / 10; }\n' > "$r/core/src/units.c"
+  printf 'static uint32_t count(uint32_t x) { x /= 10; return x %% 10; }\n' > "$r/core/src/plan.c"
+  cat > "$r/core/src/ir_out.c" <<'EOF'
+void ozni_out_json_name(sema *s, ozni_buf *b, ozni_index name) {
+  if (name == 0) {
+    ozni_buf_puts(b, "null");
+    return;
+  }
+  ozni_str t = S(s, name);
+  ozni_buf_json(b, t.p, t.len);
+}
+
+static void put_json_key(sema *s, ozni_buf *b, ozni_index name) {
+  ozni_buf_puts(b, "{\"key\":");
+  ozni_out_json_name(s, b, name);
+  ozni_buf_puts(b, "}");
+}
+EOF
+  cat > "$r/core/src/record_out.c" <<'EOF'
+static void json_string(sema *s, ozni_buf *b, ozni_index name) {
+  if (name == 0) {
+    ozni_buf_puts(b, "\"\"");
+    return;
+  }
+  ozni_str v = S(s, name);
+  ozni_buf_json(b, v.p, v.len);
+}
+EOF
+  commit "$r"
+  printf '%s\n' "$r"
+}
+r=$(writers_repo)
+expect writers-ok "$r" 0 "writers: 7 items, 0 failed" writers
+# The range start's json_name of record_out.c: put_json_name's body with the local v for t.
+r=$(writers_repo); cat >> "$r/core/src/record_out.c" <<'EOF'
+
+static void json_name(sema *s, ozni_buf *b, ozni_index name) {
+  if (name == 0) {
+    ozni_buf_puts(b, "null");
+    return;
+  }
+  ozni_str v = S(s, name);
+  ozni_buf_json(b, v.p, v.len);
+}
+EOF
+commit "$r"
+expect writers-json-name-copy "$r" 1 "writers: 8 items, 1 failed" writers
+saw writers-json-name-copy-shown '      | core/src/record_out.c:10: json_name has the body of ozni_out_json_name'
+r=$(writers_repo); sed -i 's/\bozni_out_json_name(sema/put_json_name(sema/' "$r/core/src/ir_out.c"; commit "$r"
+expect writers-json-name-missing "$r" 1 "writers: 7 items, 1 failed" writers
+# The range start's unit_label of plan.c.
+r=$(writers_repo); cat >> "$r/core/src/plan.c" <<'EOF'
+static size_t label(char *buf, size_t len, uint32_t number) {
+  char rev[12];
+  size_t nd_len = 0;
+  do {
+    rev[nd_len++] = (char)('0' + number % 10);
+    number /= 10;
+  } while (number != 0);
+  while (nd_len > 0) {
+    buf[len++] = rev[--nd_len];
+  }
+  return len;
+}
+EOF
+commit "$r"
+expect writers-digits "$r" 1 "writers: 7 items, 1 failed" writers
+saw writers-digits-shown '      | core/src/plan.c:6: the digits of number'
+# The range start's form of serve.c: the division in the loop's head.
+r=$(writers_repo); cat >> "$r/core/src/units.c" <<'EOF'
+static size_t need(char *rev, uint32_t need) {
+  size_t len = 0;
+  for (uint32_t x = need; len == 0 || x != 0; x /= 10) {
+    rev[len++] = (char)('0' + x % 10);
+  }
+  return len;
+}
+EOF
+commit "$r"
+expect writers-digits-for "$r" 1 "writers: 7 items, 1 failed" writers
+saw writers-digits-for-shown '      | core/src/units.c:5: the digits of x'
+r=$(writers_repo); cat >> "$r/core/src/buf.c" <<'EOF'
+uint32_t ozni_u64_digits(char out[20], uint64_t v) {
+  char rev[20];
+  uint32_t n = 0;
+  do {
+    rev[n++] = (char)('0' + v % 10);
+    v /= 10;
+  } while (v != 0);
+  for (uint32_t i = 0; i < n; i++) {
+    out[i] = rev[n - 1 - i];
+  }
+  return n;
+}
+EOF
+commit "$r"
+expect writers-buf-ok "$r" 0 "writers: 7 items, 0 failed" writers
+# The range start's fraction digits of units.c: no division of frac by 10.
+r=$(writers_repo); cat >> "$r/core/src/units.c" <<'EOF'
+static int fraction(char *digits, uint64_t frac, uint64_t scale) {
+  int n = 0;
+  for (uint64_t sc = scale / 10; sc > 0; sc /= 10) {
+    digits[n++] = (char)('0' + (frac / sc) % 10);
+  }
+  return n;
+}
+EOF
+commit "$r"
+expect writers-fraction-ok "$r" 0 "writers: 7 items, 0 failed" writers
+# A digit and a division of one name in two functions are no loop.
+r=$(writers_repo); printf "static char last(uint32_t x) { return (char)('0' + x %% 10); }\n" >> "$r/core/src/units.c"
+printf 'static uint32_t drop(uint32_t x) { x /= 10; return x; }\n' >> "$r/core/src/units.c"; commit "$r"
+expect writers-two-functions-ok "$r" 0 "writers: 7 items, 0 failed" writers
+r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/layers.txt"; commit "$r"
+expect writers-empty-input "$r" 1 "writers: 0 items, 3 failed" writers
+
 # speed: the fake build-plain.sh copies the commit's ozen.sh as its command, so a tag and HEAD each sleep as written
 # speed_repo HEAD_BODY [TAG_BODY]: a tag v0.1.0 whose command runs TAG_BODY (sleep 0.05 s), then HEAD, whose
 # command runs HEAD_BODY. The third command checks the generated recipe, the one argument that is an absolute path.
