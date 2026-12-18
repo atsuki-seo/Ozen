@@ -857,11 +857,73 @@ def unread_fields(r):
            ["%s.%s" % k for k in listed if k in read or k not in rows])
 
 
+FUNCTION_HEAD = re.compile(r"^(?:static\s+|inline\s+)*[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\(([^;{}]*)\)\s*\{", re.M)
+C_WORDS = {"return", "else", "goto", "case", "sizeof", "do", "if", "while", "for", "switch"}
+
+
+def code_of(path, keep='\''):
+    return COMMENT.sub(lambda m: m.group(0) if m.group(0)[0] in keep else re.sub(r"[^\n]", " ", m.group(0)),
+                       rulelib.read(path, "") or "")
+
+
+def c_functions(text):
+    out = []
+    for m in FUNCTION_HEAD.finditer(text):
+        depth, end = 1, m.end()
+        while end < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[end], 0)
+            end += 1
+        out.append((m.group(1), m.group(2), m.end() - 1, end))
+    return out
+
+
+def shape_of(params, body):
+    names = [re.findall(r"\w+", p)[-1] for p in params.split(",") if re.findall(r"\w+", p)]
+    for m in re.finditer(r"(?:^|[;{}(,])\s*(?:const\s+)?([A-Za-z_]\w*)(?:\s*\*+\s*|\s+)([A-Za-z_]\w*)\s*(?==|;|\[|,)",
+                         body):
+        if m.group(1) not in C_WORDS:
+            names.append(m.group(2))
+    order = {}
+    tokens = re.findall(r"[A-Za-z_]\w*|\d+|\S", body)
+    for t in tokens:
+        if t in names and t not in order:
+            order[t] = "$%d" % len(order)
+    return [order.get(t, t) for t in tokens]
+
+
+def writers(r):
+    rows = [l.split("\t") for l in rulelib.lines("scripts/layers.txt") if l.strip() and not l.startswith("#")]
+    outputs = sorted(row[0] for row in rows if len(row) == 2 and row[1] == "output" and row[0].endswith(".c"))
+    defined = [(path, code_of(path, "'\""), f) for path in outputs for f in c_functions(code_of(path))]
+    one = [(text, f) for _, text, f in defined if f[0] == "ozni_out_json_name"]
+    r.ge1("definitions of ozni_out_json_name in the output layer", len(one))
+    others = [(path, text, f) for path, text, f in defined if f[0] != "ozni_out_json_name"]
+    copies = []
+    if one:
+        text, f = one[0]
+        want = shape_of(f[1], text[f[2] + 1:f[3] - 1])
+        copies = ["%s:%d: %s has the body of ozni_out_json_name" % (path, t.count("\n", 0, g[2]) + 1, g[0])
+                  for path, t, g in others if shape_of(g[1], t[g[2] + 1:g[3] - 1]) == want]
+    r.none("functions of the output layer that write a name as JSON again", len(others), copies)
+    out, _ = run_any(["git", "ls-files", "--", "core/src/*.c", "core/src/*.h"])
+    files = [p for p in nonempty(out) if p != "core/src/buf.c"]
+    digit = re.compile(r"'0'\s*\+\s*([A-Za-z_]\w*)\s*%\s*10\b")
+    loops = []
+    for path in files:
+        text = code_of(path)
+        spans = [(f[2], f[3]) for f in c_functions(text)]
+        for m in digit.finditer(text):
+            s, e = next(((s, e) for s, e in spans if s <= m.start() < e), (0, len(text)))
+            if re.search(r"\b%s\s*/=\s*10\b" % re.escape(m.group(1)), text[s:e]):
+                loops.append("%s:%d: the digits of %s" % (path, text.count("\n", 0, m.start()) + 1, m.group(1)))
+    r.none("integers written as decimal digits by hand outside core/src/buf.c", len(files), loops)
+
+
 COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names, "includes": includes,
     "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "speed": speed, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
-    "unread-fields": unread_fields, "field-names": field_names, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
+    "unread-fields": unread_fields, "field-names": field_names, "writers": writers, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
 }
 
 if __name__ == "__main__":

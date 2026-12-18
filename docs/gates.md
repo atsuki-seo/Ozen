@@ -317,6 +317,12 @@ them, which are not in the default set. The sweep ends
   so a misspelt field does not compile), and a function that takes any name is given
   `FIELD(ID)` or `EST_FIELD(ID)`. `lex.c` and `parse.c` compare the grammar's keywords and the
   output layer writes JSON keys, so they are not read; a diagnostic's argument is no such call.
+- `G-CORE-WRITERS` (`scripts/rules_core.py writers`): one function writes a name as JSON,
+  `ozni_out_json_name` of the output layer, and no other function of the output layer has its
+  body once the names of its parameters and locals are replaced by their order of appearance.
+  No file of `core/src` but `core/src/buf.c` turns an integer into decimal digits by hand (a
+  function that stores `'0' + V % 10` and divides `V /= 10`): it calls `ozni_u64_digits`. A
+  fraction's digits (`'0' + (frac / sc) % 10`) are another job and pass.
 - The core calls no C library function but those of
   [scripts/core-libc-allowed.txt](../scripts/core-libc-allowed.txt) (`G-CORE-LIBC-CALLS` reads the
   sources, `G-CORE-PURE` the four libraries).
