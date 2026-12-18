@@ -809,7 +809,7 @@ static void broken_walk(sema *s, ozni_index file, ozni_index decl, ozni_safety_c
       }
     }
   }
-  ozni_index leaves = n->kind == OZNI_N_Ingredient ? field_first(s, file, decl, "leaves") : 0;
+  ozni_index leaves = n->kind == OZNI_N_Ingredient ? field_first(s, file, decl, OZNI_F_ingredient_leaves) : 0;
   for (ozni_index d = leaves != 0 ? nd(s, file, leaves)->first : 0; d != 0; d = nd(s, file, d)->next) {
     ozni_index df, dn;
     if (nd(s, file, d)->kind == OZNI_N_Name && ozni_sema_find_from(s, file, nd(s, file, d)->text, &df, &dn) &&

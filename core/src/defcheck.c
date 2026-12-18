@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "defcheck.h"
+#include "fields.h"
 #include "keys.h"
 #include "lang.h"
 #include "limit.h"
@@ -282,7 +283,7 @@ bool ozni_defcheck_axis_has(const checker *k, decl_ref axis, ozni_index value) {
 }
 
 static void initial(checker *k, ozni_index decl) {
-  ozni_index field = child_named(k, decl, OZNI_N_Field, "initial");
+  ozni_index field = child_named(k, decl, OZNI_N_Field, FIELD(ingredient_initial));
   ozni_index rec = field != 0 ? own(k, field)->first : 0;
   for (ozni_index e = rec != 0 && own(k, rec)->kind == OZNI_N_Record ? own(k, rec)->first : 0; e != 0;
        e = own(k, e)->next) {
@@ -388,13 +389,13 @@ static bool has_part(const checker *k, decl_ref decl, ozni_index name, uint32_t 
 }
 
 static void parts(checker *k, ozni_index decl) {
-  ozni_index section = child_named(k, decl, OZNI_N_Section, "parts");
+  ozni_index section = child_named(k, decl, OZNI_N_Section, FIELD(ingredient_parts));
   for (ozni_index p = section != 0 ? own(k, section)->first : 0; p != 0; p = own(k, p)->next) {
     if (own(k, p)->kind != OZNI_N_Section) {
       continue;
     }
-    each_ref(k, child_named(k, p, OZNI_N_Field, "traits"), OZNI_REF_PART_TRAITS);
-    ozni_index extends = child_named(k, p, OZNI_N_Field, "extends");
+    each_ref(k, child_named(k, p, OZNI_N_Field, FIELD(part_traits)), OZNI_REF_PART_TRAITS);
+    ozni_index extends = child_named(k, p, OZNI_N_Field, FIELD(part_extends));
     const ozni_node *base = extends != 0 && own(k, extends)->first != 0 ? own(k, own(k, extends)->first) : nullptr;
     decl_ref other;
     if (base == nullptr || base->kind != OZNI_N_Name || own(k, decl)->kind != OZNI_N_Ingredient ||
@@ -844,6 +845,8 @@ static const field_row field_rows[] = {
 #include "fields.def"
 #undef OZNI_FIELD
 };
+
+const char *ozni_field_name(ozni_field_id id) { return field_rows[id].name; }
 
 void ozni_field_lines(ozni_buf *out) {
   for (size_t i = 0; i < sizeof field_rows / sizeof field_rows[0]; i++) {
@@ -1619,8 +1622,8 @@ static ozni_index lowest_doneness(checker *k) {
   return 0;
 }
 
-static ozni_index written_doneness(const checker *k, ozni_index holder, const char *name) {
-  ozni_index props = child_named(k, holder, OZNI_N_Section, "props");
+static ozni_index written_doneness(const checker *k, ozni_index holder, const char *section, const char *name) {
+  ozni_index props = child_named(k, holder, OZNI_N_Section, section);
   ozni_index field = props != 0 ? child_named(k, props, OZNI_N_Field, name) : 0;
   return field != 0 && own(k, field)->first != 0 && own(k, own(k, field)->first)->kind == OZNI_N_Name ? own(k, field)->first
                                                                                                        : 0;
@@ -1648,8 +1651,8 @@ static ozni_index ref_child(const checker *k, decl_ref d, ozni_index holder, ozn
 static bool contains_cooked(const checker *k, decl_ref d, ozni_index lowest, uint32_t depth);
 
 static bool cooked_only(const checker *k, decl_ref d, ozni_index lowest, uint32_t depth) {
-  ozni_index props = ref_child(k, d, d.node, OZNI_N_Section, "props");
-  ozni_index field = props != 0 ? ref_child(k, d, props, OZNI_N_Field, "minDoneness") : 0;
+  ozni_index props = ref_child(k, d, d.node, OZNI_N_Section, FIELD(ingredient_props));
+  ozni_index field = props != 0 ? ref_child(k, d, props, OZNI_N_Field, FIELD(ingredient_props_minDoneness)) : 0;
   const ozni_node *v = field != 0 && nd(k, d.file, field)->first != 0 ? nd(k, d.file, nd(k, d.file, field)->first)
                                                                       : nullptr;
   if (v != nullptr && v->kind == OZNI_N_Name) {
@@ -1662,7 +1665,7 @@ static bool contains_cooked(const checker *k, decl_ref d, ozni_index lowest, uin
   if (depth > OZNI_LV_containsDepth) {
     return false;
   }
-  ozni_index field = ref_child(k, d, d.node, OZNI_N_Field, "contains");
+  ozni_index field = ref_child(k, d, d.node, OZNI_N_Field, FIELD(ingredient_contains));
   ozni_index rec = field != 0 ? nd(k, d.file, field)->first : 0;
   for (ozni_index entry = rec != 0 && nd(k, d.file, rec)->kind == OZNI_N_Record ? nd(k, d.file, rec)->first : 0;
        entry != 0; entry = nd(k, d.file, entry)->next) {
@@ -1676,7 +1679,7 @@ static bool contains_cooked(const checker *k, decl_ref d, ozni_index lowest, uin
 }
 
 static void min_doneness(checker *k, ozni_index decl) {
-  ozni_index axes = child_named(k, decl, OZNI_N_Field, "axes");
+  ozni_index axes = child_named(k, decl, OZNI_N_Field, FIELD(ingredient_axes));
   for (ozni_index named_axis = axes != 0 ? own(k, axes)->first : 0; named_axis != 0;
        named_axis = own(k, named_axis)->next) {
     if (own(k, named_axis)->kind == OZNI_N_Name && is(text(k, own(k, named_axis)->text), LANG(doneness))) {
@@ -1687,12 +1690,12 @@ static void min_doneness(checker *k, ozni_index decl) {
   if (lowest == 0) {
     return;
   }
-  ozni_index written = written_doneness(k, decl, "minDoneness");
+  ozni_index written = written_doneness(k, decl, FIELD(ingredient_props), FIELD(ingredient_props_minDoneness));
   unreachable_doneness(k, written, lowest);
-  ozni_index section = child_named(k, decl, OZNI_N_Section, "parts");
+  ozni_index section = child_named(k, decl, OZNI_N_Section, FIELD(ingredient_parts));
   for (ozni_index part = section != 0 ? own(k, section)->first : 0; part != 0; part = own(k, part)->next) {
     if (own(k, part)->kind == OZNI_N_Section) {
-      unreachable_doneness(k, written_doneness(k, part, "minDoneness"), lowest);
+      unreachable_doneness(k, written_doneness(k, part, FIELD(part_props), FIELD(part_props_minDoneness)), lowest);
     }
   }
   decl_ref self = {k->mod, k->file, decl};
@@ -1705,14 +1708,14 @@ static void min_doneness(checker *k, ozni_index decl) {
 }
 
 static void soil_without_surface(checker *k, ozni_index decl) {
-  ozni_index axes = child_named(k, decl, OZNI_N_Field, "axes");
+  ozni_index axes = child_named(k, decl, OZNI_N_Field, FIELD(ingredient_axes));
   for (ozni_index named_axis = axes != 0 ? own(k, axes)->first : 0; named_axis != 0;
        named_axis = own(k, named_axis)->next) {
     if (own(k, named_axis)->kind == OZNI_N_Name && is(text(k, own(k, named_axis)->text), LANG(surface))) {
       return;
     }
   }
-  ozni_index field = child_named(k, decl, OZNI_N_Field, "leaves");
+  ozni_index field = child_named(k, decl, OZNI_N_Field, FIELD(ingredient_leaves));
   const ozni_node *dn = own(k, decl);
   for (ozni_index d = field != 0 ? own(k, field)->first : 0; d != 0 && dn->name_end > dn->name_start;
        d = own(k, d)->next) {
@@ -1867,7 +1870,7 @@ static void declaration(checker *k, ozni_index decl) {
     parents(k, decl, kind == OZNI_N_Trait ? OZNI_REF_TRAIT_PARENT : OZNI_REF_INGREDIENT_PARENT, false);
     params(k, decl, OZNI_REF_PARAM);
     defaults(k, decl);
-    each_ref(k, child_named(k, decl, OZNI_N_Field, "axes"), OZNI_REF_AXES);
+    each_ref(k, child_named(k, decl, OZNI_N_Field, FIELD(ingredient_axes)), OZNI_REF_AXES);
     initial(k, decl);
     leaves(k, decl, nullptr);
     parts(k, decl);

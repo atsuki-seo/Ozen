@@ -446,7 +446,7 @@ def ledger(r):
     bodies = [(path, fn, body) for path in files
               for fn, texts in sorted(function_bodies(path, literals=True).items()) for body in texts]
     convert = ["%s: %s" % (path, fn) for path, fn, body in bodies if fn not in volumes + masses
-               and re.search(r"\bdensity\b", body) and re.search(r"\bLANG\(Volume\)", body)]
+               and re.search(r"(?:\b|_)density\b", body) and re.search(r"\bLANG\(Volume\)", body)]
     r.none("functions that convert with density beside LANG(Volume), not marked volume or mass", len(bodies), convert)
     edibility = [row[0] for row in rows if row[1:] == ["edibility"]]
     defaults = [row[0] for row in rows if row[1:] == ["default"]]
@@ -790,7 +790,11 @@ def unread_fields(r):
     code = ""
     for f in nonempty(out):
         code += re.sub(r"/\*.*?\*/|//[^\n]*", "", rulelib.read(f, "") or "", flags=re.S)
-    read = {row for row in rows if '"%s"' % row[1] in code}
+    # An accessor reads a field by its name, so a row is read when its name is a literal or the identifier of a row of
+    # that name is named (OZNI_F_ID, FIELD(ID) or EST_FIELD(ID)).
+    named = set(re.findall(r"(?:OZNI_F_|FIELD\()(\w+)", code))
+    names = {row[1] for row in rows if row[0].replace(".", "_") + "_" + row[1] in named}
+    read = {row for row in rows if '"%s"' % row[1] in code or row[1] in names}
     r.ge1("rows of the field tables", len(rows))
     r.none("unread fields not listed, %d excused" % len([row for row in rows if row not in read and listed.get(row)]),
            len(rows), ["%s.%s" % row for row in rows if row not in read and not listed.get(row)])

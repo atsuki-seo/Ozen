@@ -7,6 +7,17 @@
 #include "estimate_req.h"
 #include "sema.h"
 
+typedef enum ozni_est_field_id : uint8_t {
+#define OZNI_FIELD(owner, name, sort, type, inside, repeat, id) OZNI_F_##id,
+#include "estimate_fields.def"
+#undef OZNI_FIELD
+  OZNI_F_EST_COUNT
+} ozni_est_field_id;
+
+const char *ozni_est_field_name(ozni_est_field_id id);
+
+#define EST_FIELD(id) ozni_est_field_name(OZNI_F_##id)
+
 struct sema;
 
 struct sema_estimates {

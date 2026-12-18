@@ -65,11 +65,11 @@ static ozni_index unit_label(sema *s, ozni_index entry, uint32_t number) {
   return ozni_sema_intern(s, buf, len);
 }
 
-static bool kind_prop(sema *s, ozni_index kfile, ozni_index knode, const char *key, ozni_qty *out, uint32_t depth) {
+static bool kind_prop(sema *s, ozni_index kfile, ozni_index knode, ozni_field_id key, ozni_qty *out, uint32_t depth) {
   if (depth > 16) {
     return false;
   }
-  if (ozni_sema_prop_at(s, kfile, ozni_sema_section_field(s, kfile, knode, "props", key), out)) {
+  if (ozni_sema_prop_at(s, kfile, ozni_sema_section_field(s, kfile, knode, OZNI_F_kind_props, key), out)) {
     return true;
   }
   for (ozni_index c = nd(s, kfile, knode)->first; c != 0; c = nd(s, kfile, c)->next) {
@@ -157,20 +157,20 @@ static ozni_sched_unit unit_info_for(sema *s, const sched_unit *su) {
     has = e != nullptr && ozni_sema_entry_field(s, e, "washTime", &q);
   } else if (ozni_sema_kind_is(s, su->kfile, su->knode, named(s, LANG(Tool)), 0)) {
     ui.category = OZNI_UNIT_TOOL;
-    has = kind_prop(s, su->kfile, su->knode, "washTime", &q, 0);
+    has = kind_prop(s, su->kfile, su->knode, OZNI_F_kind_props_washTime, &q, 0);
   } else if (ozni_sema_kind_is(s, su->kfile, su->knode, named(s, LANG(Dishwasher)), 0)) {
     ui.dishwasher = true;
-    has = kind_prop(s, su->kfile, su->knode, "runTime", &q, 0);
+    has = kind_prop(s, su->kfile, su->knode, OZNI_F_kind_props_runTime, &q, 0);
   } else if (ozni_sema_kind_is(s, su->kfile, su->knode, named(s, LANG(Place)), 0)) {
     ui.category = OZNI_UNIT_PLACE;
     ui.sink = ozni_sema_kind_is(s, su->kfile, su->knode, named(s, LANG(Sink)), 0);
-    has = kind_prop(s, su->kfile, su->knode, "wipeTime", &q, 0);
+    has = kind_prop(s, su->kfile, su->knode, OZNI_F_kind_props_wipeTime, &q, 0);
   }
   if (has) {
     ui.clean_lo = q.v.lo;
     ui.clean_hi = q.v.hi;
   }
-  if (kind_prop(s, su->kfile, su->knode, "preheatTime", &q, 0)) {
+  if (kind_prop(s, su->kfile, su->knode, OZNI_F_kind_props_preheatTime, &q, 0)) {
     ui.preheat_lo = q.v.lo;
     ui.preheat_hi = q.v.hi;
   }
@@ -531,7 +531,7 @@ static ozni_index calibration_for(sema *s, const ozni_ir_req *req) {
   if (!str_is(S(s, rn->text), LANG(HeatSource))) {
     return 0;
   }
-  ozni_index section = ozni_sema_child_section(s, s->config.kfile, s->config.knode, "calibration");
+  ozni_index section = ozni_sema_child_section(s, s->config.kfile, s->config.knode, OZNI_F_kitchen_calibration);
   for (ozni_index ta = rn->first; section != 0 && ta != 0; ta = nd(s, req->file, ta)->next) {
     ozni_index alt = nd(s, req->file, ta)->kind == OZNI_N_TypeArgs ? nd(s, req->file, ta)->first : 0;
     for (ozni_index a = alt != 0 ? nd(s, req->file, alt)->first : 0; a != 0; a = nd(s, req->file, a)->next) {

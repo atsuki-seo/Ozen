@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "fields.h"
 #include "render.h"
 #include "resolve.h"
 #include "sema.h"
@@ -509,7 +510,8 @@ static bool build(bundler *b, ozni_buf *out, const ozni_source *ph, size_t nph) 
   for (size_t k = 0; k < np; k++) {
     put_from(b, out, pkgs[k]);
   }
-  ozni_index lic = pr->root_pkg != NONE ? field_string(b, ozni_table_get(pr->packages, pr->root_pkg), "license") : 0;
+  ozni_index lic =
+      pr->root_pkg != NONE ? field_string(b, ozni_table_get(pr->packages, pr->root_pkg), FIELD(package_license)) : 0;
   if (lic != 0) {
     ozni_str l = str_of(c, lic);
     ozni_buf_puts(out, "  license: ");
@@ -659,7 +661,7 @@ static void un_packages(unbundler *u, ozni_index bundle_node) {
     ozni_buf_quoted(&body, ver.p, ver.len);
     ozni_buf_puts(&body, "\n");
     if (k == 0) {
-      ozni_index lic = un_field(u, bundle_node, "license"), std = un_field(u, bundle_node, "std");
+      ozni_index lic = un_field(u, bundle_node, FIELD(package_license)), std = un_field(u, bundle_node, "std");
       if (lic != 0) {
         ozni_str l = str_of(u->c, lic);
         ozni_buf_puts(&body, "  license: ");

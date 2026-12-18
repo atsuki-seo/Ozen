@@ -119,7 +119,7 @@ void ozni_sema_default_source(sema *s, ozni_index file, const ozni_node *rec, oz
       const ozni_node *an = nd(s, file, a);
       if (an->kind == OZNI_N_Name && a == nd(s, file, c)->first) {
         *name = an->text;
-      } else if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), "location")) {
+      } else if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), FIELD(source_location))) {
         *loc = an->first;
       }
     }
@@ -548,7 +548,7 @@ void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, boo
       const ozni_node *an = nd(s, file, a);
       ozni_str arg = an->kind == OZNI_N_NamedArg ? S(s, an->text) : (ozni_str){"", 0};
       uint64_t lo, hi;
-      if (an->kind == OZNI_N_NamedArg && str_is(arg, "kind")) {
+      if (an->kind == OZNI_N_NamedArg && str_is(arg, FIELD(source_kind))) {
         has_kind = an->first != 0 && nd(s, file, an->first)->kind == OZNI_N_Name &&
                    ozni_sema_not_recorded_kind(S(s, nd(s, file, an->first)->text)) >= 0;
         other = has_kind && str_is(S(s, nd(s, file, an->first)->text), "other");
@@ -583,7 +583,7 @@ void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, boo
         }
         continue;
       }
-      if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), "location")) {
+      if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), FIELD(source_location))) {
         continue;
       }
       uint64_t lo, hi;

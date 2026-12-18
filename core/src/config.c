@@ -108,7 +108,8 @@ static void check_entry(sema *s, ozni_index vfile, ozni_index vnode) {
 static bool entry_section(const sema *s, ozni_index file, ozni_index section) {
   ozni_str name = S(s, nd(s, file, section)->text);
   return nd(s, file, section)->kind == OZNI_N_Section &&
-         (str_is(name, "places") || str_is(name, "tools") || str_is(name, "tableware"));
+         (str_is(name, FIELD(kitchen_places)) || str_is(name, FIELD(kitchen_tools)) ||
+          str_is(name, FIELD(kitchen_tableware)));
 }
 
 void ozni_sema_check_kitchens(sema *s) {

@@ -540,7 +540,7 @@ static void combine_lists(sema *s, ozni_index file, const ozni_node *call, ozni_
         }
       }
       bool combining = ptype != 0 && nd(s, afile, ptype)->kind == OZNI_N_ListType &&
-                       field_on(s, afile, anode, "combine");
+                       field_on(s, afile, anode, OZNI_F_action_combine);
       if (foods && ptype != 0 && (nd(s, afile, ptype)->kind == OZNI_N_TypeRef || combining)) {
         const ozni_node *argn = nullptr;
         for (ozni_index arg = nd(s, file, call->first)->next; arg != 0; arg = nd(s, file, arg)->next) {
@@ -747,7 +747,7 @@ static void apply_until_arg(sema *s, ozni_index file, const ozni_node *call, con
     in = in == nullptr && params[k].kind == V_FOOD ? params[k].f : in;
     timed = timed || ((dur >> k & 1) != 0 && set[k]);
   }
-  in = heated != nullptr && field_on(s, afile, anode, "joins") ? heated : in;
+  in = heated != nullptr && field_on(s, afile, anode, OZNI_F_action_joins) ? heated : in;
   ozni_sema_apply_until(s, file, until, act, afile, anode, in, out, dur != 0, timed, note);
   if (note->request != 0) {
     ozni_est_request *r = ozni_table_at(s->asks.est_requests, note->request - 1);
@@ -771,7 +771,7 @@ static food *apply_written_times(sema *s, ozni_index file, const ozni_node *call
       }
     }
   }
-  if (heated != nullptr && out != nullptr && field_on(s, afile, anode, "waits")) {
+  if (heated != nullptr && out != nullptr && field_on(s, afile, anode, OZNI_F_action_waits)) {
     uint32_t k = 0;
     while (k < np && !((dur >> k & 1) != 0 && set[k] && !qfailed[k] && params[k].kind == V_QTY && params[k].q.known)) {
       k++;
@@ -879,7 +879,7 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   const food *heated = nullptr;
   uint32_t joined_from = 0;
   ozni_index output = output_type(s, afile, act);
-  if (field_on(s, afile, anode, "combine")) {
+  if (field_on(s, afile, anode, OZNI_F_action_combine)) {
     for (uint32_t k = 0; k < np; k++) {
       if (params[k].kind == V_FOOD) {
         return bad ? unknown() : params[k];

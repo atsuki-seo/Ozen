@@ -9,7 +9,7 @@
 #include "text.h"
 
 static void initial_soil(sema *s, ozni_index file, ozni_index node, axis_state *st) {
-  ozni_index leaves = field_first(s, file, node, "leaves");
+  ozni_index leaves = field_first(s, file, node, OZNI_F_ingredient_leaves);
   for (ozni_index d = leaves != 0 ? nd(s, file, leaves)->first : 0; d != 0; d = nd(s, file, d)->next) {
     if (nd(s, file, d)->kind == OZNI_N_Name && str_is(S(s, nd(s, file, d)->text), LANG_OF(surface, soil))) {
       set_item soil = {.item = nd(s, file, d)->text};
@@ -23,7 +23,7 @@ static void initial_soil(sema *s, ozni_index file, ozni_index node, axis_state *
 
 void ozni_sema_food_axes(sema *s, food *f) {
   ozni_index file = f->file, node = f->node;
-  ozni_index axes = field_first(s, file, node, "axes");
+  ozni_index axes = field_first(s, file, node, OZNI_F_ingredient_axes);
   uint32_t count = 0;
   for (ozni_index v = axes != 0 ? nd(s, file, axes)->first : 0; v != 0; v = nd(s, file, v)->next) {
     count += nd(s, file, v)->kind == OZNI_N_Name;
@@ -33,7 +33,7 @@ void ozni_sema_food_axes(sema *s, food *f) {
     s->c->oom = true;
     return;
   }
-  ozni_index initial = field_first(s, file, node, "initial");
+  ozni_index initial = field_first(s, file, node, OZNI_F_ingredient_initial);
   ozni_index init_rec = initial != 0 ? nd(s, file, initial)->first : 0;
   for (ozni_index v = axes != 0 ? nd(s, file, axes)->first : 0; v != 0; v = nd(s, file, v)->next) {
     const ozni_node *an = nd(s, file, v);
@@ -1466,7 +1466,7 @@ static bool value_reachable(sema *s, ozni_index axis, ozni_index wanted) {
           }
         }
       } else if (n->kind == OZNI_N_Ingredient) {
-        ozni_index init = field_first(s, m->file, def_at(s, mi, d)->node, "initial");
+        ozni_index init = field_first(s, m->file, def_at(s, mi, d)->node, OZNI_F_ingredient_initial);
         ozni_index rec = init != 0 ? nd(s, m->file, init)->first : 0;
         for (ozni_index e = rec != 0 && nd(s, m->file, rec)->kind == OZNI_N_Record ? nd(s, m->file, rec)->first : 0;
              e != 0; e = nd(s, m->file, e)->next) {
@@ -1628,7 +1628,7 @@ static uint32_t food_inputs(sema *s, ozni_index file, ozni_index anode, uint32_t
 
 static bool one_food_in(sema *s, ozni_index file, ozni_index anode) {
   uint32_t lists;
-  return !field_on(s, file, anode, "combine") && !field_on(s, file, anode, "structural") &&
+  return !field_on(s, file, anode, OZNI_F_action_combine) && !field_on(s, file, anode, OZNI_F_action_structural) &&
          food_inputs(s, file, anode, &lists) == 1 && lists == 0;
 }
 
@@ -1672,7 +1672,8 @@ static bool output_changes(sema *s, ozni_index file, ozni_index anode, ozni_inde
 }
 
 static bool shows_effect(sema *s, ozni_index file, ozni_index anode) {
-  if (field_on(s, file, anode, "waits") || field_on(s, file, anode, "joins") || field_on(s, file, anode, "combine")) {
+  if (field_on(s, file, anode, OZNI_F_action_waits) || field_on(s, file, anode, OZNI_F_action_joins) ||
+      field_on(s, file, anode, OZNI_F_action_combine)) {
     return true;
   }
   ozni_index out = 0;
@@ -1720,7 +1721,7 @@ typedef struct {
 
 // An action's `leaves:` lines are keyed by their dirt and target, so each is a member of its own.
 static ozni_index next_member(sema *s, decl_at d, ozni_index c, ozni_node_kind kind, const char *field) {
-  bool lines = field != nullptr && ozni_strcmp(field, "leaves") == 0;
+  bool lines = field != nullptr && ozni_strcmp(field, FIELD(action_leaves)) == 0;
   for (c = c == 0 ? nd(s, d.file, d.node)->first : nd(s, d.file, c)->next; c != 0; c = nd(s, d.file, c)->next) {
     const ozni_node *cn = nd(s, d.file, c);
     if (cn->kind == kind && (field == nullptr || str_is(S(s, cn->text), field)) &&
@@ -1754,7 +1755,7 @@ static bool same_members(sema *s, decl_at a, decl_at b, ozni_node_kind kind, con
 
 static bool same_place(sema *s, decl_at a, decl_at b) {
   return same_members(s, a, b, OZNI_N_Uses, nullptr, false) &&
-         same_members(s, a, b, OZNI_N_Field, "leaves", false);
+         same_members(s, a, b, OZNI_N_Field, FIELD(action_leaves), false);
 }
 
 static bool same_variants(sema *s, decl_at a, decl_at b) {
@@ -1770,11 +1771,11 @@ static bool same_variants(sema *s, decl_at a, decl_at b) {
   return x == 0 && y == 0;
 }
 
-static const char *const medium_fields[] = {"separates", "absorbs"};
+static const ozni_field_id medium_fields[] = {OZNI_F_action_separates, OZNI_F_action_absorbs};
 
 static bool medium_field(sema *s, const ozni_node *n) {
   for (uint32_t k = 0; k < sizeof medium_fields / sizeof medium_fields[0]; k++) {
-    if (n->kind == OZNI_N_Field && str_is(S(s, n->text), medium_fields[k])) {
+    if (n->kind == OZNI_N_Field && str_is(S(s, n->text), ozni_field_name(medium_fields[k]))) {
       return true;
     }
   }
@@ -1782,14 +1783,15 @@ static bool medium_field(sema *s, const ozni_node *n) {
 }
 
 static bool same_action(sema *s, decl_at a, decl_at b) {
-  static const char *const marks[] = {"waits", "joins", "combine", "structural"};
+  static const ozni_field_id marks[] = {OZNI_F_action_waits, OZNI_F_action_joins, OZNI_F_action_combine,
+                                        OZNI_F_action_structural};
   for (uint32_t k = 0; k < sizeof marks / sizeof marks[0]; k++) {
     if (field_on(s, a.file, a.node, marks[k]) != field_on(s, b.file, b.node, marks[k])) {
       return false;
     }
   }
   for (uint32_t k = 0; k < sizeof medium_fields / sizeof medium_fields[0]; k++) {
-    if (!same_members(s, a, b, OZNI_N_Field, medium_fields[k], false)) {
+    if (!same_members(s, a, b, OZNI_N_Field, ozni_field_name(medium_fields[k]), false)) {
       return false;
     }
   }
@@ -1861,7 +1863,7 @@ void ozni_sema_check_duplicates(sema *s, bool std) {
 }
 
 void ozni_sema_check_list_params(sema *s, ozni_index file, ozni_index anode) {
-  if (field_on(s, file, anode, "combine")) {
+  if (field_on(s, file, anode, OZNI_F_action_combine)) {
     return;
   }
   for (ozni_index c = nd(s, file, anode)->first; c != 0; c = nd(s, file, c)->next) {

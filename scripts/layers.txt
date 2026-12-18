@@ -32,6 +32,7 @@ core/src/defcheck.c	check
 core/src/defcheck.h	check
 core/src/diag_fixed.def	check
 core/src/fields.def	check
+core/src/fields.h	check
 core/src/keys.c	check
 core/src/keys.def	check
 core/src/keys.h	check

@@ -51,6 +51,8 @@ static ozni_str source_text(const est_check *e, const ozni_node *v) {
   return (ozni_str){src->text + v->span.start, v->span.end - v->span.start};
 }
 
+const char *ozni_est_field_name(ozni_est_field_id id) { return est_rows[id].name; }
+
 static const est_row *row_of(const char *owner, ozni_str name) {
   for (size_t i = 0; i < sizeof est_rows / sizeof est_rows[0]; i++) {
     if (ozni_strcmp(est_rows[i].owner, owner) == 0 && is(name, est_rows[i].name)) {

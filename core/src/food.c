@@ -83,11 +83,11 @@ bool ozni_sema_defined_anywhere(sema *s, ozni_index name) {
   return found;
 }
 
-ozni_index ozni_sema_section_field(const sema *s, ozni_index file, ozni_index decl, const char *section,
-                                   const char *name) {
+ozni_index ozni_sema_section_field(const sema *s, ozni_index file, ozni_index decl, ozni_field_id section,
+                                   ozni_field_id name) {
   for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *cn = nd(s, file, c);
-    if (cn->kind == OZNI_N_Section && str_is(S(s, cn->text), section)) {
+    if (cn->kind == OZNI_N_Section && str_is(S(s, cn->text), ozni_field_name(section))) {
       return field_first(s, file, c, name);
     }
   }
@@ -162,7 +162,7 @@ void ozni_sema_put_food_type(sema *s, ozni_buf *b, const food *f) {
   ozni_index base_init = 0;
   ozni_index init_rec = 0;
   if (f->file != NONE) {
-    ozni_index initial = field_first(s, f->file, f->node, "initial");
+    ozni_index initial = field_first(s, f->file, f->node, OZNI_F_ingredient_initial);
     init_rec = initial != 0 ? nd(s, f->file, initial)->first : 0;
   }
   if (f->part != 0) {
@@ -309,10 +309,10 @@ void ozni_sema_put_food_line(sema *s, ozni_buf *b, const food *f) {
   }
 }
 
-ozni_index ozni_sema_child_section(const sema *s, ozni_index file, ozni_index node, const char *name) {
+ozni_index ozni_sema_child_section(const sema *s, ozni_index file, ozni_index node, ozni_field_id id) {
   for (ozni_index c = nd(s, file, node)->first; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *cn = nd(s, file, c);
-    if (cn->kind == OZNI_N_Section && str_is(S(s, cn->text), name)) {
+    if (cn->kind == OZNI_N_Section && str_is(S(s, cn->text), ozni_field_name(id))) {
       return c;
     }
   }
@@ -327,7 +327,7 @@ bool ozni_sema_part_lookup(sema *s, ozni_index file, ozni_index decl, ozni_index
     ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
-  ozni_index ps = ozni_sema_child_section(s, file, decl, "parts");
+  ozni_index ps = ozni_sema_child_section(s, file, decl, OZNI_F_ingredient_parts);
   for (ozni_index p = ps != 0 ? nd(s, file, ps)->first : 0; p != 0; p = nd(s, file, p)->next) {
     if (ozni_sema_is_part_node(nd(s, file, p)) && nd(s, file, p)->text == name) {
       *pfile = file;
@@ -351,7 +351,7 @@ static uint32_t collect_parts(sema *s, ozni_index file, ozni_index decl, ozni_in
     ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return n;
   }
-  ozni_index ps = ozni_sema_child_section(s, file, decl, "parts");
+  ozni_index ps = ozni_sema_child_section(s, file, decl, OZNI_F_ingredient_parts);
   for (ozni_index p = ps != 0 ? nd(s, file, ps)->first : 0; p != 0 && n < cap; p = nd(s, file, p)->next) {
     if (ozni_sema_is_part_node(nd(s, file, p)) && ozni_key_first(s->pr, file, nd(s, file, ps)->first, p)) {
       files[n] = file;
@@ -377,7 +377,7 @@ bool ozni_sema_part_is(sema *s, ozni_index ofile, ozni_index odecl, ozni_index p
   if (nd(s, pfile, pnode)->text == name) {
     return true;
   }
-  ozni_index traits = field_first(s, pfile, pnode, "traits");
+  ozni_index traits = field_first(s, pfile, pnode, OZNI_F_part_traits);
   for (ozni_index v = traits != 0 ? nd(s, pfile, traits)->first : 0; v != 0; v = nd(s, pfile, v)->next) {
     ozni_index tf, tn;
     if (nd(s, pfile, v)->text == name ||
@@ -386,7 +386,7 @@ bool ozni_sema_part_is(sema *s, ozni_index ofile, ozni_index odecl, ozni_index p
       return true;
     }
   }
-  ozni_index ext = field_first(s, pfile, pnode, "extends");
+  ozni_index ext = field_first(s, pfile, pnode, OZNI_F_part_extends);
   ozni_index ef, en;
   return ext != 0 && nd(s, pfile, ext)->first != 0 &&
          ozni_sema_part_lookup(s, ofile, odecl, nd(s, pfile, nd(s, pfile, ext)->first)->text, &ef, &en, 0) &&
@@ -420,27 +420,27 @@ bool ozni_sema_prop_at(sema *s, ozni_index file, ozni_index field, ozni_qty *out
   return ozni_sema_qty_of(s, ozni_sema_mod_at_node(s, file, field), file, nd(s, file, field)->first, out, false);
 }
 
-bool ozni_sema_part_prop(sema *s, const cand *c, ozni_index pfile, ozni_index pnode, const char *key, ozni_qty *out,
+bool ozni_sema_part_prop(sema *s, const cand *c, ozni_index pfile, ozni_index pnode, ozni_field_id key, ozni_qty *out,
                          uint32_t depth) {
   if (depth > OZNI_LV_typeDepth) {
     ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
-  ozni_index props = ozni_sema_child_section(s, pfile, pnode, "props");
+  ozni_index props = ozni_sema_child_section(s, pfile, pnode, OZNI_F_part_props);
   if (props != 0 && ozni_sema_prop_at(s, pfile, field_first(s, pfile, props, key), out)) {
     return true;
   }
-  ozni_index ext = field_first(s, pfile, pnode, "extends");
+  ozni_index ext = field_first(s, pfile, pnode, OZNI_F_part_extends);
   ozni_index ef, en;
   return ext != 0 && nd(s, pfile, ext)->first != 0 &&
          ozni_sema_part_lookup(s, c->file, c->node, nd(s, pfile, nd(s, pfile, ext)->first)->text, &ef, &en, 0) &&
          ozni_sema_part_prop(s, c, ef, en, key, out, depth + 1);
 }
 
-static bool decl_prop(sema *s, ozni_index file, ozni_index decl, const char *key, ozni_qty *out, uint32_t depth);
+static bool decl_prop(sema *s, ozni_index file, ozni_index decl, ozni_field_id key, ozni_qty *out, uint32_t depth);
 
-static bool contains_prop(sema *s, ozni_index file, ozni_index decl, const char *key, ozni_qty *out, uint32_t depth) {
-  ozni_index field = field_first(s, file, decl, "contains");
+static bool contains_prop(sema *s, ozni_index file, ozni_index decl, ozni_field_id key, ozni_qty *out, uint32_t depth) {
+  ozni_index field = field_first(s, file, decl, OZNI_F_ingredient_contains);
   ozni_index rec = field != 0 ? nd(s, file, field)->first : 0;
   if (rec == 0 || nd(s, file, rec)->kind != OZNI_N_Record) {
     return false;
@@ -517,16 +517,16 @@ static bool contains_prop(sema *s, ozni_index file, ozni_index decl, const char 
   return true;
 }
 
-static bool decl_prop(sema *s, ozni_index file, ozni_index decl, const char *key, ozni_qty *out, uint32_t depth) {
+static bool decl_prop(sema *s, ozni_index file, ozni_index decl, ozni_field_id key, ozni_qty *out, uint32_t depth) {
   if (depth > OZNI_LV_containsDepth) {
     ozni_limit_hit(s->c, OZNI_LI_containsDepth);
     return false;
   }
-  return ozni_sema_prop_at(s, file, ozni_sema_section_field(s, file, decl, "props", key), out) ||
+  return ozni_sema_prop_at(s, file, ozni_sema_section_field(s, file, decl, OZNI_F_ingredient_props, key), out) ||
          contains_prop(s, file, decl, key, out, depth);
 }
 
-static bool cand_prop(sema *s, const cand *c, const char *key, ozni_qty *out) {
+static bool cand_prop(sema *s, const cand *c, ozni_field_id key, ozni_qty *out) {
   if (c->file == NONE) {
     return false;
   }
@@ -534,7 +534,7 @@ static bool cand_prop(sema *s, const cand *c, const char *key, ozni_qty *out) {
          decl_prop(s, c->file, c->node, key, out, 0);
 }
 
-bool ozni_sema_food_prop(sema *s, const food *f, const char *key, ozni_qty *out) {
+bool ozni_sema_food_prop(sema *s, const food *f, ozni_field_id key, ozni_qty *out) {
   if (f->ncands == 0) {
     cand c = self_cand(f);
     return cand_prop(s, &c, key, out);
@@ -569,7 +569,7 @@ void ozni_sema_inherit_traits(sema *s, food *into, const food *from) {
 }
 
 void ozni_sema_add_contains_traits(sema *s, food *f, ozni_index file, ozni_index decl, uint32_t depth) {
-  ozni_index field = field_first(s, file, decl, "contains");
+  ozni_index field = field_first(s, file, decl, OZNI_F_ingredient_contains);
   ozni_index rec = field != 0 ? nd(s, file, field)->first : 0;
   if (depth > OZNI_LV_containsDepth) {
     ozni_limit_hit(s->c, OZNI_LI_containsDepth);
@@ -956,7 +956,7 @@ food *ozni_sema_food_typed(sema *s, ozni_index file, ozni_index tnode, bool repo
     f->part = cs[0].part;
     f->pfile = cs[0].pfile;
     f->pnode = cs[0].pnode;
-    f->discard = field_on(s, f->pfile, f->pnode, "discard");
+    f->discard = field_on(s, f->pfile, f->pnode, OZNI_F_part_discard);
   } else if (n > 0 && set_cands(s, f, cs, n)) {
     f->part = nalts == 1 && nbare == 1 ? nd(s, file, single)->text : 0;
   }

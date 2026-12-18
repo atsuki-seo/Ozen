@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "fields.h"
 #include "keys.h"
 #include "lang.h"
 #include "text.h"
@@ -72,10 +73,11 @@ typedef struct field_key {
   const char *sort;
   const char *inside;
   const char *repeat;
+  ozni_field_id id;
 } field_key;
 
 static const field_key field_keys[] = {
-#define OZNI_FIELD(owner, name, sort, type, inside, repeat, id) {owner, name, #sort, inside, #repeat},
+#define OZNI_FIELD(owner, name, sort, type, inside, repeat, id) {owner, name, #sort, inside, #repeat, OZNI_F_##id},
 #include "fields.def"
 #undef OZNI_FIELD
 };
@@ -190,7 +192,7 @@ static bool each(const field_key *row) { return row != nullptr && ozni_strcmp(ro
 
 static bool keyed_by_row(const field_key *row) {
   return sort_is(row, "PARTS") || sort_is(row, "ENTRIES") || sort_is(row, "FACTORS") ||
-         (row != nullptr && ozni_strcmp(row->owner, "dish") == 0 && ozni_strcmp(row->name, "concentration") == 0);
+         (row != nullptr && row->id == OZNI_F_dish_concentration);
 }
 
 static const char *declaration_fields(const ozni_node *n) {
@@ -273,7 +275,7 @@ static bool applies(const walk *w, const place *at, const key_row *row) {
   case KEY_PART_NAME:
     return sort_is(at->row, "PARTS");
   case KEY_CONCENTRATION_KEY:
-    return keyed_by_row(at->row) && ozni_strcmp(at->row->name, "concentration") == 0;
+    return keyed_by_row(at->row) && at->row->id == OZNI_F_dish_concentration;
   case KEY_NAMES_ITEM:
     return sort_is(at->row, "NAMES");
   case KEY_OPTIONS_LIST_ITEM:

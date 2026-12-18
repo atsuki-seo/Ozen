@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "estimate_req.h"
+#include "fields.h"
 #include "lang.h"
 #include "limit.h"
 #include "safety.h"
@@ -639,23 +640,23 @@ ozni_index ozni_sema_mod_of_file(const sema *s, ozni_index file);
 ozni_index ozni_sema_callee_name(sema *s, ozni_index file, ozni_index callee);
 bool ozni_sema_find_from(sema *s, ozni_index from_file, ozni_index name, ozni_index *file, ozni_index *node);
 bool ozni_sema_defined_anywhere(sema *s, ozni_index name);
-ozni_index ozni_sema_section_field(const sema *s, ozni_index file, ozni_index decl, const char *section,
-                                   const char *name);
+ozni_index ozni_sema_section_field(const sema *s, ozni_index file, ozni_index decl, ozni_field_id section,
+                                   ozni_field_id name);
 food *ozni_sema_food_new(sema *s, ozni_index type);
 food *ozni_sema_food_copy(sema *s, const food *src);
 void ozni_sema_put_food_type(sema *s, ozni_buf *b, const food *f);
 void ozni_sema_put_value(sema *s, ozni_buf *b, const value *v);
 void ozni_sema_put_food_line(sema *s, ozni_buf *b, const food *f);
-ozni_index ozni_sema_child_section(const sema *s, ozni_index file, ozni_index node, const char *name);
+ozni_index ozni_sema_child_section(const sema *s, ozni_index file, ozni_index node, ozni_field_id id);
 bool ozni_sema_is_part_node(const ozni_node *n);
 bool ozni_sema_part_lookup(sema *s, ozni_index file, ozni_index decl, ozni_index name, ozni_index *pfile,
                            ozni_index *pnode, uint32_t depth);
 bool ozni_sema_part_is(sema *s, ozni_index ofile, ozni_index odecl, ozni_index pfile, ozni_index pnode, ozni_index name,
                        uint32_t depth);
 bool ozni_sema_prop_at(sema *s, ozni_index file, ozni_index field, ozni_qty *out);
-bool ozni_sema_part_prop(sema *s, const cand *c, ozni_index pfile, ozni_index pnode, const char *key, ozni_qty *out,
+bool ozni_sema_part_prop(sema *s, const cand *c, ozni_index pfile, ozni_index pnode, ozni_field_id key, ozni_qty *out,
                          uint32_t depth);
-bool ozni_sema_food_prop(sema *s, const food *f, const char *key, ozni_qty *out);
+bool ozni_sema_food_prop(sema *s, const food *f, ozni_field_id key, ozni_qty *out);
 void ozni_sema_inherit_traits(sema *s, food *into, const food *from);
 void ozni_sema_add_contains_traits(sema *s, food *f, ozni_index file, ozni_index decl, uint32_t depth);
 void ozni_sema_gather(sema *s, food *into, const value *items, uint32_t n);
@@ -1026,18 +1027,18 @@ static inline const ozni_def *def_at(const sema *s, ozni_index m, ozni_index d) 
   return ozni_table_get(mod_at(s, m)->defs, d);
 }
 
-static inline ozni_index field_first(const sema *s, ozni_index file, ozni_index decl, const char *name) {
+static inline ozni_index field_first(const sema *s, ozni_index file, ozni_index decl, ozni_field_id id) {
   for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *cn = nd(s, file, c);
-    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), name)) {
+    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), ozni_field_name(id))) {
       return c;
     }
   }
   return 0;
 }
 
-static inline bool field_on(const sema *s, ozni_index file, ozni_index decl, const char *name) {
-  ozni_index f = field_first(s, file, decl, name);
+static inline bool field_on(const sema *s, ozni_index file, ozni_index decl, ozni_field_id id) {
+  ozni_index f = field_first(s, file, decl, id);
   ozni_index v = f != 0 ? nd(s, file, f)->first : 0;
   return v != 0 && !(nd(s, file, v)->kind == OZNI_N_Bool && str_is(S(s, nd(s, file, v)->text), "false"));
 }

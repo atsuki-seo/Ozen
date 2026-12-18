@@ -268,7 +268,7 @@ static bool dirt_found(sema *s, ozni_index from_file, ozni_index name, ozni_inde
 
 static void leaves_marks(sema *s, ozni_index irn, uint32_t variant, ozni_index file, ozni_index holder,
                          const value *params, const ozni_index *pnames, uint32_t np) {
-  ozni_index field = field_first(s, file, holder, "leaves");
+  ozni_index field = field_first(s, file, holder, variant == UINT32_MAX ? OZNI_F_action_leaves : OZNI_F_variant_leaves);
   for (ozni_index item = field != 0 ? nd(s, file, field)->first : 0; item != 0; item = nd(s, file, item)->next) {
     const ozni_node *on = nd(s, file, item);
     if (on->kind != OZNI_N_On || on->first == 0 || nd(s, file, on->first)->next == 0) {
@@ -294,7 +294,7 @@ static void leaves_marks(sema *s, ozni_index irn, uint32_t variant, ozni_index f
       continue;
     }
     base.food = wash_food_of(s, f);
-    ozni_index own = f->file != NONE ? field_first(s, f->file, f->node, "leaves") : 0, df, dn;
+    ozni_index own = f->file != NONE ? field_first(s, f->file, f->node, OZNI_F_ingredient_leaves) : 0, df, dn;
     bool wrote = false;
     for (ozni_index d = own != 0 ? nd(s, f->file, own)->first : 0; d != 0; d = nd(s, f->file, d)->next) {
       ozni_index name = nd(s, f->file, d)->text;
@@ -474,10 +474,10 @@ value ozni_sema_butcher(sema *s, const ozni_node *act, ozni_index afile, ozni_in
     if (part != 0 && in->file != NONE && ozni_sema_part_lookup(s, in->file, in->node, part, &pf, &pn, 0)) {
       o->pfile = pf;
       o->pnode = pn;
-      o->discard = field_on(s, pf, pn, "discard");
+      o->discard = field_on(s, pf, pn, OZNI_F_part_discard);
     }
     cand c = self_cand(o);
-    if (amounts && o->pnode != 0 && ozni_sema_part_prop(s, &c, o->pfile, o->pnode, "yield", &y, 0) &&
+    if (amounts && o->pnode != 0 && ozni_sema_part_prop(s, &c, o->pfile, o->pnode, OZNI_F_part_props_yield, &y, 0) &&
         ozni_sema_dimensionless(y.d)) {
       ozni_ival v;
       if (!ozni_sema_ival_mul(in->amount.v, y.v, &v) || ozni_ival_add(used, v, &used) != OZNI_OK) {

@@ -113,7 +113,7 @@ static void check_takes(sema *s, ozni_index file, ozni_index holder, ozni_index 
 static void check_duration(sema *s, ozni_index file, ozni_index anode) {
   const ozni_node *an = nd(s, file, anode);
   ozni_str name = S(s, an->text);
-  bool needed = ozni_sema_takes_in(s, file, anode) == 0 && !field_on(s, file, anode, "combine") &&
+  bool needed = ozni_sema_takes_in(s, file, anode) == 0 && !field_on(s, file, anode, OZNI_F_action_combine) &&
                 !str_is(name, LANG(clean)) && !str_is(name, LANG(wipe));
   for (ozni_index c = an->first; c != 0; c = nd(s, file, c)->next) {
     needed = needed && nd(s, file, c)->kind != OZNI_N_Steps;
@@ -170,7 +170,7 @@ static void check_durations(sema *s) {
 }
 
 static void check_part_names(sema *s, ozni_index file, ozni_index decl) {
-  ozni_index ps = ozni_sema_child_section(s, file, decl, "parts");
+  ozni_index ps = ozni_sema_child_section(s, file, decl, OZNI_F_ingredient_parts);
   for (ozni_index p = ps != 0 ? nd(s, file, ps)->first : 0; p != 0; p = nd(s, file, p)->next) {
     const ozni_node *pn = nd(s, file, p);
     ozni_index tf, tn;
@@ -496,7 +496,7 @@ static bool reversed_written(sema *s, ozni_index mod, ozni_index file, const ozn
 static bool data_of_others(sema *s, ozni_index file, const ozni_node *n) {
   bool table = n->kind == OZNI_N_Property && n->first != 0 && nd(s, file, n->first)->kind == OZNI_N_Record;
   return n->kind == OZNI_N_Annotation || table ||
-         (n->kind == OZNI_N_Section && str_is(S(s, n->text), "estimates"));
+         (n->kind == OZNI_N_Section && str_is(S(s, n->text), FIELD(ingredient_estimates)));
 }
 
 static void reversed_in(sema *s, ozni_index mod, ozni_index file, ozni_index node, uint32_t depth) {

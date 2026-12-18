@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "fields.h"
 #include "keys.h"
 #include "lang.h"
 #include "resolve.h"
@@ -207,7 +208,8 @@ static ozni_index package_version(const ozni_project *pr, ozni_index file) {
   for (ozni_index i = root->first; i != 0; i = node(pr, file, i)->next) {
     const ozni_node *d = node(pr, file, i);
     for (ozni_index f = d->kind == OZNI_N_Package ? d->first : 0; f != 0; f = node(pr, file, f)->next) {
-      if (node(pr, file, f)->kind == OZNI_N_Field && str_eq(str_of(pr->c, node(pr, file, f)->text), "version")) {
+      if (node(pr, file, f)->kind == OZNI_N_Field &&
+          str_eq(str_of(pr->c, node(pr, file, f)->text), FIELD(package_version))) {
         return string_value(pr, file, f);
       }
     }
@@ -215,11 +217,21 @@ static ozni_index package_version(const ozni_project *pr, ozni_index file) {
   return 0;
 }
 
+static const char *const library_packages[] = {"std", "estimates"};
+
 static bool reserved_package(ozni_str name) {
-  static const char *const names[] = {"std", "estimates"};
-  for (size_t k = 0; k < sizeof names / sizeof names[0]; k++) {
-    size_t n = strlen(names[k]);
-    if (name.len >= n && memcmp(name.p, names[k], n) == 0 && (name.len == n || name.p[n] == '.')) {
+  for (size_t k = 0; k < sizeof library_packages / sizeof library_packages[0]; k++) {
+    size_t n = strlen(library_packages[k]);
+    if (name.len >= n && memcmp(name.p, library_packages[k], n) == 0 && (name.len == n || name.p[n] == '.')) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool library_package(ozni_str name) {
+  for (size_t k = 0; k < sizeof library_packages / sizeof library_packages[0]; k++) {
+    if (str_eq(name, library_packages[k])) {
       return true;
     }
   }
@@ -251,7 +263,7 @@ static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix,
     if (f->kind == OZNI_N_Field && !ozni_key_first(pr, file, d->first, i)) {
       continue;
     }
-    if (f->kind == OZNI_N_Field && str_eq(name, "version")) {
+    if (f->kind == OZNI_N_Field && str_eq(name, FIELD(package_version))) {
       pkg.version = string_value(pr, file, i);
       version v;
       if (pkg.version == 0 || !parse_version(str_of(c, pkg.version), &v, 3, 3)) {
@@ -259,9 +271,10 @@ static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix,
         diag_node(pr, OZNI_D_PKG_badVersion, file, f, &arg, 1);
         pkg.version = 0;
       }
-    } else if (f->kind == OZNI_N_Field && (str_eq(name, "requires") || str_eq(name, "license"))) {
+    } else if (f->kind == OZNI_N_Field &&
+               (str_eq(name, FIELD(package_requires)) || str_eq(name, FIELD(package_license)))) {
       continue;
-    } else if (f->kind == OZNI_N_Field && str_eq(name, "record")) {
+    } else if (f->kind == OZNI_N_Field && str_eq(name, FIELD(package_record))) {
       const ozni_node *v = f->first != 0 ? node(pr, file, f->first) : nullptr;
       ozni_str word = v != nullptr && v->kind == OZNI_N_Name ? str_of(c, v->text) : (ozni_str){"", 0};
       if (str_eq(word, "on") || str_eq(word, "off")) {
@@ -277,7 +290,7 @@ static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix,
   if (pkg.version == 0) {
     bool has_field = false;
     for (ozni_index i = d->first; i != 0; i = node(pr, file, i)->next) {
-      has_field = has_field || str_eq(str_of(c, node(pr, file, i)->text), "version");
+      has_field = has_field || str_eq(str_of(c, node(pr, file, i)->text), FIELD(package_version));
     }
     if (!has_field) {
       ozni_str arg = {"version", 7};
@@ -342,7 +355,7 @@ static void load_bundle(ozni_project *pr, ozni_index file) {
         if (!ozni_table_push(pr->packages, &pkg, nullptr)) {
           c->oom = true;
         }
-      } else if (f->kind == OZNI_N_Field && (str_eq(name, "std") || str_eq(name, "estimates"))) {
+      } else if (f->kind == OZNI_N_Field && library_package(name)) {
         ozni_index want = string_value(pr, file, k);
         if (want == 0) {
           ozni_str none = {"", 0};
@@ -364,7 +377,7 @@ static void load_bundle(ozni_project *pr, ozni_index file) {
           copy[e.len] = '\0';
           c->set.entry = copy;
         }
-      } else if (!(f->kind == OZNI_N_Field && str_eq(name, "license"))) {
+      } else if (!(f->kind == OZNI_N_Field && str_eq(name, FIELD(package_license)))) {
         diag_node(pr, OZNI_D_PKG_unknownPackageField, file, f, &name, 1);
       }
     }
@@ -836,7 +849,7 @@ static void check_graph(ozni_project *pr) {
 static ozni_index requires_field(ozni_project *pr, const ozni_package *p) {
   for (ozni_index i = node(pr, p->file, p->decl)->first; i != 0; i = node(pr, p->file, i)->next) {
     const ozni_node *f = node(pr, p->file, i);
-    if (f->kind == OZNI_N_Field && str_eq(str_of(pr->c, f->text), "requires") && f->first != 0 &&
+    if (f->kind == OZNI_N_Field && str_eq(str_of(pr->c, f->text), FIELD(package_requires)) && f->first != 0 &&
         node(pr, p->file, f->first)->kind == OZNI_N_Record) {
       return f->first;
     }
@@ -1697,7 +1710,7 @@ void ozni_resolve_undefined(ozni_resolver *r, ozni_index name, uint32_t start, u
 }
 
 static bool is_estimates(const ozni_project *pr, const ozni_node *n) {
-  return n->kind == OZNI_N_Section && str_eq(str_of(pr->c, n->text), "estimates");
+  return n->kind == OZNI_N_Section && str_eq(str_of(pr->c, n->text), FIELD(ingredient_estimates));
 }
 
 static void add_section(ozni_project *pr, ozni_estimates_section s, ozni_index name) {

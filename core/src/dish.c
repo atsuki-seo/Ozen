@@ -81,7 +81,7 @@ static bool result_kind_fits(sema *s, ozni_index file, ozni_index type) {
 static ozni_index ozni_sema_dish_food(const sema *s, ozni_index dfile, ozni_index dish) {
   for (ozni_index c = nd(s, dfile, dish)->first; c != 0; c = nd(s, dfile, c)->next) {
     const ozni_node *cn = nd(s, dfile, c);
-    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), "food") && cn->first != 0 &&
+    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), FIELD(dish_food)) && cn->first != 0 &&
         nd(s, dfile, cn->first)->kind == OZNI_N_TypeRef) {
       return cn->first;
     }

@@ -18,14 +18,14 @@ bool ozni_sema_to_mass(sema *s, const food *f, ozni_qty *out) {
     *out = f->amount;
     return true;
   }
-  const char *key = nullptr;
+  ozni_field_id key = OZNI_F_COUNT;
   if (volume >= 0 && f->amount.d.e[volume] == 1) {
-    key = "density";
+    key = OZNI_F_ingredient_props_density;
   } else if (count >= 0 && f->amount.d.e[count] == 1) {
-    key = "unitWeight";
+    key = OZNI_F_ingredient_props_unitWeight;
   }
   ozni_qty k;
-  if (key == nullptr || !ozni_sema_food_prop(s, f, key, &k)) {
+  if (key == OZNI_F_COUNT || !ozni_sema_food_prop(s, f, key, &k)) {
     return false;
   }
   ozni_dimvec d = dims_combine(f->amount.d, k.d, 1);
@@ -97,7 +97,7 @@ bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out, const food **mis
     *out = f->amount;
     return true;
   }
-  if (!ozni_sema_to_mass(s, f, &m) || !ozni_sema_food_prop(s, f, "density", &density) ||
+  if (!ozni_sema_to_mass(s, f, &m) || !ozni_sema_food_prop(s, f, OZNI_F_ingredient_props_density, &density) ||
       !ival_divide(m.v, density.v, &v) || !dims_equal(dims_combine(m.d, density.d, -1), want)) {
     if (missing != nullptr && *missing == nullptr) {
       *missing = f;
@@ -108,7 +108,7 @@ bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out, const food **mis
   return true;
 }
 
-static bool field_names(sema *s, ozni_index afile, ozni_index anode, const char *field, ozni_index name) {
+static bool field_names(sema *s, ozni_index afile, ozni_index anode, ozni_field_id field, ozni_index name) {
   ozni_index at = field_first(s, afile, anode, field);
   for (ozni_index v = at != 0 ? nd(s, afile, at)->first : 0; name != 0 && v != 0; v = nd(s, afile, v)->next) {
     if (nd(s, afile, v)->kind == OZNI_N_Name && nd(s, afile, v)->text == name) {
@@ -141,7 +141,7 @@ void ozni_sema_absorb(sema *s, food *out, uint32_t from, ozni_index afile, ozni_
                       const ozni_node *call) {
   for (uint32_t k = 0; k < np; k++) {
     if (k == from || params[k].kind != V_FOOD || params[k].f == nullptr ||
-        !field_names(s, afile, anode, "absorbs", pnames[k])) {
+        !field_names(s, afile, anode, OZNI_F_action_absorbs, pnames[k])) {
       continue;
     }
     value both[2] = {{.kind = V_FOOD, .f = out}, params[k]};
@@ -275,7 +275,7 @@ void ozni_sema_check_whole_size(sema *s, const food *f, const axis_state *st, co
                                 const ozni_node *call) {
   ozni_qty whole;
   if (args == nullptr || !str_is(S(s, st->axis), LANG(form)) || str_is(S(s, st->value), LANG_OF(form, pieces)) ||
-      !ozni_sema_food_prop(s, f, "size", &whole) || !whole.known) {
+      !ozni_sema_food_prop(s, f, OZNI_F_ingredient_props_size, &whole) || !whole.known) {
     return;
   }
   for (uint32_t k = 0; k < args->n; k++) {
@@ -474,10 +474,10 @@ static bool dish_of(sema *s, const food *f, ozni_index *df, ozni_index *dn) {
          nd(s, *df, *dn)->kind == OZNI_N_Dish;
 }
 
-static const ozni_node *dish_field(sema *s, ozni_index df, ozni_index dn, const char *name) {
+static const ozni_node *dish_field(sema *s, ozni_index df, ozni_index dn, ozni_field_id id) {
   for (ozni_index c = nd(s, df, dn)->first; c != 0; c = nd(s, df, c)->next) {
     const ozni_node *cn = nd(s, df, c);
-    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), name) && cn->first != 0) {
+    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), ozni_field_name(id)) && cn->first != 0) {
       return nd(s, df, cn->first);
     }
   }
@@ -486,13 +486,13 @@ static const ozni_node *dish_field(sema *s, ozni_index df, ozni_index dn, const 
 
 static bool ozni_sema_dish_liquid(sema *s, const food *f) {
   ozni_index df, dn;
-  const ozni_node *v = dish_of(s, f, &df, &dn) ? dish_field(s, df, dn, "liquid") : nullptr;
+  const ozni_node *v = dish_of(s, f, &df, &dn) ? dish_field(s, df, dn, OZNI_F_dish_liquid) : nullptr;
   return v != nullptr && v->kind == OZNI_N_Bool && str_is(S(s, v->text), "true");
 }
 
 static ozni_index ozni_sema_dish_serve(sema *s, const food *f) {
   ozni_index df, dn;
-  const ozni_node *v = dish_of(s, f, &df, &dn) ? dish_field(s, df, dn, "serve") : nullptr;
+  const ozni_node *v = dish_of(s, f, &df, &dn) ? dish_field(s, df, dn, OZNI_F_dish_serve) : nullptr;
   return v != nullptr && v->kind == OZNI_N_Name &&
                  (str_is(S(s, v->text), LANG_OF(temp, chilled)) || str_is(S(s, v->text), LANG_OF(temp, frozen)))
              ? v->text
@@ -728,7 +728,7 @@ void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, o
   ozni_index section = 0;
   for (ozni_index c = nd(s, dfile, dish)->first; c != 0 && section == 0; c = nd(s, dfile, c)->next) {
     const ozni_node *cn = nd(s, dfile, c);
-    section = cn->kind == OZNI_N_Section && str_is(S(s, cn->text), "concentration") ? c : 0;
+    section = cn->kind == OZNI_N_Section && str_is(S(s, cn->text), FIELD(dish_concentration)) ? c : 0;
   }
   if (section == 0 || nd(s, dfile, section)->first == 0 || f == nullptr) {
     return;
@@ -799,10 +799,14 @@ static int cand_written_min(sema *s, const cand *c) {
   if (c->file == NONE) {
     return -1;
   }
-  int rank = c->pnode != 0 ? written_rank(s, c->pfile, ozni_sema_section_field(s, c->pfile, c->pnode, "props", "minDoneness"))
+  int rank = c->pnode != 0 ? written_rank(s, c->pfile,
+                                          ozni_sema_section_field(s, c->pfile, c->pnode, OZNI_F_part_props,
+                                                                  OZNI_F_part_props_minDoneness))
                            : -1;
   if (rank < 0) {
-    rank = written_rank(s, c->file, ozni_sema_section_field(s, c->file, c->node, "props", "minDoneness"));
+    rank = written_rank(
+        s, c->file,
+        ozni_sema_section_field(s, c->file, c->node, OZNI_F_ingredient_props, OZNI_F_ingredient_props_minDoneness));
   }
   return rank;
 }
@@ -821,7 +825,7 @@ static int cand_min_doneness(sema *s, const cand *c, uint32_t depth) {
     ozni_limit_hit(s->c, OZNI_LI_containsDepth);
     return rank;
   }
-  ozni_index field = field_first(s, c->file, c->node, "contains");
+  ozni_index field = field_first(s, c->file, c->node, OZNI_F_ingredient_contains);
   ozni_index rec = field != 0 ? nd(s, c->file, field)->first : 0;
   for (ozni_index entry = rec != 0 && nd(s, c->file, rec)->kind == OZNI_N_Record ? nd(s, c->file, rec)->first : 0;
        entry != 0; entry = nd(s, c->file, entry)->next) {
@@ -948,18 +952,20 @@ void ozni_sema_keep_held_mass(sema *s, food *into, const food *f) {
 
 bool ozni_sema_joined(sema *s, uint32_t k, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
                       const ozni_index *pnames, const ozni_index *pnodes) {
-  return k != from && params[k].kind == V_FOOD && params[k].f != nullptr && field_on(s, afile, anode, "joins") &&
+  return k != from && params[k].kind == V_FOOD && params[k].f != nullptr &&
+         field_on(s, afile, anode, OZNI_F_action_joins) &&
          (ozni_sema_food_param(s, afile, pnodes[k]) || ozni_sema_food_optional_param(s, afile, pnodes[k])) &&
-         !field_names(s, afile, anode, "separates", pnames[k]) && !field_names(s, afile, anode, "absorbs", pnames[k]);
+         !field_names(s, afile, anode, OZNI_F_action_separates, pnames[k]) &&
+         !field_names(s, afile, anode, OZNI_F_action_absorbs, pnames[k]);
 }
 
 void ozni_sema_hold_inputs(sema *s, food *out, const food *before, uint32_t from, ozni_index afile, ozni_index anode,
                            const value *params, const ozni_index *pnames, const ozni_index *pnodes, uint32_t np) {
   for (uint32_t k = 0; k < np; k++) {
     if (k != from && params[k].kind == V_FOOD && params[k].f != nullptr && ozni_sema_food_param(s, afile, pnodes[k]) &&
-        !field_names(s, afile, anode, "separates", pnames[k]) &&
+        !field_names(s, afile, anode, OZNI_F_action_separates, pnames[k]) &&
         !ozni_sema_joined(s, k, from, afile, anode, params, pnames, pnodes)) {
-      hold_food(s, out, params[k].f, field_names(s, afile, anode, "absorbs", pnames[k]));
+      hold_food(s, out, params[k].f, field_names(s, afile, anode, OZNI_F_action_absorbs, pnames[k]));
     }
   }
   for (uint32_t k = 0; k < leaves(out) && k < leaves(before); k++) {
