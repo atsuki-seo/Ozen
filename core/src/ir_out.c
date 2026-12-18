@@ -94,13 +94,169 @@ static void put_json_name(sema *s, ozni_buf *b, ozni_index name) {
   ozni_buf_json(b, t.p, t.len);
 }
 
-void ozni_sema_ir_json(sema *s, ozni_index name) {
-  ozni_buf *b = s->c->ir_json;
+static void put_json_inputs(sema *s, ozni_buf *b, const ozni_ir_node *node) {
+  for (uint32_t i = 0, group = 0; i < node->ninputs; i++) {
+    const ozni_ir_input *in = ozni_table_get(s->irb.graph.inputs, node->first_input + i);
+    const ozni_ir_node *src = in->node != 0 ? ozni_table_get(s->irb.graph.nodes, in->node - 1) : nullptr;
+    bool repeated = in->choice != 0 && in->choice == group;
+    group = in->choice;
+    if (in->choice != 0) {
+      if (!repeated) {
+        ozni_buf_puts(b, i == 0 ? "{\"choice\":" : ",{\"choice\":");
+        ozni_buf_putu(b, in->choice - 1);
+        ozni_buf_puts(b, "}");
+      }
+      continue;
+    }
+    ozni_buf_puts(b, i == 0 ? "{\"node\":" : ",{\"node\":");
+    ozni_buf_putu(b, src != nullptr ? src->number : 0);
+    ozni_buf_puts(b, ",\"part\":");
+    if (in->part != 0) {
+      ozni_buf_putu(b, in->part);
+    } else {
+      ozni_buf_puts(b, "null");
+    }
+    if (in->dish != 0) {
+      ozni_str dish = S(s, in->dish);
+      ozni_buf_puts(b, ",\"dish\":");
+      ozni_buf_json(b, dish.p, dish.len);
+    }
+    ozni_buf_puts(b, "}");
+  }
+}
+
+static void put_json_marks(sema *s, ozni_buf *b, ozni_index k) {
+  const until_mark *um = nullptr;
+  for (ozni_index m = 0; s->irb.until_marks != nullptr && m < ozni_table_count(s->irb.until_marks); m++) {
+    const until_mark *mm = ozni_table_get(s->irb.until_marks, m);
+    um = mm->irn == k + 1 ? mm : um;
+  }
+  const cont_mark *cm = ozni_sema_cont_of(s, k + 1);
+  if (cm != nullptr && cm->prev != 0 && !cm->fresh) {
+    ozni_buf_puts(b, ",\"continues\":");
+    ozni_buf_putu(b, ((const ozni_ir_node *)ozni_table_get(s->irb.graph.nodes, cm->prev - 1))->number);
+  }
+  if (um != nullptr && um->value != 0) {
+    ozni_str ua = S(s, um->axis), uv = S(s, um->value);
+    ozni_buf_puts(b, ",\"until\":{");
+    if (um->axis != 0) {
+      ozni_buf_puts(b, "\"axis\":");
+      ozni_buf_json(b, ua.p, ua.len);
+      ozni_buf_puts(b, ",\"value\":");
+      ozni_buf_json(b, uv.p, uv.len);
+      ozni_buf_puts(b, ",\"food\":");
+      put_json_name(s, b, um->food);
+    } else {
+      ozni_buf_puts(b, "\"cue\":");
+      ozni_buf_json(b, uv.p, uv.len);
+    }
+    ozni_buf_puts(b, "}");
+  }
+}
+
+static void put_json_variants(sema *s, ozni_buf *b, const ozni_ir_node *node) {
+  for (uint32_t v = 0; node->kind == OZNI_IR_CHOOSE && v < node->nvariants; v++) {
+    const ozni_ir_variant *var = ozni_table_get(s->irb.graph.variants, node->first_variant + v);
+    ozni_str vn = S(s, var->name);
+    ozni_buf_puts(b, v == 0 ? "{\"name\":" : ",{\"name\":");
+    ozni_buf_json(b, vn.p, vn.len);
+    ozni_buf_puts(b, ",\"requires\":");
+    put_json_reqs(s, b, var->first_req, var->nreqs);
+    ozni_buf_puts(b, ",\"time\":");
+    put_json_range(b, var->time_lo, var->time_hi);
+    ozni_buf_puts(b, var->unattended ? ",\"unattended\":true}" : ",\"unattended\":false}");
+  }
+}
+
+static const ir_meta *meta_of(sema *s, ozni_index k) {
+  const ir_meta *meta = nullptr;
+  for (ozni_index m = 0; s->irb.ir_meta != nullptr && m < ozni_table_count(s->irb.ir_meta); m++) {
+    const ir_meta *mm = ozni_table_get(s->irb.ir_meta, m);
+    meta = mm->irn == k + 1 ? mm : meta;
+  }
+  return meta;
+}
+
+static void put_json_meta(sema *s, ozni_buf *b, const ozni_ir_node *node, const ir_meta *meta) {
+  ozni_buf_puts(b, "],\"args\":[");
+  for (uint32_t a = 0; meta != nullptr && a < meta->nargs; a++) {
+    const ir_arg *arg = ozni_table_get(s->irb.ir_args, meta->first_arg + a);
+    ozni_str an = S(s, arg->name), av = S(s, arg->value);
+    ozni_buf_puts(b, a == 0 ? "{\"name\":" : ",{\"name\":");
+    ozni_buf_json(b, an.p, an.len);
+    ozni_buf_puts(b, ",\"value\":");
+    ozni_buf_json(b, av.p, av.len);
+    ozni_buf_puts(b, "}");
+  }
+  ozni_buf_puts(b, "],\"quantity\":");
+  if (meta != nullptr && meta->has_qty) {
+    put_json_qty(s, b, meta->qty);
+  } else {
+    ozni_buf_puts(b, "null");
+  }
+  if (meta != nullptr && node->kind == OZNI_IR_IN && meta->unstated_amount) {
+    ozni_buf_puts(b, ",\"unstated\":true");
+  }
+  for (uint32_t a = 0; meta != nullptr && a < meta->nunstated; a++) {
+    const ir_arg *arg = ozni_table_get(s->irb.ir_args, meta->first_arg + meta->nargs + a);
+    ozni_str an = S(s, arg->name);
+    ozni_buf_puts(b, a == 0 ? ",\"unstated\":[" : ",");
+    ozni_buf_json(b, an.p, an.len);
+    ozni_buf_puts(b, a + 1 == meta->nunstated ? "]" : "");
+  }
+  for (uint32_t a = 0; meta != nullptr && a < meta->nvague; a++) {
+    const ir_arg *arg = ozni_table_get(s->irb.ir_args, meta->first_arg + meta->nargs + meta->nunstated + a);
+    ozni_str an = S(s, arg->name);
+    ozni_buf_puts(b, a == 0 ? ",\"vague\":[" : ",");
+    ozni_buf_json(b, an.p, an.len);
+    ozni_buf_puts(b, a + 1 == meta->nvague ? "]" : "");
+  }
+  ozni_buf_puts(b, ",\"allergens\":[");
+  for (uint32_t a = 0; meta != nullptr && a < meta->nallergens; a++) {
+    ozni_str an = S(s, meta->allergens[a]);
+    ozni_buf_puts(b, a == 0 ? "" : ",");
+    ozni_buf_json(b, an.p, an.len);
+  }
+  ozni_buf_puts(b, "],\"type\":");
+  put_json_name(s, b, meta != nullptr ? meta->type : 0);
+  ozni_buf_puts(b, ",\"part\":");
+  put_json_name(s, b, meta != nullptr ? meta->part : 0);
+}
+
+static void put_json_group(sema *s, ozni_buf *b, ozni_index k) {
+  ozni_index key = 0;
+  for (ozni_index g = 0; s->irb.ir_groups != nullptr && g < ozni_table_count(s->irb.ir_groups); g++) {
+    const ir_group *ig = ozni_table_get(s->irb.ir_groups, g);
+    key = ig->irn == k + 1 ? ig->key : key;
+  }
+  ozni_buf_puts(b, ",\"group\":");
+  put_json_name(s, b, key);
+}
+
+static void put_json_notes(sema *s, ozni_buf *b, const ozni_ir_node *node) {
+  bool first_note = true;
+  for (ozni_index c = node->kind == OZNI_IR_PLATE && node->src != 0 ? nd(s, node->file, node->src)->first : 0;
+       c != 0 && nd(s, node->file, node->src)->kind == OZNI_N_Plate; c = nd(s, node->file, c)->next) {
+    const ozni_node *an = nd(s, node->file, c);
+    if (an->kind != OZNI_N_Annotation) {
+      continue;
+    }
+    ozni_str note = S(s, an->text);
+    ozni_buf_puts(b, first_note ? "{\"name\":" : ",{\"name\":");
+    first_note = false;
+    ozni_buf_json(b, note.p, note.len);
+    ozni_buf_puts(b, ",\"args\":[");
+    for (ozni_index a = an->first; a != 0; a = nd(s, node->file, a)->next) {
+      ozni_str at = src_text(s, node->file, nd(s, node->file, a));
+      ozni_buf_puts(b, a == an->first ? "" : ",");
+      ozni_buf_json(b, at.p, at.len);
+    }
+    ozni_buf_puts(b, "]}");
+  }
+}
+
+static void put_json_nodes(sema *s, ozni_buf *b) {
   static const char *const words[] = {"in", "buy", "op", "choose", "plate", "wave"};
-  ozni_str nm = S(s, name);
-  ozni_buf_puts(b, b->len > 0 ? ",{\"name\":" : "{\"name\":");
-  ozni_buf_json(b, nm.p, nm.len);
-  ozni_buf_puts(b, ",\"nodes\":[");
   bool first = true;
   for (ozni_index k = s->irb.ir_base; k < ozni_table_count(s->irb.graph.nodes); k++) {
     const ozni_ir_node *node = ozni_table_get(s->irb.graph.nodes, k);
@@ -116,34 +272,7 @@ void ozni_sema_ir_json(sema *s, ozni_index name) {
     ozni_str label = S(s, node->label);
     ozni_buf_json(b, label.p, label.len);
     ozni_buf_puts(b, ",\"inputs\":[");
-    for (uint32_t i = 0, group = 0; i < node->ninputs; i++) {
-      const ozni_ir_input *in = ozni_table_get(s->irb.graph.inputs, node->first_input + i);
-      const ozni_ir_node *src = in->node != 0 ? ozni_table_get(s->irb.graph.nodes, in->node - 1) : nullptr;
-      bool repeated = in->choice != 0 && in->choice == group;
-      group = in->choice;
-      if (in->choice != 0) {
-        if (!repeated) {
-          ozni_buf_puts(b, i == 0 ? "{\"choice\":" : ",{\"choice\":");
-          ozni_buf_putu(b, in->choice - 1);
-          ozni_buf_puts(b, "}");
-        }
-        continue;
-      }
-      ozni_buf_puts(b, i == 0 ? "{\"node\":" : ",{\"node\":");
-      ozni_buf_putu(b, src != nullptr ? src->number : 0);
-      ozni_buf_puts(b, ",\"part\":");
-      if (in->part != 0) {
-        ozni_buf_putu(b, in->part);
-      } else {
-        ozni_buf_puts(b, "null");
-      }
-      if (in->dish != 0) {
-        ozni_str dish = S(s, in->dish);
-        ozni_buf_puts(b, ",\"dish\":");
-        ozni_buf_json(b, dish.p, dish.len);
-      }
-      ozni_buf_puts(b, "}");
-    }
+    put_json_inputs(s, b, node);
     ozni_buf_puts(b, "],\"after\":[],\"requires\":");
     put_json_reqs(s, b, node->first_req, node->kind == OZNI_IR_CHOOSE ? 0 : node->nreqs);
     ozni_buf_puts(b, ",\"time\":");
@@ -152,32 +281,7 @@ void ozni_sema_ir_json(sema *s, ozni_index name) {
     } else {
       put_json_range(b, node->time_lo, node->time_hi);
     }
-    const until_mark *um = nullptr;
-    for (ozni_index m = 0; s->irb.until_marks != nullptr && m < ozni_table_count(s->irb.until_marks); m++) {
-      const until_mark *mm = ozni_table_get(s->irb.until_marks, m);
-      um = mm->irn == k + 1 ? mm : um;
-    }
-    const cont_mark *cm = ozni_sema_cont_of(s, k + 1);
-    if (cm != nullptr && cm->prev != 0 && !cm->fresh) {
-      ozni_buf_puts(b, ",\"continues\":");
-      ozni_buf_putu(b, ((const ozni_ir_node *)ozni_table_get(s->irb.graph.nodes, cm->prev - 1))->number);
-    }
-    if (um != nullptr && um->value != 0) {
-      ozni_str ua = S(s, um->axis), uv = S(s, um->value);
-      ozni_buf_puts(b, ",\"until\":{");
-      if (um->axis != 0) {
-        ozni_buf_puts(b, "\"axis\":");
-        ozni_buf_json(b, ua.p, ua.len);
-        ozni_buf_puts(b, ",\"value\":");
-        ozni_buf_json(b, uv.p, uv.len);
-        ozni_buf_puts(b, ",\"food\":");
-        put_json_name(s, b, um->food);
-      } else {
-        ozni_buf_puts(b, "\"cue\":");
-        ozni_buf_json(b, uv.p, uv.len);
-      }
-      ozni_buf_puts(b, "}");
-    }
+    put_json_marks(s, b, k);
     ozni_buf_puts(b, node->unattended ? ",\"unattended\":true,\"wave\":" : ",\"unattended\":false,\"wave\":");
     if (node->kind == OZNI_IR_PLATE && node->wave != 0) {
       ozni_buf_putu(b, node->wave);
@@ -185,96 +289,17 @@ void ozni_sema_ir_json(sema *s, ozni_index name) {
       ozni_buf_puts(b, "null");
     }
     ozni_buf_puts(b, ",\"variants\":[");
-    for (uint32_t v = 0; node->kind == OZNI_IR_CHOOSE && v < node->nvariants; v++) {
-      const ozni_ir_variant *var = ozni_table_get(s->irb.graph.variants, node->first_variant + v);
-      ozni_str vn = S(s, var->name);
-      ozni_buf_puts(b, v == 0 ? "{\"name\":" : ",{\"name\":");
-      ozni_buf_json(b, vn.p, vn.len);
-      ozni_buf_puts(b, ",\"requires\":");
-      put_json_reqs(s, b, var->first_req, var->nreqs);
-      ozni_buf_puts(b, ",\"time\":");
-      put_json_range(b, var->time_lo, var->time_hi);
-      ozni_buf_puts(b, var->unattended ? ",\"unattended\":true}" : ",\"unattended\":false}");
-    }
-    const ir_meta *meta = nullptr;
-    for (ozni_index m = 0; s->irb.ir_meta != nullptr && m < ozni_table_count(s->irb.ir_meta); m++) {
-      const ir_meta *mm = ozni_table_get(s->irb.ir_meta, m);
-      meta = mm->irn == k + 1 ? mm : meta;
-    }
-    ozni_buf_puts(b, "],\"args\":[");
-    for (uint32_t a = 0; meta != nullptr && a < meta->nargs; a++) {
-      const ir_arg *arg = ozni_table_get(s->irb.ir_args, meta->first_arg + a);
-      ozni_str an = S(s, arg->name), av = S(s, arg->value);
-      ozni_buf_puts(b, a == 0 ? "{\"name\":" : ",{\"name\":");
-      ozni_buf_json(b, an.p, an.len);
-      ozni_buf_puts(b, ",\"value\":");
-      ozni_buf_json(b, av.p, av.len);
-      ozni_buf_puts(b, "}");
-    }
-    ozni_buf_puts(b, "],\"quantity\":");
-    if (meta != nullptr && meta->has_qty) {
-      put_json_qty(s, b, meta->qty);
-    } else {
-      ozni_buf_puts(b, "null");
-    }
-    if (meta != nullptr && node->kind == OZNI_IR_IN && meta->unstated_amount) {
-      ozni_buf_puts(b, ",\"unstated\":true");
-    }
-    for (uint32_t a = 0; meta != nullptr && a < meta->nunstated; a++) {
-      const ir_arg *arg = ozni_table_get(s->irb.ir_args, meta->first_arg + meta->nargs + a);
-      ozni_str an = S(s, arg->name);
-      ozni_buf_puts(b, a == 0 ? ",\"unstated\":[" : ",");
-      ozni_buf_json(b, an.p, an.len);
-      ozni_buf_puts(b, a + 1 == meta->nunstated ? "]" : "");
-    }
-    for (uint32_t a = 0; meta != nullptr && a < meta->nvague; a++) {
-      const ir_arg *arg = ozni_table_get(s->irb.ir_args, meta->first_arg + meta->nargs + meta->nunstated + a);
-      ozni_str an = S(s, arg->name);
-      ozni_buf_puts(b, a == 0 ? ",\"vague\":[" : ",");
-      ozni_buf_json(b, an.p, an.len);
-      ozni_buf_puts(b, a + 1 == meta->nvague ? "]" : "");
-    }
-    ozni_buf_puts(b, ",\"allergens\":[");
-    for (uint32_t a = 0; meta != nullptr && a < meta->nallergens; a++) {
-      ozni_str an = S(s, meta->allergens[a]);
-      ozni_buf_puts(b, a == 0 ? "" : ",");
-      ozni_buf_json(b, an.p, an.len);
-    }
-    ozni_buf_puts(b, "],\"type\":");
-    put_json_name(s, b, meta != nullptr ? meta->type : 0);
-    ozni_buf_puts(b, ",\"part\":");
-    put_json_name(s, b, meta != nullptr ? meta->part : 0);
-    ozni_index key = 0;
-    for (ozni_index g = 0; s->irb.ir_groups != nullptr && g < ozni_table_count(s->irb.ir_groups); g++) {
-      const ir_group *ig = ozni_table_get(s->irb.ir_groups, g);
-      key = ig->irn == k + 1 ? ig->key : key;
-    }
-    ozni_buf_puts(b, ",\"group\":");
-    put_json_name(s, b, key);
+    put_json_variants(s, b, node);
+    put_json_meta(s, b, node, meta_of(s, k));
+    put_json_group(s, b, k);
     ozni_buf_puts(b, ",\"notes\":[");
-    bool first_note = true;
-    for (ozni_index c = node->kind == OZNI_IR_PLATE && node->src != 0 ? nd(s, node->file, node->src)->first : 0;
-         c != 0 && nd(s, node->file, node->src)->kind == OZNI_N_Plate; c = nd(s, node->file, c)->next) {
-      const ozni_node *an = nd(s, node->file, c);
-      if (an->kind != OZNI_N_Annotation) {
-        continue;
-      }
-      ozni_str note = S(s, an->text);
-      ozni_buf_puts(b, first_note ? "{\"name\":" : ",{\"name\":");
-      first_note = false;
-      ozni_buf_json(b, note.p, note.len);
-      ozni_buf_puts(b, ",\"args\":[");
-      for (ozni_index a = an->first; a != 0; a = nd(s, node->file, a)->next) {
-        ozni_str at = src_text(s, node->file, nd(s, node->file, a));
-        ozni_buf_puts(b, a == an->first ? "" : ",");
-        ozni_buf_json(b, at.p, at.len);
-      }
-      ozni_buf_puts(b, "]}");
-    }
+    put_json_notes(s, b, node);
     ozni_buf_puts(b, "]}");
   }
-  ozni_buf_puts(b, "],\"waves\":[");
-  first = true;
+}
+
+static void put_json_waves(sema *s, ozni_buf *b) {
+  bool first = true;
   uint32_t prev = 0;
   for (ozni_index k = s->irb.ir_base; k < ozni_table_count(s->irb.graph.nodes); k++) {
     const ozni_ir_node *node = ozni_table_get(s->irb.graph.nodes, k);
@@ -303,8 +328,10 @@ void ozni_sema_ir_json(sema *s, ozni_index name) {
     ozni_buf_puts(b, "}");
     prev = node->wave;
   }
-  ozni_buf_puts(b, "],\"choices\":[");
-  first = true;
+}
+
+static void put_json_choices(sema *s, ozni_buf *b) {
+  bool first = true;
   for (ozni_index c = 0; s->irb.choices != nullptr && c < ozni_table_count(s->irb.choices); c++) {
     const choice *ch = ozni_table_get(s->irb.choices, c);
     if (ch->at < s->irb.ir_base) {
@@ -332,7 +359,9 @@ void ozni_sema_ir_json(sema *s, ozni_index name) {
     }
     ozni_buf_puts(b, "]}");
   }
-  ozni_buf_puts(b, "],\"ingredients\":[");
+}
+
+static void put_json_ingredients(sema *s, ozni_buf *b) {
   for (ozni_index i = 0; s->irb.decl_ings != nullptr && i < ozni_table_count(s->irb.decl_ings); i++) {
     const decl_ing *di = ozni_table_get(s->irb.decl_ings, i);
     ozni_str lab = S(s, di->label);
@@ -356,6 +385,21 @@ void ozni_sema_ir_json(sema *s, ozni_index name) {
     }
     ozni_buf_puts(b, "}");
   }
+}
+
+void ozni_sema_ir_json(sema *s, ozni_index name) {
+  ozni_buf *b = s->c->ir_json;
+  ozni_str nm = S(s, name);
+  ozni_buf_puts(b, b->len > 0 ? ",{\"name\":" : "{\"name\":");
+  ozni_buf_json(b, nm.p, nm.len);
+  ozni_buf_puts(b, ",\"nodes\":[");
+  put_json_nodes(s, b);
+  ozni_buf_puts(b, "],\"waves\":[");
+  put_json_waves(s, b);
+  ozni_buf_puts(b, "],\"choices\":[");
+  put_json_choices(s, b);
+  ozni_buf_puts(b, "],\"ingredients\":[");
+  put_json_ingredients(s, b);
   ozni_buf_puts(b, "]}");
 }
 
