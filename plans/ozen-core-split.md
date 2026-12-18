@@ -467,6 +467,7 @@ one job are gone, so plans E and F change one place where they would have change
   The rules have no file of exceptions, as the layer check has none (`docs/gates.md:93`). (Settled by R8.6's gate,
   the layer check widened to the parts of the struct (`check-layers.py`), and the rule
  of `docs/gates.md:92`–`:93`.)
+- P3-3 (2026-12-19): The initializer of `struct sema` (`(sema){…}`, in `ozni_sema_init`) names every part, as its declaration does, and the rule does not read it.
 
 ### D22. The end [decided]
 
@@ -709,6 +710,42 @@ one job are gone, so plans E and F change one place where they would have change
   0 0`; `G-CORE-LAYERS` `layers: 93 files, 4562 edges, 0 findings, 0 malformed`; `G-CORE-UNKNOWNS` `unknowns: 14
   sites, 13 excused, 0 unexcused, 0 stale`; `G-CS-ORDER` `order: 30 calls, 20 late` (P3-4's). The sizes: `run.c` 196
   lines, `entry.c` 269, `sema.c` 136, `sema_int.h` 1,076.
+- **Found by P3-2.** The notes' readers were reached as follows at the end of P3-1 (a libclang call graph over
+  `core/src`). The `until:` notes are set by `ozni_sema_apply_until` and read inside one call of
+  `ozni_sema_call_action` (by `time_unstated`, `ozni_sema_ir_record_call`, `ozni_sema_ir_put_uses`, `time_slot`
+  and `ozni_sema_rslot_call`); the other callers of the IR writers (`ozni_sema_butcher`, `ozni_sema_eval_assemble`,
+  `ir_plate`) read the members at zero. The vessel notes are set by each `let` of `ozni_sema_eval_block` and read by
+  `ozni_sema_call_action` of the statement's expression, but every evaluator between them (`ozni_sema_eval` and the
+  20 functions it reaches that reach a block or an action: the binary, builtin, range, survey, `if`, `repeat`,
+  ingredients and serve statements, `make`, `choose`, `assemble`, `buy`, the composite steps) can run a nested
+  `let`, which overwrites the members and clears `vessel_node` and `vessel_note` at its end; so the hint is shared,
+  passed through all of them, and owned by the outermost block (`ozni_sema_eval_block`, kept with its signature for
+  `run.c`; the nested form is `ozni_sema_eval_nested`). A definition's expression (`ozni_sema_eval_in`) starts a
+  hint of its own. The alternative notes reach only the `make` that is the option itself (`ozni_sema_eval_option`);
+  `alt_diners` was never reset, and is read only when `alt_assigned` holds. The requirement notes are set by
+  `ozni_sema_req_met` around `ozni_sema_eval_in` and read by the `volume` builtin anywhere in that evaluation, so
+  `need_note` rides the same evaluators as the hint; `ozni_sema_note_requirements` makes it, and the schedule's call
+  of `ozni_sema_req_met` (`plan.c`) passes one of its own. The probe `cs/vessel-nested.ozen` (`let soup =
+  simmer([make stockBase, water], 5 min) @sameVessel`) gives no `annotationTarget` at the range start: the nested
+  `let` of `stockBase` clears the note, and the argument form keeps that. P3-2's harness: 0 aborts over the
+  comparison's inputs (2922 contexts, 87271 runs) and D7's mutants (6148 mutants, 21183 contexts, 286454 runs);
+  without the clearing at the end of a `let` it aborts 75 times (74 runs of `tests/golden/defs/annotation-targets.ozen`
+  differ, and the probe aborts). After P3-2: `G-CS-SAME` `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0
+  stale, 0.0% allowed`; `G-CS-SHAPE` `shape: 0 0 6 0 0 7 0 0 0 0`; `G-CS-EXTERN` `extern: 447 functions, 1 only in
+  their own file` (the two new extern functions `ozni_sema_eval_option` and `ozni_sema_eval_nested`; still
+  `ozni_sema_limit_diag_at`, P5-3's).
+- **Found by P3-3.** `ozni_sema_init` (`entry.c`, check) stores the three pointers the driver gives it in the
+  initializer of `struct sema` (`.settled = settled, .sched = sched, .outputs = outputs`), which names parts of the
+  analysis, the schedule and the driver; the rule `reach` does not read the initializer `(sema){…}`, which names
+  every part as the declaration does. Moving the storing into `run.c` would let the rule read it too (left to P3-4
+  or later, since it changes `run.c`). The rule `write` reads a write through a part (`->PART.m`, `->PART->m`,
+  `.PART.m`) and the designated initializer `.PART = {`; storing a part's own pointer is not a write through it.
+  `ozni_table_at` on a part counts whether the result is stored to or not: no file of the output or the driver
+  calls it on a part of another layer. At P3-3's commit `G-CORE-LAYERS` gives `layers: 93 files, 4562 edges, 0
+  findings, 0 malformed`, and no part's name is a member of another struct of `core/src`. The cases at the
+  parent's `check-layers.py`: 37 of 62 fail (it reads a `part:` line as a file, so every fixture is malformed and
+  the cases that want malformed lines pass there; the cases `parts-twice`, `parts-no-struct`, `parts-none-listed`
+  and `parts-layer-unknown` therefore want exactly one malformed line).
 - **Found by P3-4.** The checks that followed the schedule in `eval_entry` (`ozni_sema_wrap_entry`,
   `ozni_sema_no_plating`, `ozni_sema_level_assumptions`, `ozni_sema_finish_entry`) narrate and report diagnostics
   only. They make no estimate request, add no unstated time, tick no step and do not set `limit_hit`, and the second
@@ -933,10 +970,11 @@ File-scope types and data go with the one file that uses them, or to `sema_int.h
 P3-1 set each member's part by its writers at the end of Phase 2 (§3, "Found by P3-1"): no member that a layer to
 the right writes is of the check but the results of §4.9 and the check's place, which the analysis and the schedule
 now set through `ozni_sema_site_enter` and `ozni_sema_site_leave`, so the table stands with two corrections: `failed`
-is gone, and the IR is the member `graph` of `irb`. `struct sema` holds `pr`, `c`, the 12 parts in the table's order,
-and, until P3-2 makes them arguments, the 18 notes as members of its own; the rule `parts` (P3-3) holds from then.
-The part names are member names of no other struct of `core/src`, and no name of `core/src` is `until_note`,
-`vessel_hint`, `alt_note` or `need_note`.
+is gone, and the IR is the member `graph` of `irb`. `struct sema` holds `pr`, `c` and the 12 parts in the table's order, and nothing else since P3-2; the rule `parts`
+(P3-3) holds it. The notes are `until_note` (`attend`, `unknown`, `pending`, `time_unstated`, `request`, `axis`,
+`value`, `text`, `food`), `vessel_hint` (`file`, `node`, `note`, `ok`), `alt_note` (`assigned`, `diners`) and
+`need_note` (`volume_bound`, `volume_missing`, `req_missing`), defined in `sema_int.h`. The part names are member
+names of no other struct of `core/src`.
 
 - **S25** The members of `struct sema` are `pr`, `c` and the 12 parts of the table, each once (`G-CORE-LAYERS`, rule
   `parts`).
@@ -945,6 +983,8 @@ The part names are member names of no other struct of `core/src`, and no name of
   the value the member gave at the range start, nested calls included (P3-2's harness: the members kept beside the
   arguments in a scratch build that stops when they differ, run over the comparison's inputs and D7's mutants, 0
   stops; one line of the commit message).
+  The vessel hint is shared by every evaluation under the block that owns it, so a nested block clears the hint of
+  the statement around it (probe `cs/vessel-nested.ozen`); `ozni_sema_eval_in` starts a hint of its own.
 - **S27** `sema_int.h` declares `struct sema_estimates`, `struct sema_sched` and `struct sema_outputs` and does not
   define them; `estimate.h`, `plan.h` and `run.c` define them, each once (`G-CS-SHAPE`).
 - **S28** A file of the check that reads a member of `settled`, `sched` or `outputs` does not compile (P3-1's
@@ -1563,6 +1603,19 @@ facts, 4 on paths that could change an output, 2 on §8) was taken as follows:
   - S19 ("merge `eval.c` into `dish.c`"): the two make 2,435 lines, under 2,500, so `G-CS-SHAPE` `a` stays 0 (`b`
     reads `sema.c`); merging `eval.c` into `ledger.c` (2,726 lines) makes `a` 1. The row's break is better written
     with `ledger.c`.
+- Found by P3-2's and P3-3's breaks:
+  - S26 normal: `until_axis` kept in `sema_eval`: `shape: 0 0 6 1 0 7 0 0 0 0`; undone, `d` 0.
+  - S26 order: the clearing at the end of a `let` removed from the argument form: the harness aborts 75 times; undone,
+    0.
+  - S25 (P3-1, P3-3): `bool loose;` in `struct sema`: `parts	core/src/sema_int.h	loose`, 1 finding; undone, 0.
+  - S29: `s->outputs->out` read in `plan_out.c`: `reach	core/src/plan_out.c	outputs`, 1 finding; undone, 0.
+  - S30 (P3-1, P3-3): `s->eval.portions = nullptr;` in `run.c`: `write	core/src/run.c	eval`; `s.unitset.dims =
+    nullptr;` in `ozni_sema_run`: `write	core/src/run.c	unitset`; undone, 0.
+  - S31: uniqueness skipped: `parts-name-shared` fails; no struct sema let pass: `parts-no-struct` fails.
+  - S32: ranks compared the wrong way: `reach-right`, `reach-output-driver`, `reach-left-ok` fail (and the write cases,
+    whose fixtures then name parts to the left).
+  - S33: only `=` through `->`: 7 write cases fail (`write-increment`, `write-prefix-compound`, `write-address`,
+    `write-value-struct`, `write-designated`, `write-table-call`, `write-table-at`).
 
 ---
 
