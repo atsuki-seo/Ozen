@@ -550,11 +550,6 @@ bool ozni_sema_narrating(const sema *s);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
 bool ozni_sema_tick(sema *s, ozni_index file, const ozni_node *n);
 bool ozni_sema_enter(sema *s, ozni_index file, const ozni_node *n);
-bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n);
-void ozni_sema_load_rules(sema *s);
-ozni_str ozni_sema_check_form(sema *s, ozni_index file, const ozni_node *cn);
-bool ozni_sema_quantity_param(sema *s, ozni_index afile, ozni_index pnode);
-void ozni_sema_check_definitions(sema *s, bool std);
 bool ozni_sema_entry_listed(ozni_table *refs, ozni_index file, ozni_index node);
 ozni_table *ozni_sema_entry_reached(sema *s);
 void ozni_sema_report_once(ozni_ctx *c);
@@ -847,6 +842,13 @@ void ozni_sema_check_positions(sema *s, ozni_index file, ozni_index recnode);
 void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode, ozni_index node, bool statement,
                                     uint32_t depth);
 void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header);
+
+/* decl.c */
+bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n);
+void ozni_sema_load_rules(sema *s);
+ozni_str ozni_sema_check_form(sema *s, ozni_index file, const ozni_node *cn);
+bool ozni_sema_quantity_param(sema *s, ozni_index afile, ozni_index pnode);
+void ozni_sema_check_definitions(sema *s, bool std);
 
 /* state.c */
 void ozni_sema_check_axes(sema *s);
