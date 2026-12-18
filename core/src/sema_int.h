@@ -224,7 +224,6 @@ typedef struct sema {
   ozni_index file;
   ozni_table *scope;
   uint32_t step_no;
-  bool failed;
   ozni_table *portions;
   ozni_table *values;
   uint32_t untracked;
