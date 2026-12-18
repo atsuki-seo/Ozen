@@ -45,15 +45,12 @@ def emit_rows(root):
     return [(n, int(b)) for n, b in re.findall(r'^OZNI_EMIT\((\w+), *(\d+),', read(root, "core/src/emit.def"), re.M)]
 
 
-def flag_rows(main):
-    m = re.search(r"\} flag_rows\[\] = \{\n(.*?)\n\};", main, re.S)
+def flag_rows(flags):
     rows = []
-    for line in (m.group(1).split("\n") if m else []):
-        cells = re.match(r'\s*\{(nullptr|"[^"]*"), "([^"]+)", (nullptr|"[^"]*"), (nullptr|"[^"]*"), (nullptr|"[^"]*"), '
-                         r'(\w+), (nullptr|&opt\.\w+)\},', line)
-        if cells:
-            g = [None if c == "nullptr" else c.strip('"') for c in cells.groups()]
-            rows.append({"flag": g[1], "short": g[2], "field": g[4], "slot": g[6] and g[6][len("&opt."):]})
+    for cells in re.finditer(r'^OZEN_FLAG\("([^"]+)", (nullptr|"[^"]*"), (?:nullptr|"[^"]*"), \w+, (nullptr|"[^"]*"), '
+                             r'(nullptr|&opt\.\w+),', flags, re.M):
+        g = [None if c == "nullptr" else c.strip('"') for c in cells.groups()]
+        rows.append({"flag": g[0], "short": g[1], "field": g[2], "slot": g[3] and g[3][len("&opt."):]})
     return rows
 
 
@@ -109,7 +106,8 @@ def main():
     table = options_table(ref)
     named = [f for fs, _, _ in table for f in fs]
     main_c = read(root, "cli/src/main.c")
-    rows = [r for r in flag_rows(main_c) if r["field"]]
+    registry = read(root, "cli/src/flags.def")
+    rows = [r for r in flag_rows(registry) if r["field"]]
     for f in fields:
         if f not in named:
             differ("options fields", f"{f} of type Options has no row in the Options table of reference/language.md")
@@ -118,7 +116,7 @@ def main():
             differ("options fields", f"the Options table of reference/language.md names {f}, which type Options lacks")
     for r in rows:
         if r["field"] not in fields:
-            differ("options fields", f"{r['flag']} of cli/src/main.c sets {r['field']}, which type Options lacks")
+            differ("options fields", f"{r['flag']} of cli/src/flags.def sets {r['field']}, which type Options lacks")
 
     counts["options flags"] = len(rows)
     pairs = set()
@@ -129,24 +127,22 @@ def main():
         pairs.update(zip(fs, flags))
     for r in rows:
         if not {(r["field"], r["flag"]), (r["field"], r["short"])} & pairs:
-            differ("options flags", f"{r['short'] or r['flag']} of cli/src/main.c is not the flag of {r['field']} "
+            differ("options flags", f"{r['short'] or r['flag']} of cli/src/flags.def is not the flag of {r['field']} "
                    "in the Options table of reference/language.md")
     for f, g in sorted(pairs):
         if not any(r["field"] == f and g in (r["flag"], r["short"]) for r in rows):
-            differ("options flags", f"the reference gives {g} for {f}; cli/src/main.c has no such flag for it")
+            differ("options flags", f"the reference gives {g} for {f}; cli/src/flags.def has no such flag for it")
 
-    m = re.search(r"\} flag_rows\[\] = \{\n.*?\n\};", main_c, re.S)
-    outside = main_c[:m.start()] + main_c[m.end():] if m else main_c
     for g in sorted({g for _, g in pairs} | {r[k] for r in rows for k in ("flag", "short") if r[k]}):
-        if f'"{g}"' in outside:
-            differ("options flags", f'"{g}" is written outside flag_rows of cli/src/main.c')
+        if f'"{g}"' in main_c:
+            differ("options flags", f'"{g}" is written in cli/src/main.c, outside cli/src/flags.def')
 
     m = re.search(r"conditions\[\] = \{([^}]*)\}", read(root, "core/src/sema.c"))
     conditions = strings(m.group(1)) if m else []
     counts["conditions"] = len(conditions)
     m = re.search(r"static bool condition_flags\(void\) \{(.*?)\n\}", main_c, re.S)
     slots = re.findall(r"opt\.(\w+) != nullptr", m.group(1)) if m else []
-    by_slot = {r["slot"]: r["field"] for r in flag_rows(main_c) if r["slot"]}
+    by_slot = {r["slot"]: r["field"] for r in flag_rows(registry) if r["slot"]}
     flagged = [by_slot.get(s, f"opt.{s}") for s in slots]
     if sorted(conditions) != sorted(flagged):
         differ("conditions", f"core/src/sema.c has {', '.join(conditions)}; condition_flags of cli/src/main.c has "

@@ -356,12 +356,12 @@ def estimates_docs(r):
                         if not re.search(r"\b%s\b" % p, text)])
 
 
-def flag_rows(path="cli/src/main.c"):
-    """The (flag, value) of each row of flag_rows, value None when the row takes none."""
-    text = rulelib.read(path, "")
-    body = text.split("flag_rows[] = {", 1)[1].split("\n};", 1)[0] if "flag_rows[] = {" in text else ""
+def flag_rows(path="cli/src/flags.def"):
+    """The (flag, value) of each row of the flag registry that the usage lists among the options, value None when the
+    row takes none."""
     return [(m.group(1), m.group(2)) for m in
-            re.finditer(r'\{\s*(?:nullptr|"[^"]*"),\s*"(--[a-z-]+)",\s*(?:nullptr|"[^"]*"),\s*(?:nullptr|"([^"]*)")', body)]
+            re.finditer(r'^OZEN_FLAG\("(--[a-z-]+)", (?:nullptr|"[^"]*"), (?:nullptr|"([^"]*)"), .*, USAGE_LISTED, '
+                        r'(?:nullptr|"[^"]*")\)$', rulelib.read(path, ""), re.M)]
 
 
 def annotation_targets(path="core/src/annotations.def"):
@@ -376,7 +376,7 @@ def annotation_targets(path="core/src/annotations.def"):
 def one_place_names(r):
     """The names the code holds are the names the documents give: the reserved words of core/src/lex.c are the
     backticked words of the section "Reserved words" of reference/language.md, both ways; cli/README.md names each flag
-    of flag_rows and each value of core/src/emit.def on one line with its JSON key; renderers/README.md names each
+    listed by cli/src/flags.def and each value of core/src/emit.def on one line with its JSON key; renderers/README.md names each
     value of --kind; each @name of reference/language.md is a built-in annotation or a property of the std, the
     estimates or an example of the file; and a row of its table of annotations names no target the annotation lacks."""
     lex = rulelib.read("core/src/lex.c", "")
@@ -390,7 +390,7 @@ def one_place_names(r):
 
     cli = rulelib.read("cli/README.md", "")
     rows = flag_rows()
-    r.none("flags of flag_rows missing from cli/README.md", len(rows),
+    r.none("flags of cli/src/flags.def missing from cli/README.md", len(rows),
            [f for f, _ in rows if not re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(f), cli)])
     emits = re.findall(r'^OZNI_EMIT\((\w+), *[0-9]+, *"([^"]+)"\)', rulelib.read("core/src/emit.def", ""), re.M)
     r.none("values of --emit without a line of cli/README.md that names their JSON key", len(emits),

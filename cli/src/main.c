@@ -200,45 +200,77 @@ typedef enum flag_kind : uint8_t {
   FLAG_MAX_NODES,
   FLAG_MAX_STEPS,
   FLAG_FAIL_ALLOC_AT,
+  FLAG_HELP,
+  FLAG_NAME,
+  FLAG_NO_SPANS,
+  FLAG_RULES,
 } flag_kind;
+
+typedef enum usage_place : uint8_t {
+  USAGE_LISTED,
+  USAGE_IN_COMMAND,
+} usage_place;
+
+enum : uint32_t {
+#define OZEN_COMMAND(ID, NAME, BIT) ID = 1u << (BIT),
+#define OZEN_COMMAND_SET(ID, COMMANDS) ID = (COMMANDS),
+#include "flags.def"
+};
+
+static const struct command_row {
+  const char *name;
+  uint32_t bit;
+} command_rows[] = {
+#define OZEN_COMMAND(ID, NAME, BIT) {NAME, ID},
+#include "flags.def"
+};
 
 static const struct flag_row {
   const char *line;
   const char *flag;
   const char *short_name;
   const char *value;
-  const char *field;
   flag_kind kind;
+  usage_place usage;
+  uint32_t commands;
   const char **slot;
 } flag_rows[] = {
-    {"options: ", "--kitchen", "-k", "NAME|FILE", nullptr, FLAG_VALUE, &opt.kitchen},
-    {nullptr, "--options", nullptr, "NAME|FILE", nullptr, FLAG_VALUE, &opt.options},
-    {nullptr, "--entry", nullptr, "NAME", nullptr, FLAG_VALUE, &opt.entry},
-    {nullptr, "--servings", "-s", "N", "servings", FLAG_VALUE, &opt.servings},
-    {nullptr, "--cooks", "-c", "N", "cooks", FLAG_VALUE, &opt.cooks},
-    {"         ", "--serve-at", "-t", "TIME", "serveAt", FLAG_VALUE, &opt.serve_at},
-    {nullptr, "--cleanup", nullptr, "MODE", "cleanup", FLAG_VALUE, &opt.cleanup},
-    {nullptr, "--prefer", nullptr, "A,B", "prefer", FLAG_VALUE, &opt.prefer},
-    {nullptr, "--strict", nullptr, nullptr, "strict", FLAG_STRICT, nullptr},
-    {nullptr, "--record", nullptr, nullptr, nullptr, FLAG_RECORD, nullptr},
-    {nullptr, "--allow", nullptr, "NAME", "allow", FLAG_ALLOW, nullptr},
-    {nullptr, "--warn", nullptr, "NAME", "warn", FLAG_WARN, nullptr},
-    {nullptr, "--deny", nullptr, "NAME", "deny", FLAG_DENY, nullptr},
-    {"         ", "--format", nullptr, "text|json|sarif", nullptr, FLAG_VALUE, &opt.format},
-    {nullptr, "--emit", nullptr, "LIST", nullptr, FLAG_EMIT, nullptr},
-    {nullptr, "--fixes", nullptr, nullptr, nullptr, FLAG_FIXES, nullptr},
-    {nullptr, "--estimates", nullptr, "on|off", "estimates", FLAG_VALUE, &opt.estimates},
-    {"         ", "--max-input-bytes", nullptr, "N", nullptr, FLAG_MAX_INPUT_BYTES, nullptr},
-    {nullptr, "--max-depth", nullptr, "N", nullptr, FLAG_MAX_DEPTH, nullptr},
-    {nullptr, "--max-nodes", nullptr, "N", nullptr, FLAG_MAX_NODES, nullptr},
-    {nullptr, "--max-steps", nullptr, "N", nullptr, FLAG_MAX_STEPS, nullptr},
-    {nullptr, "--fail-alloc-at", nullptr, "N", nullptr, FLAG_FAIL_ALLOC_AT, nullptr},
-    {"render:  ", "--kind", nullptr, "recipe|schedule|shopping|html|settings", nullptr, FLAG_VALUE, &opt.kind},
-    {nullptr, "--lang", nullptr, "ja|en", nullptr, FLAG_VALUE, &opt.lang},
-    {nullptr, "--dialect", nullptr, "NAME", nullptr, FLAG_VALUE, &opt.dialect},
-    {nullptr, "--stage", nullptr, "NAME", nullptr, FLAG_VALUE, &opt.stage},
-    {nullptr, "--output", "-o", "FILE", nullptr, FLAG_VALUE, &opt.output},
+#define OZEN_FLAG(LONG, SHORT, VALUE, KIND, FIELD, SLOT, REPEAT, COMMANDS, HIDDEN, LINE)                              \
+  {LINE, LONG, SHORT, VALUE, KIND, HIDDEN, COMMANDS, SLOT},
+#include "flags.def"
 };
+
+typedef enum renderer_arg : uint8_t {
+#define OZEN_RENDERER_ARG(ID, TEXT) ID,
+#include "flags.def"
+} renderer_arg;
+
+static const char *const renderer_args[] = {
+#define OZEN_RENDERER_ARG(ID, TEXT) TEXT,
+#include "flags.def"
+};
+
+static const struct flag_row *find_flag(const char *a) {
+  for (size_t k = 0; k < sizeof flag_rows / sizeof flag_rows[0]; k++) {
+    const struct flag_row *row = &flag_rows[k];
+    if (strcmp(a, row->flag) == 0 || (row->short_name != nullptr && strcmp(a, row->short_name) == 0)) {
+      return row;
+    }
+  }
+  return nullptr;
+}
+
+static const struct command_row *find_command(const char *word, const char *next) {
+  for (size_t k = 0; k < sizeof command_rows / sizeof command_rows[0]; k++) {
+    const char *name = command_rows[k].name, *space = strchr(name, ' ');
+    size_t head = space != nullptr ? (size_t)(space - name) : strlen(name);
+    if (strlen(word) == head && strncmp(name, word, head) == 0 &&
+        (space == nullptr || (next != nullptr && strcmp(space + 1, next) == 0))) {
+      return &command_rows[k];
+    }
+  }
+  return nullptr;
+}
 
 static void put_usage(FILE *f) {
   fputs("usage: ozen init [DIR] [--name NAME]\n"
@@ -261,14 +293,19 @@ static void put_usage(FILE *f) {
         "       ozen --version\n"
         "       ozen --help\n",
         f);
+  bool first = true;
   for (size_t k = 0; k < sizeof flag_rows / sizeof flag_rows[0]; k++) {
     const struct flag_row *row = &flag_rows[k];
+    if (row->usage != USAGE_LISTED) {
+      continue;
+    }
     if (row->line != nullptr) {
-      fputs(k == 0 ? "" : "\n", f);
+      fputs(first ? "" : "\n", f);
       fputs(row->line, f);
     } else {
       fputs(" ", f);
     }
+    first = false;
     if (row->short_name != nullptr) {
       fprintf(f, "%s/", row->short_name);
     }
@@ -285,24 +322,32 @@ static int usage(void) {
   return 2;
 }
 
-static int unread_flag(const char *cmd) {
-  bool render = strcmp(cmd, "render") == 0;
-  bool output_ok = render || strcmp(cmd, "bundle") == 0 || strcmp(cmd, "unbundle") == 0;
+static void put_commands(FILE *f, uint32_t commands) {
+  size_t total = 0, n = 0;
+  for (size_t k = 0; k < sizeof command_rows / sizeof command_rows[0]; k++) {
+    total += (command_rows[k].bit & commands) != 0;
+  }
+  for (size_t k = 0; k < sizeof command_rows / sizeof command_rows[0]; k++) {
+    if ((command_rows[k].bit & commands) != 0) {
+      n++;
+      fputs(n == 1 ? "" : n == total ? " and " : ", ", f);
+      fputs(command_rows[k].name, f);
+    }
+  }
+}
+
+static int unread_flag(uint32_t cmd) {
   bool after = false;
   for (size_t k = 0; k < sizeof flag_rows / sizeof flag_rows[0]; k++) {
     const struct flag_row *row = &flag_rows[k];
     after = after || (row->line != nullptr && strncmp(row->line, "render:", 7) == 0);
-    if (!after || row->slot == nullptr || *row->slot == nullptr) {
+    if (!after || row->slot == nullptr || *row->slot == nullptr || (row->commands & cmd) != 0) {
       continue;
     }
-    if (row->slot == &opt.output && !output_ok) {
-      fputs("cli: --output applies to render, bundle and unbundle only\n", stderr);
-      return 2;
-    }
-    if (row->slot != &opt.output && !render) {
-      fprintf(stderr, "cli: %s applies to render only\n", row->flag);
-      return 2;
-    }
+    fprintf(stderr, "cli: %s applies to ", row->flag);
+    put_commands(stderr, row->commands);
+    fputs(" only\n", stderr);
+    return 2;
   }
   return 0;
 }
@@ -326,26 +371,12 @@ static int take_options(int argc, char **argv, heap *h) {
   int out = 1;
   for (int i = 1; i < argc; i++) {
     const char *a = argv[i];
-    if (a[0] != '-' || strcmp(a, "-") == 0 || strcmp(a, "--version") == 0) {
+    if (a[0] != '-' || strcmp(a, "-") == 0 || find_command(a, nullptr) != nullptr) {
       argv[out++] = argv[i];
       continue;
     }
-    const struct flag_row *row = nullptr;
-    for (size_t k = 0; k < sizeof flag_rows / sizeof flag_rows[0] && row == nullptr; k++) {
-      if (strcmp(a, flag_rows[k].flag) == 0 || (flag_rows[k].short_name != nullptr && strcmp(a, flag_rows[k].short_name) == 0)) {
-        row = &flag_rows[k];
-      }
-    }
-    if (row == nullptr && (strcmp(a, "--help") == 0 || strcmp(a, "-h") == 0)) {
-      opt.help = true;
-      continue;
-    }
-    if (row == nullptr && (strcmp(a, "--no-spans") == 0 || strcmp(a, "--rules") == 0)) {
-      opt.no_spans = opt.no_spans || a[2] == 'n';
-      opt.rules = opt.rules || a[2] == 'r';
-      continue;
-    }
-    if (row == nullptr) {
+    const struct flag_row *row = find_flag(a);
+    if (row == nullptr || row->kind == FLAG_NAME) {
       fprintf(stderr, "cli: unknown option: %s\n", a);
       return -2;
     }
@@ -366,6 +397,17 @@ static int take_options(int argc, char **argv, heap *h) {
       break;
     case FLAG_FIXES:
       settings.fixes = true;
+      break;
+    case FLAG_HELP:
+      opt.help = true;
+      break;
+    case FLAG_NO_SPANS:
+      opt.no_spans = true;
+      break;
+    case FLAG_RULES:
+      opt.rules = true;
+      break;
+    case FLAG_NAME:
       break;
     case FLAG_ALLOW:
     case FLAG_WARN:
@@ -1249,17 +1291,20 @@ static int render(const ozni_allocator *a, int nargs, char **args, const char *a
     appends(&cmd, &len, &cap, "exec");
     append_quoted(&cmd, &len, &cap, node != nullptr ? node : "node");
     append_quoted(&cmd, &len, &cap, renderer);
-    const char *pairs[][2] = {{"--kind", opt.kind},
-                              {"--lang", opt.lang},
-                              {"--dialect", opt.dialect},
-                              {"--stage", opt.stage},
-                              {"--output", opt.output},
-                              {"--std", std},
-                              {"--project", stat("phrases", &st) == 0 && S_ISDIR(st.st_mode) ? "phrases" : nullptr}};
+    const struct {
+      renderer_arg arg;
+      const char *value;
+    } pairs[] = {{RENDERER_KIND, opt.kind},
+                 {RENDERER_LANG, opt.lang},
+                 {RENDERER_DIALECT, opt.dialect},
+                 {RENDERER_STAGE, opt.stage},
+                 {RENDERER_OUTPUT, opt.output},
+                 {RENDERER_STD, std},
+                 {RENDERER_PROJECT, stat("phrases", &st) == 0 && S_ISDIR(st.st_mode) ? "phrases" : nullptr}};
     for (size_t k = 0; k < sizeof pairs / sizeof pairs[0]; k++) {
-      if (pairs[k][1] != nullptr) {
-        append_quoted(&cmd, &len, &cap, pairs[k][0]);
-        append_quoted(&cmd, &len, &cap, pairs[k][1]);
+      if (pairs[k].value != nullptr) {
+        append_quoted(&cmd, &len, &cap, renderer_args[pairs[k].arg]);
+        append_quoted(&cmd, &len, &cap, pairs[k].value);
       }
     }
     free(std);
@@ -1272,7 +1317,7 @@ static int render(const ozni_allocator *a, int nargs, char **args, const char *a
         continue;
       }
       snprintf(pair, sizeof pair, "%s=%s", e->d_name, dir);
-      append_quoted(&cmd, &len, &cap, "--dep");
+      append_quoted(&cmd, &len, &cap, renderer_args[RENDERER_DEP]);
       append_quoted(&cmd, &len, &cap, pair);
     }
     if (deps != nullptr) {
@@ -1638,7 +1683,8 @@ static bool is_package_name(const char *s) {
 static int init(int n, char **args) {
   const char *dir = nullptr, *name = nullptr;
   for (int k = 0; k < n; k++) {
-    if (strcmp(args[k], "--name") == 0 && k + 1 < n) {
+    const struct flag_row *row = find_flag(args[k]);
+    if (row != nullptr && row->kind == FLAG_NAME && k + 1 < n) {
       name = args[++k];
     } else if (args[k][0] == '-' || dir != nullptr) {
       return usage();
@@ -1722,9 +1768,11 @@ static int init(int n, char **args) {
 }
 
 int main(int argc, char **argv) {
-  if (argc >= 2 && strcmp(argv[1], "init") == 0) {
+  const struct command_row *command = argc >= 2 ? find_command(argv[1], argc >= 3 ? argv[2] : nullptr) : nullptr;
+  if (command != nullptr && command->bit == CMD_INIT) {
     for (int i = 2; i < argc; i++) {
-      if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0) {
+      const struct flag_row *row = find_flag(argv[i]);
+      if (row != nullptr && row->kind == FLAG_HELP) {
         put_usage(stdout);
         return 0;
       }
@@ -1745,78 +1793,85 @@ int main(int argc, char **argv) {
   if (n < 2) {
     return usage();
   }
-  const char *cmd = argv[1];
-  if (unread_flag(cmd) != 0) {
+  command = find_command(argv[1], n >= 3 ? argv[2] : nullptr);
+  if (unread_flag(command != nullptr ? command->bit : 0) != 0) {
     return 2;
   }
-  if (strcmp(cmd, "--version") == 0 && n == 2) {
-    puts("ozen " OZEN_VERSION);
-    return 0;
-  }
-  if (strcmp(cmd, "check") == 0) {
-    return check(&a, n - 2, argv + 2, OZNI_MODE_CHECK);
-  }
-  if (strcmp(cmd, "build") == 0) {
-    return build(&a, n - 2, argv + 2);
-  }
-  if (strcmp(cmd, "render") == 0) {
-    return render(&a, n - 2, argv + 2, argv[0]);
-  }
-  if (strcmp(cmd, "bundle") == 0) {
-    return bundle(&a, n - 2, argv + 2);
-  }
-  if (strcmp(cmd, "unbundle") == 0) {
-    return unbundle(&a, n - 2, argv + 2);
-  }
-  if (strcmp(cmd, "debug") != 0 || n < 3) {
+  if (command == nullptr) {
     return usage();
   }
-  const char *sub = argv[2];
-  int nargs = n - 3;
-  char **args = argv + 3;
-  if (strcmp(sub, "ast") == 0) {
-    return debug_ast(&a, nargs, args);
-  }
-  if (strcmp(sub, "options") == 0 && nargs == 0) {
-    return debug_options();
-  }
-  static const struct {
-    const char *name;
-    ozni_mode mode;
-  } modes[] = {{"definitions", OZNI_MODE_DEFINITIONS},
-               {"steps", OZNI_MODE_STEPS},
-               {"requires", OZNI_MODE_REQUIRES},
-               {"ir", OZNI_MODE_IR},
-               {"schedule", OZNI_MODE_SCHEDULE},
-               {"record", OZNI_MODE_RECORD},
-               {"entry", OZNI_MODE_ENTRY}};
-  for (size_t k = 0; k < sizeof modes / sizeof modes[0]; k++) {
-    if (strcmp(sub, modes[k].name) == 0 && nargs <= 1) {
-      return check(&a, nargs, args, modes[k].mode);
+  int skip = strchr(command->name, ' ') != nullptr ? 3 : 2;
+  int nargs = n - skip;
+  char **args = argv + skip;
+  ozni_mode mode = OZNI_MODE_CHECK;
+  switch (command->bit) {
+  case CMD_CHECK:
+    return check(&a, nargs, args, OZNI_MODE_CHECK);
+  case CMD_BUILD:
+    return build(&a, nargs, args);
+  case CMD_RENDER:
+    return render(&a, nargs, args, argv[0]);
+  case CMD_BUNDLE:
+    return bundle(&a, nargs, args);
+  case CMD_UNBUNDLE:
+    return unbundle(&a, nargs, args);
+  case CMD_VERSION:
+    if (nargs == 0) {
+      puts("ozen " OZEN_VERSION);
+      return 0;
     }
+    return usage();
+  case CMD_DEBUG_AST:
+    return debug_ast(&a, nargs, args);
+  case CMD_DEBUG_OPTIONS:
+    return nargs == 0 ? debug_options() : usage();
+  case CMD_DEBUG_MODULES:
+    return nargs == 0 ? check(&a, 0, args, OZNI_MODE_MODULES) : usage();
+  case CMD_DEBUG_DEFINITIONS:
+    mode = OZNI_MODE_DEFINITIONS;
+    break;
+  case CMD_DEBUG_STEPS:
+    mode = OZNI_MODE_STEPS;
+    break;
+  case CMD_DEBUG_REQUIRES:
+    mode = OZNI_MODE_REQUIRES;
+    break;
+  case CMD_DEBUG_IR:
+    mode = OZNI_MODE_IR;
+    break;
+  case CMD_DEBUG_SCHEDULE:
+    mode = OZNI_MODE_SCHEDULE;
+    break;
+  case CMD_DEBUG_RECORD:
+    mode = OZNI_MODE_RECORD;
+    break;
+  case CMD_DEBUG_ENTRY:
+    mode = OZNI_MODE_ENTRY;
+    break;
+  case CMD_DEBUG_ANNOTATIONS:
+    mode = OZNI_MODE_ANNOTATIONS;
+    break;
+  case CMD_DEBUG_FIELDS:
+    mode = OZNI_MODE_FIELDS;
+    break;
+  case CMD_DEBUG_STD_CHECK:
+    mode = OZNI_MODE_STD_CHECK;
+    break;
+  case CMD_DEBUG_EMBEDDED_STD:
+    mode = OZNI_MODE_EMBEDDED_STD;
+    break;
+  case CMD_DEBUG_EMBEDDED_ESTIMATES:
+    mode = OZNI_MODE_EMBEDDED_ESTIMATES;
+    break;
+  default:
+    return usage();
   }
-  if (strcmp(sub, "modules") == 0 && nargs == 0) {
-    return check(&a, 0, args, OZNI_MODE_MODULES);
+  if ((command->bit & (CMD_CHECKING_DEBUG | CMD_DEBUG_DEFINITIONS | CMD_DEBUG_ENTRY)) != 0) {
+    return nargs <= 1 ? check(&a, nargs, args, mode) : usage();
   }
-  if (strcmp(sub, "annotations") == 0 && nargs == 0) {
-    int has_errors = 0;
-    return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, OZNI_MODE_ANNOTATIONS, nullptr, &has_errors),
-                     has_errors);
+  if (nargs != 0) {
+    return usage();
   }
-  if (strcmp(sub, "fields") == 0 && nargs == 0) {
-    int has_errors = 0;
-    return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, OZNI_MODE_FIELDS, nullptr, &has_errors),
-                     has_errors);
-  }
-  if (strcmp(sub, "std-check") == 0 && nargs == 0) {
-    int has_errors = 0;
-    return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, OZNI_MODE_STD_CHECK, nullptr, &has_errors),
-                     has_errors);
-  }
-  if ((strcmp(sub, "embedded-std") == 0 || strcmp(sub, "embedded-estimates") == 0) && nargs == 0) {
-    int has_errors = 0;
-    ozni_mode mode = strcmp(sub, "embedded-std") == 0 ? OZNI_MODE_EMBEDDED_STD : OZNI_MODE_EMBEDDED_ESTIMATES;
-    return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, mode, nullptr, &has_errors), has_errors);
-  }
-  return usage();
+  int has_errors = 0;
+  return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, mode, nullptr, &has_errors), has_errors);
 }

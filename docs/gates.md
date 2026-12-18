@@ -144,7 +144,7 @@ and each `property` of `estimates/prelude.ozen` named in `reference/estimates.md
 `estimates/README.md`. `scripts/rules_docs.py one-place-names` (`G-DOCS-ONE-PLACE`) keeps the
 documents to the names the code holds: the reserved words of `core/src/lex.c` are those of the
 section "Reserved words" of `reference/language.md`, both ways; `cli/README.md` names each flag
-of `flag_rows` in `cli/src/main.c`, and each value of `core/src/emit.def` on one line with its
+that the usage lists from `cli/src/flags.def`, and each value of `core/src/emit.def` on one line with its
 JSON key; `renderers/README.md` names each value of `--kind`; each `@NAME` of
 `reference/language.md` is a built-in annotation or a `property` of `std`, the estimates or an
 example of the file; and a row of its table of annotations names no target that

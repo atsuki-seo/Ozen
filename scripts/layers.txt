@@ -75,6 +75,7 @@ core/src/bundle.c	driver
 core/src/check.c	driver
 core/src/run.c	driver
 cli/src/embed-template.cmake	entry
+cli/src/flags.def	entry
 cli/src/main.c	entry
 cli/src/sarif.c	entry
 cli/src/sarif.h	entry
