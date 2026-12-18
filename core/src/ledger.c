@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
+#include "defcheck.h"
 #include "keys.h"
 #include "lang.h"
 #include "limit.h"
@@ -767,17 +768,30 @@ void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, cons
   s->asks.flow_request = 0;
 }
 
-static int doneness_rank(sema *s, ozni_index file, ozni_index name) {
-  ozni_index xf, xn;
-  if (name == 0 || file == NONE || !ozni_sema_find_axis(s, file, named(s, LANG(doneness)), &xf, &xn)) {
+static const ozni_node *decl_node(const checker *k, ozni_index file, ozni_index i) {
+  return ozni_project_node(k->pr, file, i);
+}
+
+static bool doneness_axis(checker *k, ozni_index mod, decl_ref *axis) {
+  ozni_index name = ozni_defcheck_intern(k, LANG(doneness));
+  if (ozni_defcheck_find_decl(k, mod, name, axis) && decl_node(k, axis->file, axis->node)->kind == OZNI_N_Axis) {
+    return true;
+  }
+  return k->pr->prelude != NONE && ozni_defcheck_find_decl(k, k->pr->prelude, name, axis) &&
+         decl_node(k, axis->file, axis->node)->kind == OZNI_N_Axis;
+}
+
+static int doneness_rank(checker *k, ozni_index mod, ozni_index name) {
+  decl_ref axis;
+  if (name == 0 || !doneness_axis(k, mod, &axis)) {
     return -1;
   }
   int rank = 0;
-  for (ozni_index val = nd(s, xf, xn)->first; val != 0; val = nd(s, xf, val)->next) {
-    if (nd(s, xf, val)->kind != OZNI_N_Value) {
+  for (ozni_index v = decl_node(k, axis.file, axis.node)->first; v != 0; v = decl_node(k, axis.file, v)->next) {
+    if (decl_node(k, axis.file, v)->kind != OZNI_N_Value) {
       continue;
     }
-    if (nd(s, xf, val)->text == name) {
+    if (decl_node(k, axis.file, v)->text == name) {
       return rank;
     }
     rank++;
@@ -785,59 +799,159 @@ static int doneness_rank(sema *s, ozni_index file, ozni_index name) {
   return -1;
 }
 
-static int written_rank(sema *s, ozni_index file, ozni_index field) {
-  const ozni_node *written = field != 0 && nd(s, file, field)->first != 0 ? nd(s, file, nd(s, file, field)->first) : nullptr;
-  return written != nullptr && written->kind == OZNI_N_Name ? doneness_rank(s, file, written->text) : -1;
-}
-
-static bool cand_written(sema *s, const cand *c, ozni_index name) {
-  return (c->pnode != 0 && ozni_sema_part_is(s, c->file, c->node, c->pfile, c->pnode, name, 0)) ||
-         ozni_sema_decl_has_trait(s, c->file, c->node, name, 0);
-}
-
-static int cand_written_min(sema *s, const cand *c) {
-  if (c->file == NONE) {
-    return -1;
+static ozni_index decl_child(const checker *k, decl_ref d, ozni_index holder, ozni_node_kind kind, ozni_field_id id) {
+  const char *name = ozni_field_name(id);
+  for (ozni_index c = decl_node(k, d.file, holder)->first; c != 0; c = decl_node(k, d.file, c)->next) {
+    const ozni_node *cn = decl_node(k, d.file, c);
+    if (cn->kind == kind && ozni_strcmp(ozni_intern_get(k->pr->c->names, cn->text).p, name) == 0) {
+      return c;
+    }
   }
-  int rank = c->pnode != 0 ? written_rank(s, c->pfile,
-                                          ozni_sema_section_field(s, c->pfile, c->pnode, OZNI_F_part_props,
-                                                                  OZNI_F_part_props_minDoneness))
-                           : -1;
+  return 0;
+}
+
+ozni_index ozni_decl_written_doneness(const checker *k, decl_ref holder, bool part) {
+  ozni_index props =
+      decl_child(k, holder, holder.node, OZNI_N_Section, part ? OZNI_F_part_props : OZNI_F_ingredient_props);
+  ozni_index field =
+      props != 0 ? decl_child(k, holder, props, OZNI_N_Field,
+                              part ? OZNI_F_part_props_minDoneness : OZNI_F_ingredient_props_minDoneness)
+                 : 0;
+  ozni_index given = field != 0 ? decl_node(k, holder.file, field)->first : 0;
+  return given != 0 && decl_node(k, holder.file, given)->kind == OZNI_N_Name ? given : 0;
+}
+
+static int written_rank(checker *k, decl_ref holder, bool part) {
+  ozni_index given = ozni_decl_written_doneness(k, holder, part);
+  return given != 0 ? doneness_rank(k, holder.mod, decl_node(k, holder.file, given)->text) : -1;
+}
+
+static bool part_named(checker *k, decl_ref ing, ozni_index name, decl_ref *out, uint32_t depth) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(k->pr->c, OZNI_LI_typeDepth);
+    return false;
+  }
+  ozni_index parts = decl_child(k, ing, ing.node, OZNI_N_Section, OZNI_F_ingredient_parts);
+  for (ozni_index p = parts != 0 ? decl_node(k, ing.file, parts)->first : 0; p != 0;
+       p = decl_node(k, ing.file, p)->next) {
+    const ozni_node *pn = decl_node(k, ing.file, p);
+    if ((pn->kind == OZNI_N_Marker || pn->kind == OZNI_N_Section) && pn->text == name) {
+      *out = (decl_ref){ing.mod, ing.file, p};
+      return true;
+    }
+  }
+  for (ozni_index c = decl_node(k, ing.file, ing.node)->first; c != 0; c = decl_node(k, ing.file, c)->next) {
+    decl_ref trait;
+    if (decl_node(k, ing.file, c)->kind == OZNI_N_TypeRef &&
+        ozni_defcheck_find_decl(k, ing.mod, decl_node(k, ing.file, c)->text, &trait) &&
+        decl_node(k, trait.file, trait.node)->kind == OZNI_N_Trait && part_named(k, trait, name, out, depth + 1)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool has_trait(checker *k, decl_ref d, ozni_index name, uint32_t depth) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(k->pr->c, OZNI_LI_typeDepth);
+    return false;
+  }
+  for (ozni_index c = decl_node(k, d.file, d.node)->first; c != 0; c = decl_node(k, d.file, c)->next) {
+    const ozni_node *cn = decl_node(k, d.file, c);
+    decl_ref parent;
+    if (cn->kind == OZNI_N_TypeRef &&
+        (cn->text == name || (ozni_defcheck_find_decl(k, d.mod, cn->text, &parent) &&
+                              decl_node(k, parent.file, parent.node)->kind == OZNI_N_Trait &&
+                              has_trait(k, parent, name, depth + 1)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool part_has_trait(checker *k, decl_ref ing, decl_ref part, ozni_index name, uint32_t depth) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(k->pr->c, OZNI_LI_typeDepth);
+    return false;
+  }
+  if (decl_node(k, part.file, part.node)->text == name) {
+    return true;
+  }
+  ozni_index traits = decl_child(k, part, part.node, OZNI_N_Field, OZNI_F_part_traits);
+  for (ozni_index v = traits != 0 ? decl_node(k, part.file, traits)->first : 0; v != 0;
+       v = decl_node(k, part.file, v)->next) {
+    ozni_index written = decl_node(k, part.file, v)->text;
+    decl_ref held;
+    if (written == name || (ozni_defcheck_find_decl(k, part.mod, written, &held) &&
+                            decl_node(k, held.file, held.node)->kind == OZNI_N_Trait &&
+                            has_trait(k, held, name, 0))) {
+      return true;
+    }
+  }
+  ozni_index extends = decl_child(k, part, part.node, OZNI_N_Field, OZNI_F_part_extends);
+  ozni_index base = extends != 0 ? decl_node(k, part.file, extends)->first : 0;
+  decl_ref other;
+  return base != 0 && part_named(k, ing, decl_node(k, part.file, base)->text, &other, 0) &&
+         part_has_trait(k, ing, other, name, depth + 1);
+}
+
+static int min_rank(checker *k, decl_ref ing, decl_ref part, uint32_t depth, bool *written) {
+  int rank = part.node != 0 ? written_rank(k, part, true) : -1;
   if (rank < 0) {
-    rank = written_rank(
-        s, c->file,
-        ozni_sema_section_field(s, c->file, c->node, OZNI_F_ingredient_props, OZNI_F_ingredient_props_minDoneness));
+    rank = written_rank(k, ing, false);
   }
-  return rank;
-}
-
-static int cand_min_doneness(sema *s, const cand *c, uint32_t depth) {
-  int rank = cand_written_min(s, c);
-  if (rank >= 0 || c->file == NONE) {
-    return rank > 0 ? rank : 0;
+  if (rank >= 0) {
+    *written = true;
+    return rank;
   }
   rank = 0;
-  if (cand_written(s, c, named(s, LANG(Hazard)))) {
-    int done = doneness_rank(s, c->file, named(s, LANG_OF(doneness, done)));
+  ozni_index hazard = ozni_defcheck_intern(k, LANG(Hazard));
+  if ((part.node != 0 && part_has_trait(k, ing, part, hazard, 0)) || has_trait(k, ing, hazard, 0)) {
+    int done = doneness_rank(k, ing.mod, ozni_defcheck_intern(k, LANG_OF(doneness, done)));
     rank = done > 0 ? done : 0;
   }
   if (depth > OZNI_LV_containsDepth) {
-    ozni_limit_hit(s->c, OZNI_LI_containsDepth);
+    ozni_limit_hit(k->pr->c, OZNI_LI_containsDepth);
     return rank;
   }
-  ozni_index field = field_first(s, c->file, c->node, OZNI_F_ingredient_contains);
-  ozni_index rec = field != 0 ? nd(s, c->file, field)->first : 0;
-  for (ozni_index entry = rec != 0 && nd(s, c->file, rec)->kind == OZNI_N_Record ? nd(s, c->file, rec)->first : 0;
-       entry != 0; entry = nd(s, c->file, entry)->next) {
-    ozni_index cf, cn;
-    ozni_index held_name = nd(s, c->file, entry)->text;
-    if (ozni_sema_find_from(s, c->file, held_name, &cf, &cn) && nd(s, cf, cn)->kind == OZNI_N_Ingredient) {
-      cand inner = {held_name, cf, cn, 0, 0, 0};
-      int held = cand_min_doneness(s, &inner, depth + 1);
-      rank = held > rank ? held : rank;
+  ozni_index field = decl_child(k, ing, ing.node, OZNI_N_Field, OZNI_F_ingredient_contains);
+  ozni_index rec = field != 0 ? decl_node(k, ing.file, field)->first : 0;
+  bool inner = false;
+  for (ozni_index entry = rec != 0 && decl_node(k, ing.file, rec)->kind == OZNI_N_Record
+                              ? decl_node(k, ing.file, rec)->first
+                              : 0;
+       entry != 0; entry = decl_node(k, ing.file, entry)->next) {
+    decl_ref held;
+    if (ozni_defcheck_find_decl(k, ing.mod, decl_node(k, ing.file, entry)->text, &held) &&
+        decl_node(k, held.file, held.node)->kind == OZNI_N_Ingredient) {
+      int most = min_rank(k, held, (decl_ref){0, 0, 0}, depth + 1, &inner);
+      rank = most > rank ? most : rank;
     }
   }
   return rank;
+}
+
+int ozni_decl_min_doneness(checker *k, decl_ref ing, decl_ref part, bool *written) {
+  bool own = false;
+  int rank = min_rank(k, ing, part, 0, &own);
+  if (written != nullptr) {
+    *written = own;
+  }
+  return rank;
+}
+
+static int cand_min_doneness(sema *s, const cand *c, bool *written) {
+  if (c->file == NONE) {
+    *written = false;
+    return 0;
+  }
+  checker k = {.pr = s->pr};
+  decl_ref ing = {ozni_sema_mod_at_node(s, c->file, c->node), c->file, c->node};
+  decl_ref part = {0, 0, 0};
+  if (c->pnode != 0) {
+    part = (decl_ref){ozni_sema_mod_at_node(s, c->pfile, c->pnode), c->pfile, c->pnode};
+  }
+  return ozni_decl_min_doneness(&k, ing, part, written);
 }
 
 int ozni_sema_min_doneness(sema *s, const food *f) {
@@ -850,14 +964,15 @@ int ozni_sema_min_doneness(sema *s, const food *f) {
     return f->inputs_min_doneness > most ? f->inputs_min_doneness : most;
   }
   cand self = self_cand(f);
-  if (f->ncands == 0 && f->converted && cand_written_min(s, &self) >= 0) {
-    return cand_written_min(s, &self);
-  }
+  bool written = false;
   if (f->ncands == 0) {
-    most = cand_min_doneness(s, &self, 0);
+    most = cand_min_doneness(s, &self, &written);
+    if (f->converted && written) {
+      return most;
+    }
   }
   for (uint32_t alt = 0; alt < f->ncands; alt++) {
-    int rank = cand_min_doneness(s, &f->cands[alt], 0);
+    int rank = cand_min_doneness(s, &f->cands[alt], &written);
     most = rank > most ? rank : most;
   }
   return f->inputs_min_doneness > most ? f->inputs_min_doneness : most;

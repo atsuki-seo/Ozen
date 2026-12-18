@@ -3,3 +3,4 @@
 ozni_estimate_value	3	the one test of whether a value of an estimates property is used: the check of the data reports what it refuses, and the rise and the windows of waiting read only what it accepts
 ozni_decl_check	2	the one entry to the definition checks that need the check's state: the std's check and a project's run each call it once, so both paths run the same checks in one order
 ozni_project_find_unit	1	the one lookup of a unit by its name: the unit table built at the load resolves every unit through it, and the definition checks, the estimates' data check and the recipes' check read the table, so no checker resolves a unit a second way
+ozni_decl_min_doneness	2	the one rule of the lowest doneness a declaration requires: the definition check of an ingredient without the axis doneness and the ledger's rank of a food each call it once, so both read the written minDoneness, Hazard and contains in one order and stop at containsDepth alike

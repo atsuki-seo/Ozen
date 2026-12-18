@@ -32,11 +32,18 @@ ozni_sema_dish_weighed
 ozni_sema_mass_split
 ozni_sema_check_concentration
 ozni_sema_check_vessels
+decl_node
+doneness_axis
 doneness_rank
+decl_child
+ozni_decl_written_doneness
 written_rank
-cand_written
-cand_written_min
-cand_min_doneness default
+part_named
+has_trait
+part_has_trait
+min_rank
+ozni_decl_min_doneness default
+cand_min_doneness
 ozni_sema_min_doneness edibility
 soil_of
 carry_into

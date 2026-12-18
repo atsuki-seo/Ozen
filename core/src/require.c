@@ -203,7 +203,7 @@ static bool food_raw(sema *s, const food *f) {
   return true;
 }
 
-static ozni_index lowest_doneness(sema *s, const food *f) {
+static ozni_index lowest_leaf_doneness(sema *s, const food *f) {
   ozni_index doneness = named(s, LANG(doneness)), low = 0;
   int at = 0;
   for (uint32_t i = 0; i < leaves(f); i++) {
@@ -225,7 +225,7 @@ static wash_food wash_food_of(sema *s, const food *f) {
   if (f == nullptr) {
     return (wash_food){0};
   }
-  ozni_index low = lowest_doneness(s, f);
+  ozni_index low = lowest_leaf_doneness(s, f);
   uint32_t state = low != 0 ? S(s, low).len : 1;
   return (wash_food){f->type, S(s, f->type).len + state + 1 > 256 ? NONE : low};
 }

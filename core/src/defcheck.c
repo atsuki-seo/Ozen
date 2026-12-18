@@ -1516,13 +1516,6 @@ static ozni_index lowest_doneness(checker *k) {
   return 0;
 }
 
-static ozni_index written_doneness(const checker *k, ozni_index holder, const char *section, const char *name) {
-  ozni_index props = child_named(k, holder, OZNI_N_Section, section);
-  ozni_index field = props != 0 ? child_named(k, props, OZNI_N_Field, name) : 0;
-  return field != 0 && own(k, field)->first != 0 && own(k, own(k, field)->first)->kind == OZNI_N_Name ? own(k, field)->first
-                                                                                                       : 0;
-}
-
 static void unreachable_doneness(checker *k, ozni_index value, ozni_index lowest) {
   decl_ref axis;
   if (value != 0 && own(k, value)->text != lowest &&
@@ -1531,45 +1524,6 @@ static void unreachable_doneness(checker *k, ozni_index value, ozni_index lowest
     ozni_str args[2] = {word(LANG(doneness)), text(k, own(k, value)->text)};
     report(k, OZNI_D_TYP_axisValue, own(k, value), args, 2);
   }
-}
-
-static ozni_index ref_child(const checker *k, decl_ref d, ozni_index holder, ozni_node_kind kind, const char *name) {
-  for (ozni_index c = nd(k, d.file, holder)->first; c != 0; c = nd(k, d.file, c)->next) {
-    if (nd(k, d.file, c)->kind == kind && is(text(k, nd(k, d.file, c)->text), name)) {
-      return c;
-    }
-  }
-  return 0;
-}
-
-static bool contains_cooked(const checker *k, decl_ref d, ozni_index lowest, uint32_t depth);
-
-static bool cooked_only(const checker *k, decl_ref d, ozni_index lowest, uint32_t depth) {
-  ozni_index props = ref_child(k, d, d.node, OZNI_N_Section, FIELD(ingredient_props));
-  ozni_index field = props != 0 ? ref_child(k, d, props, OZNI_N_Field, FIELD(ingredient_props_minDoneness)) : 0;
-  const ozni_node *v = field != 0 && nd(k, d.file, field)->first != 0 ? nd(k, d.file, nd(k, d.file, field)->first)
-                                                                      : nullptr;
-  if (v != nullptr && v->kind == OZNI_N_Name) {
-    return v->text != lowest;
-  }
-  return descends(k, d, LANG(Hazard), OZNI_N_Trait, 0) || contains_cooked(k, d, lowest, depth + 1);
-}
-
-static bool contains_cooked(const checker *k, decl_ref d, ozni_index lowest, uint32_t depth) {
-  if (depth > OZNI_LV_containsDepth) {
-    return false;
-  }
-  ozni_index field = ref_child(k, d, d.node, OZNI_N_Field, FIELD(ingredient_contains));
-  ozni_index rec = field != 0 ? nd(k, d.file, field)->first : 0;
-  for (ozni_index entry = rec != 0 && nd(k, d.file, rec)->kind == OZNI_N_Record ? nd(k, d.file, rec)->first : 0;
-       entry != 0; entry = nd(k, d.file, entry)->next) {
-    decl_ref held;
-    if (ozni_defcheck_find_decl(k, d.mod, nd(k, d.file, entry)->text, &held) &&
-        nd(k, held.file, held.node)->kind == OZNI_N_Ingredient && cooked_only(k, held, lowest, depth)) {
-      return true;
-    }
-  }
-  return false;
 }
 
 static void min_doneness(checker *k, ozni_index decl) {
@@ -1584,18 +1538,18 @@ static void min_doneness(checker *k, ozni_index decl) {
   if (lowest == 0) {
     return;
   }
-  ozni_index written = written_doneness(k, decl, FIELD(ingredient_props), FIELD(ingredient_props_minDoneness));
+  decl_ref self = {k->mod, k->file, decl};
+  ozni_index written = ozni_decl_written_doneness(k, self, false);
   unreachable_doneness(k, written, lowest);
   ozni_index section = child_named(k, decl, OZNI_N_Section, FIELD(ingredient_parts));
   for (ozni_index part = section != 0 ? own(k, section)->first : 0; part != 0; part = own(k, part)->next) {
     if (own(k, part)->kind == OZNI_N_Section) {
-      unreachable_doneness(k, written_doneness(k, part, FIELD(part_props), FIELD(part_props_minDoneness)), lowest);
+      unreachable_doneness(k, ozni_decl_written_doneness(k, (decl_ref){k->mod, k->file, part}, true), lowest);
     }
   }
-  decl_ref self = {k->mod, k->file, decl};
   const ozni_node *dn = own(k, decl);
   if (written == 0 && dn->name_end > dn->name_start &&
-      (descends(k, self, LANG(Hazard), OZNI_N_Trait, 0) || contains_cooked(k, self, lowest, 0))) {
+      ozni_decl_min_doneness(k, self, (decl_ref){0, 0, 0}, nullptr) > 0) {
     ozni_str args[2] = {word(LANG(doneness)), word(LANG_OF(doneness, done))};
     report_at(k, OZNI_D_TYP_axisValue, dn->name_start, dn->name_end, args, 2);
   }

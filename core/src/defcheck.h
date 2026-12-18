@@ -31,4 +31,13 @@ bool ozni_defcheck_axis_has(const checker *k, decl_ref axis, ozni_index value);
 const char *ozni_defcheck_sort_word(ozni_node_kind kind);
 ozni_value_fault ozni_defcheck_quantity(checker *k, const char *type, ozni_index value, bool computed, ozni_str *got);
 
+/* ledger.c: the one rule of the lowest doneness a declaration requires. ozni_decl_written_doneness gives the value a
+   holder (an ingredient, or a part when PART) writes as minDoneness, or 0. ozni_decl_min_doneness gives the rank on
+   the axis doneness that the ingredient ING, or its part PART when PART.node is not 0, requires: the written
+   minDoneness (the part's, then the ingredient's), else done for a Hazard, raised by the highest of its contains;
+   *WRITTEN, when not null, says whether a written value decided it. A walk past containsDepth keeps the rank it has
+   found and reports MAC005. */
+ozni_index ozni_decl_written_doneness(const checker *k, decl_ref holder, bool part);
+int ozni_decl_min_doneness(checker *k, decl_ref ing, decl_ref part, bool *written);
+
 #endif
