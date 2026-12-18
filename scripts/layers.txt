@@ -50,6 +50,7 @@ core/src/rules.def	check
 core/src/removed.def	check
 core/src/sema.c	check
 core/src/units.c	check
+core/src/food.c	check
 core/src/sema.h	check
 core/src/sema_int.h	check
 core/src/state.c	check
