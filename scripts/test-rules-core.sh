@@ -863,6 +863,10 @@ expect writers-fraction-ok "$r" 0 "writers: 7 items, 0 failed" writers
 r=$(writers_repo); printf "static char last(uint32_t x) { return (char)('0' + x %% 10); }\n" >> "$r/core/src/units.c"
 printf 'static uint32_t drop(uint32_t x) { x /= 10; return x; }\n' >> "$r/core/src/units.c"; commit "$r"
 expect writers-two-functions-ok "$r" 0 "writers: 7 items, 0 failed" writers
+# A brace in a character literal opens no block, so the two functions stay apart.
+r=$(writers_repo); printf "static char last(uint32_t x) { return x ? (char)('0' + x %% 10) : '{'; }\n" >> "$r/core/src/units.c"
+printf 'static uint32_t drop(uint32_t x) { x /= 10; return x; }\n' >> "$r/core/src/units.c"; commit "$r"
+expect writers-brace-literal-ok "$r" 0 "writers: 7 items, 0 failed" writers
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/layers.txt"; commit "$r"
 expect writers-empty-input "$r" 1 "writers: 0 items, 3 failed" writers
 
