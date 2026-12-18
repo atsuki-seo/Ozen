@@ -124,20 +124,24 @@ Each file of the core and the command belongs to a layer of
 the layers to its left, with no file of exceptions. A new file of `core/src` or `cli/src` needs its
 line in `scripts/layers.txt`. `scripts/check-tables.py` (`G-CORE-TABLES`) compares the
 tables of the core with the tables of the reference and the bindings that repeat them.
-`scripts/rules_core.py state` (`G-CORE-STATE`) keeps the split of the check between
-`core/src/sema.c` and `core/src/state.c`: each function of
-[scripts/state-functions.txt](../scripts/state-functions.txt) is defined in `state.c` and not
-in `sema.c`, the list marks one function, the matcher, that matches a food against a type for
-a requirement and a result type alike, and no function but the matcher and its parts calls
-those parts; no string literal of either file names a value argument of an axis of `stdlib/`
-(`"size"`, `"time"`), since the core takes those names from the declaration of the axis.
-`scripts/rules_core.py ledger` (`G-CORE-LEDGER`) keeps the ledger of amounts and safety in
-`core/src/ledger.c`: each function of
+`scripts/rules_core.py state` (`G-CORE-STATE`) keeps the states of a food in
+`core/src/state.c`: each function of
+[scripts/state-functions.txt](../scripts/state-functions.txt) is defined in `state.c` and in
+no other file of the check that includes `sema_int.h`, the list marks one function, the
+matcher, that matches a food against a type for a requirement and a result type alike, and no
+function of a file of the check calls those parts but the matcher and its parts; no string
+literal of a file of the check names a value argument of an axis of `stdlib/` (`"size"`,
+`"time"`), since the core takes those names from the declaration of the axis (the name of a
+food's property given to `ozni_sema_food_prop` is a field of `fields.def`, not such an
+argument). `scripts/rules_core.py ledger` (`G-CORE-LEDGER`) keeps the ledger of amounts and
+safety in `core/src/ledger.c`: each function of
 [scripts/ledger-functions.txt](../scripts/ledger-functions.txt) is defined in `ledger.c` and
-not in `sema.c`; the list marks the one function that converts an amount to a volume and the
-one that converts it to a mass, and no other function of either file names `density` beside
-`LANG(Volume)`; and no function it marks as a check of `undercooked` or `lightlyCooked` names
-the lang item `Hazard`, which only the function of the default of `minDoneness` reads.
+in no other file of the check that includes `sema_int.h`; the list marks the one function that
+converts an amount to a volume and the one that converts it to a mass, and no other function
+of a file of the check names `density` beside `LANG(Volume)`; and no function it marks as a
+check of `undercooked` or `lightlyCooked` names the lang item `Hazard`, which only the function
+of the default of `minDoneness` reads. Both read the files of the check from
+`scripts/layers.txt`, which must list `state.c` and `ledger.c` among them.
 `scripts/rules_docs.py min-doneness-table` (`G-STD-MIN-DONENESS-TABLE`) compares the table of
 `minDoneness` in `stdlib/README.md` with the values `stdlib/prelude.ozen` writes, both ways.
 `scripts/rules_docs.py estimates-docs` (`G-DOCS-ESTIMATES`) wants one row of the table of
