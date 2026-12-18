@@ -248,6 +248,46 @@ expect nofloat-no-headers "$r" 1 "nofloat: 6 items, 1 failed" nofloat
 r=$(new_repo)
 expect nofloat-empty-input "$r" 1 "nofloat: 3 items, 3 failed" nofloat
 
+# includes: the fixtures spell the internal folder through $src, so that this script passes the rule it tests
+src=core/src
+# include_repo LIB_LINE: a core whose ozen_lib has LIB_LINE, the command, a build script, a workflow that passes
+# the folder as sources to scan, and a binding's script that includes only core/include
+include_repo() {
+  local r
+  r=$(new_repo); mkdir -p "$r/core" "$r/cli" "$r/scripts" "$r/.github/workflows" "$r/bindings/linux"
+  printf 'add_library(ozen_lib STATIC a.c)\n%s\nadd_executable(ozen_unit u.c)\ntarget_include_directories(ozen_unit PRIVATE src)\n' "$1" > "$r/core/CMakeLists.txt"
+  printf 'target_include_directories(ozen PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../%s)\n' "$src" > "$r/cli/CMakeLists.txt"
+  printf 'cc -I%s -c x.c\n' "$src" > "$r/scripts/build-plain.sh"
+  printf '      - run: bash scripts/check-c23-subset.sh --ci /nonexistent %s cli/src\n' "$src" > "$r/.github/workflows/ci.yml"
+  printf 'cc -I core/include x.c\n' > "$r/bindings/linux/build.sh"
+  commit "$r"
+  printf '%s\n' "$r"
+}
+r=$(include_repo 'target_include_directories(ozen_lib PRIVATE src)')
+expect includes-ok "$r" 0 "includes: 7 items, 0 failed" includes
+printf 'def nofloat(r):\n    inc = ["-Icore/include", "-I%s"]\n\n\ndef other(r):\n    pass\n' "$src" > "$r/scripts/rules_core.py"; commit "$r"
+expect includes-lint-ok "$r" 0 "includes: 8 items, 0 failed" includes
+printf 'def nofloat(r):\n    pass\n\n\ndef other(r):\n    inc = ["-I%s"]\n' "$src" > "$r/scripts/rules_core.py"; commit "$r"
+expect includes-lint-elsewhere "$r" 1 "includes: 8 items, 1 failed" includes
+saw includes-lint-elsewhere-line "      | scripts/rules_core.py:6:    inc = [\"-I$src\"]"
+r=$(include_repo 'target_include_directories(ozen_lib PUBLIC src)')
+expect includes-public "$r" 1 "includes: 7 items, 1 failed" includes
+r=$(include_repo 'target_include_directories(ozen_lib INTERFACE src)')
+expect includes-interface "$r" 1 "includes: 7 items, 1 failed" includes
+r=$(include_repo 'target_include_directories(ozen_lib PUBLIC include PRIVATE src)')
+expect includes-public-include-ok "$r" 0 "includes: 8 items, 0 failed" includes
+r=$(include_repo 'target_include_directories(ozen_lib PRIVATE src)')
+mkdir -p "$r/bindings/android"; printf 'cc -I "$root/%s" x.c\n' "$src" > "$r/bindings/android/build.sh"; commit "$r"
+expect includes-third "$r" 1 "includes: 8 items, 1 failed" includes
+r=$(include_repo 'target_include_directories(ozen_lib PRIVATE src)')
+mkdir -p "$r/bindings/apple"; printf 'include_directories(../../%s)\n' "$src" > "$r/bindings/apple/CMakeLists.txt"; commit "$r"
+expect includes-third-cmake "$r" 1 "includes: 8 items, 1 failed" includes
+r=$(include_repo 'add_library(ozen_core STATIC b.c)')
+sed -i '/ozen_lib/d' "$r/core/CMakeLists.txt"; commit "$r"
+expect includes-no-lib "$r" 1 "includes: 6 items, 1 failed" includes
+r=$(new_repo)
+expect includes-empty-input "$r" 1 "includes: 1 items, 2 failed" includes
+
 # header-names
 r=$(new_repo); mkdir -p "$r/core/src" "$r/cli/src"; echo x > "$r/core/src/limit.h"; echo x > "$r/cli/src/main.h"; commit "$r"
 expect header-names-clean "$r" 0 "header-names: 2 items, 0 failed" header-names
