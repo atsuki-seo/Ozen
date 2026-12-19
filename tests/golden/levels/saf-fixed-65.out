@@ -1,0 +1,10 @@
+info SAF002 fixedSeverity saf-fixed-65.ozen:1:1-1:1 args=["undercooked"]: fixed severity
+info SCH009 criticalPath saf-fixed-65.ozen:4:8-4:13 args=["180 s"]: critical path
+error SAF001 undercooked saf-fixed-65.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=2
+exit 1
+info SAF002 fixedSeverity saf-fixed-65.ozen:1:1-1:1 args=["undercooked"]: fixed severity
+info SCH009 criticalPath saf-fixed-65.ozen:4:8-4:13 args=["180 s"]: critical path
+error SAF001 undercooked saf-fixed-65.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=2
+exit 1
