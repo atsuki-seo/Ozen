@@ -620,12 +620,13 @@ static ozni_index find_config(sema *s, const char *name, ozni_node_kind kind) {
 
 static bool level_item(const ozni_node *n) { return n->kind == OZNI_N_String || n->kind == OZNI_N_Name; }
 
-static bool listed_twice(sema *s, const ozni_index *lists, uint32_t in, ozni_index item, bool *second) {
+static bool listed_twice(sema *s, const ozni_index *lists, const ozni_index *files, uint32_t in, ozni_index item,
+                         bool *second) {
   bool twice = false;
   for (uint32_t k = 0; k < 3; k++) {
-    for (ozni_index v = k != in && lists[k] != 0 ? nd(s, s->config.ofile, lists[k])->first : 0; v != 0;
-         v = nd(s, s->config.ofile, v)->next) {
-      const ozni_node *vn = nd(s, s->config.ofile, v), *written = nd(s, s->config.ofile, item);
+    for (ozni_index v = k != in && lists[k] != 0 ? nd(s, files[k], lists[k])->first : 0; v != 0;
+         v = nd(s, files[k], v)->next) {
+      const ozni_node *vn = nd(s, files[k], v), *written = nd(s, files[in], item);
       if (level_item(vn) && level_item(written) && vn->text == written->text) {
         twice = true;
         *second = *second || vn->span.start < written->span.start;
@@ -643,14 +644,17 @@ static void options_levels(sema *s) {
   }
   static const char *const fields[] = {"allow", "warn", "deny"};
   static const uint8_t kinds[] = {OZNI_LEVEL_ALLOW, OZNI_LEVEL_WARN, OZNI_LEVEL_DENY};
-  const ozni_index blocks[2] = {only_flags(s) ? 0 : s->config.onode, s->config.oflags},
-                   files[2] = {s->config.ofile, s->config.offile};
+  const ozni_index blocks[2] = {only_flags(s) ? 0 : s->config.onode, s->config.oflags};
   uint32_t total = 0;
-  ozni_index lists[6];
+  ozni_index lists[6], files[6];
   for (uint32_t k = 0; k < 6; k++) {
-    ozni_index f = files[k / 3];
-    lists[k] = ozni_sema_block_value(s, f, blocks[k / 3], ozni_sema_intern(s, fields[k % 3], strlen(fields[k % 3])));
-    for (ozni_index v = lists[k] != 0 ? nd(s, f, lists[k])->first : 0; v != 0; v = nd(s, f, v)->next) {
+    ozni_index id = ozni_sema_intern(s, fields[k % 3], strlen(fields[k % 3]));
+    files[k] = k < 3 ? s->config.ofile : s->config.offile;
+    lists[k] = ozni_sema_block_value(s, files[k], blocks[k / 3], id);
+    if (k < 3 && lists[k] == 0 && blocks[0] != 0) {
+      lists[k] = type_default(s, s->config.otfile, s->config.otnode, id, &files[k], 0);
+    }
+    for (ozni_index v = lists[k] != 0 ? nd(s, files[k], lists[k])->first : 0; v != 0; v = nd(s, files[k], v)->next) {
       total++;
     }
   }
@@ -666,14 +670,14 @@ static void options_levels(sema *s) {
   }
   size_t n = 0;
   for (uint32_t k = 0; k < 6; k++) {
-    ozni_index f = files[k / 3];
+    ozni_index f = files[k];
     for (ozni_index v = lists[k] != 0 ? nd(s, f, lists[k])->first : 0; v != 0; v = nd(s, f, v)->next) {
       if (!level_item(nd(s, f, v))) {
         continue;
       }
       ozni_str text = S(s, nd(s, f, v)->text);
       bool second = false;
-      if (k < 3 && listed_twice(s, lists, k, v, &second)) {
+      if (k < 3 && listed_twice(s, lists, files, k, v, &second)) {
         ozni_str args[2] = {S(s, nd(s, s->config.otfile, s->config.otnode)->text), text};
         if (second) {
           diag_node(s, OZNI_D_NAM_duplicateArgument, f, nd(s, f, v), args, 2);
@@ -716,16 +720,27 @@ static bool level_field(sema *s, ozni_index name) {
   return str_is(field, "allow") || str_is(field, "warn") || str_is(field, "deny");
 }
 
-static void check_levels(sema *s, ozni_index file, ozni_index list) {
+bool ozni_sema_check_levels(sema *s, ozni_index file, ozni_index list) {
   if (nd(s, file, list)->kind != OZNI_N_List) {
     ozni_sema_sort_mismatch(s, "List", file, list);
-    return;
+    return false;
   }
+  bool fits = true;
   for (ozni_index v = nd(s, file, list)->first; v != 0; v = nd(s, file, v)->next) {
     if (!level_item(nd(s, file, v))) {
       ozni_sema_sort_mismatch(s, "String", file, v);
+      fits = false;
     }
   }
+  return fits;
+}
+
+bool ozni_sema_levels_type(sema *s, ozni_index tfile, ozni_index tnode) {
+  const ozni_node *tn = nd(s, tfile, tnode);
+  ozni_index df, dn;
+  return tn->kind == OZNI_N_ListType && tn->first != 0 && nd(s, tfile, tn->first)->kind == OZNI_N_TypeRef &&
+         ozni_sema_find_from(s, tfile, nd(s, tfile, tn->first)->text, &df, &dn) &&
+         ozni_sema_std_decl(s, df, dn, OZNI_N_Type, LANG(DiagnosticName));
 }
 
 static void check_options(sema *s, ozni_index file, ozni_index block) {
@@ -738,7 +753,7 @@ static void check_options(sema *s, ozni_index file, ozni_index block) {
       diag_node(s, OZNI_D_NAM_unknownArgument, file, cn, args, 2);
     }
     if (cn->kind == OZNI_N_Field && cn->first != 0 && level_field(s, cn->text)) {
-      check_levels(s, file, cn->first);
+      ozni_sema_check_levels(s, file, cn->first);
     } else if (cn->kind == OZNI_N_Field && cn->first != 0 && ozni_sema_type_field(s, tf, tn, cn->text, &ff, &fn, 0) &&
                field_type_node(s, ff, fn) != 0) {
       if (!ozni_sema_check_value(s, file, cn->first, ff, field_type_node(s, ff, fn), cn->text) &&

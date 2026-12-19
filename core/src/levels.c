@@ -262,23 +262,46 @@ static int apply_level(int level, ozni_severity *sev) {
   return level == OZNI_LEVEL_ALLOW || level == OZNI_LEVEL_EXPECT;
 }
 
+static void check_level_names(levels *l, ozni_index file, ozni_index list) {
+  for (ozni_index v = nd(l, file, list)->first; v != 0; v = nd(l, file, v)->next) {
+    const ozni_node *vn = nd(l, file, v);
+    if (vn->kind == OZNI_N_Name && !known(l, text_of(l->c, vn->text))) {
+      add_diag(l, OZNI_D_NAM_unknownDiagnostic, file, vn->span.start, vn->span.end, text_of(l->c, vn->text));
+    } else if (vn->kind == OZNI_N_String) {
+      ozni_removed_row_args removed = ozni_removed_args(OZNI_RM_OPTIONS_STRING);
+      if (!ozni_diag_add(l->c, OZNI_D_SYN_removedSyntax, vn->span, 0, removed.args, 2)) {
+        l->c->oom = true;
+      }
+    }
+  }
+}
+
+static bool level_field(const levels *l, const ozni_node *fn) {
+  ozni_str field = text_of(l->c, fn->text);
+  return same(field, "allow") || same(field, "warn") || same(field, "deny");
+}
+
+/* The names of an options block's allow, warn and deny, and of a type's default of those fields written as a list of
+   DiagnosticName, which an options block of the type reads when it does not write the field. */
 static void check_option_names(levels *l, ozni_index file, ozni_index options) {
   for (ozni_index f = nd(l, file, options)->first; f != 0; f = nd(l, file, f)->next) {
     const ozni_node *fn = nd(l, file, f);
-    ozni_str field = text_of(l->c, fn->text);
-    if (fn->kind != OZNI_N_Field || fn->first == 0 || nd(l, file, fn->first)->kind != OZNI_N_List ||
-        !(same(field, "allow") || same(field, "warn") || same(field, "deny"))) {
+    if (fn->kind == OZNI_N_Field && fn->first != 0 && nd(l, file, fn->first)->kind == OZNI_N_List &&
+        level_field(l, fn)) {
+      check_level_names(l, file, fn->first);
+    }
+    if (fn->kind != OZNI_N_TypeField || !level_field(l, fn) || fn->first == 0) {
       continue;
     }
-    for (ozni_index v = nd(l, file, fn->first)->first; v != 0; v = nd(l, file, v)->next) {
-      const ozni_node *vn = nd(l, file, v);
-      if (vn->kind == OZNI_N_Name && !known(l, text_of(l->c, vn->text))) {
-        add_diag(l, OZNI_D_NAM_unknownDiagnostic, file, vn->span.start, vn->span.end, text_of(l->c, vn->text));
-      } else if (vn->kind == OZNI_N_String) {
-        ozni_removed_row_args removed = ozni_removed_args(OZNI_RM_OPTIONS_STRING);
-        if (!ozni_diag_add(l->c, OZNI_D_SYN_removedSyntax, vn->span, 0, removed.args, 2)) {
-          l->c->oom = true;
-        }
+    const ozni_node *type = nd(l, file, fn->first);
+    if (type->kind != OZNI_N_ListType || type->first == 0 ||
+        !same(text_of(l->c, nd(l, file, type->first)->text), LANG(DiagnosticName))) {
+      continue;
+    }
+    for (ozni_index c = type->next; c != 0; c = nd(l, file, c)->next) {
+      const ozni_node *dn = nd(l, file, c);
+      if (dn->kind == OZNI_N_Default && dn->first != 0 && nd(l, file, dn->first)->kind == OZNI_N_List) {
+        check_level_names(l, file, dn->first);
       }
     }
   }
@@ -308,7 +331,7 @@ static bool collect(levels *l, bool std) {
   for (ozni_index mi = 0; !std && mi < ozni_table_count(pr->modules); mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);
     for (ozni_index c = m->is_std ? 0 : nd(l, m->file, m->root)->first; c != 0; c = nd(l, m->file, c)->next) {
-      if (nd(l, m->file, c)->kind == OZNI_N_Options) {
+      if (nd(l, m->file, c)->kind == OZNI_N_Options || nd(l, m->file, c)->kind == OZNI_N_Type) {
         check_option_names(l, m->file, c);
       }
     }

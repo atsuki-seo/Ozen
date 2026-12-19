@@ -785,6 +785,8 @@ void ozni_sema_diag_options(sema *s, ozni_diag_id id, const ozni_node *n, const 
 void ozni_sema_diag_diners(sema *s, ozni_diag_id id, const ozni_node *n, const ozni_str *args, uint16_t nargs);
 ozni_index ozni_sema_options_value(sema *s, ozni_index id, ozni_index *file);
 void ozni_sema_check_diner_fields(sema *s, ozni_index file, ozni_index type);
+bool ozni_sema_check_levels(sema *s, ozni_index file, ozni_index list);
+bool ozni_sema_levels_type(sema *s, ozni_index tfile, ozni_index tnode);
 void ozni_sema_unjudged(sema *s, ozni_index file, const ozni_node *cn, const ozni_node *expr);
 int ozni_sema_check_verdict(sema *s, const ozni_node *expr, ozni_qty l, ozni_qty r);
 void ozni_sema_report_check(sema *s, ozni_index tfile, const ozni_node *cn, ozni_index file, uint32_t start,

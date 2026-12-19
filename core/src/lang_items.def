@@ -59,6 +59,7 @@ OZNI_LANG(Kitchen, type, _, "The type that the sections of a kitchen are checked
 OZNI_LANG(Options, type, _, "The type that the fields of an options block are checked against.")
 OZNI_LANG(Pick, type, _, "The type of the elements of a diner's picks, each a name of a recipe or of a bought food.")
 OZNI_LANG(Diner, type, _, "The type of a diner: a field it lacks keeps its severity, so a misspelt allergies is not hidden.")
+OZNI_LANG(DiagnosticName, type, _, "The type of the items of an options type's allow, warn and deny, which are checked as the levels of an options block are.")
 OZNI_LANG(EquipmentSpec, type, _, "The fields of a kitchen entry whose kind has no type of its own.")
 OZNI_LANG(VesselSpec, type, _, "The fields of a tableware entry whose vessel has no type of its own.")
 OZNI_LANG(FloorSpec, type, _, "The fields of a kitchen entry of the kind Floor, found by the suffix Spec.")

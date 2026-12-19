@@ -477,6 +477,9 @@ bool ozni_decl_default(sema *s, ozni_index file, ozni_index param, bool runnable
   if (type == 0 || def == 0 || nd(s, file, def)->kind == OZNI_N_Unstated) {
     return true;
   }
+  if (ozni_sema_levels_type(s, tfile, type)) {
+    return ozni_sema_check_levels(s, file, def);
+  }
   value v = literal_value(s, file, def, true);
   return ozni_sema_sort_fits(s, ozni_sema_type_sort(s, tfile, type, runnable), file, def, &v) &&
          ozni_sema_check_value(s, file, def, tfile, type, pn->text);
