@@ -18,3 +18,5 @@ dd58dc78f4bb684de5847763189a08e194bf5cc9 cannot fail first because the audit pin
 12615c176e3272632862e5932a8fb5673957d376 cannot fail first because it pins the counts at their rows (99 units, 99 cooks, 9,999 plates), which the rows kitchenUnits, cooks and tableware must keep
 2911c31f88d0f8639c064ce8290c0b6bace0a531 cannot fail first because it pins the definitions' \n and \t of an annotation's argument, which jstr wrote and the one JSON writer keeps
 04c387c13657a896a95d5baff7e3c64375e9ed2f cannot fail first because it pins the bundle's Ozen string literals, which unbundle reads back and the one JSON writer must leave unchanged
+2faf13d34c8bc3d75fa28af8870b6ff8f090a010 cannot fail first because it pins debug ast's Ozen literal of a string holding a raw tab, which the one JSON writer must not take
+9d9cdc8bcbb9c978ec11a4fcb5ab7c5b63517dd1 cannot fail first because it pins the limit typeDepth for a vesselOrder cycle, where the range start crashed
