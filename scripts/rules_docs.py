@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 import concurrent.futures
+import glob
 import json
 import os
 import re
@@ -309,6 +310,53 @@ def min_doneness_table(r):
     r.none("ingredients of the std missing from the table", len(std), sorted(n for n in std if n not in table))
 
 
+HAZARD_TOKEN = re.compile(r"(?:extend\s+ingredient\s+([A-Z][A-Za-z0-9]*)|([A-Za-z_][A-Za-z0-9_]*))\s*\{|\}|([A-Za-z_][A-Za-z0-9_]*)\s*:")
+
+
+def std_hazard_ingredients(paths):
+    """The ingredients of the std whose traits, written or through a trait's ancestors, include Hazard."""
+    parents, ingredients = {}, {}
+    for path in paths:
+        for line in text_lines(path):
+            m = re.match(r"^(trait|ingredient)\s+([A-Z][A-Za-z0-9]*)(?:<[^>]*>)?\s*(?::\s*([^{]*))?", line)
+            if m:
+                named = re.findall(r"[A-Z][A-Za-z0-9]*", re.sub(r"<[^>]*>", "", m.group(3) or ""))
+                (parents if m.group(1) == "trait" else ingredients)[m.group(2)] = named
+
+    def hazard(name, seen):
+        if name == "Hazard":
+            return True
+        seen.add(name)
+        return any(hazard(p, seen) for p in parents.get(name, []) if p not in seen)
+
+    return sorted(n for n, traits in ingredients.items() if any(hazard(t, set()) for t in traits))
+
+
+def estimates_heating(paths):
+    """The ingredients an extend ingredient of the estimates gives a heating section with an action and a field."""
+    found = set()
+    for path in paths:
+        text = open(path, encoding="utf-8").read()
+        text = re.sub(r"//[^\n]*", "", re.sub(r'"(?:[^"\\\n]|\\.)*"', '""', text))
+        stack = []
+        for m in HAZARD_TOKEN.finditer(text):
+            if m.group(0) == "}":
+                stack = stack[:-1]
+            elif m.group(1) or m.group(2):
+                stack.append(("extend", m.group(1)) if m.group(1) else m.group(2))
+            elif len(stack) == 4 and stack[0][0] == "extend" and stack[1:3] == ["estimates", "heating"]:
+                found.add(stack[0][1])
+    return found
+
+
+def hazard_heating(r):
+    std = std_hazard_ingredients(sorted(glob.glob("stdlib/*.ozen")))
+    data = estimates_heating(sorted(glob.glob("estimates/*.ozen")))
+    r.ge1("ingredients of stdlib/ with Hazard", len(std))
+    r.none("ingredients of stdlib/ with Hazard and no heating section of the estimates with an action and a field",
+           len(std), [n for n in std if n not in data])
+
+
 CHECK_LINE = re.compile(r"\bcheck ([A-Z]{3}[0-9]{3}) ([A-Za-z][A-Za-z0-9]*):")
 
 
@@ -484,6 +532,7 @@ COMMANDS = {
     "std-only": std_only,
     "unused": unused,
     "min-doneness-table": min_doneness_table,
+    "hazard-heating": hazard_heating,
     "std-check-codes": std_check_codes,
     "estimates-docs": estimates_docs,
     "one-place-names": one_place_names,

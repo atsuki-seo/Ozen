@@ -152,6 +152,11 @@ of the default of `minDoneness` reads. Both read the files of the check from
 `scripts/layers.txt`, which must list `state.c` and `ledger.c` among them.
 `scripts/rules_docs.py min-doneness-table` (`G-STD-MIN-DONENESS-TABLE`) compares the table of
 `minDoneness` in `stdlib/README.md` with the values `stdlib/prelude.ozen` writes, both ways.
+`scripts/rules_docs.py hazard-heating` (`G-STD-HAZARD-HEATING`) reads the text of `stdlib/*.ozen`
+and `estimates/*.ozen`, with no build: each `ingredient` of the std whose traits include `Hazard`,
+written or through the ancestors of a `trait`, has an `extend ingredient` of the estimates whose
+`heating` names an action with a field; a `dirt` or an `alias` is no ingredient, and the lint has
+no list of exceptions.
 `scripts/rules_docs.py estimates-docs` (`G-DOCS-ESTIMATES`) wants one row of the table of
 `reference/estimates.md` for each live code of `EST`, with its name, and none for another code,
 and each `property` of `estimates/prelude.ozen` named in `reference/estimates.md` and

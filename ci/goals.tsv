@@ -67,6 +67,7 @@ G-DOCS-REFERENCE	checks	all	-	python3 -B scripts/rules_docs.py reference-names	^
 G-DOCS-REFERENCE	checks	all	-	python3 -B scripts/rules_docs.py std-check-codes	^std-check-codes: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-DOCS-STRUCTURE	lint	all	-	python3 -B scripts/rules_docs.py structure	^structure: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-STD-MIN-DONENESS-TABLE	lint	all	-	python3 -B scripts/rules_docs.py min-doneness-table	^min-doneness-table: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-STD-HAZARD-HEATING	lint	all	-	python3 -B scripts/rules_docs.py hazard-heating	^hazard-heating: ([1-9][0-9]*) items, 0 failed$	^FAIL |^      \|
 G-STD-ALLERGEN-DIRT	lint	all	-	python3 -B scripts/rules_core.py allergen-dirt	^allergen-dirt: ([1-9][0-9]*) items, 0 failed$	^FAIL |^      \|
 G-DOCS-ESTIMATES	lint	all	-	python3 -B scripts/rules_docs.py estimates-docs	^estimates-docs: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-DOCS-ONE-PLACE	lint	all	-	python3 -B scripts/rules_docs.py one-place-names	^one-place-names: ([1-9][0-9]*) items, 0 failed$	^FAIL 
