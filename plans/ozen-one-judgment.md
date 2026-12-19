@@ -955,6 +955,67 @@ is released at the end of plan F (Q7).
     whose function the `takes`' `min` and `max` share (`takes_both`). As at the range start; D10 names the arity, the
     named arguments and the sorts. A candidate for P5-1's audit (U3).
   - `G-OJ-ONE` after P2-1: b is 0.
+- **Found by P2-2.**
+  - `ozni_sema_people(sema *s, ozni_qty *out, uint32_t *count)` (`serve.c`, declared in `sema_int.h` under
+    `/* serve.c */` with `people_source`: `PEOPLE_NONE`, `PEOPLE_STATED`, `PEOPLE_DINERS`) reads the first known of the
+    entry's `people` (a local bound to a known quantity), its `servings` (`s->eval.servings`), the options' `servings`
+    (`options_servings`, a static helper that reads `ozni_sema_options_value`) and the number of diners
+    (`ozni_sema_diners_list`). A known number whose upper end is above the row `people` (9999) is
+    `ozni_limit_hit(s->c, OZNI_LI_people)` and is returned unknown; the return says where the number was found, so a
+    caller can tell no number from an unknown one. `*count` is what a count reads: the lower end when it is a whole
+    number above 0, 0 when the number is unknown (past the row), else 1 (no number, or one that is not a whole number
+    above 0, as the range start's plates and choice read it until D16's `TYP045`).
+  - Its five callers (`scripts/deciders.txt`: `ozni_sema_people 5`): the plates of a `plate perPerson`
+    (`allocate_vessels`, which counts no plate when `*count` is 0), the share of a plate (inlined in
+    `ozni_sema_eval_serve`; `plate_share` had that one caller and is gone with `plate_people`), the even split of a
+    choice with no diners (`ozni_sema_eval_choose`, which splits nothing and prints no `ASM001 evenChoice` when
+    `*count` is 0), the check of the diners against the written number (`ozni_sema_check_diners`, which compares only a
+    number of `PEOPLE_STATED`), and the servings a `make` takes from people (`serve_everyone`, which takes a known
+    number of any source). `ozni_sema_people` takes the literal `"people"` once; the core holds it twice more
+    (`serve.c`'s `ozni_sema_eval_param`, the parameter's binding, and `decl.c`'s `ozni_decl_default`), where it held it
+    7 times.
+  - The MAC005 of the row is at `1:1` of the entry's file with no span, as every row's (`ozni_limit_hit` adds the
+    diagnostic with the span `{0, 0, 0}`); it is printed first.
+  - The harness (a scratch build holding the range start's three counts beside the new one, at each of the five places,
+    run by `scripts/compare-outputs.py` over `tests/golden`, `samples` and `renderers/test/inputs`, 2971 contexts and
+    88,672 runs, logging each place where an old count and the new one differ and each place where the three old counts
+    disagree) found:
+    - The three old counts disagree on 9 existing inputs, none of which changes an output: on 8 a recipe entry's `servings`
+      (2 or 4) counted the plates and the share and a choice would have split for 1 person (`vessels/alternative-capacity`,
+      `vessels/capacity-over-warn`, `vessels/shared-capacity`, `people/count-recipe`, `menus/make-servings`,
+      `defs/meta-ignored-schedule`, `kitchen/servings-capacity`, `samples/menuA/yakisoba`; none holds a choice), and on
+      `people/vessels-for-the-diners` the diners (3) counted the plates where the share was unknown and a choice would
+      have split for 1; and on the new goldens `limits/internal-people-over` and `people/choose-people-over` (plates 1,
+      share and choice 10000).
+    - The new count differs from an old one at a place on these inputs only: the share of a plate is now the diners'
+      number or the options' `servings` where it was unknown, the whole dish, on 7 inputs (`people/choice-index-per-dish`
+      2, `silent/convert-allergen` 2, `people/make-for-the-diners` 3, `safety/unknown-redeclared` 1,
+      `people/unpicked-checked-options` 2, `people/vessels-for-the-diners` 3, `state/whipped-alias` 1), none of which
+      checks a plate's capacity, so no output changes; and the new goldens (`limits/internal-people-over`: plates 1 and
+      share 10000 become unknown; `people/cli-servings-over`: plates 1 become unknown; `people/choose-people-over`: a
+      split of 10000 becomes none; `people/make-people-over`: the make's 10000 servings become none). No input changed
+      the diners' check (`TYP030 peopleCount`) or the servings a `make` takes, but the new goldens.
+  - `G-OJ-ONE` after P2-2: `one: 0 0 0 0 0 33 20 0 6` (c from 5 to 0; i from 9 to 6: the four casts of `plate_people`
+    and the choice are gone and `ozni_sema_people`'s `*count` holds one, which P3-1's `ozni_sema_count` replaces).
+  - `G-CORE-LIMIT-PAIRS` after P2-2: `limit-pairs: 21 pairs, 1 excused, 0 not exact, 0 stale` (20 at the parent; the
+    row `people` adds one, S47).
+  - S31's break "keep `plate_share`'s lookup" changes no output of the goldens (no input checks a plate's capacity with
+    the diners or the options' servings and no `people`); `G-CORE-LAYERS`' rule `calls` catches it (`ozni_sema_people
+    4 calls want 5`), as §5.3's row names.
+  - S32's break as written ("change the order of the sources") passes the goldens when the options' `servings` is read
+    before `people`: an options block's `servings` is bound to a menu's `people` by `ozni_sema_eval_param` already, so
+    the two orders read the same number on every golden. The break that can be seen, the diners read before the written
+    number, fails 7 goldens of `TYP030 peopleCount` (`people/count-once`, `diners-count-flag`, `diners-count`,
+    `options-servings`, `recipe-entry`, `safety/options-type-default`, `silent/people-mismatch`), since the check of
+    the diners compares only a written number.
+  - `G-OJ-SAME` at the end of P2-2, with §9's lines, P2-2's lines and the 48 lines below for P2-1's goldens: `compare:
+    2971 contexts, 88672 runs, 0 differ, 13141 allowed, 0 stale, 14.8% allowed`.
+  - P2-1's lines of §9 lack the `CONTEXT | PATH` lines that P1-4's note asks for: each of the 8 goldens of
+    `tests/golden/builtins/` differs on `check.emit-definitions`, `check.emit-all`, `check.mask-bindings`,
+    `check.mask-bindings-types`, `check.mask-golden-json` and `render`, where the `* | PATH | same-diff:` line takes the
+    run before the golden's `CONTEXT | *` line (the JSON and the renderer print the run's diagnostics beside the
+    definitions, so the run's diff is not the TYP044 line alone). Without them `G-OJ-SAME` gives 48 differ (measured
+    on P2-2's build; P2-2 changes none of those runs, so P2-1's HEAD gives them as well, inferred). The 48 lines are in `e22-p2-1-section9-missing.txt`.
 
 ### 3.1 To confirm at the start of a phase
 
@@ -1935,6 +1996,34 @@ while working change §3, §4 and §5 directly.
 - Changed output: tests/golden/safety/options-type-other-fields.ozen --entry dinner --options home | check.mask-bindings-types | new golden: an options type that redeclares diners with a default, beside fields that hold no diner, gives no SAF009, and its defaulted diner's wheat is SAF004, as P1-3 reads the type's default; the definitions also list SAF009 dinersUnread (D13)
 - Changed output: tests/golden/safety/options-type-other-fields.ozen --entry dinner --options home | check.mask-golden-json | new golden: an options type that redeclares diners with a default, beside fields that hold no diner, gives no SAF009, and its defaulted diner's wheat is SAF004, as P1-3 reads the type's default; the definitions also list SAF009 dinersUnread (D13)
 - Changed output: tests/golden/safety/options-type-other-fields.ozen --entry dinner --options home | render | new golden: an options type that redeclares diners with a default, beside fields that hold no diner, gives no SAF009, and its defaulted diner's wheat is SAF004, as P1-3 reads the type's default; the definitions also list SAF009 dinersUnread (D13)
+- Changed output: tests/golden/limits/internal-people-over.ozen --entry dinner --kitchen home | * | new golden: a menu of 10,000 people is past the row people, MAC005 internalLimit ["people", "9999"], and its number of people is unknown, so no plate is counted and no KIT003 follows (D9, S29)
+- Changed output: tests/golden/limits/internal-people-over.ozen --entry dinner --kitchen home | check.emit-definitions | new golden: a menu of 10,000 people is past the row people, MAC005 internalLimit ["people", "9999"], and its number of people is unknown, so no plate is counted and no KIT003 follows (D9, S29); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/limits/internal-people-over.ozen --entry dinner --kitchen home | check.emit-all | new golden: a menu of 10,000 people is past the row people, MAC005 internalLimit ["people", "9999"], and its number of people is unknown, so no plate is counted and no KIT003 follows (D9, S29); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/limits/internal-people-over.ozen --entry dinner --kitchen home | check.mask-bindings | new golden: a menu of 10,000 people is past the row people, MAC005 internalLimit ["people", "9999"], and its number of people is unknown, so no plate is counted and no KIT003 follows (D9, S29); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/limits/internal-people-over.ozen --entry dinner --kitchen home | check.mask-bindings-types | new golden: a menu of 10,000 people is past the row people, MAC005 internalLimit ["people", "9999"], and its number of people is unknown, so no plate is counted and no KIT003 follows (D9, S29); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/limits/internal-people-over.ozen --entry dinner --kitchen home | check.mask-golden-json | new golden: a menu of 10,000 people is past the row people, MAC005 internalLimit ["people", "9999"], and its number of people is unknown, so no plate is counted and no KIT003 follows (D9, S29); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/limits/internal-people-over.ozen --entry dinner --kitchen home | render | new golden: a menu of 10,000 people is past the row people, MAC005 internalLimit ["people", "9999"], and its number of people is unknown, so no plate is counted and no KIT003 follows (D9, S29); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/choose-people-over.ozen --entry dinner | * | new golden: a choice in a menu of 10,000 people gets the row's MAC005 and is not split, with no ASM001 evenChoice, where it split for 10,000 (D9, S30)
+- Changed output: tests/golden/people/choose-people-over.ozen --entry dinner | check.emit-definitions | new golden: a choice in a menu of 10,000 people gets the row's MAC005 and is not split, with no ASM001 evenChoice, where it split for 10,000 (D9, S30); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/choose-people-over.ozen --entry dinner | check.emit-all | new golden: a choice in a menu of 10,000 people gets the row's MAC005 and is not split, with no ASM001 evenChoice, where it split for 10,000 (D9, S30); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/choose-people-over.ozen --entry dinner | check.mask-bindings | new golden: a choice in a menu of 10,000 people gets the row's MAC005 and is not split, with no ASM001 evenChoice, where it split for 10,000 (D9, S30); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/choose-people-over.ozen --entry dinner | check.mask-bindings-types | new golden: a choice in a menu of 10,000 people gets the row's MAC005 and is not split, with no ASM001 evenChoice, where it split for 10,000 (D9, S30); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/choose-people-over.ozen --entry dinner | check.mask-golden-json | new golden: a choice in a menu of 10,000 people gets the row's MAC005 and is not split, with no ASM001 evenChoice, where it split for 10,000 (D9, S30); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/choose-people-over.ozen --entry dinner | render | new golden: a choice in a menu of 10,000 people gets the row's MAC005 and is not split, with no ASM001 evenChoice, where it split for 10,000 (D9, S30); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/make-people-over.ozen --entry dinner | * | new golden: a make in a menu of 10,000 people gets the row's MAC005 and no servings from people, so its amounts are the recipe's default 2 servings, where they were 10,000 (D9, S73)
+- Changed output: tests/golden/people/make-people-over.ozen --entry dinner | check.emit-definitions | new golden: a make in a menu of 10,000 people gets the row's MAC005 and no servings from people, so its amounts are the recipe's default 2 servings, where they were 10,000 (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/make-people-over.ozen --entry dinner | check.emit-all | new golden: a make in a menu of 10,000 people gets the row's MAC005 and no servings from people, so its amounts are the recipe's default 2 servings, where they were 10,000 (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/make-people-over.ozen --entry dinner | check.mask-bindings | new golden: a make in a menu of 10,000 people gets the row's MAC005 and no servings from people, so its amounts are the recipe's default 2 servings, where they were 10,000 (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/make-people-over.ozen --entry dinner | check.mask-bindings-types | new golden: a make in a menu of 10,000 people gets the row's MAC005 and no servings from people, so its amounts are the recipe's default 2 servings, where they were 10,000 (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/make-people-over.ozen --entry dinner | check.mask-golden-json | new golden: a make in a menu of 10,000 people gets the row's MAC005 and no servings from people, so its amounts are the recipe's default 2 servings, where they were 10,000 (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/make-people-over.ozen --entry dinner | render | new golden: a make in a menu of 10,000 people gets the row's MAC005 and no servings from people, so its amounts are the recipe's default 2 servings, where they were 10,000 (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/cli-servings-over.ozen -s 10000 --entry dinner --kitchen home | * | new golden: -s 10000 on a menu that writes no people is the options' servings past the row people, MAC005, and no plate is counted (D9, S73)
+- Changed output: tests/golden/people/cli-servings-over.ozen -s 10000 --entry dinner --kitchen home | check.emit-definitions | new golden: -s 10000 on a menu that writes no people is the options' servings past the row people, MAC005, and no plate is counted (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/cli-servings-over.ozen -s 10000 --entry dinner --kitchen home | check.emit-all | new golden: -s 10000 on a menu that writes no people is the options' servings past the row people, MAC005, and no plate is counted (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/cli-servings-over.ozen -s 10000 --entry dinner --kitchen home | check.mask-bindings | new golden: -s 10000 on a menu that writes no people is the options' servings past the row people, MAC005, and no plate is counted (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/cli-servings-over.ozen -s 10000 --entry dinner --kitchen home | check.mask-bindings-types | new golden: -s 10000 on a menu that writes no people is the options' servings past the row people, MAC005, and no plate is counted (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/cli-servings-over.ozen -s 10000 --entry dinner --kitchen home | check.mask-golden-json | new golden: -s 10000 on a menu that writes no people is the options' servings past the row people, MAC005, and no plate is counted (D9, S73); the definitions also list TYP044 kindCycle (D17)
+- Changed output: tests/golden/people/cli-servings-over.ozen -s 10000 --entry dinner --kitchen home | render | new golden: -s 10000 on a menu that writes no people is the options' servings past the row people, MAC005, and no plate is counted (D9, S73); the definitions also list TYP044 kindCycle (D17)
 
 ---
 
