@@ -322,7 +322,13 @@ them, which are not in the default set. The sweep ends
   body once the names of its parameters and locals are replaced by their order of appearance.
   No file of `core/src` but `core/src/buf.c` turns an integer into decimal digits by hand (a
   function that stores `'0' + V % 10` and divides `V /= 10`): it calls `ozni_u64_digits`. A
-  fraction's digits (`'0' + (frac / sc) % 10`) are another job and pass.
+  fraction's digits (`'0' + (frac / sc) % 10`) are another job and pass. Nor does any file but
+  `core/src/buf.c` write a string's escape: a string literal that writes `\"`, `\\`, `\u` or a
+  short escape such as `\n`, or a backslash given as a character (`{'\\', ch}`, `x[0] = '\\'`).
+  A JSON string is written by `ozni_buf_json` (`\"`, `\\`, `\n`, `\t`, every other character
+  below U+0020 as `\u00XX`), the text diagnostics' `args=[…]` and `fixes=[…]` included, and an
+  Ozen string literal (`bundle`, `debug ast`) by `ozni_buf_ozen_string`. A comparison with
+  `'\\'` or a `case '\\':` reads a backslash and passes.
 - `G-CORE-SIZE` (`scripts/rules_core.py size`): no tracked `.c` file of `core/src` or `cli/src`
   is longer than 2,500 lines, with no list of exceptions. It prints the longest file and the
   longest function, so a file that nears the cap is seen before it fails.

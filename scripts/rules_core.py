@@ -916,7 +916,22 @@ def writers(r):
             s, e = next(((s, e) for s, e in spans if s <= m.start() < e), (0, len(text)))
             if re.search(r"\b%s\s*/=\s*10\b" % re.escape(m.group(1)), text[s:e]):
                 loops.append("%s:%d: the digits of %s" % (path, text.count("\n", 0, m.start()) + 1, m.group(1)))
-    r.none("integers written as decimal digits by hand outside core/src/buf.c", len(files), loops)
+    escapes = []
+    for path in files:
+        text = code_of(path, "'\"")
+        for m in COMMENT.finditer(text):
+            lit = m.group(0)
+            if lit[0] == '"':
+                units = re.findall(r"\\.|[^\\]", lit[1:-1])
+                writes = any(u == "\\\\" and (n in ('\\"', "\\\\") or n in "nrtbfu")
+                             for u, n in zip(units, units[1:]))
+            else:
+                before = text[max(0, m.start() - 8):m.start()]
+                writes = lit == "'\\\\'" and not re.search(r"(?:[=!]=|\bcase)\s*$", before)
+            if writes:
+                escapes.append("%s:%d: the escape %s written by hand" % (path, text.count("\n", 0, m.start()) + 1, lit))
+    r.none("integers written as decimal digits or string escapes by hand outside core/src/buf.c", len(files),
+           loops + escapes)
 
 
 C_DECLARATOR = re.compile(r"\b([A-Za-z_]\w*)(\s*\*[\s*]*|\s+)([A-Za-z_]\w*)\s*((?:\[[^\]\[;{}]*\]\s*)*)(?=[=,;)\[])")
