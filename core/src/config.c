@@ -206,7 +206,6 @@ ozni_index ozni_sema_block_value(const sema *s, ozni_index file, ozni_index bloc
   return 0;
 }
 
-// The nearest type of an options block, the block's own type or one of its parents, that gives a field a default.
 static ozni_index type_default(sema *s, ozni_index tfile, ozni_index tnode, ozni_index id, ozni_index *file,
                                uint32_t depth) {
   if (depth > OZNI_LV_typeDepth) {
@@ -232,8 +231,6 @@ static ozni_index type_default(sema *s, ozni_index tfile, ozni_index tnode, ozni
   return 0;
 }
 
-// The one reader of an options value: the flags, then the block, then the nearest type that gives the field a
-// default (its own type, its parents, then Options), so a field the block leaves out reads its type's default.
 ozni_index ozni_sema_options_value(sema *s, ozni_index id, ozni_index *file) {
   ozni_index flag = ozni_sema_block_value(s, s->config.offile, s->config.oflags, id);
   *file = flag != 0 ? s->config.offile : s->config.ofile;
@@ -316,7 +313,6 @@ void ozni_sema_diag_options(sema *s, ozni_diag_id id, const ozni_node *n, const 
   ozni_sema_diag_once_at(s, id, file, n->span.start - from + at, n->span.end - from + at, args, nargs);
 }
 
-// The diners read from a type's default are reported at the default, not in the options block.
 void ozni_sema_diag_diners(sema *s, ozni_diag_id id, const ozni_node *n, const ozni_str *args, uint16_t nargs) {
   const ozni_node *block = nd(s, s->config.ofile, s->config.onode);
   if (s->config.dfile == s->config.ofile && block->span.start <= n->span.start && n->span.end <= block->span.end) {

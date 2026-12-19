@@ -429,9 +429,6 @@ static value literal_value(sema *s, ozni_index file, ozni_index node, bool items
   return v;
 }
 
-// The one check of whether a default fits its declared type, for a parameter of an action, a recipe or a menu and
-// for a field of a type: the definition check reports it, and an entry's parameter takes its default only if it
-// fits (asked quietly). Whether the default's names exist is the load's (defcheck.c's defaults).
 bool ozni_decl_default(sema *s, ozni_index file, ozni_index param, bool runnable) {
   const ozni_node *pn = nd(s, file, param);
   ozni_index tfile = file, type = field_type_node(s, file, param), def = field_default(s, file, param);
