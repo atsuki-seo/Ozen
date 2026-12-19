@@ -1,0 +1,26 @@
+error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: diners unread
+info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: unlimited equipment
+info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: provisional value
+result error errors=4 warnings=0 infos=2
+exit 1
+error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: diners unread
+info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: unlimited equipment
+info SCH009 criticalPath options-type-diners-name.ozen:16:6-16:12 args=["60 s"]: critical path
+info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: provisional value
+result error errors=4 warnings=0 infos=3
+exit 1
+info SAF002 fixedSeverity options-type-diners-name.ozen:1:1-1:1 args=["dinersUnread"]: fixed severity
+error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: diners unread
+info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: unlimited equipment
+info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: provisional value
+result error errors=4 warnings=0 infos=3
+exit 1

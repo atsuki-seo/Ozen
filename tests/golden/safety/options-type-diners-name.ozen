@@ -1,0 +1,21 @@
+// args: check --entry dinner --options home
+// args: check --entry dinner
+// args: check --entry dinner --options home --allow dinersUnread
+type Table {
+  seats: [Diner] = []
+}
+type HomeOptions : Options {
+  diner: [Diner] = [Diner { allergies: [wheat] }]
+  host: Diner? = none
+  table: Table = Table {}
+}
+type PartyOptions : HomeOptions {
+  guests: [Diner] = []
+}
+options home : HomeOptions {}
+menu dinner(people: 1) {
+  let bread = buy Naan 1 pcs
+  serve main {
+    plate shared on Platter { bread }
+  }
+}
