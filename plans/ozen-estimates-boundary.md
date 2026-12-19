@@ -1561,6 +1561,7 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0-2: push `108d0fb1` (the start); ci.yml run 50479536719 and agents.yml run 50479536660 succeeded; `G-EB-SAME` against itself at P0-1 `compare: 3032 contexts, 90289 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`.
+- Phase gate P1: `push-local: 53 goals, 53 passed, 0 failed, 11 not run` (a first run timed out on `limits/internal-tableware-exact` under the sanitizer builds; `3db4d3be` reads a kitchen entry's unit facts once for all its units, 3.37 s to 0.06 s, no output changed); `G-EB-SAME` `compare: 3037 contexts, 90457 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-EB-SURFACE` `surface: 0 0`; `G-EB-BOUNDARY` `boundary: 0 0 0 0 0 0`; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `3db4d3be904c7d751797faf67fb4ef4270925145`; ci.yml run 50501601867 and agents.yml run 50501601838 succeeded.
 
 ---
 
