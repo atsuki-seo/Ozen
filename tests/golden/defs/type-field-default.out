@@ -1,0 +1,6 @@
+error TYP013 axisValue type-field-default.ozen:2:28-2:33 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue type-field-default.ozen:4:31-4:35 args=["AllergenKind", "soyy"]: axis value
+error TYP013 axisValue type-field-default.ozen:7:25-7:32 args=["AllergenKind", "shrimpp"]: axis value
+error TYP013 axisValue type-field-default.ozen:9:40-9:45 args=["AllergenKind", "wheet"]: axis value
+result error errors=4 warnings=0 infos=0
+exit 1

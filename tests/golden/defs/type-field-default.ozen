@@ -1,0 +1,12 @@
+type Guest {
+  avoid: [AllergenKind] = [wheet]
+  likes: AllergenKind = milk
+  shy: [AllergenKind] = [egg, soyy]
+}
+type Picky : Guest {
+  hates: AllergenKind = shrimpp
+}
+action dust(x: Food, n: AllergenKind = wheet) -> x<form: pieces(slice, 3 mm)> {
+  uses hands
+  takes 1 min
+}

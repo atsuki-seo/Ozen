@@ -1,0 +1,20 @@
+info ASM004 unlimitedEquipment options-type-default.ozen:15:6-15:12: unlimited equipment
+info ASM007 provisionalValue options-type-default.ozen:18:5-18:38 args=["plate"]: provisional value
+error SAF004 allergen options-type-default.ozen:18:5-18:38 args=["wheat", "bread"]: allergen
+result error errors=1 warnings=0 infos=2
+exit 1
+error TYP030 peopleCount options-type-default.ozen:6:21-6:51 args=["1", "2"]: people count
+info ASM004 unlimitedEquipment options-type-default.ozen:21:6-21:11: unlimited equipment
+info ASM007 provisionalValue options-type-default.ozen:24:5-24:38 args=["plate"]: provisional value
+error SAF004 allergen options-type-default.ozen:24:5-24:38 args=["wheat", "bread"]: allergen
+result error errors=2 warnings=0 infos=2
+exit 1
+info ASM004 unlimitedEquipment options-type-default.ozen:15:6-15:12: unlimited equipment
+info ASM007 provisionalValue options-type-default.ozen:18:5-18:38 args=["plate"]: provisional value
+error SAF004 allergen options-type-default.ozen:18:5-18:38 args=["wheat", "bread"]: allergen
+result error errors=1 warnings=0 infos=2
+exit 1
+info ASM004 unlimitedEquipment options-type-default.ozen:15:6-15:12: unlimited equipment
+info ASM007 provisionalValue options-type-default.ozen:18:5-18:38 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=2
+exit 0

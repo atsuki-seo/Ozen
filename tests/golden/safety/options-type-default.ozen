@@ -1,0 +1,26 @@
+// args: check --entry dinner --options home
+// args: check --entry party --options home
+// args: check --entry dinner --options homeWritten
+// args: check --entry dinner --options plain
+type HomeOptions : Options {
+  diners: [Diner] = [Diner { allergies: [wheat] }]
+}
+options home : HomeOptions {}
+options homeWritten : HomeOptions {
+  diners: [Diner { allergies: [wheat] }]
+}
+options plain : HomeOptions {
+  diners: [Diner {}]
+}
+menu dinner(people: 1) {
+  let bread = buy Naan 1 pcs
+  serve main {
+    plate shared on Platter { bread }
+  }
+}
+menu party(people: 2) {
+  let bread = buy Naan 2 pcs
+  serve main {
+    plate shared on Platter { bread }
+  }
+}
