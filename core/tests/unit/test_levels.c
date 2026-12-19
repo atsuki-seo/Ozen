@@ -154,10 +154,22 @@ static stop_run stop_levels(ozni_diag_id id, const char *name, uint8_t kind, boo
 
 static const char removed_text[] = "ingredient Scallop : Fish, Hazard {\n  axes: doneness, form, surface, temp\n"
                                    "  initial: { temp: chilled }\n  props {\n    safeDoneness: done\n  }\n}\n";
-static const char cycle_text[] = "trait Husk : Chaff\ntrait Chaff : Husk\ningredient Spelt : Meat, Hazard, Husk {\n"
-                                 "  axes: doneness, form, surface, temp\n  initial: { temp: chilled }\n}\n"
-                                 "recipe speltSlices {\n  ingredients { spelt: Spelt 200 g }\n"
-                                 "  let sliced = cut(spelt, style: slice)\n}\n";
+static const char deep_text[] = "trait Rind0\n"
+                                "trait Rind1 : Rind0\ntrait Rind2 : Rind1\ntrait Rind3 : Rind2\ntrait Rind4 : Rind3\n"
+                                "trait Rind5 : Rind4\ntrait Rind6 : Rind5\ntrait Rind7 : Rind6\ntrait Rind8 : Rind7\n"
+                                "trait Rind9 : Rind8\ntrait Rind10 : Rind9\ntrait Rind11 : Rind10\n"
+                                "trait Rind12 : Rind11\n"
+                                "trait Rind13 : Rind12\ntrait Rind14 : Rind13\ntrait Rind15 : Rind14\n"
+                                "trait Rind16 : Rind15\ntrait Rind17 : Rind16\ntrait Rind18 : Rind17\n"
+                                "trait Rind19 : Rind18\ntrait Rind20 : Rind19\ntrait Rind21 : Rind20\n"
+                                "trait Rind22 : Rind21\ntrait Rind23 : Rind22\ntrait Rind24 : Rind23\n"
+                                "trait Rind25 : Rind24\ntrait Rind26 : Rind25\ntrait Rind27 : Rind26\n"
+                                "trait Rind28 : Rind27\ntrait Rind29 : Rind28\ntrait Rind30 : Rind29\n"
+                                "trait Rind31 : Rind30\ntrait Rind32 : Rind31\n"
+                                "ingredient Spelt : Meat, Hazard, Rind32 {\n"
+                                "  axes: doneness, form, surface, temp\n  initial: { temp: chilled }\n}\n"
+                                "recipe speltSlices {\n  ingredients { spelt: Spelt 200 g }\n"
+                                "  let sliced = cut(spelt, style: slice)\n}\n";
 
 static bool options_keep(const char *text, const char *options, const char *code) {
   test_alloc t = {0};
@@ -196,7 +208,7 @@ void test_levels_fixed_stops(void) {
     }
   }
   CHECK(options_keep(removed_text, "options today {\n  allow: [removedSyntax]\n}\n", "SYN018"));
-  CHECK(options_keep(cycle_text, "options today {\n  allow: [internalLimit]\n}\n", "MAC005"));
+  CHECK(options_keep(deep_text, "options today {\n  allow: [internalLimit]\n}\n", "MAC005"));
   stop_run lowered = stop_levels(OZNI_D_NAM_unknownArgument, "unknownArgument", OZNI_LEVEL_ALLOW, false);
   CHECK(lowered.hidden && lowered.fixed_notes == 0);
 }
