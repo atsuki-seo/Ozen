@@ -1,0 +1,7 @@
+info SCH009 criticalPath sources-many.ozen:153:8-153:12 args=["240 s"]: critical path
+info ASM010 estimatedDuration sources-many.ozen:166:16-166:89 args=["simmer", "120..240 s", "heating"]: estimated duration
+estimates version={{ESTIMATES_VERSION}} sources=s1,s10,s2,s3,s4,s5,s6,s7,s8,s9
+result ok errors=0 warnings=0 infos=2
+exit 0
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["sources-many.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":["s1","s10","s2","s3","s4","s5","s6","s7","s8","s9"]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":2},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":153,"column":8},"end":{"line":153,"column":12}},"args":["240 s"],"related":[],"fixes":[]},{"code":"ASM010","name":"estimatedDuration","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":166,"column":16},"end":{"line":166,"column":89}},"args":["simmer","120..240 s","heating"],"related":[],"fixes":[]}]}
+exit 0

@@ -1,0 +1,167 @@
+// args: check
+// args: check --format json
+source s1 {
+  kind: primary
+  title: "Notes on egg 1"
+}
+ingredient Egg1 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s1)
+      }
+    }
+  }
+}
+source s2 {
+  kind: primary
+  title: "Notes on egg 2"
+}
+ingredient Egg2 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s2)
+      }
+    }
+  }
+}
+source s3 {
+  kind: primary
+  title: "Notes on egg 3"
+}
+ingredient Egg3 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s3)
+      }
+    }
+  }
+}
+source s4 {
+  kind: primary
+  title: "Notes on egg 4"
+}
+ingredient Egg4 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s4)
+      }
+    }
+  }
+}
+source s5 {
+  kind: primary
+  title: "Notes on egg 5"
+}
+ingredient Egg5 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s5)
+      }
+    }
+  }
+}
+source s6 {
+  kind: primary
+  title: "Notes on egg 6"
+}
+ingredient Egg6 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s6)
+      }
+    }
+  }
+}
+source s7 {
+  kind: primary
+  title: "Notes on egg 7"
+}
+ingredient Egg7 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s7)
+      }
+    }
+  }
+}
+source s8 {
+  kind: primary
+  title: "Notes on egg 8"
+}
+ingredient Egg8 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s8)
+      }
+    }
+  }
+}
+source s9 {
+  kind: primary
+  title: "Notes on egg 9"
+}
+ingredient Egg9 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s9)
+      }
+    }
+  }
+}
+source s10 {
+  kind: primary
+  title: "Notes on egg 10"
+}
+ingredient Egg10 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        par: 2..4 min @source(s10)
+      }
+    }
+  }
+}
+recipe eggs {
+  ingredients {
+    e1: Egg1 20 g
+    e2: Egg2 20 g
+    e3: Egg3 20 g
+    e4: Egg4 20 g
+    e5: Egg5 20 g
+    e6: Egg6 20 g
+    e7: Egg7 20 g
+    e8: Egg8 20 g
+    e9: Egg9 20 g
+    e10: Egg10 20 g
+  }
+  let cooked = simmer([e1, e2, e3, e4, e5, e6, e7, e8, e9, e10], until: doneness >= par)
+}
