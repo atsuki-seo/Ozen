@@ -745,12 +745,8 @@ static bool alloc_build(sema *s, plan_build *pb) {
 static void add_kitchen_units(sema *s, ozni_table *units) {
   for (ozni_index k = 0; s->config.level == 2 && k < ozni_table_count(s->config.kentries); k++) {
     const kentry *e = ozni_table_get(s->config.kentries, k);
-    ozni_qty count, burners;
-    uint32_t n = ozni_sema_entry_field(s, e, "count", &count) && count.v.lo.den == 1 ? (uint32_t)count.v.lo.num : 1;
-    if (ozni_sema_entry_field(s, e, "burners", &burners) && burners.v.lo.den == 1) {
-      n *= (uint32_t)burners.v.lo.num;
-    }
-    for (uint32_t u = 1; u <= n && u < 100; u++) {
+    uint32_t n = ozni_sema_entry_units(s, e);
+    for (uint32_t u = 1; u <= n; u++) {
       sched_unit su = {e->name, u, e->kfile, e->knode, unit_label(s, e->name, u)};
       if (!ozni_table_push(units, &su, nullptr)) {
         s->c->oom = true;
@@ -759,15 +755,17 @@ static void add_kitchen_units(sema *s, ozni_table *units) {
   }
 }
 
-static uint32_t count_cooks(sema *s, ozni_qty *q) {
-  uint32_t cooks = 0;
-  if (s->config.level >= 1) {
-    ozni_index cf = s->config.ofile;
-    ozni_index cv = s->config.onode != 0 ? ozni_sema_options_value(s, ozni_sema_intern(s, "cooks", 5), &cf) : 0;
-    cooks =
-        cv != 0 && ozni_sema_value_qty(s, cf, cv, q) && q->v.lo.den == 1 && q->v.lo.num > 0 ? (uint32_t)q->v.lo.num : 1;
+static uint32_t count_cooks(sema *s) {
+  if (s->config.level < 1) {
+    return 0;
   }
-  return cooks;
+  ozni_index cf = s->config.ofile, name = ozni_sema_intern(s, "cooks", 5);
+  ozni_index cv = s->config.onode != 0 ? ozni_sema_options_value(s, name, &cf) : 0;
+  ozni_qty q;
+  uint32_t cooks = 0;
+  bool read = cv != 0 && ozni_sema_value_qty(s, cf, cv, &q) &&
+              ozni_sema_count(s, q, OZNI_LI_cooks, (count_at){cf, cv, name}, &cooks);
+  return read && cooks > 0 ? cooks : 1;
 }
 
 static uint8_t cleanup_kind_of(sema *s) {
@@ -1340,7 +1338,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
   }
   add_kitchen_units(s, pb.units);
   ozni_qty q;
-  uint32_t cooks = count_cooks(s, &q);
+  uint32_t cooks = count_cooks(s);
   uint32_t diners;
   ozni_index people = ozni_sema_diners_list(s, &diners);
   uint8_t cleanup_kind = cleanup_kind_of(s);

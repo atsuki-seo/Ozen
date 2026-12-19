@@ -173,3 +173,4 @@ PKG:dependencyErrors
 TYP:foodArithmetic
 TYP:kindCycle
 SAF:dinersUnread
+TYP:wholeCount

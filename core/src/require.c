@@ -41,9 +41,7 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
   }
   for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
     const kentry *e = ozni_table_get(s->config.kentries, k);
-    ozni_qty count;
-    if ((ozni_sema_entry_field(s, e, "count", &count) && ozni_rat_cmp(count.v.hi, ozni_rat_int(0)) <= 0) ||
-        !ozni_sema_kind_has(s, e->kfile, e->knode, rfile, req, 0)) {
+    if (ozni_sema_entry_units(s, e) == 0 || !ozni_sema_kind_has(s, e->kfile, e->knode, rfile, req, 0)) {
       continue;
     }
     bool ok = true, sure = true;

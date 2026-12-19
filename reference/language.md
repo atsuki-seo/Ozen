@@ -1632,6 +1632,16 @@ two capabilities, such as `OvenRange`. A kitchen has one counter and one sink (`
 `workSpots` and the floor's `capacity` do not limit it (the floor's `capacity` is read by the
 check of `cooks` in `type Options`).
 
+A count of things takes a whole number: an entry's `count` and `burners`, the options' `cooks`
+and the number of people (`people`, `servings`), whether written or a type's default. A value
+such as `count: 1.5` is `wholeCount` (TYP045) at the value, and the count is not read. A count
+has a bound: an entry of a tool or a place gives at most 99 units (`count` times `burners`), an
+entry of `tableware` at most 9,999 plates, the options at most 99 cooks, and an entry at most
+9,999 people. Past it the count is `internalLimit` (MAC005) and is not read either: such an
+entry gives no unit or plate, so a step that needs it is `requiresUnmet` (KIT002), the cooks
+are 1, and the number of people is unknown, so no plate is counted for it and a choice is not
+split.
+
 A step whose `uses` names equipment that no entry of the kitchen gives, or that only an entry
 with `count: 0` gives, is `requiresUnmet` (KIT002), and the step stays in the schedule without
 that unit. A step that needs more units of one kind at once than the kitchen has is

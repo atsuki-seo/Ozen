@@ -196,6 +196,12 @@ typedef struct ir_slot {
   bool timed;
 } ir_slot;
 
+typedef struct count_at {
+  ozni_index file;
+  ozni_index node;
+  ozni_index field;
+} count_at;
+
 struct sema_estimates;
 struct sema_sched;
 struct sema_outputs;
@@ -223,6 +229,8 @@ typedef struct sema_eval {
   uint32_t hold_seq;
   bool kitchen_missed;
   ozni_qty servings;
+  count_at servings_at;
+  count_at people_at;
   bool servings_bad;
   bool is_entry;
   bool entry_run;
@@ -566,6 +574,7 @@ typedef struct saved_entry {
   ozni_index last_node;
   uint32_t step_no;
   ozni_qty servings;
+  count_at servings_at, people_at;
   bool servings_bad;
   bool is_entry;
   bool broken;
@@ -759,6 +768,7 @@ void ozni_sema_plate_allergens(sema *s, const ozni_node *plate, const ozni_node 
 /* config.c */
 bool ozni_sema_entry_states(sema *s, const kentry *e, ozni_index name);
 bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out);
+uint32_t ozni_sema_entry_units(sema *s, const kentry *e);
 bool ozni_sema_options_field(sema *s, const char *fname, ozni_qty *out);
 void ozni_sema_check_kitchens(sema *s);
 ozni_index ozni_sema_block_value(const sema *s, ozni_index file, ozni_index block, ozni_index id);
@@ -876,6 +886,7 @@ void ozni_sema_no_plating(sema *s, ozni_index file, const ozni_node *entry);
 void ozni_sema_wrap_entry(sema *s, ozni_index file, const ozni_node *entry);
 ozni_index ozni_sema_servings_type(sema *s, ozni_index file, ozni_index type, ozni_index *tfile);
 ozni_qty ozni_sema_count_qty(uint32_t n);
+bool ozni_sema_count(sema *s, ozni_qty amount, ozni_limit_id row, count_at at, uint32_t *out);
 typedef enum people_source : uint8_t { PEOPLE_NONE, PEOPLE_STATED, PEOPLE_DINERS } people_source;
 people_source ozni_sema_people(sema *s, ozni_qty *out, uint32_t *count);
 bool ozni_sema_people_differ(uint32_t diners, ozni_qty written);

@@ -53,20 +53,42 @@ bool ozni_sema_entry_states(sema *s, const kentry *e, ozni_index name) {
          field_default(s, ff, fn) != 0;
 }
 
-bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out) {
-  ozni_index name = ozni_sema_intern(s, fname, strlen(fname));
+static bool entry_value(sema *s, const kentry *e, ozni_index name, count_at *at, ozni_qty *out) {
   ozni_index ff, fn;
   bool typed = e->snode != 0 && ozni_sema_type_field(s, e->sfile, e->snode, name, &ff, &fn, 0) &&
                field_type_node(s, ff, fn) != 0;
   for (ozni_index c = e->vnode != 0 ? nd(s, e->vfile, e->vnode)->first : 0; c != 0; c = nd(s, e->vfile, c)->next) {
     const ozni_node *cn = nd(s, e->vfile, c);
     if (cn->kind == OZNI_N_Entry && cn->text == name && cn->first != 0) {
+      *at = (count_at){e->vfile, cn->first, name};
       return typed ? ozni_sema_typed_qty(s, e->vfile, cn->first, ff, field_type_node(s, ff, fn), out)
                    : ozni_sema_value_qty(s, e->vfile, cn->first, out);
     }
   }
   ozni_index def = typed ? field_default(s, ff, fn) : 0;
+  *at = (count_at){ff, def, name};
   return def != 0 && ozni_sema_typed_qty(s, ff, def, ff, field_type_node(s, ff, fn), out);
+}
+
+bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out) {
+  count_at at;
+  return entry_value(s, e, ozni_sema_intern(s, fname, strlen(fname)), &at, out);
+}
+
+static bool entry_count(sema *s, const kentry *e, const char *fname, ozni_limit_id row, uint32_t *n) {
+  count_at at;
+  ozni_qty q;
+  return !entry_value(s, e, ozni_sema_intern(s, fname, strlen(fname)), &at, &q) || ozni_sema_count(s, q, row, at, n);
+}
+
+uint32_t ozni_sema_entry_units(sema *s, const kentry *e) {
+  bool vessel = nd(s, e->kfile, e->knode)->kind == OZNI_N_Vessel;
+  ozni_limit_id row = vessel ? OZNI_LI_tableware : OZNI_LI_kitchenUnits;
+  uint32_t count = 1, burners = 1, units = 0;
+  if (!entry_count(s, e, "count", row, &count) || (!vessel && !entry_count(s, e, "burners", row, &burners))) {
+    return 0;
+  }
+  return ozni_sema_count(s, ozni_sema_count_qty(count * burners), row, (count_at){0}, &units) ? units : 0;
 }
 
 bool ozni_sema_options_field(sema *s, const char *fname, ozni_qty *out) {

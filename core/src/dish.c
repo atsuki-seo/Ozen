@@ -509,6 +509,7 @@ static value eval_recipe_body(sema *s, const ozni_node *mk, ozni_index rfile, oz
   s->eval.last = unknown();
   s->eval.last_node = 0;
   s->eval.servings = (ozni_qty){0};
+  s->eval.servings_at = s->eval.people_at = (count_at){0};
   s->eval.servings_bad = s->config.options_servings_bad;
   s->eval.is_entry = false;
   s->eval.broken = false;

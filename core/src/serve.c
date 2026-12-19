@@ -100,10 +100,51 @@ uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_ra
   return TIMING_NONE;
 }
 
-static bool options_servings(sema *s, ozni_qty *q) {
-  ozni_index sf = s->config.ofile;
-  ozni_index sv = s->config.onode != 0 ? ozni_sema_options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
+static bool options_servings(sema *s, ozni_qty *q, count_at *at) {
+  ozni_index sf = s->config.ofile, name = ozni_sema_intern(s, "servings", 8);
+  ozni_index sv = s->config.onode != 0 ? ozni_sema_options_value(s, name, &sf) : 0;
+  *at = (count_at){sf, sv, name};
   return sv != 0 && ozni_sema_value_qty(s, sf, sv, q);
+}
+
+static bool node_in_block(const sema *s, ozni_index file, ozni_index block, const ozni_node *n) {
+  const ozni_node *b = block != 0 ? nd(s, file, block) : nullptr;
+  return b != nullptr && b->span.start <= n->span.start && n->span.end <= b->span.end;
+}
+
+static bool counts_things(sema *s, ozni_dimvec d) {
+  int dim = dim_named(s, LANG(Count));
+  ozni_dimvec pcs = {{0}};
+  if (dim >= 0) {
+    pcs.e[dim] = 1;
+  }
+  return ozni_sema_dimensionless(d) || (dim >= 0 && dims_equal(d, pcs));
+}
+
+bool ozni_sema_count(sema *s, ozni_qty amount, ozni_limit_id row, count_at at, uint32_t *out) {
+  *out = 0;
+  if (!amount.known || !counts_things(s, amount.d)) {
+    return false;
+  }
+  if (amount.v.lo.den != 1 || amount.v.hi.den != 1) {
+    if (at.node != 0) {
+      const ozni_node *n = nd(s, at.file, at.node);
+      ozni_str args[2] = {S(s, at.field), src_text(s, at.file, n)};
+      bool flags = s->config.offile == s->config.ofile && node_in_block(s, at.file, s->config.oflags, n);
+      if (at.file == s->config.ofile && (flags || node_in_block(s, at.file, s->config.onode, n))) {
+        ozni_sema_diag_options(s, OZNI_D_TYP_wholeCount, n, args, 2);
+      } else {
+        diag_node(s, OZNI_D_TYP_wholeCount, at.file, n, args, 2);
+      }
+    }
+    return false;
+  }
+  if (ozni_rat_cmp(amount.v.hi, ozni_rat_int(ozni_limit_value(row))) > 0) {
+    ozni_limit_hit(s->c, row);
+    return false;
+  }
+  *out = amount.v.lo.num > 0 ? (uint32_t)amount.v.lo.num : 0;
+  return true;
 }
 
 people_source ozni_sema_people(sema *s, ozni_qty *out, uint32_t *count) {
@@ -111,22 +152,24 @@ people_source ozni_sema_people(sema *s, ozni_qty *out, uint32_t *count) {
   uint32_t diners;
   people_source from = PEOPLE_STATED;
   ozni_qty q = {0};
+  count_at at = {0};
   if (ozni_sema_lookup_local(s, ozni_sema_intern(s, "people", 6), &pv) && pv.kind == V_QTY && pv.q.known) {
     q = pv.q;
+    at = s->eval.people_at;
   } else if (s->eval.servings.known) {
     q = s->eval.servings;
-  } else if (!options_servings(s, &q)) {
+    at = s->eval.servings_at;
+  } else if (!options_servings(s, &q, &at)) {
     from = ozni_sema_diners_list(s, &diners) != 0 ? PEOPLE_DINERS : PEOPLE_NONE;
     q = from == PEOPLE_DINERS ? ozni_sema_count_qty(diners) : (ozni_qty){0};
   }
-  if (q.known && ozni_rat_cmp(q.v.hi, ozni_rat_int(OZNI_LV_people)) > 0) {
-    ozni_limit_hit(s->c, OZNI_LI_people);
+  uint32_t n = 0;
+  if (q.known && !ozni_sema_count(s, q, OZNI_LI_people, at, &n)) {
     q = (ozni_qty){0};
   }
   *out = q;
   if (count != nullptr) {
-    bool whole = q.known && q.v.lo.den == 1 && q.v.lo.num > 0;
-    *count = whole ? (uint32_t)q.v.lo.num : from == PEOPLE_NONE || q.known ? 1 : 0;
+    *count = n != 0 ? n : from == PEOPLE_NONE || q.known ? 1 : 0;
   }
   return from;
 }
@@ -201,9 +244,7 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
       if (nd(s, e->kfile, e->knode)->kind != OZNI_N_Vessel || !ozni_sema_kind_is(s, e->kfile, e->knode, names[i], 0)) {
         continue;
       }
-      ozni_qty count;
-      uint32_t total =
-          ozni_sema_entry_field(s, e, "count", &count) && count.v.lo.den == 1 ? (uint32_t)count.v.lo.num : 1;
+      uint32_t total = ozni_sema_entry_units(s, e);
       uint32_t *used = nullptr;
       for (ozni_index u = 0; u + 1 < ozni_table_count(s->plates.vessel_used); u += 2) {
         if (*(const uint32_t *)ozni_table_get(s->plates.vessel_used, u) == k) {
@@ -705,6 +746,7 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param) {
   if (ozni_sema_lookup_local(s, pn->text, &bound)) {
     if (bound.kind == V_QTY && str_is(S(s, pn->text), "servings")) {
       s->eval.servings = bound.q;
+      s->eval.servings_at = (count_at){0};
     }
     return;
   }
@@ -758,8 +800,13 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param) {
     }
     return;
   }
+  count_at at = {vfile, vnode, over != 0 ? ozni_sema_intern(s, "servings", 8) : pn->text};
   if (servings) {
     s->eval.servings = q;
+    s->eval.servings_at = at;
+  }
+  if (str_is(S(s, pn->text), "people")) {
+    s->eval.people_at = at;
   }
   if (q.known) {
     ozni_sema_bind(s, pn->text, (value){.kind = V_QTY, .q = q});
@@ -781,7 +828,8 @@ ozni_index ozni_sema_prefixed(sema *s, const char *prefix, ozni_index name) {
 saved_entry ozni_sema_save_entry(const sema *s) {
   return (saved_entry){s->eval.file,     s->eval.mod,          s->eval.scope,    s->eval.portions,  s->eval.values,
                        s->eval.reqs,     s->eval.variant_acts, s->eval.last,     s->eval.last_node, s->eval.step_no,
-                       s->eval.servings, s->eval.servings_bad, s->eval.is_entry, s->eval.broken};
+                       s->eval.servings, s->eval.servings_at, s->eval.people_at, s->eval.servings_bad,
+                       s->eval.is_entry, s->eval.broken};
 }
 
 void ozni_sema_restore_entry(sema *s, const saved_entry *d) {
@@ -796,6 +844,8 @@ void ozni_sema_restore_entry(sema *s, const saved_entry *d) {
   s->eval.last_node = d->last_node;
   s->eval.step_no = d->step_no;
   s->eval.servings = d->servings;
+  s->eval.servings_at = d->servings_at;
+  s->eval.people_at = d->people_at;
   s->eval.servings_bad = d->servings_bad;
   s->eval.is_entry = d->is_entry;
   s->eval.broken = d->broken;

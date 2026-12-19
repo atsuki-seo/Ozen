@@ -416,6 +416,7 @@ diag-dependency-errors = パッケージ { $arg1 } に誤りが { $arg2 } 件あ
 diag-food-arithmetic = { $arg1 } では食材を合わせられません。mix([a, b]) などの動作を使ってください
 diag-kind-cycle = { $arg1 } の親をたどると { $arg1 } に戻ります。特性・種類・型は自分自身から派生できません
 diag-diners-unread = { $arg1 } のフィールド { $arg2 } は食べる人を持ちますが、アレルギーを確かめるのはフィールド diners の食べる人だけです。diners に移してください
+diag-whole-count = { $arg1 } は物の数なので、{ $arg2 } ではなく整数で書いてください
 
 ## 文章の部品
 heading-ingredients = 材料

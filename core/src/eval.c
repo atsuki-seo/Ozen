@@ -750,9 +750,8 @@ static value eval_inner(sema *s, ozni_index node, vessel_hint *vh, need_note *ne
       diag_node(s, OZNI_D_SCH_kitchenDependent, s->eval.file, n, &read, 1);
       for (ozni_index k = 0; s->config.knode != 0 && k < ozni_table_count(s->config.kentries); k++) {
         const kentry *e = ozni_table_get(s->config.kentries, k);
-        ozni_qty count;
-        bool none = ozni_sema_entry_field(s, e, "count", &count) && ozni_rat_cmp(count.v.hi, ozni_rat_int(0)) <= 0;
-        out.b = out.b || (!none && ozni_sema_kind_has(s, e->kfile, e->knode, s->eval.file, want, 0));
+        out.b = out.b ||
+                (ozni_sema_entry_units(s, e) != 0 && ozni_sema_kind_has(s, e->kfile, e->knode, s->eval.file, want, 0));
       }
       return out;
     }

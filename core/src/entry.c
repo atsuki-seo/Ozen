@@ -258,6 +258,7 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
     return false;
   }
   s->eval.servings = (ozni_qty){0};
+  s->eval.servings_at = s->eval.people_at = (count_at){0};
   s->eval.servings_bad = s->config.options_servings_bad;
   return true;
 }
