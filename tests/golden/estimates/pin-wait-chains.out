@@ -1,0 +1,8 @@
+info EST007 estimatesOverride pin-wait-chains.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: estimates override
+info SCH009 criticalPath pin-wait-chains.ozen:3:8-3:20 args=["11880 s"]: critical path
+warning SCH012 durationUnknown pin-wait-chains.ozen:14:16-14:39 args=["rest"]: duration unknown
+warning EST014 hazardWait pin-wait-chains.ozen:20:15-20:33 args=["Chicken", "9000 s", "7200 s"]: hazard wait
+warning SCH012 durationUnknown pin-wait-chains.ozen:21:16-21:39 args=["rest"]: duration unknown
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
+result ok errors=0 warnings=3 infos=2
+exit 0

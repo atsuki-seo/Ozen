@@ -1,0 +1,27 @@
+// args: check
+// args: debug ir
+// args: debug schedule
+// args: debug ir --estimates off
+property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
+extend action simmer {
+  variant covered {
+    uses HeatSource<stovetop>, Pot
+    takes time
+  }
+  variant halved {
+    uses HeatSource<stovetop>, Pot
+    takes time / 2
+  }
+}
+recipe estimated {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
+}
+recipe timed {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(20 min, until: doneness >= done)
+}
+recipe noData {
+  ingredients { tofu: 300 g, water: 500 ml }
+  let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(until: doneness >= done)
+}

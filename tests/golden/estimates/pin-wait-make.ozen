@@ -1,0 +1,26 @@
+// args: check --entry throughMake
+// args: check --entry longMake
+property waitLimit = 2 h
+recipe restMore(base: Food, servings: Count) {
+  let rested = rest(base, 1.5 h)
+}
+menu throughMake(people: 2) {
+  let chicken = buy Chicken 300 g
+  let oil = buy Oil 500 ml
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let first = rest(fried, 1.5 h)
+  let more = make restMore(base: first, servings: 2)
+  serve main {
+    plate perPerson on FlatPlate { more }
+  }
+}
+menu longMake(people: 2) {
+  let chicken = buy Chicken 300 g
+  let oil = buy Oil 500 ml
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let first = rest(fried, 3 h)
+  let more = make restMore(base: first, servings: 2)
+  serve main {
+    plate perPerson on FlatPlate { more }
+  }
+}

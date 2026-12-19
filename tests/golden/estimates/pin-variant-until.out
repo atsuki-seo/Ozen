@@ -1,0 +1,90 @@
+info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: estimates override
+info SCH009 criticalPath pin-variant-until.ozen:16:8-16:17 args=["1500 s"]: critical path
+info ASM010 estimatedDuration pin-variant-until.ozen:18:14-18:96 args=["simmer", "780..1200 s", "heating"]: estimated duration
+info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: critical path
+info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: variant chosen
+warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: duration unknown
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=5
+exit 0
+ir estimated
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=roughChop size=10 mm : Onion<skin: removed> -> Onion<form: pieces(roughChop, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in water : Water 500 ml
+  %5 = op combine %3, %4 : Onion<form: pieces(roughChop, 10 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible [0 s]
+  %6 = choose simmer %5 heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; 780..1200 s] | halved [HeatSource<stovetop>, Pot; 780..1200 s] }
+ir timed
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=roughChop size=10 mm : Onion<skin: removed> -> Onion<form: pieces(roughChop, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in water : Water 500 ml
+  %5 = op combine %3, %4 : Onion<form: pieces(roughChop, 10 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible [0 s]
+  %6 = choose simmer %5 time=1200 s heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; 1200 s] | halved [HeatSource<stovetop>, Pot; 600 s] }
+ir noData
+  %1 = in tofu : Tofu 300 g
+  %2 = op cut %1 style=dice size=15 mm : Tofu -> Tofu<form: pieces(dice, 15 mm)> 300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = in water : Water 500 ml
+  %4 = op combine %2, %3 : Tofu<form: pieces(dice, 15 mm)>, Water -> Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible [0 s]
+  %5 = choose simmer %4 heat=low lid=none until=doneness >= done : Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> -> Mixture<contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
+info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: estimates override
+info SCH009 criticalPath pin-variant-until.ozen:16:8-16:17 args=["1500 s"]: critical path
+info ASM010 estimatedDuration pin-variant-until.ozen:18:14-18:96 args=["simmer", "780..1200 s", "heating"]: estimated duration
+info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: critical path
+info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: variant chosen
+warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: duration unknown
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=5
+exit 0
+schedule estimated level=0
+  0..120 (60) %2 peel
+  120..300 (180) %3 cut
+  300..300 (300) %5 combine
+  300..1500 (1080) %6 simmer/covered
+  total 1500
+schedule timed level=0
+  0..120 (60) %2 peel
+  120..300 (180) %3 cut
+  300..300 (300) %5 combine
+  300..900 (900) %6 simmer/halved
+  total 900
+schedule noData level=0
+  0..180 (60) %2 cut
+  180..180 (180) %4 combine
+  180..180 (180) %5 simmer/covered
+  total 180
+info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: estimates override
+info SCH009 criticalPath pin-variant-until.ozen:16:8-16:17 args=["1500 s"]: critical path
+info ASM010 estimatedDuration pin-variant-until.ozen:18:14-18:96 args=["simmer", "780..1200 s", "heating"]: estimated duration
+info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: critical path
+info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: variant chosen
+warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: duration unknown
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=5
+exit 0
+ir estimated
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=roughChop size=10 mm : Onion<skin: removed> -> Onion<form: pieces(roughChop, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in water : Water 500 ml
+  %5 = op combine %3, %4 : Onion<form: pieces(roughChop, 10 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible [0 s]
+  %6 = choose simmer %5 heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
+ir timed
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=roughChop size=10 mm : Onion<skin: removed> -> Onion<form: pieces(roughChop, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in water : Water 500 ml
+  %5 = op combine %3, %4 : Onion<form: pieces(roughChop, 10 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible [0 s]
+  %6 = choose simmer %5 time=1200 s heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; 1200 s] | halved [HeatSource<stovetop>, Pot; 600 s] }
+ir noData
+  %1 = in tofu : Tofu 300 g
+  %2 = op cut %1 style=dice size=15 mm : Tofu -> Tofu<form: pieces(dice, 15 mm)> 300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = in water : Water 500 ml
+  %4 = op combine %2, %3 : Tofu<form: pieces(dice, 15 mm)>, Water -> Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible [0 s]
+  %5 = choose simmer %4 heat=low lid=none until=doneness >= done : Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> -> Mixture<contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
+warning SCH012 durationUnknown pin-variant-until.ozen:18:14-18:96 args=["simmer"]: duration unknown
+info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: critical path
+info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: variant chosen
+warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: duration unknown
+result ok errors=0 warnings=2 infos=2
+exit 0
