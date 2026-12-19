@@ -34,6 +34,7 @@ EOF
 #include "out.h"
 static bool printing(const sema *s) { return s->out != nullptr; }
 static bool ir_on(const sema *s) { return s->ir != nullptr; }
+static int judging(const sema *s) { return s->c->est.on + (s->asks.step_records != nullptr); }
 int ozni_out(void) {
   const sema *s = ozni_sema();
   return printing(s) + ir_on(s) + (s->c->steps_json != nullptr) + (s->c->record_json != nullptr) + s->schedule + ozni_est() + OZNI_D_COUNT;
@@ -368,6 +369,37 @@ printf 'part:settled\tanalysis\n' >> "$r/scripts/layers.txt"
 printf 'void ozni_est_keep(sema *s, int *r) { s->settled->est_done = s->irb.ir_count; ozni_table_push(s->settled->results, r, 0); }\n' \
   >> "$r/core/src/est.c"
 expect write-analysis-own-ok 0 "$pass_line"
+
+# The check makes its records whatever the setting of the estimates and never changes a record after pushing it
+# (plan F, D6, S5, S58): a function of the check reads no est.on but to set it, and takes no record for writing.
+fresh
+printf 'static int judged(const sema *s) {\n  return s->c->est.on ? 1 : 0;\n}\n' >> "$r/core/src/chk.c"
+expect setting-read-in-check 1 ' 1 findings, ' "setting	core/src/chk.c	judged	"
+
+fresh
+printf 'static bool judged(const sema *s) { return s->c->est . on == true; }\n' >> "$r/core/src/chk.c"
+expect setting-compared-in-check 1 ' 1 findings, ' "setting	core/src/chk.c	judged	"
+
+fresh
+printf 'void ozni_chk_options(sema *s, bool off) {\n  s->c->est.on = !off;\n}\n' >> "$r/core/src/chk.c"
+expect setting-set-in-check-ok 0 "$pass_line"
+
+fresh
+printf 'void ozni_chk_irn(sema *s) {\n  ((ozni_step_record *)ozni_table_at(s->asks.step_records, 0))->irn = 1;\n}\n' >> "$r/core/src/chk.c"
+expect record-changed-in-check 1 ' 1 findings, ' "record	core/src/chk.c	ozni_chk_irn	"
+
+fresh
+printf 'uint32_t ozni_chk_keep(sema *s, const ozni_step_record *r) {\n  ozni_table_push(s->asks.step_records, r, 0);\n  return ozni_table_count(s->asks.step_records) + ((const ozni_step_record *)ozni_table_get(s->asks.step_records, 0))->irn;\n}\n' \
+  >> "$r/core/src/chk.c"
+expect record-pushed-ok 0 "$pass_line"
+
+fresh
+sed -i 's/s->c->est.on + //' "$r/core/src/out.c"
+expect setting-name-missing 1 '' "setting: est.on is found nowhere"
+
+fresh
+sed -i 's/ + (s->asks.step_records != nullptr)//' "$r/core/src/out.c"
+expect record-name-missing 1 '' "record: step_records is found nowhere"
 
 # The narration (D14) is a part by value, a buffer that the check writes and only the driver prints.
 narration() {
