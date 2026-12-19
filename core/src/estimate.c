@@ -114,14 +114,38 @@ static ozni_index child_named(const reading *r, ozni_index file, ozni_index pare
   return 0;
 }
 
-static void add_source(ozni_est_sources *used, ozni_index name) {
-  for (uint32_t k = 0; k < used->n; k++) {
-    if (used->names[k] == name) {
+static uint32_t source_count(const ozni_est_sources *used) {
+  return used->names != nullptr ? ozni_table_count(used->names) : 0;
+}
+
+static ozni_index source_at(const ozni_est_sources *used, uint32_t k) {
+  return *(const ozni_index *)ozni_table_get(used->names, k);
+}
+
+/* Drops the names added after the first kept, when the value that cited them is not used. */
+static void keep_sources(ozni_est_sources *used, uint32_t kept) {
+  if (used->names != nullptr) {
+    ozni_table_truncate(used->names, kept);
+  }
+}
+
+static void add_source(ozni_ctx *c, ozni_est_sources *used, ozni_index name) {
+  for (uint32_t k = 0; k < source_count(used); k++) {
+    if (source_at(used, k) == name) {
       return;
     }
   }
-  if (used->n < OZNI_EST_SOURCES) {
-    used->names[used->n++] = name;
+  if (used->names == nullptr) {
+    used->names = ozni_table_new(c->arena, sizeof(ozni_index));
+  }
+  if (used->names == nullptr || !ozni_table_push(used->names, &name, nullptr)) {
+    c->oom = true;
+  }
+}
+
+static void add_sources(ozni_ctx *c, ozni_est_sources *into, const ozni_est_sources *from) {
+  for (uint32_t k = 0; k < source_count(from); k++) {
+    add_source(c, into, source_at(from, k));
   }
 }
 
@@ -129,7 +153,7 @@ static void note_source(const reading *r, ozni_index file, ozni_index owner) {
   ozni_index ann = child_named(r, file, owner, OZNI_N_Annotation, "source");
   ozni_index name = ann != 0 ? node_at(r, file, ann)->first : 0;
   if (name != 0 && node_at(r, file, name)->kind == OZNI_N_Name) {
-    add_source(r->used, node_at(r, file, name)->text);
+    add_source(r->c, r->used, node_at(r, file, name)->text);
     return;
   }
   ozni_index unsourced;
@@ -137,7 +161,7 @@ static void note_source(const reading *r, ozni_index file, ozni_index owner) {
     r->c->oom = true;
     return;
   }
-  add_source(r->used, unsourced);
+  add_source(r->c, r->used, unsourced);
 }
 
 static bool field_qty(const reading *r, ozni_index file, ozni_index field, ozni_qty *out) {
@@ -189,9 +213,9 @@ static bool heating_model(const reading *r, ozni_index file, ozni_index section,
       !field_qty(r, file, child_named(r, file, m, OZNI_N_Field, EST_FIELD(ingredient_heating_soften)), &soften)) {
     return false;
   }
-  uint32_t kept = r->used->n;
+  uint32_t kept = source_count(r->used);
   if (!thickness(r, file, section, p, &thick) || memcmp(thick.d.e, at.d.e, sizeof at.d.e) != 0) {
-    r->used->n = kept;
+    keep_sources(r->used, kept);
     thick = at;
   }
   ozni_ival ratio, square, scaled;
@@ -262,14 +286,14 @@ static rise_kind rise_of(const reading *r, ozni_index heat, const ozni_est_part 
     }
     any = true;
   }
-  uint32_t kept = r->used->n;
+  uint32_t kept = source_count(r->used);
   ozni_qty rate;
   if (!any || !heat_rate(r, ITEM(riseTime), LANG(Time), LANG(Volume), heat, &rate)) {
-    r->used->n = kept;
+    keep_sources(r->used, kept);
     return RISE_NONE;
   }
   if (!ival_mul(volume, rate.v, out)) {
-    r->used->n = kept;
+    keep_sources(r->used, kept);
     return RISE_OVERFLOW;
   }
   return RISE_FOUND;
@@ -288,17 +312,17 @@ static bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_proj
   if (m == 0) {
     return false;
   }
-  uint32_t kept = used->n;
+  uint32_t kept = source_count(used);
   ozni_qty at_stage;
   if (field_qty(&r, file, child(&r, file, m, OZNI_N_Field, stage), &at_stage)) {
     *out = at_stage.v;
     return true;
   }
-  used->n = kept;
+  keep_sources(used, kept);
   if (text_is(&r, stage, LANG_OF(doneness, done)) && heating_model(&r, file, section, m, part, out)) {
     return true;
   }
-  used->n = kept;
+  keep_sources(used, kept);
   return false;
 }
 
@@ -317,9 +341,7 @@ void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
     ozni_ival with;
     if (rising && ozni_ival_add(v, rise, &with) == OZNI_OK) {
       v = with;
-      for (uint32_t k = 0; k < risen.n; k++) {
-        add_source(&out->used, risen.names[k]);
-      }
+      add_sources(c, &out->used, &risen);
     }
     if (!out->found) {
       out->range = v;
@@ -428,9 +450,7 @@ void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
         continue;
       }
       *out = (ozni_est_order){.found = true, .heated = a, .raw = b, .used = used[a]};
-      for (uint32_t k = 0; k < used[b].n; k++) {
-        add_source(&out->used, used[b].names[k]);
-      }
+      add_sources(c, &out->used, &used[b]);
       return;
     }
   }
@@ -446,18 +466,9 @@ static void put_whole(ozni_buf *b, ozni_rat r) {
 }
 
 void ozni_estimates_note(ozni_ctx *c, const ozni_est_sources *used) {
-  if (c->est.sources == nullptr) {
-    c->est.sources = ozni_table_new(c->arena, sizeof(ozni_index));
-  }
-  for (uint32_t k = 0; c->est.sources != nullptr && k < used->n; k++) {
-    bool listed = false;
-    for (ozni_index i = 0; i < ozni_table_count(c->est.sources); i++) {
-      listed = listed || *(const ozni_index *)ozni_table_get(c->est.sources, i) == used->names[k];
-    }
-    if (!listed && !ozni_table_push(c->est.sources, &used->names[k], nullptr)) {
-      c->oom = true;
-    }
-  }
+  ozni_est_sources noted = {c->est.sources};
+  add_sources(c, &noted, used);
+  c->est.sources = noted.names;
 }
 
 static ozni_str seconds_text(ozni_ctx *c, ozni_rat lo, ozni_rat hi) {

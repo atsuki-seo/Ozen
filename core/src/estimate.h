@@ -85,11 +85,10 @@ struct sema_estimates {
   ozni_table *results;
 };
 
-enum { OZNI_EST_SOURCES = 8 };
-
+/* The names of the sources a model's result read, made on the first name it adds. A copy of the struct shares the
+   table, so a result is copied only from one no longer read. */
 typedef struct ozni_est_sources {
-  uint32_t n;
-  ozni_index names[OZNI_EST_SOURCES];
+  ozni_table *names; /* ozni_index */
 } ozni_est_sources;
 
 typedef struct ozni_est_until {
