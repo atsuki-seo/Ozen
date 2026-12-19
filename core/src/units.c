@@ -406,7 +406,9 @@ static void ozni_sema_unknown(sema *s, ozni_qty *q, ozni_diag_id id, ozni_index 
   diag_node(s, id, file, at, args, nargs);
 }
 
-/* The quantity a literal writes, read through the walk W; S, when not null, reports what it refuses. */
+/* The quantity a literal writes, read through the walk W; S, when not null, reports what it refuses, and the build (a
+   walk with a stack) reports an unknown unit and parts of two dimensions in a unit's value, which no check reads
+   again. */
 static bool qty_parts(unit_walk *w, sema *s, ozni_index mod, ozni_index file, ozni_index node, ozni_qty *out) {
   const ozni_node *n = unit_node(w, file, node);
   *out = (ozni_qty){0};
@@ -438,6 +440,8 @@ static bool qty_parts(unit_walk *w, sema *s, ozni_index mod, ozni_index file, oz
     if (!unit_path(w, mod, unit, &f, &d, &bad, &deprecated)) {
       if (s != nullptr && bad.len > 0) {
         ozni_sema_unknown(s, out, OZNI_D_NAM_unknownUnit, file, n, &bad, 1);
+      } else if (s == nullptr && w->stack != nullptr && bad.len > 0) {
+        unit_diag(w, OZNI_D_NAM_unknownUnit, file, n, &bad, 1);
       } else if (s != nullptr) {
         ozni_str arg = src_text(s, file, n);
         ozni_sema_unknown(s, out, OZNI_D_TYP_undeterminedValue, file, n, &arg, 1);
@@ -460,6 +464,10 @@ static bool qty_parts(unit_walk *w, sema *s, ozni_index mod, ozni_index file, oz
       if (s != nullptr) {
         ozni_str args[2] = {S(s, ozni_sema_dim_name_text(s, out->d)), S(s, ozni_sema_dim_name_text(s, d))};
         diag_node(s, OZNI_D_TYP_dimension, file, n, args, 2);
+      } else if (w->stack != nullptr) {
+        ozni_str args[2] = {unit_text(w, ozni_units_dim_name(w->pr, out->d)),
+                            unit_text(w, ozni_units_dim_name(w->pr, d))};
+        unit_diag(w, OZNI_D_TYP_dimension, file, n, args, 2);
       }
       return false;
     } else {
