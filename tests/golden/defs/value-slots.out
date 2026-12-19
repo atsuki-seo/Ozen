@@ -444,6 +444,7 @@
 {"code":"PKG015","name":"dependencyErrors"},
 {"code":"TYP043","name":"foodArithmetic"},
 {"code":"TYP044","name":"kindCycle"},
-{"code":"SAF009","name":"dinersUnread"}
+{"code":"SAF009","name":"dinersUnread"},
+{"code":"TYP045","name":"wholeCount"}
 ]}}
 exit 0
