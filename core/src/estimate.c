@@ -31,10 +31,11 @@ static bool before(ozni_str a, ozni_str b) {
   return r < 0 || (r == 0 && a.len < b.len);
 }
 
-static size_t sorted_sources(const ozni_ctx *c, ozni_str **out) {
+static size_t sorted_sources(const ozni_ctx *c, ozni_buf *b, ozni_str **out) {
   size_t n = c->est.sources != nullptr ? ozni_table_count(c->est.sources) : 0;
   ozni_str *v = ozni_arena_alloc(c->arena, (n + 1) * sizeof *v);
   if (v == nullptr) {
+    b->failed = true;
     return 0;
   }
   for (size_t i = 0; i < n; i++) {
@@ -58,7 +59,7 @@ void ozni_estimates_line(const ozni_ctx *c, ozni_buf *b) {
     return;
   }
   ozni_str v = version(c), *names = nullptr;
-  size_t n = sorted_sources(c, &names);
+  size_t n = sorted_sources(c, b, &names);
   ozni_buf_puts(b, "estimates version=");
   ozni_buf_put(b, v.p, v.len);
   ozni_buf_puts(b, " sources=");
@@ -71,7 +72,7 @@ void ozni_estimates_line(const ozni_ctx *c, ozni_buf *b) {
 
 void ozni_estimates_json(const ozni_ctx *c, ozni_buf *b) {
   ozni_str v = version(c), *names = nullptr;
-  size_t n = sorted_sources(c, &names);
+  size_t n = sorted_sources(c, b, &names);
   ozni_buf_puts(b, c->est.on ? "{\"on\":true,\"version\":" : "{\"on\":false,\"version\":");
   ozni_buf_json(b, v.p, v.len);
   ozni_buf_puts(b, ",\"sources\":[");
