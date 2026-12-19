@@ -14,7 +14,7 @@ description: Notes for AI agents working on Ozen
   - The introduction page under `site/` is written in Japanese for its readers; its CSS and script comments stay in English.
   - The MEXT attribution wording is written in Japanese as MEXT requires.
   - Values in `phrases/ja.ftl` are Japanese; values in `phrases/en.ftl` are English.
-  - The queries and the consulted titles of `spec/sources/search-log.yaml` and the quotes of sources (`stdlib/sources.ozen`) are kept as written; a search's `reason` is English.
+  - The queries and the consulted titles of `spec/sources/search-log.yaml` and the quotes of sources (`stdlib/sources.ozen`, `estimates/sources.ozen`) are kept as written; a search's `reason` is English.
   - A list of candidates that was written before this rule and is not carried out yet stays Japanese: `plans/ozen-authoring-support.md`. New text added to it is written in English.
 - The language of chat and of work that is not committed (notes, drafts, plan reviews in progress) follows each person's own settings.
 
