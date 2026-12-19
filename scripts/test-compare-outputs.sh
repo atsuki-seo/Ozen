@@ -248,6 +248,36 @@ compare "$work/infostar.out" --changed "$work/infostar" "$work/infobase" "$work/
 ok info-only-star last_is "$work/infostar.out" ' 0 differ, 4 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 compare "$work/infostale.out" --changed "$work/infoonly" "$work/infobase" "$work/infobase" g s
 ok info-only-stale last_is "$work/infostale.out" ' 0 differ, 0 allowed, 4 stale, [0-9]+\.[0-9]% allowed$'
+# info-only lines of codes of the analysis layer (core/src/diag_layers.def): the line of the estimates printed beside
+# the added infos is added too, and is not a change of its own
+fake estbase 'case "$*" in
+  "check --kitchen home a.ozen") printf "info SCH009 criticalPath a.ozen:1:1-1:2 args=[]: critical path\nresult ok errors=0 warnings=0 infos=1\n" ;;
+  *) echo "args: $*" ;; esac'
+fake estnew 'case "$*" in
+  "check --kitchen home a.ozen") printf "info SCH009 criticalPath a.ozen:1:1-1:2 args=[]: critical path\ninfo EST016 heatingNotJudged a.ozen:1:1-1:2 args=[\"simmer\", \"Dashi\", \"done\"]: heating not judged\nestimates version=0.5.0 sources=\nresult ok errors=0 warnings=0 infos=2\n" ;;
+  *) echo "args: $*" ;; esac'
+fake estshown 'case "$*" in
+  "check --kitchen home a.ozen") printf "info SCH009 criticalPath a.ozen:1:1-1:2 args=[]: critical path\nestimates version=0.5.0 sources=provisional\nresult ok errors=0 warnings=0 infos=1\n" ;;
+  *) echo "args: $*" ;; esac'
+fake estalone 'case "$*" in
+  "check --kitchen home a.ozen") printf "info SCH009 criticalPath a.ozen:1:1-1:2 args=[]: critical path\nestimates version=0.5.0 sources=\nresult ok errors=0 warnings=0 infos=1\n" ;;
+  *) echo "args: $*" ;; esac'
+fake estother 'case "$*" in
+  "check --kitchen home a.ozen") printf "info SCH009 criticalPath a.ozen:1:1-1:2 args=[]: critical path\ninfo SCH009 criticalPath a.ozen:2:1-2:2 args=[]: critical path\nestimates version=0.5.0 sources=\nresult ok errors=0 warnings=0 infos=2\n" ;;
+  *) echo "args: $*" ;; esac'
+printf 'g/a.ozen --kitchen home | check | info-only EST016: a step not judged\n' > "$work/infoest"
+compare "$work/infoest.out" --changed "$work/infoest" "$work/estbase" "$work/estnew" g s
+ok info-only-estimates-line last_is "$work/infoest.out" ' 0 differ, 1 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
+compare "$work/infoestchanged.out" --changed "$work/infoest" "$work/estshown" "$work/estnew" g s
+ok info-only-estimates-line-changed has_line "$work/infoestchanged.out" "differ: g/a.ozen --kitchen home | check"
+compare "$work/infoestalone.out" --changed "$work/infoest" "$work/estbase" "$work/estalone" g s
+ok info-only-estimates-line-alone has_line "$work/infoestalone.out" "differ: g/a.ozen --kitchen home | check"
+printf 'g/a.ozen --kitchen home | check | info-only EST016,SCH009: a step not judged and the schedule\n' > "$work/infoestsch"
+compare "$work/infoestother.out" --changed "$work/infoestsch" "$work/estbase" "$work/estother" g s
+ok info-only-estimates-line-other-layer has_line "$work/infoestother.out" "differ: g/a.ozen --kitchen home | check"
+printf 'OZNI_DIAG_LAYER(EST, CHECK)\n' > "$work/layers-check.def"
+compare "$work/infoestlayers.out" --layers "$work/layers-check.def" --changed "$work/infoest" "$work/estbase" "$work/estnew" g s
+ok info-only-estimates-line-layers has_line "$work/infoestlayers.out" "differ: g/a.ozen --kitchen home | check"
 
 # a line with the path * covers every path of its context; * | * every pair
 printf 'g/a.ozen --kitchen home | * | the kitchen run changes\n' > "$work/ctxall"
