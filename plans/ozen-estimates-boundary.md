@@ -1093,6 +1093,31 @@ of the data no estimate read was the estimates `0.5.0`, which `0.9.0` carries).
   accepted value; two goldens' steps are (`state/effect-time.ozen:4`, pork fried `10 s`, Purdue;
   `renderers/test/inputs/record.ozen:22`, beef fried `120 s`, Mississippi State), both written as short steps; the
   guides that would have warned samples were refused (above).
+- **Found by P2-4.**
+  - **P2-4 (2026-12-20)**: `ozni_est_sources` (`core/src/estimate.h`) holds one member, `names`, an `ozni_table` of
+    `ozni_index` that `add_source` (`core/src/estimate.c`) makes on the first name it adds; `OZNI_EST_SOURCES` is gone.
+    `add_source` takes the `ozni_ctx` (its arena, and `oom` when the table cannot be made or grow). The models'
+    roll-backs (`heating_model`, `rise_of`, `ozni_estimate_leaf_time`), which set `n` back, truncate the table
+    (`keep_sources`); the two loops that copied names (`ozni_estimate_until`'s rise, `ozni_estimate_order`'s raw leaf)
+    are `add_sources`; `ozni_estimates_note` adds a result's names to `c->est.sources` with `add_sources`, so its own
+    loop of the same check is gone, and the context's table is made on the first name noted.
+  - **A copy of the struct shares the table**: `ozni_estimate_written` copies a leaf's `used` into its result and
+    `ozni_estimate_order` copies `used[a]` and then adds `used[b]` into it; neither reads the copied one after, so no
+    copy is taken. `core/src/estimate_stage.c` reads the results only through `ozni_estimates_note` and
+    `ozni_estimate_used` and does not change (§4.10's "if a model's result copies the sources" does not apply).
+  - **The golden's ingredients have no trait**: the probe of plan E's P5-1 declared `Egg1` to `Egg10` as `Hazard`, and
+    `until: doneness >= par` then reports ten `SAF001 undercooked` (exit 1). `tests/golden/estimates/sources-many`
+    declares them with no trait, so the step of S72 stays as written and the output holds only `SCH009`, `ASM010` and
+    the line of the estimates. At the parent the golden differs only in the line `sources=` and the JSON's
+    `estimates.sources` (`s1` to `s8`).
+  - **No expected output but the new golden names more than three sources** (the lines `sources=` and
+    `"sources":[…]` of `tests/golden`, `samples` and `renderers/test`), as §3 had it at the range start.
+  - **The definitions' paths need lines of the context**: the golden's runs on `check.emit-definitions`,
+    `check.emit-all`, `check.mask-bindings`, `check.mask-bindings-types`, `check.mask-golden-json` and `render` print
+    the sources beside the registry's `EST016`, so each has a `CONTEXT | PATH` line of §9 beside the `CONTEXT | *` one,
+    as P2-1's new goldens have.
+  - The break of S72's row ("keep a fixed array of eight names", run as `add_source` returning at eight names):
+    `estimates/sources-many` fails (`sources=s1,s2,s3,s4,s5,s6,s7,s8`); undone, it passes.
 
 ### 3.1 To confirm at the start of a phase
 
@@ -2027,6 +2052,13 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
 - Changed output: renderers/test/inputs/record.ozen | check.mask-bindings-types | beef fried 120 s is EST013 shortHeating against the beef's fry time 180..300 s, which cites Mississippi State University Extension's guide (D12, S41)
 - Changed output: renderers/test/inputs/record.ozen | check.mask-golden-json | beef fried 120 s is EST013 shortHeating against the beef's fry time 180..300 s, which cites Mississippi State University Extension's guide (D12, S41)
 - Changed output: <global> | debug.embedded-estimates | the package prints the meats' sections and the guides they cite (D12, S41)
+- Changed output: tests/golden/estimates/sources-many.ozen | * | new golden: ten eggs simmered until par, each egg's data citing a source of its own, print the ten sources in the line of the estimates and in the JSON's estimates.sources, where the range start keeps eight (D5, S72)
+- Changed output: tests/golden/estimates/sources-many.ozen | check.emit-definitions | new golden: ten eggs simmered until par, each egg's data citing a source of its own, print the ten sources in the line of the estimates and in the JSON's estimates.sources, where the range start keeps eight (D5, S72); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/sources-many.ozen | check.emit-all | new golden: ten eggs simmered until par, each egg's data citing a source of its own, print the ten sources in the line of the estimates and in the JSON's estimates.sources, where the range start keeps eight (D5, S72); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/sources-many.ozen | check.mask-bindings | new golden: ten eggs simmered until par, each egg's data citing a source of its own, print the ten sources in the line of the estimates and in the JSON's estimates.sources, where the range start keeps eight (D5, S72); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/sources-many.ozen | check.mask-bindings-types | new golden: ten eggs simmered until par, each egg's data citing a source of its own, print the ten sources in the line of the estimates and in the JSON's estimates.sources, where the range start keeps eight (D5, S72); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/sources-many.ozen | check.mask-golden-json | new golden: ten eggs simmered until par, each egg's data citing a source of its own, print the ten sources in the line of the estimates and in the JSON's estimates.sources, where the range start keeps eight (D5, S72); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/sources-many.ozen | render | new golden: ten eggs simmered until par, each egg's data citing a source of its own, print the ten sources in the line of the estimates and in the JSON's estimates.sources, where the range start keeps eight (D5, S72); the definitions also list EST016 heatingNotJudged
 
 ---
 
