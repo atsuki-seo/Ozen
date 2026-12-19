@@ -22,3 +22,4 @@ dd58dc78f4bb684de5847763189a08e194bf5cc9 cannot fail first because the audit pin
 9d9cdc8bcbb9c978ec11a4fcb5ab7c5b63517dd1 cannot fail first because it pins the limit typeDepth for a vesselOrder cycle, where the range start crashed
 fda79a8375ade84963164b67e138088ae3cdd5e0 cannot fail first because it pins the range start's estimated time of a variant and the chains of waiting steps, which the step records must keep
 d7e7720a14e154ff29d1a5194615f757d8bf5d29 cannot fail first because it pins the steps the info of a step not judged must leave without EST016
+c8c4cff94207c85f2a8bcd1a21e333cf482bb70a cannot fail first because the goldens pin paths that already behave so: a recipe made by a menu, a project's action named like a std action, Oil reserved by the base table
