@@ -3414,7 +3414,10 @@ ends is.
 
 A missing or extra argument is `arity` (NAM012), a named argument `unknownArgument` (NAM013), an
 argument of another sort `type` (TYP015, as in `len(5 min)`), and `min` or `max` of two
-dimensions `dimension` (TYP001).
+dimensions `dimension` (TYP001). A built-in in `takes` is checked as a call is, where the
+action is written: `takes ceil(wait, wait)` is `arity` at the second `wait`, and `takes
+len(wait)` is `type` at `wait`. Such a fault leaves the duration unknown, so no `dimension` of
+the `takes` follows it.
 
 <!-- file: gohan.ozen -->
 ```ozen

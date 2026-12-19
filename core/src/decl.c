@@ -7,13 +7,12 @@ typedef struct takes_type {
   takes_kind kind;
   ozni_dimvec d;
   ozni_str other;
+  sort_kind sort;
 } takes_type;
 
 static takes_type takes_type_of(sema *s, ozni_index file, ozni_index e, ozni_index afile, ozni_index anode);
 
-static takes_type takes_same(sema *s, ozni_index file, ozni_index a0, ozni_index a1, ozni_index afile,
-                             ozni_index anode) {
-  takes_type l = takes_type_of(s, file, a0, afile, anode), r = takes_type_of(s, file, a1, afile, anode);
+static takes_type takes_both(sema *s, ozni_index file, takes_type l, takes_type r, ozni_index a1) {
   if (l.kind != TT_DIM || r.kind != TT_DIM) {
     return l.kind != TT_DIM ? l : r;
   }
@@ -25,11 +24,60 @@ static takes_type takes_same(sema *s, ozni_index file, ozni_index a0, ozni_index
   return l;
 }
 
+typedef struct takes_args {
+  ozni_index file, afile, anode;
+  const ozni_builtin *b;
+  takes_type t[2];
+} takes_args;
+
+static bool takes_arg_fits(sema *s, void *ctx, uint32_t k, ozni_index arg) {
+  takes_args *ta = ctx;
+  takes_type t = ta->t[k] = takes_type_of(s, ta->file, arg, ta->afile, ta->anode);
+  sort_kind got = t.kind == TT_DIM ? SORT_QTY : t.kind == TT_OTHER ? t.sort : SORT_NONE, want = ta->b->sorts[k];
+  if (got == SORT_NONE || got == want) {
+    return true;
+  }
+  vkind found = got == SORT_QTY ? V_QTY : got == SORT_FOOD ? V_FOOD : V_LIST;
+  ozni_sema_sort_error(s, (sort){.kind = want}, ta->file, arg, ozni_sema_kind_word(found));
+  return false;
+}
+
+static takes_type takes_call(sema *s, ozni_index file, ozni_index e, const ozni_builtin *b, ozni_index afile,
+                             ozni_index anode, takes_type out) {
+  takes_args ta = {file, afile, anode, b, {{.kind = TT_SILENT}, {.kind = TT_SILENT}}};
+  builtin_use use = {nullptr, takes_arg_fits, &ta};
+  builtin_args a = ozni_builtin_args(s, file, nd(s, file, e), b, true, &use);
+  int volume = dim_named(s, LANG(Volume));
+  if (!a.fits) {
+    out.kind = TT_SILENT;
+    return out;
+  }
+  switch (b->result) {
+  case RESULT_SAME:
+    return ta.t[0];
+  case RESULT_BOTH:
+    return takes_both(s, file, ta.t[0], ta.t[1], a.at[1]);
+  case RESULT_DIMENSIONLESS:
+    out.kind = TT_DIM;
+    break;
+  case RESULT_VOLUME:
+    if (volume >= 0) {
+      out.kind = TT_DIM;
+      out.d.e[volume] = 1;
+    }
+    break;
+  case RESULT_FOOD:
+    break;
+  }
+  return out;
+}
+
 static takes_type takes_type_of(sema *s, ozni_index file, ozni_index e, ozni_index afile, ozni_index anode) {
   const ozni_node *n = nd(s, file, e);
-  takes_type out = {TT_OTHER, {{0}}, src_text(s, file, n)};
+  takes_type out = {TT_OTHER, {{0}}, src_text(s, file, n), SORT_NONE};
   ozni_index a0 = n->first, a1 = a0 != 0 ? nd(s, file, a0)->next : 0;
   ozni_str op = S(s, n->text);
+  const ozni_builtin *b = nullptr;
   if (n->kind == OZNI_N_Quantity) {
     ozni_qty q;
     out.kind = ozni_sema_qty_of(s, ozni_sema_mod_at_node(s, file, e), file, e, &q, true) ? TT_DIM : TT_SILENT;
@@ -49,13 +97,17 @@ static takes_type takes_type_of(sema *s, ozni_index file, ozni_index e, ozni_ind
         out.d.e[dim] = 1;
       } else if (ptype != 0) {
         out.other = src_text(s, afile, nd(s, afile, ptype));
+        out.sort = nd(s, afile, ptype)->kind == OZNI_N_ListType                         ? SORT_LIST
+                   : ozni_sema_type_sort(s, afile, ptype, true).kind == SORT_FOOD ? SORT_FOOD
+                                                                                    : SORT_NONE;
       }
       break;
     }
   } else if (n->kind == OZNI_N_Unary && str_is(op, "-") && a0 != 0) {
     return takes_type_of(s, file, a0, afile, anode);
   } else if (a1 != 0 && (n->kind == OZNI_N_Range || (n->kind == OZNI_N_Binary && (str_is(op, "+") || str_is(op, "-"))))) {
-    return takes_same(s, file, a0, a1, afile, anode);
+    takes_type l = takes_type_of(s, file, a0, afile, anode), r = takes_type_of(s, file, a1, afile, anode);
+    return takes_both(s, file, l, r, a1);
   } else if (a1 != 0 && n->kind == OZNI_N_Binary && (str_is(op, "*") || str_is(op, "/"))) {
     takes_type l = takes_type_of(s, file, a0, afile, anode), r = takes_type_of(s, file, a1, afile, anode);
     if (l.kind != TT_DIM || r.kind != TT_DIM) {
@@ -63,22 +115,9 @@ static takes_type takes_type_of(sema *s, ozni_index file, ozni_index e, ozni_ind
     }
     out.kind = TT_DIM;
     out.d = dims_combine(l.d, r.d, str_is(op, "*") ? 1 : -1);
-  } else if (n->kind == OZNI_N_Call && a1 != 0 && nd(s, file, a0)->kind == OZNI_N_Name) {
-    ozni_str fn = S(s, nd(s, file, a0)->text);
-    ozni_index a2 = nd(s, file, a1)->next;
-    if ((str_is(fn, "min") || str_is(fn, "max")) && a2 != 0) {
-      return takes_same(s, file, a1, a2, afile, anode);
-    }
-    if (str_is(fn, "ceil") || str_is(fn, "floor")) {
-      return takes_type_of(s, file, a1, afile, anode);
-    }
-    int made = str_is(fn, "volume") ? dim_named(s, LANG(Volume)) : -1;
-    if (str_is(fn, "len")) {
-      out.kind = TT_DIM;
-    } else if (made >= 0) {
-      out.kind = TT_DIM;
-      out.d.e[made] = 1;
-    }
+  } else if (n->kind == OZNI_N_Call && a0 != 0 && nd(s, file, a0)->kind == OZNI_N_Name &&
+             (b = ozni_builtin_find(S(s, nd(s, file, a0)->text))) != nullptr) {
+    return takes_call(s, file, e, b, afile, anode, out);
   }
   return out;
 }

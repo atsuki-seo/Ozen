@@ -403,83 +403,113 @@ static value eval_member(sema *s, const ozni_node *n) {
   return unknown();
 }
 
-typedef struct builtin {
-  const char *name;
-  uint32_t count;
-  sort_kind sorts[3];
-} builtin;
-
-static const builtin *builtin_named(ozni_str name) {
-  static const builtin all[] = {
-#define OZNI_BUILTIN(n, count, first, second) {#n, count, {SORT_##first, SORT_##second}},
+static const ozni_builtin builtins[] = {
+#define OZNI_BUILTIN(n, count, first, second, result)                                                                \
+  {OZNI_BI_##n, #n, count, {SORT_##first, SORT_##second}, RESULT_##result},
 #include "builtins.def"
 #undef OZNI_BUILTIN
-  };
-  for (size_t k = 0; k < sizeof all / sizeof all[0]; k++) {
-    if (str_is(name, all[k].name)) {
-      return &all[k];
+};
+
+const ozni_builtin *ozni_builtin_find(ozni_str name) {
+  for (size_t k = 0; k < sizeof builtins / sizeof builtins[0]; k++) {
+    if (str_is(name, builtins[k].name)) {
+      return &builtins[k];
     }
   }
   return nullptr;
 }
 
-static value eval_builtin(sema *s, const ozni_node *call, const builtin *b, vessel_hint *vh, need_note *needs) {
+builtin_args ozni_builtin_args(sema *s, ozni_index file, const ozni_node *call, const ozni_builtin *b, bool report,
+                               const builtin_use *use) {
   ozni_str name = ozni_sema_word(b->name);
-  ozni_index at[3] = {0, 0, 0};
-  value v[3] = {unknown(), unknown(), unknown()};
-  uint32_t given = 0, written = 0;
-  bool fits = true, takes = str_is(name, "split");
-  for (ozni_index arg = nd(s, s->eval.file, call->first)->next; arg != 0; arg = nd(s, s->eval.file, arg)->next) {
-    const ozni_node *an = nd(s, s->eval.file, arg);
+  builtin_args out = {{0, 0}, 0, true};
+  uint32_t written = 0;
+  for (ozni_index arg = nd(s, file, call->first)->next; arg != 0; arg = nd(s, file, arg)->next) {
+    const ozni_node *an = nd(s, file, arg);
     if (an->kind == OZNI_N_Annotation) {
       continue;
     }
     written++;
-    if (an->kind != OZNI_N_NamedArg && given < b->count) {
-      at[given] = arg;
-      if (b->sorts[given] != SORT_NONE) {
-        v[given] = ozni_sema_eval(s, arg, vh, needs);
+    if (an->kind != OZNI_N_NamedArg && out.given < b->count) {
+      out.at[out.given] = arg;
+      if (use->take != nullptr) {
+        use->take(s, use->ctx, out.given, arg);
       }
-      given++;
+      out.given++;
       continue;
     }
     ozni_index inner = an->kind == OZNI_N_NamedArg ? an->first : arg;
-    value extra = inner != 0 ? ozni_sema_eval(s, inner, vh, needs) : unknown();
-    if (s->eval.in_decl) {
+    if (inner != 0 && use->take != nullptr) {
+      use->take(s, use->ctx, OZNI_BUILTIN_EXTRA, inner);
+    }
+    if (!report) {
       continue;
     }
     if (an->kind == OZNI_N_NamedArg) {
       ozni_str args[2] = {name, S(s, an->text)};
-      diag_node(s, OZNI_D_NAM_unknownArgument, s->eval.file, an, args, 2);
+      diag_node(s, OZNI_D_NAM_unknownArgument, file, an, args, 2);
     } else {
-      diag_node(s, OZNI_D_NAM_arity, s->eval.file, an, &name, 1);
+      diag_node(s, OZNI_D_NAM_arity, file, an, &name, 1);
     }
-    ozni_sema_refuse(s, &extra);
-    fits = false;
+    out.fits = false;
   }
-  for (uint32_t k = 0; k < given && !s->eval.in_decl; k++) {
-    fits = ozni_sema_one_fits(s, b->sorts[k], at[k], &v[k]) && fits;
+  for (uint32_t k = 0; k < out.given && report; k++) {
+    out.fits = use->fits(s, use->ctx, k, out.at[k]) && out.fits;
   }
   if (written < b->count) {
-    if (fits && !s->eval.in_decl) {
-      diag_node(s, OZNI_D_NAM_arity, s->eval.file, call, &name, 1);
+    if (out.fits && report) {
+      diag_node(s, OZNI_D_NAM_arity, file, call, &name, 1);
     }
-    fits = false;
+    out.fits = false;
   }
-  bool two = str_is(name, "min") || str_is(name, "max");
+  return out;
+}
+
+typedef struct builtin_eval {
+  const ozni_builtin *b;
+  vessel_hint *vh;
+  need_note *needs;
+  value v[2];
+} builtin_eval;
+
+static void eval_builtin_arg(sema *s, void *ctx, uint32_t k, ozni_index arg) {
+  builtin_eval *e = ctx;
+  if (k != OZNI_BUILTIN_EXTRA) {
+    if (e->b->sorts[k] != SORT_NONE) {
+      e->v[k] = ozni_sema_eval(s, arg, e->vh, e->needs);
+    }
+    return;
+  }
+  value extra = ozni_sema_eval(s, arg, e->vh, e->needs);
+  if (!s->eval.in_decl) {
+    ozni_sema_refuse(s, &extra);
+  }
+}
+
+static bool eval_builtin_fits(sema *s, void *ctx, uint32_t k, ozni_index arg) {
+  builtin_eval *e = ctx;
+  return ozni_sema_one_fits(s, e->b->sorts[k], arg, &e->v[k]);
+}
+
+static value eval_builtin(sema *s, const ozni_node *call, const ozni_builtin *b, vessel_hint *vh, need_note *needs) {
+  builtin_eval e = {b, vh, needs, {unknown(), unknown()}};
+  builtin_use use = {eval_builtin_arg, eval_builtin_fits, &e};
+  builtin_args a = ozni_builtin_args(s, s->eval.file, call, b, !s->eval.in_decl, &use);
+  bool fits = a.fits, two = b->result == RESULT_BOTH;
+  value *v = e.v;
   if (fits && two && !s->eval.in_decl && v[0].kind == V_QTY && v[1].kind == V_QTY && v[0].q.known && v[1].q.known &&
       !dims_equal(v[0].q.d, v[1].q.d)) {
     ozni_str args[2] = {S(s, ozni_sema_dim_name_text(s, v[1].q.d)), S(s, ozni_sema_dim_name_text(s, v[0].q.d))};
-    diag_node(s, OZNI_D_TYP_dimension, s->eval.file, nd(s, s->eval.file, at[1]), args, 2);
+    diag_node(s, OZNI_D_TYP_dimension, s->eval.file, nd(s, s->eval.file, a.at[1]), args, 2);
     fits = false;
   }
   if (s->eval.dry != 0) {
     return unknown();
   }
   if (!fits) {
-    for (uint32_t k = 0; k < given && !s->eval.in_decl; k++) {
-      if (takes && b->sorts[k] == SORT_FOOD && v[k].kind == V_FOOD) {
-        ozni_sema_consume(s, &v[k], s->eval.file, at[k]);
+    for (uint32_t k = 0; k < a.given && !s->eval.in_decl; k++) {
+      if (b->id == OZNI_BI_split && b->sorts[k] == SORT_FOOD && v[k].kind == V_FOOD) {
+        ozni_sema_consume(s, &v[k], s->eval.file, a.at[k]);
       } else {
         ozni_sema_mention(&v[k]);
       }
@@ -487,10 +517,10 @@ static value eval_builtin(sema *s, const ozni_node *call, const builtin *b, vess
     return unknown();
   }
   value l = v[0], r = v[1];
-  if (takes) {
-    return eval_split(s, call, at[0], l, r);
-  }
-  if (str_is(name, "volume")) {
+  switch (b->id) {
+  case OZNI_BI_split:
+    return eval_split(s, call, a.at[0], l, r);
+  case OZNI_BI_volume: {
     value out = {.kind = V_QTY};
     const food *missing = nullptr;
     if (l.kind != V_FOOD) {
@@ -504,26 +534,28 @@ static value eval_builtin(sema *s, const ozni_node *call, const builtin *b, vess
     }
     return out;
   }
-  if (str_is(name, "ceil") || str_is(name, "floor")) {
+  case OZNI_BI_ceil:
+  case OZNI_BI_floor: {
     if (l.kind != V_QTY || !l.q.known) {
       return unknown();
     }
-    bool up = str_is(name, "ceil");
+    bool up = b->id == OZNI_BI_ceil;
     l.q.v.lo = up ? ozni_rat_ceil(l.q.v.lo) : ozni_rat_floor(l.q.v.lo);
     l.q.v.hi = up ? ozni_rat_ceil(l.q.v.hi) : ozni_rat_floor(l.q.v.hi);
     return l;
   }
-  if (two) {
+  case OZNI_BI_min:
+  case OZNI_BI_max: {
     if (l.kind != V_QTY || r.kind != V_QTY || !l.q.known || !r.q.known || !dims_equal(l.q.d, r.q.d)) {
       return unknown();
     }
-    bool mn = str_is(name, "min");
+    bool mn = b->id == OZNI_BI_min;
     value out = l;
     out.q.v.lo = (ozni_rat_cmp(l.q.v.lo, r.q.v.lo) < 0) == mn ? l.q.v.lo : r.q.v.lo;
     out.q.v.hi = (ozni_rat_cmp(l.q.v.hi, r.q.v.hi) < 0) == mn ? l.q.v.hi : r.q.v.hi;
     return out;
   }
-  if (str_is(name, "len")) {
+  case OZNI_BI_len: {
     if (l.kind != V_LIST || l.items == nullptr) {
       return unknown();
     }
@@ -531,6 +563,7 @@ static value eval_builtin(sema *s, const ozni_node *call, const builtin *b, vess
     out.q.v.lo = out.q.v.hi = ozni_rat_int(ozni_table_count(l.items));
     out.q.known = true;
     return out;
+  }
   }
   return unknown();
 }
@@ -706,7 +739,7 @@ static value eval_inner(sema *s, ozni_index node, vessel_hint *vh, need_note *ne
     if (cname != 0 && ozni_sema_find_def(s, cname, &afile, &anode) && nd(s, afile, anode)->kind == OZNI_N_Action) {
       return ozni_sema_call_action(s, s->eval.file, node, afile, anode, vh, needs);
     }
-    const builtin *b = callee->kind == OZNI_N_Name ? builtin_named(S(s, callee->text)) : nullptr;
+    const ozni_builtin *b = callee->kind == OZNI_N_Name ? ozni_builtin_find(S(s, callee->text)) : nullptr;
     if (b != nullptr) {
       return eval_builtin(s, n, b, vh, needs);
     }

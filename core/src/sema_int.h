@@ -809,6 +809,45 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
                             vessel_hint *vh, need_note *needs);
 
 /* eval.c */
+typedef enum ozni_builtin_id : uint8_t {
+#define OZNI_BUILTIN(n, count, first, second, result) OZNI_BI_##n,
+#include "builtins.def"
+#undef OZNI_BUILTIN
+} ozni_builtin_id;
+
+typedef enum builtin_result : uint8_t {
+  RESULT_SAME,
+  RESULT_BOTH,
+  RESULT_DIMENSIONLESS,
+  RESULT_VOLUME,
+  RESULT_FOOD
+} builtin_result;
+
+typedef struct ozni_builtin {
+  ozni_builtin_id id;
+  const char *name;
+  uint32_t count;
+  sort_kind sorts[2];
+  builtin_result result;
+} ozni_builtin;
+
+#define OZNI_BUILTIN_EXTRA UINT32_MAX
+
+typedef struct builtin_use {
+  void (*take)(sema *s, void *ctx, uint32_t k, ozni_index arg);
+  bool (*fits)(sema *s, void *ctx, uint32_t k, ozni_index arg);
+  void *ctx;
+} builtin_use;
+
+typedef struct builtin_args {
+  ozni_index at[2];
+  uint32_t given;
+  bool fits;
+} builtin_args;
+
+const ozni_builtin *ozni_builtin_find(ozni_str name);
+builtin_args ozni_builtin_args(sema *s, ozni_index file, const ozni_node *call, const ozni_builtin *b, bool report,
+                               const builtin_use *use);
 ozni_index ozni_sema_sub_ref(sema *s, ozni_index ref, int k);
 value ozni_sema_make_tuple(sema *s, ozni_index ref, food *const *outs, uint32_t n);
 value ozni_sema_eval(sema *s, ozni_index node, vessel_hint *vh, need_note *needs);

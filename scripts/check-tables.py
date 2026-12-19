@@ -246,6 +246,32 @@ def main():
         if n > 1:
             differ("field ids", f"{ident} is the identifier of {n} rows")
 
+    builtins = re.findall(r"^OZNI_BUILTIN\((\w+),", read(root, "core/src/builtins.def"), re.M)
+    counts["builtins"] = len(builtins)
+    for name in builtins:
+        golden = f"tests/golden/builtins/{name}-arity"
+        src, out = read(root, golden + ".ozen"), read(root, golden + ".out")
+        if not src or not out:
+            differ("builtins", f"{name} has no golden {golden}.ozen with its .out")
+            continue
+        takes = {k for k, line in enumerate(src.split("\n"), 1) if re.match(r"\s*takes\b", line)}
+        lines = [int(n) for n in re.findall(rf'^error NAM012 arity {name}-arity\.ozen:(\d+):\S* args=\["{name}"\]',
+                                            out, re.M)]
+        if not any(n in takes for n in lines):
+            differ("builtins", f"{golden}.out has no NAM012 arity of {name} in a takes")
+        if not any(n not in takes for n in lines):
+            differ("builtins", f"{golden}.out has no NAM012 arity of {name} outside a takes")
+    if builtins:
+        compare = re.compile(r'\bstr_(?:is|eq)\(\s*([^,()]*(?:\([^()]*\))?[^,()]*?)\s*,\s*"(' + "|".join(builtins)
+                             + r')"\s*\)')
+        for path in sorted(glob.glob(os.path.join(root, "core/src/*.c"))):
+            rel = os.path.relpath(path, root)
+            for k, line in enumerate(read(root, rel).split("\n"), 1):
+                for m in compare.finditer(line):
+                    if m.group(1) not in ("name", "fn") and "callee" not in m.group(1):
+                        continue
+                    differ("builtins", f"{rel}:{k} compares {m.group(1)} with the built-in {m.group(2)} as text")
+
     for table, n in counts.items():
         if n == 0:
             differ(table, "0 rows read")

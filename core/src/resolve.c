@@ -977,7 +977,7 @@ typedef struct found {
 
 static bool is_builtin(ozni_str s) {
   static const char *const names[] = {
-#define OZNI_BUILTIN(n, count, first, second) #n,
+#define OZNI_BUILTIN(n, count, first, second, result) #n,
 #include "builtins.def"
 #undef OZNI_BUILTIN
       "kitchen"};
