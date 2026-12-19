@@ -23,6 +23,15 @@ REQUESTS = {
     "steps_json": re.compile(r"\bsteps_json\b"),
     "record_json": re.compile(r"\brecord_json\b"),
 }
+# What the check keeps for the estimates is the same whatever their setting, and a record is never changed after it
+# is pushed (plan F, D6): a function of the check reads est.on only to set it from the options (rule setting), and
+# takes no step record for writing (rule record).
+ONCE = {
+    "setting": ("est.on", re.compile(r"\best\s*\.\s*on\b"), re.compile(r"\best\s*\.\s*on\b(?!\s*=(?!=))"),
+                "reads whether the estimates are on (est.on), where the check makes the same records either way"),
+    "record": ("step_records", re.compile(r"\bstep_records\b"), re.compile(r"\bozni_table_at\s*\([^,;]*\bstep_records\b"),
+               "takes a step record for writing (ozni_table_at), where a record is never changed after it is pushed"),
+}
 DIAG = re.compile(r"\bOZNI_D_([A-Z]{3})_(\w+)")
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"', re.M)
 DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+\w+(?:\([^)]*\))?((?:[^\n]*\\\n)*[^\n]*)", re.M)
@@ -228,6 +237,7 @@ def main():
     if not sema_struct:
         bad(f"parts: {SEMA}: no struct sema")
     seen_requests = set()
+    seen_once = set()
 
     def hit(rule, p, name, what):
         if (rule, p, name) not in [f[:3] for f in findings]:
@@ -297,11 +307,17 @@ def main():
                 for name, there in part_layer.items():
                     if there != layer[p] and writes(plain, re.escape(name)):
                         hit("write", p, name, f"writes through the part {name} of the {there} layer")
+        for rule, (_, used, _, _) in ONCE.items():
+            if used.search(plain):
+                seen_once.add(rule)
         if layer[p] == "check":
             for s, e, fn in functions(plain):
                 for name, pattern in REQUESTS.items():
                     if pattern.search(plain, s, e):
                         hit("ask", p, fn, f"{fn} reads the output request {name}")
+                for rule, (_, _, pattern, what) in ONCE.items():
+                    if pattern.search(plain, s, e):
+                        hit(rule, p, fn, f"{fn} {what}")
 
     deciders = []
     for n, line in data_lines(a.deciders) if os.path.exists(a.deciders) else ():
@@ -325,6 +341,9 @@ def main():
         for name in REQUESTS:
             if name not in seen_requests:
                 bad(f"ask: {name} is found nowhere in the sources; the list of output requests is out of date")
+        for rule, (word, _, _, _) in ONCE.items():
+            if rule not in seen_once:
+                bad(f"{rule}: {word} is found nowhere in the sources; the rule is out of date")
     for rule, p, name, what in findings:
         print(f"{rule}\t{p}\t{name}\t{what}")
     count = len([p for p in layer if not p.startswith("gen:")])
