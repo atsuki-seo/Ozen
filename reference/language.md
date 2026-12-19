@@ -294,9 +294,7 @@ ir sweetPork
   %5 = op season %3, %4 : Pork<doneness: done, browning: light, form: pieces(slice, 2 mm)>, Sugar -> Pork<doneness: done, browning: light, form: pieces(slice, 2 mm), surface has coated(Sugar)> [hands; 12..30 s]
 info SCH009 criticalPath sweet.ozen:1:8-1:17 args=["690 s"]: critical path
 error TYP001 dimension sweet.ozen:4:18-4:29 args=["Mass", "Volume"]: dimension
-info EST016 heatingNotJudged sweet.ozen:6:15-6:64 args=["fry", "Pork", "done"]: heating not judged
-estimates version=0.5.0 sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=1
 ```
 
 ## Statements and calls
@@ -1559,11 +1557,9 @@ schedule dinner level=1 cooks=1
   serve main at 2460
   serve dessert at 2460
   total 2460
-info EST016 heatingNotJudged dinner.ozen:6:16-6:45 args=["simmer", "Pork", "done"]: heating not judged
 info ASM004 unlimitedEquipment dinner.ozen:9:6-9:12: unlimited equipment
 info ASM007 provisionalValue dinner.ozen:16:5-16:37 args=["plate"]: provisional value
-estimates version=0.5.0 sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=2
 ```
 
 A recipe that is the entry is scheduled up to its last step, and plated only when it writes a
@@ -1873,9 +1869,7 @@ schedule dinner level=2 cooks=1
   total 2040
 info SCH006 washInserted dinner.ozen:7:15-7:53 args=["board#1", "rawMeat"]: wash inserted
 info SCH006 washInserted dinner.ozen:7:15-7:53 args=["knife#1", "rawMeat"]: wash inserted
-info EST016 heatingNotJudged dinner.ozen:8:14-8:66 args=["simmer", "Chicken", "done"]: heating not judged
-estimates version=0.5.0 sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=2
 ```
 
 A food with allergen kinds, whether from `Allergen<k>` among its parents, a trait's parents, a
@@ -3571,10 +3565,8 @@ recipe porkGinger(servings: 2) {
 ```text
 info SCH009 criticalPath pork.ozen:1:8-1:18 args=["480 s"]: critical path
 error NAM001 undefined pork.ozen:10:20-10:24 args=["beef"]: undefined
-info EST016 heatingNotJudged pork.ozen:12:17-12:33 args=["fry", "Pork", "done"]: heating not judged
 error TYP015 type pork.ozen:14:6-14:11 args=["Bool", "Quantity"]: type
-estimates version=0.5.0 sources=
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=1
 ```
 
 The `else` branch is taken, and the first branch is still checked: `beef` is `undefined`, and

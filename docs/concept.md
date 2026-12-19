@@ -131,10 +131,8 @@ recipe stew {
 <!-- run: ozen check stew.ozen -->
 ```text
 info SCH009 criticalPath stew.ozen:1:8-1:12 args=["2220 s"]: critical path
-info EST016 heatingNotJudged stew.ozen:6:17-6:33 args=["fry", "Pork", "done"]: heating not judged
 error LIN001 doubleUse stew.ozen:8:26-8:33 args=["browned"]: double use
-estimates version=0.5.0 sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=1
 ```
 
 The kind of a food, onion or carrot, is a type; a category, such as peelable or root
