@@ -71,9 +71,17 @@ typedef struct ozni_est_result {
   ozni_ival waited;
 } ozni_est_result;
 
+/* A step with until: whose time the analysis estimated: its IR node, the record slot of its time, and the time. */
+typedef struct ozni_est_step {
+  ozni_index irn;
+  uint32_t rslot;
+  ozni_ival range;
+} ozni_est_step;
+
 struct sema_estimates {
   uint32_t est_done;
-  ozni_table *estimated_steps;
+  uint32_t entry_steps;        /* the first of estimated_steps that the entry being run estimated */
+  ozni_table *estimated_steps; /* ozni_est_step, in the order of the records */
   ozni_table *results;
 };
 
@@ -143,6 +151,12 @@ void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
 void ozni_estimates_note(ozni_ctx *c, const ozni_est_sources *used);
 ozni_est_flow ozni_estimate_flow(const ozni_est_volume *leaves, uint32_t n);
 void ozni_sema_estimate_stage(struct sema *s);
+/* The time of the IR node irn (1-based), or of its variant (an index of the graph's variants, NONE for the node): the
+   estimate where the analysis estimated the step and the check left that time to it, else the time the check wrote.
+   False when the time stays unknown. */
+bool ozni_estimate_step_time(const struct sema *s, ozni_index irn, uint32_t variant, ozni_rat *lo, ozni_rat *hi);
+/* Whether the record slot of the entry being run holds a time that the analysis estimated. */
+bool ozni_estimate_slot(const struct sema *s, uint32_t slot);
 void ozni_estimate_check(ozni_project *pr, bool bundled);
 void ozni_estimate_check_values(struct sema *s, ozni_project *pr, bool bundled);
 

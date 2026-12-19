@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "estimate.h"
 #include "lang.h"
 #include "sema.h"
 #include "sema_int.h"
@@ -45,28 +46,29 @@ static void put_positions(sema *s, ozni_buf *b, ozni_index file, ozni_index node
   }
 }
 
-static uint8_t slot_origin(sema *s, const rslot *r, ozni_index *ann, int *kind) {
+static uint8_t slot_origin(sema *s, ozni_index k, const rslot *r, ozni_index *ann, int *kind) {
   *ann = 0;
+  uint8_t origin = ozni_estimate_slot(s, k) ? RO_ESTIMATE : r->origin;
   if (r->src == 0) {
-    return r->origin;
+    return origin;
   }
   bool allowed = false;
   ozni_index found = 0;
   if (r->slot == RS_SERVINGS) {
     found = ozni_sema_supplied_mark(s, r->file, r->src, ST_HEADER, kind);
-    allowed = found != 0 && *kind == SK_SERVINGS && r->origin == RO_STATED;
+    allowed = found != 0 && *kind == SK_SERVINGS && origin == RO_STATED;
   } else if (r->slot == RS_INGREDIENT) {
     found = ozni_sema_supplied_mark(s, r->file, r->src, ST_LINE, kind);
     allowed = found != 0 && (*kind == SK_INGREDIENT || *kind == SK_OTHER);
   } else if (r->slot == RS_AMOUNT) {
     found = ozni_sema_supplied_mark(s, r->file, r->src, ST_LINE, kind);
-    allowed = found != 0 && r->origin == RO_STATED;
+    allowed = found != 0 && origin == RO_STATED;
   } else if (r->slot == RS_STEP) {
     found = ozni_sema_supplied_mark(s, r->file, r->src, ST_STEP, kind);
     allowed = found != 0 && (*kind == SK_IMPLIED || *kind == SK_OTHER);
   }
   if (!allowed) {
-    return r->origin;
+    return origin;
   }
   *ann = found;
   return RO_SUPPLIED;
@@ -172,7 +174,7 @@ void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n, oz
     }
     ozni_index ann;
     int kind = 0;
-    uint8_t origin = slot_origin(s, r, &ann, &kind);
+    uint8_t origin = slot_origin(s, k, r, &ann, &kind);
     ozni_buf_puts(b, " ");
     ozni_buf_puts(b, origin_names[origin]);
     if (ann != 0) {
@@ -268,7 +270,7 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
     const rslot *r = ozni_table_get(s->recs.rslots, k);
     ozni_index ann;
     int kind = 0;
-    uint8_t origin = slot_origin(s, r, &ann, &kind);
+    uint8_t origin = slot_origin(s, k, r, &ann, &kind);
     ozni_buf_puts(b, k == 0 ? "{\"slot\":\"" : ",{\"slot\":\"");
     ozni_buf_puts(b, slot_names[r->slot]);
     ozni_buf_puts(b, "\",\"origin\":");

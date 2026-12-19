@@ -273,7 +273,7 @@ static void time_slot(sema *s, const ozni_buf *b, uint32_t variant, bool timed, 
   if (s->irb.time_slots == nullptr) {
     s->irb.time_slots = ozni_table_new(s->c->arena, sizeof(ir_slot));
   }
-  ir_slot t = {NONE, variant, (uint32_t)b->len, note->time_unstated, note->pending, timed};
+  ir_slot t = {NONE, variant, (uint32_t)b->len, note->pending, timed};
   if (s->irb.time_slots == nullptr || !ozni_table_push(s->irb.time_slots, &t, nullptr)) {
     s->c->oom = true;
   }

@@ -264,6 +264,9 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
 }
 
 void ozni_sema_end_entry(sema *s) {
+  if (s->asks.unstated_times != nullptr) {
+    ozni_table_truncate(s->asks.unstated_times, 0);
+  }
   ozni_buf_discard(&s->narration);
   s->narration = (ozni_buf){.a = s->c->allocator};
   s->eval.is_entry = false;

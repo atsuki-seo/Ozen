@@ -94,36 +94,57 @@ static bool uncovered_lid(sema *s, const ozni_step_record *r) {
   return false;
 }
 
-static void place_time(sema *s, const ozni_step_record *r, const ozni_est_result *res, const ozni_est_until *e) {
-  ozni_ir_node *node = ozni_table_at(s->irb.graph.nodes, r->irn - 1);
-  node->time_unknown = !res->estimated && r->unstated;
-  for (ozni_index k = 0; s->irb.time_slots != nullptr && k < ozni_table_count(s->irb.time_slots); k++) {
-    ir_slot *t = ozni_table_at(s->irb.time_slots, k);
-    if (t->node != r->irn - 1 || !t->pending) {
-      continue;
-    }
-    t->unknown = node->time_unknown;
-    if (!res->estimated || t->timed) {
-      continue;
-    }
-    if (t->variant != NONE) {
-      ozni_ir_variant *v = ozni_table_at(s->irb.graph.variants, t->variant);
-      v->time_lo = e->range.lo;
-      v->time_hi = e->range.hi;
-    } else {
-      node->time_lo = e->range.lo;
-      node->time_hi = e->range.hi;
-    }
-  }
-  if (!res->estimated) {
-    return;
-  }
+static void keep_estimate(sema *s, const ozni_step_record *r, const ozni_est_until *e) {
   if (s->settled->estimated_steps == nullptr) {
-    s->settled->estimated_steps = ozni_table_new(s->c->arena, sizeof(ozni_index));
+    s->settled->estimated_steps = ozni_table_new(s->c->arena, sizeof(ozni_est_step));
   }
-  if (s->settled->estimated_steps == nullptr || !ozni_table_push(s->settled->estimated_steps, &r->irn, nullptr)) {
+  ozni_est_step step = {r->irn, r->rslot, e->range};
+  if (s->settled->estimated_steps == nullptr || !ozni_table_push(s->settled->estimated_steps, &step, nullptr)) {
     s->c->oom = true;
   }
+}
+
+static const ozni_est_step *estimated_step(const sema *s, ozni_index irn) {
+  for (ozni_index k = 0; s->settled->estimated_steps != nullptr && k < ozni_table_count(s->settled->estimated_steps);
+       k++) {
+    const ozni_est_step *e = ozni_table_get(s->settled->estimated_steps, k);
+    if (e->irn == irn) {
+      return e;
+    }
+  }
+  return nullptr;
+}
+
+/* Whether the check left the time of the node, or of its variant, to the estimate of its until: target: a slot of the
+   time that waits for the target and that the definition's takes does not give. */
+static bool left_to_estimate(const sema *s, ozni_index irn, uint32_t variant) {
+  for (ozni_index k = 0; s->irb.time_slots != nullptr && k < ozni_table_count(s->irb.time_slots); k++) {
+    const ir_slot *t = ozni_table_get(s->irb.time_slots, k);
+    if (t->node == irn - 1 && t->variant == variant && t->pending && !t->timed) {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool ozni_estimate_step_time(const sema *s, ozni_index irn, uint32_t variant, ozni_rat *lo, ozni_rat *hi) {
+  const ozni_ir_node *node = ozni_table_get(s->irb.graph.nodes, irn - 1);
+  const ozni_ir_variant *var = variant != NONE ? ozni_table_get(s->irb.graph.variants, variant) : nullptr;
+  const ozni_est_step *e = estimated_step(s, irn);
+  bool estimated = e != nullptr && left_to_estimate(s, irn, variant);
+  *lo = estimated ? e->range.lo : var != nullptr ? var->time_lo : node->time_lo;
+  *hi = estimated ? e->range.hi : var != nullptr ? var->time_hi : node->time_hi;
+  return e != nullptr || !node->time_unknown;
+}
+
+bool ozni_estimate_slot(const sema *s, uint32_t slot) {
+  for (ozni_index k = s->settled->entry_steps;
+       s->settled->estimated_steps != nullptr && k < ozni_table_count(s->settled->estimated_steps); k++) {
+    if (((const ozni_est_step *)ozni_table_get(s->settled->estimated_steps, k))->rslot == slot) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /* The food an until: target is read on: the first food argument, or the one the output is made from when the
@@ -156,12 +177,7 @@ static void estimate_until(sema *s, const ozni_step_record *r, ozni_est_result *
     ozni_str args[3];
     uint16_t nargs = ozni_estimate_used(s->c, &e, S(s, r->action), args);
     emit(s, r, OZNI_D_ASM_estimatedDuration, args, nargs);
-  }
-  if (!r->timed && r->irn != 0) {
-    place_time(s, r, res, &e);
-  }
-  if (res->estimated && r->rslot != UINT32_MAX) {
-    ((rslot *)ozni_table_at(s->recs.rslots, r->rslot))->origin = RO_ESTIMATE;
+    keep_estimate(s, r, &e);
   }
 }
 
@@ -351,6 +367,7 @@ static void estimate_liquid(sema *s, const ozni_step_record *r) {
 
 void ozni_sema_estimate_stage(sema *s) {
   uint32_t count = s->asks.step_records != nullptr ? ozni_table_count(s->asks.step_records) : 0;
+  s->settled->entry_steps = s->settled->estimated_steps != nullptr ? ozni_table_count(s->settled->estimated_steps) : 0;
   if (s->settled->results == nullptr) {
     s->settled->results = ozni_table_new(s->c->arena, sizeof(ozni_est_result));
   }

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "estimate.h"
 #include "lang.h"
 #include "sema.h"
 #include "sema_int.h"
@@ -154,16 +155,18 @@ static void put_json_marks(sema *s, ozni_buf *b, ozni_index k) {
   }
 }
 
-static void put_json_variants(sema *s, ozni_buf *b, const ozni_ir_node *node) {
+static void put_json_variants(sema *s, ozni_buf *b, ozni_index k, const ozni_ir_node *node) {
   for (uint32_t v = 0; node->kind == OZNI_IR_CHOOSE && v < node->nvariants; v++) {
     const ozni_ir_variant *var = ozni_table_get(s->irb.graph.variants, node->first_variant + v);
+    ozni_rat lo, hi;
+    ozni_estimate_step_time(s, k + 1, node->first_variant + v, &lo, &hi);
     ozni_str vn = S(s, var->name);
     ozni_buf_puts(b, v == 0 ? "{\"name\":" : ",{\"name\":");
     ozni_buf_json(b, vn.p, vn.len);
     ozni_buf_puts(b, ",\"requires\":");
     put_json_reqs(s, b, var->first_req, var->nreqs);
     ozni_buf_puts(b, ",\"time\":");
-    put_json_range(b, var->time_lo, var->time_hi);
+    put_json_range(b, lo, hi);
     ozni_buf_puts(b, var->unattended ? ",\"unattended\":true}" : ",\"unattended\":false}");
   }
 }
@@ -276,10 +279,11 @@ static void put_json_nodes(sema *s, ozni_buf *b) {
     ozni_buf_puts(b, "],\"after\":[],\"requires\":");
     put_json_reqs(s, b, node->first_req, node->kind == OZNI_IR_CHOOSE ? 0 : node->nreqs);
     ozni_buf_puts(b, ",\"time\":");
-    if (node->time_unknown) {
+    ozni_rat lo, hi;
+    if (!ozni_estimate_step_time(s, k + 1, NONE, &lo, &hi)) {
       ozni_buf_puts(b, "null,\"timeUnknown\":true");
     } else {
-      put_json_range(b, node->time_lo, node->time_hi);
+      put_json_range(b, lo, hi);
     }
     put_json_marks(s, b, k);
     ozni_buf_puts(b, node->unattended ? ",\"unattended\":true,\"wave\":" : ",\"unattended\":false,\"wave\":");
@@ -289,7 +293,7 @@ static void put_json_nodes(sema *s, ozni_buf *b) {
       ozni_buf_puts(b, "null");
     }
     ozni_buf_puts(b, ",\"variants\":[");
-    put_json_variants(s, b, node);
+    put_json_variants(s, b, k, node);
     put_json_meta(s, b, node, meta_of(s, k));
     put_json_group(s, b, k);
     ozni_buf_puts(b, ",\"notes\":[");
@@ -414,14 +418,11 @@ static void put_ir_text(sema *s, ozni_buf *b, ozni_index k, ozni_str text, ozni_
       continue;
     }
     ozni_buf_put(b, text.p + from, t->at - from);
-    if (t->unknown) {
+    ozni_rat lo, hi;
+    if (!ozni_estimate_step_time(s, k + 1, t->variant, &lo, &hi)) {
       ozni_buf_puts(b, "?");
-    } else if (t->variant != NONE) {
-      const ozni_ir_variant *v = ozni_table_get(s->irb.graph.variants, t->variant);
-      ozni_sema_put_time(s, b, v->time_lo, v->time_hi);
     } else {
-      const ozni_ir_node *node = ozni_table_get(s->irb.graph.nodes, k);
-      ozni_sema_put_time(s, b, node->time_lo, node->time_hi);
+      ozni_sema_put_time(s, b, lo, hi);
     }
     from = t->at;
   }

@@ -628,7 +628,8 @@ static bool hot_enough(sema *s, const sched_unit *su, const ozni_ir_req *req) {
 static bool unknown_times(const sema *s) {
   uint32_t total = ozni_table_count(s->irb.graph.nodes) - s->irb.ir_base;
   for (uint32_t k = 0; k < total; k++) {
-    if (((const ozni_ir_node *)ozni_table_get(s->irb.graph.nodes, s->irb.ir_base + k))->time_unknown) {
+    ozni_rat lo, hi;
+    if (!ozni_estimate_step_time(s, s->irb.ir_base + k + 1, NONE, &lo, &hi)) {
       return true;
     }
   }
@@ -854,12 +855,11 @@ static void add_alts(sema *s, plan_build *pb, const ozni_ir_node *node, uint32_t
         continue;
       }
       any_usable = true;
-      ozni_sched_alt alt = {.lo = node->time_unknown ? s->sched->unknown_time
-                                  : var != nullptr   ? var->time_lo
-                                                     : node->time_lo,
-                            .hi = node->time_unknown ? s->sched->unknown_time
-                                  : var != nullptr   ? var->time_hi
-                                                     : node->time_hi,
+      ozni_rat lo, hi;
+      bool known =
+          ozni_estimate_step_time(s, s->irb.ir_base + k + 1, var != nullptr ? node->first_variant + v : NONE, &lo, &hi);
+      ozni_sched_alt alt = {.lo = known ? lo : s->sched->unknown_time,
+                            .hi = known ? hi : s->sched->unknown_time,
                             .first_group = ozni_table_count(pb->groups)};
       bool unattended = var != nullptr ? var->unattended : node->unattended;
       alt.hands = !unattended && until_marked(s, s->irb.ir_base + k + 1);
@@ -1384,9 +1384,6 @@ void ozni_sema_unknown_times(sema *s) {
     ozni_str arg = S(s, held->action);
     diag_node(s, OZNI_D_SCH_durationUnknown, held->file, held->at, &arg, 1);
   }
-  if (s->asks.unstated_times != nullptr) {
-    ozni_table_truncate(s->asks.unstated_times, 0);
-  }
   uint32_t judged = s->settled->results != nullptr ? ozni_table_count(s->settled->results) : 0;
   for (; s->sched->time_done < s->settled->est_done && s->sched->time_done < judged; s->sched->time_done++) {
     const ozni_step_record *r = ozni_table_get(s->asks.step_records, s->sched->time_done);
@@ -1490,11 +1487,8 @@ static bool schedule_unknown(sema *s, sched_out *o) {
 bool ozni_sema_schedule_entry(sema *s, sched_out *o) {
   ozni_index from = ozni_table_count(s->c->diags);
   bool made = unknown_times(s) ? schedule_unknown(s, o) : schedule_steps(s, o);
-  bool estimated = false;
-  for (ozni_index k = 0; s->settled->estimated_steps != nullptr && k < ozni_table_count(s->settled->estimated_steps);
-       k++) {
-    estimated = estimated || *(const ozni_index *)ozni_table_get(s->settled->estimated_steps, k) > s->irb.ir_base;
-  }
+  bool estimated =
+      s->settled->estimated_steps != nullptr && ozni_table_count(s->settled->estimated_steps) > s->settled->entry_steps;
   for (ozni_index k = from; estimated && k < ozni_table_count(s->c->diags); k++) {
     ozni_diag *d = ozni_table_at(s->c->diags, k);
     d->lowered = ozni_diag_reads_time(d->id);

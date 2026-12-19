@@ -189,7 +189,6 @@ typedef struct ir_slot {
   ozni_index node;
   uint32_t variant;
   uint32_t at;
-  bool unknown;
   bool pending;
   bool timed;
 } ir_slot;
