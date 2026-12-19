@@ -47,15 +47,7 @@ ozni_index ozni_sema_callee_name(sema *s, ozni_index file, ozni_index callee) {
   if (base == nullptr || base->kind != OZNI_N_Name || ozni_sema_lookup_local(s, base->text, &local)) {
     return 0;
   }
-  ozni_str q = S(s, base->text), m = S(s, n->text);
-  char buf[128];
-  if (q.len + m.len + 1 > sizeof buf) {
-    return 0;
-  }
-  ozni_copy(buf, q.p, q.len);
-  buf[q.len] = '.';
-  ozni_copy(buf + q.len + 1, m.p, m.len);
-  return ozni_sema_intern(s, buf, q.len + 1 + m.len);
+  return ozni_sema_intern_join(s, (ozni_str[]){S(s, base->text), {".", 1}, S(s, n->text)}, 3);
 }
 
 bool ozni_sema_find_from(sema *s, ozni_index from_file, ozni_index name, ozni_index *file, ozni_index *node) {
@@ -440,14 +432,66 @@ bool ozni_sema_part_prop(sema *s, const cand *c, ozni_index pfile, ozni_index pn
 
 static bool decl_prop(sema *s, ozni_index file, ozni_index decl, ozni_field_id key, ozni_qty *out, uint32_t depth);
 
+typedef struct share {
+  ozni_ival frac, val;
+  ozni_rat w;
+  bool used;
+} share;
+
+static bool share_bound(share *sh, uint32_t n, ozni_rat lo_sum, int side, ozni_rat *bound) {
+  ozni_rat rem;
+  if (ozni_rat_sub(ozni_rat_int(1), lo_sum, &rem) != OZNI_OK) {
+    return false;
+  }
+  for (uint32_t k = 0; k < n; k++) {
+    sh[k].w = sh[k].frac.lo;
+    sh[k].used = false;
+  }
+  for (uint32_t step = 0; step < n; step++) {
+    uint32_t best = n;
+    for (uint32_t k = 0; k < n; k++) {
+      ozni_rat vk = side == 0 ? sh[k].val.lo : sh[k].val.hi;
+      if (!sh[k].used && (best == n || (side == 0 ? ozni_rat_cmp(vk, sh[best].val.lo) < 0
+                                                  : ozni_rat_cmp(vk, sh[best].val.hi) > 0))) {
+        best = k;
+      }
+    }
+    sh[best].used = true;
+    ozni_rat room, add;
+    if (ozni_rat_sub(sh[best].frac.hi, sh[best].frac.lo, &room) != OZNI_OK) {
+      return false;
+    }
+    add = ozni_rat_cmp(room, rem) < 0 ? room : rem;
+    if (ozni_rat_add(sh[best].w, add, &sh[best].w) != OZNI_OK || ozni_rat_sub(rem, add, &rem) != OZNI_OK) {
+      return false;
+    }
+  }
+  *bound = ozni_rat_int(0);
+  for (uint32_t k = 0; k < n; k++) {
+    ozni_rat term;
+    if (ozni_rat_mul(sh[k].w, side == 0 ? sh[k].val.lo : sh[k].val.hi, &term) != OZNI_OK ||
+        ozni_rat_add(*bound, term, bound) != OZNI_OK) {
+      return false;
+    }
+  }
+  return true;
+}
+
 static bool contains_prop(sema *s, ozni_index file, ozni_index decl, ozni_field_id key, ozni_qty *out, uint32_t depth) {
   ozni_index field = field_first(s, file, decl, OZNI_F_ingredient_contains);
   ozni_index rec = field != 0 ? nd(s, file, field)->first : 0;
   if (rec == 0 || nd(s, file, rec)->kind != OZNI_N_Record) {
     return false;
   }
-  ozni_ival frac[16], val[16];
-  uint32_t n = 0;
+  uint32_t n = 0, items = 0;
+  for (ozni_index e = nd(s, file, rec)->first; e != 0; e = nd(s, file, e)->next) {
+    items++;
+  }
+  share *sh = ozni_arena_alloc(s->c->arena, (items + 1) * sizeof *sh);
+  if (sh == nullptr) {
+    s->c->oom = true;
+    return false;
+  }
   ozni_dimvec d = {{0}};
   for (ozni_index e = nd(s, file, rec)->first; e != 0; e = nd(s, file, e)->next) {
     const ozni_node *en = nd(s, file, e);
@@ -456,7 +500,7 @@ static bool contains_prop(sema *s, ozni_index file, ozni_index decl, ozni_field_
     if (!ozni_key_first(s->pr, file, nd(s, file, rec)->first, e)) {
       continue;
     }
-    if (n == 16 || en->first == 0 ||
+    if (en->first == 0 ||
         !ozni_sema_qty_of(s, ozni_sema_mod_at_node(s, file, en->first), file, en->first, &fq, false) ||
         !ozni_sema_dimensionless(fq.d) || !ozni_sema_find_from(s, file, en->text, &cf, &cn) ||
         nd(s, cf, cn)->kind != OZNI_N_Ingredient || !decl_prop(s, cf, cn, key, &vq, depth + 1) ||
@@ -464,12 +508,12 @@ static bool contains_prop(sema *s, ozni_index file, ozni_index decl, ozni_field_
       return false;
     }
     d = vq.d;
-    frac[n] = fq.v;
-    val[n++] = vq.v;
+    sh[n++] = (share){.frac = fq.v, .val = vq.v};
   }
   ozni_rat lo_sum = ozni_rat_int(0), hi_sum = ozni_rat_int(0);
   for (uint32_t k = 0; k < n; k++) {
-    if (ozni_rat_add(lo_sum, frac[k].lo, &lo_sum) != OZNI_OK || ozni_rat_add(hi_sum, frac[k].hi, &hi_sum) != OZNI_OK) {
+    if (ozni_rat_add(lo_sum, sh[k].frac.lo, &lo_sum) != OZNI_OK ||
+        ozni_rat_add(hi_sum, sh[k].frac.hi, &hi_sum) != OZNI_OK) {
       return false;
     }
   }
@@ -477,42 +521,8 @@ static bool contains_prop(sema *s, ozni_index file, ozni_index decl, ozni_field_
     return false;
   }
   ozni_rat bound[2];
-  for (int side = 0; side < 2; side++) {
-    ozni_rat w[16], rem;
-    bool used[16] = {false};
-    if (ozni_rat_sub(ozni_rat_int(1), lo_sum, &rem) != OZNI_OK) {
-      return false;
-    }
-    for (uint32_t k = 0; k < n; k++) {
-      w[k] = frac[k].lo;
-    }
-    for (uint32_t step = 0; step < n; step++) {
-      uint32_t best = n;
-      for (uint32_t k = 0; k < n; k++) {
-        ozni_rat vk = side == 0 ? val[k].lo : val[k].hi;
-        if (!used[k] && (best == n || (side == 0 ? ozni_rat_cmp(vk, val[best].lo) < 0
-                                                 : ozni_rat_cmp(vk, val[best].hi) > 0))) {
-          best = k;
-        }
-      }
-      used[best] = true;
-      ozni_rat room, add;
-      if (ozni_rat_sub(frac[best].hi, frac[best].lo, &room) != OZNI_OK) {
-        return false;
-      }
-      add = ozni_rat_cmp(room, rem) < 0 ? room : rem;
-      if (ozni_rat_add(w[best], add, &w[best]) != OZNI_OK || ozni_rat_sub(rem, add, &rem) != OZNI_OK) {
-        return false;
-      }
-    }
-    bound[side] = ozni_rat_int(0);
-    for (uint32_t k = 0; k < n; k++) {
-      ozni_rat term;
-      if (ozni_rat_mul(w[k], side == 0 ? val[k].lo : val[k].hi, &term) != OZNI_OK ||
-          ozni_rat_add(bound[side], term, &bound[side]) != OZNI_OK) {
-        return false;
-      }
-    }
+  if (!share_bound(sh, n, lo_sum, 0, &bound[0]) || !share_bound(sh, n, lo_sum, 1, &bound[1])) {
+    return false;
   }
   *out = (ozni_qty){{bound[0], bound[1]}, d, true};
   return true;

@@ -710,12 +710,8 @@ static void signatures(const ozni_project *pr, ozni_buf *b) {
   ozni_buf_puts(b, "\n]");
 }
 
-static bool find_decl(const ozni_project *pr, ozni_index mod, const char *name, ozni_node_kind kind, ozni_index *file,
-                      ozni_index *node) {
-  ozni_index id;
-  if (!ozni_intern_put(pr->c->names, name, strlen(name), &id)) {
-    return false;
-  }
+static bool find_decl_named(const ozni_project *pr, ozni_index mod, ozni_index id, ozni_node_kind kind,
+                            ozni_index *file, ozni_index *node) {
   ozni_index m, d;
   if (!ozni_project_find(pr, mod, id, &m, &d)) {
     return false;
@@ -724,6 +720,12 @@ static bool find_decl(const ozni_project *pr, ozni_index mod, const char *name, 
   *file = mm->file;
   *node = ((const ozni_def *)ozni_table_get(mm->defs, d))->node;
   return ozni_project_node(pr, *file, *node)->kind == kind;
+}
+
+static bool find_decl(const ozni_project *pr, ozni_index mod, const char *name, ozni_node_kind kind, ozni_index *file,
+                      ozni_index *node) {
+  ozni_index id;
+  return ozni_intern_put(pr->c->names, name, strlen(name), &id) && find_decl_named(pr, mod, id, kind, file, node);
 }
 
 static ozni_index module_of(const ozni_project *pr, ozni_index file) {
@@ -797,14 +799,8 @@ static void type_fields(const ozni_project *pr, ozni_buf *b, ozni_index file, oz
   }
   for (ozni_index c = nd(&w, node)->first; c != 0; c = nd(&w, c)->next) {
     ozni_index sf, sn;
-    char name[128];
-    ozni_str sup = ozni_intern_get(pr->c->names, nd(&w, c)->text);
-    if (nd(&w, c)->kind != OZNI_N_TypeRef || sup.len >= sizeof name) {
-      continue;
-    }
-    ozni_copy(name, sup.p, sup.len);
-    name[sup.len] = '\0';
-    if (find_decl(pr, module_of(pr, file), name, OZNI_N_Type, &sf, &sn)) {
+    if (nd(&w, c)->kind == OZNI_N_TypeRef &&
+        find_decl_named(pr, module_of(pr, file), nd(&w, c)->text, OZNI_N_Type, &sf, &sn)) {
       type_fields(pr, b, sf, sn, first, depth + 1);
     }
   }
@@ -821,20 +817,17 @@ static bool kind_has_super(const ozni_project *pr, ozni_index file, ozni_index n
     return false;
   }
   for (ozni_index c = nd(&w, node)->first; c != 0; c = nd(&w, c)->next) {
-    ozni_str sup = ozni_intern_get(pr->c->names, nd(&w, c)->text);
-    char name[128];
-    ozni_index sf, sn;
-    if (nd(&w, c)->kind != OZNI_N_TypeRef || sup.len >= sizeof name) {
+    ozni_index name = nd(&w, c)->text, sf, sn;
+    ozni_str sup = ozni_intern_get(pr->c->names, name);
+    if (nd(&w, c)->kind != OZNI_N_TypeRef) {
       continue;
     }
     if (sup.len == strlen(want) && memcmp(sup.p, want, sup.len) == 0) {
       return true;
     }
-    ozni_copy(name, sup.p, sup.len);
-    name[sup.len] = '\0';
-    if ((find_decl(pr, module_of(pr, file), name, OZNI_N_Kind, &sf, &sn) ||
-         find_decl(pr, module_of(pr, file), name, OZNI_N_Trait, &sf, &sn) ||
-         find_decl(pr, module_of(pr, file), name, OZNI_N_Vessel, &sf, &sn)) &&
+    if ((find_decl_named(pr, module_of(pr, file), name, OZNI_N_Kind, &sf, &sn) ||
+         find_decl_named(pr, module_of(pr, file), name, OZNI_N_Trait, &sf, &sn) ||
+         find_decl_named(pr, module_of(pr, file), name, OZNI_N_Vessel, &sf, &sn)) &&
         kind_has_super(pr, sf, sn, want, depth + 1)) {
       return true;
     }
@@ -845,27 +838,21 @@ static bool kind_has_super(const ozni_project *pr, ozni_index file, ozni_index n
 static bool spec_of(const ozni_project *pr, ozni_index file, ozni_index node, ozni_index *sf, ozni_index *sn,
                     unsigned depth) {
   jw w = {pr, nullptr, file};
-  ozni_str nm = ozni_intern_get(pr->c->names, nd(&w, node)->text);
-  char name[160];
-  if (depth > 16 || nm.len + 5 > sizeof name) {
+  ozni_index spec;
+  if (depth > 16 ||
+      !ozni_intern_join(pr->c->names, (ozni_str[]){ozni_intern_get(pr->c->names, nd(&w, node)->text), {"Spec", 4}}, 2,
+                        &spec)) {
     return false;
   }
-  ozni_copy(name, nm.p, nm.len);
-  ozni_copy(name + nm.len, "Spec", 5);
-  if (find_decl(pr, module_of(pr, file), name, OZNI_N_Type, sf, sn)) {
+  if (find_decl_named(pr, module_of(pr, file), spec, OZNI_N_Type, sf, sn)) {
     return true;
   }
   for (ozni_index c = nd(&w, node)->first; c != 0; c = nd(&w, c)->next) {
-    ozni_str sup = ozni_intern_get(pr->c->names, nd(&w, c)->text);
-    ozni_index kf, kn;
-    if (nd(&w, c)->kind != OZNI_N_TypeRef || sup.len >= sizeof name) {
-      continue;
-    }
-    ozni_copy(name, sup.p, sup.len);
-    name[sup.len] = '\0';
-    if ((find_decl(pr, module_of(pr, file), name, OZNI_N_Kind, &kf, &kn) ||
-         find_decl(pr, module_of(pr, file), name, OZNI_N_Trait, &kf, &kn) ||
-         find_decl(pr, module_of(pr, file), name, OZNI_N_Vessel, &kf, &kn)) &&
+    ozni_index name = nd(&w, c)->text, kf, kn;
+    if (nd(&w, c)->kind == OZNI_N_TypeRef &&
+        (find_decl_named(pr, module_of(pr, file), name, OZNI_N_Kind, &kf, &kn) ||
+         find_decl_named(pr, module_of(pr, file), name, OZNI_N_Trait, &kf, &kn) ||
+         find_decl_named(pr, module_of(pr, file), name, OZNI_N_Vessel, &kf, &kn)) &&
         spec_of(pr, kf, kn, sf, sn, depth + 1)) {
       return true;
     }

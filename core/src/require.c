@@ -52,16 +52,9 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
         if (an->kind != OZNI_N_StateArg || an->first == 0) {
           continue;
         }
-        ozni_str field = S(s, an->text);
-        bool heated = str_is(field, "heated");
-        field = heated ? (ozni_str){"maxTemp", 7} : field;
-        char buf[64];
+        bool heated = str_is(S(s, an->text), "heated");
+        ozni_index field = heated ? named(s, "maxTemp") : an->text;
         ozni_qty have;
-        if (field.len >= sizeof buf) {
-          continue;
-        }
-        ozni_copy(buf, field.p, field.len);
-        buf[field.len] = '\0';
         bool bound = needs->volume_bound;
         const food *before = needs->volume_missing;
         needs->volume_bound = true;
@@ -70,7 +63,7 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
         const food *missing = needs->volume_missing;
         needs->volume_bound = bound;
         needs->volume_missing = before;
-        if (!ozni_sema_entry_field(s, e, buf, &have) || need.kind != V_QTY || !need.q.known ||
+        if (!ozni_sema_entry_field_named(s, e, field, &have) || need.kind != V_QTY || !need.q.known ||
             !dims_equal(have.d, need.q.d)) {
           continue;
         }
@@ -217,15 +210,8 @@ static ozni_index lowest_leaf_doneness(sema *s, const food *f) {
   return low;
 }
 
-// A food whose TYPE/STATE passed 256 bytes was keyed by its type alone at the range start, and the schedule's JSON
-// prints the key, so the pair keeps that limit (I8-9, plan E).
 static wash_food wash_food_of(sema *s, const food *f) {
-  if (f == nullptr) {
-    return (wash_food){0};
-  }
-  ozni_index low = lowest_leaf_doneness(s, f);
-  uint32_t state = low != 0 ? S(s, low).len : 1;
-  return (wash_food){f->type, S(s, f->type).len + state + 1 > 256 ? NONE : low};
+  return f != nullptr ? (wash_food){f->type, lowest_leaf_doneness(s, f)} : (wash_food){0};
 }
 
 static void push_mark(sema *s, wmark m) {
@@ -452,11 +438,18 @@ value ozni_sema_butcher(sema *s, const ozni_node *act, ozni_index afile, ozni_in
   if (partless) {
     return unknown();
   }
-  food *outs[9];
-  uint32_t n = 0, open = 0;
+  uint32_t n = 0, open = 0, items = 0;
+  for (ozni_index item = nd(s, afile, output)->first; item != 0; item = nd(s, afile, item)->next) {
+    items++;
+  }
+  food **outs = ozni_arena_alloc(s->c->arena, (items + 1) * sizeof *outs);
+  if (outs == nullptr) {
+    s->c->oom = true;
+    return unknown();
+  }
   ozni_ival used = {ozni_rat_int(0), ozni_rat_int(0)};
   bool amounts = in != nullptr && in->amount.known;
-  for (ozni_index item = nd(s, afile, output)->first; item != 0 && n < 9; item = nd(s, afile, item)->next) {
+  for (ozni_index item = nd(s, afile, output)->first; item != 0; item = nd(s, afile, item)->next) {
     food *o = in != nullptr ? ozni_sema_food_copy(s, in) : nullptr;
     if (o == nullptr) {
       return unknown();

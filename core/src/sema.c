@@ -9,6 +9,22 @@ ozni_index ozni_sema_intern(sema *s, const char *p, size_t n) {
   return id;
 }
 
+ozni_index ozni_sema_intern_join(sema *s, const ozni_str *parts, uint32_t n) {
+  ozni_index id = 0;
+  if (!ozni_intern_join(s->c->names, parts, n, &id)) {
+    s->c->oom = true;
+  }
+  return id;
+}
+
+ozni_index ozni_sema_capitalized(sema *s, ozni_index name) {
+  ozni_index id = name;
+  if (S(s, name).len != 0 && !ozni_intern_capital(s->c->names, S(s, name), &id)) {
+    s->c->oom = true;
+  }
+  return id;
+}
+
 void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, const ozni_str *args,
                     uint16_t nargs) {
   if (s->eval.quiet > 0) {

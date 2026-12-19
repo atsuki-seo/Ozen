@@ -38,6 +38,14 @@ static ozni_index intern(ozni_ctx *c, const char *s, size_t n) {
   return id;
 }
 
+static ozni_index intern_join(ozni_ctx *c, const ozni_str *parts, uint32_t n) {
+  ozni_index id = 0;
+  if (!ozni_intern_join(c->names, parts, n, &id)) {
+    c->oom = true;
+  }
+  return id;
+}
+
 static const ozni_node *node(const ozni_project *pr, ozni_index file, ozni_index i) {
   return ozni_node_get(&pr->asts[file], i);
 }
@@ -402,27 +410,25 @@ static ozni_index module_name_for(ozni_project *pr, ozni_index file, ozni_index 
   ozni_ctx *c = pr->c;
   const char *path = c->srcs[file].path;
   size_t skip = 0;
-  char buf[1024];
-  size_t n = 0;
+  ozni_buf b = {.a = c->allocator};
   if (pkg != NONE) {
     const ozni_package *p = ozni_table_get(pr->packages, pkg);
     skip = p->prefix_len;
     ozni_str pn = str_of(c, p->name);
-    if (pn.len + 1 >= sizeof buf) {
-      return 0;
-    }
-    ozni_copy(buf, pn.p, pn.len);
-    n = pn.len;
-    buf[n++] = '.';
+    ozni_buf_put(&b, pn.p, pn.len);
+    ozni_buf_put(&b, ".", 1);
   }
   size_t len = strlen(path);
   if (len >= 5 && ozni_strcmp(path + len - 5, ".ozen") == 0) {
     len -= 5;
   }
-  for (size_t i = skip; i < len && n < sizeof buf; i++) {
-    buf[n++] = path[i] == '/' ? '.' : path[i];
+  for (size_t i = skip; i < len; i++) {
+    ozni_buf_put(&b, path[i] == '/' ? "." : path + i, 1);
   }
-  return intern(c, buf, n);
+  ozni_index name = b.failed ? 0 : intern(c, b.p != nullptr ? b.p : "", b.len);
+  c->oom = c->oom || b.failed;
+  ozni_buf_discard(&b);
+  return name;
 }
 
 static ozni_index add_module(ozni_project *pr, ozni_index name, ozni_index file, ozni_index pkg, ozni_index root,
@@ -578,17 +584,11 @@ static ozni_index find_module(const ozni_project *pr, ozni_index name) {
 static ozni_index resolve_module_name(ozni_project *pr, ozni_index from, ozni_str q) {
   ozni_ctx *c = pr->c;
   const ozni_module *m = ozni_table_get(pr->modules, from);
-  char buf[1024];
   if (m->pkg != NONE) {
     ozni_str pn = str_of(c, ((const ozni_package *)ozni_table_get(pr->packages, m->pkg))->name);
-    if (pn.len + 1 + q.len < sizeof buf) {
-      ozni_copy(buf, pn.p, pn.len);
-      buf[pn.len] = '.';
-      ozni_copy(buf + pn.len + 1, q.p, q.len);
-      ozni_index r = find_module(pr, intern(c, buf, pn.len + 1 + q.len));
-      if (r != NONE) {
-        return r;
-      }
+    ozni_index r = find_module(pr, intern_join(c, (ozni_str[]){pn, {".", 1}, q}, 3));
+    if (r != NONE) {
+      return r;
     }
   }
   return find_module(pr, intern(c, q.p, q.len));
@@ -755,9 +755,13 @@ static void report_cycle(cycle_state *st, uint32_t from) {
     return;
   }
   ozni_index next = st->stack[from + (best - from + 1) % len];
-  ozni_str args[32];
+  ozni_str *args = ozni_arena_alloc(pr->c->arena, (len + 1) * sizeof *args);
+  if (args == nullptr) {
+    pr->c->oom = true;
+    return;
+  }
   uint16_t nargs = 0;
-  for (uint32_t k = 0; k <= len && nargs < 32; k++) {
+  for (uint32_t k = 0; k <= len; k++) {
     args[nargs++] = str_of(pr->c, M(pr, st->stack[from + (best - from + k) % len])->name);
   }
   ozni_module *m = M(pr, first);
@@ -1383,14 +1387,11 @@ static void resolve_ingredients(walker *w, ozni_index file, ozni_index first, co
         resolve_expr(w, file, c);
       }
     }
-    ozni_str s = str_of(w->pr->c, item->text);
-    char buf[256];
-    if (!typed && s.len > 0 && s.len < sizeof buf) {
-      ozni_copy(buf, s.p, s.len);
-      if (buf[0] >= 'a' && buf[0] <= 'z') {
-        buf[0] = (char)(buf[0] - 'a' + 'A');
+    ozni_index tname = item->text;
+    if (!typed && str_of(w->pr->c, item->text).len > 0) {
+      if (!ozni_intern_capital(w->pr->c->names, str_of(w->pr->c, item->text), &tname)) {
+        w->pr->c->oom = true;
       }
-      ozni_index tname = intern(w->pr->c, buf, s.len);
       if (lookup_global(w, tname, file, item).kind == F_NONE) {
         report_undefined(w, tname, file, item, true);
       }

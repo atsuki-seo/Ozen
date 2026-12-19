@@ -46,14 +46,14 @@ static void put_path(ozni_buf *b, const ozni_ctx *c, ozni_index file) {
   ozni_buf_puts(b, file < c->nsrcs ? c->srcs[file].path : "?");
 }
 
-static void put_english(ozni_buf *b, const char *name) {
-  for (const char *s = name; *s != '\0'; s++) {
-    if (*s >= 'A' && *s <= 'Z') {
-      char ch = (char)(*s - 'A' + 'a');
+static void put_english(ozni_buf *b, ozni_str name) {
+  for (uint32_t i = 0; i < name.len; i++) {
+    if (name.p[i] >= 'A' && name.p[i] <= 'Z') {
+      char ch = (char)(name.p[i] - 'A' + 'a');
       ozni_buf_put(b, " ", 1);
       ozni_buf_put(b, &ch, 1);
     } else {
-      ozni_buf_put(b, s, 1);
+      ozni_buf_put(b, name.p + i, 1);
     }
   }
 }
@@ -180,16 +180,9 @@ bool ozni_render_check(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
       ozni_buf_puts(b, "]");
     }
     ozni_buf_puts(b, ": ");
-    if (d->name_text != 0) {
-      ozni_str nm = ozni_intern_get(c->names, d->name_text - 1);
-      char tmp[128];
-      size_t len = nm.len < sizeof tmp - 1 ? nm.len : sizeof tmp - 1;
-      ozni_copy(tmp, nm.p, len);
-      tmp[len] = '\0';
-      put_english(b, tmp);
-    } else {
-      put_english(b, ozni_diag_name(d->id));
-    }
+    const char *name = ozni_diag_name(d->id);
+    put_english(b, d->name_text != 0 ? ozni_intern_get(c->names, d->name_text - 1)
+                                     : (ozni_str){name, (uint32_t)strlen(name)});
     ozni_buf_puts(b, "\n");
   }
   *has_errors = counts[OZNI_SEV_ERROR] > 0;

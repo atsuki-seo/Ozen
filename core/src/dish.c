@@ -309,7 +309,7 @@ static value made_list(sema *s, ozni_index ref, food *const *outs, uint32_t n) {
     return out;
   }
   for (uint32_t k = 0; k < n; k++) {
-    value item = {.kind = V_FOOD, .f = outs[k], .ref = k < 9 ? ozni_sema_sub_ref(s, ref, (int)k + 1) : ref};
+    value item = {.kind = V_FOOD, .f = outs[k], .ref = ozni_sema_sub_ref(s, ref, k + 1)};
     ozni_sema_list_push(s, out.items, &item, 0, 0);
   }
   return out;
@@ -553,11 +553,11 @@ static value eval_recipe_body(sema *s, const ozni_node *mk, ozni_index rfile, oz
 static value made_portions(sema *s, value last, bool foods, ozni_index action, const value *shown, uint32_t nshown,
                            const ozni_index *shown_names, const ozni_table *made_allergens, ozni_index ir_from) {
   food *outs[OZNI_LV_combineItems];
-  uint32_t n = 0, cap = last.kind == V_TUPLE ? 9 : OZNI_LV_combineItems;
-  if (foods && ozni_table_count(last.items) > cap) {
+  uint32_t n = 0;
+  if (ozni_table_count(last.items) > OZNI_LV_combineItems) {
     ozni_limit_hit(s->c, OZNI_LI_combineItems);
   }
-  for (ozni_index k = 0; k < ozni_table_count(last.items) && n < cap; k++) {
+  for (ozni_index k = 0; k < ozni_table_count(last.items) && n < OZNI_LV_combineItems; k++) {
     const value *item = foods ? &((const list_item *)ozni_table_get(last.items, k))->v : ozni_table_get(last.items, k);
     food *o = item->kind == V_FOOD ? ozni_sema_food_copy(s, item->f) : nullptr;
     if (o == nullptr) {

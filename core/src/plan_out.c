@@ -38,12 +38,10 @@ static void put_json_food(sema *s, ozni_buf *b, ozni_sched_food f) {
   }
   ozni_str type = S(s, f.type);
   ozni_buf_puts(b, "\"");
+  ozni_str state = f.state != 0 ? S(s, f.state) : (ozni_str){"-", 1};
   ozni_buf_put(b, type.p, type.len);
-  if (f.state != NONE) {
-    ozni_str state = f.state != 0 ? S(s, f.state) : (ozni_str){"-", 1};
-    ozni_buf_puts(b, "/");
-    ozni_buf_put(b, state.p, state.len);
-  }
+  ozni_buf_puts(b, "/");
+  ozni_buf_put(b, state.p, state.len);
   ozni_buf_puts(b, "\"");
 }
 

@@ -584,6 +584,8 @@ typedef enum dish_read : uint8_t { READ_OTHER, READ_SERVINGS, READ_MASS, READ_VO
 
 /* sema.c */
 ozni_index ozni_sema_intern(sema *s, const char *p, size_t n);
+ozni_index ozni_sema_intern_join(sema *s, const ozni_str *parts, uint32_t n);
+ozni_index ozni_sema_capitalized(sema *s, ozni_index name);
 void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, const ozni_str *args,
                     uint16_t nargs);
 void ozni_sema_possible_since(sema *s, ozni_index from);
@@ -767,6 +769,7 @@ void ozni_sema_plate_allergens(sema *s, const ozni_node *plate, const ozni_node 
 
 /* config.c */
 bool ozni_sema_entry_states(sema *s, const kentry *e, ozni_index name);
+bool ozni_sema_entry_field_named(sema *s, const kentry *e, ozni_index name, ozni_qty *out);
 bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out);
 uint32_t ozni_sema_entry_units(sema *s, const kentry *e);
 bool ozni_sema_options_field(sema *s, const char *fname, ozni_qty *out);
@@ -859,7 +862,7 @@ typedef struct builtin_args {
 const ozni_builtin *ozni_builtin_find(ozni_str name);
 builtin_args ozni_builtin_args(sema *s, ozni_index file, const ozni_node *call, const ozni_builtin *b, bool report,
                                const builtin_use *use);
-ozni_index ozni_sema_sub_ref(sema *s, ozni_index ref, int k);
+ozni_index ozni_sema_sub_ref(sema *s, ozni_index ref, uint32_t k);
 value ozni_sema_make_tuple(sema *s, ozni_index ref, food *const *outs, uint32_t n);
 value ozni_sema_eval(sema *s, ozni_index node, vessel_hint *vh, need_note *needs);
 value ozni_sema_eval_option(sema *s, ozni_index node, vessel_hint *vh, need_note *needs, const alt_note *alt);

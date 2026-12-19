@@ -133,14 +133,10 @@ static bool buf_put(lexer *lx, char ch) {
 
 static void push_buffer(lexer *lx, ozni_tok_kind kind, uint32_t start) {
   ozni_index n = ozni_table_count(lx->buf);
-  char small[256];
-  char *text = small;
-  if (n > sizeof small) {
-    text = ozni_arena_alloc(lx->c->arena, n);
-    if (text == nullptr) {
-      lx->ok = false;
-      return;
-    }
+  char *text = ozni_arena_alloc(lx->c->arena, n + 1);
+  if (text == nullptr) {
+    lx->ok = false;
+    return;
   }
   for (ozni_index k = 0; k < n; k++) {
     text[k] = *(const char *)ozni_table_get(lx->buf, k);

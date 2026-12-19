@@ -31,8 +31,8 @@ void ozni_buf_put(ozni_buf *b, const char *s, size_t n) {
 
 void ozni_buf_puts(ozni_buf *b, const char *s) { ozni_buf_put(b, s, strlen(s)); }
 
-uint32_t ozni_u64_digits(char out[20], uint64_t v) {
-  char rev[20];
+uint32_t ozni_u64_digits(char out[OZNI_U64_DIGITS], uint64_t v) {
+  char rev[OZNI_U64_DIGITS];
   uint32_t n = 0;
   do {
     rev[n++] = (char)('0' + v % 10);
@@ -45,7 +45,7 @@ uint32_t ozni_u64_digits(char out[20], uint64_t v) {
 }
 
 void ozni_buf_putu(ozni_buf *b, uint64_t v) {
-  char out[20];
+  char out[OZNI_U64_DIGITS];
   ozni_buf_put(b, out, ozni_u64_digits(out, v));
 }
 

@@ -814,15 +814,7 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param) {
 }
 
 ozni_index ozni_sema_prefixed(sema *s, const char *prefix, ozni_index name) {
-  ozni_str nm = S(s, name);
-  char buf[256];
-  size_t n = strlen(prefix);
-  if (n + nm.len >= sizeof buf) {
-    return name;
-  }
-  ozni_copy(buf, prefix, n);
-  ozni_copy(buf + n, nm.p, nm.len);
-  return ozni_sema_intern(s, buf, n + nm.len);
+  return ozni_sema_intern_join(s, (ozni_str[]){{prefix, (uint32_t)strlen(prefix)}, S(s, name)}, 2);
 }
 
 saved_entry ozni_sema_save_entry(const sema *s) {

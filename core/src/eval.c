@@ -173,16 +173,9 @@ static value eval_binary(sema *s, const ozni_node *n, vessel_hint *vh, need_note
   return unknown();
 }
 
-ozni_index ozni_sema_sub_ref(sema *s, ozni_index ref, int k) {
-  ozni_str r = S(s, ref);
-  char buf[32];
-  if (r.len + 2 >= sizeof buf) {
-    return ref;
-  }
-  ozni_copy(buf, r.p, r.len);
-  buf[r.len] = '.';
-  buf[r.len + 1] = (char)('0' + k);
-  return ozni_sema_intern(s, buf, r.len + 2);
+ozni_index ozni_sema_sub_ref(sema *s, ozni_index ref, uint32_t k) {
+  char num[OZNI_U64_DIGITS];
+  return ozni_sema_intern_join(s, (ozni_str[]){S(s, ref), {".", 1}, {num, ozni_u64_digits(num, k)}}, 3);
 }
 
 value ozni_sema_make_tuple(sema *s, ozni_index ref, food *const *outs, uint32_t n) {
@@ -193,7 +186,7 @@ value ozni_sema_make_tuple(sema *s, ozni_index ref, food *const *outs, uint32_t 
     return out;
   }
   for (uint32_t k = 0; k < n; k++) {
-    value item = {.kind = V_FOOD, .f = outs[k], .ref = ozni_sema_sub_ref(s, ref, (int)k + 1)};
+    value item = {.kind = V_FOOD, .f = outs[k], .ref = ozni_sema_sub_ref(s, ref, k + 1)};
     if (!ozni_table_push(out.items, &item, nullptr)) {
       s->c->oom = true;
     }
@@ -381,19 +374,12 @@ static value eval_member(sema *s, const ozni_node *n) {
     if (e->name != inner->text) {
       continue;
     }
-    ozni_str field = S(s, n->text);
-    char buf[64];
     value v = {.kind = V_QTY};
-    if (field.len >= sizeof buf) {
-      return unknown();
-    }
-    ozni_copy(buf, field.p, field.len);
-    buf[field.len] = '\0';
-    if (ozni_sema_entry_field(s, e, buf, &v.q)) {
+    if (ozni_sema_entry_field_named(s, e, n->text, &v.q)) {
       return v;
     }
     if (!ozni_sema_entry_states(s, e, n->text)) {
-      ozni_str args[2] = {src_text(s, s->eval.file, inner), field};
+      ozni_str args[2] = {src_text(s, s->eval.file, inner), S(s, n->text)};
       diag_node(s, OZNI_D_NAM_valueField, s->eval.file, n, args, 2);
     }
     return unknown();
@@ -909,16 +895,10 @@ static void eval_ingredients(sema *s, const ozni_node *n, vessel_hint *vh, need_
       }
     }
     if (type == 0) {
-      ozni_str nm = S(s, item->text);
-      char buf[256];
-      if (nm.len == 0 || nm.len >= sizeof buf) {
+      if (S(s, item->text).len == 0) {
         continue;
       }
-      ozni_copy(buf, nm.p, nm.len);
-      if (buf[0] >= 'a' && buf[0] <= 'z') {
-        buf[0] = (char)(buf[0] - 'a' + 'A');
-      }
-      type = ozni_sema_intern(s, buf, nm.len);
+      type = ozni_sema_capitalized(s, item->text);
     }
     food *f = tnode != 0 ? ozni_sema_food_typed(s, s->eval.file, tnode, true, 0) : ozni_sema_food_new(s, type);
     if (f == nullptr) {

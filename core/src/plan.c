@@ -22,19 +22,6 @@ static bool until_marked(const sema *s, ozni_index irn) {
   return um != nullptr && um->value != 0;
 }
 
-static ozni_index capitalized(sema *s, ozni_index name) {
-  ozni_str nm = S(s, name);
-  char buf[256];
-  if (nm.len == 0 || nm.len >= sizeof buf) {
-    return name;
-  }
-  ozni_copy(buf, nm.p, nm.len);
-  if (buf[0] >= 'a' && buf[0] <= 'z') {
-    buf[0] = (char)(buf[0] - 'a' + 'A');
-  }
-  return ozni_sema_intern(s, buf, nm.len);
-}
-
 static_assert(OZNI_LANG_N_cleaning == 4 && OZNI_CLEAN_NONE == 0 &&
               LANG_INDEX(cleaning, none, rinse) == OZNI_CLEAN_RINSE &&
               LANG_INDEX(cleaning, none, wash) == OZNI_CLEAN_WASH &&
@@ -45,18 +32,8 @@ static_assert(OZNI_LANG_N_Cleanup == 3 && OZNI_CLEANUP_NONE == 0 &&
               LANG_INDEX(Cleanup, none, afterMeal) == OZNI_CLEANUP_AFTER_MEAL);
 
 static ozni_index unit_label(sema *s, ozni_index entry, uint32_t number) {
-  ozni_str en = S(s, entry);
-  char buf[160];
-  if (en.len + 12 > sizeof buf) {
-    return entry;
-  }
-  ozni_copy(buf, en.p, en.len);
-  size_t len = en.len;
-  buf[len++] = '#';
-  char num[20];
-  uint32_t n = ozni_u64_digits(num, number);
-  ozni_copy(buf + len, num, n);
-  return ozni_sema_intern(s, buf, len + n);
+  char num[OZNI_U64_DIGITS];
+  return ozni_sema_intern_join(s, (ozni_str[]){S(s, entry), {"#", 1}, {num, ozni_u64_digits(num, number)}}, 3);
 }
 
 static bool kind_prop(sema *s, ozni_index kfile, ozni_index knode, ozni_field_id key, ozni_qty *out, uint32_t depth) {
@@ -324,7 +301,7 @@ static uint64_t task_targets(sema *s, const ozni_table *targets, ozni_index tabl
         hit = who < 64 && (mask >> who & 1) != 0 && ozni_sema_person_allergic(s, s->config.dfile, p, t->allergy);
       }
     } else {
-      hit = wnode_has(s, w, t->name) || wnode_has(s, w, capitalized(s, t->name));
+      hit = wnode_has(s, w, t->name) || wnode_has(s, w, ozni_sema_capitalized(s, t->name));
     }
     out |= hit ? (uint64_t)1 << b : 0;
   }
@@ -348,30 +325,6 @@ typedef struct cut_id {
   bool slot;
 } cut_id;
 
-// The range start keyed a cut by its label and its text without references and output in 512 bytes, and gave a
-// longer one no key; the identity keeps that limit, which the schedule shows (I8-9, plan E).
-static uint32_t text_key_len(sema *s, const ozni_ir_node *node) {
-  ozni_str text = S(s, node->text);
-  uint32_t len = S(s, node->label).len;
-  bool output = false;
-  for (size_t i = 0; i < text.len; i++) {
-    if (text.p[i] == '%') {
-      while (i + 1 < text.len && ((text.p[i + 1] >= '0' && text.p[i + 1] <= '9') || text.p[i + 1] == '.')) {
-        i++;
-      }
-      continue;
-    }
-    if (i + 4 <= text.len && memcmp(text.p + i, " -> ", 4) == 0) {
-      output = true;
-    }
-    if (text.p[i] == '[') {
-      output = false;
-    }
-    len += output ? 0 : 1;
-  }
-  return len;
-}
-
 static cut_id cut_identity(sema *s, ozni_index irn, const ozni_ir_node *node) {
   bool cutting = false;
   for (uint32_t r = 0; r < node->nreqs; r++) {
@@ -379,7 +332,7 @@ static cut_id cut_identity(sema *s, ozni_index irn, const ozni_ir_node *node) {
         cutting || str_is(S(s, ((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, node->first_req + r))->text),
                           LANG(CuttingSurface));
   }
-  if (!cutting || node->kind != OZNI_IR_OP || text_key_len(s, node) >= 512) {
+  if (!cutting || node->kind != OZNI_IR_OP) {
     return (cut_id){0};
   }
   cut_id id = {.node = node, .until = until_of(s, irn)};

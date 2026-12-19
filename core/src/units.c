@@ -225,8 +225,7 @@ ozni_index ozni_units_dim_name(const ozni_project *pr, ozni_dimvec d) {
     }
     return id;
   }
-  char buf[128];
-  size_t n = 0;
+  ozni_buf b = {.a = pr->c->allocator};
   bool first = true;
   for (int pass = 0; pass < 2; pass++) {
     for (int k = 0; k < OZNI_MAX_DIMS; k++) {
@@ -238,18 +237,14 @@ ozni_index ozni_units_dim_name(const ozni_project *pr, ozni_dimvec d) {
       first = false;
       ozni_index dim = *(const ozni_index *)ozni_table_get(pr->units->dims, (ozni_index)k);
       ozni_str name = ozni_intern_get(pr->c->names, dim);
-      if (n + strlen(sep) + name.len + 4 >= sizeof buf) {
-        break;
-      }
-      ozni_copy(buf + n, sep, strlen(sep));
-      n += strlen(sep);
-      ozni_copy(buf + n, name.p, name.len);
-      n += name.len;
+      ozni_buf_puts(&b, sep);
+      ozni_buf_put(&b, name.p, name.len);
     }
   }
-  if (!ozni_intern_put(pr->c->names, buf, n, &id)) {
+  if (b.failed || !ozni_intern_put(pr->c->names, b.p != nullptr ? b.p : "", b.len, &id)) {
     pr->c->oom = true;
   }
+  ozni_buf_discard(&b);
   return id;
 }
 
@@ -497,9 +492,13 @@ static void report_cycle(unit_walk *w, uint32_t from) {
     }
   }
   uint32_t len = n - from;
-  ozni_str args[32];
+  ozni_str *args = ozni_arena_alloc(w->pr->c->arena, (len + 1) * sizeof *args);
+  if (args == nullptr) {
+    w->pr->c->oom = true;
+    return;
+  }
   uint16_t nargs = 0;
-  for (uint32_t k = 0; k <= len && nargs < 32; k++) {
+  for (uint32_t k = 0; k <= len; k++) {
     args[nargs++] = unit_text(w, stack_unit(w, from + (best - from + k) % len)->name);
   }
   unit_info *at = stack_unit(w, best);

@@ -730,14 +730,14 @@ static void un_phrases(unbundler *u, const ozni_node *p) {
   uint32_t at = s->span.start + 3, end = s->span.end - 3;
   at += at < end && u->text[at] == '\n' ? 1 : 0;
   ozni_str lang = str_of(u->c, p->text);
-  char mid[80];
-  if (lang.len + 13 > sizeof mid) {
-    un_error(u, "a phrases language name is too long", lang);
+  ozni_buf mid = {.a = u->out->a};
+  ozni_buf_puts(&mid, "phrases/");
+  put_str(&mid, lang);
+  if (mid.failed) {
+    u->out->failed = true;
+    ozni_buf_discard(&mid);
     return;
   }
-  ozni_copy(mid, "phrases/", 8);
-  ozni_copy(mid + 8, lang.p, lang.len);
-  mid[8 + lang.len] = '\0';
   ozni_index cur = NONE;
   uint32_t body = at;
   while (at <= end) {
@@ -752,7 +752,7 @@ static void un_phrases(unbundler *u, const ozni_node *p) {
     if (marker != NONE || at == end) {
       if (cur != NONE) {
         ozni_str pkg = str_of(u->c, un_nd(u, u->froms[cur])->text);
-        un_file(u, cur != 0, pkg, mid, (ozni_str){"", 0}, ".ftl", u->text + body, at - body);
+        un_file(u, cur != 0, pkg, mid.p, (ozni_str){"", 0}, ".ftl", u->text + body, at - body);
       } else if (at > body) {
         un_error(u, "phrases start before a ### package line", lang);
       }
@@ -764,6 +764,7 @@ static void un_phrases(unbundler *u, const ozni_node *p) {
     }
     at = eol < end ? eol + 1 : end;
   }
+  ozni_buf_discard(&mid);
 }
 
 char *ozni_unbundle_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_source *src, int *has_errors) {

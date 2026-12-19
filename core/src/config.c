@@ -9,15 +9,9 @@ static bool spec_search(sema *s, ozni_index kfile, ozni_index knode, ozni_index 
     ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
-  ozni_str name = S(s, nd(s, kfile, knode)->text);
-  char buf[128];
-  if (name.len + 4 < sizeof buf) {
-    ozni_copy(buf, name.p, name.len);
-    ozni_copy(buf + name.len, "Spec", 4);
-    if (ozni_sema_find_from(s, kfile, ozni_sema_intern(s, buf, name.len + 4), sfile, snode) &&
-        nd(s, *sfile, *snode)->kind == OZNI_N_Type) {
-      return true;
-    }
+  ozni_index spec = ozni_sema_intern_join(s, (ozni_str[]){S(s, nd(s, kfile, knode)->text), {"Spec", 4}}, 2);
+  if (ozni_sema_find_from(s, kfile, spec, sfile, snode) && nd(s, *sfile, *snode)->kind == OZNI_N_Type) {
+    return true;
   }
   for (ozni_index c = nd(s, kfile, knode)->first; c != 0; c = nd(s, kfile, c)->next) {
     ozni_index tf, tn;
@@ -70,9 +64,13 @@ static bool entry_value(sema *s, const kentry *e, ozni_index name, count_at *at,
   return def != 0 && ozni_sema_typed_qty(s, ff, def, ff, field_type_node(s, ff, fn), out);
 }
 
-bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out) {
+bool ozni_sema_entry_field_named(sema *s, const kentry *e, ozni_index name, ozni_qty *out) {
   count_at at;
-  return entry_value(s, e, ozni_sema_intern(s, fname, strlen(fname)), &at, out);
+  return entry_value(s, e, name, &at, out);
+}
+
+bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out) {
+  return ozni_sema_entry_field_named(s, e, ozni_sema_intern(s, fname, strlen(fname)), out);
 }
 
 static bool entry_count(sema *s, const kentry *e, const char *fname, ozni_limit_id row, uint32_t *n) {
@@ -445,14 +443,7 @@ static bool check_operand(sema *s, ozni_index tfile, ozni_index node, ozni_qty *
       for (ozni_index k = 0; s->config.kentries != nullptr && k < ozni_table_count(s->config.kentries); k++) {
         const kentry *e = ozni_table_get(s->config.kentries, k);
         if (e->name == inner->text) {
-          ozni_str field = S(s, n->text);
-          char buf[64];
-          if (field.len >= sizeof buf) {
-            return false;
-          }
-          ozni_copy(buf, field.p, field.len);
-          buf[field.len] = '\0';
-          return ozni_sema_entry_field(s, e, buf, out);
+          return ozni_sema_entry_field_named(s, e, n->text, out);
         }
       }
     }
