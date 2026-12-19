@@ -1,0 +1,8 @@
+error NAM001 undefined default-undefined.ozen:4:16-4:20 args=["soon"]: undefined
+error NAM001 undefined default-undefined.ozen:6:33-6:38 args=["later"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1
+error NAM001 undefined default-undefined.ozen:4:16-4:20 args=["soon"]: undefined
+error NAM001 undefined default-undefined.ozen:6:33-6:38 args=["later"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1

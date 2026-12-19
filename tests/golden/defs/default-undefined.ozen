@@ -1,0 +1,9 @@
+// args: check
+// args: debug definitions
+type Guest {
+  wait: Time = soon
+}
+action pause(x: Food, n: Time = later) -> x<form: pieces(slice, 3 mm)> {
+  uses hands
+  takes n
+}
