@@ -6,5 +6,8 @@ schedule twoStocks level=2 cooks=1
   1200..1200 (1200) %9 combine unattended
   1200..1500 (1500) %10 simmer unattended [stove#1, pot#2]
   total 1500
-result ok errors=0 warnings=0 infos=0
+info EST016 heatingNotJudged first-element.ozen:22:19-22:48 args=["simmer", "Pork", "done"]: heating not judged
+info EST016 heatingNotJudged first-element.ozen:23:22-23:54 args=["simmer", "Chicken", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

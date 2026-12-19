@@ -17,5 +17,7 @@ error TYP013 axisValue internal-allergens-over.ozen:2:250-2:253 args=["AllergenK
 error TYP013 axisValue internal-allergens-over.ozen:2:265-2:268 args=["AllergenKind", "k17"]: axis value
 info SCH009 criticalPath internal-allergens-over.ozen:6:8-6:12 args=["780 s"]: critical path
 error SAF008 safetyUnknown internal-allergens-over.ozen:7:17-7:31 args=["Odd", "TYP013"]: safety unknown
-result error errors=18 warnings=0 infos=1
+info EST016 heatingNotJudged internal-allergens-over.ozen:8:14-8:57 args=["boil", "Odd", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=18 warnings=0 infos=2
 exit 1

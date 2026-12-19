@@ -1,6 +1,8 @@
 info SCH009 criticalPath list-literal-used.ozen:2:8-2:12 args=["300 s"]: critical path
 error LIN006 unended list-literal-used.ozen:8:7-8:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+info EST016 heatingNotJudged list-literal-used.ozen:8:15-8:31 args=["fry", "Pork", "done"]: heating not judged
 error SAF001 undercooked list-literal-used.ozen:9:14-9:36 args=["Pork", "raw"]: undercooked
 error LIN001 doubleUse list-literal-used.ozen:9:30-9:34 args=["pork"]: double use
-result error errors=3 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=2
 exit 1

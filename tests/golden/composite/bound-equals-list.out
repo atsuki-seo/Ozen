@@ -67,10 +67,13 @@ info SCH009 criticalPath bound-equals-list.ozen:38:8-38:18 args=["180 s"]: criti
 info SCH009 criticalPath bound-equals-list.ozen:46:8-46:15 args=["660 s"]: critical path
 info SCH009 criticalPath bound-equals-list.ozen:53:8-53:16 args=["660 s"]: critical path
 info SCH009 criticalPath bound-equals-list.ozen:61:8-61:19 args=["1260 s"]: critical path
+info EST016 heatingNotJudged bound-equals-list.ozen:67:16-67:61 args=["boil", "Carrot", "done"]: heating not judged
 error SAF007 soilServed bound-equals-list.ozen:68:3-68:28 args=["Carrot"]: soil served
 error TYP006 stateRequired bound-equals-list.ozen:68:21-68:26 args=["holdWarm", "x", "sugar"]: state required
 info SCH009 criticalPath bound-equals-list.ozen:70:8-70:20 args=["1260 s"]: critical path
+info EST016 heatingNotJudged bound-equals-list.ozen:76:16-76:61 args=["boil", "Carrot", "done"]: heating not judged
 error SAF007 soilServed bound-equals-list.ozen:78:3-78:18 args=["Carrot"]: soil served
 error TYP006 stateRequired bound-equals-list.ozen:78:12-78:17 args=["holdWarm", "x", "mixed"]: state required
-result error errors=6 warnings=0 infos=8
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=6 warnings=0 infos=10
 exit 1

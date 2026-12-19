@@ -1,9 +1,10 @@
 info SCH009 criticalPath concentration-media.ozen:8:8-8:14 args=["900 s"]: critical path
+info EST016 heatingNotJudged concentration-media.ozen:15:16-15:68 args=["boil", "Carrot", "done"]: heating not judged
 info SCH009 criticalPath concentration-media.ozen:18:8-18:16 args=["660 s"]: critical path
 error TYP041 concentrationMismatch concentration-media.ozen:18:20-18:32 args=["simmered", "Salt", "0.9..1.1 %", "0.332..0.333 %", "definite"]: concentration mismatch
 warning EST013 shortHeating concentration-media.ozen:24:16-24:80 args=["simmer", "Carrot", "300 s", "485..729 s"]: short heating
 info SCH009 criticalPath concentration-media.ozen:26:8-26:12 args=["3180 s"]: critical path
 info SCH003 variantChosen concentration-media.ozen:32:16-32:49 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=1 infos=4
+result error errors=1 warnings=1 infos=5
 exit 1

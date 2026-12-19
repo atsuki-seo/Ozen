@@ -1,5 +1,7 @@
 error SAF008 safetyUnknown kind-follow-vessel.ozen:18:5-18:15 args=["Pot", "TYP029"]: safety unknown
 error TYP029 declarationKind kind-follow-vessel.ozen:18:5-18:8 args=["Pot", "ingredient, alias", "kind"]: declaration kind
+info EST016 heatingNotJudged kind-follow-vessel.ozen:20:16-20:36 args=["simmer", "Dashi", "done"]: heating not judged
 error TYP029 declarationKind kind-follow-vessel.ozen:27:24-27:29 args=["Onion", "vessel, a property made with vesselOrder", "ingredient"]: declaration kind
-result error errors=3 warnings=0 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=1
 exit 1

@@ -10,5 +10,7 @@ ir measured
   %9 = op boilWater %8 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
   %10 = op boil %7, %9 time=780 s : Mixture<contains Rice>, Water<temp: boiling> -> Mixture<contains Rice<doneness: done>> 300 g [HeatSource<stovetop>, Pot; 780 s; unattended]
 info SCH009 criticalPath builtins-other.ozen:7:8-7:16 args=["1380 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged builtins-other.ozen:18:16-18:98 args=["boil", "Rice", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

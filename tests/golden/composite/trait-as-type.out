@@ -1,4 +1,6 @@
 info SCH009 criticalPath trait-as-type.ozen:13:8-13:12 args=["600 s"]: critical path
+info EST016 heatingNotJudged trait-as-type.ozen:14:16-14:36 args=["simmer", "Beef", "done"] via trait-as-type.ozen:48:16-48:38: heating not judged
+info EST016 heatingNotJudged trait-as-type.ozen:14:16-14:36 args=["simmer", "Pork", "done"] via trait-as-type.ozen:48:16-48:38: heating not judged
 info SCH009 criticalPath trait-as-type.ozen:16:8-16:13 args=["0 s"]: critical path
 error SAF001 undercooked trait-as-type.ozen:21:16-21:38 args=["Pork", "raw"]: undercooked
 info SCH009 criticalPath trait-as-type.ozen:23:8-23:13 args=["0 s"]: critical path
@@ -11,5 +13,6 @@ error SAF001 undercooked trait-as-type.ozen:41:15-41:44 args=["Beef", "raw"]: un
 error SAF001 undercooked trait-as-type.ozen:41:15-41:44 args=["Pork", "raw"]: undercooked
 info SCH009 criticalPath trait-as-type.ozen:43:6-43:11 args=["630 s"]: critical path
 error TYP006 stateRequired trait-as-type.ozen:45:32-45:37 args=["stew", "base", "first"]: state required
-result error errors=8 warnings=0 infos=5
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=8 warnings=0 infos=7
 exit 1

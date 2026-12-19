@@ -4,6 +4,9 @@ schedule friedPotato level=2 cooks=1
   780..960 (960) %5 deepFry by cook1 [stove#1, pot#1]
   960..990 (966) %4 discard by cook1
   total 990
+info EST016 heatingNotJudged same-temp.ozen:15:15-15:50 args=["deepFry", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged same-temp.ozen:17:16-17:51 args=["deepFry", "Potato", "done"]: heating not judged
 error SAF007 soilServed same-temp.ozen:17:16-17:51 args=["Potato"]: soil served
-result error errors=1 warnings=0 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

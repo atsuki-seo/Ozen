@@ -1,4 +1,6 @@
 info SCH009 criticalPath while-warm-strict-ok.ozen:2:8-2:12 args=["300 s"]: critical path
+info EST016 heatingNotJudged while-warm-strict-ok.ozen:4:18-4:38 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath while-warm-strict-ok.ozen:6:6-6:12 args=["360 s"]: critical path
-result ok errors=0 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
 exit 0

@@ -2,8 +2,9 @@ info EST007 estimatesOverride estimates-properties-bundled.ozen:10:1-10:25 args=
 info ASM002 noPlating estimates-properties-bundled.ozen:12:8-12:15 args=["karaage"]: no plating
 info ASM004 unlimitedEquipment estimates-properties-bundled.ozen:12:8-12:15: unlimited equipment
 info SCH009 criticalPath estimates-properties-bundled.ozen:12:8-12:15 args=["5880 s"]: critical path
+info EST016 heatingNotJudged estimates-properties-bundled.ozen:17:15-17:60 args=["deepFry", "Chicken", "done"]: heating not judged
 info ASM007 provisionalValue estimates-properties-bundled.ozen:17:23-17:47 args=["cut"]: provisional value
 warning EST014 hazardWait estimates-properties-bundled.ozen:18:16-18:34 args=["Chicken", "5400 s", "3600 s"]: hazard wait
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=1 infos=5
+result ok errors=0 warnings=1 infos=6
 exit 0

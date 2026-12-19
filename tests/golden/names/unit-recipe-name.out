@@ -7,9 +7,10 @@ ir kg
   %1 = in onion : Onion 1000 g
   %2 = op fry %1 time=120 s heat=medium : Onion -> Onion<doneness: done, browning: light> 1000 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 120 s]
 info SCH009 criticalPath unit-recipe-name.ozen:2:8-2:11 args=["900 s"]: critical path
+info EST016 heatingNotJudged unit-recipe-name.ozen:4:16-4:62 args=["boil", "Carrot", "done"]: heating not judged
 error SAF007 soilServed unit-recipe-name.ozen:4:16-4:62 args=["Carrot"]: soil served
 info SCH009 criticalPath unit-recipe-name.ozen:6:8-6:10 args=["120 s"]: critical path
 warning EST013 shortHeating unit-recipe-name.ozen:8:15-8:34 args=["fry", "Onion", "120 s", "340..7532 s"]: short heating
 estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
-result error errors=1 warnings=1 infos=2
+result error errors=1 warnings=1 infos=3
 exit 1

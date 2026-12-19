@@ -4,5 +4,7 @@ exit 1
 info ASM002 noPlating entry-package-field.ozen:10:8-10:12 args=["soup"]: no plating
 info ASM004 unlimitedEquipment entry-package-field.ozen:10:8-10:12: unlimited equipment
 info SCH009 criticalPath entry-package-field.ozen:10:8-10:12 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=3
+info EST016 heatingNotJudged entry-package-field.ozen:14:18-14:38 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=4
 exit 0

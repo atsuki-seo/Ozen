@@ -1,5 +1,7 @@
+info EST016 heatingNotJudged make-servings-given.ozen:6:14-6:33 args=["simmer", "Tofu", "done"] via make-servings-given.ozen:10:14-10:40: heating not judged
 info ASM004 unlimitedEquipment make-servings-given.ozen:9:6-9:12: unlimited equipment
 info SCH009 criticalPath make-servings-given.ozen:9:6-9:12 args=["360 s"]: critical path
 info ASM007 provisionalValue make-servings-given.ozen:12:5-12:41 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=3
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -11,5 +11,7 @@ schedule riceAfterSoil level=2 cooks=1
   total 1440
 info SCH006 washInserted raw-edible-derived.ozen:25:17-25:37 args=["board#1", "soil"]: wash inserted
 info SCH006 washInserted raw-edible-derived.ozen:33:17-33:36 args=["board#1", "soil"]: wash inserted
-result ok errors=0 warnings=0 infos=2
+info EST016 heatingNotJudged raw-edible-derived.ozen:34:16-34:39 args=["simmer", "Rice", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
 exit 0

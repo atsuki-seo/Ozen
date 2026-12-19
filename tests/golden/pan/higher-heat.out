@@ -6,5 +6,8 @@ schedule friedPork level=2 cooks=1
   540..720 (720) %5 fry by cook1 [stove#1, pan#1]
   720..750 (726) %4 discard by cook1
   total 750
-result ok errors=0 warnings=0 infos=0
+info EST016 heatingNotJudged higher-heat.ozen:12:15-12:49 args=["fry", "Pork", "done"]: heating not judged
+info EST016 heatingNotJudged higher-heat.ozen:14:16-14:48 args=["fry", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

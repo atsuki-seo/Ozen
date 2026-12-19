@@ -1,3 +1,5 @@
 info ASM007 provisionalValue level-2.ozen:2:35-2:53 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged level-2.ozen:4:15-4:31 args=["fry", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

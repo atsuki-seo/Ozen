@@ -1,4 +1,6 @@
 info SCH009 criticalPath annotation-dim.ozen:2:8-2:12 args=["360 s"]: critical path
+info EST016 heatingNotJudged annotation-dim.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: heating not judged
 error TYP001 dimension annotation-dim.ozen:8:57-8:61 args=["Mass", "Time"]: dimension
-result error errors=1 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

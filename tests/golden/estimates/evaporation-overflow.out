@@ -2,7 +2,8 @@ info EST007 estimatesOverride evaporation-overflow.ozen:2:1-2:109 args=["evapora
 info EST007 estimatesOverride evaporation-overflow.ozen:3:1-3:97 args=["riseTime", "estimates.prelude"]: estimates override
 info SCH009 criticalPath evaporation-overflow.ozen:4:8-4:16 args=["15780 s"]: critical path
 info SCH009 criticalPath evaporation-overflow.ozen:8:8-8:20 args=["15780 s"]: critical path
+info EST016 heatingNotJudged evaporation-overflow.ozen:10:14-10:112 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath evaporation-overflow.ozen:12:8-12:16 args=["3900 s"]: critical path
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=5
+result ok errors=0 warnings=0 infos=6
 exit 0

@@ -12,14 +12,22 @@ ir noWeight
   %2 = in croutons : Crouton 2 pcs
   %3 = op plump %1, %2 time=1200 s : Rice, Crouton -> Rice<doneness: done> [HeatSource<stovetop>, Pot; 1200 s; unattended]
 info SCH009 criticalPath absorbs-amount.ozen:12:8-12:14 args=["1380 s"]: critical path
+info EST016 heatingNotJudged absorbs-amount.ozen:17:17-17:51 args=["plump", "Rice", "done"]: heating not judged
 info SCH009 criticalPath absorbs-amount.ozen:19:8-19:16 args=["1200 s"]: critical path
+info EST016 heatingNotJudged absorbs-amount.ozen:24:17-24:43 args=["plump", "Rice", "done"]: heating not judged
 info SCH009 criticalPath absorbs-amount.ozen:26:8-26:16 args=["1200 s"]: critical path
+info EST016 heatingNotJudged absorbs-amount.ozen:31:17-31:46 args=["plump", "Rice", "done"]: heating not judged
 error TYP002 densityMissing absorbs-amount.ozen:31:29-31:37 args=["Crouton"]: density missing
-result error errors=1 warnings=0 infos=3
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=6
 exit 1
 info SCH009 criticalPath absorbs-amount.ozen:12:8-12:14 args=["1380 s"]: critical path
+info EST016 heatingNotJudged absorbs-amount.ozen:17:17-17:51 args=["plump", "Rice", "done"]: heating not judged
 info SCH009 criticalPath absorbs-amount.ozen:19:8-19:16 args=["1200 s"]: critical path
+info EST016 heatingNotJudged absorbs-amount.ozen:24:17-24:43 args=["plump", "Rice", "done"]: heating not judged
 info SCH009 criticalPath absorbs-amount.ozen:26:8-26:16 args=["1200 s"]: critical path
+info EST016 heatingNotJudged absorbs-amount.ozen:31:17-31:46 args=["plump", "Rice", "done"]: heating not judged
 error TYP002 densityMissing absorbs-amount.ozen:31:29-31:37 args=["Crouton"]: density missing
-result error errors=1 warnings=0 infos=3
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=6
 exit 1

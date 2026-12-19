@@ -12,5 +12,7 @@ record broth checks=on
   coverage ingredient 1 referred refs=1
   coverage step 1 referred refs=1 alternative reason="a pot also works"
 info SCH009 criticalPath not-recorded-and-referred-record.ozen:5:8-5:13 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged not-recorded-and-referred-record.ozen:10:16-10:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

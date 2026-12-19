@@ -1,4 +1,6 @@
 info SCH009 criticalPath mixture-par.ozen:4:8-4:20 args=["900 s"]: critical path
+info EST016 heatingNotJudged mixture-par.ozen:9:16-9:65 args=["simmer", "Chicken", "done"]: heating not judged
 warning SAF006 lightlyCooked mixture-par.ozen:11:17-11:41 args=["Egg"]: lightly cooked
-result ok errors=0 warnings=1 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=2
 exit 0

@@ -4,5 +4,7 @@ recipe botanNabe
   %1 = combine([boar, salt]) : Mixture<contains BoarCut, contains Salt> 92..112 g with Hazard
   %2 = fry(%1, 300 s) : Mixture<contains BoarCut<doneness: done>, contains Salt> 92..112 g with Hazard
 info SCH009 criticalPath alias-widest-range.ozen:22:8-22:17 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged alias-widest-range.ozen:27:15-27:39 args=["fry", "BoarCut", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

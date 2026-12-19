@@ -1,3 +1,6 @@
+info EST016 heatingNotJudged none-default-plain.ozen:24:14-24:32 args=["steep", "Milk", "done"]: heating not judged
+info EST016 heatingNotJudged none-default-plain.ozen:25:17-25:72 args=["steep", "Pork", "done"]: heating not judged
 warning SCH012 durationUnknown none-default-plain.ozen:28:15-28:91 args=["warmFor"]: duration unknown
-result ok errors=0 warnings=1 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=2
 exit 0

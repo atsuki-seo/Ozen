@@ -14,8 +14,10 @@ error REC004 positionMissing schedule-menu.ozen:6:8-6:12 args=["servings"]: posi
 error REC005 sourceMissing schedule-menu.ozen:6:8-6:12 args=["soup"]: source missing
 error REC004 positionMissing schedule-menu.ozen:7:17-7:30 args=["dashi"]: position missing
 error REC004 positionMissing schedule-menu.ozen:8:3-8:48 args=["simmer"]: position missing
+info EST016 heatingNotJudged schedule-menu.ozen:8:16-8:48 args=["simmer", "Dashi", "done"]: heating not judged
 info ASM002 noPlating schedule-menu.ozen:10:6-10:12 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment schedule-menu.ozen:10:6-10:12: unlimited equipment
 info ASM007 provisionalValue schedule-menu.ozen:12:3-12:15 args=["discard"]: provisional value
-result error errors=8 warnings=1 infos=4
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=8 warnings=1 infos=5
 exit 1

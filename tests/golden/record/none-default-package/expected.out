@@ -5,8 +5,11 @@ info SCH009 criticalPath recipes/mine.ozen:3:8-3:12 args=["420 s"]: critical pat
 error REC004 positionMissing recipes/mine.ozen:5:5-5:17 args=["milk"]: position missing
 error REC004 positionMissing recipes/mine.ozen:6:5-6:18 args=["dashi"]: position missing
 error REC004 positionMissing recipes/mine.ozen:8:3-8:35 args=["steep"]: position missing
+info EST016 heatingNotJudged recipes/mine.ozen:8:17-8:35 args=["steep", "Milk", "done"]: heating not judged
 error REC004 positionMissing recipes/mine.ozen:9:3-9:34 args=["tint"]: position missing
+info EST016 heatingNotJudged recipes/mine.ozen:9:16-9:34 args=["tint", "Dashi", "done"]: heating not judged
 error REC002 defaultArgument recipes/mine.ozen:9:16-9:34 args=["tint", "cover", "light"]: default argument
 error REC004 positionMissing recipes/mine.ozen:10:3-10:36 args=["mix"]: position missing
-result error errors=9 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=9 warnings=0 infos=3
 exit 1

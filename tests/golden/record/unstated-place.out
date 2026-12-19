@@ -33,7 +33,9 @@ error TYP024 unstatedPlace unstated-place.ozen:32:32-32:42: unstated place
 error REC004 positionMissing unstated-place.ozen:33:17-33:28 args=["rice"]: position missing
 error REC004 positionMissing unstated-place.ozen:33:30-33:53 args=["boilingWater"]: position missing
 error REC004 positionMissing unstated-place.ozen:34:3-34:65 args=["wash"]: position missing
+info EST016 heatingNotJudged unstated-place.ozen:34:16-34:65 args=["boil", "Rice", "done"]: heating not judged
 error TYP024 unstatedPlace unstated-place.ozen:37:32-37:42: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:40:10-40:20: unstated place
-result error errors=35 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=35 warnings=0 infos=3
 exit 1

@@ -8,5 +8,7 @@ ir curry
 info ASM004 unlimitedEquipment single-recipe-ir.ozen:2:8-2:13: unlimited equipment
 info SCH009 criticalPath single-recipe-ir.ozen:2:8-2:13 args=["1260 s"]: critical path
 info ASM007 provisionalValue single-recipe-ir.ozen:2:14-2:43 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=3
+info EST016 heatingNotJudged single-recipe-ir.ozen:7:18-7:46 args=["simmer", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -9,5 +9,7 @@ info SCH009 criticalPath sum-two-units.ozen:2:8-2:13 args=["300 s"]: critical pa
 error REC004 positionMissing sum-two-units.ozen:4:5-4:18 args=["dashi"]: position missing
 error REC004 positionMissing sum-two-units.ozen:5:5-5:30 args=["sugar"]: position missing
 error REC004 positionMissing sum-two-units.ozen:7:3-7:56 args=["simmer"]: position missing
-result error errors=5 warnings=0 infos=1
+info EST016 heatingNotJudged sum-two-units.ozen:7:16-7:56 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=5 warnings=0 infos=2
 exit 1

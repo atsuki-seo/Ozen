@@ -49,11 +49,17 @@ record five checks=off
   argument %2 heat stated
   duration %2 stated
 info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: critical path
+info EST016 heatingNotJudged origin-servings.ozen:5:16-5:47 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: critical path
+info EST016 heatingNotJudged origin-servings.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: critical path
+info EST016 heatingNotJudged origin-servings.ozen:13:16-13:47 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: critical path
+info EST016 heatingNotJudged origin-servings.ozen:17:16-17:47 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=5
+info EST016 heatingNotJudged origin-servings.ozen:21:16-21:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=10
 exit 0
 recipe one
   requires HeatSource<stovetop>, Pot
@@ -66,9 +72,15 @@ recipe four
 recipe five
   requires HeatSource<stovetop>, Pot
 info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: critical path
+info EST016 heatingNotJudged origin-servings.ozen:5:16-5:47 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: critical path
+info EST016 heatingNotJudged origin-servings.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: critical path
+info EST016 heatingNotJudged origin-servings.ozen:13:16-13:47 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: critical path
+info EST016 heatingNotJudged origin-servings.ozen:17:16-17:47 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=5
+info EST016 heatingNotJudged origin-servings.ozen:21:16-21:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=10
 exit 0

@@ -1,3 +1,5 @@
 warning SCH012 durationUnknown until-vague-off.ozen:7:16-7:84 args=["simmer"]: duration unknown
-result ok errors=0 warnings=1 infos=0
+info EST016 heatingNotJudged until-vague-off.ozen:8:15-8:91 args=["simmer", "Beef", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=1
 exit 0

@@ -1,14 +1,24 @@
+info EST016 heatingNotJudged volume-bounds.ozen:19:14-19:46 args=["simmer", "Dashi", "done"]: heating not judged
 info ASM011 volumeUnknown volume-bounds.ozen:21:35-21:39 args=["Cabbage", "SoupBowl"]: volume unknown
 warning SCH001 vesselOverflow volume-bounds.ozen:21:35-21:39 args=["SoupBowl", "300 ml", "200 ml"]: vessel overflow
+info EST016 heatingNotJudged volume-bounds.ozen:29:14-29:46 args=["simmer", "Dashi", "done"]: heating not judged
 info ASM011 volumeUnknown volume-bounds.ozen:31:35-31:39 args=["Cabbage", "SoupBowl"]: volume unknown
 info SCH001 vesselOverflow volume-bounds.ozen:31:35-31:39 args=["SoupBowl", "100 ml", "200 ml"]: vessel overflow
+info EST016 heatingNotJudged volume-bounds.ozen:36:14-36:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged volume-bounds.ozen:43:14-43:36 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow volume-bounds.ozen:45:35-45:39 args=["SoupBowl", "250 ml", "200 ml"]: vessel overflow
-result ok errors=0 warnings=2 infos=3
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=2 infos=7
 exit 0
+info EST016 heatingNotJudged volume-bounds.ozen:19:14-19:46 args=["simmer", "Dashi", "done"]: heating not judged
 info ASM011 volumeUnknown volume-bounds.ozen:21:35-21:39 args=["Cabbage", "SoupBowl"]: volume unknown
 warning SCH001 vesselOverflow volume-bounds.ozen:21:35-21:39 args=["SoupBowl", "300 ml", "200 ml"]: vessel overflow
+info EST016 heatingNotJudged volume-bounds.ozen:29:14-29:46 args=["simmer", "Dashi", "done"]: heating not judged
 info ASM011 volumeUnknown volume-bounds.ozen:31:35-31:39 args=["Cabbage", "SoupBowl"]: volume unknown
 warning SCH001 vesselOverflow volume-bounds.ozen:31:35-31:39 args=["SoupBowl", "100 ml", "200 ml"]: vessel overflow
+info EST016 heatingNotJudged volume-bounds.ozen:36:14-36:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged volume-bounds.ozen:43:14-43:36 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow volume-bounds.ozen:45:35-45:39 args=["SoupBowl", "250 ml", "200 ml"]: vessel overflow
-result ok errors=0 warnings=3 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=3 infos=6
 exit 0

@@ -5,7 +5,9 @@ error TYP014 vesselLiquid dish-bundled.ozen:25:36-25:40 args=["soup", "FlatPlate
 error TYP042 serveTemperature dish-bundled.ozen:25:36-25:40 args=["soup", "chilled", "room", "food"]: serve temperature
 warning OZN901 big dish-bundled.ozen:33:42-33:51 via dish-bundled.ozen:23:14-23:28: big
 error TYP041 concentrationMismatch dish-bundled.ozen:33:42-33:51 args=["onionSoup", "Salt", "0.3..1.2 %", "4.386..5.172 %", "definite"] via dish-bundled.ozen:23:14-23:28: concentration mismatch
+info EST016 heatingNotJudged dish-bundled.ozen:39:14-39:79 args=["simmer", "Dashi", "done"]: heating not judged
 info ASM007 provisionalValue dish-bundled.ozen:39:22-39:56 args=["cut"]: provisional value
 info ASM007 provisionalValue dish-bundled.ozen:39:22-39:35 args=["peel"]: provisional value
-result error errors=3 warnings=1 infos=5
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=1 infos=6
 exit 1

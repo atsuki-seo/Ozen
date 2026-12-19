@@ -4,5 +4,7 @@ recipe halves
   %2 = combine([%1.1, %1.2]) : Mixture<contains Buri<head>, contains Buri<collar>> 0.2..0.28 pcs with Hazard, RawEdible
   %3 = simmer(%2, 300 s) : Mixture<contains Buri<head, doneness: done>, contains Buri<collar, doneness: done>> 0.2..0.28 pcs with Hazard, RawEdible
 info SCH009 criticalPath out-tuple.ozen:5:8-5:14 args=["480 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged out-tuple.ozen:10:13-10:42 args=["simmer", "Buri", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

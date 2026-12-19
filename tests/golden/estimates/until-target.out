@@ -1,4 +1,6 @@
 info SCH009 criticalPath until-target.ozen:2:8-2:19 args=["900 s"]: critical path
+info EST016 heatingNotJudged until-target.ozen:7:14-7:67 args=["boil", "Onion", "done"]: heating not judged
 error TYP023 untilTarget until-target.ozen:7:85-7:100 args=["simmer", "doneness >= par"]: until target
-result error errors=1 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

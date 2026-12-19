@@ -1,6 +1,9 @@
 error REC005 sourceMissing source-missing.ozen:5:8-5:16 args=["noSource"]: source missing
 info SCH009 criticalPath source-missing.ozen:5:8-5:16 args=["300 s"]: critical path
+info EST016 heatingNotJudged source-missing.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: heating not judged
 error REC005 sourceMissing source-missing.ozen:9:8-9:15 args=["noLines"]: source missing
 info SCH009 criticalPath source-missing.ozen:9:8-9:15 args=["300 s"]: critical path
-result error errors=2 warnings=0 infos=2
+info EST016 heatingNotJudged source-missing.ozen:11:16-11:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=4
 exit 1

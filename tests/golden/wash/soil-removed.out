@@ -19,6 +19,7 @@ info SCH009 criticalPath soil-removed.ozen:7:8-7:14 args=["180 s"]: critical pat
 info SCH009 criticalPath soil-removed.ozen:12:8-12:16 args=["660 s"]: critical path
 warning EST013 shortHeating soil-removed.ozen:14:16-14:40 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
 info SCH009 criticalPath soil-removed.ozen:17:8-17:13 args=["660 s"]: critical path
+info EST016 heatingNotJudged soil-removed.ozen:19:16-19:37 args=["fry", "Potato", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=4
+result ok errors=0 warnings=1 infos=5
 exit 0

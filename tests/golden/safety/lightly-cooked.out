@@ -1,35 +1,50 @@
 info SCH009 criticalPath lightly-cooked.ozen:18:8-18:15 args=["720 s"]: critical path
+info EST016 heatingNotJudged lightly-cooked.ozen:23:14-23:69 args=["parboil", "Egg", "par"]: heating not judged
 warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: lightly cooked
 info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: critical path
 error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: undercooked
 info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: critical path
+info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: heating not judged
 info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: critical path
 info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: critical path
+info EST016 heatingNotJudged lightly-cooked.ozen:51:18-51:66 args=["parboil", "Chicken", "par"]: heating not judged
 error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: undercooked
 info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: critical path
-result error errors=2 warnings=1 infos=6
+info EST016 heatingNotJudged lightly-cooked.ozen:57:15-57:31 args=["fry", "Beef", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=1 infos=10
 exit 1
 info SAF002 fixedSeverity lightly-cooked.ozen:1:1-1:1 args=["lightlyCooked"]: fixed severity
 info SCH009 criticalPath lightly-cooked.ozen:18:8-18:15 args=["720 s"]: critical path
+info EST016 heatingNotJudged lightly-cooked.ozen:23:14-23:69 args=["parboil", "Egg", "par"]: heating not judged
 warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: lightly cooked
 info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: critical path
 error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: undercooked
 info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: critical path
+info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: heating not judged
 info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: critical path
 info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: critical path
+info EST016 heatingNotJudged lightly-cooked.ozen:51:18-51:66 args=["parboil", "Chicken", "par"]: heating not judged
 error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: undercooked
 info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: critical path
-result error errors=2 warnings=1 infos=7
+info EST016 heatingNotJudged lightly-cooked.ozen:57:15-57:31 args=["fry", "Beef", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=1 infos=11
 exit 1
 info SAF002 fixedSeverity lightly-cooked.ozen:1:1-1:1 args=["SAF"]: fixed severity
 info SCH009 criticalPath lightly-cooked.ozen:18:8-18:15 args=["720 s"]: critical path
+info EST016 heatingNotJudged lightly-cooked.ozen:23:14-23:69 args=["parboil", "Egg", "par"]: heating not judged
 warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: lightly cooked
 info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: critical path
 error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: undercooked
 info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: critical path
+info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: heating not judged
 info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: critical path
 info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: critical path
+info EST016 heatingNotJudged lightly-cooked.ozen:51:18-51:66 args=["parboil", "Chicken", "par"]: heating not judged
 error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: undercooked
 info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: critical path
-result error errors=2 warnings=1 infos=7
+info EST016 heatingNotJudged lightly-cooked.ozen:57:15-57:31 args=["fry", "Beef", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=1 infos=11
 exit 1

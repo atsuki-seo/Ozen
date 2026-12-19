@@ -1,5 +1,8 @@
 info SCH009 criticalPath oil-consumed.ozen:1:8-1:19 args=["210 s"]: critical path
+info EST016 heatingNotJudged oil-consumed.ozen:6:15-6:46 args=["deepFry", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged oil-consumed.ozen:8:16-8:47 args=["deepFry", "Potato", "done"]: heating not judged
 error SAF007 soilServed oil-consumed.ozen:8:16-8:47 args=["Potato"]: soil served
 error LIN001 doubleUse oil-consumed.ozen:8:36-8:39 args=["oil"]: double use
-result error errors=2 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=3
 exit 1

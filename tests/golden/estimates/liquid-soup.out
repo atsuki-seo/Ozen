@@ -1,5 +1,6 @@
 info SCH009 criticalPath liquid-soup.ozen:2:8-2:17 args=["960 s"]: critical path
+info EST016 heatingNotJudged liquid-soup.ozen:8:14-8:45 args=["simmer", "Dashi", "done"]: heating not judged
 warning EST002 liquidOnDryVessel liquid-soup.ozen:10:36-10:40 args=["soup", "FlatPlate"]: liquid on dry vessel
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

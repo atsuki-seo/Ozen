@@ -1,4 +1,6 @@
 error MAC005 internalLimit internal-containsDepth-over.ozen:1:1-1:1 args=["containsDepth", "8"]: internal limit
 info SCH009 criticalPath internal-containsDepth-over.ozen:51:8-51:12 args=["780 s"]: critical path
-result error errors=1 warnings=0 infos=1
+info EST016 heatingNotJudged internal-containsDepth-over.ozen:53:14-53:59 args=["boil", "C9", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

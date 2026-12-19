@@ -13,5 +13,7 @@ recipe onionMilkSoup
   %8 = simmer(milk, 300 s) : Milk<doneness: done> 200 ml
 info SCH009 criticalPath ingredient-dimension-ok.ozen:2:8-2:21 args=["3210 s"]: critical path
 info SCH003 variantChosen ingredient-dimension-ok.ozen:11:16-11:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-result ok errors=0 warnings=0 infos=2
+info EST016 heatingNotJudged ingredient-dimension-ok.ozen:15:16-15:35 args=["simmer", "Milk", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
 exit 0

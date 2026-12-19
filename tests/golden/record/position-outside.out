@@ -1,5 +1,7 @@
 info SCH009 criticalPath position-outside.ozen:5:8-5:13 args=["360 s"]: critical path
+info EST016 heatingNotJudged position-outside.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: heating not judged
 error REC006 unknownPosition position-outside.ozen:7:62-7:66 args=["step", "3", "2"]: unknown position
 error REC006 unknownPosition position-outside.ozen:8:59-8:60 args=["note", "1", "0"]: unknown position
-result error errors=2 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=2
 exit 1

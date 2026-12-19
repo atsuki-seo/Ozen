@@ -5,6 +5,7 @@ exit 1
 error NAM001 undefined package-visible.ozen:4:13-4:22 args=["waitLimit"]: undefined
 warning EST003 unknownEstimatesField package-visible.ozen:10:5-10:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 info SCH009 criticalPath package-visible.ozen:13:8-13:16 args=["600 s"]: critical path
+info EST016 heatingNotJudged package-visible.ozen:17:16-17:36 args=["simmer", "Taro", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=1 infos=1
+result error errors=1 warnings=1 infos=2
 exit 1

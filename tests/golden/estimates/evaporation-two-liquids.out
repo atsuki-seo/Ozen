@@ -1,5 +1,6 @@
 info SCH009 criticalPath evaporation-two-liquids.ozen:2:8-2:21 args=["15780 s"]: critical path
 warning EST015 liquidBoilsAway evaporation-two-liquids.ozen:4:14-4:98 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+info EST016 heatingNotJudged evaporation-two-liquids.ozen:4:14-4:98 args=["simmer", "Dashi", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

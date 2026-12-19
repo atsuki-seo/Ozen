@@ -15,5 +15,7 @@ error REC005 sourceMissing schedule-none-sibling.ozen:6:8-6:12 args=["soup"]: so
 info SCH009 criticalPath schedule-none-sibling.ozen:6:8-6:12 args=["600 s"]: critical path
 error REC004 positionMissing schedule-none-sibling.ozen:7:17-7:30 args=["dashi"]: position missing
 error REC004 positionMissing schedule-none-sibling.ozen:8:3-8:48 args=["simmer"]: position missing
-result error errors=8 warnings=1 infos=1
+info EST016 heatingNotJudged schedule-none-sibling.ozen:8:16-8:48 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=8 warnings=1 infos=2
 exit 1

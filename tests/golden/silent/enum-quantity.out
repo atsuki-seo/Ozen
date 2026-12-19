@@ -1,4 +1,6 @@
 info SCH009 criticalPath enum-quantity.ozen:2:8-2:15 args=["180 s"]: critical path
+info EST016 heatingNotJudged enum-quantity.ozen:6:3-6:30 args=["fry", "Pork", "done"]: heating not judged
 error TYP015 type enum-quantity.ozen:6:26-6:29 args=["Heat", "Quantity"]: type
-result error errors=1 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

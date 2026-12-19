@@ -1,4 +1,6 @@
 info SCH009 criticalPath unstated-servings-per.ozen:1:8-1:17 args=["1800 s"]: critical path
 error TYP020 servingsUnknown unstated-servings-per.ozen:3:11-3:27: servings unknown
-result error errors=1 warnings=0 infos=1
+info EST016 heatingNotJudged unstated-servings-per.ozen:7:16-7:74 args=["boil", "Rice", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -34,17 +34,25 @@ info ASM007 provisionalValue pull-forward-fallback.ozen:30:16-30:45 args=["cookR
 info SCH003 variantChosen pull-forward-fallback.ozen:30:16-30:45 args=["cookRice", "pot", "cooker", "earlier"]: variant chosen
 info ASM007 provisionalValue pull-forward-fallback.ozen:42:18-42:51 args=["cut"]: provisional value
 info ASM007 provisionalValue pull-forward-fallback.ozen:42:18-42:31 args=["peel"]: provisional value
+info EST016 heatingNotJudged pull-forward-fallback.ozen:43:18-43:77 args=["simmer", "Chicken", "done"]: heating not judged
+info EST016 heatingNotJudged pull-forward-fallback.ozen:43:18-43:77 args=["simmer", "Dashi", "done"]: heating not judged
 info ASM007 provisionalValue pull-forward-fallback.ozen:44:16-44:36 args=["beat"]: provisional value
 info ASM007 provisionalValue pull-forward-fallback.ozen:44:16-44:28 args=["crack"]: provisional value
+info EST016 heatingNotJudged pull-forward-fallback.ozen:45:17-45:58 args=["simmerWatched", "Egg", "par"]: heating not judged
 warning SAF006 lightlyCooked pull-forward-fallback.ozen:45:17-45:58 args=["Egg"]: lightly cooked
 info ASM007 provisionalValue pull-forward-fallback.ozen:57:15-57:41 args=["mix"]: provisional value
 info SCH006 washInserted pull-forward-fallback.ozen:57:15-57:41 args=["bowl#1", "rawEgg"]: wash inserted
+info EST016 heatingNotJudged pull-forward-fallback.ozen:58:17-58:62 args=["simmer", "Chicken", "done"]: heating not judged
+info EST016 heatingNotJudged pull-forward-fallback.ozen:58:17-58:62 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH006 washInserted pull-forward-fallback.ozen:68:17-68:41 args=["board#1", "rawMeat"]: wash inserted
 info SCH006 washInserted pull-forward-fallback.ozen:68:17-68:41 args=["knife#1", "rawMeat"]: wash inserted
 info ASM007 provisionalValue pull-forward-fallback.ozen:69:16-69:34 args=["boilWater"]: provisional value
+info EST016 heatingNotJudged pull-forward-fallback.ozen:70:18-70:65 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged pull-forward-fallback.ozen:70:18-70:65 args=["simmer", "Tofu", "done"]: heating not judged
 info ASM007 provisionalValue pull-forward-fallback.ozen:71:14-71:46 args=["dissolve"]: provisional value
 info SCH008 longWait pull-forward-fallback.ozen:79:40-79:47 args=["topping", "2880 s"]: long wait
 info ASM007 provisionalValue pull-forward-fallback.ozen:80:5-80:41 args=["plate"]: provisional value
 info SCH008 longWait pull-forward-fallback.ozen:80:35-80:39 args=["soup", "2520 s"]: long wait
-result ok errors=0 warnings=1 infos=16
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=23
 exit 0

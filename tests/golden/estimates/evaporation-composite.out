@@ -1,6 +1,7 @@
 warning EST015 liquidBoilsAway evaporation-composite.ozen:4:19-4:52 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
 info SCH009 criticalPath evaporation-composite.ozen:11:8-11:20 args=["15780 s"]: critical path
 info SCH009 criticalPath evaporation-composite.ozen:15:8-15:19 args=["15780 s"]: critical path
+info EST016 heatingNotJudged evaporation-composite.ozen:17:14-17:91 args=["dryPot", "Onion", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0

@@ -1,3 +1,5 @@
+info EST016 heatingNotJudged allergen-paren.ozen:9:16-9:63 args=["boil", "UdonA", "done"]: heating not judged
 error SAF004 allergen allergen-paren.ozen:13:16-13:48 args=["wheat", "bowl"]: allergen
-result error errors=1 warnings=0 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=1
 exit 1

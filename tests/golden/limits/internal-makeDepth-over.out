@@ -18,5 +18,7 @@ info SCH009 criticalPath internal-makeDepth-over.ozen:47:8-47:11 args=["60 s"]: 
 info SCH009 criticalPath internal-makeDepth-over.ozen:50:8-50:11 args=["60 s"]: critical path
 info SCH009 criticalPath internal-makeDepth-over.ozen:53:8-53:11 args=["60 s"]: critical path
 info SCH009 criticalPath internal-makeDepth-over.ozen:56:8-56:11 args=["60 s"]: critical path
-result error errors=1 warnings=0 infos=19
+info EST016 heatingNotJudged internal-makeDepth-over.ozen:58:14-58:34 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=20
 exit 1

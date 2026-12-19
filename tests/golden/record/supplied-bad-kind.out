@@ -1,5 +1,7 @@
 info SCH009 criticalPath supplied-bad-kind.ozen:5:8-5:13 args=["420 s"]: critical path
 error REC004 positionMissing supplied-bad-kind.ozen:8:5-8:75 args=["salt"]: position missing
 error TYP025 recordMark supplied-bad-kind.ozen:8:20-8:75 args=["supplied", "kind"]: record mark
-result error errors=2 warnings=0 infos=1
+info EST016 heatingNotJudged supplied-bad-kind.ozen:10:16-10:60 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=2
 exit 1

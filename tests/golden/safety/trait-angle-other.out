@@ -2,5 +2,7 @@ error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:27-2:43 args=["Vegeta
 error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:53-2:56 args=["Peelable", "<x>"]: trait argument ignored
 info SCH009 criticalPath trait-angle-other.ozen:6:8-6:17 args=["780 s"]: critical path
 error SAF008 safetyUnknown trait-angle-other.ozen:7:17-7:31 args=["Yam", "TYP035"]: safety unknown
-result error errors=3 warnings=0 infos=1
+info EST016 heatingNotJudged trait-angle-other.ozen:8:16-8:59 args=["boil", "Yam", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=2
 exit 1

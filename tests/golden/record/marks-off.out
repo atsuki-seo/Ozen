@@ -1,6 +1,8 @@
 info SCH009 criticalPath marks-off.ozen:3:8-3:13 args=["420 s"]: critical path
 error NAM014 duplicateArgument marks-off.ozen:6:3-6:18 args=["broth", "lines"]: duplicate argument
 error NAM014 duplicateArgument marks-off.ozen:11:42-11:72 args=["salt", "supplied"]: duplicate argument
+info EST016 heatingNotJudged marks-off.ozen:15:16-15:75 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath marks-off.ozen:18:6-18:12 args=["420 s"]: critical path
-result error errors=2 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=3
 exit 1

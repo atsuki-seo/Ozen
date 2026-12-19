@@ -12,9 +12,11 @@ ir dinner
 info ASM002 noPlating main.ozen:3:8-3:14 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment main.ozen:3:8-3:14: unlimited equipment
 info SCH009 criticalPath main.ozen:3:8-3:14 args=["3360 s"]: critical path
+info EST016 heatingNotJudged main.ozen:6:15-6:54 args=["fry", "Chicken", "done"]: heating not judged
 info ASM007 provisionalValue main.ozen:7:14-7:34 args=["layer"]: provisional value
 info ASM007 provisionalValue pantry/house.ozen:6:16-6:67 args=["cookRice"]: provisional value
 info ASM007 provisionalValue pantry/house.ozen:6:16-6:28 args=["wash"]: provisional value
 info SCH003 variantChosen pantry/house.ozen:6:16-6:67 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-result ok errors=0 warnings=0 infos=7
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=8
 exit 0

@@ -13,5 +13,7 @@ error REC005 sourceMissing switch-debug.ozen:2:8-2:13 args=["broth"]: source mis
 info SCH009 criticalPath switch-debug.ozen:2:8-2:13 args=["300 s"]: critical path
 error REC004 positionMissing switch-debug.ozen:3:17-3:30 args=["dashi"]: position missing
 error REC004 positionMissing switch-debug.ozen:4:3-4:47 args=["simmer"]: position missing
-result error errors=4 warnings=0 infos=1
+info EST016 heatingNotJudged switch-debug.ozen:4:16-4:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=4 warnings=0 infos=2
 exit 1

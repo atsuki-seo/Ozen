@@ -11,5 +11,7 @@ record broth checks=off
   coverage ingredient 1 referred refs=1
   coverage step 1 referred refs=1
 info SCH009 criticalPath position-other-source.ozen:8:8-8:13 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged position-other-source.ozen:10:16-10:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

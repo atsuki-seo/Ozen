@@ -2,5 +2,8 @@ schedule twoSoups level=2 cooks=1
   0..600 (600) %2 simmer unattended [stove#1, pot#1]
   0..300 (300) %4 simmer unattended [stove#2, pot#2]
   total 600
-result ok errors=0 warnings=0 infos=0
+info EST016 heatingNotJudged pot-no-capacity.ozen:15:18-15:39 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged pot-no-capacity.ozen:16:17-16:36 args=["simmer", "Milk", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

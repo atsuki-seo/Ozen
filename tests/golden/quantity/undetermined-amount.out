@@ -1,5 +1,7 @@
 info SCH009 criticalPath undetermined-amount.ozen:2:8-2:12 args=["300 s"]: critical path
 error TYP034 undeterminedValue undetermined-amount.ozen:4:12-4:19 args=["1/0 pcs"]: undetermined value
 error TYP034 undeterminedValue undetermined-amount.ozen:5:12-5:18 args=["1/0 ml"]: undetermined value
-result error errors=2 warnings=0 infos=1
+info EST016 heatingNotJudged undetermined-amount.ozen:9:16-9:36 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=2
 exit 1

@@ -23,8 +23,13 @@ ir lunchOmitted
   %4 = op combine %3, %2 : Dashi, Tofu<form: pieces(dice, 15 mm)> -> Mixture<contains Dashi, contains Tofu<form: pieces(dice, 15 mm)>> 550..554 g with RawEdible [0 s]
   %5 = op simmer %4 time=300 s heat=low lid=none : Mixture<contains Dashi, contains Tofu<form: pieces(dice, 15 mm)>> -> Mixture<contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 15 mm)>> 550..554 g with RawEdible [HeatSource<stovetop>, Pot; 300 s; unattended]
 info SCH009 criticalPath omit-parens.ozen:2:8-2:23 args=["480 s"]: critical path
+info EST016 heatingNotJudged omit-parens.ozen:8:14-8:43 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged omit-parens.ozen:8:14-8:43 args=["simmer", "Tofu", "done"]: heating not judged
 info SCH009 criticalPath omit-parens.ozen:10:8-10:23 args=["480 s"]: critical path
+info EST016 heatingNotJudged omit-parens.ozen:16:14-16:43 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged omit-parens.ozen:16:14-16:43 args=["simmer", "Tofu", "done"]: heating not judged
 info SCH009 criticalPath omit-parens.ozen:18:6-18:18 args=["480 s"]: critical path
 info SCH009 criticalPath omit-parens.ozen:21:6-21:18 args=["480 s"]: critical path
-result ok errors=0 warnings=0 infos=4
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=8
 exit 0

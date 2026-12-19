@@ -4,6 +4,9 @@ error TYP028 effectForm separates-field.ozen:20:14-20:19 args=["drainUnknown", "
 error TYP015 type separates-field.ozen:25:14-25:15 args=["Name", "Quantity"]: type
 error TYP028 effectForm separates-field.ozen:35:21-35:25 args=["drainSecondTime", "time"]: effect form
 info SCH009 criticalPath separates-field.ozen:37:8-37:15 args=["600 s"]: critical path
+info EST016 heatingNotJudged separates-field.ozen:42:16-42:42 args=["poach", "Pork", "done"]: heating not judged
 info SCH009 criticalPath separates-field.ozen:44:8-44:15 args=["300 s"]: critical path
-result error errors=5 warnings=0 infos=2
+info EST016 heatingNotJudged separates-field.ozen:50:16-50:50 args=["drainBoth", "Tofu", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=5 warnings=0 infos=4
 exit 1

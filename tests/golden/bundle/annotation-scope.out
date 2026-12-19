@@ -1,8 +1,11 @@
 error LIN006 unended annotation-scope.ozen:14:7-14:13 args=["boiled", "Rice<surface has wet>"]: unended
 info ASM007 provisionalValue annotation-scope.ozen:14:16-14:28 args=["wash"]: provisional value
+info EST016 heatingNotJudged annotation-scope.ozen:15:18-15:38 args=["simmer", "Dashi", "done"]: heating not judged
 warning PKG012 deprecated annotation-scope.ozen:22:12-22:18 args=["cc"]: deprecated
+info EST016 heatingNotJudged annotation-scope.ozen:24:18-24:38 args=["simmer", "Dashi", "done"]: heating not judged
 info ASM004 unlimitedEquipment annotation-scope.ozen:32:6-32:12: unlimited equipment
 info SCH009 criticalPath annotation-scope.ozen:32:6-32:12 args=["240 s"]: critical path
 info ASM007 provisionalValue annotation-scope.ozen:36:5-36:46 args=["plate"]: provisional value
-result error errors=1 warnings=1 infos=4
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=1 infos=6
 exit 1

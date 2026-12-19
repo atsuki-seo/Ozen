@@ -27,6 +27,7 @@ record salad checks=on
   step %12 fryTwice stated
   argument %12 time stated
   duration %12 definition
+info EST016 heatingNotJudged origin-step.ozen:4:16-4:42 args=["fry", "Potato", "done"]: heating not judged
 error REC004 positionMissing origin-step.ozen:8:8-8:13 args=["servings"]: position missing
 error REC005 sourceMissing origin-step.ozen:8:8-8:13 args=["salad"]: source missing
 info SCH009 criticalPath origin-step.ozen:8:8-8:13 args=["540 s"]: critical path
@@ -36,5 +37,6 @@ error REC004 positionMissing origin-step.ozen:12:5-12:18 args=["potato"]: positi
 error REC004 positionMissing origin-step.ozen:14:3-14:67 args=["tear"]: position missing
 error REC004 positionMissing origin-step.ozen:15:3-15:17 args=["discard"]: position missing
 error REC004 positionMissing origin-step.ozen:16:3-16:68 args=["peel"]: position missing
-result error errors=8 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=8 warnings=0 infos=2
 exit 1

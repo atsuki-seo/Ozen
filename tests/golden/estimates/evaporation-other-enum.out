@@ -1,6 +1,8 @@
 info SCH009 criticalPath evaporation-other-enum.ozen:11:8-11:17 args=["15780 s"]: critical path
+info EST016 heatingNotJudged evaporation-other-enum.ozen:13:14-13:90 args=["steep", "Onion", "done"]: heating not judged
 info SCH009 criticalPath evaporation-other-enum.ozen:15:8-15:17 args=["15780 s"]: critical path
 warning EST015 liquidBoilsAway evaporation-other-enum.ozen:17:14-17:91 args=["stew", "15480 s", "3960..15480 s"]: liquid boils away
+info EST016 heatingNotJudged evaporation-other-enum.ozen:17:14-17:91 args=["stew", "Onion", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=4
 exit 0

@@ -1,6 +1,8 @@
 info SCH009 criticalPath annotation-unknown.ozen:5:8-5:13 args=["300 s"]: critical path
 error NAM022 unknownAnnotation annotation-unknown.ozen:5:101-5:107 args=["fancy"]: unknown annotation
 error NAM022 unknownAnnotation annotation-unknown.ozen:6:54-6:76 args=["sourse"]: unknown annotation
+info EST016 heatingNotJudged annotation-unknown.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: heating not judged
 error NAM022 unknownAnnotation annotation-unknown.ozen:7:65-7:75 args=["unatended"]: unknown annotation
-result error errors=3 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=2
 exit 1

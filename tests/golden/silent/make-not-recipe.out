@@ -1,7 +1,9 @@
 info SCH009 criticalPath make-not-recipe.ozen:2:8-2:11 args=["180 s"]: critical path
+info EST016 heatingNotJudged make-not-recipe.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath make-not-recipe.ozen:8:6-8:15 args=["180 s"]: critical path
 info SCH009 criticalPath make-not-recipe.ozen:11:6-11:12 args=["0 s"]: critical path
 error NAM020 notCallable make-not-recipe.ozen:12:20-12:24 args=["peel", "action"]: not callable
 error NAM020 notCallable make-not-recipe.ozen:13:19-13:28 args=["otherMenu", "menu"]: not callable
-result error errors=2 warnings=0 infos=3
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=4
 exit 1

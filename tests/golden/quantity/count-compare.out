@@ -2,5 +2,7 @@ recipe kakuni
   pork : Pork 600 g
   %1 = simmer(pork, 5400 s) : Pork<doneness: done> 600 g
 info SCH009 criticalPath count-compare.ozen:2:8-2:14 args=["5400 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged count-compare.ozen:7:19-7:39 args=["simmer", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

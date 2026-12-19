@@ -1,4 +1,6 @@
 info SCH009 criticalPath supplied-amount-range.ozen:5:8-5:13 args=["420 s"]: critical path
 error TYP025 recordMark supplied-amount-range.ozen:9:54-9:90 args=["supplied", "amount"]: record mark
-result error errors=1 warnings=0 infos=1
+info EST016 heatingNotJudged supplied-amount-range.ozen:11:16-11:68 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -1,6 +1,7 @@
 info SCH009 criticalPath order-no-hardness.ozen:2:8-2:16 args=["1080 s"]: critical path
+info EST016 heatingNotJudged order-no-hardness.ozen:9:16-9:36 args=["simmer", "Tofu", "done"]: heating not judged
 warning EST013 shortHeating order-no-hardness.ozen:10:14-10:47 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed order-no-hardness.ozen:10:14-10:47 args=["Carrot"]: soil served
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=1 infos=1
+result error errors=1 warnings=1 infos=2
 exit 1

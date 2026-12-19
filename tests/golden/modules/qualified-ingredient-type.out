@@ -2,5 +2,7 @@ ir tori
   %1 = in chicken : Chicken 100 g
   %2 = op fry %1 time=300 s heat=medium : Chicken -> Chicken<doneness: done, browning: light> 100 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
 info SCH009 criticalPath qualified-ingredient-type.ozen:3:8-3:12 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged qualified-ingredient-type.ozen:5:15-5:34 args=["fry", "Chicken", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

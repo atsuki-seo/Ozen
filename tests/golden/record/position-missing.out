@@ -3,5 +3,7 @@ error REC007 uncoveredLine position-missing.ozen:5:8-5:13 args=["step", "2"]: un
 info SCH009 criticalPath position-missing.ozen:5:8-5:13 args=["480 s"]: critical path
 error REC004 positionMissing position-missing.ozen:8:5-8:19 args=["salt"]: position missing
 error REC004 positionMissing position-missing.ozen:11:3-11:67 args=["simmer"]: position missing
-result error errors=4 warnings=0 infos=1
+info EST016 heatingNotJudged position-missing.ozen:11:16-11:52 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=4 warnings=0 infos=2
 exit 1

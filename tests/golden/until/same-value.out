@@ -1,6 +1,7 @@
 info SCH009 criticalPath same-value.ozen:1:8-1:15 args=["900 s"]: critical path
+info EST016 heatingNotJudged same-value.ozen:3:14-3:60 args=["parboil", "Egg", "par"]: heating not judged
 warning EST013 shortHeating same-value.ozen:4:16-4:61 args=["simmer", "Egg", "120 s", "180..300 s"]: short heating
 error TYP023 untilTarget same-value.ozen:4:45-4:60 args=["simmer", "doneness >= par"]: until target
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=1 infos=1
+result error errors=1 warnings=1 infos=2
 exit 1

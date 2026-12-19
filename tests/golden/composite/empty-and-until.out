@@ -15,8 +15,9 @@ error TYP027 effectLost empty-and-until.ozen:37:10-37:12 args=["simmer", "Mixtur
 warning EST013 shortHeating empty-and-until.ozen:38:3-38:23 args=["simmer", "Onion", "180 s", "2580..6570 s"]: short heating
 info SCH009 criticalPath empty-and-until.ozen:40:8-40:19 args=["1200 s"]: critical path
 error TYP027 effectLost empty-and-until.ozen:47:10-47:23 args=["simmer", "Mixture<contains Sugar, contains Salt>"]: effect lost
+info EST016 heatingNotJudged empty-and-until.ozen:48:14-48:58 args=["boil", "Onion", "done"]: heating not judged
 error LIN001 doubleUse empty-and-until.ozen:49:17-49:22 args=["sugar"]: double use
 error TYP023 untilTarget empty-and-until.ozen:49:32-49:47 args=["simmer", "doneness >= par"]: until target
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=12 warnings=2 infos=5
+result error errors=12 warnings=2 infos=6
 exit 1

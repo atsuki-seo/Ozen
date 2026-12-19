@@ -2,6 +2,7 @@ error TYP025 recordMark marks-wrong-place.ozen:6:28-6:57 args=["supplied", "targ
 error TYP025 recordMark marks-wrong-place.ozen:6:58-6:62 args=["cue", "target"]: record mark
 info SCH009 criticalPath marks-wrong-place.ozen:10:8-10:13 args=["360 s"]: critical path
 error TYP025 recordMark marks-wrong-place.ozen:11:54-11:95 args=["notRecorded", "target"]: record mark
+info EST016 heatingNotJudged marks-wrong-place.ozen:12:16-12:47 args=["simmer", "Dashi", "done"]: heating not judged
 error TYP025 recordMark marks-wrong-place.ozen:12:65-12:80 args=["lines", "target"]: record mark
 error KIT005 vesselMissing marks-wrong-place.ozen:14:5-14:78: vessel missing
 error TYP025 recordMark marks-wrong-place.ozen:14:30-14:59 args=["supplied", "target"]: record mark
@@ -9,5 +10,6 @@ info SCH009 criticalPath marks-wrong-place.ozen:17:6-17:12 args=["360 s"]: criti
 error TYP025 recordMark marks-wrong-place.ozen:17:13-17:42 args=["supplied", "target"]: record mark
 error TYP025 recordMark marks-wrong-place.ozen:17:43-17:61 args=["lines", "target"]: record mark
 error TYP025 recordMark marks-wrong-place.ozen:17:62-17:100 args=["notRecorded", "target"]: record mark
-result error errors=9 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=9 warnings=0 infos=3
 exit 1

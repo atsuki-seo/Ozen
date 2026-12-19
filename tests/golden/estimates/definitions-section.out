@@ -444,6 +444,7 @@
 {"code":"TYP043","name":"foodArithmetic"},
 {"code":"TYP044","name":"kindCycle"},
 {"code":"SAF009","name":"dinersUnread"},
-{"code":"TYP045","name":"wholeCount"}
+{"code":"TYP045","name":"wholeCount"},
+{"code":"EST016","name":"heatingNotJudged"}
 ]}
 exit 0

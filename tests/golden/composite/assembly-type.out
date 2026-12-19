@@ -6,6 +6,8 @@ recipe carrotRice
   %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done, surface has soil> 100 g
   %3 = assemble(rice, %2) : Assembly<contains CookedRice<doneness: done>, contains Carrot<doneness: done, surface has soil>> 300 g
 info SCH009 criticalPath assembly-type.ozen:2:8-2:18 args=["1380 s"]: critical path
+info EST016 heatingNotJudged assembly-type.ozen:8:16-8:61 args=["boil", "Carrot", "done"]: heating not judged
 error SAF007 soilServed assembly-type.ozen:9:3-9:28 args=["Carrot"]: soil served
-result error errors=1 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

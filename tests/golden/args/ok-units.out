@@ -1,3 +1,5 @@
 info SCH009 criticalPath ok-units.ozen:1:8-1:13 args=["6270 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged ok-units.ozen:8:16-8:91 args=["boil", "Potato", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

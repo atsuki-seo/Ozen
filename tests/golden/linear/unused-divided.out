@@ -1,4 +1,7 @@
 info SCH009 criticalPath unused-divided.ozen:1:8-1:18 args=["600 s"]: critical path
 error LIN006 unended unused-divided.ozen:2:17-2:21 args=["pork", "Pork"]: unended
-result error errors=1 warnings=0 infos=1
+info EST016 heatingNotJudged unused-divided.ozen:3:20-3:40 args=["fry", "Pork", "done"]: heating not judged
+info EST016 heatingNotJudged unused-divided.ozen:4:21-4:41 args=["fry", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=3
 exit 1

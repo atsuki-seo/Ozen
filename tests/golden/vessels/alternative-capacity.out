@@ -1,5 +1,9 @@
+info EST016 heatingNotJudged alternative-capacity.ozen:12:13-12:34 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow alternative-capacity.ozen:14:43-14:46 args=["SoupBowl", "300 ml", "100 ml"]: vessel overflow
+info EST016 heatingNotJudged alternative-capacity.ozen:19:13-19:34 args=["simmer", "Dashi", "done"]: heating not judged
 info KIT004 vesselSubstituted alternative-capacity.ozen:21:5-21:48 args=["SoupBowl", "1"]: vessel substituted
 warning SCH001 vesselOverflow alternative-capacity.ozen:21:43-21:46 args=["SoupBowl", "300 ml", "100 ml"]: vessel overflow
-result ok errors=0 warnings=2 infos=1
+info EST016 heatingNotJudged alternative-capacity.ozen:26:13-26:34 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=2 infos=4
 exit 0

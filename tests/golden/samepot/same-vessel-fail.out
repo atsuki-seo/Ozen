@@ -1,4 +1,6 @@
 info SCH009 criticalPath same-vessel-fail.ozen:1:8-1:16 args=["480 s"]: critical path
+info EST016 heatingNotJudged same-vessel-fail.ozen:6:15-6:33 args=["fry", "Pork", "done"]: heating not judged
 error TYP017 annotationTarget same-vessel-fail.ozen:7:44-7:55 args=["sameVessel"]: annotation target
-result error errors=1 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

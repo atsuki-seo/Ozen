@@ -1,4 +1,6 @@
 info SCH009 criticalPath switch-off-marked.ozen:5:8-5:13 args=["420 s"]: critical path
 error NAM022 unknownAnnotation switch-off-marked.ozen:5:101-5:107 args=["fancy"]: unknown annotation
-result error errors=1 warnings=0 infos=1
+info EST016 heatingNotJudged switch-off-marked.ozen:10:16-10:60 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

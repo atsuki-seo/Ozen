@@ -4,6 +4,8 @@ schedule potatoAndSoup level=2 cooks=1
   600..1200 (900) preheat pot#1 to 170 degC unattended [pot#1, stove#1]
   1200..1500 (1500) %6 deepFry by cook1 [stove#1, pot#1]
   total 1500
+info EST016 heatingNotJudged burner.ozen:18:15-18:44 args=["deepFry", "Potato", "done"]: heating not judged
 error SAF007 soilServed burner.ozen:18:15-18:44 args=["Potato"]: soil served
-result error errors=1 warnings=0 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=1
 exit 1

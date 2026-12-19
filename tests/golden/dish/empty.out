@@ -1,6 +1,7 @@
 info SCH009 criticalPath empty.ozen:3:8-3:14 args=["120 s"]: critical path
 info SCH009 criticalPath empty.ozen:7:8-7:12 args=["720 s"]: critical path
 warning EST013 shortHeating empty.ozen:12:14-12:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+info EST016 heatingNotJudged empty.ozen:12:14-12:52 args=["simmer", "Dashi", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0

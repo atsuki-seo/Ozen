@@ -1,6 +1,8 @@
 info SCH009 criticalPath liquid-bowl.ozen:6:8-6:17 args=["900 s"]: critical path
+info EST016 heatingNotJudged liquid-bowl.ozen:11:14-11:73 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath liquid-bowl.ozen:13:6-13:12 args=["960 s"]: critical path
-result ok errors=0 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
 exit 0
 info SCH009 criticalPath liquid-bowl.ozen:6:8-6:17 args=["900 s"]: critical path
 info SCH009 criticalPath liquid-bowl.ozen:13:6-13:12 args=["960 s"]: critical path

@@ -6,7 +6,9 @@ error REC004 positionMissing none-default.ozen:20:5-20:18 args=["carrot"]: posit
 error REC004 positionMissing none-default.ozen:21:5-21:17 args=["onion"]: position missing
 error REC004 positionMissing none-default.ozen:22:5-22:19 args=["chicken"]: position missing
 error REC004 positionMissing none-default.ozen:24:3-24:32 args=["steep"]: position missing
+info EST016 heatingNotJudged none-default.ozen:24:14-24:32 args=["steep", "Milk", "done"]: heating not judged
 error REC004 positionMissing none-default.ozen:25:3-25:72 args=["cut"]: position missing
+info EST016 heatingNotJudged none-default.ozen:25:17-25:72 args=["steep", "Pork", "done"]: heating not judged
 error REC004 positionMissing none-default.ozen:26:3-26:63 args=["peel"]: position missing
 error REC002 defaultArgument none-default.ozen:26:16-26:63 args=["warmMaybe", "time", "1 min"]: default argument
 error REC004 positionMissing none-default.ozen:27:3-27:57 args=["peel"]: position missing
@@ -23,10 +25,12 @@ info SCH009 criticalPath none-default.ozen:39:8-39:14 args=["600 s"]: critical p
 error REC004 positionMissing none-default.ozen:41:5-41:17 args=["milk"]: position missing
 error REC004 positionMissing none-default.ozen:42:5-42:16 args=["pork"]: position missing
 error REC004 positionMissing none-default.ozen:44:3-44:37 args=["tint"]: position missing
+info EST016 heatingNotJudged none-default.ozen:44:20-44:37 args=["tint", "Milk", "done"]: heating not judged
 error REC002 defaultArgument none-default.ozen:44:20-44:37 args=["tint", "cover", "pale"]: default argument
 error REC004 positionMissing none-default.ozen:45:3-45:55 args=["cut"]: position missing
 error REC002 defaultArgument none-default.ozen:45:16-45:55 args=["steepRest", "time", "5 min"]: default argument
 error REC004 positionMissing none-default.ozen:46:3-46:39 args=["mix"]: position missing
 info SCH009 criticalPath none-default.ozen:48:6-48:12 args=["960 s"]: critical path
-result error errors=27 warnings=1 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=27 warnings=1 infos=5
 exit 1

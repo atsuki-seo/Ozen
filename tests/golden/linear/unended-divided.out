@@ -1,11 +1,18 @@
 info SCH009 criticalPath unended-divided.ozen:2:8-2:16 args=["600 s"]: critical path
 error LIN006 unended unended-divided.ozen:4:5-4:9 args=["pork", "Pork"]: unended
+info EST016 heatingNotJudged unended-divided.ozen:7:16-7:35 args=["fry", "Pork", "done"]: heating not judged
 info SCH009 criticalPath unended-divided.ozen:9:8-9:18 args=["600 s"]: critical path
 error LIN006 unended unended-divided.ozen:14:7-14:12 args=["other", "Pork"]: unended
+info EST016 heatingNotJudged unended-divided.ozen:15:16-15:35 args=["fry", "Pork", "done"]: heating not judged
 info SCH009 criticalPath unended-divided.ozen:17:8-17:17 args=["600 s"]: critical path
 error LIN006 unended unended-divided.ozen:21:14-21:18 args=["rest", "Pork"]: unended
+info EST016 heatingNotJudged unended-divided.ozen:22:16-22:35 args=["fry", "Pork", "done"]: heating not judged
 info SCH009 criticalPath unended-divided.ozen:24:8-24:18 args=["660 s"]: critical path
 error LIN006 unended unended-divided.ozen:26:5-26:9 args=["pork", "Pork"]: unended
+info EST016 heatingNotJudged unended-divided.ozen:29:16-29:35 args=["fry", "Pork", "done"]: heating not judged
 info SCH009 criticalPath unended-divided.ozen:34:8-34:15 args=["720 s"]: critical path
-result error errors=4 warnings=0 infos=5
+info EST016 heatingNotJudged unended-divided.ozen:40:19-40:38 args=["fry", "Pork", "done"]: heating not judged
+info EST016 heatingNotJudged unended-divided.ozen:40:40-40:59 args=["fry", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=4 warnings=0 infos=11
 exit 1

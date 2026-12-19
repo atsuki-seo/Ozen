@@ -2,5 +2,7 @@ info SCH009 criticalPath supplied-position.ozen:5:8-5:13 args=["480 s"]: critica
 error REC004 positionMissing supplied-position.ozen:8:5-8:56 args=["salt"]: position missing
 error REC004 positionMissing supplied-position.ozen:9:5-9:73 args=["pepper"]: position missing
 error TYP025 recordMark supplied-position.ozen:9:24-9:73 args=["supplied", "split"]: record mark
-result error errors=3 warnings=0 infos=1
+info EST016 heatingNotJudged supplied-position.ozen:11:16-11:68 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=2
 exit 1

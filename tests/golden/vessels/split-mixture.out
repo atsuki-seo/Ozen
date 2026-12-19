@@ -1,6 +1,11 @@
+info EST016 heatingNotJudged split-mixture.ozen:12:14-12:43 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged split-mixture.ozen:12:14-12:43 args=["simmer", "Tofu", "done"]: heating not judged
 info ASM011 volumeUnknown split-mixture.ozen:16:35-16:42 args=["Tofu", "SoupBowl"]: volume unknown
 warning SCH001 vesselOverflow split-mixture.ozen:16:35-16:42 args=["SoupBowl", "148.9..150 ml", "100 ml"]: vessel overflow
+info EST016 heatingNotJudged split-mixture.ozen:24:14-24:43 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged split-mixture.ozen:24:14-24:43 args=["simmer", "Tofu", "done"]: heating not judged
 info ASM011 volumeUnknown split-mixture.ozen:28:35-28:43 args=["Tofu", "SoupBowl"]: volume unknown
 warning SCH001 vesselOverflow split-mixture.ozen:28:35-28:43 args=["SoupBowl", "148.9..151.125 ml", "100 ml"]: vessel overflow
-result ok errors=0 warnings=2 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=2 infos=6
 exit 0

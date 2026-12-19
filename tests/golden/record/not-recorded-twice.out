@@ -13,5 +13,7 @@ record broth checks=off
   coverage step 1 referred refs=1
   coverage note 1 notRecorded refs=0 advice reason="serving suggestion" crossReference reason="see page 3"
 info SCH009 criticalPath not-recorded-twice.ozen:5:8-5:13 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged not-recorded-twice.ozen:11:16-11:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

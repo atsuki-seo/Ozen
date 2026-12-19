@@ -5,12 +5,13 @@ error NAM001 undefined main.ozen:5:13-5:22 args=["waitLimit"]: undefined
 error NAM001 undefined main.ozen:10:37-10:63 args=["cdcPreventingFoodPoisoning"]: undefined
 info SCH009 criticalPath main.ozen:12:8-12:12 args=["780 s"]: critical path
 error SAF008 safetyUnknown main.ozen:13:17-13:28 args=["Taro", "NAM001"]: safety unknown
+info EST016 heatingNotJudged main.ozen:14:14-14:56 args=["simmer", "Taro", "done"]: heating not judged
 info EST007 estimatesOverride own.ozen:1:1-1:38 args=["riseTime", "estimates.prelude"]: estimates override
 info EST007 estimatesOverride own.ozen:2:1-2:61 args=["waitLimit", "estimates.prelude"]: estimates override
 error NAM001 undefined own.ozen:2:34-2:60 args=["cdcPreventingFoodPoisoning"]: undefined
 info EST007 estimatesOverride sources.ozen:1:1-9:2 args=["cdcPreventingFoodPoisoning", "estimates.sources"]: estimates override
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=7 warnings=0 infos=4
+result error errors=7 warnings=0 infos=5
 exit 1
 error NAM001 undefined main.ozen:1:18-1:27 args=["waitLimit"]: undefined
 error NAM001 undefined main.ozen:2:17-2:25 args=["riseTime"]: undefined

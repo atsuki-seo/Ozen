@@ -1,9 +1,11 @@
 info SCH009 criticalPath liquid-flat.ozen:9:8-9:19 args=["780 s"]: critical path
 info SCH009 criticalPath liquid-flat.ozen:16:8-16:17 args=["900 s"]: critical path
+info EST016 heatingNotJudged liquid-flat.ozen:21:14-21:73 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath liquid-flat.ozen:23:6-23:12 args=["960 s"]: critical path
 error TYP014 vesselLiquid liquid-flat.ozen:27:36-27:43 args=["cabbage", "FlatPlate"]: vessel liquid
 error TYP014 vesselLiquid liquid-flat.ozen:28:36-28:41 args=["onion", "FlatPlate"]: vessel liquid
-result error errors=2 warnings=0 infos=3
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=4
 exit 1
 info SCH009 criticalPath liquid-flat.ozen:9:8-9:19 args=["780 s"]: critical path
 info SCH009 criticalPath liquid-flat.ozen:16:8-16:17 args=["900 s"]: critical path

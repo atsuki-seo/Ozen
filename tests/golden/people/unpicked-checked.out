@@ -1,4 +1,5 @@
 info SCH009 criticalPath unpicked-checked.ozen:5:8-5:12 args=["1380 s"]: critical path
+info EST016 heatingNotJudged unpicked-checked.ozen:9:16-9:46 args=["simmer", "Rice", "done"]: heating not judged
 info SCH009 criticalPath unpicked-checked.ozen:11:8-11:13 args=["120 s"]: critical path
 error NAM001 undefined unpicked-checked.ozen:13:5-13:10 args=["Flour"]: undefined
 error SAF008 safetyUnknown unpicked-checked.ozen:13:5-13:17 args=["Flour", "NAM001"]: safety unknown
@@ -14,5 +15,6 @@ error TYP001 dimension unpicked-checked.ozen:21:59-21:64 args=["Time", "Count"]:
 error NAM001 undefined unpicked-checked.ozen:21:72-21:75 args=["sde"]: undefined
 error TYP001 dimension unpicked-checked.ozen:21:98-21:103 args=["Time", "Mass"]: dimension
 error NAM001 undefined unpicked-checked.ozen:23:24-23:29 args=["Plate"]: undefined
-result error errors=13 warnings=0 infos=3
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=13 warnings=0 infos=4
 exit 1

@@ -1,6 +1,12 @@
+info EST016 heatingNotJudged menu-capacity.ozen:10:13-10:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged menu-capacity.ozen:14:13-14:34 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow menu-capacity.ozen:21:35-21:38 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
-result ok errors=0 warnings=1 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=2
 exit 0
+info EST016 heatingNotJudged menu-capacity.ozen:10:13-10:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged menu-capacity.ozen:14:13-14:34 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow menu-capacity.ozen:21:35-21:38 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
-result ok errors=0 warnings=1 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=2
 exit 0

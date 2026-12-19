@@ -1,6 +1,8 @@
 info SCH009 criticalPath list-bound-after-use.ozen:2:8-2:12 args=["420 s"]: critical path
 error LIN006 unended list-bound-after-use.ozen:8:7-8:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+info EST016 heatingNotJudged list-bound-after-use.ozen:8:15-8:31 args=["fry", "Pork", "done"]: heating not judged
 error LIN001 doubleUse list-bound-after-use.ozen:9:22-9:26 args=["pork"]: double use
 error SAF001 undercooked list-bound-after-use.ozen:10:14-10:23 args=["Pork", "raw"]: undercooked
-result error errors=3 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=2
 exit 1

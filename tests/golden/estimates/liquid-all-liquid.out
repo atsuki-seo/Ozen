@@ -1,5 +1,7 @@
 info SCH009 criticalPath liquid-all-liquid.ozen:2:8-2:17 args=["360 s"]: critical path
+info EST016 heatingNotJudged liquid-all-liquid.ozen:7:16-7:44 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged liquid-all-liquid.ozen:7:16-7:44 args=["simmer", "Milk", "done"]: heating not judged
 warning EST002 liquidOnDryVessel liquid-all-liquid.ozen:9:36-9:42 args=["warmed", "FlatPlate"]: liquid on dry vessel
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=3
 exit 0

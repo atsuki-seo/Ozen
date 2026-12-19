@@ -2,5 +2,7 @@ error PKG006 requiresNewer std-version-check.ozen:2:3-2:16 args=["std", "0.99.0"
 info ASM002 noPlating std-version-check.ozen:8:8-8:12 args=["soup"]: no plating
 info ASM004 unlimitedEquipment std-version-check.ozen:8:8-8:12: unlimited equipment
 info SCH009 criticalPath std-version-check.ozen:8:8-8:12 args=["300 s"]: critical path
-result error errors=1 warnings=0 infos=3
+info EST016 heatingNotJudged std-version-check.ozen:12:18-12:38 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=4
 exit 1

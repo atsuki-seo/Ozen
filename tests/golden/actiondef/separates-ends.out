@@ -8,12 +8,18 @@ ir poachedTwice
   %3 = op poach %1, %2 time=600 s : Pork, Water -> Pork<doneness: done> 200 g [HeatSource<stovetop>, Pot; 600 s; unattended]
   %4 = op poach %3, %2 time=600 s : Pork<doneness: done>, Water -> Pork<doneness: done> 200 g [HeatSource<stovetop>, Pot; 600 s; unattended]
 info SCH009 criticalPath separates-ends.ozen:8:8-8:15 args=["600 s"]: critical path
+info EST016 heatingNotJudged separates-ends.ozen:13:16-13:42 args=["poach", "Pork", "done"]: heating not judged
 info SCH009 criticalPath separates-ends.ozen:15:8-15:20 args=["1200 s"]: critical path
+info EST016 heatingNotJudged separates-ends.ozen:20:14-20:40 args=["poach", "Pork", "done"]: heating not judged
 error LIN001 doubleUse separates-ends.ozen:21:27-21:32 args=["water"]: double use
-result error errors=1 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=4
 exit 1
 info SCH009 criticalPath separates-ends.ozen:8:8-8:15 args=["600 s"]: critical path
+info EST016 heatingNotJudged separates-ends.ozen:13:16-13:42 args=["poach", "Pork", "done"]: heating not judged
 info SCH009 criticalPath separates-ends.ozen:15:8-15:20 args=["1200 s"]: critical path
+info EST016 heatingNotJudged separates-ends.ozen:20:14-20:40 args=["poach", "Pork", "done"]: heating not judged
 error LIN001 doubleUse separates-ends.ozen:21:27-21:32 args=["water"]: double use
-result error errors=1 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=4
 exit 1

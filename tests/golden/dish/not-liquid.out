@@ -1,10 +1,12 @@
 info SCH009 criticalPath not-liquid.ozen:7:8-7:16 args=["900 s"]: critical path
+info EST016 heatingNotJudged not-liquid.ozen:12:14-12:73 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath not-liquid.ozen:14:8-14:14 args=["900 s"]: critical path
+info EST016 heatingNotJudged not-liquid.ozen:19:14-19:73 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath not-liquid.ozen:21:6-21:12 args=["960 s"]: critical path
 info EST002 liquidOnDryVessel not-liquid.ozen:25:36-25:41 args=["first", "FlatPlate"]: liquid on dry vessel
 info EST002 liquidOnDryVessel not-liquid.ozen:26:36-26:42 args=["second", "FlatPlate"]: liquid on dry vessel
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=5
+result ok errors=0 warnings=0 infos=7
 exit 0
 info SCH009 criticalPath not-liquid.ozen:7:8-7:16 args=["900 s"]: critical path
 info SCH009 criticalPath not-liquid.ozen:14:8-14:14 args=["900 s"]: critical path

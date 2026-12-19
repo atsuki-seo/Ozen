@@ -2,5 +2,7 @@ info ASM004 unlimitedEquipment level-0.ozen:2:8-2:13: unlimited equipment
 info ASM005 defaultServings level-0.ozen:2:8-2:13 args=["4"]: default servings
 info SCH009 criticalPath level-0.ozen:2:8-2:13 args=["360 s"]: critical path
 info ASM007 provisionalValue level-0.ozen:2:35-2:53 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=4
+info EST016 heatingNotJudged level-0.ozen:4:15-4:31 args=["fry", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=5
 exit 0

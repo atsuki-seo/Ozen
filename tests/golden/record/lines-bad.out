@@ -3,5 +3,7 @@ error TYP025 recordMark lines-bad.ozen:7:46-7:54 args=["lines", "part"]: record 
 error TYP025 recordMark lines-bad.ozen:7:62-7:64 args=["lines", "number"]: record mark
 error NAM014 duplicateArgument lines-bad.ozen:8:3-8:20 args=["broth", "lines"]: duplicate argument
 error TYP025 recordMark lines-bad.ozen:8:16-8:19 args=["lines", "number"]: record mark
-result error errors=4 warnings=0 infos=1
+info EST016 heatingNotJudged lines-bad.ozen:10:16-10:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=4 warnings=0 infos=2
 exit 1

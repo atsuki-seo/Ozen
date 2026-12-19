@@ -1,11 +1,14 @@
 info SCH009 criticalPath too-many.ozen:2:8-2:17 args=["180 s"]: critical path
+info EST016 heatingNotJudged too-many.ozen:6:3-6:31 args=["fry", "Pork", "done"]: heating not judged
 error NAM012 arity too-many.ozen:6:26-6:27 args=["fry"]: arity
 error NAM012 arity too-many.ozen:6:29-6:30 args=["fry"]: arity
 info SCH009 criticalPath too-many.ozen:8:8-8:19 args=["120 s"]: critical path
 error NAM012 arity too-many.ozen:12:15-12:16 args=["peel"]: arity
 info SCH009 criticalPath too-many.ozen:14:8-14:20 args=["780 s"]: critical path
+info EST016 heatingNotJudged too-many.ozen:19:3-19:52 args=["boil", "Carrot", "done"]: heating not judged
 error SAF007 soilServed too-many.ozen:19:3-19:52 args=["Carrot"]: soil served
 error NAM012 arity too-many.ozen:19:50-19:51 args=["boil"]: arity
 info SCH009 criticalPath too-many.ozen:21:8-21:20 args=["180 s"]: critical path
-result error errors=5 warnings=0 infos=4
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=5 warnings=0 infos=6
 exit 1

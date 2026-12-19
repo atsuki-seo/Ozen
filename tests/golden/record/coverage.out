@@ -26,5 +26,7 @@ record broth checks=on
 error REC007 uncoveredLine coverage.ozen:5:8-5:13 args=["note", "1"]: uncovered line
 error REC007 uncoveredLine coverage.ozen:5:8-5:13 args=["step", "2"]: uncovered line
 info SCH009 criticalPath coverage.ozen:5:8-5:13 args=["480 s"]: critical path
-result error errors=2 warnings=0 infos=1
+info EST016 heatingNotJudged coverage.ozen:13:16-13:60 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=2
 exit 1

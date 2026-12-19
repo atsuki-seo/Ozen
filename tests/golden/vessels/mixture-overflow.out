@@ -1,6 +1,8 @@
+info EST016 heatingNotJudged mixture-overflow.ozen:15:13-15:33 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow mixture-overflow.ozen:17:35-17:38 args=["SoupBowl", "300 ml", "100 ml"]: vessel overflow
 warning EST013 shortHeating mixture-overflow.ozen:25:14-25:50 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+info EST016 heatingNotJudged mixture-overflow.ozen:25:14-25:50 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow mixture-overflow.ozen:27:35-27:39 args=["SoupBowl", "514.3..800 ml", "100 ml"]: vessel overflow
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=3 infos=0
+result ok errors=0 warnings=3 infos=2
 exit 0

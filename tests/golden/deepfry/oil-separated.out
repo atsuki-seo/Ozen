@@ -5,8 +5,12 @@ ir friedPotato
   %4 = in oil : Oil 500 ml
   %5 = op deepFry %3, %4 time=300 s temp=170 degC : Potato<form: pieces(dice, 20 mm), skin: removed>, Oil -> Potato<doneness: done, browning: golden, form: pieces(dice, 20 mm), skin: removed> 300 g [hands, HeatSource<stovetop>, Pot<heated: temp>; 300 s]
 info SCH009 criticalPath oil-separated.ozen:8:8-8:19 args=["600 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged oil-separated.ozen:13:15-13:66 args=["deepFry", "Potato", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0
 info SCH009 criticalPath oil-separated.ozen:8:8-8:19 args=["600 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged oil-separated.ozen:13:15-13:66 args=["deepFry", "Potato", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

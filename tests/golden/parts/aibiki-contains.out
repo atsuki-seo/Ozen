@@ -4,8 +4,14 @@ recipe hamburgSteak
   %1 = combine([mince, leanMince]) : Mixture<contains Aibiki, contains Aibiki37> 184.5..211 g with Hazard
   %2 = fry(%1, 300 s) : Mixture<contains Aibiki<doneness: done>, contains Aibiki37<doneness: done>> 184.5..211 g with Hazard
 info SCH009 criticalPath aibiki-contains.ozen:27:8-27:20 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged aibiki-contains.ozen:32:15-32:45 args=["fry", "Aibiki", "done"]: heating not judged
+info EST016 heatingNotJudged aibiki-contains.ozen:32:15-32:45 args=["fry", "Aibiki37", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
 exit 0
 info SCH009 criticalPath aibiki-contains.ozen:27:8-27:20 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged aibiki-contains.ozen:32:15-32:45 args=["fry", "Aibiki", "done"]: heating not judged
+info EST016 heatingNotJudged aibiki-contains.ozen:32:15-32:45 args=["fry", "Aibiki37", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
 exit 0

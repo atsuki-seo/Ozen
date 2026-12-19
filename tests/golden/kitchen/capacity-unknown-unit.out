@@ -6,5 +6,7 @@ error NAM011 unknownUnit capacity-unknown-unit.ozen:8:38-8:42 args=["pc"]: unkno
 error NAM011 unknownUnit capacity-unknown-unit.ozen:9:32-9:38 args=["gr"]: unknown unit
 error NAM011 unknownUnit capacity-unknown-unit.ozen:12:42-12:47 args=["cl"]: unknown unit
 error NAM011 unknownUnit capacity-unknown-unit.ozen:12:59-12:63 args=["mn"]: unknown unit
-result error errors=8 warnings=0 infos=0
+info EST016 heatingNotJudged capacity-unknown-unit.ozen:18:13-18:34 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=8 warnings=0 infos=1
 exit 1

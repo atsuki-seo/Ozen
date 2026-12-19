@@ -1,9 +1,14 @@
 info SCH009 criticalPath leaf-without-axis.ozen:12:8-12:16 args=["1320 s"]: critical path
+info EST016 heatingNotJudged leaf-without-axis.ozen:18:24-18:75 args=["boil", "Carrot", "done"]: heating not judged
 info SCH009 criticalPath leaf-without-axis.ozen:21:8-21:13 args=["1260 s"]: critical path
+info EST016 heatingNotJudged leaf-without-axis.ozen:27:24-27:75 args=["boil", "Carrot", "done"]: heating not judged
 error TYP006 stateRequired leaf-without-axis.ozen:28:11-28:16 args=["keepHot", "x", "mixed"]: state required
 info SCH009 criticalPath leaf-without-axis.ozen:30:8-30:15 args=["1260 s"]: critical path
+info EST016 heatingNotJudged leaf-without-axis.ozen:36:24-36:75 args=["boil", "Carrot", "done"]: heating not judged
 error TYP006 stateRequired leaf-without-axis.ozen:37:12-37:17 args=["holdWarm", "x", "mixed"]: state required
 info SCH009 criticalPath leaf-without-axis.ozen:39:8-39:11 args=["1260 s"]: critical path
+info EST016 heatingNotJudged leaf-without-axis.ozen:45:24-45:75 args=["boil", "Carrot", "done"]: heating not judged
 error TYP006 stateRequired leaf-without-axis.ozen:46:9-46:14 args=["drain", "x", "mixed"]: state required
-result error errors=3 warnings=0 infos=4
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=8
 exit 1

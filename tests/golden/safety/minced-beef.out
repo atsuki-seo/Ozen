@@ -1,6 +1,9 @@
 info SCH009 criticalPath minced-beef.ozen:6:8-6:17 args=["240 s"]: critical path
+info EST016 heatingNotJudged minced-beef.ozen:8:15-8:54 args=["sear", "Beef", "surface"]: heating not judged
 warning SAF006 lightlyCooked minced-beef.ozen:8:15-8:54 args=["Beef"]: lightly cooked
 info SCH009 criticalPath minced-beef.ozen:10:8-10:17 args=["60 s"]: critical path
+info EST016 heatingNotJudged minced-beef.ozen:12:15-12:34 args=["sear", "Beef", "surface"]: heating not judged
 warning SAF006 lightlyCooked minced-beef.ozen:12:15-12:34 args=["Beef"]: lightly cooked
-result ok errors=0 warnings=2 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=2 infos=4
 exit 0

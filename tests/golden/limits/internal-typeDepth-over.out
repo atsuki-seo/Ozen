@@ -2,5 +2,7 @@ error MAC005 internalLimit internal-typeDepth-over.ozen:1:1-1:1 args=["typeDepth
 error TYP015 type internal-typeDepth-over.ozen:3:10-3:13 args=["Section", "Value"]: type
 info SCH009 criticalPath internal-typeDepth-over.ozen:41:8-41:12 args=["780 s"]: critical path
 error SAF008 safetyUnknown internal-typeDepth-over.ozen:42:17-42:33 args=["Leaf", "TYP015"]: safety unknown
-result error errors=3 warnings=0 infos=1
+info EST016 heatingNotJudged internal-typeDepth-over.ozen:43:13-43:57 args=["boil", "Leaf", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=2
 exit 1

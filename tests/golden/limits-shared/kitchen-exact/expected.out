@@ -1,2 +1,4 @@
-result ok errors=0 warnings=0 infos=0
+info EST016 heatingNotJudged soup.ozen:5:18-5:38 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=1
 exit 0

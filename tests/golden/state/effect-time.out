@@ -5,6 +5,9 @@ recipe long
   pork : Pork 100 g
   %1 = fry(pork, 600 s) : Pork<doneness: done, browning: light> 100 g
 info SCH009 criticalPath effect-time.ozen:2:8-2:13 args=["10 s"]: critical path
+info EST016 heatingNotJudged effect-time.ozen:4:15-4:30 args=["fry", "Pork", "done"]: heating not judged
 info SCH009 criticalPath effect-time.ozen:6:8-6:12 args=["600 s"]: critical path
-result ok errors=0 warnings=0 infos=2
+info EST016 heatingNotJudged effect-time.ozen:8:15-8:32 args=["fry", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=4
 exit 0

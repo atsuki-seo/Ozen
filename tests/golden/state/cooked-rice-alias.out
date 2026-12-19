@@ -22,7 +22,9 @@ recipe rawRice
   rice : Rice 300 g
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
 info SCH009 criticalPath cooked-rice-alias.ozen:2:8-2:19 args=["1800 s"]: critical path
+info EST016 heatingNotJudged cooked-rice-alias.ozen:4:16-4:61 args=["boil", "Rice", "done"]: heating not judged
 info SCH009 criticalPath cooked-rice-alias.ozen:6:8-6:18 args=["1800 s"]: critical path
+info EST016 heatingNotJudged cooked-rice-alias.ozen:8:16-8:61 args=["boil", "Rice", "done"]: heating not judged
 info SCH009 criticalPath cooked-rice-alias.ozen:10:8-10:19 args=["3000 s"]: critical path
 info SCH003 variantChosen cooked-rice-alias.ozen:12:16-12:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath cooked-rice-alias.ozen:14:8-14:18 args=["3000 s"]: critical path
@@ -30,5 +32,6 @@ info SCH003 variantChosen cooked-rice-alias.ozen:16:16-16:59 args=["cookRice", "
 info SCH009 criticalPath cooked-rice-alias.ozen:18:8-18:15 args=["1800 s"]: critical path
 error TYP019 outputMismatch cooked-rice-alias.ozen:18:19-18:29 args=["rawRice", "Rice<surface has wet, hydration: soaked(1800 s)>"]: output mismatch
 error SAF001 undercooked cooked-rice-alias.ozen:20:16-20:36 args=["Rice", "raw"]: undercooked
-result error errors=2 warnings=0 infos=7
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=9
 exit 1

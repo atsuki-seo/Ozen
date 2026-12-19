@@ -1,3 +1,5 @@
 info SCH009 criticalPath same-vessel-ok.ozen:1:8-1:16 args=["900 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged same-vessel-ok.ozen:6:15-6:37 args=["simmer", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

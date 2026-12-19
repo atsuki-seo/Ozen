@@ -1,6 +1,8 @@
 info SCH009 criticalPath position-bad.ozen:5:8-5:13 args=["300 s"]: critical path
 error TYP025 recordMark position-bad.ozen:8:74-8:75 args=["source", "number"]: record mark
+info EST016 heatingNotJudged position-bad.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: heating not judged
 error TYP025 recordMark position-bad.ozen:9:79-9:83 args=["source", "range"]: record mark
 error TYP025 recordMark position-bad.ozen:9:93-9:101 args=["source", "part"]: record mark
-result error errors=3 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=2
 exit 1

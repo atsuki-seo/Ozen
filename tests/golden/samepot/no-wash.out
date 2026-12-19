@@ -3,5 +3,7 @@ schedule porkSoup level=2 cooks=1
   600..600 (600) %4 combine unattended
   600..900 (900) %5 simmer unattended [stove#1, pot#1]
   total 900
-result ok errors=0 warnings=0 infos=0
+info EST016 heatingNotJudged no-wash.ozen:18:15-18:37 args=["simmer", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=1
 exit 0

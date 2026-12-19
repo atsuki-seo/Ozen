@@ -26,5 +26,8 @@ record broth checks=off
   duration %11 stated
 info SCH009 criticalPath origin-amount.ozen:2:8-2:13 args=["420 s"]: critical path
 warning TYP003 vagueAmount origin-amount.ozen:6:20-6:32 args=["pepper"]: vague amount
-result ok errors=0 warnings=1 infos=1
+info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Tofu", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=3
 exit 0

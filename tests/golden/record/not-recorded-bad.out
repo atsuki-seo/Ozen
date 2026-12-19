@@ -2,5 +2,7 @@ info SCH009 criticalPath not-recorded-bad.ozen:5:8-5:13 args=["300 s"]: critical
 error TYP025 recordMark not-recorded-bad.ozen:8:3-8:40 args=["notRecorded", "kind"]: record mark
 error TYP025 recordMark not-recorded-bad.ozen:9:3-9:24 args=["notRecorded", "kind"]: record mark
 error TYP025 recordMark not-recorded-bad.ozen:10:3-10:37 args=["notRecorded", "reason"]: record mark
-result error errors=3 warnings=0 infos=1
+info EST016 heatingNotJudged not-recorded-bad.ozen:12:16-12:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=2
 exit 1

@@ -7,5 +7,7 @@ recipe pancake
   %3 = mixBatter(%1, %2) : Batter 1 pcs with Allergen<egg>, Allergen<milk>, Hazard
   %4 = fry(%3, 180 s) : Batter<doneness: done> 1 pcs with Allergen<egg>, Allergen<milk>, Hazard
 info SCH009 criticalPath convert-allergens-each.ozen:10:8-10:15 args=["330 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged convert-allergens-each.ozen:17:16-17:34 args=["fry", "Batter", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

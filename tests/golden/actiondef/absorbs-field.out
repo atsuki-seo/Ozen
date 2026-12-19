@@ -3,8 +3,10 @@ error TYP028 effectForm absorbs-field.ozen:16:12-16:16 args=["plumpTime", "time"
 error TYP039 duplicateAction absorbs-field.ozen:27:8-27:18 args=["plumpAgain", "plump"] via absorbs-field.ozen:3:8-3:13: duplicate action
 error TYP028 effectForm absorbs-field.ozen:40:19-40:20 args=["plumpSecondSelf", "x"]: effect form
 info SCH009 criticalPath absorbs-field.ozen:42:8-42:14 args=["1200 s"]: critical path
+info EST016 heatingNotJudged absorbs-field.ozen:47:17-47:43 args=["plump", "Rice", "done"]: heating not judged
 info SCH009 criticalPath absorbs-field.ozen:49:8-49:18 args=["60 s"]: critical path
-result error errors=4 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=4 warnings=0 infos=3
 exit 1
 ir cooked
   %1 = in rice : Rice 300 g
@@ -20,6 +22,8 @@ error TYP028 effectForm absorbs-field.ozen:16:12-16:16 args=["plumpTime", "time"
 error TYP039 duplicateAction absorbs-field.ozen:27:8-27:18 args=["plumpAgain", "plump"] via absorbs-field.ozen:3:8-3:13: duplicate action
 error TYP028 effectForm absorbs-field.ozen:40:19-40:20 args=["plumpSecondSelf", "x"]: effect form
 info SCH009 criticalPath absorbs-field.ozen:42:8-42:14 args=["1200 s"]: critical path
+info EST016 heatingNotJudged absorbs-field.ozen:47:17-47:43 args=["plump", "Rice", "done"]: heating not judged
 info SCH009 criticalPath absorbs-field.ozen:49:8-49:18 args=["60 s"]: critical path
-result error errors=4 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=4 warnings=0 infos=3
 exit 1

@@ -13,7 +13,9 @@ error KIT005 vesselMissing unstated-place-off.ozen:29:5-29:35: vessel missing
 error TYP024 unstatedPlace unstated-place-off.ozen:29:23-29:33: unstated place
 info SCH009 criticalPath unstated-place-off.ozen:32:8-32:12 args=["1200 s"]: critical path
 error TYP024 unstatedPlace unstated-place-off.ozen:32:32-32:42: unstated place
+info EST016 heatingNotJudged unstated-place-off.ozen:34:16-34:65 args=["boil", "Rice", "done"]: heating not judged
 error TYP024 unstatedPlace unstated-place-off.ozen:37:32-37:42: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:40:10-40:20: unstated place
-result error errors=15 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=15 warnings=0 infos=3
 exit 1

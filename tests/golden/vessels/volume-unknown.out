@@ -1,4 +1,6 @@
+info EST016 heatingNotJudged volume-unknown.ozen:18:14-18:46 args=["simmer", "Dashi", "done"]: heating not judged
 info ASM011 volumeUnknown volume-unknown.ozen:20:35-20:39 args=["Cabbage", "SoupBowl"]: volume unknown
 info SCH001 vesselOverflow volume-unknown.ozen:20:35-20:39 args=["SoupBowl", "300 ml", "1000 ml"]: vessel overflow
-result ok errors=0 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
 exit 0

@@ -1,6 +1,8 @@
 info SCH009 criticalPath expect-mixed.ozen:3:8-3:16 args=["300 s"]: critical path
+info EST016 heatingNotJudged expect-mixed.ozen:7:13-7:35 args=["simmer", "Dashi", "done"]: heating not judged
 warning NAM018 expectUnfulfilled expect-mixed.ozen:7:36-7:48 args=["ASM"]: expect unfulfilled
-result ok errors=0 warnings=1 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=2
 exit 0
 info SCH009 criticalPath expect-mixed.ozen:3:8-3:16 args=["300 s"]: critical path
 warning NAM018 expectUnfulfilled expect-mixed.ozen:7:36-7:48 args=["ASM"]: expect unfulfilled

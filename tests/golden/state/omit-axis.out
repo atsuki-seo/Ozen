@@ -2,5 +2,7 @@ recipe hotWater
   dashi : Dashi 500 ml
   %1 = fry(dashi, 60 s) : Dashi<doneness: done> 500 ml
 info SCH009 criticalPath omit-axis.ozen:2:8-2:16 args=["60 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged omit-axis.ozen:4:16-4:35 args=["fry", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

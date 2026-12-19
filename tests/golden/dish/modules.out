@@ -1,8 +1,10 @@
 info SCH009 criticalPath modules.ozen:11:10-11:14 args=["900 s"]: critical path
 warning OZN901 big modules.ozen:11:31-11:35: big
+info EST016 heatingNotJudged modules.ozen:16:20-16:79 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath modules.ozen:18:10-18:16 args=["120 s"]: critical path
 error NAM001 undefined modules.ozen:18:20-18:38 args=["kitchenware.Secret"]: undefined
 info SCH009 criticalPath modules.ozen:22:8-22:14 args=["960 s"]: critical path
 error TYP014 vesselLiquid modules.ozen:25:38-25:42 args=["bowl", "FlatPlate"]: vessel liquid
-result error errors=2 warnings=1 infos=3
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=1 infos=4
 exit 1

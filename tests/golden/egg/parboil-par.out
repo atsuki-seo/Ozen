@@ -1,4 +1,6 @@
 info SCH009 criticalPath parboil-par.ozen:1:8-1:21 args=["780 s"]: critical path
+info EST016 heatingNotJudged parboil-par.ozen:3:20-3:66 args=["parboil", "Egg", "par"]: heating not judged
 warning SAF006 lightlyCooked parboil-par.ozen:3:20-3:66 args=["Egg"]: lightly cooked
-result ok errors=0 warnings=1 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=2
 exit 0

@@ -1,3 +1,6 @@
+info EST016 heatingNotJudged absorbs-volume.ozen:23:17-23:43 args=["plump", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged absorbs-volume.ozen:33:17-33:43 args=["plump", "Rice", "done"]: heating not judged
 warning SCH001 vesselOverflow absorbs-volume.ozen:35:35-35:42 args=["RiceBowl", "860 ml", "800 ml"]: vessel overflow
-result ok errors=0 warnings=1 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=2
 exit 0

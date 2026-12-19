@@ -1,5 +1,7 @@
 error TYP015 type internal-typeDepth-exact.ozen:3:10-3:13 args=["Section", "Value"]: type
 info SCH009 criticalPath internal-typeDepth-exact.ozen:40:8-40:12 args=["780 s"]: critical path
 error SAF008 safetyUnknown internal-typeDepth-exact.ozen:41:17-41:33 args=["Leaf", "TYP015"]: safety unknown
-result error errors=2 warnings=0 infos=1
+info EST016 heatingNotJudged internal-typeDepth-exact.ozen:42:13-42:57 args=["boil", "Leaf", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=2
 exit 1

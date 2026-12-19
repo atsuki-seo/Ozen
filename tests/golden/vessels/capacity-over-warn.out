@@ -1,3 +1,5 @@
+info EST016 heatingNotJudged capacity-over-warn.ozen:15:16-15:36 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow capacity-over-warn.ozen:17:35-17:41 args=["SoupBowl", "300 ml", "200 ml"]: vessel overflow
-result ok errors=0 warnings=1 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=1
 exit 0

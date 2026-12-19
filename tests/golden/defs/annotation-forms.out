@@ -9,14 +9,17 @@ error NAM014 duplicateArgument annotation-forms.ozen:21:56-21:79 args=["soup", "
 error TYP015 type annotation-forms.ozen:21:64-21:78 args=["Name", "Value"]: type
 error NAM017 unknownDiagnostic annotation-forms.ozen:23:32-23:41 args=["\"unended\""]: unknown diagnostic
 error SAF008 safetyUnknown annotation-forms.ozen:24:5-24:34 args=["Taro", "TYP017"]: safety unknown
+info EST016 heatingNotJudged annotation-forms.ozen:27:16-27:36 args=["simmer", "Dashi", "done"]: heating not judged
 error NAM001 undefined annotation-forms.ozen:27:48-27:54 args=["nosuch"]: undefined
 error NAM014 duplicateArgument annotation-forms.ozen:27:56-27:80 args=["boiled", "useWithin"]: duplicate argument
 error NAM012 arity annotation-forms.ozen:27:74-27:79 args=["useWithin"]: arity
+info EST016 heatingNotJudged annotation-forms.ozen:28:28-28:70 args=["boil", "Taro", "done"]: heating not judged
 error TYP015 type annotation-forms.ozen:30:58-30:71 args=["Name", "Value"]: type
 error NAM014 duplicateArgument annotation-forms.ozen:31:64-31:72 args=["keepWarm", "on"]: duplicate argument
 error NAM012 arity annotation-forms.ozen:32:48-32:53 args=["whileHot"]: arity
 info SCH009 criticalPath annotation-forms.ozen:35:8-35:13 args=["60 s"]: critical path
 error NAM012 arity annotation-forms.ozen:40:48-40:49 args=["frozen"]: arity
 info SCH009 criticalPath annotation-forms.ozen:43:8-43:11 args=["60 s"]: critical path
-result error errors=17 warnings=0 infos=3
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=17 warnings=0 infos=5
 exit 1

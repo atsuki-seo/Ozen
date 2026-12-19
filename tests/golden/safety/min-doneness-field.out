@@ -2,6 +2,8 @@ error TYP013 axisValue min-doneness-field.ozen:12:18-12:24 args=["doneness", "co
 error NAM014 duplicateArgument min-doneness-field.ozen:20:5-20:22 args=["Oyster", "minDoneness"]: duplicate argument
 error NAM014 duplicateArgument min-doneness-field.ozen:26:9-26:25 args=["Oyster", "minDoneness"]: duplicate argument
 info SCH009 criticalPath min-doneness-field.ozen:31:8-31:15 args=["720 s"]: critical path
+info EST016 heatingNotJudged min-doneness-field.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: heating not judged
 warning SAF006 lightlyCooked min-doneness-field.ozen:36:18-36:66 args=["Scallop"]: lightly cooked
-result error errors=3 warnings=1 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=1 infos=2
 exit 1

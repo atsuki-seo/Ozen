@@ -1,4 +1,7 @@
 info SCH009 criticalPath servings-ways.ozen:5:8-5:16 args=["300 s"]: critical path
+info EST016 heatingNotJudged servings-ways.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH009 criticalPath servings-ways.ozen:9:8-9:16 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=2
+info EST016 heatingNotJudged servings-ways.ozen:11:16-11:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=4
 exit 0

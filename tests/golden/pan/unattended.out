@@ -4,5 +4,7 @@ schedule porkAndOnion level=2 cooks=1
   180..480 (480) %2 fry by cook1 [stove#1, pan#1]
   480..510 (486) %3 discard by cook1
   total 510
-result ok errors=0 warnings=0 infos=0
+info EST016 heatingNotJudged unattended.ozen:15:15-15:33 args=["fry", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=1
 exit 0

@@ -2,5 +2,7 @@ error PKG007 requiresIncompatible std-version-incompatible.ozen:2:3-2:15 args=["
 info ASM002 noPlating std-version-incompatible.ozen:8:8-8:12 args=["soup"]: no plating
 info ASM004 unlimitedEquipment std-version-incompatible.ozen:8:8-8:12: unlimited equipment
 info SCH009 criticalPath std-version-incompatible.ozen:8:8-8:12 args=["300 s"]: critical path
-result error errors=1 warnings=0 infos=3
+info EST016 heatingNotJudged std-version-incompatible.ozen:12:18-12:38 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=4
 exit 1

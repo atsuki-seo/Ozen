@@ -2,5 +2,7 @@ error REC007 uncoveredLine coverage-parts.ozen:5:8-5:13 args=["heading", "1"]: u
 error REC007 uncoveredLine coverage-parts.ozen:5:8-5:13 args=["ingredient", "2"]: uncovered line
 error REC007 uncoveredLine coverage-parts.ozen:5:8-5:13 args=["note", "1"]: uncovered line
 info SCH009 criticalPath coverage-parts.ozen:5:8-5:13 args=["300 s"]: critical path
-result error errors=3 warnings=0 infos=1
+info EST016 heatingNotJudged coverage-parts.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=0 infos=2
 exit 1

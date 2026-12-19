@@ -1,3 +1,5 @@
 info SCH009 criticalPath internal-containsDepth-exact.ozen:46:8-46:12 args=["780 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged internal-containsDepth-exact.ozen:48:14-48:59 args=["boil", "C8", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
 exit 0

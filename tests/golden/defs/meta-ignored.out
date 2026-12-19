@@ -4,6 +4,8 @@ ir steamedTaro
   wave 1
   %3 = plate perPerson %2 on Basket [hands, Vessel; 18..60 s]
 info SCH009 criticalPath meta-ignored.ozen:54:8-54:19 args=["960 s"]: critical path
+info EST016 heatingNotJudged meta-ignored.ozen:56:17-56:36 args=["steam", "Taro", "done"]: heating not judged
 error SAF007 soilServed meta-ignored.ozen:58:33-58:40 args=["Taro"]: soil served
-result error errors=1 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=1 warnings=0 infos=2
 exit 1

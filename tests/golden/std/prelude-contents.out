@@ -19,5 +19,7 @@ recipe basics
   %10 = simmer(%9, 3600 s) : Mixture<contains Pork<doneness: done, browning: light>, contains Onion<doneness: done, browning: light, form: pieces(slice, 3 mm), skin: removed>, contains Water, contains Salt, contains Oil, contains Sugar> 1362.85..1468.77 g with Hazard
 info SCH009 criticalPath prelude-contents.ozen:2:8-2:14 args=["4200 s"]: critical path
 info SCH003 variantChosen prelude-contents.ozen:14:16-14:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-result ok errors=0 warnings=0 infos=2
+info EST016 heatingNotJudged prelude-contents.ozen:17:15-17:41 args=["fry", "Pork", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
 exit 0

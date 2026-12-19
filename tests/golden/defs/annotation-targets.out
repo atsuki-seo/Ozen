@@ -3,19 +3,24 @@ error TYP017 annotationTarget annotation-targets.ozen:14:51-14:57 args=["fixed"]
 error TYP017 annotationTarget annotation-targets.ozen:15:31-15:42 args=["deprecated"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:21:36-21:47 args=["unattended"]: annotation target
 info SCH009 criticalPath annotation-targets.ozen:37:8-37:19 args=["1440 s"]: critical path
+info EST016 heatingNotJudged annotation-targets.ozen:42:17-42:36 args=["steam", "Taro", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-targets.ozen:43:14-43:45 args=["simmer", "Dashi", "done"]: heating not judged
 info SCH003 variantChosen annotation-targets.ozen:47:3-47:84 args=["settle", "open", "covered", "earlier"]: variant chosen
 info SCH009 criticalPath annotation-targets.ozen:52:8-52:24 args=["960 s"]: critical path
 error TYP017 annotationTarget annotation-targets.ozen:52:46-52:61 args=["needs"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:52:62-52:72 args=["newVessel"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:54:22-54:33 args=["sameVessel"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:54:34-54:42 args=["chilled"]: annotation target
+info EST016 heatingNotJudged annotation-targets.ozen:57:17-57:36 args=["steam", "Taro", "done"]: heating not judged
 error TYP017 annotationTarget annotation-targets.ozen:57:37-57:56 args=["serveWithin"]: annotation target
 error NAM014 duplicateArgument annotation-targets.ozen:57:57-57:64 args=["steamed", "frozen"]: duplicate argument
 error TYP017 annotationTarget annotation-targets.ozen:57:57-57:64 args=["frozen"]: annotation target
+info EST016 heatingNotJudged annotation-targets.ozen:58:13-58:32 args=["steam", "Dashi", "done"]: heating not judged
 error TYP017 annotationTarget annotation-targets.ozen:58:33-58:66 args=["keepWarm"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:61:38-61:51 args=["vessel"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:61:52-61:64 args=["group"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:61:65-61:82 args=["useWithin"]: annotation target
 info SCH009 criticalPath annotation-targets.ozen:64:8-64:18 args=["0 s"]: critical path
-result error errors=15 warnings=0 infos=4
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=15 warnings=0 infos=8
 exit 1

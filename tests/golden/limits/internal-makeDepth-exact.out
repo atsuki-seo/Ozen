@@ -16,5 +16,7 @@ info SCH009 criticalPath internal-makeDepth-exact.ozen:44:8-44:11 args=["60 s"]:
 info SCH009 criticalPath internal-makeDepth-exact.ozen:47:8-47:11 args=["60 s"]: critical path
 info SCH009 criticalPath internal-makeDepth-exact.ozen:50:8-50:11 args=["60 s"]: critical path
 info SCH009 criticalPath internal-makeDepth-exact.ozen:53:8-53:11 args=["60 s"]: critical path
-result ok errors=0 warnings=0 infos=18
+info EST016 heatingNotJudged internal-makeDepth-exact.ozen:55:14-55:34 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=19
 exit 0
