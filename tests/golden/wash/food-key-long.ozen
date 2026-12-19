@@ -2,8 +2,8 @@
 // args: debug schedule --entry boardLong --kitchen home --options today
 // args: check --format json --emit schedule --entry boardShort --kitchen home --options today
 // args: check --format json --emit schedule --entry boardLong --kitchen home --options today
-// A wash mark's food is TYPE/STATE, raw or par here: 256 bytes in boardShort, where the two foods differ and the
-// board is washed between them, and 257 bytes in boardLong, where the mark keys the type alone and needs no wash.
+// A wash mark's food is TYPE/STATE, raw or par here: 256 bytes in boardShort and 257 bytes in boardLong; a key has no
+// limit of length, so in both the two foods differ and the board is washed between them.
 action mark(x: Food, prev: Food? = none) -> x {
   uses hands, CuttingSurface; takes 1 min
   leaves: x on CuttingSurface

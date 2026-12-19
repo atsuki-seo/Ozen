@@ -1,7 +1,7 @@
 // args: debug schedule --entry dinnerShort --options today
 // args: debug schedule --entry dinnerLong --options today
-// A cut's text key is its action's name and its text without references and output: 511 bytes on a Cabbage, where
-// the two cuts merge, and 512 bytes on a Cucumber, where no key is made and the two cuts stay apart.
+// A cut's text key is its action's name and its text without references and output: 511 bytes on a Cabbage and 512
+// bytes on a Cucumber; a key has no limit of length, so the two cuts merge on both.
 action sliceaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(x: Food) -> x {
   uses hands, CuttingSurface; takes 2 min
   waits: true
