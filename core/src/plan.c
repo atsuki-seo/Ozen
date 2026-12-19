@@ -320,7 +320,7 @@ static uint64_t task_targets(sema *s, const ozni_table *targets, ozni_index tabl
       uint32_t who = 0;
       for (ozni_index p = people != 0 ? ozni_sema_diner_next(s, people, 0) : 0; p != 0 && !hit;
            p = ozni_sema_diner_next(s, people, p), who++) {
-        hit = who < 64 && (mask >> who & 1) != 0 && ozni_sema_person_allergic(s, s->config.ofile, p, t->allergy);
+        hit = who < 64 && (mask >> who & 1) != 0 && ozni_sema_person_allergic(s, s->config.dfile, p, t->allergy);
       }
     } else {
       hit = wnode_has(s, w, t->name) || wnode_has(s, w, capitalized(s, t->name));
@@ -762,7 +762,7 @@ static uint32_t count_cooks(sema *s, ozni_qty *q) {
   uint32_t cooks = 0;
   if (s->config.level >= 1) {
     ozni_index cf = s->config.ofile;
-    ozni_index cv = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "cooks", 5), &cf) : 0;
+    ozni_index cv = s->config.onode != 0 ? ozni_sema_options_value(s, ozni_sema_intern(s, "cooks", 5), &cf) : 0;
     cooks =
         cv != 0 && ozni_sema_value_qty(s, cf, cv, q) && q->v.lo.den == 1 && q->v.lo.num > 0 ? (uint32_t)q->v.lo.num : 1;
   }
@@ -771,7 +771,7 @@ static uint32_t count_cooks(sema *s, ozni_qty *q) {
 
 static uint8_t cleanup_kind_of(sema *s) {
   ozni_index cf = s->config.ofile;
-  ozni_index cleanup = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "cleanup", 7), &cf) : 0;
+  ozni_index cleanup = s->config.onode != 0 ? ozni_sema_options_value(s, ozni_sema_intern(s, "cleanup", 7), &cf) : 0;
   uint8_t cleanup_kind = OZNI_CLEANUP_NONE;
   for (uint8_t k = 0; cleanup != 0 && k < OZNI_LANG_N_Cleanup; k++) {
     cleanup_kind = str_is(S(s, nd(s, cf, cleanup)->text), LANG_NTH(Cleanup, none, k)) ? k : cleanup_kind;
@@ -1151,7 +1151,7 @@ static bool plan_best(sema *s, sched_out *o, uint32_t ntasks, uint32_t nwaves, o
                            .constrained = constrained,
                            .oom = &s->c->oom};
   ozni_index pf = s->config.ofile;
-  ozni_index prefer = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "prefer", 6), &pf) : 0;
+  ozni_index prefer = s->config.onode != 0 ? ozni_sema_options_value(s, ozni_sema_intern(s, "prefer", 6), &pf) : 0;
   for (ozni_index v = prefer != 0 && nd(s, pf, prefer)->kind == OZNI_N_List ? nd(s, pf, prefer)->first : 0;
        v != 0 && pol.nprefer < OZNI_PREFER_COUNT; v = nd(s, pf, v)->next) {
     for (uint8_t k = 0; k < OZNI_PREFER_COUNT; k++) {
@@ -1360,7 +1360,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
     return false;
   }
   ozni_index sf = s->config.ofile;
-  ozni_index serve = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "serveAt", 7), &sf) : 0;
+  ozni_index serve = s->config.onode != 0 ? ozni_sema_options_value(s, ozni_sema_intern(s, "serveAt", 7), &sf) : 0;
   sched_out o = {.plan = {.tasks = pb.tasks,
                           .ntasks = ntasks,
                           .deps = pb.dep_array,

@@ -112,7 +112,7 @@ static uint32_t plate_people(sema *s) {
     return (uint32_t)s->eval.servings.v.lo.num;
   }
   ozni_index sf = s->config.ofile;
-  ozni_index sv = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
+  ozni_index sv = s->config.onode != 0 ? ozni_sema_options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
   if (sv != 0 && ozni_sema_value_qty(s, sf, sv, &q) && q.v.lo.den == 1 && q.v.lo.num > 0 && q.v.lo.num < 10000) {
     return (uint32_t)q.v.lo.num;
   }
@@ -650,45 +650,6 @@ ozni_index ozni_sema_servings_type(sema *s, ozni_index file, ozni_index type, oz
   return type;
 }
 
-static value literal_value(sema *s, ozni_index file, ozni_index node, bool items) {
-  const ozni_node *n = nd(s, file, node);
-  ozni_node_kind k = n->kind, inner = k == OZNI_N_Unary && n->first != 0 ? nd(s, file, n->first)->kind : k;
-  ozni_index df, dn;
-  bool number = inner == OZNI_N_Quantity || inner == OZNI_N_Number || inner == OZNI_N_NumberRange;
-  value v = {.kind = number                                                                    ? V_QTY
-                     : k == OZNI_N_String || k == OZNI_N_MlString                              ? V_STR
-                     : k == OZNI_N_Bool                                                        ? V_BOOL
-                     : k == OZNI_N_List                                                        ? V_LIST
-                     : k == OZNI_N_Name && !ozni_sema_definition_name(s, file, node, &df, &dn) ? V_ENUM
-                                                                                               : V_UNKNOWN,
-             .name = k == OZNI_N_Name ? n->text : 0};
-  if (v.kind != V_LIST || !items) {
-    return v;
-  }
-  v.items = ozni_sema_list_new(s);
-  for (ozni_index c = n->first; v.items != nullptr && c != 0; c = nd(s, file, c)->next) {
-    value item = literal_value(s, file, c, false);
-    if (nd(s, file, c)->kind != OZNI_N_Annotation) {
-      ozni_sema_list_push(s, v.items, &item, file, c);
-    }
-  }
-  return v;
-}
-
-bool ozni_sema_default_fits(sema *s, ozni_index file, ozni_index param, bool runnable) {
-  const ozni_node *pn = nd(s, file, param);
-  ozni_index tfile = file, type = field_type_node(s, file, param), def = field_default(s, file, param);
-  if (runnable && (str_is(S(s, pn->text), "servings") || str_is(S(s, pn->text), "people"))) {
-    type = ozni_sema_servings_type(s, file, type, &tfile);
-  }
-  if (type == 0 || def == 0 || nd(s, file, def)->kind == OZNI_N_Unstated) {
-    return true;
-  }
-  value v = literal_value(s, file, def, true);
-  return ozni_sema_sort_fits(s, ozni_sema_type_sort(s, tfile, type, runnable), file, def, &v) &&
-         ozni_sema_check_value(s, file, def, tfile, type, pn->text);
-}
-
 ozni_qty ozni_sema_count_qty(uint32_t n) { return (ozni_qty){.v = {ozni_rat_int(n), ozni_rat_int(n)}, .known = true}; }
 
 bool ozni_sema_people_differ(uint32_t diners, ozni_qty written) {
@@ -705,7 +666,7 @@ void ozni_sema_people_error(sema *s, ozni_index list, ozni_index node, uint32_t 
   } else {
     ozni_str args[2] = {{db.p, (uint32_t)db.len}, {wb.p != nullptr ? wb.p : "", (uint32_t)wb.len}};
     if (node == 0) {
-      ozni_sema_diag_options(s, OZNI_D_TYP_peopleCount, nd(s, s->config.ofile, list), args, 2);
+      ozni_sema_diag_diners(s, OZNI_D_TYP_peopleCount, nd(s, s->config.dfile, list), args, 2);
     } else {
       diag_node(s, OZNI_D_TYP_peopleCount, s->eval.file, nd(s, s->eval.file, node), args, 2);
     }
@@ -728,7 +689,7 @@ void ozni_sema_check_diners(sema *s, const ozni_node *entry) {
     written = people.q;
   }
   ozni_index of;
-  ozni_index over = options_value(s, ozni_sema_intern(s, "servings", 8), &of);
+  ozni_index over = ozni_sema_options_value(s, ozni_sema_intern(s, "servings", 8), &of);
   ozni_qty stated;
   if (!written.known && over != 0 && ozni_sema_value_qty(s, of, over, &stated)) {
     written = stated;
@@ -768,7 +729,7 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param) {
   bool people = !s->eval.entry_is_recipe && s->eval.make_depth == 0 && str_is(S(s, pn->text), "people");
   ozni_index of = s->config.ofile;
   ozni_index over =
-      s->config.onode != 0 && (servings || people) ? options_value(s, ozni_sema_intern(s, "servings", 8), &of) : 0;
+      s->config.onode != 0 && (servings || people) ? ozni_sema_options_value(s, ozni_sema_intern(s, "servings", 8), &of) : 0;
   if (over != 0) {
     vfile = of;
     vnode = over;
@@ -783,7 +744,7 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param) {
          (!own_range(s, file, type) || ozni_sema_check_value(s, vfile, vnode, file, type, pn->text));
   } else {
     s->eval.quiet++;
-    ok = ozni_sema_default_fits(s, file, param, true);
+    ok = ozni_decl_default(s, file, param, true);
     s->eval.quiet--;
   }
   if (type != 0) {

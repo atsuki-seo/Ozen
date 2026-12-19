@@ -404,12 +404,46 @@ static void check_mark_targets(sema *s, ozni_index file, ozni_index node, ozni_i
   }
 }
 
-static void check_defaults(sema *s, ozni_index file, ozni_index decl, bool runnable) {
-  for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
-    if (nd(s, file, c)->kind == OZNI_N_Param) {
-      ozni_sema_default_fits(s, file, c, runnable);
+static value literal_value(sema *s, ozni_index file, ozni_index node, bool items) {
+  const ozni_node *n = nd(s, file, node);
+  ozni_node_kind k = n->kind, inner = k == OZNI_N_Unary && n->first != 0 ? nd(s, file, n->first)->kind : k;
+  ozni_index df, dn;
+  bool number = inner == OZNI_N_Quantity || inner == OZNI_N_Number || inner == OZNI_N_NumberRange;
+  value v = {.kind = number                                                                    ? V_QTY
+                     : k == OZNI_N_String || k == OZNI_N_MlString                              ? V_STR
+                     : k == OZNI_N_Bool                                                        ? V_BOOL
+                     : k == OZNI_N_List                                                        ? V_LIST
+                     : k == OZNI_N_Name && !ozni_sema_definition_name(s, file, node, &df, &dn) ? V_ENUM
+                                                                                               : V_UNKNOWN,
+             .name = k == OZNI_N_Name ? n->text : 0};
+  if (v.kind != V_LIST || !items) {
+    return v;
+  }
+  v.items = ozni_sema_list_new(s);
+  for (ozni_index c = n->first; v.items != nullptr && c != 0; c = nd(s, file, c)->next) {
+    value item = literal_value(s, file, c, false);
+    if (nd(s, file, c)->kind != OZNI_N_Annotation) {
+      ozni_sema_list_push(s, v.items, &item, file, c);
     }
   }
+  return v;
+}
+
+// The one check of whether a default fits its declared type, for a parameter of an action, a recipe or a menu and
+// for a field of a type: the definition check reports it, and an entry's parameter takes its default only if it
+// fits (asked quietly). Whether the default's names exist is the load's (defcheck.c's defaults).
+bool ozni_decl_default(sema *s, ozni_index file, ozni_index param, bool runnable) {
+  const ozni_node *pn = nd(s, file, param);
+  ozni_index tfile = file, type = field_type_node(s, file, param), def = field_default(s, file, param);
+  if (runnable && (str_is(S(s, pn->text), "servings") || str_is(S(s, pn->text), "people"))) {
+    type = ozni_sema_servings_type(s, file, type, &tfile);
+  }
+  if (type == 0 || def == 0 || nd(s, file, def)->kind == OZNI_N_Unstated) {
+    return true;
+  }
+  value v = literal_value(s, file, def, true);
+  return ozni_sema_sort_fits(s, ozni_sema_type_sort(s, tfile, type, runnable), file, def, &v) &&
+         ozni_sema_check_value(s, file, def, tfile, type, pn->text);
 }
 
 static bool serve_listed(const ozni_table *serves, ozni_index name) {
@@ -562,8 +596,11 @@ void ozni_decl_check(sema *s, bool std) {
       if (k == OZNI_N_Action || k == OZNI_N_Alias || runnable) {
         ozni_sema_check_value_args(s, m->file, an);
       }
-      if (k == OZNI_N_Action || runnable) {
-        check_defaults(s, m->file, an, runnable);
+      for (ozni_index c = k == OZNI_N_Action || k == OZNI_N_Type || runnable ? nd(s, m->file, an)->first : 0; c != 0;
+           c = nd(s, m->file, c)->next) {
+        if (nd(s, m->file, c)->kind == OZNI_N_Param || nd(s, m->file, c)->kind == OZNI_N_TypeField) {
+          ozni_decl_default(s, m->file, c, runnable);
+        }
       }
       ozni_table *serves = runnable ? ozni_table_new(s->c->arena, sizeof(ozni_index)) : nullptr;
       if (serves != nullptr) {

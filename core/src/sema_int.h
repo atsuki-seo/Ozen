@@ -245,6 +245,7 @@ typedef struct sema_config {
   ozni_index oflags;
   ozni_index otfile;
   ozni_index otnode;
+  ozni_index dfile;
   bool options_servings_bad;
   int level;
 } sema_config;
@@ -765,6 +766,8 @@ ozni_index ozni_sema_diner_next(const sema *s, ozni_index diners, ozni_index din
 bool ozni_sema_diners_all_records(const sema *s, ozni_index list);
 ozni_index ozni_sema_diners_list(sema *s, uint32_t *count);
 void ozni_sema_diag_options(sema *s, ozni_diag_id id, const ozni_node *n, const ozni_str *args, uint16_t nargs);
+void ozni_sema_diag_diners(sema *s, ozni_diag_id id, const ozni_node *n, const ozni_str *args, uint16_t nargs);
+ozni_index ozni_sema_options_value(sema *s, ozni_index id, ozni_index *file);
 void ozni_sema_unjudged(sema *s, ozni_index file, const ozni_node *cn, const ozni_node *expr);
 int ozni_sema_check_verdict(sema *s, const ozni_node *expr, ozni_qty l, ozni_qty r);
 void ozni_sema_report_check(sema *s, ozni_index tfile, const ozni_node *cn, ozni_index file, uint32_t start,
@@ -832,7 +835,6 @@ void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index entry);
 void ozni_sema_no_plating(sema *s, ozni_index file, const ozni_node *entry);
 void ozni_sema_wrap_entry(sema *s, ozni_index file, const ozni_node *entry);
 ozni_index ozni_sema_servings_type(sema *s, ozni_index file, ozni_index type, ozni_index *tfile);
-bool ozni_sema_default_fits(sema *s, ozni_index file, ozni_index param, bool runnable);
 ozni_qty ozni_sema_count_qty(uint32_t n);
 bool ozni_sema_people_differ(uint32_t diners, ozni_qty written);
 void ozni_sema_people_error(sema *s, ozni_index list, ozni_index node, uint32_t diners, ozni_qty written);
@@ -883,6 +885,7 @@ void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, boo
 
 /* decl.c */
 void ozni_decl_check(sema *s, bool std);
+bool ozni_decl_default(sema *s, ozni_index file, ozni_index param, bool runnable);
 
 /* entry.c */
 bool ozni_sema_entry_listed(ozni_table *refs, ozni_index file, ozni_index node);
@@ -983,11 +986,6 @@ static inline bool only_flags(const sema *s) {
   return s->config.oflags == s->config.onode && s->config.offile == s->config.ofile;
 }
 
-static inline ozni_index options_value(const sema *s, ozni_index id, ozni_index *file) {
-  ozni_index flag = ozni_sema_block_value(s, s->config.offile, s->config.oflags, id);
-  *file = flag != 0 ? s->config.offile : s->config.ofile;
-  return flag != 0 || only_flags(s) ? flag : ozni_sema_block_value(s, s->config.ofile, s->config.onode, id);
-}
 
 static inline void name_span(const ozni_node *n, ozni_str name, uint32_t *start, uint32_t *end) {
   *start = n->name_end > n->name_start ? n->name_start : n->span.start;

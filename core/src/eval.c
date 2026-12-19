@@ -769,7 +769,7 @@ bool ozni_sema_serving_count(sema *s, ozni_qty *out) {
   }
   ozni_qty q = s->eval.servings;
   ozni_index sf = s->config.ofile;
-  ozni_index sv = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
+  ozni_index sv = s->config.onode != 0 ? ozni_sema_options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
   if (!q.known && (sv == 0 || !ozni_sema_value_qty(s, sf, sv, &q) || !q.known)) {
     return false;
   }
