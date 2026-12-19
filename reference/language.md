@@ -191,7 +191,9 @@ recipe drinks
   %2 = combine([milk, %1]) : Mixture<contains Milk, contains Water<temp: boiling>> 444.356..446.9928 g with Allergen<milk>, RawEdible
   %3 = simmer(%2, 180 s) : Mixture<contains Milk<doneness: done>, contains Water<temp: boiling>> 444.356..446.9928 g with Allergen<milk>, RawEdible
 info SCH009 criticalPath cups.ozen:4:8-4:14 args=["780 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged cups.ozen:9:14-9:55 args=["simmer", "Milk", "done"]: heating not judged
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=2
 ```
 
 Declarations may come in any order. A name that two imports make visible is `ambiguous`
@@ -292,7 +294,9 @@ ir sweetPork
   %5 = op season %3, %4 : Pork<doneness: done, browning: light, form: pieces(slice, 2 mm)>, Sugar -> Pork<doneness: done, browning: light, form: pieces(slice, 2 mm), surface has coated(Sugar)> [hands; 12..30 s]
 info SCH009 criticalPath sweet.ozen:1:8-1:17 args=["690 s"]: critical path
 error TYP001 dimension sweet.ozen:4:18-4:29 args=["Mass", "Volume"]: dimension
-result error errors=1 warnings=0 infos=1
+info EST016 heatingNotJudged sweet.ozen:6:15-6:64 args=["fry", "Pork", "done"]: heating not judged
+estimates version=0.5.0 sources=
+result error errors=1 warnings=0 infos=2
 ```
 
 ## Statements and calls
@@ -757,8 +761,10 @@ menu dinner(people: 2) {
 <!-- run: ozen check rice.ozen -->
 ```text
 info SCH009 criticalPath rice.ozen:1:8-1:12 args=["1380 s"]: critical path
+info EST016 heatingNotJudged rice.ozen:5:16-5:46 args=["simmer", "Rice", "done"]: heating not judged
 info SCH009 criticalPath rice.ozen:9:6-9:12 args=["1440 s"]: critical path
-result ok errors=0 warnings=0 infos=2
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=3
 ```
 
 A type written after `->` checks the one recipe that writes it. A dish that several recipes
@@ -1100,8 +1106,10 @@ recipe potatoes(servings: 2) {
 <!-- run: ozen check --fixes potatoes.ozen -->
 ```text
 info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
+info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: heating not judged
 error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"] fixes=["boilWater(water)"]: state required
-result error errors=1 warnings=0 infos=1
+estimates version=0.5.0 sources=
+result error errors=1 warnings=0 infos=2
 ```
 
 <!-- file: potatoes.ozen -->
@@ -1201,9 +1209,11 @@ recipe sides(servings: 2) {
 <!-- run: ozen check sides.ozen -->
 ```text
 info SCH009 criticalPath sides.ozen:1:8-1:13 args=["900 s"]: critical path
+info EST016 heatingNotJudged sides.ozen:8:18-8:88 args=["parboil", "Potato", "par"]: heating not judged
 error SAF001 undercooked sides.ozen:9:18-9:41 args=["Chicken", "raw"]: undercooked
 warning SAF006 lightlyCooked sides.ozen:9:18-9:41 args=["Potato"]: lightly cooked
-result error errors=1 warnings=1 infos=1
+estimates version=0.5.0 sources=
+result error errors=1 warnings=1 infos=2
 ```
 
 Every ingredient of `std` writes its `minDoneness`; [stdlib/README.md](../stdlib/README.md)
@@ -1446,10 +1456,13 @@ kitchen home {
 <!-- run: ozen check --entry lunch -k home lunch.ozen -->
 ```text
 info ASM007 provisionalValue lunch.ozen:5:16-5:28 args=["wash"]: provisional value
+info EST016 heatingNotJudged lunch.ozen:5:16-5:46 args=["simmer", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged lunch.ozen:12:13-12:33 args=["simmer", "Dashi", "done"]: heating not judged
 info KIT004 vesselSubstituted lunch.ozen:19:5-19:38 args=["Donburi", "1"]: vessel substituted
 info ASM007 provisionalValue lunch.ozen:20:5-20:39 args=["plate"]: provisional value
 error TYP014 vesselLiquid lunch.ozen:20:36-20:37 args=["s", "smallBowl"]: vessel liquid
-result error errors=1 warnings=0 infos=3
+estimates version=0.5.0 sources=
+result error errors=1 warnings=0 infos=5
 ```
 
 The kitchen has one rice bowl, so the second person's rice goes in the donburi. The soup is a
@@ -1546,9 +1559,11 @@ schedule dinner level=1 cooks=1
   serve main at 2460
   serve dessert at 2460
   total 2460
+info EST016 heatingNotJudged dinner.ozen:6:16-6:45 args=["simmer", "Pork", "done"]: heating not judged
 info ASM004 unlimitedEquipment dinner.ozen:9:6-9:12: unlimited equipment
 info ASM007 provisionalValue dinner.ozen:16:5-16:37 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=2
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=3
 ```
 
 A recipe that is the entry is scheduled up to its last step, and plated only when it writes a
@@ -1695,8 +1710,10 @@ schedule sides level=2 cooks=1
   serve main at 720
   total 720
 error SCH005 capacityShortage sides.ozen:11:14-11:30 args=["Pot", "2", "1"]: capacity shortage
+info EST016 heatingNotJudged sides.ozen:12:15-12:51 args=["fry", "Potato", "done"]: heating not judged
 error KIT002 requiresUnmet sides.ozen:12:15-12:51 args=["FryingPan<heated: heat>"]: requires unmet
-result error errors=2 warnings=0 infos=0
+estimates version=0.5.0 sources=
+result error errors=2 warnings=0 infos=1
 ```
 
 A step needs a cook for its whole time when its `uses` names `hands` and it is not
@@ -1856,7 +1873,9 @@ schedule dinner level=2 cooks=1
   total 2040
 info SCH006 washInserted dinner.ozen:7:15-7:53 args=["board#1", "rawMeat"]: wash inserted
 info SCH006 washInserted dinner.ozen:7:15-7:53 args=["knife#1", "rawMeat"]: wash inserted
-result ok errors=0 warnings=0 infos=2
+info EST016 heatingNotJudged dinner.ozen:8:14-8:66 args=["simmer", "Chicken", "done"]: heating not judged
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=3
 ```
 
 A food with allergen kinds, whether from `Allergen<k>` among its parents, a trait's parents, a
@@ -2072,15 +2091,19 @@ kitchen home {
 
 <!-- run: ozen check -k home soup.ozen -->
 ```text
+info EST016 heatingNotJudged soup.ozen:5:14-5:35 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH013 equipmentOverflow soup.ozen:5:14-5:35 args=["Pot", "1600 ml", "1000 ml"]: equipment overflow
 warning SCH001 vesselOverflow soup.ozen:7:35-7:39 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
-result ok errors=0 warnings=2 infos=0
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=2 infos=1
 ```
 
 <!-- run: ozen check -k home -s 2 soup.ozen -->
 ```text
+info EST016 heatingNotJudged soup.ozen:5:14-5:35 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow soup.ozen:7:35-7:39 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
-result ok errors=0 warnings=1 infos=0
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=1 infos=1
 ```
 
 Two servings fit the pot, and one serving is still too much for the bowl. A leaf whose volume
@@ -2230,7 +2253,9 @@ ir fries
   %3 = op peel %2 : Potato<surface has wet> -> Potato<skin: removed, surface has wet> 4 pcs [hands, WorkSurface; 60..120 s]
   %4 = op fry %3 time=300 s heat=medium : Potato<skin: removed, surface has wet> -> Potato<doneness: done, browning: light, skin: removed, surface has wet> 4 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
   %5 = op fry %4 time=300 s heat=medium : Potato<doneness: done, browning: light, skin: removed, surface has wet> -> Potato<doneness: done, browning: light, skin: removed, surface has wet> 4 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
-result ok errors=0 warnings=0 infos=0
+info EST016 heatingNotJudged fries.ozen:5:15-5:51 args=["fry", "Potato", "done"]: heating not judged
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=1
 ```
 
 A flag replaces the same field of the block. A severity is decided in this order, later
@@ -2330,10 +2355,12 @@ options today {
 <!-- run: ozen check --entry lunch --options today lunch.ozen -->
 ```text
 info ASM007 provisionalValue lunch.ozen:5:16-5:28 args=["wash"]: provisional value
+info EST016 heatingNotJudged lunch.ozen:5:16-5:46 args=["simmer", "Rice", "done"]: heating not judged
 info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
 error SAF004 allergen lunch.ozen:9:16-9:72 args=["milk", "buy Naan 2 pcs"]: allergen
 info ASM007 provisionalValue lunch.ozen:11:5-11:44 args=["plate"]: provisional value
-result error errors=1 warnings=0 infos=3
+estimates version=0.5.0 sources=
+result error errors=1 warnings=0 infos=4
 ```
 
 Naan has milk in it. When the third diner picks the rice instead, the rice is made for two
@@ -2374,9 +2401,11 @@ ir lunch
   wave 1
   %5 = plate perPerson choice { %3 dish=plainRice: 2, %4: 1 } on FlatPlate [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue lunch.ozen:5:16-5:28 args=["wash"]: provisional value
+info EST016 heatingNotJudged lunch.ozen:5:16-5:46 args=["simmer", "Rice", "done"]: heating not judged
 info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
 info ASM007 provisionalValue lunch.ozen:11:5-11:44 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=3
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=4
 ```
 
 A `make r(servings: k)` alternative must have `k` equal to the number of diners who picked
@@ -2427,10 +2456,12 @@ ir lunch
   wave 1
   %4 = plate perPerson choice { %3 dish=plainRice: 2 } on FlatPlate [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue lunch.ozen:5:16-5:28 args=["wash"]: provisional value
+info EST016 heatingNotJudged lunch.ozen:5:16-5:46 args=["simmer", "Rice", "done"]: heating not judged
 warning TYP003 vagueAmount lunch.ozen:11:11-11:23 args=["salt"]: vague amount
 info ASM004 unlimitedEquipment lunch.ozen:16:6-16:11: unlimited equipment
 info ASM007 provisionalValue lunch.ozen:19:5-19:42 args=["plate"]: provisional value
-result ok errors=0 warnings=1 infos=3
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=1 infos=4
 ```
 
 ## Defining actions
@@ -2466,7 +2497,9 @@ ir greens
   %3 = op cut %2 style=rollCut size=3 mm : Carrot<skin: removed> -> Carrot<form: pieces(rollCut, 3 mm), skin: removed> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = op blanch %3 time=120 s : Carrot<form: pieces(rollCut, 3 mm), skin: removed> -> Carrot<doneness: par, form: pieces(rollCut, 3 mm), skin: removed> 2 pcs [HeatSource<stovetop>, Pot; 120 s; unattended]
 info SCH009 criticalPath blanch.ozen:10:8-10:14 args=["420 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged blanch.ozen:15:14-15:35 args=["blanch", "Carrot", "par"]: heating not judged
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=2
 ```
 
 **Parameters.** A parameter's type gives its sort:
@@ -2622,9 +2655,12 @@ recipe reversed {
 <!-- run: ozen check soup.ozen -->
 ```text
 info SCH009 criticalPath soup.ozen:5:8-5:16 args=["960 s"]: critical path
+info EST016 heatingNotJudged soup.ozen:11:18-11:79 args=["simmer", "Tofu", "done"]: heating not judged
 info SCH009 criticalPath soup.ozen:15:8-15:16 args=["960 s"]: critical path
+info EST016 heatingNotJudged soup.ozen:21:18-21:79 args=["simmer", "Tofu", "done"]: heating not judged
 error TYP006 stateRequired soup.ozen:22:14-22:22 args=["dissolve", "x", "simmered"]: state required
-result error errors=1 warnings=0 infos=2
+estimates version=0.5.0 sources=
+result error errors=1 warnings=0 infos=4
 ```
 
 The soup of `misoSoup` is `Mixture<contains Water<temp: boiling>, contains Tofu<doneness: done, form: pieces(dice,
@@ -2722,9 +2758,11 @@ ir potatoes
   %2 = op wash %1 : Potato<surface has soil> -> Potato<surface has wet> 2 pcs [hands, Washing; 60..180 s]
   %3 = choose steam %2 time=600 s : Potato<surface has wet> -> Potato<doneness: done, surface has wet> 2 pcs { pot [HeatSource<stovetop>, Pot; 600 s] | microwave [HeatSource<microwave>, Container; 300 s; unattended] }
   %4 = op chill %3 time=900 s : Potato<doneness: done, surface has wet> -> Potato<doneness: done, surface has wet, temp: chilled> 2 pcs [Chilling; 900 s; unattended]
+info EST016 heatingNotJudged steam.ozen:14:5-14:23 args=["steam", "Potato", "done"]: heating not judged
 info SCH003 variantChosen steam.ozen:14:5-14:23 args=["steam", "microwave", "pot", "earlier"]: variant chosen
 info SCH009 criticalPath steam.ozen:18:8-18:16 args=["1380 s"]: critical path
-result ok errors=0 warnings=0 infos=2
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=3
 ```
 
 The steps of an action are checked once, where they are written, against the types of its
@@ -2907,7 +2945,9 @@ ir nimono
   %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, surface has wet> -> Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %5 = op simmer %4 time=2400 s heat=low lid=none until=doneness >= done : Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> -> Taro<flesh, doneness: done, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
 info SCH009 criticalPath taro.ozen:32:8-32:14 args=["2880 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged taro.ozen:37:16-37:89 args=["simmer", "Taro", "done"]: heating not judged
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=2
 ```
 
 The names after `:` are the parents: traits for an `ingredient`, a `trait` and a `dirt`,
@@ -3115,7 +3155,9 @@ recipe soup
   %4 = simmer(%3, 5400 s) : Mixture<contains Water, contains Cabbage<doneness: done, form: pieces(roughChop, 3 mm), surface has wet>, contains Dashi<doneness: done>> 466.597375..547.643775 g with RawEdible
 error TYP004 unitCycle units.ozen:6:1-6:22 args=["aa", "bb", "aa"]: unit cycle
 info SCH009 criticalPath units.ozen:9:8-9:12 args=["5760 s"]: critical path
-result error errors=1 warnings=0 infos=1
+info EST016 heatingNotJudged units.ozen:15:13-15:82 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version=0.5.0 sources=
+result error errors=1 warnings=0 infos=2
 ```
 
 **`property`**: `property NAME = VALUE` names a group of diagnostics or a serving annotation
@@ -3529,8 +3571,10 @@ recipe porkGinger(servings: 2) {
 ```text
 info SCH009 criticalPath pork.ozen:1:8-1:18 args=["480 s"]: critical path
 error NAM001 undefined pork.ozen:10:20-10:24 args=["beef"]: undefined
+info EST016 heatingNotJudged pork.ozen:12:17-12:33 args=["fry", "Pork", "done"]: heating not judged
 error TYP015 type pork.ozen:14:6-14:11 args=["Bool", "Quantity"]: type
-result error errors=2 warnings=0 infos=1
+estimates version=0.5.0 sources=
+result error errors=2 warnings=0 infos=2
 ```
 
 The `else` branch is taken, and the first branch is still checked: `beef` is `undefined`, and
@@ -4014,8 +4058,10 @@ info SCH009 criticalPath fixed.ozen:5:8-5:13 args=["1380 s"]: critical path
 error SAF008 safetyUnknown fixed.ozen:7:5-7:21 args=["Prok", "NAM001"]: safety unknown
 error NAM001 undefined fixed.ozen:7:11-7:15 args=["Prok"]: undefined
 error SAF008 safetyUnknown fixed.ozen:8:5-8:19 args=["Ham", "NAM001"]: safety unknown
+info EST016 heatingNotJudged fixed.ozen:12:16-12:46 args=["simmer", "Rice", "done"]: heating not judged
 error TYP043 foodArithmetic fixed.ozen:13:19-13:31 args=["+", "Food"]: food arithmetic
-result error errors=5 warnings=0 infos=1
+estimates version=0.5.0 sources=
+result error errors=5 warnings=0 infos=2
 ```
 
 `--allow NAM` hides the two `undefined` but not what they leave unchecked, and `--allow TYP`
@@ -4027,8 +4073,10 @@ info SAF002 fixedSeverity fixed.ozen:1:1-1:1 args=["TYP"]: fixed severity
 info SCH009 criticalPath fixed.ozen:5:8-5:13 args=["1380 s"]: critical path
 error SAF008 safetyUnknown fixed.ozen:7:5-7:21 args=["Prok", "NAM001"]: safety unknown
 error SAF008 safetyUnknown fixed.ozen:8:5-8:19 args=["Ham", "NAM001"]: safety unknown
+info EST016 heatingNotJudged fixed.ozen:12:16-12:46 args=["simmer", "Rice", "done"]: heating not judged
 error TYP043 foodArithmetic fixed.ozen:13:19-13:31 args=["+", "Food"]: food arithmetic
-result error errors=3 warnings=0 infos=2
+estimates version=0.5.0 sources=
+result error errors=3 warnings=0 infos=3
 ```
 
 **Dependencies.** The diagnostics of a dependency's files are not shown to the project, but for

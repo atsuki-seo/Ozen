@@ -131,8 +131,10 @@ recipe stew {
 <!-- run: ozen check stew.ozen -->
 ```text
 info SCH009 criticalPath stew.ozen:1:8-1:12 args=["2220 s"]: critical path
+info EST016 heatingNotJudged stew.ozen:6:17-6:33 args=["fry", "Pork", "done"]: heating not judged
 error LIN001 doubleUse stew.ozen:8:26-8:33 args=["browned"]: double use
-result error errors=1 warnings=0 infos=1
+estimates version=0.5.0 sources=
+result error errors=1 warnings=0 infos=2
 ```
 
 The kind of a food, onion or carrot, is a type; a category, such as peelable or root
@@ -235,7 +237,10 @@ schedule dinner level=0
   total 3180
 info SCH009 criticalPath dinner.ozen:1:8-1:14 args=["3180 s"]: critical path
 info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-result ok errors=0 warnings=0 infos=2
+info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done"]: heating not judged
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=4
 ```
 
 <!-- run: ozen debug schedule -k home dinner.ozen -->
@@ -249,7 +254,10 @@ schedule dinner level=2 cooks=1
   1980..4080 (3480) %5 cookRice/pot by cook1 [stove#1, pot#1]
   total 4080
 info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "pot", "cooker", "unavailable"]: variant chosen
-result ok errors=0 warnings=0 infos=1
+info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done"]: heating not judged
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=3
 ```
 
 ## Steps are a graph, and the core schedules them

@@ -300,8 +300,10 @@ recipe potatoes(servings: 2) {
 <!-- run: ozen check --fixes potatoes.ozen -->
 ```text
 info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
+info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: heating not judged
 error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"] fixes=["boilWater(water)"]: state required
-result error errors=1 warnings=0 infos=1
+estimates version=0.5.0 sources=
+result error errors=1 warnings=0 infos=2
 ```
 
 Four limits bound the work of one run; past one, the run reports the error of its row:
@@ -402,8 +404,10 @@ info ASM004 unlimitedEquipment potatoes.ozen:1:8-1:16: unlimited equipment
 info ASM005 defaultServings potatoes.ozen:1:8-1:16 args=["2"]: default servings
 info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
 info ASM007 provisionalValue potatoes.ozen:6:16-6:30 args=["peel"]: provisional value
+info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: heating not judged
 error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"]: state required
-result error errors=1 warnings=0 infos=5
+estimates version=0.5.0 sources=
+result error errors=1 warnings=0 infos=6
 ```
 
 A bundle checked alone takes the `entry:` of its header as its entry. `ozen check
