@@ -78,3 +78,63 @@ extend ingredient BeanSprouts {
     }
   }
 }
+extend ingredient Pork {
+  estimates {
+    heating {
+      fry {
+        done: 1..3 min @source(purduePorkNoodleBowl)
+      }
+      simmer {
+        done: 10..15 min @source(provisional)
+      }
+      boil {
+        done: 3..5 min @source(provisional)
+      }
+      deepFry {
+        done: 3 min @source(sakaiTonkatsu)
+      }
+    }
+  }
+}
+extend ingredient Chicken {
+  estimates {
+    heating {
+      fry {
+        done: 3..5 min @source(osuStirFryNoodles)
+      }
+      simmer {
+        done: 10 min @source(osuSweetSourChicken)
+      }
+      deepFry {
+        done: 3 min @source(sakaiKaraage)
+      }
+      parboil {
+        par: 1..2 min @source(provisional)
+      }
+    }
+  }
+}
+extend ingredient Beef {
+  estimates {
+    heating {
+      fry {
+        done: 3..5 min @source(msuBeefStirFry)
+      }
+      simmer {
+        done: 10..15 min @source(provisional)
+      }
+    }
+  }
+}
+extend ingredient Buri {
+  estimates {
+    heating {
+      fry {
+        done: 10 min @source(tamaFuchuBuriTeriyaki)
+      }
+      simmer {
+        done: 10..15 min @source(provisional)
+      }
+    }
+  }
+}

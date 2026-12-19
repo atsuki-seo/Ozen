@@ -10,7 +10,10 @@ recipe does not write:
   a row.
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
   given with `extend ingredient`: the `thickness` of an ingredient and its `heating` times for
-  each action.
+  each action. It gives them to `Egg`, `Onion`, `Carrot`, `Potato`, `Cabbage` and `BeanSprouts`,
+  and to the meats `Pork`, `Chicken`, `Beef` and `Buri` for the actions the recipes of the
+  repository apply to them; a meat's time is that of thin strips, slices or bite-size pieces,
+  whatever the size.
 - [`sources.ozen`](sources.ozen): the sources the package's values cite, primary sources and
   guides (below).
 

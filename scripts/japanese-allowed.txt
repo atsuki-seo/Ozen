@@ -9,6 +9,7 @@ samples/*/phrases/ja.ftl	ja-phrases
 renderers/lib/recipe.mjs	ja-phrases
 site/index.html	site
 stdlib/sources.ozen	source-quote
+estimates/sources.ozen	source-quote
 spec/sources/search-log.yaml	source-quote
 tests/golden/*	test-data
 tests/cli/*.sh	test-data

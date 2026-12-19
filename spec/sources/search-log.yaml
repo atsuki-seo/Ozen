@@ -759,3 +759,61 @@ searches:
       - property.evaporationRate.low
       - property.evaporationRate.medium
       - property.evaporationRate.high
+  - date: "2026-12-20"
+    queries:
+      - "\"Approximate Chicken Cooking Times\" simmering \"breast halves\" \"35 to 45 minutes\""
+      - "extension edu chicken cooking times table simmering \"breast half, boneless\" \"25 to 30 minutes\""
+      - "鶏肉 一口大 加熱時間 分 中心部 75℃ 実験 保健所 から揚げ 揚げ時間"
+      - "extension stir-fry chicken pieces \"minutes\" until no longer pink 165 F guide site:edu"
+      - "鶏肉 下ゆで 湯通し 霜降り 何分 加熱 保健所 OR 市 OR 県 site:lg.jp"
+    consulted:
+      - "USDA FSIS, Chicken from Farm to Table (HTTP 403; the copies found give the simmering times of whole pieces, breast halves, thighs and drumsticks of 4 to 8 oz, not of the bite-size pieces the recipes simmer)"
+      - "堺市 保健所 食品衛生課「失敗から学ぶ加熱のコツ」からあげ編（一口大、厚さ 1.5 cm、30 g の鶏ムネ肉を 180℃の油で 3 分揚げる。deepFry に採った）"
+      - "Oregon State University Extension Service, Stir-Fry Noodles with Peanut Sauce (chicken breasts in thin strips, about 3 to 5 minutes until no longer pink; taken for fry)"
+      - "Oregon State University Extension Service, Sweet and Sour Chicken (chicken breast in 1-inch pieces, covered and simmered for 10 minutes; taken for simmer)"
+      - "NDSU Extension, Prairie Fare: Stir-fry Your Way to a Healthier Diet (its times are words, \"two minutes\", and its chicken is cooked before)"
+      - "東京都 鶏肉の HACCP の資料、栃木県の食中毒予防の資料（中心温度と時間の基準と、湯引きでは菌が死なないという注意だけで、下ゆでの時間は無い）"
+    reason: "Three guides of public bodies give the time of bite-size or thin chicken pieces for one action each: Sakai City's health centre deep-fries 1.5 cm pieces for 3 minutes, and Oregon State University Extension fries thin strips for 3 to 5 minutes and simmers 1-inch pieces for 10 minutes; fry, simmer and deepFry cite them. FSIS's table gives whole pieces of 4 to 8 oz, whose times would warn every recipe that simmers bite-size chicken, and its page could not be read. No guide gives the time to parboil chicken to partly cooked: the food safety pages give the centre's temperature and warn that a quick blanch does not kill the bacteria. parboil.par stays provisional."
+    covers:
+      - ingredients.Chicken.estimates.heating.parboil.par
+  - date: "2026-12-20"
+    queries:
+      - "extension.oregonstate.edu recipe pork strips stir-fry \"minutes\" no longer pink"
+      - "extension edu recipe \"pork\" thin strips skillet cook \"2 to 3 minutes\" OR \"3 to 4 minutes\" until no longer pink"
+      - "豚肉 牛肉 煮込み 一口大 弱火 何分 煮る レシピ 保健センター 食生活改善推進員 site:lg.jp"
+      - "豚肉 茹でる 時間 分 しゃぶしゃぶ 中心温度 加熱 保健所 食中毒 予防"
+    consulted:
+      - "Purdue Extension, Recipe: Pork Noodle Bowl (pork loin chops in thin strips, 1 to 3 minutes or until 145 °F; taken for fry)"
+      - "堺市 保健所 食品衛生課「失敗から学ぶ加熱のコツ」トンカツ編（厚さ 1 cm、110 g の豚肉を 180℃の油で 3 分揚げる。deepFry に採った）"
+      - "Oregon State University Extension Service, Mix and Match Stir-Fry (any protein cut bite-sized, chicken, beef, pork, seafood, tofu or cooked beans, about 5 to 7 minutes; a time of no one food)"
+      - "Iowa State University Extension, Sweet Pork Stir Fry; Ohio State University Extension, Sweet Pork Stir Fry (search results: about five minutes, in words)"
+      - "佐倉市 肉豆腐のレシピ（PDF、検索結果。豚肉を炒めてから弱火で 10 分以上煮るので、生の豚肉を煮る時間ではない）"
+      - "厚生労働省の Q&A、埼玉県・滋賀県・堺市の食肉の加熱のページ（中心部 75℃ 1 分などの基準だけで、ゆでる時間は無い）"
+    reason: "A guide of a university gives the time to fry thin strips of pork, 1 to 3 minutes, and Sakai City's health centre deep-fries a 1 cm cutlet for 3 minutes; fry and deepFry cite them. The time of a stir-fry of any protein is not a time of pork. No guide gives the time to simmer or boil raw pork: the recipe found fries the pork before it simmers, and the food safety pages give the centre's temperature only. simmer.done and boil.done stay provisional, with lower ends no recipe of the samples is below."
+    covers:
+      - ingredients.Pork.estimates.heating.simmer.done
+      - ingredients.Pork.estimates.heating.boil.done
+  - date: "2026-12-20"
+    queries:
+      - "extension edu recipe \"pork\" thin strips skillet cook \"2 to 3 minutes\" OR \"3 to 4 minutes\" until no longer pink"
+      - "豚肉 牛肉 煮込み 一口大 弱火 何分 煮る レシピ 保健センター 食生活改善推進員 site:lg.jp"
+    consulted:
+      - "Mississippi State University Extension Service, HappyHealthy, Beef Stir Fry (beef strips, 3 to 5 minutes until browned; taken for fry)"
+      - "Oklahoma State University Extension, Beef and Vegetable Stir Fry (search result, not read)"
+      - "佐倉市 肉豆腐のレシピ（PDF、検索結果。牛肉に代えてもよいとあるが、炒めてから煮る）"
+    reason: "A guide of a university gives the time to fry beef strips, 3 to 5 minutes, and fry cites it. No guide gives the time to simmer raw beef: the recipe found fries the meat before it simmers. simmer.done stays provisional."
+    covers:
+      - ingredients.Beef.estimates.heating.simmer.done
+  - date: "2026-12-20"
+    queries:
+      - "ぶりの照り焼き フライパン 焼き時間 分 レシピ 農林水産省 OR 県 OR 市 site:go.jp OR site:lg.jp"
+      - "ぶり大根 煮る 分 レシピ 保健所 OR 市 OR 県 食生活改善 site:lg.jp"
+    consulted:
+      - "東京都多摩府中保健所「失敗なし！簡単ぶりの照り焼き」（PDF を取得、sha256 1ebb32e826c18361863cc670c70204213347184efe68be2fc06a4e604785e8f8。焼き目を付けてから弱火で 10 分くらい焼く。fry に採った）"
+      - "川崎市 ぶりの照り焼き（PDF、検索結果。中火で 3〜4 分焼いて裏返す。ホストが city.kawasaki.jp で、手引きのホストの決まりに合わない）"
+      - "いわき市・浜田市 ぶりの照り焼き（PDF、検索結果。分の数は無いか、七、八分目まで焼くとあるだけ）"
+      - "三重県 水産のページ ぶり大根（味がしみ込むまで弱火で煮るとあるだけで、分の数は無い）"
+      - "東大和市 学校給食 ぶり大根（PDF、検索結果。ぶりは 180℃の油で約 5 分揚げてから入れるので、煮る時間ではない）"
+    reason: "A health centre of Tokyo gives the time to pan-fry buri fillets, about 10 minutes, and fry cites it. No guide gives the time to simmer raw buri: the pages found simmer it until the flavour soaks in, or deep-fry it before it goes into the pot. simmer.done stays provisional, with a lower end below the 20 minutes sample T1 simmers its bones."
+    covers:
+      - ingredients.Buri.estimates.heating.simmer.done

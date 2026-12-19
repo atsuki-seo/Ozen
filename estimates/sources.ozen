@@ -17,3 +17,66 @@ source ndsuPreparingFruitsVegetables {
   location: "Onions, Sauté"
   quote: "Spread olive oil over a pan and cook sliced onions for 5 to 7 minutes until tender."
 }
+source purduePorkNoodleBowl {
+  kind: guide
+  title: "Recipe: Pork Noodle Bowl"
+  publisher: "Purdue Extension (Purdue University)"
+  url: "https://extension.purdue.edu/nep/recipes/pork-noodle-bowl.html"
+  retrieved: "2026-12-20"
+  location: "Directions, step 4 (pork loin chops cut into thin strips)"
+  quote: "Cook, stirring constantly, for 1 to 3 minutes or until the internal temperature of the pork is 145°F, using a meat thermometer*."
+}
+source sakaiTonkatsu {
+  kind: guide
+  title: "失敗から学ぶ加熱のコツ　～食中毒にならないために～"
+  publisher: "堺市 健康福祉局 保健所 食品衛生課"
+  url: "https://www.city.sakai.lg.jp/kenko/shokuhineisei/shokuchudokuyobo/sippaikaramanabu.html"
+  retrieved: "2026-12-20"
+  location: "1．トンカツ編（1）のレシピ"
+  quote: "1枚110g（厚さ1センチメートル）の豚肉に、下味をつけ、小麦粉、卵、乾燥パン粉の順に衣をつけ、180℃の油で3分揚げる。"
+}
+source osuStirFryNoodles {
+  kind: guide
+  title: "Stir-Fry Noodles with Peanut Sauce"
+  publisher: "Oregon State University Extension Service"
+  url: "https://extension.oregonstate.edu/node/176696"
+  retrieved: "2026-12-20"
+  location: "Directions (chicken breasts cut in thin strips)"
+  quote: "Add chicken and cook until no longer pink when cut, about 3 to 5 minutes."
+}
+source osuSweetSourChicken {
+  kind: guide
+  title: "Sweet and Sour Chicken"
+  publisher: "Oregon State University Extension Service"
+  url: "https://extension.oregonstate.edu/node/177211"
+  retrieved: "2026-12-20"
+  location: "Directions (chicken breast cut into 1-inch pieces, in a skillet on low heat with broth and juice)"
+  quote: "Cover and simmer for 10 minutes or until chicken is no longer pink when cut."
+}
+source sakaiKaraage {
+  kind: guide
+  title: "失敗から学ぶ加熱のコツ　～食中毒にならないために～"
+  publisher: "堺市 健康福祉局 保健所 食品衛生課"
+  url: "https://www.city.sakai.lg.jp/kenko/shokuhineisei/shokuchudokuyobo/sippaikaramanabu.html"
+  retrieved: "2026-12-20"
+  location: "3．からあげ編のレシピ"
+  quote: "一口大（厚さ1.5センチメートル、30g）にカットした鶏ムネ肉に、下味をつけて30分間室温におき、片栗粉をつけ、180℃の油で3分揚げる。"
+}
+source msuBeefStirFry {
+  kind: guide
+  title: "Beef Stir Fry"
+  publisher: "Mississippi State University Extension Service (HappyHealthy)"
+  url: "https://happyhealthy.extension.msstate.edu/node/404"
+  retrieved: "2026-12-20"
+  location: "Directions, step 6 (beef cut in strips)"
+  quote: "Cook beef, stirring occasionally for 3 to 5 minutes until strips are browned."
+}
+source tamaFuchuBuriTeriyaki {
+  kind: guide
+  title: "失敗なし！簡単ぶりの照り焼き（手間をかけずにおいしく食べる！フレイル予防の簡単レシピ）"
+  publisher: "東京都多摩府中保健所"
+  url: "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/shusai_3"
+  retrieved: "2026-12-20"
+  location: "作り方 ③（ぶり 2 切れをフライパンで両面に焼き目を付け、調味料を入れて弱火）。取得した PDF の sha256 は 1ebb32e826c18361863cc670c70204213347184efe68be2fc06a4e604785e8f8"
+  quote: "時々裏返して、10 分くらい焼いてできあがり。"
+}
