@@ -22,7 +22,7 @@ enum { OZNI_U64_DIGITS = 20 };
 
 uint32_t ozni_u64_digits(char out[OZNI_U64_DIGITS], uint64_t v);
 void ozni_buf_putu(ozni_buf *b, uint64_t v);
-void ozni_buf_quoted(ozni_buf *b, const char *s, size_t n);
+void ozni_buf_ozen_string(ozni_buf *b, const char *s, size_t n);
 void ozni_buf_json(ozni_buf *b, const char *s, size_t n);
 char *ozni_buf_finish(ozni_buf *b);
 void ozni_buf_discard(ozni_buf *b);

@@ -14,42 +14,14 @@ typedef struct jw {
 
 static const ozni_node *nd(const jw *w, ozni_index i) { return ozni_node_get(&w->pr->asts[w->file], i); }
 
-static void jstr(ozni_buf *b, const char *s, size_t n) {
-  ozni_buf_puts(b, "\"");
-  size_t start = 0;
-  for (size_t i = 0; i < n; i++) {
-    unsigned char ch = (unsigned char)s[i];
-    const char *rep = ch == '"' ? "\\\"" : ch == '\\' ? "\\\\" : ch == '\n' ? "\\n" : ch == '\t' ? "\\t" : nullptr;
-    char hex[8];
-    if (rep == nullptr && ch < 0x20) {
-      static const char digits[] = "0123456789abcdef";
-      hex[0] = '\\';
-      hex[1] = 'u';
-      hex[2] = '0';
-      hex[3] = '0';
-      hex[4] = digits[ch >> 4];
-      hex[5] = digits[ch & 15];
-      hex[6] = '\0';
-      rep = hex;
-    }
-    if (rep != nullptr) {
-      ozni_buf_put(b, s + start, i - start);
-      ozni_buf_puts(b, rep);
-      start = i + 1;
-    }
-  }
-  ozni_buf_put(b, s + start, n - start);
-  ozni_buf_puts(b, "\"");
-}
-
 static void jid(const jw *w, ozni_index id) {
   ozni_str s = ozni_intern_get(w->pr->c->names, id);
-  jstr(w->b, s.p, s.len);
+  ozni_buf_json(w->b, s.p, s.len);
 }
 
 static void jtext(const jw *w, const ozni_node *n) {
   const ozni_source *src = &w->pr->c->srcs[w->file];
-  jstr(w->b, src->text + n->span.start, n->span.end - n->span.start);
+  ozni_buf_json(w->b, src->text + n->span.start, n->span.end - n->span.start);
 }
 
 static void key(const jw *w, const char *k, bool *first) {
@@ -96,7 +68,7 @@ static void expr(const jw *w, ozni_index i) {
       break;
     }
   }
-  jstr(w->b, src->text + n->span.start, end - n->span.start);
+  ozni_buf_json(w->b, src->text + n->span.start, end - n->span.start);
   ozni_buf_puts(w->b, ",\"annotations\":");
   annotations(w, i);
   ozni_buf_puts(w->b, "}");
@@ -110,7 +82,7 @@ static void type(const jw *w, ozni_index i) {
   jtext(w, n);
   if (n->kind != OZNI_N_TypeRef) {
     key(w, "form", &first);
-    jstr(w->b, ozni_node_kind_name(n->kind), strlen(ozni_node_kind_name(n->kind)));
+    ozni_buf_json(w->b, ozni_node_kind_name(n->kind), strlen(ozni_node_kind_name(n->kind)));
     key(w, "items", &first);
     ozni_buf_puts(w->b, "[");
     bool f2 = true;
@@ -279,7 +251,7 @@ static void check_member(const jw *w, ozni_index i, bool *first_out) {
     end--;
   }
   ozni_buf_puts(w->b, *first_out ? "{\"field\":\"check\",\"values\":[{\"text\":" : ",{\"field\":\"check\",\"values\":[{\"text\":");
-  jstr(w->b, src + start, end - start);
+  ozni_buf_json(w->b, src + start, end - start);
   ozni_buf_puts(w->b, ",\"annotations\":[]}],\"annotations\":");
   annotations(w, i);
   ozni_buf_puts(w->b, "}");
@@ -387,7 +359,7 @@ static void definition(const jw *w, ozni_index mod, const ozni_module *m, const 
   ozni_buf_puts(b, "{");
   key(w, "kind", &first);
   const char *kw = ozni_decl_word(n->kind);
-  jstr(b, kw, strlen(kw));
+  ozni_buf_json(b, kw, strlen(kw));
   key(w, "name", &first);
   jid(w, d->name);
   key(w, "module", &first);
@@ -597,9 +569,9 @@ static void definitions_body(const ozni_project *pr, ozni_buf *b, bool public) {
   for (int id = 0; id < OZNI_D_COUNT; id++) {
     const char *code = ozni_diag_code((ozni_diag_id)id), *name = ozni_diag_name((ozni_diag_id)id);
     ozni_buf_puts(b, id == 0 ? "\n{\"code\":" : ",\n{\"code\":");
-    jstr(b, code, strlen(code));
+    ozni_buf_json(b, code, strlen(code));
     ozni_buf_puts(b, ",\"name\":");
-    jstr(b, name, strlen(name));
+    ozni_buf_json(b, name, strlen(name));
     ozni_buf_puts(b, "}");
   }
   ozni_buf_puts(b, "\n]");
@@ -938,7 +910,7 @@ bool ozni_render_definitions(const ozni_project *pr, ozni_buf *b) {
   ozni_buf_puts(b, "{\"schemaVersion\":1,\"files\":[");
   for (size_t f = 0; f < pr->c->nsrcs; f++) {
     ozni_buf_puts(b, f == 0 ? "" : ",");
-    jstr(b, pr->c->srcs[f].path, strlen(pr->c->srcs[f].path));
+    ozni_buf_json(b, pr->c->srcs[f].path, strlen(pr->c->srcs[f].path));
   }
   ozni_buf_puts(b, "],");
   definitions_body(pr, b, false);

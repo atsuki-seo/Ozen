@@ -158,7 +158,7 @@ bool ozni_render_check(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
         if (k > 0) {
           ozni_buf_puts(b, ", ");
         }
-        ozni_buf_quoted(b, s.p, s.len);
+        ozni_buf_json(b, s.p, s.len);
       }
       ozni_buf_puts(b, "]");
     }
@@ -176,7 +176,7 @@ bool ozni_render_check(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
     if (c->set.fixes && d->fix != 0) {
       ozni_buf_puts(b, " fixes=[");
       ozni_str fx = ozni_intern_get(c->names, d->fix - 1);
-      ozni_buf_quoted(b, fx.p, fx.len);
+      ozni_buf_json(b, fx.p, fx.len);
       ozni_buf_puts(b, "]");
     }
     ozni_buf_puts(b, ": ");
@@ -344,7 +344,7 @@ static void dump(const ozni_ctx *c, const ozni_ast *ast, ozni_index i, unsigned 
   if (n->kind == OZNI_N_String || n->kind == OZNI_N_MlString) {
     ozni_str s = ozni_intern_get(c->names, n->text);
     ozni_buf_puts(b, " ");
-    ozni_buf_quoted(b, s.p, s.len);
+    ozni_buf_ozen_string(b, s.p, s.len);
   } else if (n->kind == OZNI_N_Check) {
     if (n->text2 != 0) {
       ozni_buf_puts(b, " ");
@@ -361,7 +361,7 @@ static void dump(const ozni_ctx *c, const ozni_ast *ast, ozni_index i, unsigned 
     put_text(b, c, n->text);
     ozni_str s = ozni_intern_get(c->names, n->text2);
     ozni_buf_puts(b, " ");
-    ozni_buf_quoted(b, s.p, s.len);
+    ozni_buf_ozen_string(b, s.p, s.len);
   } else if (n->kind == OZNI_N_LetTuple) {
     while (child != 0 && ozni_node_get(ast, child)->kind == OZNI_N_BindName) {
       ozni_buf_puts(b, " ");

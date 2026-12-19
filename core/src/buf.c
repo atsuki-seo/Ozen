@@ -49,7 +49,7 @@ void ozni_buf_putu(ozni_buf *b, uint64_t v) {
   ozni_buf_put(b, out, ozni_u64_digits(out, v));
 }
 
-void ozni_buf_quoted(ozni_buf *b, const char *s, size_t n) {
+void ozni_buf_ozen_string(ozni_buf *b, const char *s, size_t n) {
   ozni_buf_put(b, "\"", 1);
   size_t start = 0;
   for (size_t i = 0; i < n; i++) {
@@ -74,8 +74,8 @@ void ozni_buf_json(ozni_buf *b, const char *s, size_t n) {
       continue;
     }
     ozni_buf_put(b, s + start, i - start);
-    if (ch == '"' || ch == '\\') {
-      char esc[2] = {'\\', (char)ch};
+    if (ch == '"' || ch == '\\' || ch == '\n' || ch == '\t') {
+      char esc[2] = {'\\', ch == '\n' ? 'n' : ch == '\t' ? 't' : (char)ch};
       ozni_buf_put(b, esc, 2);
     } else {
       char esc[6] = {'\\', 'u', '0', '0', hex[ch >> 4], hex[ch & 15]};

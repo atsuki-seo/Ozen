@@ -337,7 +337,7 @@ static void put_from(const bundler *b, ozni_buf *out, ozni_index pi) {
   put_str(out, str_of(b->c, p->name));
   ozni_buf_puts(out, " ");
   ozni_str v = p->version != 0 ? str_of(b->c, p->version) : (ozni_str){"", 0};
-  ozni_buf_quoted(out, v.p, v.len);
+  ozni_buf_ozen_string(out, v.p, v.len);
   ozni_buf_puts(out, "\n");
 }
 
@@ -503,12 +503,12 @@ static bool build(bundler *b, ozni_buf *out, const ozni_source *ph, size_t nph) 
   if (pr->std_pkg != NONE && ((const ozni_package *)ozni_table_get(pr->packages, pr->std_pkg))->version != 0) {
     sv = str_of(c, ((const ozni_package *)ozni_table_get(pr->packages, pr->std_pkg))->version);
   }
-  ozni_buf_quoted(out, sv.p, sv.len);
+  ozni_buf_ozen_string(out, sv.p, sv.len);
   const ozni_package *estimates = pr->estimates_pkg != NONE ? ozni_table_get(pr->packages, pr->estimates_pkg) : nullptr;
   if (estimates != nullptr && estimates->version != 0) {
     ozni_str ev = str_of(c, estimates->version);
     ozni_buf_puts(out, "\n  estimates: ");
-    ozni_buf_quoted(out, ev.p, ev.len);
+    ozni_buf_ozen_string(out, ev.p, ev.len);
   }
   ozni_buf_puts(out, "\n  entry: ");
   if (entry_shared(b, used)) {
@@ -528,7 +528,7 @@ static bool build(bundler *b, ozni_buf *out, const ozni_source *ph, size_t nph) 
   if (lic != 0) {
     ozni_str l = str_of(c, lic);
     ozni_buf_puts(out, "  license: ");
-    ozni_buf_quoted(out, l.p, l.len);
+    ozni_buf_ozen_string(out, l.p, l.len);
     ozni_buf_puts(out, "\n");
   }
   ozni_buf_puts(out, "}\n");
@@ -671,21 +671,21 @@ static void un_packages(unbundler *u, ozni_index bundle_node) {
     ozni_buf_puts(&body, "package ");
     put_str(&body, name);
     ozni_buf_puts(&body, " {\n  version: ");
-    ozni_buf_quoted(&body, ver.p, ver.len);
+    ozni_buf_ozen_string(&body, ver.p, ver.len);
     ozni_buf_puts(&body, "\n");
     if (k == 0) {
       ozni_index lic = un_field(u, bundle_node, FIELD(package_license)), std = un_field(u, bundle_node, "std");
       if (lic != 0) {
         ozni_str l = str_of(u->c, lic);
         ozni_buf_puts(&body, "  license: ");
-        ozni_buf_quoted(&body, l.p, l.len);
+        ozni_buf_ozen_string(&body, l.p, l.len);
         ozni_buf_puts(&body, "\n");
       }
       ozni_buf_puts(&body, "  requires: {\n");
       if (std != 0) {
         ozni_str sv = str_of(u->c, std);
         ozni_buf_puts(&body, "    std: ");
-        ozni_buf_quoted(&body, sv.p, sv.len);
+        ozni_buf_ozen_string(&body, sv.p, sv.len);
         ozni_buf_puts(&body, "\n");
       }
       for (size_t d = 1; d < u->nfrom; d++) {
@@ -694,7 +694,7 @@ static void un_packages(unbundler *u, ozni_index bundle_node) {
         ozni_buf_puts(&body, "    ");
         put_str(&body, str_of(u->c, df->text));
         ozni_buf_puts(&body, ": ");
-        ozni_buf_quoted(&body, dv.p, dv.len);
+        ozni_buf_ozen_string(&body, dv.p, dv.len);
         ozni_buf_puts(&body, "\n");
       }
       ozni_buf_puts(&body, "  }\n");
