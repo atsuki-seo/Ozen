@@ -126,10 +126,10 @@ expect sched-check-empty-input 1 "sched-check: 0 items, 1 failed" sched-check FA
 new
 put scripts/es-oracle.py <<'PY'
 import os
-print("oracle: %s cases, 0 differ" % os.environ.get("FAKE_N", "60"))
+print("oracle: %s cases, 0 differ" % os.environ.get("FAKE_N", "900"))
 PY
-expect est-oracle-pass 0 "est-oracle: 61 items, 0 failed" est-oracle
-expect est-oracle-fewer 1 "est-oracle: 60 items, 1 failed" est-oracle FAKE_N=59
+expect est-oracle-pass 0 "est-oracle: 901 items, 0 failed" est-oracle
+expect est-oracle-fewer 1 "est-oracle: 900 items, 1 failed" est-oracle FAKE_N=899
 
 # --- api
 new
@@ -273,22 +273,28 @@ kind=new
   elif [ "$kind" = no-properties ] || [ "$kind" = no-names ]; then
     echo "[ \"\$1\" != check ] || [ \"\$FAKE_KEEPS_RATE\" != $kind ] || echo \"warning EST015 liquidBoilsAway x\""
     echo 'echo "result ok errors=0 warnings=0 infos=0"'
+  elif [ "$kind" = empty ]; then
+    echo '[ "$1" != check ] || [ -n "$FAKE_EMPTY_JUDGED" ] || echo "info EST016 heatingNotJudged x"'
+    echo 'echo "result ok errors=0 warnings=0 infos=0"'
   else
     echo '[ "$1" != check ] || [ -n "$FAKE_NO_EST015" ] || echo "warning EST015 liquidBoilsAway x"'
+    echo '[ "$1" != check ] || [ -z "$FAKE_NEW_EST016" ] || echo "info EST016 heatingNotJudged x"'
     echo 'echo "result ok errors=0 warnings=0 infos=0"'
   fi
 } > "$dst/ozen"
 chmod +x "$dst/ozen"
 [ -z "$FAKE_BUILD_FAILS" ] || exit 1
 SH
-expect api-estimates-layer-pass 0 "api-estimates-layer: 38 items, 0 failed" api-estimates-layer
-expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 38 items, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
-expect api-estimates-layer-typo-clean 1 "api-estimates-layer: 38 items, 2 failed" api-estimates-layer FAKE_TYPO_CLEAN=1
-expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 37 items, 1 failed" api-estimates-layer FAKE_SCALED_N=1
-expect api-estimates-layer-no-names-differs 1 "api-estimates-layer: 37 items, 1 failed" api-estimates-layer FAKE_NO_NAMES_N=1
-expect api-estimates-layer-no-properties-keeps-rate 1 "api-estimates-layer: 38 items, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-properties
-expect api-estimates-layer-no-names-keeps-rate 1 "api-estimates-layer: 38 items, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-names
-expect api-estimates-layer-no-est015 1 "api-estimates-layer: 37 items, 1 failed" api-estimates-layer FAKE_NO_EST015=1
+expect api-estimates-layer-pass 0 "api-estimates-layer: 40 items, 0 failed" api-estimates-layer
+expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 40 items, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
+expect api-estimates-layer-typo-clean 1 "api-estimates-layer: 40 items, 2 failed" api-estimates-layer FAKE_TYPO_CLEAN=1
+expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 39 items, 1 failed" api-estimates-layer FAKE_SCALED_N=1
+expect api-estimates-layer-no-names-differs 1 "api-estimates-layer: 39 items, 1 failed" api-estimates-layer FAKE_NO_NAMES_N=1
+expect api-estimates-layer-no-properties-keeps-rate 1 "api-estimates-layer: 40 items, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-properties
+expect api-estimates-layer-no-names-keeps-rate 1 "api-estimates-layer: 40 items, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-names
+expect api-estimates-layer-no-est015 1 "api-estimates-layer: 39 items, 1 failed" api-estimates-layer FAKE_NO_EST015=1
+expect api-estimates-layer-empty-judged 1 "api-estimates-layer: 39 items, 1 failed" api-estimates-layer FAKE_EMPTY_JUDGED=1
+expect api-estimates-layer-new-not-judged 1 "api-estimates-layer: 40 items, 1 failed" api-estimates-layer FAKE_NEW_EST016=1
 expect api-estimates-layer-build-fails 1 "api-estimates-layer: 1 items, 1 failed" api-estimates-layer FAKE_BUILD_FAILS=1
 
 new

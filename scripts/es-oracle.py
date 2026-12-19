@@ -21,6 +21,7 @@ EST013 = re.compile(r"^warning EST013 shortHeating \S+?:(\d+):\d+-\d+:\d+ args=(
 EST001 = re.compile(r"^warning EST001 unevenAddition \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST014 = re.compile(r"^warning EST014 hazardWait \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST015 = re.compile(r"^warning EST015 liquidBoilsAway \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
+EST016 = re.compile(r"^info EST016 heatingNotJudged \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 SOURCES = re.compile(r"^estimates version=\S* sources=(\S*)$")
 
 CUTS = [
@@ -57,6 +58,11 @@ HAZARD = re.compile(r"^ingredient (\w+)\s*:[^{\n]*\bHazard\b", re.M)
 INGREDIENT = re.compile(r"^ingredient (\w+)\b[^\n]*\{\n(.*?)^\}", re.M | re.S)
 SIZE = re.compile(r"^\s*size:\s*([^\n]+)$", re.M)
 HEATS = ("low", "medium", "high")
+DONENESS = re.compile(r"^axis doneness : ordered \{([^}]*)\}", re.M)
+TIMED = re.compile(r"^action (\w+)\(x: Food\b[^\n]*\btime: Time\b[^\n]*\) -> x<doneness: (\w+)\b", re.M)
+INITIAL = re.compile(r"^\s*initial:\s*\{([^}]*)\}", re.M)
+AXES = re.compile(r"^\s*axes:\s*([^\n]+)$", re.M)
+NOT_JUDGED_TIME = "60 s"
 
 
 def strip(text):
@@ -134,6 +140,40 @@ def sizes(std):
                 m = SIZE.search(body)
                 if m:
                     out[name] = amount(m.group(1))
+    return out
+
+
+def std_text(std):
+    text = ""
+    for path in sorted(glob.glob(os.path.join(std, "*.ozen"))):
+        with open(path, encoding="utf-8") as f:
+            text += strip(f.read()) + "\n"
+    return text
+
+
+def not_judged(sections, std):
+    """EST016 for each std ingredient with a doneness axis and each std timed action that raises its doneness: a step
+    written with a time gives [action, ingredient, value] when the package has no time for the action and the value
+    the action takes it to (the value itself, or done by the model), and nothing when it has one."""
+    text = std_text(std)
+    m = DONENESS.search(text)
+    order = [v.strip() for v in m.group(1).split(",")] if m else []
+    actions = TIMED.findall(text)
+    out = []
+    for name, body in INGREDIENT.findall(text):
+        axes = AXES.search(body)
+        if not axes or "doneness" not in [a.strip() for a in axes.group(1).split(",")]:
+            continue
+        initial = INITIAL.search(body)
+        start = {k.strip(): v.strip() for k, _, v in (p.partition(":") for p in initial.group(1).split(","))} \
+            if initial else {}
+        now = start.get("doneness", order[0] if order else "")
+        for action, value in actions:
+            if value not in order or now not in order or order.index(value) <= order.index(now):
+                continue
+            fields = [f for n, a, f, _ in sections if n == name and a == action]
+            timed = any(value in f or value == "done" and all(k in f for k in MODEL) for f in fields)
+            out.append((name, action, value, None if timed else [action, name, value]))
     return out
 
 
@@ -323,8 +363,14 @@ def food_of(var, name, action, cut):
     return " |> ".join([var, *prep(name, action), *([cut] if cut else [])])
 
 
-def program(found, timed=(), pairs=(), waited=(), boiled=()):
-    lines, at, wat, oat, rat, bat = [], {}, {}, {}, {}, {}
+def program(found, timed=(), pairs=(), waited=(), boiled=(), unjudged=()):
+    lines, at, wat, oat, rat, bat, nat = [], {}, {}, {}, {}, {}, {}
+    for k, (name, action, value, _) in enumerate(unjudged):
+        var = name[0].lower() + name[1:]
+        lines += [f"recipe unjudged{k} {{", f"  ingredients {{ {var}: 1 pcs }}",
+                  f"  let out = {food_of(var, name, action, '')} |> {action}(time: {NOT_JUDGED_TIME}, "
+                  f"until: doneness >= {value})", "}"]
+        nat[len(lines) - 1] = k
     for k, (heat, raw, time, _, pot) in enumerate(boiled):
         onion, oil = POTS[pot]
         food = f"[onion |> peel |> {BOIL_CUT}, water{', oil' if oil else ''}]"
@@ -367,7 +413,7 @@ def program(found, timed=(), pairs=(), waited=(), boiled=()):
             have = f"{var}: 1 pcs"
         lines += [f"recipe case{k} {{", f"  ingredients {{ {have} }}", f"  let out = {line}", "}"]
         at[len(lines) - 1] = k
-    return "\n".join(lines) + "\n", at, wat, oat, rat, bat
+    return "\n".join(lines) + "\n", at, wat, oat, rat, bat, nat
 
 
 def main():
@@ -384,13 +430,14 @@ def main():
     pairs = orders(sections)
     waited = waits(wait_limit(a.package), hazards(a.std))
     boiled = boils(evaporation, rise_times(a.package))
-    text, at, wat, oat, rat, bat = program(found, timed, pairs, waited, boiled)
+    unjudged = not_judged(sections, a.std)
+    text, at, wat, oat, rat, bat, nat = program(found, timed, pairs, waited, boiled, unjudged)
     with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, "oracle.ozen"), "w", encoding="utf-8") as f:
             f.write(text)
         out = subprocess.run([os.path.abspath(a.ozen), "check", "oracle.ozen"], cwd=tmp, capture_output=True,
                              text=True).stdout
-    got, short, uneven, long, away = {}, {}, {}, {}, {}
+    got, short, uneven, long, away, unsure = {}, {}, {}, {}, {}, {}
     for line in out.splitlines():
         m = ASM010.match(line)
         if m and int(m.group(1)) in at:
@@ -407,6 +454,9 @@ def main():
         m = EST015.match(line)
         if m and int(m.group(1)) in bat:
             away.setdefault(bat[int(m.group(1))], []).append(json.loads(m.group(2)))
+        m = EST016.match(line)
+        if m and int(m.group(1)) in nat:
+            unsure.setdefault(nat[int(m.group(1))], []).append(json.loads(m.group(2)))
     differ = 0
     for k, (name, action, cut, stage, want, heat) in enumerate(found):
         args = got.get(k, [])
@@ -444,6 +494,12 @@ def main():
             label = (f"Onion {BOIL_CUT} {'raw' if raw else 'simmered'} in water, uncovered at {heat} for {time} s"
                      + ("" if pot == "plain" else f" ({onion}{oil})"))
             print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
+    for k, (name, action, value, want) in enumerate(unjudged):
+        args = unsure.get(k, [])
+        if args != ([want] if want else []):
+            differ += 1
+            label = f"{name} {action} for {NOT_JUDGED_TIME} to {value}"
+            print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
     for line in out.splitlines():
         m = SOURCES.match(line)
         if m and "unsourced" in m.group(1).split(","):
@@ -452,7 +508,8 @@ def main():
     for fault in faults:
         differ += 1
         print(f"data: {fault}", file=sys.stderr)
-    print(f"oracle: {len(found) + len(timed) + len(pairs) + len(waited) + len(boiled)} cases, {differ} differ")
+    print(f"oracle: {len(found) + len(timed) + len(pairs) + len(waited) + len(boiled) + len(unjudged)} cases, "
+          f"{differ} differ")
     return 0 if differ == 0 and found else 1
 
 
