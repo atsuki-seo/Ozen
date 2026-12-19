@@ -876,6 +876,8 @@ void ozni_sema_no_plating(sema *s, ozni_index file, const ozni_node *entry);
 void ozni_sema_wrap_entry(sema *s, ozni_index file, const ozni_node *entry);
 ozni_index ozni_sema_servings_type(sema *s, ozni_index file, ozni_index type, ozni_index *tfile);
 ozni_qty ozni_sema_count_qty(uint32_t n);
+typedef enum people_source : uint8_t { PEOPLE_NONE, PEOPLE_STATED, PEOPLE_DINERS } people_source;
+people_source ozni_sema_people(sema *s, ozni_qty *out, uint32_t *count);
 bool ozni_sema_people_differ(uint32_t diners, ozni_qty written);
 void ozni_sema_people_error(sema *s, ozni_index list, ozni_index node, uint32_t diners, ozni_qty written);
 void ozni_sema_check_diners(sema *s, const ozni_node *entry);

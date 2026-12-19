@@ -100,24 +100,35 @@ uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_ra
   return TIMING_NONE;
 }
 
-static uint32_t plate_people(sema *s) {
-  value pv;
-  ozni_qty q;
-  if (ozni_sema_lookup_local(s, ozni_sema_intern(s, "people", 6), &pv) && pv.kind == V_QTY && pv.q.known &&
-      pv.q.v.lo.den == 1 && pv.q.v.lo.num > 0 && pv.q.v.lo.num < 10000) {
-    return (uint32_t)pv.q.v.lo.num;
-  }
-  if (s->eval.servings.known && s->eval.servings.v.lo.den == 1 && s->eval.servings.v.lo.num > 0 &&
-      s->eval.servings.v.lo.num < 10000) {
-    return (uint32_t)s->eval.servings.v.lo.num;
-  }
+static bool options_servings(sema *s, ozni_qty *q) {
   ozni_index sf = s->config.ofile;
   ozni_index sv = s->config.onode != 0 ? ozni_sema_options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
-  if (sv != 0 && ozni_sema_value_qty(s, sf, sv, &q) && q.v.lo.den == 1 && q.v.lo.num > 0 && q.v.lo.num < 10000) {
-    return (uint32_t)q.v.lo.num;
-  }
+  return sv != 0 && ozni_sema_value_qty(s, sf, sv, q);
+}
+
+people_source ozni_sema_people(sema *s, ozni_qty *out, uint32_t *count) {
+  value pv;
   uint32_t diners;
-  return ozni_sema_diners_list(s, &diners) != 0 && diners < 10000 ? diners : 1;
+  people_source from = PEOPLE_STATED;
+  ozni_qty q = {0};
+  if (ozni_sema_lookup_local(s, ozni_sema_intern(s, "people", 6), &pv) && pv.kind == V_QTY && pv.q.known) {
+    q = pv.q;
+  } else if (s->eval.servings.known) {
+    q = s->eval.servings;
+  } else if (!options_servings(s, &q)) {
+    from = ozni_sema_diners_list(s, &diners) != 0 ? PEOPLE_DINERS : PEOPLE_NONE;
+    q = from == PEOPLE_DINERS ? ozni_sema_count_qty(diners) : (ozni_qty){0};
+  }
+  if (q.known && ozni_rat_cmp(q.v.hi, ozni_rat_int(OZNI_LV_people)) > 0) {
+    ozni_limit_hit(s->c, OZNI_LI_people);
+    q = (ozni_qty){0};
+  }
+  *out = q;
+  if (count != nullptr) {
+    bool whole = q.known && q.v.lo.den == 1 && q.v.lo.num > 0;
+    *count = whole ? (uint32_t)q.v.lo.num : from == PEOPLE_NONE || q.known ? 1 : 0;
+  }
+  return from;
 }
 
 static uint32_t vessel_names(sema *s, ozni_index file, ozni_index node, ozni_index *out, uint32_t n, uint32_t cap) {
@@ -174,7 +185,14 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
   if (!any || nn == 0 || s->plates.vessel_used == nullptr) {
     return;
   }
-  uint32_t need = str_is(S(s, pn->text), "shared") ? 1 : plate_people(s), got = 0, have = 0;
+  uint32_t need = 1, got = 0, have = 0;
+  ozni_qty people;
+  if (!str_is(S(s, pn->text), "shared")) {
+    ozni_sema_people(s, &people, &need);
+  }
+  if (need == 0) {
+    return;
+  }
   info->first_unit = ozni_table_count(s->plates.plate_units);
   for (uint32_t i = 0; i < nn; i++) {
     uint32_t from_this = 0;
@@ -401,17 +419,6 @@ static bool dish_vessel(const sema *s, const food *f) {
   return false;
 }
 
-static ozni_qty plate_share(sema *s, const ozni_node *pn) {
-  value pv;
-  if (str_is(S(s, pn->text), "shared")) {
-    return (ozni_qty){0};
-  }
-  if (ozni_sema_lookup_local(s, ozni_sema_intern(s, "people", 6), &pv) && pv.kind == V_QTY && pv.q.known) {
-    return pv.q;
-  }
-  return s->eval.servings;
-}
-
 void ozni_sema_eval_serve(sema *s, const ozni_node *serve, vessel_hint *vh, need_note *needs) {
   ozni_index hold = named(s, LANG(HoldsLiquid));
   if (s->plates.vessel_used != nullptr) {
@@ -513,7 +520,10 @@ void ozni_sema_eval_serve(sema *s, const ozni_node *serve, vessel_hint *vh, need
       info.timing = ozni_sema_timing_of(s, plated[0]->made_file, plated[0]->made_node, &info.limit, &info.on);
     }
     allocate_vessels(s, pn, on, nplated > 0 ? plated[0] : nullptr, &info);
-    ozni_qty per = plate_share(s, pn);
+    ozni_qty per = {0};
+    if (!str_is(S(s, pn->text), "shared")) {
+      ozni_sema_people(s, &per, nullptr);
+    }
     for (uint32_t k = 0; k < nplated; k++) {
       ozni_sema_plate_capacities(s, nd(s, s->eval.file, info.items[k]), plated[k], on, &info, per);
     }
@@ -682,19 +692,8 @@ void ozni_sema_check_diners(sema *s, const ozni_node *entry) {
   if (list == 0 || !compared || s->config.options_servings_bad || !ozni_sema_diners_all_records(s, list)) {
     return;
   }
-  value people;
-  ozni_qty written = entry->kind == OZNI_N_Menu ? (ozni_qty){0} : s->eval.servings;
-  if (entry->kind == OZNI_N_Menu && ozni_sema_lookup_local(s, ozni_sema_intern(s, "people", 6), &people) &&
-      people.kind == V_QTY) {
-    written = people.q;
-  }
-  ozni_index of;
-  ozni_index over = ozni_sema_options_value(s, ozni_sema_intern(s, "servings", 8), &of);
-  ozni_qty stated;
-  if (!written.known && over != 0 && ozni_sema_value_qty(s, of, over, &stated)) {
-    written = stated;
-  }
-  if (ozni_sema_people_differ(diners, written)) {
+  ozni_qty written;
+  if (ozni_sema_people(s, &written, nullptr) == PEOPLE_STATED && ozni_sema_people_differ(diners, written)) {
     ozni_sema_people_error(s, list, 0, diners, written);
   }
 }

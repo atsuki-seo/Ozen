@@ -465,15 +465,9 @@ static bool serve_everyone(sema *s, const ozni_node *mk, ozni_index rfile, const
                            uint32_t diners) {
   bool unfit = false;
   value people = {.kind = V_QTY, .q = ozni_sema_count_qty(diners)};
-  uint32_t everyone;
   bool counted = assigned;
   if (!assigned && !s->eval.entry_is_recipe && s->eval.make_depth == 0) {
-    if (ozni_sema_lookup_local(s, ozni_sema_intern(s, "people", 6), &people)) {
-      counted = people.kind == V_QTY && people.q.known;
-    } else if (ozni_sema_diners_list(s, &everyone) != 0) {
-      people = (value){.kind = V_QTY, .q = ozni_sema_count_qty(everyone)};
-      counted = true;
-    }
+    counted = ozni_sema_people(s, &people.q, nullptr) != PEOPLE_NONE && people.q.known;
   }
   for (uint32_t k = 0; counted && k < np; k++) {
     if (set[k] || !str_is(S(s, pnames[k]), "servings")) {
@@ -912,17 +906,12 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n, vessel_hint *vh, need_n
       masks[pick] |= who <= OZNI_LV_diners ? (uint64_t)1 << (who - 1) : 0;
     }
   } else {
-    value pv;
-    if (ozni_sema_lookup_local(s, ozni_sema_intern(s, "people", 6), &pv) && pv.kind == V_QTY && pv.q.known &&
-        pv.q.v.lo.den == 1 && pv.q.v.lo.num > 0 && pv.q.v.lo.num < 100000) {
-      total = (uint32_t)pv.q.v.lo.num;
-    } else {
-      total = 1;
-    }
+    ozni_qty q;
+    ozni_sema_people(s, &q, &total);
     for (uint32_t j = 0; j < k; j++) {
       counts[j] = total / k + (j < total % k ? 1 : 0);
     }
-    if (s->eval.is_entry) {
+    if (s->eval.is_entry && total != 0) {
       char num[20];
       ozni_str args[2] = {S(s, n->text), {num, ozni_u64_digits(num, total)}};
       diag_node(s, OZNI_D_ASM_evenChoice, s->eval.file, n, args, 2);
