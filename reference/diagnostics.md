@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 160 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 161 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -994,6 +994,13 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: The parents of <arg1> lead back to <arg1>; a trait, kind or type cannot descend from itself
+
+## SAF009 `dinersUnread`
+
+- Category: SAF
+- Severity: error
+- Fixed: yes
+- Message: The field <arg2> of <arg1> holds diners, but only the field diners is read for their allergies; move them to diners
 
 ## Retired codes
 

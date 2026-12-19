@@ -2130,6 +2130,11 @@ Its fields are the fields of `type Options` in `std`:
 `options NAME : TYPE { ... }` is a block of one's own type, which must be `Options` or extend
 it (`type`, TYP015, otherwise): its fields are those of `TYPE`, and the checks of `TYPE` run on
 it ([Definitions](#definitions), `type`). `options NAME { ... }` is of the type `Options`.
+Only `diners` is read for the diners' allergies, so a field of a type that extends `Options`
+whose type holds a diner (`Diner`, a list or an optional of it, a type that extends `Diner`, or
+a type with such a field) and whose name is not `diners`, such as a misspelt
+`diner: [Diner] = [...]`, is `dinersUnread` (SAF009), a fixed error at the field, wherever an
+options block uses the type or not.
 
 `serveAt` is a time from the start, such as `60 min`, and the schedule is planned back from it
 ([Planning the schedule](#planning-the-schedule)). `prefer` chooses only among plans that end at

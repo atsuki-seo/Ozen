@@ -404,6 +404,7 @@ diag-safety-unknown = The safety of { $arg1 } cannot be checked because of the e
 diag-dependency-errors = The package { $arg1 } has { $arg2 } errors; check it on its own (ozen check in its folder)
 diag-food-arithmetic = { $arg1 } does not combine foods; use mix([a, b]) or another action
 diag-kind-cycle = The parents of { $arg1 } lead back to { $arg1 }; a trait, kind or type cannot descend from itself
+diag-diners-unread = The field { $arg2 } of { $arg1 } holds diners, but only the field diners is read for their allergies; move them to diners
 
 ## Text parts
 heading-ingredients = Ingredients

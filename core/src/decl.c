@@ -628,6 +628,9 @@ void ozni_decl_check(sema *s, bool std) {
           ozni_sema_check_output(s, m->file, an, nd(s, m->file, c)->first);
         }
       }
+      if (k == OZNI_N_Type) {
+        ozni_sema_check_diner_fields(s, m->file, an);
+      }
       bool runnable = k == OZNI_N_Recipe || k == OZNI_N_Menu;
       if (k == OZNI_N_Action || k == OZNI_N_Alias || runnable) {
         ozni_sema_check_value_args(s, m->file, an);

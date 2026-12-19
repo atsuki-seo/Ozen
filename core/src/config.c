@@ -240,6 +240,77 @@ ozni_index ozni_sema_options_value(sema *s, ozni_index id, ozni_index *file) {
   return v != 0 || s->config.otnode == 0 ? v : type_default(s, s->config.otfile, s->config.otnode, id, file, 0);
 }
 
+static bool extends_options(sema *s, ozni_index tfile, ozni_index tnode, uint32_t depth) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
+    return false;
+  }
+  for (ozni_index c = nd(s, tfile, tnode)->first; c != 0; c = nd(s, tfile, c)->next) {
+    ozni_index pf, pn;
+    if (nd(s, tfile, c)->kind == OZNI_N_TypeRef && !ozni_project_cyclic(s->pr, tfile, tnode) &&
+        ozni_sema_find_from(s, tfile, nd(s, tfile, c)->text, &pf, &pn) && nd(s, pf, pn)->kind == OZNI_N_Type &&
+        (ozni_sema_std_decl(s, pf, pn, OZNI_N_Type, LANG(Options)) || extends_options(s, pf, pn, depth + 1))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool seen_type(sema *s, ozni_table *seen, ozni_index file, ozni_index node) {
+  for (ozni_index k = 0; k < ozni_table_count(seen); k++) {
+    const ozni_index *at = ozni_table_get(seen, k);
+    if (at[0] == file && at[1] == node) {
+      return true;
+    }
+  }
+  const ozni_index at[2] = {file, node};
+  if (!ozni_table_push(seen, at, nullptr)) {
+    s->c->oom = true;
+    return true;
+  }
+  return false;
+}
+
+static bool holds_diner(sema *s, ozni_index file, ozni_index node, ozni_table *seen) {
+  const ozni_node *n = nd(s, file, node);
+  ozni_index df, dn;
+  if (n->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, file, n->text, &df, &dn) &&
+      nd(s, df, dn)->kind == OZNI_N_Type && !seen_type(s, seen, df, dn)) {
+    if (ozni_sema_std_decl(s, df, dn, OZNI_N_Type, LANG(Diner))) {
+      return true;
+    }
+    for (ozni_index c = nd(s, df, dn)->first; c != 0; c = nd(s, df, c)->next) {
+      ozni_node_kind k = nd(s, df, c)->kind;
+      ozni_index t = k == OZNI_N_TypeRef ? c : k == OZNI_N_TypeField ? field_type_node(s, df, c) : 0;
+      if (t != 0 && holds_diner(s, df, t, seen)) {
+        return true;
+      }
+    }
+  }
+  for (ozni_index c = n->kind != OZNI_N_TypeRef ? n->first : 0; c != 0; c = nd(s, file, c)->next) {
+    if (holds_diner(s, file, c, seen)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+void ozni_sema_check_diner_fields(sema *s, ozni_index file, ozni_index type) {
+  if (!extends_options(s, file, type, 0)) {
+    return;
+  }
+  for (ozni_index c = nd(s, file, type)->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *cn = nd(s, file, c);
+    ozni_index t = cn->kind == OZNI_N_TypeField ? field_type_node(s, file, c) : 0;
+    ozni_table *seen = t != 0 && !str_is(S(s, cn->text), "diners") ? ozni_table_new(s->c->arena, 2 * sizeof(ozni_index))
+                                                                    : nullptr;
+    if (seen != nullptr && holds_diner(s, file, t, seen)) {
+      ozni_str args[2] = {S(s, nd(s, file, type)->text), S(s, cn->text)};
+      ozni_sema_diag(s, OZNI_D_SAF_dinersUnread, file, cn->span.start, cn->span.start + args[1].len, args, 2);
+    }
+  }
+}
+
 static bool diner_record(const sema *s, ozni_index node) {
   ozni_node_kind k = nd(s, s->config.dfile, node)->kind;
   return k == OZNI_N_Construct || k == OZNI_N_Record;
