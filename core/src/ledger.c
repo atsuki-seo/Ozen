@@ -342,9 +342,9 @@ void ozni_sema_plate_capacities(sema *s, const ozni_node *item, const food *f, o
   if (s->config.knode == 0) {
     return;
   }
-  const kentry *done[16];
+  const kentry **done = ozni_sema_array(s, ozni_table_count(s->config.kentries), sizeof *done);
   uint32_t ndone = 0;
-  for (uint32_t u = 0; u < info->nunits && ndone < 16; u++) {
+  for (uint32_t u = 0; done != nullptr && u < info->nunits; u++) {
     const plate_unit *pu = ozni_table_get(s->plates.plate_units, info->first_unit + u);
     for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
       const kentry *e = ozni_table_get(s->config.kentries, k);
@@ -1188,39 +1188,44 @@ static ozni_index leaf_soil(sema *s, const food *f, uint32_t slot) {
   return slot == 0 ? (ozni_sema_soiled(s, f) ? f->type : 0) : f->soil_from;
 }
 
-static void held_soil(sema *s, const food *f, ozni_index *types, uint32_t *n, uint32_t cap) {
+static void push_soil(sema *s, ozni_table *types, ozni_index soil) {
+  if (soil != 0 && !ozni_table_push(types, &soil, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+static void held_soil(sema *s, const food *f, ozni_table *types) {
   for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
     const food *held = *(food *const *)ozni_table_get(f->inner, i);
-    for (uint32_t slot = 0; slot < 2 && *n < cap; slot++) {
-      ozni_index soil = leaf_soil(s, held, slot);
-      if (soil != 0) {
-        types[(*n)++] = soil;
-      }
+    for (uint32_t slot = 0; slot < 2; slot++) {
+      push_soil(s, types, leaf_soil(s, held, slot));
     }
-    held_soil(s, held, types, n, cap);
+    held_soil(s, held, types);
   }
   for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(f->comps); i++) {
-    held_soil(s, *(food *const *)ozni_table_get(f->comps, i), types, n, cap);
+    held_soil(s, *(food *const *)ozni_table_get(f->comps, i), types);
   }
 }
 
 void ozni_sema_check_soil(sema *s, const food *f, ozni_index node) {
-  ozni_index types[64];
-  uint32_t n = 0;
-  for (uint32_t k = 0; k < leaves(f) * 2 && n < 64; k++) {
-    ozni_index soil = leaf_soil(s, leaf(f, k / 2), k % 2);
-    if (soil != 0) {
-      types[n++] = soil;
-    }
+  ozni_table *types = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  if (types == nullptr) {
+    s->c->oom = true;
+    return;
   }
-  held_soil(s, f, types, &n, 64);
+  for (uint32_t k = 0; k < leaves(f) * 2; k++) {
+    push_soil(s, types, leaf_soil(s, leaf(f, k / 2), k % 2));
+  }
+  held_soil(s, f, types);
+  ozni_index n = ozni_table_count(types);
   for (uint32_t k = 0; k < n; k++) {
+    ozni_index type = *(const ozni_index *)ozni_table_get(types, k);
     bool said = false;
     for (uint32_t j = 0; j < k && !said; j++) {
-      said = types[j] == types[k];
+      said = *(const ozni_index *)ozni_table_get(types, j) == type;
     }
     if (!said) {
-      ozni_str arg = S(s, types[k]);
+      ozni_str arg = S(s, type);
       diag_node(s, OZNI_D_SAF_soilServed, s->eval.file, nd(s, s->eval.file, node), &arg, 1);
     }
   }

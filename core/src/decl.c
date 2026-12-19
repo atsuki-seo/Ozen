@@ -160,8 +160,8 @@ static void check_duration(sema *s, ozni_index file, ozni_index anode) {
   if (!needed) {
     return;
   }
-  act_ref vars[32];
-  uint32_t start, end, nv = ozni_sema_variant_list(s, file, anode, vars, 32);
+  act_ref vars[OZNI_LV_actionVariants];
+  uint32_t start, end, nv = ozni_sema_variant_list(s, file, anode, vars, OZNI_LV_actionVariants);
   if (nv == 0) {
     name_span(an, name, &start, &end);
     ozni_sema_diag(s, OZNI_D_TYP_durationMissing, file, start, end, &name, 1);
@@ -343,8 +343,8 @@ static bool unstated_arg_ok(sema *s, ozni_index file, const ozni_node *call, ozn
   if (act->kind != OZNI_N_Action) {
     return false;
   }
-  ozni_index pnodes[32];
-  bool set[32];
+  ozni_index pnodes[OZNI_LV_actionParams];
+  bool set[OZNI_LV_actionParams];
   uint32_t np = 0, pos = 0;
   for (ozni_index c = act->first; c != 0; c = nd(s, afile, c)->next) {
     if (nd(s, afile, c)->kind == OZNI_N_Param && np == OZNI_LV_actionParams) {

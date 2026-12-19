@@ -166,12 +166,19 @@ uint32_t ozni_sema_positions_of(sema *s, ozni_index file, ozni_index node, posit
       if (k < 0 || !line_range(s, file, nd(s, file, an->first), &lo, &hi) || lo < 1 || lo > hi) {
         continue;
       }
-      if (n < cap) {
-        out[n++] = (position){src, k, lo, hi};
+      if (n++ < cap) {
+        out[n - 1] = (position){src, k, lo, hi};
       }
     }
   }
   return n;
+}
+
+position *ozni_sema_positions(sema *s, ozni_index file, ozni_index node, uint32_t *n) {
+  uint32_t total = ozni_sema_positions_of(s, file, node, nullptr, 0);
+  position *ps = ozni_sema_array(s, total, sizeof *ps);
+  *n = ps != nullptr ? ozni_sema_positions_of(s, file, node, ps, total) : 0;
+  return ps;
 }
 
 const char *const ozni_sema_supplied_kinds[] = {"ingredient", "amount", "split", "servings", "impliedStep", "other"};
@@ -282,8 +289,8 @@ static bool shares_position(sema *s, ozni_index file, ozni_index root, ozni_inde
                             uint32_t nmine, uint32_t depth) {
   const ozni_node *n = nd(s, file, root);
   if (n->kind == OZNI_N_Item && root != item) {
-    position other[64];
-    uint32_t no = ozni_sema_positions_of(s, file, root, other, 64);
+    uint32_t no;
+    const position *other = ozni_sema_positions(s, file, root, &no);
     for (uint32_t i = 0; i < nmine; i++) {
       for (uint32_t j = 0; j < no; j++) {
         if (mine[i].src == other[j].src && mine[i].part == other[j].part && mine[i].lo <= other[j].hi &&
@@ -378,30 +385,37 @@ static void unknown_positions(sema *s, ozni_index file, ozni_index node, ozni_in
   }
 }
 
-uint32_t ozni_sema_cover_lines(const sema *s, ozni_index file, ozni_index recnode, cover_line *out, uint32_t cap) {
-  uint32_t n = 0;
-  out[n++] = (cover_line){file, recnode};
-  for (ozni_index k = 0; s->recs.rslots != nullptr && k < ozni_table_count(s->recs.rslots); k++) {
+cover_line *ozni_sema_cover_lines(sema *s, ozni_index file, ozni_index recnode, uint32_t *n) {
+  uint32_t nslots = s->recs.rslots != nullptr ? ozni_table_count(s->recs.rslots) : 0;
+  cover_line *out = ozni_sema_array(s, nslots + 1, sizeof *out);
+  *n = 0;
+  if (out == nullptr) {
+    return nullptr;
+  }
+  out[(*n)++] = (cover_line){file, recnode, nullptr, 0};
+  for (ozni_index k = 0; k < nslots; k++) {
     const rslot *r = ozni_table_get(s->recs.rslots, k);
     bool seen = r->src == 0 || r->slot == RS_DURATION;
-    for (uint32_t i = 0; !seen && i < n; i++) {
+    for (uint32_t i = 0; !seen && i < *n; i++) {
       seen = out[i].file == r->file && out[i].node == r->src;
     }
-    if (!seen && n < cap) {
-      out[n++] = (cover_line){r->file, r->src};
+    if (!seen) {
+      out[(*n)++] = (cover_line){r->file, r->src, nullptr, 0};
     }
   }
-  return n;
+  for (uint32_t i = 0; i < *n; i++) {
+    out[i].ps = ozni_sema_positions(s, out[i].file, out[i].node, &out[i].nps);
+  }
+  return out;
 }
 
-uint32_t ozni_sema_line_refs(sema *s, const cover_line *lines, uint32_t nlines, ozni_index dsrc, int part,
+uint32_t ozni_sema_line_refs(const cover_line *lines, uint32_t nlines, ozni_index dsrc, int part,
                              uint64_t line) {
   uint32_t refs = 0;
   for (uint32_t i = 0; i < nlines; i++) {
-    position ps[64];
-    uint32_t np = ozni_sema_positions_of(s, lines[i].file, lines[i].node, ps, 64);
+    const position *ps = lines[i].ps;
     bool hit = false;
-    for (uint32_t j = 0; j < np; j++) {
+    for (uint32_t j = 0; j < lines[i].nps; j++) {
       hit = hit || ((ps[j].src == 0 || ps[j].src == dsrc) && ps[j].part == part && ps[j].lo <= line && line <= ps[j].hi);
     }
     refs += hit ? 1 : 0;
@@ -423,8 +437,8 @@ uint32_t ozni_sema_not_recorded_at(sema *s, ozni_index file, const ozni_node *re
       hit = hit || (an->kind == OZNI_N_NamedArg && an->first != 0 && part_index(S(s, an->text)) == part &&
                     line_range(s, file, nd(s, file, an->first), &lo, &hi) && lo <= line && line <= hi);
     }
-    if (hit && n < cap) {
-      anns[n++] = c;
+    if (hit && n++ < cap) {
+      anns[n - 1] = c;
     }
   }
   return n;
@@ -438,8 +452,8 @@ bool ozni_sema_coverage_of(sema *s, ozni_index file, ozni_index recnode, coverag
   if (!ozni_sema_declared_lines(s, file, cv->rec, cv->counts)) {
     return false;
   }
-  cv->nlines = ozni_sema_cover_lines(s, file, recnode, cv->lines, 512);
-  return true;
+  cv->lines = ozni_sema_cover_lines(s, file, recnode, &cv->nlines);
+  return cv->lines != nullptr;
 }
 
 void ozni_sema_check_coverage(sema *s, ozni_index file, ozni_index recnode) {
@@ -449,9 +463,8 @@ void ozni_sema_check_coverage(sema *s, ozni_index file, ozni_index recnode) {
   }
   for (int part = 0; part < 4; part++) {
     for (uint64_t line = 1; line <= cv.counts[part] && line <= 10000; line++) {
-      uint32_t refs = ozni_sema_line_refs(s, cv.lines, cv.nlines, cv.dsrc, part, line);
-      ozni_index anns[16];
-      if (refs > 0 || ozni_sema_not_recorded_at(s, file, cv.rec, part, line, anns, 16) > 0) {
+      uint32_t refs = ozni_sema_line_refs(cv.lines, cv.nlines, cv.dsrc, part, line);
+      if (refs > 0 || ozni_sema_not_recorded_at(s, file, cv.rec, part, line, nullptr, 0) > 0) {
         continue;
       }
       ozni_buf lb = {.a = s->c->allocator};
@@ -512,8 +525,8 @@ void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode
       problem = "target";
     }
     if (problem == nullptr && kind == SK_SPLIT) {
-      position mine[64];
-      uint32_t nmine = ozni_sema_positions_of(s, file, node, mine, 64);
+      uint32_t nmine;
+      const position *mine = ozni_sema_positions(s, file, node, &nmine);
       if (!shares_position(s, file, recnode, node, mine, nmine, 0)) {
         problem = "split";
       }

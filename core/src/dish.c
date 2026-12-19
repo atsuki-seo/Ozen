@@ -383,7 +383,7 @@ static bool bind_make_args(sema *s, const ozni_node *call, ozni_index callee, oz
         diag_node(s, OZNI_D_NAM_arity, s->eval.file, an, &arg_name, 1);
       }
     }
-    if (nshown < 32) {
+    if (nshown < OZNI_LV_recipeParams) {
       shown_names[nshown] = named ? an->text : 0;
       shown[nshown++] = v;
     }
@@ -619,10 +619,10 @@ value ozni_sema_eval_make(sema *s, const ozni_node *mk, vessel_hint *vh, need_no
     return unknown();
   }
   const ozni_node *rec = nd(s, rfile, rnode);
-  ozni_index pnames[32], pnodes[32];
-  value vals[32], shown[32];
-  ozni_index shown_names[32];
-  bool set[32], bad, unfit;
+  ozni_index pnames[OZNI_LV_recipeParams], pnodes[OZNI_LV_recipeParams];
+  value vals[OZNI_LV_recipeParams], shown[OZNI_LV_recipeParams];
+  ozni_index shown_names[OZNI_LV_recipeParams];
+  bool set[OZNI_LV_recipeParams], bad, unfit;
   uint32_t nshown;
   uint32_t np = recipe_params(s, rfile, rec, pnames, pnodes, set);
   if (!bind_make_args(s, call, callee, rfile, rec, pnames, pnodes, np, vals, set, shown, shown_names, &nshown, &bad,
@@ -656,12 +656,18 @@ value ozni_sema_eval_make(sema *s, const ozni_node *mk, vessel_hint *vh, need_no
 }
 
 value ozni_sema_eval_assemble(sema *s, const ozni_node *n, ozni_index at, vessel_hint *vh, need_note *needs) {
-  value items[16] = {};
-  food *ins[16];
-  ozni_index item_nodes[16];
-  uint32_t k = 0, nin = 0;
+  uint32_t k = 0, nin = 0, total = 0;
+  for (ozni_index c = n->first; c != 0; c = nd(s, s->eval.file, c)->next) {
+    total++;
+  }
+  value *items = ozni_sema_array(s, total, sizeof *items);
+  food **ins = ozni_sema_array(s, total, sizeof *ins);
+  ozni_index *item_nodes = ozni_sema_array(s, total, sizeof *item_nodes);
+  if (items == nullptr || ins == nullptr || item_nodes == nullptr) {
+    return unknown();
+  }
   bool known = true;
-  for (ozni_index c = n->first; c != 0 && k < 16; c = nd(s, s->eval.file, c)->next) {
+  for (ozni_index c = n->first; c != 0; c = nd(s, s->eval.file, c)->next) {
     if (nd(s, s->eval.file, c)->kind == OZNI_N_Annotation) {
       continue;
     }
@@ -722,11 +728,9 @@ value ozni_sema_eval_assemble(sema *s, const ozni_node *n, ozni_index at, vessel
   node.text = ozni_sema_ir_text(s, &b);
   out->irn = ozni_sema_ir_add(s, node);
   ozni_sema_meta_push(s, out->irn, out, nullptr, nullptr, 0);
-  plate_info info = {.irn = out->irn, .file = s->eval.file, .nitems = nin};
-  for (uint32_t i = 0; i < nin; i++) {
-    info.items[i] = item_nodes[i];
-  }
-  if (s->plates.assemble_infos != nullptr && out->irn != 0 &&
+  plate_info info = {.irn = out->irn, .file = s->eval.file, .items = item_nodes,
+                     .served = ozni_sema_array(s, nin, sizeof *info.served), .nitems = nin};
+  if (info.served != nullptr && s->plates.assemble_infos != nullptr && out->irn != 0 &&
       !ozni_table_push(s->plates.assemble_infos, &info, nullptr)) {
     s->c->oom = true;
   }
@@ -863,21 +867,34 @@ static void pick_error(sema *s, const ozni_node *n, uint32_t who, const ozni_ind
   if (wb.failed) {
     s->c->oom = true;
   } else {
-    ozni_str args[17] = {{wb.p, (uint32_t)wb.len}};
-    for (uint32_t j = 0; j < k; j++) {
+    ozni_str *args = ozni_sema_array(s, k + 1, sizeof *args);
+    for (uint32_t j = 0; args != nullptr && j < k; j++) {
       args[j + 1] = names[j] != 0 ? S(s, names[j]) : src_text(s, s->eval.file, nd(s, s->eval.file, onodes[j]));
     }
-    diag_node(s, OZNI_D_TYP_pickUnmatched, s->eval.file, n, args, (uint16_t)(k + 1));
+    if (args != nullptr) {
+      args[0] = (ozni_str){wb.p, (uint32_t)wb.len};
+      diag_node(s, OZNI_D_TYP_pickUnmatched, s->eval.file, n, args, (uint16_t)(k + 1));
+    }
   }
   ozni_buf_discard(&wb);
 }
 
 value ozni_sema_eval_choose(sema *s, const ozni_node *n, vessel_hint *vh, need_note *needs) {
-  value opts[16];
-  ozni_index onodes[16], names[16], ir_from[16], ir_to[16];
-  uint64_t masks[16] = {0};
-  uint32_t k = 0, counts[16] = {0}, total = 0, diners;
-  for (ozni_index c = n->first; c != 0 && k < 16; c = nd(s, s->eval.file, c)->next) {
+  uint32_t k = 0, total = 0, diners, written = 0;
+  for (ozni_index c = n->first; c != 0; c = nd(s, s->eval.file, c)->next) {
+    written++;
+  }
+  value *opts = ozni_sema_array(s, written, sizeof *opts);
+  ozni_index *onodes = ozni_sema_array(s, written, sizeof *onodes), *names = ozni_sema_array(s, written, sizeof *names);
+  ozni_index *ir_from = ozni_sema_array(s, written, sizeof *ir_from), *ir_to = ozni_sema_array(s, written, sizeof *ir_to);
+  uint64_t *masks = ozni_sema_array(s, written, sizeof *masks), *reported = ozni_sema_array(s, written, sizeof *reported);
+  uint32_t *counts = ozni_sema_array(s, written, sizeof *counts);
+  bool *made = ozni_sema_array(s, written, sizeof *made);
+  if (opts == nullptr || onodes == nullptr || names == nullptr || ir_from == nullptr || ir_to == nullptr ||
+      masks == nullptr || reported == nullptr || counts == nullptr || made == nullptr) {
+    return unknown();
+  }
+  for (ozni_index c = n->first; c != 0; c = nd(s, s->eval.file, c)->next) {
     if (nd(s, s->eval.file, c)->kind != OZNI_N_Annotation) {
       names[k] = alternative_name(s, c);
       onodes[k++] = c;
@@ -913,13 +930,12 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n, vessel_hint *vh, need_n
       counts[j] = total / k + (j < total % k ? 1 : 0);
     }
     if (s->eval.is_entry && total != 0) {
-      char num[20];
+      char num[OZNI_U64_DIGITS];
       ozni_str args[2] = {S(s, n->text), {num, ozni_u64_digits(num, total)}};
       diag_node(s, OZNI_D_ASM_evenChoice, s->eval.file, n, args, 2);
     }
   }
   ozni_index start = ozni_table_count(s->irb.graph.nodes);
-  bool made[16];
   for (uint32_t j = 0; j < k; j++) {
     made[j] = people == 0 || counts[j] != 0;
     ir_from[j] = ir_to[j] = ozni_table_count(s->irb.graph.nodes);
@@ -941,7 +957,6 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n, vessel_hint *vh, need_n
     }
   }
   if (people != 0) {
-    uint64_t reported[16] = {0};
     for (ozni_index p = ozni_sema_diner_next(s, people, 0); p != 0; p = ozni_sema_diner_next(s, people, p)) {
       bool refused;
       uint32_t pick = diner_pick(s, p, names, k, &refused);

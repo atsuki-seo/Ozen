@@ -8,8 +8,8 @@
 
 void ozni_sema_put_requirements(sema *s, ozni_buf *b) {
   uint32_t n = ozni_table_count(s->eval.reqs);
-  ozni_index order[64];
-  for (uint32_t k = 0; k < n && k < 64; k++) {
+  ozni_index *order = ozni_sema_array(s, n, sizeof *order);
+  for (uint32_t k = 0; order != nullptr && k < n; k++) {
     order[k] = *(const ozni_index *)ozni_table_get(s->eval.reqs, k);
     for (uint32_t j = k; j > 0 && str_order(S(s, order[j - 1]), S(s, order[j])) > 0; j--) {
       ozni_index tmp = order[j - 1];
@@ -17,7 +17,7 @@ void ozni_sema_put_requirements(sema *s, ozni_buf *b) {
       order[j] = tmp;
     }
   }
-  for (uint32_t k = 0; k < n && k < 64; k++) {
+  for (uint32_t k = 0; order != nullptr && k < n; k++) {
     ozni_buf_puts(b, k == 0 ? "  requires " : ", ");
     ozni_str r = S(s, order[k]);
     ozni_buf_put(b, r.p, r.len);
@@ -31,8 +31,8 @@ void ozni_sema_put_requirements(sema *s, ozni_buf *b) {
     ozni_str name = S(s, nd(s, r->file, r->node)->text);
     ozni_buf_put(b, name.p, name.len);
     ozni_buf_puts(b, ": ");
-    act_ref vars[32];
-    uint32_t nv = ozni_sema_variant_list(s, r->file, r->node, vars, 32);
+    act_ref vars[OZNI_LV_actionVariants];
+    uint32_t nv = ozni_sema_variant_list(s, r->file, r->node, vars, OZNI_LV_actionVariants);
     bool first = true;
     for (uint32_t v = 0; v < nv; v++) {
       if ((r->usable & (1u << v)) == 0) {

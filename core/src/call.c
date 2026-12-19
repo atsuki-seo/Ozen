@@ -371,7 +371,7 @@ static uint32_t bind_args(sema *s, ozni_index file, const ozni_node *call, ozni_
                           const ozni_node **until_arg, vessel_hint *vh, need_note *needs) {
   uint32_t pos = 0;
   uint32_t nshown = 0;
-  for (uint32_t k = 0; k < 32; k++) {
+  for (uint32_t k = 0; k < OZNI_LV_actionParams; k++) {
     shown_of[k] = UINT32_MAX;
   }
   const ozni_node *until = nullptr;
@@ -386,7 +386,7 @@ static uint32_t bind_args(sema *s, ozni_index file, const ozni_node *call, ozni_
     if (an->kind == OZNI_N_NamedArg && takes_until && str_is(S(s, an->text), "until") && until == nullptr) {
       until = an;
       ozni_str ut = an->first != 0 ? src_text(s, file, nd(s, file, an->first)) : (ozni_str){"", 0};
-      if (nshown < 32) {
+      if (nshown < OZNI_LV_actionParams) {
         shown_names[nshown] = an->text;
         shown[nshown++] = (value){.kind = V_STR, .name = ozni_sema_intern(s, ut.p, ut.len)};
       }
@@ -436,7 +436,7 @@ static uint32_t bind_args(sema *s, ozni_index file, const ozni_node *call, ozni_
         ozni_sema_refuse(s, &v);
       }
     }
-    if (nshown < 32) {
+    if (nshown < OZNI_LV_actionParams) {
       shown_names[nshown] = name;
       shown[nshown++] = v;
     }
@@ -841,31 +841,31 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
                             vessel_hint *vh, need_note *needs) {
   const ozni_node *call = nd(s, file, callnode);
   const ozni_node *act = nd(s, afile, anode);
-  value params[32];
-  ozni_index pnames[32], pnodes[32], argnodes[32];
-  bool set[32];
+  value params[OZNI_LV_actionParams];
+  ozni_index pnames[OZNI_LV_actionParams], pnodes[OZNI_LV_actionParams], argnodes[OZNI_LV_actionParams];
+  bool set[OZNI_LV_actionParams];
   uint32_t np = collect_params(s, afile, act, params, pnames, pnodes, argnodes, set);
   uint32_t dur = ozni_sema_duration_params(s, afile, anode, pnames, np);
-  value shown[32];
-  ozni_index shown_names[32];
-  uint32_t shown_of[32];
+  value shown[OZNI_LV_actionParams];
+  ozni_index shown_names[OZNI_LV_actionParams];
+  uint32_t shown_of[OZNI_LV_actionParams];
   const ozni_node *until;
   uint32_t nshown = bind_args(s, file, call, afile, anode, act, params, pnames, argnodes, set, np, shown, shown_names,
                               shown_of, &until, vh, needs);
   fill_defaults(s, file, call, afile, act, params, pnames, pnodes, set, np, dur, until, vh, needs);
-  value refused[32];
+  value refused[OZNI_LV_actionParams];
   bool bad = refuse_unfit(s, file, afile, params, pnodes, argnodes, np, refused);
   if (s->eval.dry != 0) {
     check_dry_dims(s, file, afile, params, pnodes, argnodes, np);
     return unknown();
   }
-  const ozni_table *litems[32];
+  const ozni_table *litems[OZNI_LV_actionParams];
   combine_lists(s, file, call, afile, anode, params, pnodes, argnodes, np, litems, shown, shown_of, nshown);
   ozni_sema_note_requirements(s, file, call, afile, anode, params, pnames, np);
-  bool unfit[32] = {false};
+  bool unfit[OZNI_LV_actionParams] = {false};
   check_food_args(s, file, afile, anode, params, pnames, pnodes, argnodes, np, litems, unfit);
-  ozni_index qfiles[32], qnodes[32], qtrails[32];
-  bool qfailed[32];
+  ozni_index qfiles[OZNI_LV_actionParams], qnodes[OZNI_LV_actionParams], qtrails[OZNI_LV_actionParams];
+  bool qfailed[OZNI_LV_actionParams];
   check_quantities(s, file, afile, params, pnames, pnodes, argnodes, np, qfiles, qnodes, qtrails, qfailed);
   until_note note = {0};
   value steps;

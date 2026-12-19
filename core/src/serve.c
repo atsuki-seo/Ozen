@@ -174,10 +174,11 @@ people_source ozni_sema_people(sema *s, ozni_qty *out, uint32_t *count) {
   return from;
 }
 
-static uint32_t vessel_names(sema *s, ozni_index file, ozni_index node, ozni_index *out, uint32_t n, uint32_t cap) {
+static void vessel_names(sema *s, ozni_index file, ozni_index node, ozni_table *out, uint32_t depth) {
   const ozni_node *vn = nd(s, file, node);
-  if (n >= cap) {
-    return n;
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
+    return;
   }
   if (vn->kind == OZNI_N_Name || vn->kind == OZNI_N_TypeRef) {
     ozni_index pf, pn;
@@ -188,26 +189,32 @@ static uint32_t vessel_names(sema *s, ozni_index file, ozni_index node, ozni_ind
     if (body != nullptr && body->kind == OZNI_N_Call && body->first != 0 &&
         str_is(S(s, nd(s, pf, body->first)->text), "vesselOrder")) {
       for (ozni_index a = nd(s, pf, body->first)->next; a != 0; a = nd(s, pf, a)->next) {
-        n = vessel_names(s, pf, a, out, n, cap);
+        vessel_names(s, pf, a, out, depth + 1);
       }
-      return n;
+      return;
     }
-    out[n++] = vn->text;
-    return n;
+    if (!ozni_table_push(out, &vn->text, nullptr)) {
+      s->c->oom = true;
+    }
+    return;
   }
   for (ozni_index c = vn->kind == OZNI_N_NamedArg ? 0 : vn->first; c != 0; c = nd(s, file, c)->next) {
-    n = vessel_names(s, file, c, out, n, cap);
+    vessel_names(s, file, c, out, depth + 1);
   }
-  return n;
 }
 
+static ozni_index name_at(const ozni_table *names, uint32_t i) { return *(const ozni_index *)ozni_table_get(names, i); }
+
 static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const food *dish, plate_info *info) {
-  ozni_index names[16];
-  uint32_t nn = 0;
+  ozni_table *names = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  if (names == nullptr) {
+    s->c->oom = true;
+    return;
+  }
   if (on != 0) {
     for (ozni_index v = nd(s, s->eval.file, on)->first; v != 0; v = nd(s, s->eval.file, v)->next) {
       if (ozni_ref_allowed(s->pr, s->eval.mod, OZNI_REF_PLATE_ON, nd(s, s->eval.file, v)->text)) {
-        nn = vessel_names(s, s->eval.file, v, names, nn, 16);
+        vessel_names(s, s->eval.file, v, names, 0);
       }
     }
   } else if (dish != nullptr && dish->made_node != 0) {
@@ -216,10 +223,11 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
       const ozni_node *an = nd(s, dish->made_file, c);
       for (ozni_index a = an->kind == OZNI_N_Annotation && str_is(S(s, an->text), "vessel") ? an->first : 0; a != 0;
            a = nd(s, dish->made_file, a)->next) {
-        nn = vessel_names(s, dish->made_file, a, names, nn, 16);
+        vessel_names(s, dish->made_file, a, names, 0);
       }
     }
   }
+  uint32_t nn = ozni_table_count(names);
   bool any = false;
   for (ozni_index k = 0; s->config.kentries != nullptr && k < ozni_table_count(s->config.kentries); k++) {
     const kentry *e = ozni_table_get(s->config.kentries, k);
@@ -241,7 +249,7 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
     uint32_t from_this = 0;
     for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
       const kentry *e = ozni_table_get(s->config.kentries, k);
-      if (nd(s, e->kfile, e->knode)->kind != OZNI_N_Vessel || !ozni_sema_kind_is(s, e->kfile, e->knode, names[i], 0)) {
+      if (nd(s, e->kfile, e->knode)->kind != OZNI_N_Vessel || !ozni_sema_kind_is(s, e->kfile, e->knode, name_at(names, i), 0)) {
         continue;
       }
       uint32_t total = ozni_sema_entry_units(s, e);
@@ -262,7 +270,7 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
       }
       bool seen = false;
       for (uint32_t j = 0; j < i; j++) {
-        seen = seen || ozni_sema_kind_is(s, e->kfile, e->knode, names[j], 0);
+        seen = seen || ozni_sema_kind_is(s, e->kfile, e->knode, name_at(names, j), 0);
       }
       if (seen) {
         continue;
@@ -279,19 +287,19 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
       }
     }
     if (i > 0 && from_this > 0) {
-      char num[20];
-      ozni_str args[2] = {S(s, names[i]), {num, ozni_u64_digits(num, from_this)}};
+      char num[OZNI_U64_DIGITS];
+      ozni_str args[2] = {S(s, name_at(names, i)), {num, ozni_u64_digits(num, from_this)}};
       diag_node(s, OZNI_D_KIT_vesselSubstituted, s->eval.file, pn, args, 2);
     }
   }
   if (got < need) {
     ozni_buf b = {.a = s->c->allocator};
     for (uint32_t i = 0; i < nn; i++) {
-      ozni_str nm = S(s, names[i]);
+      ozni_str nm = S(s, name_at(names, i));
       ozni_buf_puts(&b, i == 0 ? "" : " or ");
       ozni_buf_put(&b, nm.p, nm.len);
     }
-    char need_txt[20], have_txt[20];
+    char need_txt[OZNI_U64_DIGITS], have_txt[OZNI_U64_DIGITS];
     uint32_t nl = ozni_u64_digits(need_txt, need), hl = ozni_u64_digits(have_txt, have);
     if (b.failed) {
       s->c->oom = true;
@@ -360,6 +368,38 @@ static void ir_wave(sema *s, const ozni_node *serve) {
 }
 
 static void put_vessels(sema *s, ozni_buf *b, ozni_index file, ozni_index node);
+
+typedef struct plating {
+  food **plated;
+  uint32_t *choices, *counts;
+  ozni_index *items;
+  uint8_t *served;
+  uint32_t n, cap;
+} plating;
+
+static bool plating_room(sema *s, plating *pl) {
+  if (pl->n < pl->cap) {
+    return true;
+  }
+  uint32_t cap = pl->cap == 0 ? 8 : pl->cap * 2;
+  plating more = {ozni_sema_array(s, cap, sizeof *more.plated), ozni_sema_array(s, cap, sizeof *more.choices),
+                  ozni_sema_array(s, cap, sizeof *more.counts),  ozni_sema_array(s, cap, sizeof *more.items),
+                  ozni_sema_array(s, cap, sizeof *more.served),  pl->n,
+                  cap};
+  if (more.plated == nullptr || more.choices == nullptr || more.counts == nullptr || more.items == nullptr ||
+      more.served == nullptr) {
+    return false;
+  }
+  for (uint32_t k = 0; k < pl->n; k++) {
+    more.plated[k] = pl->plated[k];
+    more.choices[k] = pl->choices[k];
+    more.counts[k] = pl->counts[k];
+    more.items[k] = pl->items[k];
+    more.served[k] = pl->served[k];
+  }
+  *pl = more;
+  return true;
+}
 
 static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_index on, ozni_index vessel,
                            food *const *items, const uint32_t *choices, const uint32_t *counts, uint32_t n) {
@@ -478,8 +518,7 @@ void ozni_sema_eval_serve(sema *s, const ozni_node *serve, vessel_hint *vh, need
       return;
     }
     plate_annotations(s, pn);
-    food *plated[16];
-    uint32_t nplated = 0, choices[16], counts[16];
+    plating pl = {0};
     plate_info info = {.file = s->eval.file};
     ozni_buf line = {.a = s->c->allocator};
     ozni_buf_puts(&line, "    plate ");
@@ -540,12 +579,12 @@ void ozni_sema_eval_serve(sema *s, const ozni_node *serve, vessel_hint *vh, need
           ozni_sema_plate_allergens(s, pn, item, &one);
         }
         vessel = vessel || dish_vessel(s, one.f);
-        if (nplated < 16) {
-          info.items[nplated] = c;
-          choices[nplated] = each ? v.choice : 0;
-          counts[nplated] = each ? member->count : 0;
-          info.served[nplated] = ozni_sema_dish_hold(s, one.f);
-          plated[nplated++] = one.f;
+        if (plating_room(s, &pl)) {
+          pl.items[pl.n] = c;
+          pl.choices[pl.n] = each ? v.choice : 0;
+          pl.counts[pl.n] = each ? member->count : 0;
+          pl.served[pl.n] = ozni_sema_dish_hold(s, one.f);
+          pl.plated[pl.n++] = one.f;
         }
         ozni_sema_check_vessels(s, item, on, one.f, hold);
         ozni_sema_check_serve_temp(s, item, one.f);
@@ -555,6 +594,10 @@ void ozni_sema_eval_serve(sema *s, const ozni_node *serve, vessel_hint *vh, need
     if (!vessel && !bad) {
       diag_node(s, OZNI_D_KIT_vesselMissing, s->eval.file, pn, nullptr, 0);
     }
+    food **plated = pl.plated;
+    uint32_t nplated = pl.n;
+    info.items = pl.items;
+    info.served = pl.served;
     info.nitems = nplated;
     info.timing = ozni_sema_timing_of(s, s->eval.file, p, &info.limit, &info.on);
     if (info.timing == TIMING_NONE && nplated > 0 && plated[0]->made_node != 0) {
@@ -568,7 +611,7 @@ void ozni_sema_eval_serve(sema *s, const ozni_node *serve, vessel_hint *vh, need
     for (uint32_t k = 0; k < nplated; k++) {
       ozni_sema_plate_capacities(s, nd(s, s->eval.file, info.items[k]), plated[k], on, &info, per);
     }
-    info.irn = ir_plate(s, pn->text, p, on, 0, plated, choices, counts, nplated);
+    info.irn = ir_plate(s, pn->text, p, on, 0, plated, pl.choices, pl.counts, nplated);
     if (s->plates.plate_infos != nullptr && !ozni_table_push(s->plates.plate_infos, &info, nullptr)) {
       s->c->oom = true;
     }
@@ -638,7 +681,11 @@ void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index entry) {
   food carrier = *s->eval.last.f;
   carrier.made_file = file;
   carrier.made_node = entry;
-  plate_info info = {.file = file, .nitems = 1};
+  plate_info info = {.file = file, .items = ozni_sema_array(s, 1, sizeof *info.items),
+                     .served = ozni_sema_array(s, 1, sizeof *info.served), .nitems = 1};
+  if (info.items == nullptr || info.served == nullptr) {
+    return;
+  }
   info.items[0] = ann;
   info.timing = ozni_sema_timing_of(s, file, entry, &info.limit, &info.on);
   allocate_vessels(s, nd(s, file, ann), 0, &carrier, &info);

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "buf.h"
 #include "lex.h"
 #include "text.h"
 
@@ -79,13 +80,17 @@ static void lex_number(lexer *lx) {
     while (lx->i < lx->n && is_digit((unsigned char)lx->s[lx->i])) {
       lx->i++;
     }
-    char digits[64];
-    size_t total = (int_end - start) + (lx->i - frac);
-    if (lx->i - frac > 18 || total >= sizeof digits) {
+    uint32_t lead = start;
+    while (lead < int_end && lx->s[lead] == '0') {
+      lead++;
+    }
+    char digits[OZNI_U64_DIGITS];
+    size_t total = (int_end - lead) + (lx->i - frac);
+    if (lx->i - frac > 18 || total > sizeof digits) {
       too_large = true;
     } else {
-      ozni_copy(digits, lx->s + start, int_end - start);
-      ozni_copy(digits + (int_end - start), lx->s + frac, lx->i - frac);
+      ozni_copy(digits, lx->s + lead, int_end - lead);
+      ozni_copy(digits + (int_end - lead), lx->s + frac, lx->i - frac);
       too_large = too_large || !fits_int64(digits, total);
     }
   } else if (lx->i + 1 < lx->n && lx->s[lx->i] == '/' && is_digit((unsigned char)lx->s[lx->i + 1])) {

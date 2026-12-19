@@ -68,8 +68,17 @@ static void take(bundler *b, ozni_index mi, ozni_index top) {
 }
 
 static void take_name(bundler *b, ozni_index mi, ozni_index name) {
-  ozni_index mods[32], defs[32];
-  size_t n = ozni_project_candidates(b->pr, mi, name, mods, defs, 32);
+  size_t n = ozni_project_candidates(b->pr, mi, name, nullptr, nullptr, 0);
+  if (n == 0) {
+    return;
+  }
+  ozni_index *mods = ozni_arena_alloc(b->pr->c->arena, (n + 1) * sizeof *mods);
+  ozni_index *defs = ozni_arena_alloc(b->pr->c->arena, (n + 1) * sizeof *defs);
+  if (mods == nullptr || defs == nullptr) {
+    b->pr->c->oom = true;
+    return;
+  }
+  ozni_project_candidates(b->pr, mi, name, mods, defs, n);
   for (size_t k = 0; k < n; k++) {
     const ozni_module *m = mod(b, mods[k]);
     const ozni_def *d = ozni_table_get(m->defs, defs[k]);
@@ -147,8 +156,8 @@ static void take_estimates(bundler *b) {
 }
 
 static ozni_index def_top(const bundler *b, ozni_index mi, ozni_index name) {
-  ozni_index mods[32], defs[32];
-  size_t n = ozni_project_candidates(b->pr, mi, name, mods, defs, 32);
+  ozni_index mods[1], defs[1];
+  size_t n = ozni_project_candidates(b->pr, mi, name, mods, defs, 1);
   if (n == 0 || mods[0] != mi) {
     return 0;
   }
@@ -357,8 +366,12 @@ static ozni_str phrase_lang(const char *path) {
 
 static void put_phrases(const bundler *b, ozni_buf *out, const ozni_source *ph, size_t nph, const ozni_index *pkgs,
                         size_t npkg) {
-  ozni_str langs[16];
+  ozni_str *langs = ozni_arena_alloc(b->pr->c->arena, (nph + 1) * sizeof *langs);
   size_t nl = 0;
+  if (langs == nullptr) {
+    b->pr->c->oom = true;
+    return;
+  }
   for (size_t i = 0; i < nph; i++) {
     ozni_index pi = phrase_package(b, ph[i].path);
     bool wanted = false;
@@ -370,7 +383,7 @@ static void put_phrases(const bundler *b, ozni_buf *out, const ozni_source *ph, 
     for (size_t k = 0; k < nl; k++) {
       seen = seen || str_order(langs[k], l) == 0;
     }
-    if (wanted && !seen && nl < 16) {
+    if (wanted && !seen) {
       size_t j = nl++;
       while (j > 0 && str_order(langs[j - 1], l) > 0) {
         langs[j] = langs[j - 1];
@@ -587,7 +600,7 @@ typedef struct unbundler {
   const char *text;
   ozni_buf *out;
   ozni_buf *err;
-  ozni_index froms[64];
+  ozni_index *froms;
   size_t nfrom;
 } unbundler;
 
@@ -789,8 +802,17 @@ char *ozni_unbundle_text(const ozni_allocator *a, const ozni_limits *lim, const 
     const ozni_node *n = un_nd(&u, i);
     if (n->kind == OZNI_N_Bundle && bundle_node == 0) {
       bundle_node = i;
+      size_t froms = 0;
       for (ozni_index k = n->first; k != 0; k = un_nd(&u, k)->next) {
-        if (un_nd(&u, k)->kind == OZNI_N_BundleFrom && u.nfrom < 64 &&
+        froms += un_nd(&u, k)->kind == OZNI_N_BundleFrom ? 1 : 0;
+      }
+      u.froms = ozni_arena_alloc(c.arena, (froms + 1) * sizeof *u.froms);
+      if (u.froms == nullptr) {
+        c.oom = true;
+        break;
+      }
+      for (ozni_index k = n->first; k != 0; k = un_nd(&u, k)->next) {
+        if (un_nd(&u, k)->kind == OZNI_N_BundleFrom &&
             un_from(&u, str_of(u.c, un_nd(&u, k)->text)) == NONE) {
           u.froms[u.nfrom++] = k;
         }

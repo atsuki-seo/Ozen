@@ -106,26 +106,41 @@ static bool variant_met(sema *s, ozni_index vfile, ozni_index vnode, const value
   return true;
 }
 
-static uint32_t action_extends(sema *s, ozni_index afile, ozni_index anode, act_ref *out, uint32_t cap) {
-  uint32_t n = 0;
-  ozni_str pkgs[64];
+static bool extends_action(sema *s, const ozni_module *m, ozni_index c, ozni_index afile, ozni_index anode) {
+  ozni_index tf, tn;
+  return nd(s, m->file, c)->kind == OZNI_N_Extend &&
+         ozni_sema_find_from(s, m->file, nd(s, m->file, c)->text, &tf, &tn) && tf == afile && tn == anode;
+}
+
+static uint32_t action_extends(sema *s, ozni_index afile, ozni_index anode, act_ref **out) {
+  uint32_t n = 0, total = 0;
+  for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
+    const ozni_module *m = mod_at(s, mi);
+    for (ozni_index c = nd(s, m->file, m->root)->first; c != 0; c = nd(s, m->file, c)->next) {
+      total += extends_action(s, m, c, afile, anode) ? 1 : 0;
+    }
+  }
+  *out = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof **out);
+  ozni_str *pkgs = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *pkgs);
+  if (*out == nullptr || pkgs == nullptr) {
+    s->c->oom = true;
+    return 0;
+  }
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     const ozni_module *m = mod_at(s, mi);
     const ozni_package *pkg = m->pkg != NONE ? ozni_table_get(s->pr->packages, m->pkg) : nullptr;
     ozni_str pname = pkg != nullptr ? S(s, pkg->name) : (ozni_str){"", 0};
-    for (ozni_index c = nd(s, m->file, m->root)->first; c != 0 && n < cap && n < 64; c = nd(s, m->file, c)->next) {
-      ozni_index tf, tn;
-      if (nd(s, m->file, c)->kind != OZNI_N_Extend ||
-          !ozni_sema_find_from(s, m->file, nd(s, m->file, c)->text, &tf, &tn) || tf != afile || tn != anode) {
+    for (ozni_index c = nd(s, m->file, m->root)->first; c != 0 && n < total; c = nd(s, m->file, c)->next) {
+      if (!extends_action(s, m, c, afile, anode)) {
         continue;
       }
       uint32_t j = n++;
       while (j > 0 && str_order(pkgs[j - 1], pname) > 0) {
-        out[j] = out[j - 1];
+        (*out)[j] = (*out)[j - 1];
         pkgs[j] = pkgs[j - 1];
         j--;
       }
-      out[j] = (act_ref){m->file, c, 0};
+      (*out)[j] = (act_ref){m->file, c, 0};
       pkgs[j] = pname;
     }
   }
@@ -155,8 +170,8 @@ static void push_uses(sema *s, ozni_index file, ozni_index uses) {
 }
 
 uint32_t ozni_sema_variant_list(sema *s, ozni_index afile, ozni_index anode, act_ref *out, uint32_t cap) {
-  act_ref ext[16];
-  uint32_t n = 0, next = action_extends(s, afile, anode, ext, 16);
+  act_ref *ext;
+  uint32_t n = 0, next = action_extends(s, afile, anode, &ext);
   for (uint32_t e = 0; e <= next; e++) {
     ozni_index f = e == 0 ? afile : ext[e - 1].file, d = e == 0 ? anode : ext[e - 1].node;
     for (ozni_index c = nd(s, f, d)->first; c != 0; c = nd(s, f, c)->next) {
@@ -171,13 +186,14 @@ uint32_t ozni_sema_variant_list(sema *s, ozni_index afile, ozni_index anode, act
 }
 
 uint32_t ozni_sema_duration_params(sema *s, ozni_index afile, ozni_index anode, const ozni_index *pnames, uint32_t np) {
-  act_ref holders[33] = {{afile, anode, 0}};
-  uint32_t mask = 0, nh = 1 + ozni_sema_variant_list(s, afile, anode, holders + 1, 32);
+  static_assert(OZNI_LV_actionParams <= 32);
+  act_ref holders[OZNI_LV_actionVariants + 1] = {{afile, anode, 0}};
+  uint32_t mask = 0, nh = 1 + ozni_sema_variant_list(s, afile, anode, holders + 1, OZNI_LV_actionVariants);
   for (uint32_t h = 0; h < nh; h++) {
     ozni_index t = ozni_sema_takes_in(s, holders[h].file, holders[h].node);
     ozni_index expr = t != 0 ? nd(s, holders[h].file, t)->first : 0;
     const ozni_node *e = expr != 0 ? nd(s, holders[h].file, expr) : nullptr;
-    for (uint32_t k = 0; e != nullptr && e->kind == OZNI_N_Name && k < np && k < 32; k++) {
+    for (uint32_t k = 0; e != nullptr && e->kind == OZNI_N_Name && k < np; k++) {
       mask |= pnames[k] == e->text ? UINT32_C(1) << k : 0;
     }
   }
@@ -318,8 +334,8 @@ void ozni_sema_wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index
 
 void ozni_sema_note_requirements(sema *s, ozni_index file, const ozni_node *call, ozni_index afile, ozni_index anode,
                                  const value *params, const ozni_index *pnames, uint32_t np) {
-  act_ref vars[32];
-  uint32_t nv = ozni_sema_variant_list(s, afile, anode, vars, 32);
+  act_ref vars[OZNI_LV_actionVariants];
+  uint32_t nv = ozni_sema_variant_list(s, afile, anode, vars, OZNI_LV_actionVariants);
   need_note needs = {0};
   if (nv == 0) {
     for (ozni_index c = nd(s, afile, anode)->first; c != 0; c = nd(s, afile, c)->next) {

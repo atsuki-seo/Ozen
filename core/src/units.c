@@ -118,7 +118,7 @@ void ozni_sema_put_rat(ozni_buf *b, ozni_rat r) {
       uint64_t whole = scaled.lo / scale, frac = scaled.lo % scale;
       ozni_buf_putu(b, whole);
       if (frac != 0) {
-        char digits[24];
+        char digits[OZNI_U64_DIGITS];
         int n = 0;
         for (uint64_t sc = scale / 10; sc > 0; sc /= 10) {
           digits[n++] = (char)('0' + (frac / sc) % 10);

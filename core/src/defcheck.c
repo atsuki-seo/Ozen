@@ -107,22 +107,30 @@ static void report_kept(checker *k, bool kept, ozni_diag_id id, uint32_t start, 
   }
 }
 
-static uint32_t trait_params(const checker *k, decl_ref trait, const ozni_node **params) {
-  uint32_t np = 0;
-  for (ozni_index c = nd(k, trait.file, trait.node)->first; c != 0 && np < 32; c = nd(k, trait.file, c)->next) {
+static uint32_t trait_params(const checker *k, decl_ref trait, const ozni_node ***params) {
+  uint32_t np = 0, total = 0;
+  for (ozni_index c = nd(k, trait.file, trait.node)->first; c != 0; c = nd(k, trait.file, c)->next) {
+    total += nd(k, trait.file, c)->kind == OZNI_N_Param ? 1 : 0;
+  }
+  *params = ozni_arena_alloc(k->pr->c->arena, (total + 1) * sizeof **params);
+  if (*params == nullptr) {
+    k->pr->c->oom = true;
+    return 0;
+  }
+  for (ozni_index c = nd(k, trait.file, trait.node)->first; c != 0; c = nd(k, trait.file, c)->next) {
     if (nd(k, trait.file, c)->kind == OZNI_N_Param) {
-      params[np++] = nd(k, trait.file, c);
+      (*params)[np++] = nd(k, trait.file, c);
     }
   }
   return np;
 }
 
-static void missing_args(checker *k, ozni_index ref, decl_ref trait, uint32_t taken) {
-  const ozni_node *params[32];
-  uint32_t np = trait_params(k, trait, params);
+static void missing_args(checker *k, ozni_index ref, decl_ref trait, const bool *taken) {
+  const ozni_node **params;
+  uint32_t np = trait_params(k, trait, &params);
   const ozni_node *rn = own(k, ref);
   for (uint32_t p = 0; p < np; p++) {
-    if ((taken >> p & 1) == 0) {
+    if (taken == nullptr || !taken[p]) {
       ozni_str args[2] = {text(k, rn->text), text(k, params[p]->text)};
       report_kept(k, std_allergen(k, trait), OZNI_D_NAM_arity, rn->span.start, rn->span.start + args[0].len, args,
                   2);
@@ -141,7 +149,7 @@ static void each_ref(checker *k, ozni_index list, ozni_ref_place place) {
       decl_ref trait;
       if (place == OZNI_REF_PART_TRAITS && ozni_defcheck_find_decl(k, k->mod, own(k, c)->text, &trait) &&
           nd(k, trait.file, trait.node)->kind == OZNI_N_Trait) {
-        missing_args(k, c, trait, 0);
+        missing_args(k, c, trait, nullptr);
       }
     }
   }
@@ -179,13 +187,20 @@ static bool enum_value(checker *k, decl_ref trait, const ozni_node *param, uint3
   return false;
 }
 
-static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait, bool tell, bool *sound) {
-  const ozni_node *params[32];
-  uint32_t np = trait_params(k, trait, params);
+static bool *enum_args(checker *k, ozni_index ref, decl_ref trait, bool tell, bool *sound) {
+  const ozni_node **params;
+  uint32_t np = trait_params(k, trait, &params);
   ozni_index ta = child_of_kind(k, ref, OZNI_N_TypeArgs);
   const ozni_node *tn = ta != 0 ? own(k, ta) : nullptr;
-  if (tn == nullptr || tn->first == 0 || np == 0) {
-    return 0;
+  bool *taken = np != 0 ? ozni_arena_alloc(k->pr->c->arena, np) : nullptr;
+  if (np != 0 && taken == nullptr) {
+    k->pr->c->oom = true;
+  }
+  if (tn == nullptr || tn->first == 0 || taken == nullptr) {
+    return nullptr;
+  }
+  for (uint32_t p = 0; p < np; p++) {
+    taken[p] = false;
   }
   const ozni_node *first = own(k, tn->first);
   if (first->next != 0) {
@@ -195,9 +210,9 @@ static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait, bool tell,
     }
     *sound = enum_value(k, trait, params[0], first->span.start, end, written(k, first->span.start, end), 0, tell) &&
              *sound;
-    return 1;
+    taken[0] = true;
+    return taken;
   }
-  uint32_t taken = 0;
   for (ozni_index a = first->first, at = 0; a != 0; a = own(k, a)->next, at++) {
     const ozni_node *an = own(k, a);
     bool named = an->kind == OZNI_N_StateArg && is(text(k, an->text2), ":");
@@ -205,7 +220,7 @@ static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait, bool tell,
     while (named && p < np && params[p]->text != an->text) {
       p++;
     }
-    if (named && p < np && (taken >> p & 1) != 0 && ozni_key_first(k->pr, k->file, first->first, a)) {
+    if (named && p < np && taken[p] && ozni_key_first(k->pr, k->file, first->first, a)) {
       *sound = false;
       if (tell) {
         ozni_key_twice(k->pr->c, (ozni_span){k->file, an->span.start, an->span.end}, text(k, own(k, ref)->text),
@@ -213,7 +228,7 @@ static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait, bool tell,
       }
       continue;
     }
-    if (p >= np || (taken >> p & 1) != 0) {
+    if (p >= np || taken[p]) {
       if (!named || p >= np) {
         *sound = false;
         ozni_str args[2] = {text(k, own(k, ref)->text),
@@ -225,7 +240,7 @@ static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait, bool tell,
       }
       continue;
     }
-    taken |= UINT32_C(1) << p;
+    taken[p] = true;
     const ozni_node *v = named && an->first != 0 ? own(k, an->first) : an;
     if (an->kind == OZNI_N_BareArg || (named && v->kind == OZNI_N_Name)) {
       *sound = enum_value(k, trait, params[p], v->span.start, v->span.start + text(k, v->text).len,
@@ -258,7 +273,7 @@ static void parents(checker *k, ozni_index decl, ozni_ref_place place, bool args
     decl_ref trait;
     if (takes && ozni_defcheck_find_decl(k, k->mod, own(k, c)->text, &trait)) {
       bool sound = true;
-      uint32_t taken = enum_args(k, c, trait, true, &sound);
+      const bool *taken = enum_args(k, c, trait, true, &sound);
       if ((place == OZNI_REF_INGREDIENT_PARENT || place == OZNI_REF_TRAIT_PARENT) && call == 0) {
         missing_args(k, c, trait, taken);
       }

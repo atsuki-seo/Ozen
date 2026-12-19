@@ -798,7 +798,7 @@ static void add_req_groups(sema *s, plan_build *pb, const ozni_ir_node *node, ui
         for (uint32_t r2 = r + 1; r2 < nreqs; r2++) {
           needed += ((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, first_req + r2))->text == req->text;
         }
-        char need_txt[20], have_txt[20];
+        char need_txt[OZNI_U64_DIGITS], have_txt[OZNI_U64_DIGITS];
         ozni_str args[3] = {
             text, {need_txt, ozni_u64_digits(need_txt, needed)}, {have_txt, ozni_u64_digits(have_txt, g.nunits)}};
         diag_node(s, OZNI_D_SCH_capacityShortage, node->file, nd(s, node->file, node->src), args, 3);
@@ -1026,16 +1026,23 @@ static bool copy_tables(sema *s, plan_build *pb) {
 }
 
 static uint32_t name_waves(sema *s, uint32_t total, sched_out *o) {
-  ozni_rat *gaps = o->gaps, *serves = o->serves;
-  ozni_index *wave_names = o->wave_names;
-  uint32_t nwaves = 0;
-  for (uint32_t w = 0; w < 64; w++) {
+  uint32_t nwaves = 0, most = 0;
+  for (uint32_t k = 0; k < total; k++) {
+    const ozni_ir_node *node = ozni_table_get(s->irb.graph.nodes, s->irb.ir_base + k);
+    most = node->kind == OZNI_IR_WAVE && node->wave > most ? node->wave : most;
+  }
+  ozni_rat *gaps = o->gaps = ozni_sema_array(s, most, sizeof *gaps);
+  ozni_rat *serves = o->serves = ozni_sema_array(s, most, sizeof *serves);
+  ozni_index *wave_names = o->wave_names = ozni_sema_array(s, most, sizeof *wave_names);
+  if (gaps == nullptr || serves == nullptr || wave_names == nullptr) {
+    return 0;
+  }
+  for (uint32_t w = 0; w < most; w++) {
     gaps[w] = serves[w] = ozni_rat_int(0);
-    wave_names[w] = 0;
   }
   for (uint32_t k = 0; k < total; k++) {
     const ozni_ir_node *node = ozni_table_get(s->irb.graph.nodes, s->irb.ir_base + k);
-    if (node->kind != OZNI_IR_WAVE || node->wave == 0 || node->wave > 64) {
+    if (node->kind != OZNI_IR_WAVE || node->wave == 0) {
       continue;
     }
     wave_names[node->wave - 1] = node->label;
@@ -1257,7 +1264,7 @@ static void report_hold_capacity(sema *s, const plan_build *pb, const sched_hold
                       : 0;
       }
       if (holds[h].unit == u && active > (uint64_t)capacity.v.lo.num) {
-        char need_txt[20], have_txt[20];
+        char need_txt[OZNI_U64_DIGITS], have_txt[OZNI_U64_DIGITS];
         ozni_str args[3] = {S(s, nd(s, su->kfile, su->knode)->text),
                             {need_txt, ozni_u64_digits(need_txt, active)},
                             {have_txt, ozni_u64_digits(have_txt, (uint32_t)capacity.v.lo.num)}};

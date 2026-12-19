@@ -17,6 +17,16 @@ ozni_index ozni_sema_intern_join(sema *s, const ozni_str *parts, uint32_t n) {
   return id;
 }
 
+void *ozni_sema_array(sema *s, size_t n, size_t size) {
+  void *p = n + 1 <= SIZE_MAX / size ? ozni_arena_alloc(s->c->arena, (n + 1) * size) : nullptr;
+  if (p == nullptr) {
+    s->c->oom = true;
+    return nullptr;
+  }
+  memset(p, 0, (n + 1) * size);
+  return p;
+}
+
 ozni_index ozni_sema_capitalized(sema *s, ozni_index name) {
   ozni_index id = name;
   if (S(s, name).len != 0 && !ozni_intern_capital(s->c->names, S(s, name), &id)) {
@@ -90,7 +100,7 @@ ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind) {
 bool ozni_sema_narrating(const sema *s) { return s->eval.quiet == 0 && s->eval.make_depth == 0; }
 
 static void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit) {
-  char num[20];
+  char num[OZNI_U64_DIGITS];
   ozni_str arg = {num, ozni_u64_digits(num, limit)};
   if (!ozni_diag_add(s->c, id, (ozni_span){file, start, end}, s->eval.trail, &arg, 1)) {
     s->c->oom = true;

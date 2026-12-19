@@ -135,7 +135,7 @@ static bool starts_with(const char *s, const char *prefix) { return ozni_strncmp
 static bool admit(ozni_ctx *c, ozni_index file) {
   const ozni_source *s = &c->srcs[file];
   if (file < c->nuser && s->len > c->lim.input_bytes) {
-    char a[20], b[20];
+    char a[OZNI_U64_DIGITS], b[OZNI_U64_DIGITS];
     ozni_str args[2] = {{a, ozni_u64_digits(a, s->len)}, {b, ozni_u64_digits(b, c->lim.input_bytes)}};
     ozni_diag_add(c, OZNI_D_SYN_inputTooLarge, (ozni_span){file, 0, 0}, 0, args, 2);
     return false;
@@ -1066,7 +1066,7 @@ static found lookup_global(walker *w, ozni_index name, ozni_index file, const oz
       return (found){F_OTHER, NONE, NONE};
     }
     if (++pr->c->steps_used > pr->c->lim.steps) {
-      char num[20];
+      char num[OZNI_U64_DIGITS];
       ozni_str arg = {num, ozni_u64_digits(num, pr->c->lim.steps)};
       diag_node(pr, OZNI_D_MAC_fuelExhausted, file, at, &arg, 1);
       pr->c->limit_hit = true;
@@ -1306,7 +1306,7 @@ static bool enter_depth(walker *w, ozni_index file, const ozni_node *n) {
     return false;
   }
   if (++w->depth > limit) {
-    char num[20];
+    char num[OZNI_U64_DIGITS];
     ozni_str arg = {num, ozni_u64_digits(num, limit)};
     diag_node(w->pr, OZNI_D_MAC_depthExceeded, file, n, &arg, 1);
     c->limit_hit = true;
@@ -2007,17 +2007,17 @@ size_t ozni_project_candidates(const ozni_project *pr, ozni_index mod, ozni_inde
   const ozni_module *m = ozni_table_get(pr->modules, mod);
   size_t n = 0;
   ozni_index d = defs_find(m, name);
-  if (d != NONE && n < cap) {
-    mods[n] = mod;
-    defs[n++] = d;
+  if (d != NONE && n++ < cap) {
+    mods[n - 1] = mod;
+    defs[n - 1] = d;
   }
-  for (ozni_index b = 0; b < ozni_table_count(m->bindings) && n < cap; b++) {
+  for (ozni_index b = 0; b < ozni_table_count(m->bindings); b++) {
     const binding *bd = ozni_table_get(m->bindings, b);
     ozni_index hit = bd->def != NONE ? (bd->name == name ? bd->def : NONE)
                                      : defs_find(ozni_table_get(pr->modules, bd->module), name);
-    if (hit != NONE) {
-      mods[n] = bd->module;
-      defs[n++] = hit;
+    if (hit != NONE && n++ < cap) {
+      mods[n - 1] = bd->module;
+      defs[n - 1] = hit;
     }
   }
   return n;

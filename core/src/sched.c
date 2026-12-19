@@ -1319,9 +1319,13 @@ static bool hold_inputs(ozni_sched *p, const ozni_sched_policy *pol, bool enforc
 
 static int settle(ozni_arena *ar, ozni_sched *p, const ozni_sched_policy *pol, bool enforce, ozni_rat *blocks) {
   ozni_sched_task *tasks = p->tasks;
-  ozni_rat *serves = pol->serves, fresh[64];
+  ozni_rat *serves = pol->serves, *fresh = ozni_arena_alloc(ar, (pol->nwaves + 1) * sizeof *fresh);
   uint32_t nwaves = pol->nwaves, nblocks = 0;
   bool known = false;
+  if (fresh == nullptr) {
+    *pol->oom = true;
+    return OZNI_SCHED_FAILED;
+  }
   for (uint32_t i = 0; i < p->ntasks; i++) {
     tasks[i] = pol->tmpl[i];
   }
@@ -1350,7 +1354,7 @@ static int settle(ozni_arena *ar, ozni_sched *p, const ozni_sched_policy *pol, b
     }
     known = true;
     uint32_t nb = 0;
-    for (uint32_t w = 0; !p->backward && w + 1 < nwaves && nb < 64; w++) {
+    for (uint32_t w = 0; !p->backward && w + 1 < nwaves; w++) {
       ozni_rat end;
       if (ozni_rat_cmp(pol->gaps[w + 1], ozni_rat_int(0)) > 0 && add(serves[w], pol->gaps[w + 1], &end)) {
         changed = changed || nb >= nblocks || ozni_rat_cmp(blocks[2 * nb], serves[w]) != 0 ||
@@ -1427,10 +1431,10 @@ static int pull_forward(ozni_arena *ar, ozni_sched *p, const ozni_sched_policy *
 }
 
 int ozni_schedule_best(ozni_arena *ar, ozni_sched *p, const ozni_sched_policy *pol) {
-  ozni_rat blocks[128];
+  ozni_rat *blocks = ozni_arena_alloc(ar, (2 * (size_t)pol->nwaves + 1) * sizeof *blocks);
   ozni_rat *rank = ozni_arena_alloc(ar, (p->ntasks + 1) * sizeof *rank);
   ozni_rat *prev_rank = ozni_arena_alloc(ar, (p->ntasks + 1) * sizeof *prev_rank);
-  if (rank == nullptr || prev_rank == nullptr) {
+  if (blocks == nullptr || rank == nullptr || prev_rank == nullptr) {
     *pol->oom = true;
     return OZNI_SCHED_FAILED;
   }

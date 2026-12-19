@@ -200,9 +200,10 @@ void ozni_sema_put_food_type(sema *s, ozni_buf *b, const food *f) {
     ozni_buf_put(b, v.p, v.len);
     ozni_sema_put_value_args(s, b, st->args);
   }
-  ozni_index shown[64];
+  ozni_index ncomps = f->comps != nullptr ? ozni_table_count(f->comps) : 0;
+  ozni_index *shown = ozni_sema_array(s, ncomps, sizeof *shown);
   uint32_t nshown = 0;
-  for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(f->comps); i++) {
+  for (ozni_index i = 0; shown != nullptr && i < ncomps; i++) {
     ozni_buf cb = {.a = s->c->allocator};
     ozni_sema_put_food_type(s, &cb, *(food *const *)ozni_table_get(f->comps, i));
     ozni_index text = cb.failed ? 0 : ozni_sema_intern(s, cb.p, cb.len);
@@ -218,9 +219,7 @@ void ozni_sema_put_food_type(sema *s, ozni_buf *b, const food *f) {
     if (seen) {
       continue;
     }
-    if (nshown < 64) {
-      shown[nshown++] = text;
-    }
+    shown[nshown++] = text;
     ozni_buf_puts(b, open ? ", contains " : "<contains ");
     open = true;
     ozni_str ct = S(s, text);
@@ -276,8 +275,8 @@ void ozni_sema_put_food_line(sema *s, ozni_buf *b, const food *f) {
   }
   ozni_index ntraits = f->derived != nullptr ? ozni_table_count(f->derived) : 0;
   ozni_index n = ntraits + (f->allergen_kinds != nullptr ? ozni_table_count(f->allergen_kinds) : 0);
-  ozni_index order[32];
-  for (ozni_index k = 0; k < n && k < 32; k++) {
+  ozni_index *order = ozni_sema_array(s, n, sizeof *order);
+  for (ozni_index k = 0; order != nullptr && k < n; k++) {
     order[k] = k < ntraits ? *(const ozni_index *)ozni_table_get(f->derived, k)
                            : allergen_text(s, *(const ozni_index *)ozni_table_get(f->allergen_kinds, k - ntraits));
     ozni_index j = k;
@@ -294,7 +293,7 @@ void ozni_sema_put_food_line(sema *s, ozni_buf *b, const food *f) {
       j--;
     }
   }
-  for (ozni_index k = 0; k < n && k < 32; k++) {
+  for (ozni_index k = 0; order != nullptr && k < n; k++) {
     ozni_buf_puts(b, k == 0 ? " with " : ", ");
     ozni_str tr = S(s, order[k]);
     ozni_buf_put(b, tr.p, tr.len);
@@ -345,10 +344,10 @@ static uint32_t collect_parts(sema *s, ozni_index file, ozni_index decl, ozni_in
     return n;
   }
   ozni_index ps = ozni_sema_child_section(s, file, decl, OZNI_F_ingredient_parts);
-  for (ozni_index p = ps != 0 ? nd(s, file, ps)->first : 0; p != 0 && n < cap; p = nd(s, file, p)->next) {
-    if (ozni_sema_is_part_node(nd(s, file, p)) && ozni_key_first(s->pr, file, nd(s, file, ps)->first, p)) {
-      files[n] = file;
-      nodes[n++] = p;
+  for (ozni_index p = ps != 0 ? nd(s, file, ps)->first : 0; p != 0; p = nd(s, file, p)->next) {
+    if (ozni_sema_is_part_node(nd(s, file, p)) && ozni_key_first(s->pr, file, nd(s, file, ps)->first, p) && n++ < cap) {
+      files[n - 1] = file;
+      nodes[n - 1] = p;
     }
   }
   for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
@@ -828,16 +827,30 @@ food *ozni_sema_food_new_in(sema *s, ozni_index file, ozni_index type) {
   return f;
 }
 
-static uint32_t push_cand(cand *cs, uint32_t n, cand c) {
-  for (uint32_t k = 0; k < n; k++) {
-    if (cs[k].type == c.type && cs[k].pfile == c.pfile && cs[k].pnode == c.pnode) {
-      return n;
+typedef struct cand_list {
+  cand *p;
+  uint32_t n, cap;
+} cand_list;
+
+static void push_cand(sema *s, cand_list *l, cand c) {
+  for (uint32_t k = 0; k < l->n; k++) {
+    if (l->p[k].type == c.type && l->p[k].pfile == c.pfile && l->p[k].pnode == c.pnode) {
+      return;
     }
   }
-  if (n < 64) {
-    cs[n++] = c;
+  if (l->n == l->cap) {
+    uint32_t cap = l->cap == 0 ? 8 : l->cap * 2;
+    cand *p = ozni_sema_array(s, cap, sizeof *p);
+    if (p == nullptr) {
+      return;
+    }
+    for (uint32_t k = 0; k < l->n; k++) {
+      p[k] = l->p[k];
+    }
+    l->p = p;
+    l->cap = cap;
   }
-  return n;
+  l->p[l->n++] = c;
 }
 
 static bool set_cands(sema *s, food *f, const cand *cs, uint32_t n) {
@@ -864,8 +877,7 @@ static food *food_alias(sema *s, ozni_index afile, ozni_index anode, ozni_index 
   if (ty == 0 || depth > OZNI_LV_aliasDepth) {
     return ozni_sema_food_new(s, name);
   }
-  cand cs[64];
-  uint32_t n = 0;
+  cand_list cs = {0};
   food *f = nullptr;
   bool is_union = nd(s, afile, ty)->kind == OZNI_N_UnionType;
   for (ozni_index m = is_union ? nd(s, afile, ty)->first : ty; m != 0; m = is_union ? nd(s, afile, m)->next : 0) {
@@ -881,16 +893,16 @@ static food *food_alias(sema *s, ozni_index afile, ozni_index anode, ozni_index 
     }
     if (mf->ncands > 0) {
       for (uint32_t k = 0; k < mf->ncands; k++) {
-        n = push_cand(cs, n, mf->cands[k]);
+        push_cand(s, &cs, mf->cands[k]);
       }
     } else {
-      n = push_cand(cs, n, self_cand(mf));
+      push_cand(s, &cs, self_cand(mf));
     }
   }
   if (f == nullptr) {
     return ozni_sema_food_new(s, name);
   }
-  if (!set_cands(s, f, cs, n)) {
+  if (!set_cands(s, f, cs.p, cs.n)) {
     return f;
   }
   f->type = name;
@@ -920,8 +932,8 @@ food *ozni_sema_food_typed(sema *s, ozni_index file, ozni_index tnode, bool repo
   if (targs == 0) {
     return f;
   }
-  cand cs[64];
-  uint32_t n = 0, nalts = 0, nbare = 0;
+  cand_list cs = {0};
+  uint32_t nalts = 0, nbare = 0;
   ozni_index single = 0;
   bool states = false;
   for (ozni_index alt = nd(s, file, targs)->first; alt != 0; alt = nd(s, file, alt)->next) {
@@ -941,11 +953,15 @@ food *ozni_sema_food_typed(sema *s, ozni_index file, ozni_index tnode, bool repo
       }
       ozni_index pf, pn, tf, tn;
       if (ozni_sema_part_lookup(s, f->file, f->node, an->text, &pf, &pn, 0)) {
-        n = push_cand(cs, n, (cand){f->type, f->file, f->node, an->text, pf, pn});
+        push_cand(s, &cs, (cand){f->type, f->file, f->node, an->text, pf, pn});
         continue;
       }
-      ozni_index pfs[64], pns[64];
-      uint32_t np = collect_parts(s, f->file, f->node, pfs, pns, 0, 64, 0);
+      uint32_t np = collect_parts(s, f->file, f->node, nullptr, nullptr, 0, 0, 0);
+      ozni_index *pfs = ozni_sema_array(s, np, sizeof *pfs), *pns = ozni_sema_array(s, np, sizeof *pns);
+      if (pfs == nullptr || pns == nullptr) {
+        return f;
+      }
+      collect_parts(s, f->file, f->node, pfs, pns, 0, np, 0);
       if (np == 0) {
         if (report) {
           ozni_str args[2] = {S(s, f->type), S(s, an->text)};
@@ -954,7 +970,7 @@ food *ozni_sema_food_typed(sema *s, ozni_index file, ozni_index tnode, bool repo
       } else if (ozni_sema_find_from(s, file, an->text, &tf, &tn) && nd(s, tf, tn)->kind == OZNI_N_Trait) {
         for (uint32_t k = 0; k < np; k++) {
           if (ozni_sema_part_is(s, f->file, f->node, pfs[k], pns[k], an->text, 0)) {
-            n = push_cand(cs, n, (cand){f->type, f->file, f->node, nd(s, pfs[k], pns[k])->text, pfs[k], pns[k]});
+            push_cand(s, &cs, (cand){f->type, f->file, f->node, nd(s, pfs[k], pns[k])->text, pfs[k], pns[k]});
           }
         }
       } else if (report) {
@@ -963,12 +979,12 @@ food *ozni_sema_food_typed(sema *s, ozni_index file, ozni_index tnode, bool repo
       }
     }
   }
-  if (nalts == 1 && nbare == 1 && n == 1 && cs[0].part == nd(s, file, single)->text) {
-    f->part = cs[0].part;
-    f->pfile = cs[0].pfile;
-    f->pnode = cs[0].pnode;
+  if (nalts == 1 && nbare == 1 && cs.n == 1 && cs.p[0].part == nd(s, file, single)->text) {
+    f->part = cs.p[0].part;
+    f->pfile = cs.p[0].pfile;
+    f->pnode = cs.p[0].pnode;
     f->discard = field_on(s, f->pfile, f->pnode, OZNI_F_part_discard);
-  } else if (n > 0 && set_cands(s, f, cs, n)) {
+  } else if (cs.n > 0 && set_cands(s, f, cs.p, cs.n)) {
     f->part = nalts == 1 && nbare == 1 ? nd(s, file, single)->text : 0;
   }
   if (states) {

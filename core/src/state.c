@@ -181,8 +181,19 @@ static bool finer_enum(sema *s, const axis_state *st, ozni_index val, ozni_index
 }
 
 static bool finer_reach(const sema *s, ozni_index efile, ozni_index enode, ozni_index from, ozni_index to) {
-  ozni_index todo[64], seen[64];
-  uint32_t nt = 0, ns = 0;
+  uint32_t targets = 0, nt = 0, ns = 0;
+  for (ozni_index c = nd(s, efile, enode)->first; c != 0; c = nd(s, efile, c)->next) {
+    for (ozni_index x = nd(s, efile, c)->kind == OZNI_N_Finer ? nd(s, efile, c)->first : 0; x != 0;
+         x = nd(s, efile, x)->next) {
+      targets++;
+    }
+  }
+  ozni_index *todo = ozni_arena_alloc(s->c->arena, (targets + 1) * sizeof *todo);
+  ozni_index *seen = ozni_arena_alloc(s->c->arena, (targets + 1) * sizeof *seen);
+  if (todo == nullptr || seen == nullptr) {
+    s->c->oom = true;
+    return false;
+  }
   todo[nt++] = from;
   while (nt > 0) {
     ozni_index cur = todo[--nt];
@@ -200,7 +211,7 @@ static bool finer_reach(const sema *s, ozni_index efile, ozni_index enode, ozni_
         for (uint32_t k = 0; k < ns; k++) {
           dup = dup || seen[k] == target;
         }
-        if (!dup && ns < 64 && nt < 64) {
+        if (!dup) {
           seen[ns++] = target;
           todo[nt++] = target;
         }
@@ -1028,13 +1039,13 @@ static uint32_t effect_axes(sema *s, ozni_index afile, ozni_index anode, ozni_in
   for (ozni_index ta = nd(s, afile, out)->first; ta != 0; ta = nd(s, afile, ta)->next) {
     for (ozni_index alt = nd(s, afile, ta)->kind == OZNI_N_TypeArgs ? nd(s, afile, ta)->first : 0; alt != 0;
          alt = nd(s, afile, alt)->next) {
-      for (ozni_index a = nd(s, afile, alt)->first; a != 0 && n < cap; a = nd(s, afile, a)->next) {
+      for (ozni_index a = nd(s, afile, alt)->first; a != 0; a = nd(s, afile, a)->next) {
         const ozni_node *an = nd(s, afile, a);
         ozni_str op = an->kind == OZNI_N_StateArg ? S(s, an->text2) : (ozni_str){"", 0};
         ozni_index xf, xn;
         if ((str_is(op, ":") || str_is(op, "has") || str_is(op, "lacks")) &&
-            ozni_sema_find_axis(s, afile, an->text, &xf, &xn)) {
-          axes[n++] = an->text;
+            ozni_sema_find_axis(s, afile, an->text, &xf, &xn) && n++ < cap) {
+          axes[n - 1] = an->text;
         }
       }
     }
@@ -1086,8 +1097,9 @@ static const food *reached_leaves(sema *s, const food *f, const ozni_index *axes
 
 bool ozni_sema_check_food_arg(sema *s, const food *whole, const food *pf, ozni_index afile, ozni_index anode,
                               ozni_index ptype, ozni_index pname, ozni_index sfile, const ozni_node *argn) {
-  ozni_index axes[16];
-  uint32_t naxes = effect_axes(s, afile, anode, pname, axes, 16);
+  uint32_t naxes = effect_axes(s, afile, anode, pname, nullptr, 0);
+  ozni_index *axes = ozni_sema_array(s, naxes, sizeof *axes);
+  naxes = axes != nullptr ? effect_axes(s, afile, anode, pname, axes, naxes) : 0;
   if (naxes > 0 && any_reached(whole, axes, naxes)) {
     if (whole != pf && !composite(pf) && !reached(pf, axes, naxes)) {
       return true;

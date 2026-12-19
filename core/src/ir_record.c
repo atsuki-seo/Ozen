@@ -3,9 +3,8 @@
 #include "sema_int.h"
 
 ozni_index ozni_sema_step_ref(sema *s) {
-  char buf[21];
-  buf[0] = '%';
-  return ozni_sema_intern(s, buf, ozni_u64_digits(buf + 1, s->eval.step_no) + 1);
+  char num[OZNI_U64_DIGITS];
+  return ozni_sema_intern_join(s, (ozni_str[]){{"%", 1}, {num, ozni_u64_digits(num, s->eval.step_no)}}, 2);
 }
 
 ozni_index ozni_sema_record_step(sema *s, ozni_index action, const value *args, uint32_t nargs, const ozni_index *names,
@@ -389,8 +388,8 @@ ozni_index ozni_sema_ir_simple(sema *s, const char *label, food *const *ins, uin
 ozni_index ozni_sema_ir_record_call(sema *s, const ozni_node *act, ozni_index afile, ozni_index anode,
                                     const value *params, const ozni_index *pnames, uint32_t np, const food *out,
                                     food *const *outs, uint32_t nouts, const until_note *note) {
-  act_ref vars[32];
-  uint32_t nv = ozni_sema_variant_list(s, afile, anode, vars, 32);
+  act_ref vars[OZNI_LV_actionVariants];
+  uint32_t nv = ozni_sema_variant_list(s, afile, anode, vars, OZNI_LV_actionVariants);
   ozni_ir_node node = {.kind = nv > 0 ? OZNI_IR_CHOOSE : OZNI_IR_OP,
                        .label = act->text,
                        .time_unknown = note->time_unstated,

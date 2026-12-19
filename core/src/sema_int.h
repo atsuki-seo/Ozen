@@ -503,8 +503,8 @@ typedef struct plate_info {
   uint32_t first_unit;
   uint32_t nunits;
   ozni_index file;
-  ozni_index items[16];
-  uint8_t served[16];
+  ozni_index *items;
+  uint8_t *served;
   uint32_t nitems;
 } plate_info;
 
@@ -523,13 +523,15 @@ typedef struct position {
 typedef struct cover_line {
   ozni_index file;
   ozni_index node;
+  const position *ps;
+  uint32_t nps;
 } cover_line;
 
 typedef struct coverage {
   const ozni_node *rec;
   ozni_index dsrc;
   uint64_t counts[4];
-  cover_line lines[512];
+  cover_line *lines;
   uint32_t nlines;
 } coverage;
 
@@ -586,6 +588,7 @@ typedef enum dish_read : uint8_t { READ_OTHER, READ_SERVINGS, READ_MASS, READ_VO
 ozni_index ozni_sema_intern(sema *s, const char *p, size_t n);
 ozni_index ozni_sema_intern_join(sema *s, const ozni_str *parts, uint32_t n);
 ozni_index ozni_sema_capitalized(sema *s, ozni_index name);
+void *ozni_sema_array(sema *s, size_t n, size_t size);
 void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, const ozni_str *args,
                     uint16_t nargs);
 void ozni_sema_possible_since(sema *s, ozni_index from);
@@ -923,12 +926,13 @@ int ozni_sema_not_recorded_kind(ozni_str name);
 void ozni_sema_default_source(sema *s, ozni_index file, const ozni_node *rec, ozni_index *name, ozni_index *loc);
 bool ozni_sema_declared_lines(sema *s, ozni_index file, const ozni_node *rec, uint64_t counts[4]);
 uint32_t ozni_sema_positions_of(sema *s, ozni_index file, ozni_index node, position *out, uint32_t cap);
+position *ozni_sema_positions(sema *s, ozni_index file, ozni_index node, uint32_t *n);
 extern const char *const ozni_sema_supplied_kinds[6];
 ozni_index ozni_sema_supplied_reason(sema *s, ozni_index file, const ozni_node *ann);
 ozni_index ozni_sema_supplied_mark(sema *s, ozni_index file, ozni_index node, supply_target target, int *kind);
 void ozni_sema_mark_problem(sema *s, ozni_index file, const ozni_node *at, const char *annotation, const char *problem);
-uint32_t ozni_sema_cover_lines(const sema *s, ozni_index file, ozni_index recnode, cover_line *out, uint32_t cap);
-uint32_t ozni_sema_line_refs(sema *s, const cover_line *lines, uint32_t nlines, ozni_index dsrc, int part,
+cover_line *ozni_sema_cover_lines(sema *s, ozni_index file, ozni_index recnode, uint32_t *n);
+uint32_t ozni_sema_line_refs(const cover_line *lines, uint32_t nlines, ozni_index dsrc, int part,
                              uint64_t line);
 uint32_t ozni_sema_not_recorded_at(sema *s, ozni_index file, const ozni_node *rec, int part, uint64_t line,
                                    ozni_index *anns, uint32_t cap);

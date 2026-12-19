@@ -18,8 +18,8 @@ static void put_location(sema *s, ozni_buf *b, ozni_index file, ozni_index loc) 
 }
 
 static void put_positions(sema *s, ozni_buf *b, ozni_index file, ozni_index node, ozni_index dsrc, bool header) {
-  position ps[64];
-  uint32_t n = ozni_sema_positions_of(s, file, node, ps, 64);
+  uint32_t n;
+  const position *ps = ozni_sema_positions(s, file, node, &n);
   for (uint32_t i = 0; i < n; i++) {
     ozni_buf_puts(b, i == 0 ? " at " : ",");
     if (ps[i].src != 0 && ps[i].src != dsrc) {
@@ -103,9 +103,10 @@ static void coverage_text(sema *s, ozni_index file, ozni_index recnode, ozni_buf
   }
   for (int part = 0; part < 4; part++) {
     for (uint64_t line = 1; line <= cv.counts[part] && line <= 10000; line++) {
-      uint32_t refs = ozni_sema_line_refs(s, cv.lines, cv.nlines, cv.dsrc, part, line);
-      ozni_index anns[16];
-      uint32_t nann = ozni_sema_not_recorded_at(s, file, cv.rec, part, line, anns, 16);
+      uint32_t refs = ozni_sema_line_refs(cv.lines, cv.nlines, cv.dsrc, part, line);
+      uint32_t nann = ozni_sema_not_recorded_at(s, file, cv.rec, part, line, nullptr, 0);
+      ozni_index *anns = nann != 0 ? ozni_sema_array(s, nann, sizeof *anns) : nullptr;
+      nann = anns != nullptr ? ozni_sema_not_recorded_at(s, file, cv.rec, part, line, anns, nann) : 0;
       const char *status = refs > 0 ? "referred" : nann > 0 ? "notRecorded" : "uncovered";
       ozni_buf_puts(out, "  coverage ");
       ozni_buf_puts(out, ozni_sema_part_names[part]);
@@ -279,8 +280,8 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
       ozni_buf_puts(b, "\"");
     }
     ozni_buf_puts(b, ",\"positions\":[");
-    position ps[64];
-    uint32_t np = r->slot != RS_DURATION && r->src != 0 ? ozni_sema_positions_of(s, r->file, r->src, ps, 64) : 0;
+    uint32_t np = 0;
+    const position *ps = r->slot != RS_DURATION && r->src != 0 ? ozni_sema_positions(s, r->file, r->src, &np) : nullptr;
     for (uint32_t i = 0; i < np; i++) {
       ozni_buf_puts(b, i == 0 ? "{\"source\":" : ",{\"source\":");
       ozni_out_json_name(s, b, ps[i].src != 0 ? ps[i].src : dsrc);
@@ -319,14 +320,15 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
     ozni_buf_puts(b, "}");
   }
   ozni_buf_puts(b, "],\"coverage\":[");
-  cover_line clines[512];
-  uint32_t nlines = lines ? ozni_sema_cover_lines(s, file, s->eval.entry_node, clines, 512) : 0;
+  uint32_t nlines = 0;
+  const cover_line *clines = lines ? ozni_sema_cover_lines(s, file, s->eval.entry_node, &nlines) : nullptr;
   bool first = true;
   for (int part = 0; lines && part < 4; part++) {
     for (uint64_t line = 1; line <= counts[part] && line <= 10000; line++) {
-      uint32_t refs = ozni_sema_line_refs(s, clines, nlines, dsrc, part, line);
-      ozni_index anns[16];
-      uint32_t nann = ozni_sema_not_recorded_at(s, file, n, part, line, anns, 16);
+      uint32_t refs = ozni_sema_line_refs(clines, nlines, dsrc, part, line);
+      uint32_t nann = ozni_sema_not_recorded_at(s, file, n, part, line, nullptr, 0);
+      ozni_index *anns = nann != 0 ? ozni_sema_array(s, nann, sizeof *anns) : nullptr;
+      nann = anns != nullptr ? ozni_sema_not_recorded_at(s, file, n, part, line, anns, nann) : 0;
       ozni_buf_puts(b, first ? "{\"part\":\"" : ",{\"part\":\"");
       first = false;
       ozni_buf_puts(b, ozni_sema_part_names[part]);
