@@ -168,7 +168,7 @@ def std_sources(r):
 
 def est_oracle(r):
     counted(r, "oracle", ["python3", "-B", "scripts/es-oracle.py", "--ozen", OZ, "estimates"],
-            r"^oracle: ([1-9][0-9]*) cases, 0 differ$", r": want \[", ge=60)
+            r"^oracle: ([1-9][0-9]*) cases, 0 differ$", r": want \[", ge=900)
 
 
 def exported(cmd, skip=None):
@@ -284,6 +284,12 @@ def api_estimates_layer(r):
             out, _ = run(["%s/%s/ozen" % (w, v), "check", probe])
             r.want("no EST015 without evaporationRate, variant " + v,
                    last_line(out).startswith("result ") and " EST015 " not in out, last_line(out))
+        probe = "tests/golden/estimates/written-short.ozen"
+        full, _ = run([w + "/new/ozen", "check", probe])
+        r.want("no EST016 where the package gives a time, " + probe,
+               last_line(full).startswith("result ") and " EST016 " not in full, last_line(full))
+        empty, _ = run([w + "/empty/ozen", "check", probe])
+        r.ge1("EST016 of the variant empty on " + probe, sum(1 for l in empty.split("\n") if " EST016 " in l))
         n = sum(1 for _, _, fs in os.walk("tests/golden") for f in fs if f.endswith(".out"))
         r.ge1("golden outputs", n)
         layer = r"^layer: ([1-9][0-9]*) inputs, 0 differ$"
