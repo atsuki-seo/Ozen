@@ -1,0 +1,13 @@
+trait A : B
+trait B : A
+trait Solo : Solo
+trait Red : Green
+trait Green : Blue
+trait Blue : Red
+ingredient Plum : A
+recipe snack(servings: Count = 1) {
+  ingredients {
+    plum: Plum 1 pcs
+  }
+  let sliced = plum |> slice
+}

@@ -1,0 +1,9 @@
+import pantry.{Sweet}
+trait Fruity : Sweet
+ingredient Plum : Fruity
+recipe snack(servings: Count = 1) {
+  ingredients {
+    plum: Plum 1 pcs
+  }
+  let sliced = plum |> slice
+}

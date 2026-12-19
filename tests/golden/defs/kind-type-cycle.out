@@ -1,0 +1,6 @@
+error TYP044 kindCycle kind-type-cycle.ozen:2:1-2:13 args=["KA", "KB", "KA"]: kind cycle
+error TYP044 kindCycle kind-type-cycle.ozen:4:1-6:2 args=["TA", "TB", "TA"]: kind cycle
+error SAF008 safetyUnknown kind-type-cycle.ozen:8:9-8:13 args=["diners", "TYP015"]: safety unknown
+error TYP015 type kind-type-cycle.ozen:8:16-8:18 args=["Options", "TA"]: type
+result error errors=4 warnings=0 infos=0
+exit 1

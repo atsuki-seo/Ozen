@@ -1,0 +1,8 @@
+error TYP044 kindCycle trait-cycle.ozen:1:1-1:12 args=["A", "B", "A"]: kind cycle
+error TYP044 kindCycle trait-cycle.ozen:3:1-3:18 args=["Solo", "Solo"]: kind cycle
+error TYP044 kindCycle trait-cycle.ozen:4:1-4:18 args=["Red", "Green", "Blue", "Red"]: kind cycle
+info SCH009 criticalPath trait-cycle.ozen:8:8-8:13 args=["0 s"]: critical path
+error LIN006 unended trait-cycle.ozen:10:5-10:9 args=["plum", "Plum"]: unended
+error SAF008 safetyUnknown trait-cycle.ozen:10:5-10:21 args=["Plum", "TYP044"]: safety unknown
+result error errors=5 warnings=0 infos=1
+exit 1

@@ -1,0 +1,6 @@
+info SCH009 criticalPath main.ozen:4:8-4:13 args=["0 s"]: critical path
+error LIN006 unended main.ozen:6:5-6:9 args=["plum", "Plum"]: unended
+error SAF008 safetyUnknown main.ozen:6:5-6:21 args=["Plum", "TYP044"]: safety unknown
+error TYP044 kindCycle pantry.ozen:1:1-1:19 args=["Sweet", "Ripe", "Sweet"]: kind cycle
+result error errors=3 warnings=0 infos=1
+exit 1

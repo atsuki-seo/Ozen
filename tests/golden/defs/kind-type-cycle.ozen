@@ -1,0 +1,14 @@
+// args: check --options home
+kind KA : KB
+kind KB : KA
+type TA : TB {
+  size: Count = 1
+}
+type TB : TA {}
+options home : TA {}
+recipe snack(servings: Count = 1) {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let peeled = carrot |> peel
+}
