@@ -1,0 +1,97 @@
+// args: check
+recipe porkFryAtLowerEnd {
+  ingredients { meat: Pork 100 g }
+  let cooked = meat |> cut(slice, 3 mm) |> fry(60 s)
+}
+recipe porkFrySecondBelow {
+  ingredients { meat: Pork 100 g }
+  let cooked = meat |> cut(slice, 3 mm) |> fry(59 s)
+}
+recipe porkSimmerAtLowerEnd {
+  ingredients { meat: Pork 100 g, water: 1 L }
+  let cooked = simmer([meat |> cut(biteSize, 30 mm), water], 600 s)
+}
+recipe porkSimmerSecondBelow {
+  ingredients { meat: Pork 100 g, water: 1 L }
+  let cooked = simmer([meat |> cut(biteSize, 30 mm), water], 599 s)
+}
+recipe porkBoilAtLowerEnd {
+  ingredients { meat: Pork 100 g, water: 1 L }
+  let cooked = meat |> boil(water |> boilWater, 180 s)
+}
+recipe porkBoilSecondBelow {
+  ingredients { meat: Pork 100 g, water: 1 L }
+  let cooked = meat |> boil(water |> boilWater, 179 s)
+}
+recipe porkDeepFryAtLowerEnd {
+  ingredients { meat: Pork 100 g, oil: 500 ml }
+  let cooked = deepFry(meat, oil, 180 s)
+}
+recipe porkDeepFrySecondBelow {
+  ingredients { meat: Pork 100 g, oil: 500 ml }
+  let cooked = deepFry(meat, oil, 179 s)
+}
+recipe chickenFryAtLowerEnd {
+  ingredients { meat: Chicken 100 g }
+  let cooked = meat |> cut(biteSize, 30 mm) |> fry(180 s)
+}
+recipe chickenFrySecondBelow {
+  ingredients { meat: Chicken 100 g }
+  let cooked = meat |> cut(biteSize, 30 mm) |> fry(179 s)
+}
+recipe chickenSimmerAtLowerEnd {
+  ingredients { meat: Chicken 100 g, water: 1 L }
+  let cooked = simmer([meat |> cut(biteSize, 30 mm), water], 600 s)
+}
+recipe chickenSimmerSecondBelow {
+  ingredients { meat: Chicken 100 g, water: 1 L }
+  let cooked = simmer([meat |> cut(biteSize, 30 mm), water], 599 s)
+}
+recipe chickenDeepFryAtLowerEnd {
+  ingredients { meat: Chicken 100 g, oil: 500 ml }
+  let cooked = deepFry(meat |> cut(biteSize, 30 mm), oil, 180 s)
+}
+recipe chickenDeepFrySecondBelow {
+  ingredients { meat: Chicken 100 g, oil: 500 ml }
+  let cooked = deepFry(meat |> cut(biteSize, 30 mm), oil, 179 s)
+}
+recipe chickenParboilAtLowerEnd {
+  ingredients { meat: Chicken 100 g, water: 1 L }
+  let cooked = meat |> cut(biteSize, 30 mm) |> parboil(water |> boilWater, 60 s)
+}
+recipe chickenParboilSecondBelow {
+  ingredients { meat: Chicken 100 g, water: 1 L }
+  let cooked = meat |> cut(biteSize, 30 mm) |> parboil(water |> boilWater, 59 s)
+}
+recipe beefFryAtLowerEnd {
+  ingredients { meat: Beef 100 g }
+  let cooked = meat |> cut(slice, 3 mm) |> fry(180 s)
+}
+recipe beefFrySecondBelow {
+  ingredients { meat: Beef 100 g }
+  let cooked = meat |> cut(slice, 3 mm) |> fry(179 s)
+}
+recipe beefSimmerAtLowerEnd {
+  ingredients { meat: Beef 100 g, water: 1 L }
+  let cooked = simmer([meat |> cut(biteSize, 30 mm), water], 600 s)
+}
+recipe beefSimmerSecondBelow {
+  ingredients { meat: Beef 100 g, water: 1 L }
+  let cooked = simmer([meat |> cut(biteSize, 30 mm), water], 599 s)
+}
+recipe buriFryAtLowerEnd {
+  ingredients { meat: Buri 100 g }
+  let cooked = meat |> fry(600 s)
+}
+recipe buriFrySecondBelow {
+  ingredients { meat: Buri 100 g }
+  let cooked = meat |> fry(599 s)
+}
+recipe buriSimmerAtLowerEnd {
+  ingredients { meat: Buri 100 g, water: 1 L }
+  let cooked = simmer([meat, water], 600 s)
+}
+recipe buriSimmerSecondBelow {
+  ingredients { meat: Buri 100 g, water: 1 L }
+  let cooked = simmer([meat, water], 599 s)
+}

@@ -1,0 +1,14 @@
+info SCH009 criticalPath meat-until.ozen:3:8-3:19 args=["1680 s"]: critical path
+info ASM010 estimatedDuration meat-until.ozen:5:14-5:87 args=["simmer", "1080..1500 s", "heating"]: estimated duration
+info SCH009 criticalPath meat-until.ozen:7:8-7:17 args=["360 s"]: critical path
+info ASM010 estimatedDuration meat-until.ozen:9:15-9:71 args=["fry", "60..180 s", "heating"]: estimated duration
+info SCH009 criticalPath meat-until.ozen:11:8-11:17 args=["600 s"]: critical path
+info ASM010 estimatedDuration meat-until.ozen:13:15-13:51 args=["fry", "600 s", "heating"]: estimated duration
+estimates version={{ESTIMATES_VERSION}} sources=osuSweetSourChicken,provisional,purduePorkNoodleBowl,tamaFuchuBuriTeriyaki
+result ok errors=0 warnings=0 infos=6
+exit 0
+warning SCH012 durationUnknown meat-until.ozen:5:14-5:87 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown meat-until.ozen:9:15-9:71 args=["fry"]: duration unknown
+warning SCH012 durationUnknown meat-until.ozen:13:15-13:51 args=["fry"]: duration unknown
+result ok errors=0 warnings=3 infos=0
+exit 0

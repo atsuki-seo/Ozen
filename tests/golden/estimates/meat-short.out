@@ -1,0 +1,20 @@
+info SCH009 criticalPath meat-short.ozen:3:8-3:19 args=["181 s"]: critical path
+warning EST013 shortHeating meat-short.ozen:5:14-5:67 args=["simmer", "Chicken", "1 s", "600 s"]: short heating
+info SCH009 criticalPath meat-short.ozen:7:8-7:17 args=["181 s"]: critical path
+warning EST013 shortHeating meat-short.ozen:9:15-9:57 args=["fry", "Pork", "1 s", "60..180 s"]: short heating
+info SCH009 criticalPath meat-short.ozen:11:8-11:17 args=["181 s"]: critical path
+warning EST013 shortHeating meat-short.ozen:13:15-13:51 args=["fry", "Beef", "1 s", "180..300 s"]: short heating
+info SCH009 criticalPath meat-short.ozen:15:8-15:17 args=["1 s"]: critical path
+warning EST013 shortHeating meat-short.ozen:17:15-17:31 args=["fry", "Buri", "1 s", "600 s"]: short heating
+info SCH009 criticalPath meat-short.ozen:19:8-19:20 args=["1 s"]: critical path
+warning EST013 shortHeating meat-short.ozen:21:18-21:44 args=["simmer", "Buri", "1 s", "600..900 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=msuBeefStirFry,osuSweetSourChicken,provisional,purduePorkNoodleBowl,tamaFuchuBuriTeriyaki
+result ok errors=0 warnings=5 infos=5
+exit 0
+info SCH009 criticalPath meat-short.ozen:3:8-3:19 args=["181 s"]: critical path
+info SCH009 criticalPath meat-short.ozen:7:8-7:17 args=["181 s"]: critical path
+info SCH009 criticalPath meat-short.ozen:11:8-11:17 args=["181 s"]: critical path
+info SCH009 criticalPath meat-short.ozen:15:8-15:17 args=["1 s"]: critical path
+info SCH009 criticalPath meat-short.ozen:19:8-19:20 args=["1 s"]: critical path
+result ok errors=0 warnings=0 infos=5
+exit 0

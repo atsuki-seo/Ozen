@@ -1,0 +1,17 @@
+// args: check
+recipe loin {
+  ingredients { pork: Pork<loin> 200 g }
+  let fried = pork |> cut(slice, 3 mm) |> fry(1 s)
+}
+recipe komagire {
+  ingredients { pork: Komagire 200 g }
+  let fried = pork |> fry(1 s)
+}
+recipe karubi {
+  ingredients { beef: Karubi 200 g }
+  let fried = beef |> fry(1 s)
+}
+recipe thigh {
+  ingredients { chicken: Chicken<thigh> 200 g }
+  let fried = chicken |> cut(biteSize, 30 mm) |> fry(1 s)
+}

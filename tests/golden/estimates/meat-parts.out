@@ -1,0 +1,11 @@
+info SCH009 criticalPath meat-parts.ozen:2:8-2:12 args=["181 s"]: critical path
+warning EST013 shortHeating meat-parts.ozen:4:15-4:51 args=["fry", "Pork", "1 s", "60..180 s"]: short heating
+info SCH009 criticalPath meat-parts.ozen:6:8-6:16 args=["1 s"]: critical path
+warning EST013 shortHeating meat-parts.ozen:8:15-8:31 args=["fry", "Komagire", "1 s", "60..180 s"]: short heating
+info SCH009 criticalPath meat-parts.ozen:10:8-10:14 args=["1 s"]: critical path
+warning EST013 shortHeating meat-parts.ozen:12:15-12:31 args=["fry", "Karubi", "1 s", "180..300 s"]: short heating
+info SCH009 criticalPath meat-parts.ozen:14:8-14:13 args=["181 s"]: critical path
+warning EST013 shortHeating meat-parts.ozen:16:15-16:58 args=["fry", "Chicken", "1 s", "180..300 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=msuBeefStirFry,osuStirFryNoodles,purduePorkNoodleBowl
+result ok errors=0 warnings=4 infos=4
+exit 0

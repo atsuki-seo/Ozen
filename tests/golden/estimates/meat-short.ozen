@@ -1,0 +1,22 @@
+// args: check
+// args: check --estimates off
+recipe chickenSoup {
+  ingredients { chicken: 300 g, water: 1 L }
+  let soup = simmer([chicken |> cut(biteSize, 30 mm), water], 1 s)
+}
+recipe porkFried {
+  ingredients { pork: 200 g }
+  let fried = pork |> cut(slice, 3 mm) |> fry(time: 1 s)
+}
+recipe beefFried {
+  ingredients { beef: 200 g }
+  let fried = beef |> cut(slice, 3 mm) |> fry(1 s)
+}
+recipe buriFried {
+  ingredients { buri: 200 g }
+  let fried = buri |> fry(1 s)
+}
+recipe buriSimmered {
+  ingredients { buri: 200 g, water: 500 ml }
+  let simmered = simmer([buri, water], 1 s)
+}

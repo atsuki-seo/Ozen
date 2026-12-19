@@ -1,0 +1,41 @@
+info SCH009 criticalPath meat-bounds.ozen:2:8-2:25 args=["240 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:6:8-6:26 args=["239 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:8:16-8:53 args=["fry", "Pork", "59 s", "60..180 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:10:8-10:28 args=["780 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:14:8-14:29 args=["779 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:16:16-16:68 args=["simmer", "Pork", "599 s", "600..900 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:18:8-18:26 args=["780 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:22:8-22:27 args=["779 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:24:16-24:55 args=["boil", "Pork", "179 s", "180..300 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:26:8-26:29 args=["180 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:30:8-30:30 args=["179 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:32:16-32:41 args=["deepFry", "Pork", "179 s", "180 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:34:8-34:28 args=["360 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:38:8-38:29 args=["359 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:40:16-40:58 args=["fry", "Chicken", "179 s", "180..300 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:42:8-42:31 args=["780 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:46:8-46:32 args=["779 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:48:16-48:68 args=["simmer", "Chicken", "599 s", "600 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:50:8-50:32 args=["360 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:54:8-54:33 args=["359 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:56:16-56:65 args=["deepFry", "Chicken", "179 s", "180 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:58:8-58:32 args=["660 s"]: critical path
+error SAF001 undercooked meat-bounds.ozen:60:16-60:81 args=["Chicken", "par"]: undercooked
+info SCH009 criticalPath meat-bounds.ozen:62:8-62:33 args=["659 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:64:16-64:81 args=["parboil", "Chicken", "59 s", "60..120 s"]: short heating
+error SAF001 undercooked meat-bounds.ozen:64:16-64:81 args=["Chicken", "par"]: undercooked
+info SCH009 criticalPath meat-bounds.ozen:66:8-66:25 args=["360 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:70:8-70:26 args=["359 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:72:16-72:54 args=["fry", "Beef", "179 s", "180..300 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:74:8-74:28 args=["780 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:78:8-78:29 args=["779 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:80:16-80:68 args=["simmer", "Beef", "599 s", "600..900 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:82:8-82:25 args=["600 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:86:8-86:26 args=["599 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:88:16-88:34 args=["fry", "Buri", "599 s", "600 s"]: short heating
+info SCH009 criticalPath meat-bounds.ozen:90:8-90:28 args=["600 s"]: critical path
+info SCH009 criticalPath meat-bounds.ozen:94:8-94:29 args=["599 s"]: critical path
+warning EST013 shortHeating meat-bounds.ozen:96:16-96:44 args=["simmer", "Buri", "599 s", "600..900 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=msuBeefStirFry,osuStirFryNoodles,osuSweetSourChicken,provisional,purduePorkNoodleBowl,sakaiKaraage,sakaiTonkatsu,tamaFuchuBuriTeriyaki
+result error errors=2 warnings=12 infos=24
+exit 1
