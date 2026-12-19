@@ -1341,7 +1341,7 @@ static int settle(ozni_arena *ar, ozni_sched *p, const ozni_sched_policy *pol, b
     p->blocks = blocks;
     p->nblocks = nblocks;
     p->serves_known = known && nwaves > 0;
-    p->first_serve = serves[0];
+    p->first_serve = nwaves > 0 ? serves[0] : ozni_rat_int(0);
     p->last_serve = nwaves > 0 ? serves[nwaves - 1] : ozni_rat_int(0);
     if (!schedule_once(ar, p)) {
       return OZNI_SCHED_OUT_OF_FUEL;
