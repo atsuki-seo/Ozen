@@ -194,6 +194,13 @@ def data_faults(sections, rates, size, evaporation=None):
         if heat in rates and evaporation[heat][1] >= boiled_off(rates[heat][0]):
             faults.append(f"evaporationRate: the upper end of {heat} is not below the "
                           f"{float(boiled_off(rates[heat][0]) * 60):.1f} ml/min that riseTime's power evaporates")
+    for name, action, fields, _ in sections:
+        for stage, (lo, _) in fields.items():
+            if stage not in MODEL and lo <= 0:
+                faults.append(f"{name}: the lower end of {action}.{stage} is not above 0")
+        for end, i in (("lower", 0), ("upper", 1)) if "par" in fields and "done" in fields else ():
+            if fields["par"][i] >= fields["done"][i]:
+                faults.append(f"{name}: the {end} end of {action}.par is not below that of {action}.done")
     for name in sorted({name for name, _, _, thickness in sections if thickness}):
         thickness = next(t for n, _, _, t in sections if n == name and t)
         if name in size and thickness[1] > size[name][1]:
