@@ -1,0 +1,4 @@
+recipe tofuStock {
+  ingredients { tofu: 1 pcs, water: 500 ml }
+  let stock = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
+}

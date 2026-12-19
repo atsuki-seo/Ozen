@@ -1,0 +1,6 @@
+info SCH009 criticalPath not-judged-timed-until.ozen:2:8-2:18 args=["360 s"]: critical path
+warning EST013 shortHeating not-judged-timed-until.ozen:4:14-4:122 args=["simmer", "Onion", "60 s", "480..900 s"]: short heating
+info EST016 heatingNotJudged not-judged-timed-until.ozen:4:14-4:122 args=["simmer", "Tofu", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=1 infos=2
+exit 0

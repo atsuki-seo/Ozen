@@ -1,0 +1,6 @@
+info SCH009 criticalPath not-judged-menu.ozen:2:8-2:12 args=["180 s"]: critical path
+info SCH009 criticalPath not-judged-menu.ozen:6:6-6:12 args=["540 s"]: critical path
+info EST016 heatingNotJudged not-judged-menu.ozen:8:14-8:34 args=["simmer", "Tofu", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
+exit 0

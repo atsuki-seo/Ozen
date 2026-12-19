@@ -1,0 +1,8 @@
+info SCH009 criticalPath not-judged-stage.ozen:11:8-11:17 args=["720 s"]: critical path
+info EST016 heatingNotJudged not-judged-stage.ozen:14:14-14:68 args=["parboil", "Chicken", "par"]: heating not judged
+error SAF001 undercooked not-judged-stage.ozen:14:14-14:68 args=["Chicken", "par"]: undercooked
+info SCH009 criticalPath not-judged-stage.ozen:16:8-16:21 args=["720 s"]: critical path
+warning EST013 shortHeating not-judged-stage.ozen:19:14-19:93 args=["parboil", "Chicken", "120 s", "600..720 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result error errors=1 warnings=1 infos=3
+exit 1

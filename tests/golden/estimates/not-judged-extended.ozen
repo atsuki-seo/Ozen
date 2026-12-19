@@ -1,0 +1,23 @@
+// args: check
+extend ingredient Tofu {
+  estimates {
+    heating {
+      simmer {
+        done: 3..4 min @source(provisional)
+      }
+    }
+  }
+}
+extend ingredient Onion {
+  estimates {
+    heating {
+      simmer {
+        done: 4..6 min @source(provisional)
+      }
+    }
+  }
+}
+recipe tofuSoup {
+  ingredients { tofu: 1 pcs, onion: 1 pcs, dashi: 500 ml }
+  let soup = [tofu |> cut(dice, 15 mm), onion |> peel |> cut(slice, 3 mm), dashi] |> simmer(5 min)
+}

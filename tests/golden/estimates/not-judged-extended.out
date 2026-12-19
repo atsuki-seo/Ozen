@@ -1,0 +1,6 @@
+info EST007 estimatesOverride not-judged-extended.ozen:11:1-19:2 args=["Onion", "estimates.ingredients"]: estimates override
+info SCH009 criticalPath not-judged-extended.ozen:20:8-20:16 args=["600 s"]: critical path
+info EST016 heatingNotJudged not-judged-extended.ozen:22:14-22:99 args=["simmer", "Dashi", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=3
+exit 0

@@ -1,0 +1,20 @@
+// args: check
+extend ingredient Chicken {
+  estimates {
+    heating {
+      parboil {
+        done: 10..12 min @source(provisional)
+      }
+    }
+  }
+}
+recipe parboiled {
+  ingredients { chicken: 300 g, water: 1 L }
+  let hot = water |> boilWater
+  let meat = chicken |> cut(biteSize, 30 mm) |> parboil(hot, 2 min)
+}
+recipe boiledThrough {
+  ingredients { chicken: 300 g, water: 1 L }
+  let hot = water |> boilWater
+  let meat = chicken |> cut(biteSize, 30 mm) |> parboil(hot, 2 min, until: doneness >= done)
+}

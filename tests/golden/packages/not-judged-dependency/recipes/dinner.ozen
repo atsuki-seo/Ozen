@@ -1,0 +1,6 @@
+import soups.stock.{tofuStock}
+recipe dinner {
+  ingredients { dashi: 500 ml }
+  let base = make tofuStock
+  let soup = [base, dashi] |> simmer(5 min)
+}

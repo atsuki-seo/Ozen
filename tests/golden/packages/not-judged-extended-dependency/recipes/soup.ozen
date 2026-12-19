@@ -1,0 +1,5 @@
+
+recipe soup {
+  ingredients { tofu: 1 pcs, dashi: 500 ml }
+  let soup = [tofu |> cut(dice, 15 mm), dashi] |> simmer(5 min)
+}

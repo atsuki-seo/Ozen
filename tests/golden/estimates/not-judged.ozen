@@ -1,0 +1,27 @@
+// args: check
+action quickBoil(x: Food, time: Time in 0 s<.. = 1 min) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+recipe tofuSoup {
+  ingredients { tofu: 1 pcs, dashi: 500 ml }
+  let soup = [tofu |> cut(dice, 15 mm), dashi] |> simmer(5 min)
+}
+recipe twoDashi {
+  ingredients { dashi: 300 ml, more: Dashi 200 ml }
+  let cold = more |> chill(10 min)
+  let soup = [dashi, cold] |> simmer(5 min)
+}
+recipe onionBeside {
+  ingredients { onion: 1 pcs, tofu: 1 pcs }
+  let pot = [onion |> peel |> cut(slice, 3 mm), tofu |> cut(dice, 15 mm)] |> simmer(20 min)
+}
+recipe defaultTime {
+  ingredients { tofu: 1 pcs }
+  let soft = tofu |> quickBoil
+}
+recipe alreadyDone {
+  ingredients { tofu: 1 pcs, dashi: 500 ml }
+  let hot = dashi |> simmer(5 min)
+  let soup = [tofu |> cut(dice, 15 mm), hot] |> simmer(5 min)
+}

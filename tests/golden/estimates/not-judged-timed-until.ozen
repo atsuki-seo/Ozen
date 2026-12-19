@@ -1,0 +1,5 @@
+// args: check
+recipe timedUntil {
+  ingredients { tofu: 1 pcs, onion: 1 pcs }
+  let soup = [tofu |> cut(dice, 15 mm), onion |> peel |> cut(roughChop, 10 mm)] |> simmer(1 min, until: doneness >= done)
+}

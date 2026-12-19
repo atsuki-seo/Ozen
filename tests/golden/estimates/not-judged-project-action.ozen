@@ -1,0 +1,22 @@
+// args: check
+action sear(x: Food, time: Time in 0 s<..) -> x<doneness: done> {
+  uses hands, HeatSource<stovetop>, FryingPan
+  takes time
+}
+extend ingredient Pork {
+  estimates {
+    heating {
+      fry {
+        done: 5..6 min @source(provisional)
+      }
+    }
+  }
+}
+recipe seared {
+  ingredients { pork: 200 g }
+  let meat = pork |> cut(slice, 3 mm) |> sear(time: 1 min)
+}
+recipe fried {
+  ingredients { pork: 200 g }
+  let meat = pork |> cut(slice, 3 mm) |> fry(time: 1 min)
+}

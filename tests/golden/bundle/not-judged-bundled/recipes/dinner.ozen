@@ -1,0 +1,19 @@
+extend ingredient Pork {
+  estimates {
+    heating {
+      fry {
+        done: 5..6 min @source(provisional)
+      }
+    }
+  }
+}
+
+recipe dinner {
+  ingredients {
+    pork: 200 g
+    dashi: 500 ml
+  }
+  let meat = pork |> cut(slice, 3 mm) |> fry(time: 1 s)
+  let soup = dashi |> simmer(5 min)
+  let both = combine([meat, soup])
+}

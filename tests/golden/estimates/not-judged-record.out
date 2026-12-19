@@ -1,0 +1,11 @@
+error REC003 servingsMissing not-judged-record.ozen:2:8-2:16 args=["tofuSoup"]: servings missing
+error REC005 sourceMissing not-judged-record.ozen:2:8-2:16 args=["tofuSoup"]: source missing
+info SCH009 criticalPath not-judged-record.ozen:2:8-2:16 args=["480 s"]: critical path
+error REC004 positionMissing not-judged-record.ozen:3:17-3:28 args=["tofu"]: position missing
+error REC004 positionMissing not-judged-record.ozen:3:30-3:43 args=["water"]: position missing
+error REC004 positionMissing not-judged-record.ozen:4:3-4:64 args=["cut"]: position missing
+info EST016 heatingNotJudged not-judged-record.ozen:4:14-4:64 args=["simmer", "Tofu", "done"]: heating not judged
+error REC002 defaultArgument not-judged-record.ozen:4:14-4:64 args=["simmer", "heat", "low"]: default argument
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=6 warnings=0 infos=2
+exit 1

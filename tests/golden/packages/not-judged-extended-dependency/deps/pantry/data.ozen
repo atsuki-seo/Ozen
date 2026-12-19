@@ -1,0 +1,9 @@
+extend ingredient Tofu {
+  estimates {
+    heating {
+      simmer {
+        done: 3..4 min @source(provisional)
+      }
+    }
+  }
+}
