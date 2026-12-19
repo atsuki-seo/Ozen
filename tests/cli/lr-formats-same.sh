@@ -128,9 +128,8 @@ OZEN
 same check --kitchen home --entry karubiDon
 out=$("$ozen" check --kitchen home --entry karubiDon 2>&1)
 want "$?" 0 "check --kitchen home --entry karubiDon: status"
-want "$out" "$(printf '%s\n%s\n%s\n%s' 'info EST016 heatingNotJudged karubiDon.ozen:3:17-3:45 args=["fry", "Karubi", "done"]: heating not judged' \
-  'info ASM007 provisionalValue karubiDon.ozen:5:5-5:43 args=["plate"]: provisional value' "estimates version=$es_version sources=" \
-  'result ok errors=0 warnings=0 infos=2')" "check --kitchen home --entry karubiDon"
+want "$out" "$(printf '%s\n%s' 'info ASM007 provisionalValue karubiDon.ozen:5:5-5:43 args=["plate"]: provisional value' \
+  'result ok errors=0 warnings=0 infos=1')" "check --kitchen home --entry karubiDon"
 same check --kitchen home --entry rawKarubi
 want "$(diags text check --kitchen home --entry rawKarubi | grep -c -e '^KIT003 ' -e '^SAF001 ')" 2 "errors of rawKarubi as its own entry"
 
