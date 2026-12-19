@@ -646,6 +646,108 @@ of the data no estimate read was the estimates `0.5.0`, which `0.9.0` carries).
   wrong` (no `v0.10.0`); `G-EB-CI` waited on the `ci.yml` run of `4e45c7fb`, in progress; `G-REPO-EST-VERSION`
   `est-version: 2 items, 0 failed` ("no release prepared"); `G-REPO-PUBLIC` over an empty range fails with "examined
   nothing" (D3).
+- **Found by P1-1 and P1-2.**
+  - **P1-1 (2026-12-19)**: `G-EB-PINS` at the range start with `HEAD`'s inputs (the range start's and the three pins)
+    gives `pins: 356 lines, 0 unreached, 1 dead of 1` (without the pins: `356 lines, 3 unreached, 1 dead of 1`).
+    The coverage build links and writes its counts with `scripts/build-plain.sh` and a wrapper `CC` (§3.1's
+    confirmation): the block as P0-1 left it runs unchanged in about five minutes.
+  - The pins (one green commit, `fda79a83`, excused in `scripts/red-first-exceptions.txt` by `9f0f1b47`):
+    - `tests/golden/estimates/pin-variant-until` reaches `estimate_stage.c:26`–`:28`: `extend action simmer` gives the
+      std's `simmer` two variants, `covered` (`takes time`) and `halved` (`takes time / 2`); `simmer(until: doneness >=
+      done)` of an onion and water with `riseTime` estimates `780..1200 s`, and `place_time` writes that range into
+      **both** variants' slots (`debug ir`: `covered [...; 780..1200 s] | halved [...; 780..1200 s]`), not half of it
+      into `halved`; a timed call (`20 min`) gives `1200 s` and `600 s`; a call with no data (`Tofu`) gives `?` in both
+      and `SCH012`; with `--estimates off` the estimated call is `SCH012` and `?` too. The range start's estimate does
+      not go through a variant's `takes` expression; the pin keeps that, and it is a question for a later plan of the
+      schedule (not this plan's: P1 changes no output).
+    - `tests/golden/estimates/pin-wait-chains` pins the chains of S13 within a recipe, with `waitLimit = 2 h` and a
+      deep-fried chicken: `rest 1.5 h`, `chill 10 min`, `rest 1.5 h` gives no `EST014` (a step that does not wait
+      breaks the chain); `rest 1.5 h`, `rest [unstated]`, `rest 1.5 h` gives `SCH012` and no `EST014`, and `rest 2.5 h`,
+      `rest [unstated]` gives `EST014 ["Chicken", "9000 s", "7200 s"]` at the first rest (a wait of unknown time breaks
+      the chain and leaves the one before it to report).
+    - `tests/golden/estimates/pin-wait-make` (`check --entry throughMake`, `check --entry longMake`): a menu that rests
+      the chicken `1.5 h` and then `make`s a recipe that rests its parameter `1.5 h` gives no `EST014`, and one that
+      rests it `3 h` gives `EST014 [..., "10800 s", ...]` at the menu's rest: the chain does not continue into the made
+      recipe (`make` binds a copy).
+  - **A recipe with a food parameter, checked as an entry, has an IR step with no input** (found by P1-1, a fact of the
+    range start and not of the estimates): `recipe restMore(base: Food, servings: Count) { let rested = rest(base, 1.5
+    h) }` run by `check` alone gives `restMore node 1 (rest): 0 inputs for 1 food parameters` in
+    `scripts/check-ir-invariant.py` (`G-API-IR-INVARIANT`); no golden ran such a recipe as an entry before
+    (`stages/make-fix` runs `--entry dinner`). The pin runs its menus with `--entry`; the IR of a recipe's food parameter
+    is left to a later plan (or an issue).
+  - **`G-API-ESTIMATES-LAYER` read no variant's time** (found by P1-1): `scripts/check-estimates-layer.py` masked the
+    time of a `debug ir` line only in the brackets at the line's end, so `pin-variant-until`, whose `choose` line
+    carries the estimate in each variant's bracket (`{ covered [...; 780..1200 s] | halved [...] }`), was `debug ir
+    differs` (`api-estimates-layer: 13127 items, 2 failed`). The commit before the pins (`3319a764`) masks and reads
+    each variant's bracket as the step's (`time_groups`), with the self-test cases `ir-variants` (fails with the old
+    reading) and `ir-variant-other` (a variant whose resources differ stays a difference); §4.10's D14 row and §7's
+    P1-1 row could name `scripts/check-estimates-layer.py` and `scripts/test-check-estimates-layer.sh`.
+  - **P1-2 (2026-12-19)**: the step record is `ozni_step_record` in `core/src/step_record.h` (a check file,
+    `scripts/layers.txt:70`, in place of `estimate_req.h`), one table `s->asks.step_records` with three kinds of record,
+    `OZNI_RECORD_STEP`, `OZNI_RECORD_FLOW` and `OZNI_RECORD_PLACEMENT`, made by `ozni_sema_push_record`
+    (`core/src/sema.c`, which sets the place: `quiet`, `trail`, `mod`, `scope`) and never changed after it is pushed.
+    A step record holds `action`, `afile`, `anode`, `file`, `at`, the arguments (`ozni_step_arg`: the parameter's node,
+    the value's kind, an enum's name, a copy of a food argument, copies of the items of a list the call combined),
+    `heated` (the argument the output is made from), `out` (a copy of the output before `ozni_sema_join_inputs`, S59),
+    `times` (each time parameter set, not failed and known, in order), `until` (the value of the `until:` target),
+    `has_time`, `timed`, `unstated`, `record`, `irn` and `rslot` (the slot of the step's time, which
+    `ozni_sema_rslot_call` now returns). A flow record holds `plated`, a copy of the plated mixture; a placement record
+    `flow`, `file`, `at` (the item) and `vessel`.
+  - Where the records are made: `keep_step` (`core/src/call.c`) on each path of `ozni_sema_call_action` that ends a
+    call after `combine_lists`: the steps of a composite action (after `call_steps`'s `ozni_sema_rslot_call`), an
+    action with `combine`, an action with a tuple output (`ozni_sema_butcher`) and the plain call (after
+    `ozni_sema_rslot_call`, before `mark_held`); only the plain call fills the output, the times and `until:`, and only
+    a call with a food argument or a combined list makes one. The range start made `ORDER` in `combine_lists` on every
+    one of these paths, which is why each path makes a record; the record of a composite call is made after its steps'
+    records, where the range start's `ORDER` request came before them (no output shows the order: the diagnostics are
+    sorted). `flow_record` and `liquid_diag` (`core/src/ledger.c`) make the flow and placement records; the flow record
+    is made whatever the setting, so a plated mixture not declared liquid now runs the loop of vessels with the
+    estimates off too, where it makes placement records only (`liquid_diag` reports its own diagnostic only when no flow
+    record is pending, as at the range start).
+  - The copies: `ozni_sema_food_snapshot` (`core/src/food.c`) copies the `food`, its axes (`ozni_sema_copy_axes`), its
+    `derived` traits and, recursively, its leaves, so that a model reads the food as it was at the call, whatever a later step changes in place (§3.1, R1). With the copies, every model
+    reads the same as the range start's requests did: `G-EB-SAME` (the block of §5 at `HEAD`) gives `compare: 3037 contexts, 90457 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; no member needed a fact in place of the copy.
+  - The chain of waits (D8): `food` has `made_by` (the 1-based number of the step record whose output it is), set by
+    `keep_step` on the output before the join and on the step's result (the join's mixture, if any);
+    `ozni_sema_food_copy` resets it, as it reset `waiting` and `wait_request`, so a copy (`make`, a portion) breaks the
+    chain as at the range start. The analysis (`chain_wait`, `core/src/estimate_stage.c`) runs over the new records
+    before the models: for a step whose action `waits`, with a food it is made from and an output, it adds its first
+    written time to the wait of the record that made that food if that record waited, marks that record `continued` if
+    it had a hazardous leaf, and with the estimates on finds the output's first leaf with `Hazard`; `estimate_wait`
+    reports at a record with a hazardous leaf that no later wait continues.
+  - The analysis' results live in `s->settled->results`, one `ozni_est_result` per record (`estimated`, `waiting`,
+    `waited`, `hazard`, `continued`, `type`, `flow`; `core/src/estimate.h`); `ozni_sema_unknown_times`
+    (`core/src/plan.c`) reports `SCH012` for a step record with `until`, a time parameter, no set time, `unstated` and
+    not `estimated`. `place_time`'s writes into the IR node, the variants and the time slots, and `estimate_until`'s
+    origin `RO_ESTIMATE`, stay for P1-4 (D7).
+  - With the estimates off the analysis runs no model: `estimate_until` does not call `ozni_estimate_until` (the range
+    start called it and dropped its result, since `estimated` needs `est.on`), and still marks the IR node's time
+    unknown, so `rise`'s four `SCH012` stay (S3).
+  - The parts and the read functions: `ozni_est_part` and `ozni_est_volume` moved to `core/src/estimate.h`; `part_of`,
+    `parts_of`, `std_enum`, `heat_argument`, `uncovered_lid`, `size_arg` (a copy of `state.c`'s `args_size`, which left
+    with `ozni_sema_est_part`, and its line of `scripts/state-functions.txt`) are static functions of
+    `core/src/estimate_stage.c`. `core/src/step_record.h` declares the five read functions `estimate_req.h` declared;
+    the others the moved code calls (`ozni_sema_food_has`, `ozni_sema_runny`, `ozni_sema_to_volume`,
+    `ozni_sema_to_mass`, `ozni_sema_axis_value_index`, `ozni_sema_ordered_output_arg`, `ozni_sema_find_from`,
+    `ozni_sema_mod_of_file`, `ozni_sema_base_type`, and the inline `field_type_node`, `field_on`, `leaf`, `leaves`) stay
+    declared in `core/src/sema_int.h`, which the analysis includes. The reads of `LANG_OWNER(Heat, low)`,
+    `LANG_OWNER(Lid, uncovered)`, `LANG_OF(Lid, uncovered)`, `LANG_OWNER(temp, boiling)`, `LANG_OF(temp, boiling)`,
+    `LANG(Oil)` and `LANG_OF(form, whole)` are now in `estimate_stage.c` only, ready for P1-3.
+  - `scripts/ledger-functions.txt` names `flow_record` in place of `queue_flow`; `liquid_diag` stays (it reports the
+    check's own `TYP` diagnostic or makes a placement record) and lost its parameter `lower` (D14), as `liquid_order`
+    did.
+  - **`core/src/food.c` changes in P1-2** (the removal of `waiting`, `waited`, `wait_request` from `food_copy` and from
+    the join's mixture, `made_by`'s reset, the copies): §4.10's row D6, D8, §7's P1-2 row and `G-EB-SURFACE`'s list do
+    not name it, so the block as written gives `surface: 0 1`; with `':!core/src/food.c'` added to its list `b` it gives
+    `surface: 0 0`. The plan's §4.10, §7 and `G-EB-SURFACE` need `core/src/food.c` (a fact the plan missed: the members
+    D8 removes are reset in `ozni_sema_food_copy` and copied by `ozni_sema_join_inputs`, both in `food.c`).
+  - **Out of memory, a record is never judged at a later entry** (found by `G-CORE-OOM` at P1-2): the analysis keeps
+    one result per record in `s->settled->results`; when the table cannot grow, the records it cannot hold are left
+    unjudged and `est_done` still moves to the end, since a record judged at a later entry would write the origin of a
+    record slot of that entry's truncated table (`until-stage-value`'s `simmer`, slot 9 of 1). `ozni_sema_unknown_times`
+    reads only the records that have a result. The range start had no table to fail (its requests held their results).
+  - `G-EB-BOUNDARY` after P1-2: `boundary: 0 0 0 0 0 0` (`RECORDS=step_records` as the block has it).
+  - P1-1 and P1-2 change no output, so §9 gains no `- Changed output:` line.
 
 ### 3.1 To confirm at the start of a phase
 
@@ -954,7 +1056,7 @@ a=$(git diff --name-only "$START" HEAD -- cli/src schemas bindings stdlib spec/v
   ':!renderers/test/expected' | wc -l)
 b=$(git diff --name-only "$START" HEAD -- core ':!core/README.md' ':!core/src/step_record.h' \
   ':!core/src/estimate_req.h' ':!core/src/sema.c' ':!core/src/call.c' ':!core/src/ir_record.c' \
-  ':!core/src/state.c' ':!core/src/ledger.c' ':!core/src/sema_int.h' ':!core/src/entry.c' \
+  ':!core/src/state.c' ':!core/src/ledger.c' ':!core/src/sema_int.h' ':!core/src/entry.c' ':!core/src/food.c' \
   ':!core/src/estimate.c' ':!core/src/estimate.h' ':!core/src/estimate_stage.c' ':!core/src/estimate_check.c' \
   ':!core/src/estimate_items.def' ':!core/src/lang_items.def' ':!core/src/lang.h' ':!core/src/bundle.c' \
   ':!core/src/plan.c' ':!core/src/ir_out.c' ':!core/src/record_out.c' ':!core/src/diag_codes.def' \
@@ -1361,6 +1463,7 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0-2: push `108d0fb1` (the start); ci.yml run 50479536719 and agents.yml run 50479536660 succeeded; `G-EB-SAME` against itself at P0-1 `compare: 3032 contexts, 90289 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`.
 
 ---
 
