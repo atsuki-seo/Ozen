@@ -1,0 +1,4 @@
+// args: debug definitions
+ingredient Kelpy : Grain @allow("""a"b\c
+d	e""") {
+}
