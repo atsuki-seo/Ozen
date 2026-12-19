@@ -1118,6 +1118,7 @@ repository root, by hand, at the tasks and phase gates of §6.
 EB=plans/ozen-estimates-boundary.md
 START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$EB")
 P1=$(sed -n 's/^- Phase gate P1: .*push `\([0-9a-f]\{8,40\}\)`.*$/\1/p' "$EB")
+- After the line of the phase gate P1: `G-EB-SAME-P1` `compare: 3037 contexts, 90457 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-EB-LANG` `lang: 0 differ, 1 compare`.
 here=$PWD; w=$(mktemp -d)
 scripts/build-plain.sh "$START" "$w/base" >/dev/null && scripts/build-plain.sh HEAD "$w/new" >/dev/null
 git worktree add --detach "$w/start" "$START" >/dev/null
