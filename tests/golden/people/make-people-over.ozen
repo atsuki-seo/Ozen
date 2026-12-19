@@ -1,0 +1,10 @@
+// args: debug ir --entry dinner
+recipe salad(servings: Count = 2) {
+  ingredients {
+    cucumber: 50 g per serving
+  }
+  let sliced = cut(cucumber, style: slice)
+}
+menu dinner(people: 10000) {
+  let side = make salad
+}

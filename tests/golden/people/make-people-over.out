@@ -1,0 +1,10 @@
+ir dinner
+  %1 = in cucumber : Cucumber 100 g
+  %2 = op cut %1 style=slice size=3 mm : Cucumber -> Cucumber<form: pieces(slice, 3 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+error MAC005 internalLimit make-people-over.ozen:1:1-1:1 args=["people", "9999"]: internal limit
+info ASM007 provisionalValue make-people-over.ozen:6:16-6:43 args=["cut"]: provisional value
+info ASM002 noPlating make-people-over.ozen:8:6-8:12 args=["dinner"]: no plating
+info ASM004 unlimitedEquipment make-people-over.ozen:8:6-8:12: unlimited equipment
+info SCH009 criticalPath make-people-over.ozen:8:6-8:12 args=["180 s"]: critical path
+result error errors=1 warnings=0 infos=4
+exit 1

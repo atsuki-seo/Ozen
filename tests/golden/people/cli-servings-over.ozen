@@ -1,0 +1,12 @@
+// args: check -s 10000 --entry dinner --kitchen home
+menu dinner {
+  let bread = buy Naan 3 pcs
+  serve main {
+    plate perPerson on FlatPlate { bread }
+  }
+}
+kitchen home {
+  tableware {
+    plate: FlatPlate { count: 2 }
+  }
+}
