@@ -59,7 +59,7 @@ When at least one diagnostic of the estimates is reported, after `@allow` and th
 changes of severity, the text output of `check` and `build` has one line just before the result line:
 
 ```text
-estimates version=0.5.0 sources=provisional
+estimates version=0.6.0 sources=provisional
 ```
 
 `version` is the version of the package `estimates`. `sources` names the `source` of each value
@@ -207,7 +207,7 @@ recipe onionSoup {
 ```text
 info SCH009 criticalPath soup.ozen:1:8-1:17 args=["1200 s"]: critical path
 info ASM010 estimatedDuration soup.ozen:5:14-5:87 args=["simmer", "480..900 s", "heating"]: estimated duration
-estimates version=0.5.0 sources=provisional
+estimates version=0.6.0 sources=provisional
 result ok errors=0 warnings=0 infos=2
 ```
 
@@ -268,7 +268,7 @@ recipe tofuSoup {
 ```text
 info SCH009 criticalPath tofu.ozen:1:8-1:16 args=["900 s"]: critical path
 info EST016 heatingNotJudged tofu.ozen:6:14-6:98 args=["simmer", "Tofu", "done"]: heating not judged
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=2
 ```
 
@@ -337,7 +337,7 @@ recipe broth {
 ```text
 info SCH009 criticalPath broth.ozen:1:8-1:13 args=["15780 s"]: critical path
 warning EST015 liquidBoilsAway broth.ozen:6:15-6:92 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
-estimates version=0.5.0 sources=provisional
+estimates version=0.6.0 sources=provisional
 result ok errors=0 warnings=1 infos=1
 ```
 

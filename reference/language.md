@@ -192,7 +192,7 @@ recipe drinks
   %3 = simmer(%2, 180 s) : Mixture<contains Milk<doneness: done>, contains Water<temp: boiling>> 444.356..446.9928 g with Allergen<milk>, RawEdible
 info SCH009 criticalPath cups.ozen:4:8-4:14 args=["780 s"]: critical path
 info EST016 heatingNotJudged cups.ozen:9:14-9:55 args=["simmer", "Milk", "done"]: heating not judged
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=2
 ```
 
@@ -761,7 +761,7 @@ menu dinner(people: 2) {
 info SCH009 criticalPath rice.ozen:1:8-1:12 args=["1380 s"]: critical path
 info EST016 heatingNotJudged rice.ozen:5:16-5:46 args=["simmer", "Rice", "done"]: heating not judged
 info SCH009 criticalPath rice.ozen:9:6-9:12 args=["1440 s"]: critical path
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=3
 ```
 
@@ -1106,7 +1106,7 @@ recipe potatoes(servings: 2) {
 info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
 info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: heating not judged
 error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"] fixes=["boilWater(water)"]: state required
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result error errors=1 warnings=0 infos=2
 ```
 
@@ -1210,7 +1210,7 @@ info SCH009 criticalPath sides.ozen:1:8-1:13 args=["900 s"]: critical path
 info EST016 heatingNotJudged sides.ozen:8:18-8:88 args=["parboil", "Potato", "par"]: heating not judged
 error SAF001 undercooked sides.ozen:9:18-9:41 args=["Chicken", "raw"]: undercooked
 warning SAF006 lightlyCooked sides.ozen:9:18-9:41 args=["Potato"]: lightly cooked
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result error errors=1 warnings=1 infos=2
 ```
 
@@ -1459,7 +1459,7 @@ info EST016 heatingNotJudged lunch.ozen:12:13-12:33 args=["simmer", "Dashi", "do
 info KIT004 vesselSubstituted lunch.ozen:19:5-19:38 args=["Donburi", "1"]: vessel substituted
 info ASM007 provisionalValue lunch.ozen:20:5-20:39 args=["plate"]: provisional value
 error TYP014 vesselLiquid lunch.ozen:20:36-20:37 args=["s", "smallBowl"]: vessel liquid
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result error errors=1 warnings=0 infos=5
 ```
 
@@ -1708,7 +1708,7 @@ schedule sides level=2 cooks=1
 error SCH005 capacityShortage sides.ozen:11:14-11:30 args=["Pot", "2", "1"]: capacity shortage
 info EST016 heatingNotJudged sides.ozen:12:15-12:51 args=["fry", "Potato", "done"]: heating not judged
 error KIT002 requiresUnmet sides.ozen:12:15-12:51 args=["FryingPan<heated: heat>"]: requires unmet
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result error errors=2 warnings=0 infos=1
 ```
 
@@ -2088,7 +2088,7 @@ kitchen home {
 info EST016 heatingNotJudged soup.ozen:5:14-5:35 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH013 equipmentOverflow soup.ozen:5:14-5:35 args=["Pot", "1600 ml", "1000 ml"]: equipment overflow
 warning SCH001 vesselOverflow soup.ozen:7:35-7:39 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=2 infos=1
 ```
 
@@ -2096,7 +2096,7 @@ result ok errors=0 warnings=2 infos=1
 ```text
 info EST016 heatingNotJudged soup.ozen:5:14-5:35 args=["simmer", "Dashi", "done"]: heating not judged
 warning SCH001 vesselOverflow soup.ozen:7:35-7:39 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=1 infos=1
 ```
 
@@ -2248,7 +2248,7 @@ ir fries
   %4 = op fry %3 time=300 s heat=medium : Potato<skin: removed, surface has wet> -> Potato<doneness: done, browning: light, skin: removed, surface has wet> 4 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
   %5 = op fry %4 time=300 s heat=medium : Potato<doneness: done, browning: light, skin: removed, surface has wet> -> Potato<doneness: done, browning: light, skin: removed, surface has wet> 4 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
 info EST016 heatingNotJudged fries.ozen:5:15-5:51 args=["fry", "Potato", "done"]: heating not judged
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=1
 ```
 
@@ -2353,7 +2353,7 @@ info EST016 heatingNotJudged lunch.ozen:5:16-5:46 args=["simmer", "Rice", "done"
 info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
 error SAF004 allergen lunch.ozen:9:16-9:72 args=["milk", "buy Naan 2 pcs"]: allergen
 info ASM007 provisionalValue lunch.ozen:11:5-11:44 args=["plate"]: provisional value
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result error errors=1 warnings=0 infos=4
 ```
 
@@ -2398,7 +2398,7 @@ info ASM007 provisionalValue lunch.ozen:5:16-5:28 args=["wash"]: provisional val
 info EST016 heatingNotJudged lunch.ozen:5:16-5:46 args=["simmer", "Rice", "done"]: heating not judged
 info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
 info ASM007 provisionalValue lunch.ozen:11:5-11:44 args=["plate"]: provisional value
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=4
 ```
 
@@ -2454,7 +2454,7 @@ info EST016 heatingNotJudged lunch.ozen:5:16-5:46 args=["simmer", "Rice", "done"
 warning TYP003 vagueAmount lunch.ozen:11:11-11:23 args=["salt"]: vague amount
 info ASM004 unlimitedEquipment lunch.ozen:16:6-16:11: unlimited equipment
 info ASM007 provisionalValue lunch.ozen:19:5-19:42 args=["plate"]: provisional value
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=1 infos=4
 ```
 
@@ -2492,7 +2492,7 @@ ir greens
   %4 = op blanch %3 time=120 s : Carrot<form: pieces(rollCut, 3 mm), skin: removed> -> Carrot<doneness: par, form: pieces(rollCut, 3 mm), skin: removed> 2 pcs [HeatSource<stovetop>, Pot; 120 s; unattended]
 info SCH009 criticalPath blanch.ozen:10:8-10:14 args=["420 s"]: critical path
 info EST016 heatingNotJudged blanch.ozen:15:14-15:35 args=["blanch", "Carrot", "par"]: heating not judged
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=2
 ```
 
@@ -2653,7 +2653,7 @@ info EST016 heatingNotJudged soup.ozen:11:18-11:79 args=["simmer", "Tofu", "done
 info SCH009 criticalPath soup.ozen:15:8-15:16 args=["960 s"]: critical path
 info EST016 heatingNotJudged soup.ozen:21:18-21:79 args=["simmer", "Tofu", "done"]: heating not judged
 error TYP006 stateRequired soup.ozen:22:14-22:22 args=["dissolve", "x", "simmered"]: state required
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result error errors=1 warnings=0 infos=4
 ```
 
@@ -2755,7 +2755,7 @@ ir potatoes
 info EST016 heatingNotJudged steam.ozen:14:5-14:23 args=["steam", "Potato", "done"]: heating not judged
 info SCH003 variantChosen steam.ozen:14:5-14:23 args=["steam", "microwave", "pot", "earlier"]: variant chosen
 info SCH009 criticalPath steam.ozen:18:8-18:16 args=["1380 s"]: critical path
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=3
 ```
 
@@ -2940,7 +2940,7 @@ ir nimono
   %5 = op simmer %4 time=2400 s heat=low lid=none until=doneness >= done : Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> -> Taro<flesh, doneness: done, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
 info SCH009 criticalPath taro.ozen:32:8-32:14 args=["2880 s"]: critical path
 info EST016 heatingNotJudged taro.ozen:37:16-37:89 args=["simmer", "Taro", "done"]: heating not judged
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=2
 ```
 
@@ -3150,7 +3150,7 @@ recipe soup
 error TYP004 unitCycle units.ozen:6:1-6:22 args=["aa", "bb", "aa"]: unit cycle
 info SCH009 criticalPath units.ozen:9:8-9:12 args=["5760 s"]: critical path
 info EST016 heatingNotJudged units.ozen:15:13-15:82 args=["simmer", "Dashi", "done"]: heating not judged
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result error errors=1 warnings=0 infos=2
 ```
 
@@ -4052,7 +4052,7 @@ error NAM001 undefined fixed.ozen:7:11-7:15 args=["Prok"]: undefined
 error SAF008 safetyUnknown fixed.ozen:8:5-8:19 args=["Ham", "NAM001"]: safety unknown
 info EST016 heatingNotJudged fixed.ozen:12:16-12:46 args=["simmer", "Rice", "done"]: heating not judged
 error TYP043 foodArithmetic fixed.ozen:13:19-13:31 args=["+", "Food"]: food arithmetic
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result error errors=5 warnings=0 infos=2
 ```
 
@@ -4067,7 +4067,7 @@ error SAF008 safetyUnknown fixed.ozen:7:5-7:21 args=["Prok", "NAM001"]: safety u
 error SAF008 safetyUnknown fixed.ozen:8:5-8:19 args=["Ham", "NAM001"]: safety unknown
 info EST016 heatingNotJudged fixed.ozen:12:16-12:46 args=["simmer", "Rice", "done"]: heating not judged
 error TYP043 foodArithmetic fixed.ozen:13:19-13:31 args=["+", "Food"]: food arithmetic
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result error errors=3 warnings=0 infos=3
 ```
 

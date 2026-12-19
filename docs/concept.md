@@ -237,7 +237,7 @@ info SCH009 criticalPath dinner.ozen:1:8-1:14 args=["3180 s"]: critical path
 info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: heating not judged
 info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done"]: heating not judged
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=4
 ```
 
@@ -254,7 +254,7 @@ schedule dinner level=2 cooks=1
 info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "pot", "cooker", "unavailable"]: variant chosen
 info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: heating not judged
 info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done"]: heating not judged
-estimates version=0.5.0 sources=
+estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=3
 ```
 
