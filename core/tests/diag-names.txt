@@ -171,3 +171,4 @@ EST:liquidBoilsAway
 SAF:safetyUnknown
 PKG:dependencyErrors
 TYP:foodArithmetic
+TYP:kindCycle

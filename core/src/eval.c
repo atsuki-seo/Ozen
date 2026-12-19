@@ -802,7 +802,8 @@ static void broken_walk(sema *s, ozni_index file, ozni_index decl, ozni_safety_c
     for (ozni_index m = members ? cn->first : c; m != 0; m = members ? nd(s, file, m)->next : 0) {
       const ozni_node *mn = nd(s, file, m);
       ozni_index tf, tn;
-      if (mn->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, file, mn->text, &tf, &tn) &&
+      if (mn->kind == OZNI_N_TypeRef && !ozni_project_cyclic(s->pr, file, decl) &&
+          ozni_sema_find_from(s, file, mn->text, &tf, &tn) &&
           (nd(s, tf, tn)->kind == OZNI_N_Trait || nd(s, tf, tn)->kind == OZNI_N_Kind ||
            nd(s, tf, tn)->kind == OZNI_N_Alias)) {
         broken_walk(s, tf, tn, best, found, depth + 1);

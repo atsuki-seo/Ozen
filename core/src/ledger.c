@@ -842,7 +842,7 @@ static bool part_named(checker *k, decl_ref ing, ozni_index name, decl_ref *out,
   }
   for (ozni_index c = decl_node(k, ing.file, ing.node)->first; c != 0; c = decl_node(k, ing.file, c)->next) {
     decl_ref trait;
-    if (decl_node(k, ing.file, c)->kind == OZNI_N_TypeRef &&
+    if (decl_node(k, ing.file, c)->kind == OZNI_N_TypeRef && !ozni_project_cyclic(k->pr, ing.file, ing.node) &&
         ozni_defcheck_find_decl(k, ing.mod, decl_node(k, ing.file, c)->text, &trait) &&
         decl_node(k, trait.file, trait.node)->kind == OZNI_N_Trait && part_named(k, trait, name, out, depth + 1)) {
       return true;
@@ -860,7 +860,8 @@ static bool has_trait(checker *k, decl_ref d, ozni_index name, uint32_t depth) {
     const ozni_node *cn = decl_node(k, d.file, c);
     decl_ref parent;
     if (cn->kind == OZNI_N_TypeRef &&
-        (cn->text == name || (ozni_defcheck_find_decl(k, d.mod, cn->text, &parent) &&
+        (cn->text == name || (!ozni_project_cyclic(k->pr, d.file, d.node) &&
+                              ozni_defcheck_find_decl(k, d.mod, cn->text, &parent) &&
                               decl_node(k, parent.file, parent.node)->kind == OZNI_N_Trait &&
                               has_trait(k, parent, name, depth + 1)))) {
       return true;

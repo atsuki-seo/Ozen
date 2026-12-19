@@ -403,6 +403,7 @@ diag-liquid-boils-away = { $arg1 } uncovered for { $arg2 } boils its liquid away
 diag-safety-unknown = The safety of { $arg1 } cannot be checked because of the error { $arg2 }; fix that error
 diag-dependency-errors = The package { $arg1 } has { $arg2 } errors; check it on its own (ozen check in its folder)
 diag-food-arithmetic = { $arg1 } does not combine foods; use mix([a, b]) or another action
+diag-kind-cycle = The parents of { $arg1 } lead back to { $arg1 }; a trait, kind or type cannot descend from itself
 
 ## Text parts
 heading-ingredients = Ingredients

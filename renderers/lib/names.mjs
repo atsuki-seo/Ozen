@@ -304,6 +304,7 @@ export const ARG_KINDS = {
   safetyUnknown: ['name', 'name'],
   dependencyErrors: ['name', 'value'],
   foodArithmetic: ['name', 'name'],
+  kindCycle: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

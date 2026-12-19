@@ -414,6 +414,7 @@ diag-liquid-boils-away = ふたをせずに { $arg2 } { $arg1 }と、推定で {
 diag-safety-unknown = { $arg1 } の安全を確かめられません（{ $arg2 } の誤りのため）。その誤りを直してください
 diag-dependency-errors = パッケージ { $arg1 } に誤りが { $arg2 } 件あります。そのフォルダで ozen check を実行して、単独で確かめてください
 diag-food-arithmetic = { $arg1 } では食材を合わせられません。mix([a, b]) などの動作を使ってください
+diag-kind-cycle = { $arg1 } の親をたどると { $arg1 } に戻ります。特性・種類・型は自分自身から派生できません
 
 ## 文章の部品
 heading-ingredients = 材料

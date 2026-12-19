@@ -68,8 +68,9 @@ static bool kind_prop(sema *s, ozni_index kfile, ozni_index knode, ozni_field_id
   }
   for (ozni_index c = nd(s, kfile, knode)->first; c != 0; c = nd(s, kfile, c)->next) {
     ozni_index tf, tn;
-    if (nd(s, kfile, c)->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, kfile, nd(s, kfile, c)->text, &tf, &tn) &&
-        nd(s, tf, tn)->kind == OZNI_N_Kind && kind_prop(s, tf, tn, key, out, depth + 1)) {
+    if (nd(s, kfile, c)->kind == OZNI_N_TypeRef && !ozni_project_cyclic(s->pr, kfile, knode) &&
+        ozni_sema_find_from(s, kfile, nd(s, kfile, c)->text, &tf, &tn) && nd(s, tf, tn)->kind == OZNI_N_Kind &&
+        kind_prop(s, tf, tn, key, out, depth + 1)) {
       return true;
     }
   }

@@ -495,6 +495,16 @@ bool ozni_project_packaged(const ozni_project *pr, ozni_index mod) {
          (pr->estimates_to == NONE || mod < pr->estimates_to);
 }
 
+bool ozni_project_cyclic(const ozni_project *pr, ozni_index file, ozni_index node) {
+  for (ozni_index k = 0; pr->cyclic != nullptr && k < ozni_table_count(pr->cyclic); k++) {
+    const ozni_index *at = ozni_table_get(pr->cyclic, k);
+    if (at[0] == file && at[1] == node) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static void collect_values(ozni_project *pr, ozni_index mi, ozni_index file, const ozni_node *decl) {
   ozni_table *to = ozni_project_packaged(pr, mi) ? pr->packaged_values : pr->values;
   for (ozni_index v = decl->first; v != 0; v = node(pr, file, v)->next) {

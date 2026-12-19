@@ -337,8 +337,9 @@ bool ozni_sema_part_lookup(sema *s, ozni_index file, ozni_index decl, ozni_index
   }
   for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
     ozni_index tf, tn;
-    if (nd(s, file, c)->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, file, nd(s, file, c)->text, &tf, &tn) &&
-        nd(s, tf, tn)->kind == OZNI_N_Trait && ozni_sema_part_lookup(s, tf, tn, name, pfile, pnode, depth + 1)) {
+    if (nd(s, file, c)->kind == OZNI_N_TypeRef && !ozni_project_cyclic(s->pr, file, decl) &&
+        ozni_sema_find_from(s, file, nd(s, file, c)->text, &tf, &tn) && nd(s, tf, tn)->kind == OZNI_N_Trait &&
+        ozni_sema_part_lookup(s, tf, tn, name, pfile, pnode, depth + 1)) {
       return true;
     }
   }
@@ -360,8 +361,8 @@ static uint32_t collect_parts(sema *s, ozni_index file, ozni_index decl, ozni_in
   }
   for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
     ozni_index tf, tn;
-    if (nd(s, file, c)->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, file, nd(s, file, c)->text, &tf, &tn) &&
-        nd(s, tf, tn)->kind == OZNI_N_Trait) {
+    if (nd(s, file, c)->kind == OZNI_N_TypeRef && !ozni_project_cyclic(s->pr, file, decl) &&
+        ozni_sema_find_from(s, file, nd(s, file, c)->text, &tf, &tn) && nd(s, tf, tn)->kind == OZNI_N_Trait) {
       n = collect_parts(s, tf, tn, files, nodes, n, cap, depth + 1);
     }
   }
@@ -801,8 +802,8 @@ bool ozni_sema_decl_has_trait(sema *s, ozni_index file, ozni_index decl, ozni_in
       return true;
     }
     ozni_index tfile, tnode;
-    if (ozni_sema_find_from(s, file, cn->text, &tfile, &tnode) && nd(s, tfile, tnode)->kind == OZNI_N_Trait &&
-        ozni_sema_decl_has_trait(s, tfile, tnode, name, depth + 1)) {
+    if (!ozni_project_cyclic(s->pr, file, decl) && ozni_sema_find_from(s, file, cn->text, &tfile, &tnode) &&
+        nd(s, tfile, tnode)->kind == OZNI_N_Trait && ozni_sema_decl_has_trait(s, tfile, tnode, name, depth + 1)) {
       return true;
     }
   }
@@ -982,8 +983,9 @@ bool ozni_sema_type_field(sema *s, ozni_index tfile, ozni_index tnode, ozni_inde
   }
   for (ozni_index c = nd(s, tfile, tnode)->first; c != 0; c = nd(s, tfile, c)->next) {
     ozni_index sf, sn;
-    if (nd(s, tfile, c)->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, tfile, nd(s, tfile, c)->text, &sf, &sn) &&
-        nd(s, sf, sn)->kind == OZNI_N_Type && ozni_sema_type_field(s, sf, sn, name, ffile, fnode, depth + 1)) {
+    if (nd(s, tfile, c)->kind == OZNI_N_TypeRef && !ozni_project_cyclic(s->pr, tfile, tnode) &&
+        ozni_sema_find_from(s, tfile, nd(s, tfile, c)->text, &sf, &sn) && nd(s, sf, sn)->kind == OZNI_N_Type &&
+        ozni_sema_type_field(s, sf, sn, name, ffile, fnode, depth + 1)) {
       return true;
     }
   }
@@ -1079,7 +1081,7 @@ bool ozni_sema_kind_has(sema *s, ozni_index kfile, ozni_index knode, ozni_index 
       }
     }
     ozni_index sf, sn;
-    if (ozni_sema_find_from(s, kfile, cn->text, &sf, &sn) &&
+    if (!ozni_project_cyclic(s->pr, kfile, knode) && ozni_sema_find_from(s, kfile, cn->text, &sf, &sn) &&
         (nd(s, sf, sn)->kind == OZNI_N_Kind || nd(s, sf, sn)->kind == OZNI_N_Trait ||
          nd(s, sf, sn)->kind == OZNI_N_Vessel) &&
         ozni_sema_kind_has(s, sf, sn, rfile, req, depth + 1)) {

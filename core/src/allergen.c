@@ -58,7 +58,8 @@ static uint32_t decl_allergens(sema *s, ozni_index file, ozni_index decl, ozni_i
     }
     if (str_is(S(s, cn->text), LANG(Allergen))) {
       n = add_allergen(s, out, n, cap, allergen_written(s, file, c));
-    } else if (ozni_sema_find_from(s, file, cn->text, &tf, &tn) && nd(s, tf, tn)->kind == OZNI_N_Trait) {
+    } else if (!ozni_project_cyclic(s->pr, file, decl) && ozni_sema_find_from(s, file, cn->text, &tf, &tn) &&
+               nd(s, tf, tn)->kind == OZNI_N_Trait) {
       n = decl_allergens(s, tf, tn, out, n, cap, depth + 1);
     }
   }

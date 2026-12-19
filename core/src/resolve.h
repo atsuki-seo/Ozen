@@ -69,6 +69,7 @@ typedef struct ozni_project {
   ozni_index entry_mod;
   ozni_index entry_node;
   struct ozni_units *units;
+  ozni_table *cyclic;
   bool syntax_errors;
 } ozni_project;
 
@@ -120,6 +121,7 @@ bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, 
 bool ozni_project_find_estimates(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
                                  ozni_index *out_def);
 bool ozni_project_packaged(const ozni_project *pr, ozni_index mod);
+bool ozni_project_cyclic(const ozni_project *pr, ozni_index file, ozni_index node);
 bool ozni_project_find_unit(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
                             ozni_index *out_def);
 bool ozni_project_estimates(const ozni_project *pr, ozni_index file, ozni_index node, ozni_index *out_file,

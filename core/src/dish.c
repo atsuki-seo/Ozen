@@ -1059,7 +1059,7 @@ bool ozni_sema_kind_is(sema *s, ozni_index kfile, ozni_index knode, ozni_index n
     if (nd(s, kfile, c)->text == name) {
       return true;
     }
-    if (ozni_sema_find_from(s, kfile, nd(s, kfile, c)->text, &tf, &tn) &&
+    if (!ozni_project_cyclic(s->pr, kfile, knode) && ozni_sema_find_from(s, kfile, nd(s, kfile, c)->text, &tf, &tn) &&
         (nd(s, tf, tn)->kind == OZNI_N_Kind || nd(s, tf, tn)->kind == OZNI_N_Trait ||
          nd(s, tf, tn)->kind == OZNI_N_Vessel) &&
         ozni_sema_kind_is(s, tf, tn, name, depth + 1)) {

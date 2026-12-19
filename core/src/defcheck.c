@@ -381,7 +381,8 @@ static bool has_part(const checker *k, decl_ref decl, ozni_index name, uint32_t 
           return true;
         }
       }
-    } else if (cn->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, decl.mod, cn->text, &parent) &&
+    } else if (cn->kind == OZNI_N_TypeRef && !ozni_project_cyclic(k->pr, decl.file, decl.node) &&
+               ozni_defcheck_find_decl(k, decl.mod, cn->text, &parent) &&
                nd(k, parent.file, parent.node)->kind == OZNI_N_Trait && has_part(k, parent, name, depth + 1)) {
       return true;
     }
@@ -758,7 +759,8 @@ static void know_fields(checker *k, decl_ref type, uint32_t depth) {
     decl_ref parent;
     if (cn->kind == OZNI_N_TypeField) {
       ozni_resolver_know(&k->r, cn->text);
-    } else if (cn->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, type.mod, cn->text, &parent) &&
+    } else if (cn->kind == OZNI_N_TypeRef && !ozni_project_cyclic(k->pr, type.file, type.node) &&
+               ozni_defcheck_find_decl(k, type.mod, cn->text, &parent) &&
                nd(k, parent.file, parent.node)->kind == OZNI_N_Type) {
       know_fields(k, parent, depth + 1);
     }
@@ -966,7 +968,8 @@ static bool is_tool(const checker *k, decl_ref named, uint32_t depth) {
     decl_ref parent;
     if (cn->kind == OZNI_N_TypeRef &&
         (is(text(k, cn->text), LANG(Tool)) ||
-         (ozni_defcheck_find_decl(k, named.mod, cn->text, &parent) &&
+         (!ozni_project_cyclic(k->pr, named.file, named.node) &&
+          ozni_defcheck_find_decl(k, named.mod, cn->text, &parent) &&
           (nd(k, parent.file, parent.node)->kind == OZNI_N_Kind ||
            nd(k, parent.file, parent.node)->kind == OZNI_N_Trait) &&
           is_tool(k, parent, depth + 1)))) {
@@ -1494,7 +1497,8 @@ static bool descends(const checker *k, decl_ref type, const char *root, ozni_nod
     decl_ref parent;
     if (cn->kind == OZNI_N_TypeRef &&
         (is(text(k, cn->text), root) ||
-         (ozni_defcheck_find_decl(k, type.mod, cn->text, &parent) &&
+         (!ozni_project_cyclic(k->pr, type.file, type.node) &&
+          ozni_defcheck_find_decl(k, type.mod, cn->text, &parent) &&
           nd(k, parent.file, parent.node)->kind == via && descends(k, parent, root, via, depth + 1)))) {
       return true;
     }
@@ -1773,7 +1777,145 @@ static void declaration(checker *k, ozni_index decl) {
   }
 }
 
+static bool parent_kind(ozni_node_kind kind) {
+  return kind == OZNI_N_Trait || kind == OZNI_N_Kind || kind == OZNI_N_Vessel || kind == OZNI_N_Dirt ||
+         kind == OZNI_N_Type;
+}
+
+typedef struct parent_walk {
+  checker k;
+  bool std;
+  ozni_index *base;
+  ozni_index *mod;
+  ozni_index *def;
+  uint8_t *state;
+  ozni_index *stack;
+  ozni_index *cursor;
+} parent_walk;
+
+static ozni_index walk_decl(const parent_walk *w, ozni_index i, ozni_index *file) {
+  const ozni_module *m = ozni_project_module(w->k.pr, w->mod[i]);
+  *file = m->file;
+  return ((const ozni_def *)ozni_table_get(m->defs, w->def[i]))->node;
+}
+
+static const ozni_node *walk_node(const parent_walk *w, ozni_index i, ozni_index *file) {
+  ozni_index decl = walk_decl(w, i, file);
+  return nd(&w->k, *file, decl);
+}
+
+static ozni_index walk_parent(const parent_walk *w, ozni_index i, const ozni_node *ref) {
+  ozni_index m, d, file;
+  if (ref->kind != OZNI_N_TypeRef || !ozni_project_find(w->k.pr, w->mod[i], ref->text, &m, &d) ||
+      ozni_project_module(w->k.pr, m)->is_std != w->std) {
+    return UINT32_MAX;
+  }
+  ozni_index j = w->base[m] + d;
+  return parent_kind(walk_node(w, j, &file)->kind) ? j : UINT32_MAX;
+}
+
+static void report_kind_cycle(parent_walk *w, uint32_t from, uint32_t depth) {
+  ozni_project *pr = w->k.pr;
+  uint32_t len = depth - from, best = from;
+  ozni_index bf, f;
+  for (uint32_t k = from; k < depth; k++) {
+    const ozni_node *a = walk_node(w, w->stack[k], &f), *b = walk_node(w, w->stack[best], &bf);
+    if (f < bf || (f == bf && a->span.start < b->span.start)) {
+      best = k;
+    }
+  }
+  ozni_str *args = len < UINT16_MAX ? ozni_arena_alloc(pr->c->arena, (len + 1) * sizeof *args) : nullptr;
+  if (args == nullptr) {
+    pr->c->oom = true;
+    return;
+  }
+  for (uint32_t k = 0; k <= len; k++) {
+    args[k] = text(&w->k, walk_node(w, w->stack[from + (best - from + k) % len], &f)->text);
+  }
+  const ozni_node *at = walk_node(w, w->stack[best], &f);
+  if (!ozni_diag_add(pr->c, OZNI_D_TYP_kindCycle, (ozni_span){f, at->span.start, at->span.end}, 0, args,
+                     (uint16_t)(len + 1))) {
+    pr->c->oom = true;
+  }
+  for (uint32_t k = from; k < depth; k++) {
+    ozni_index decl = walk_decl(w, w->stack[k], &f);
+    ozni_index pair[2] = {f, decl};
+    if (!ozni_project_cyclic(pr, f, pair[1]) && !ozni_table_push(pr->cyclic, pair, nullptr)) {
+      pr->c->oom = true;
+    }
+  }
+}
+
+static void kind_cycles(ozni_project *pr, bool std) {
+  ozni_index nmods = ozni_table_count(pr->modules), total = 0;
+  parent_walk w = {.k = {.pr = pr}, .std = std};
+  w.base = ozni_arena_alloc(pr->c->arena, (nmods + 1) * sizeof *w.base);
+  for (ozni_index mi = 0; w.base != nullptr && mi < nmods; mi++) {
+    w.base[mi] = total;
+    total += ozni_table_count(ozni_project_module(pr, mi)->defs);
+  }
+  size_t n = total + 1;
+  w.mod = ozni_arena_alloc(pr->c->arena, n * sizeof *w.mod);
+  w.def = ozni_arena_alloc(pr->c->arena, n * sizeof *w.def);
+  w.state = ozni_arena_alloc(pr->c->arena, n);
+  w.stack = ozni_arena_alloc(pr->c->arena, n * sizeof *w.stack);
+  w.cursor = ozni_arena_alloc(pr->c->arena, n * sizeof *w.cursor);
+  if (pr->cyclic == nullptr) {
+    pr->cyclic = ozni_table_new(pr->c->arena, 2 * sizeof(ozni_index));
+  }
+  if (w.base == nullptr || w.mod == nullptr || w.def == nullptr || w.state == nullptr || w.stack == nullptr ||
+      w.cursor == nullptr || pr->cyclic == nullptr) {
+    pr->c->oom = true;
+    return;
+  }
+  for (ozni_index mi = 0; mi < nmods; mi++) {
+    for (ozni_index d = 0; d < ozni_table_count(ozni_project_module(pr, mi)->defs); d++) {
+      w.mod[w.base[mi] + d] = mi;
+      w.def[w.base[mi] + d] = d;
+      w.state[w.base[mi] + d] = 0;
+    }
+  }
+  ozni_index file;
+  for (ozni_index start = 0; start < total && !pr->c->oom; start++) {
+    if (ozni_project_module(pr, w.mod[start])->is_std != std || w.state[start] != 0 ||
+        !parent_kind(walk_node(&w, start, &file)->kind)) {
+      continue;
+    }
+    uint32_t depth = 0;
+    w.stack[depth] = start;
+    w.cursor[depth++] = walk_node(&w, start, &file)->first;
+    w.state[start] = 1;
+    while (depth > 0 && !pr->c->oom) {
+      ozni_index top = w.stack[depth - 1], c = w.cursor[depth - 1];
+      if (c == 0) {
+        w.state[top] = 2;
+        depth--;
+        continue;
+      }
+      walk_node(&w, top, &file);
+      const ozni_node *ref = nd(&w.k, file, c);
+      w.cursor[depth - 1] = ref->next;
+      ozni_index parent = walk_parent(&w, top, ref);
+      if (parent == UINT32_MAX || w.state[parent] == 2) {
+        continue;
+      }
+      if (w.state[parent] == 1) {
+        uint32_t from = depth - 1;
+        while (w.stack[from] != parent) {
+          from--;
+        }
+        report_kind_cycle(&w, from, depth);
+        continue;
+      }
+      w.state[parent] = 1;
+      w.stack[depth] = parent;
+      w.cursor[depth++] = walk_node(&w, parent, &file)->first;
+    }
+  }
+}
+
 void ozni_defcheck(ozni_project *pr, bool std) {
+  kind_cycles(pr, std);
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);
     checker k = {.pr = pr, .mod = mi, .file = m->file};

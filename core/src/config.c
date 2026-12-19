@@ -21,7 +21,8 @@ static bool spec_search(sema *s, ozni_index kfile, ozni_index knode, ozni_index 
   }
   for (ozni_index c = nd(s, kfile, knode)->first; c != 0; c = nd(s, kfile, c)->next) {
     ozni_index tf, tn;
-    if (nd(s, kfile, c)->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, kfile, nd(s, kfile, c)->text, &tf, &tn) &&
+    if (nd(s, kfile, c)->kind == OZNI_N_TypeRef && !ozni_project_cyclic(s->pr, kfile, knode) &&
+        ozni_sema_find_from(s, kfile, nd(s, kfile, c)->text, &tf, &tn) &&
         (nd(s, tf, tn)->kind == OZNI_N_Kind || nd(s, tf, tn)->kind == OZNI_N_Trait) &&
         spec_search(s, tf, tn, sfile, snode, depth + 1)) {
       return true;
@@ -223,8 +224,9 @@ static ozni_index type_default(sema *s, ozni_index tfile, ozni_index tnode, ozni
   }
   for (ozni_index c = nd(s, tfile, tnode)->first; c != 0; c = nd(s, tfile, c)->next) {
     ozni_index pf, pn, def;
-    if (nd(s, tfile, c)->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, tfile, nd(s, tfile, c)->text, &pf, &pn) &&
-        nd(s, pf, pn)->kind == OZNI_N_Type && (def = type_default(s, pf, pn, id, file, depth + 1)) != 0) {
+    if (nd(s, tfile, c)->kind == OZNI_N_TypeRef && !ozni_project_cyclic(s->pr, tfile, tnode) &&
+        ozni_sema_find_from(s, tfile, nd(s, tfile, c)->text, &pf, &pn) && nd(s, pf, pn)->kind == OZNI_N_Type &&
+        (def = type_default(s, pf, pn, id, file, depth + 1)) != 0) {
       return def;
     }
   }
@@ -475,8 +477,8 @@ static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t dep
   }
   for (ozni_index c = nd(s, tfile, tnode)->first; c != 0; c = nd(s, tfile, c)->next) {
     ozni_index sf, sn;
-    if (nd(s, tfile, c)->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, tfile, nd(s, tfile, c)->text, &sf, &sn) &&
-        nd(s, sf, sn)->kind == OZNI_N_Type) {
+    if (nd(s, tfile, c)->kind == OZNI_N_TypeRef && !ozni_project_cyclic(s->pr, tfile, tnode) &&
+        ozni_sema_find_from(s, tfile, nd(s, tfile, c)->text, &sf, &sn) && nd(s, sf, sn)->kind == OZNI_N_Type) {
       run_checks(s, sf, sn, depth + 1);
     }
   }
