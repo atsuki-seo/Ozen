@@ -3,8 +3,6 @@ error REC005 sourceMissing until-unstated.ozen:2:8-2:18 args=["stewedPork"]: sou
 info SCH009 criticalPath until-unstated.ozen:2:8-2:18 args=["1380 s"]: critical path
 error REC004 positionMissing until-unstated.ozen:3:17-3:28 args=["pork"]: position missing
 error REC004 positionMissing until-unstated.ozen:4:3-4:90 args=["cut"]: position missing
-info EST016 heatingNotJudged until-unstated.ozen:4:16-4:90 args=["simmer", "Pork", "done"]: heating not judged
 error TYP024 unstatedPlace until-unstated.ozen:4:79-4:89: unstated place
-estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=5 warnings=0 infos=2
+result error errors=5 warnings=0 infos=1
 exit 1

@@ -33,7 +33,6 @@ info EST016 heatingNotJudged effect-raise.ozen:18:16-18:61 args=["boil", "Carrot
 info EST016 heatingNotJudged effect-raise.ozen:19:3-19:60 args=["parboil", "Onion", "par"]: heating not judged
 error SAF007 soilServed effect-raise.ozen:19:3-19:60 args=["Carrot"]: soil served
 info SCH009 criticalPath effect-raise.ozen:21:8-21:18 args=["420 s"]: critical path
-info EST016 heatingNotJudged effect-raise.ozen:27:16-27:41 args=["deepFry", "Pork", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=2 warnings=1 infos=8
+result error errors=2 warnings=1 infos=7
 exit 1

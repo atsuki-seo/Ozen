@@ -14,11 +14,9 @@ menu lunch
   %6 = discard(%5)
   %7 = make ramen(topping: %1) : Pork<doneness: done, form: pieces(slice, 3 mm)> 400 g
 info SCH009 criticalPath split-pass.ozen:2:8-2:14 args=["3600 s"]: critical path
-info EST016 heatingNotJudged split-pass.ozen:4:16-4:36 args=["simmer", "Pork", "done"]: heating not judged
 info SCH009 criticalPath split-pass.ozen:6:8-6:13 args=["180 s"]: critical path
 info SCH009 criticalPath split-pass.ozen:9:8-9:17 args=["180 s"]: critical path
 info SCH009 criticalPath split-pass.ozen:12:6-12:11 args=["3810 s"]: critical path
 error LIN001 doubleUse split-pass.ozen:19:35-19:46 args=["chashuBlock"]: double use
-estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=4
 exit 1

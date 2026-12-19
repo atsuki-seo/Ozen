@@ -1,6 +1,4 @@
 info ASM004 unlimitedEquipment level-1.ozen:2:8-2:13: unlimited equipment
 info ASM007 provisionalValue level-1.ozen:2:35-2:53 args=["plate"]: provisional value
-info EST016 heatingNotJudged level-1.ozen:4:15-4:31 args=["fry", "Pork", "done"]: heating not judged
-estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=2
 exit 0

@@ -2,7 +2,5 @@ recipe roastPork
   pork : Pork 200 g
   %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light> 200 g
 info SCH002 kitchenDependent kitchen-has-branch.ozen:15:6-15:23 args=["kitchen.has(Oven)"]: kitchen dependent
-info EST016 heatingNotJudged kitchen-has-branch.ozen:18:17-18:33 args=["fry", "Pork", "done"]: heating not judged
-estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=1
 exit 0

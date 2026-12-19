@@ -1,6 +1,4 @@
 info SCH009 criticalPath mixture-same-type-other-doneness.ozen:1:8-1:15 args=["720 s"]: critical path
-info EST016 heatingNotJudged mixture-same-type-other-doneness.ozen:3:16-3:40 args=["simmer", "Pork", "done"]: heating not judged
 error SAF001 undercooked mixture-same-type-other-doneness.ozen:4:15-4:38 args=["Pork", "raw"]: undercooked
-estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=1
 exit 1

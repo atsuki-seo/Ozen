@@ -23,12 +23,11 @@ info ASM007 provisionalValue unknown-time-possible.ozen:19:5-19:41 args=["plate"
 result error errors=2 warnings=1 infos=3
 exit 1
 info ASM007 provisionalValue unknown-time-possible.ozen:7:14-7:42 args=["cut"]: provisional value
-info EST016 heatingNotJudged unknown-time-possible.ozen:8:14-8:36 args=["simmer", "Pork", "done"]: heating not judged
 info ASM007 provisionalValue unknown-time-possible.ozen:12:16-12:29 args=["peel"]: provisional value
 info SCH006 washInserted unknown-time-possible.ozen:12:16-12:55 args=["board#1", "rawMeat"]: wash inserted
 info SCH006 washInserted unknown-time-possible.ozen:12:16-12:55 args=["knife#1", "rawMeat"]: wash inserted
 info ASM010 estimatedDuration unknown-time-possible.ozen:13:14-13:55 args=["simmer", "425..819 s", "heating"]: estimated duration
 info ASM007 provisionalValue unknown-time-possible.ozen:19:5-19:41 args=["plate"]: provisional value
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=0 infos=7
+result ok errors=0 warnings=0 infos=6
 exit 0

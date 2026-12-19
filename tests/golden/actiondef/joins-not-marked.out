@@ -27,14 +27,12 @@ ir mixed
   %5 = op combine %2, %4 : Lettuce<form: pieces(biteSize)>, Tomato<form: pieces(dice, 3 mm)> -> Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(dice, 3 mm)>> 250..300 g with RawEdible [0 s]
   %6 = op mix %5 : Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(dice, 3 mm)>> -> Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(dice, 3 mm)>> 250..300 g with RawEdible [hands, MixingBowl; 30..120 s]
 info SCH009 criticalPath joins-not-marked.ozen:7:8-7:14 args=["1200 s"]: critical path
-info EST016 heatingNotJudged joins-not-marked.ozen:12:16-12:52 args=["boil", "Pork", "done"]: heating not judged
 info SCH009 criticalPath joins-not-marked.ozen:14:8-14:16 args=["30 s"]: critical path
 info SCH009 criticalPath joins-not-marked.ozen:21:8-21:12 args=["3180 s"]: critical path
 info SCH003 variantChosen joins-not-marked.ozen:27:16-27:45 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath joins-not-marked.ozen:29:8-29:15 args=["240 s"]: critical path
 info SCH009 criticalPath joins-not-marked.ozen:38:8-38:13 args=["300 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=7
+result ok errors=0 warnings=0 infos=6
 exit 0
 info SCH009 criticalPath joins-not-marked.ozen:7:8-7:14 args=["1200 s"]: critical path
 info SCH009 criticalPath joins-not-marked.ozen:14:8-14:16 args=["30 s"]: critical path

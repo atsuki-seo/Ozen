@@ -1,12 +1,8 @@
 info EST007 estimatesOverride wait-short.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: estimates override
 info SCH009 criticalPath wait-short.ozen:3:8-3:15 args=["4080 s"]: critical path
-info EST016 heatingNotJudged wait-short.ozen:5:15-5:60 args=["deepFry", "Chicken", "done"]: heating not judged
 info SCH009 criticalPath wait-short.ozen:8:8-8:14 args=["11880 s"]: critical path
-info EST016 heatingNotJudged wait-short.ozen:10:15-10:60 args=["deepFry", "Chicken", "done"]: heating not judged
 info SCH009 criticalPath wait-short.ozen:15:8-15:15 args=["7680 s"]: critical path
-info EST016 heatingNotJudged wait-short.ozen:17:15-17:60 args=["deepFry", "Chicken", "done"]: heating not judged
 info SCH009 criticalPath wait-short.ozen:21:8-21:20 args=["18480 s"]: critical path
-info EST016 heatingNotJudged wait-short.ozen:23:15-23:60 args=["deepFry", "Chicken", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=9
+result ok errors=0 warnings=0 infos=5
 exit 0

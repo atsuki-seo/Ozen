@@ -4,7 +4,5 @@ recipe porkGinger
   %2 = fry(pork/3, 480 s) : Pork<doneness: done, browning: light> 200 g
   %3 = fry(pork/3, 480 s) : Pork<doneness: done, browning: light> 200 g
 info SCH002 kitchenDependent capacity-compile-time.ozen:12:29-12:49 args=["kitchen.pan.capacity"]: kitchen dependent
-info EST016 heatingNotJudged capacity-compile-time.ozen:14:17-14:43 args=["fry", "Pork", "done"]: heating not judged
-estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=1
 exit 0

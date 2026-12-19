@@ -2,7 +2,5 @@ recipe stew
   pork : Pork 200 g
   %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light> 200 g
 info SCH009 criticalPath untaken-buy.ozen:2:8-2:12 args=["300 s"]: critical path
-info EST016 heatingNotJudged untaken-buy.ozen:10:17-10:33 args=["fry", "Pork", "done"]: heating not judged
-estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=1
 exit 0

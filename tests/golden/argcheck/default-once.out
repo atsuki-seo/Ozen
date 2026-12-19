@@ -1,6 +1,4 @@
 error TYP015 type default-once.ozen:2:35-2:38 args=["Heat", "Quantity"]: type
-info EST016 heatingNotJudged default-once.ozen:4:17-4:42 args=["fry", "Pork", "done"]: heating not judged
 info SCH009 criticalPath default-once.ozen:7:8-7:13 args=["180 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=1
 exit 1

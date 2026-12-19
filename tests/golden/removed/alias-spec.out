@@ -3,8 +3,6 @@ error SYN018 removedSyntax alias-spec.ozen:3:23-3:31 args=["alias of a mixture",
 error SYN018 removedSyntax alias-spec.ozen:4:23-4:30 args=["alias of a mixture", "dish"]: removed syntax
 info SCH009 criticalPath alias-spec.ozen:8:8-8:12 args=["900 s"]: critical path
 info SCH009 criticalPath alias-spec.ozen:16:8-16:12 args=["300 s"]: critical path
-info EST016 heatingNotJudged alias-spec.ozen:20:16-20:35 args=["fry", "Belly", "done"]: heating not judged
 info SCH009 criticalPath alias-spec.ozen:22:8-22:14 args=["300 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=4
+result error errors=3 warnings=0 infos=3
 exit 1

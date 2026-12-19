@@ -1,8 +1,6 @@
-info EST016 heatingNotJudged pan-capacity.ozen:19:15-19:31 args=["fry", "Pork", "done"]: heating not judged
-info EST016 heatingNotJudged pan-capacity.ozen:25:15-25:31 args=["fry", "Pork", "done"]: heating not judged
 warning SCH013 equipmentOverflow pan-capacity.ozen:25:15-25:31 args=["FryingPan", "600 g", "300 g"]: equipment overflow
 info ASM011 volumeUnknown pan-capacity.ozen:31:15-31:34 args=["Mystery", "FryingPan"]: volume unknown
 info EST016 heatingNotJudged pan-capacity.ozen:31:15-31:34 args=["fry", "Mystery", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=4
+result ok errors=0 warnings=1 infos=2
 exit 0

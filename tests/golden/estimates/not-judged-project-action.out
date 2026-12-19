@@ -1,7 +1,8 @@
+info EST007 estimatesOverride not-judged-project-action.ozen:6:1-14:2 args=["Pork", "estimates.ingredients"]: estimates override
 info SCH009 criticalPath not-judged-project-action.ozen:15:8-15:14 args=["240 s"]: critical path
 info EST016 heatingNotJudged not-judged-project-action.ozen:17:14-17:59 args=["sear", "Pork", "done"]: heating not judged
 info SCH009 criticalPath not-judged-project-action.ozen:19:8-19:13 args=["240 s"]: critical path
 warning EST013 shortHeating not-judged-project-action.ozen:21:14-21:58 args=["fry", "Pork", "60 s", "300..360 s"]: short heating
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=3
+result ok errors=0 warnings=1 infos=4
 exit 0

@@ -2,7 +2,5 @@ info ASM002 noPlating recipe-arg-external.ozen:2:8-2:20 args=["ramenTopping"]: n
 info ASM004 unlimitedEquipment recipe-arg-external.ozen:2:8-2:20: unlimited equipment
 info SCH009 criticalPath recipe-arg-external.ozen:2:8-2:20 args=["180 s"]: critical path
 info ASM003 externalIngredient recipe-arg-external.ozen:2:21-2:25 args=["pork", "Pork<form: pieces>"]: external ingredient
-info EST016 heatingNotJudged recipe-arg-external.ozen:3:15-3:31 args=["fry", "Pork", "done"]: heating not judged
-estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=5
+result ok errors=0 warnings=0 infos=4
 exit 0

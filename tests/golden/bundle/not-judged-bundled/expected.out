@@ -1,8 +1,9 @@
+info EST007 estimatesOverride recipes/dinner.ozen:1:1-9:2 args=["Pork", "estimates.ingredients"]: estimates override
 info SCH009 criticalPath recipes/dinner.ozen:11:8-11:14 args=["300 s"]: critical path
 warning EST013 shortHeating recipes/dinner.ozen:16:14-16:56 args=["fry", "Pork", "1 s", "300..360 s"]: short heating
 info EST016 heatingNotJudged recipes/dinner.ozen:17:14-17:36 args=["simmer", "Dashi", "done"]: heating not judged
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0
 bundle {
   std: "{{STD_VERSION}}"

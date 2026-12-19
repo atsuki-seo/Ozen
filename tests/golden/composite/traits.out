@@ -32,10 +32,7 @@ recipe onionSalad
   onion : Onion 1 pcs
   %1 = combine([lettuce, onion]) : Mixture<contains Lettuce, contains Onion> 250..350 g with RawEdible
 info SCH009 criticalPath traits.ozen:7:8-7:16 args=["360 s"]: critical path
-info EST016 heatingNotJudged traits.ozen:12:24-12:40 args=["fry", "Pork", "done"]: heating not judged
-info EST016 heatingNotJudged traits.ozen:12:42-12:58 args=["fry", "Beef", "done"]: heating not judged
 info SCH009 criticalPath traits.ozen:15:8-15:20 args=["360 s"]: critical path
-info EST016 heatingNotJudged traits.ozen:20:24-20:40 args=["fry", "Pork", "done"]: heating not judged
 error TYP006 stateRequired traits.ozen:21:13-21:18 args=["tenderize", "x", "mixed"]: state required
 info SCH009 criticalPath traits.ozen:23:8-23:18 args=["360 s"]: critical path
 error TYP006 stateRequired traits.ozen:28:16-28:21 args=["whip", "x", "sugar"]: state required
@@ -43,6 +40,5 @@ info SCH009 criticalPath traits.ozen:30:8-30:18 args=["60 s"]: critical path
 error SAF001 undercooked traits.ozen:38:36-38:41 args=["Pork", "raw"]: undercooked
 info SCH009 criticalPath traits.ozen:41:8-41:16 args=["0 s"]: critical path
 info SCH009 criticalPath traits.ozen:48:8-48:18 args=["0 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=9
+result error errors=3 warnings=0 infos=6
 exit 1

@@ -1,6 +1,5 @@
 info SCH009 criticalPath lid-only-simmer.ozen:2:8-2:16 args=["900 s"]: critical path
 info SCH009 criticalPath lid-only-simmer.ozen:9:8-9:14 args=["1200 s"]: critical path
-info EST016 heatingNotJudged lid-only-simmer.ozen:14:16-14:66 args=["boil", "Pork", "done"]: heating not judged
 error NAM013 unknownArgument lid-only-simmer.ozen:14:53-14:65 args=["boil", "lid"]: unknown argument
 info SCH009 criticalPath lid-only-simmer.ozen:16:8-16:22 args=["1320 s"]: critical path
 info EST016 heatingNotJudged lid-only-simmer.ozen:21:16-21:71 args=["boilFromCold", "Potato", "done"]: heating not judged
@@ -9,14 +8,12 @@ info SCH009 criticalPath lid-only-simmer.ozen:23:8-23:17 args=["900 s"]: critica
 info EST016 heatingNotJudged lid-only-simmer.ozen:28:18-28:78 args=["parboil", "Carrot", "par"]: heating not judged
 error NAM013 unknownArgument lid-only-simmer.ozen:28:65-28:77 args=["parboil", "lid"]: unknown argument
 info SCH009 criticalPath lid-only-simmer.ozen:30:8-30:13 args=["180 s"]: critical path
-info EST016 heatingNotJudged lid-only-simmer.ozen:34:16-34:46 args=["fry", "Pork", "done"]: heating not judged
 error NAM013 unknownArgument lid-only-simmer.ozen:34:33-34:45 args=["fry", "lid"]: unknown argument
 info SCH009 criticalPath lid-only-simmer.ozen:36:8-36:17 args=["480 s"]: critical path
-info EST016 heatingNotJudged lid-only-simmer.ozen:41:15-41:74 args=["deepFry", "Chicken", "done"]: heating not judged
 error NAM013 unknownArgument lid-only-simmer.ozen:41:61-41:73 args=["deepFry", "lid"]: unknown argument
 info SCH009 criticalPath lid-only-simmer.ozen:43:8-43:13 args=["3180 s"]: critical path
 info SCH003 variantChosen lid-only-simmer.ozen:48:16-48:63 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 error NAM013 unknownArgument lid-only-simmer.ozen:48:50-48:62 args=["cookRice", "lid"]: unknown argument
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=6 warnings=0 infos=13
+result error errors=6 warnings=0 infos=10
 exit 1

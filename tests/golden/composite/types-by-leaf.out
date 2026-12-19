@@ -1,9 +1,5 @@
 info SCH009 criticalPath types-by-leaf.ozen:13:8-13:17 args=["960 s"]: critical path
-info EST016 heatingNotJudged types-by-leaf.ozen:20:13-20:55 args=["boil", "Pork", "done"]: heating not judged
-info EST016 heatingNotJudged types-by-leaf.ozen:20:57-20:100 args=["boil", "Pork", "done"]: heating not judged
 info SCH009 criticalPath types-by-leaf.ozen:22:8-22:18 args=["960 s"]: critical path
-info EST016 heatingNotJudged types-by-leaf.ozen:29:24-29:66 args=["boil", "Pork", "done"]: heating not judged
-info EST016 heatingNotJudged types-by-leaf.ozen:29:68-29:111 args=["boil", "Pork", "done"]: heating not judged
 info SCH009 criticalPath types-by-leaf.ozen:32:8-32:17 args=["60 s"]: critical path
 error SAF001 undercooked types-by-leaf.ozen:37:3-37:27 args=["Beef", "raw"]: undercooked
 error SAF001 undercooked types-by-leaf.ozen:37:3-37:27 args=["Pork", "raw"]: undercooked
@@ -12,6 +8,5 @@ error SAF001 undercooked types-by-leaf.ozen:45:3-45:20 args=["Beef", "raw"]: und
 error SAF001 undercooked types-by-leaf.ozen:45:3-45:20 args=["Pork", "raw"]: undercooked
 info SCH009 criticalPath types-by-leaf.ozen:47:8-47:17 args=["600 s"]: critical path
 info SCH009 criticalPath types-by-leaf.ozen:54:8-54:18 args=["600 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=4 warnings=0 infos=10
+result error errors=4 warnings=0 infos=6
 exit 1

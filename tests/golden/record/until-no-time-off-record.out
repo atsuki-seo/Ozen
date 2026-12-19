@@ -14,7 +14,7 @@ record stewedPork checks=off
   argument %3 time unstated
   argument %3 heat stated
   argument %3 until stated
-  duration %3 unstated
+  duration %3 estimate
   step %5 peel stated
   duration %5 definition
   step %6 cut stated
@@ -28,7 +28,8 @@ record stewedPork checks=off
   duration %7 unstated
   step %9 mix stated
   duration %9 definition
-warning SCH012 durationUnknown until-no-time-off-record.ozen:8:16-8:66 args=["simmer"]: duration unknown
+info ASM010 estimatedDuration until-no-time-off-record.ozen:8:16-8:66 args=["simmer", "600..900 s", "heating"]: estimated duration
 warning SCH012 durationUnknown until-no-time-off-record.ozen:9:17-9:91 args=["fry"]: duration unknown
-result ok errors=0 warnings=2 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=1 infos=1
 exit 0
