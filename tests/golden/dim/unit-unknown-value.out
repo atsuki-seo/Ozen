@@ -1,0 +1,6 @@
+error NAM011 unknownUnit unit-unknown-value.ozen:1:20-1:26 args=["zork"]: unknown unit
+error NAM011 unknownUnit unit-unknown-value.ozen:2:13-2:19 args=["zork"]: unknown unit
+error TYP001 dimension unit-unknown-value.ozen:4:14-4:23 args=["Mass", "Time"]: dimension
+info SCH009 criticalPath unit-unknown-value.ozen:5:8-5:11 args=["60 s"]: critical path
+result error errors=3 warnings=0 infos=1
+exit 1

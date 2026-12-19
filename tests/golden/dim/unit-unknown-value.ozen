@@ -1,0 +1,10 @@
+unit lump : Mass = 2 zork
+unit heap = 3 zork
+unit pile = 2 lump
+unit mixed = 1 g 2 min
+recipe tea {
+  ingredients {
+    water: 100 ml
+  }
+  let warmed = warm(water)
+}
