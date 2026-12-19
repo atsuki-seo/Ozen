@@ -1,0 +1,4 @@
+info ASM007 provisionalValue internal-people-exact.ozen:5:5-5:43 args=["plate"]: provisional value
+error KIT003 vesselShortage internal-people-exact.ozen:5:5-5:43 args=["FlatPlate", "9999", "2"]: vessel shortage
+result error errors=1 warnings=0 infos=1
+exit 1
