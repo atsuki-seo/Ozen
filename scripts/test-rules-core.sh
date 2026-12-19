@@ -904,6 +904,52 @@ expect size-other-files-ok "$r" 0 "size: 2 items, 0 failed" size
 r=$(new_repo); echo x > "$r/README"; commit "$r"
 expect size-empty-input "$r" 1 "size: 0 items, 1 failed" size
 
+# bounds: no array of core/src bounded by a literal above 8; a row's constant, OZNI_U64_DIGITS and a literal of 8 pass
+# bounds_repo: core/src/a.c with a row's array, a digits buffer, an array of 8, a commented array and a subscript, and
+# core/src/a.h with a struct's member of 2
+bounds_repo() {
+  local r
+  r=$(new_repo); mkdir -p "$r/core/src"
+  cat > "$r/core/src/a.c" <<'EOF'
+static int take(value params[OZNI_LV_actionParams], int n) {
+  char num[OZNI_U64_DIGITS];
+  ozni_index kinds[8], more[OZNI_LV_allergens + 1];
+  // char note[64];
+  const char *s = "x[64];";
+  return params[16].n + kinds[n] + num[0] + s[0] + more[0];
+}
+EOF
+  printf 'typedef struct pair {\n  int both[2];\n} pair;\n' > "$r/core/src/a.h"
+  commit "$r"
+  printf '%s\n' "$r"
+}
+r=$(bounds_repo)
+expect bounds-ok "$r" 0 "bounds: 5 items, 0 failed" bounds
+r=$(bounds_repo); sed -i 's/char num\[OZNI_U64_DIGITS\];/char num[16];/' "$r/core/src/a.c"; commit "$r"
+expect bounds-literal "$r" 1 "bounds: 5 items, 1 failed" bounds
+saw bounds-literal-shown '      | core/src/a.c:2: char num[16]'
+r=$(bounds_repo); sed -i 's/int both\[2\];/int both[2];\n  ozni_rat gaps[64];/' "$r/core/src/a.h"; commit "$r"
+expect bounds-header "$r" 1 "bounds: 6 items, 1 failed" bounds
+saw bounds-header-shown '      | core/src/a.h:3: ozni_rat gaps[64]'
+r=$(bounds_repo); printf 'uint32_t digits(char out[20], uint64_t v);\n' >> "$r/core/src/a.h"; commit "$r"
+expect bounds-param "$r" 1 "bounds: 6 items, 1 failed" bounds
+saw bounds-param-shown '      | core/src/a.h:4: char out[20]'
+r=$(bounds_repo); sed -i 's/kinds\[8\], more/kinds[8], done[9], more/' "$r/core/src/a.c"; commit "$r"
+expect bounds-second-declarator "$r" 1 "bounds: 6 items, 1 failed" bounds
+saw bounds-second-declarator-shown '      | core/src/a.c:3: ozni_index done[9]'
+r=$(bounds_repo); sed -i 's/kinds\[8\]/kinds[2 * 16]/' "$r/core/src/a.c"; commit "$r"
+expect bounds-expression "$r" 1 "bounds: 5 items, 1 failed" bounds
+r=$(bounds_repo); printf 'static ozni_index pairs[OZNI_LV_diners][2];\n' >> "$r/core/src/a.c"; commit "$r"
+expect bounds-row-ok "$r" 0 "bounds: 6 items, 0 failed" bounds
+r=$(bounds_repo); printf 'static char last[8];\n' >> "$r/core/src/a.c"; commit "$r"
+expect bounds-eight-ok "$r" 0 "bounds: 6 items, 0 failed" bounds
+r=$(bounds_repo); printf 'uint32_t digits(char out[OZNI_U64_DIGITS], uint64_t v);\n' >> "$r/core/src/a.h"; commit "$r"
+expect bounds-digits-ok "$r" 0 "bounds: 6 items, 0 failed" bounds
+r=$(bounds_repo); mkdir -p "$r/cli/src"; printf 'static char dir[4096];\n' > "$r/cli/src/main.c"; commit "$r"
+expect bounds-other-folder-ok "$r" 0 "bounds: 5 items, 0 failed" bounds
+r=$(new_repo); echo x > "$r/README"; commit "$r"
+expect bounds-empty-input "$r" 1 "bounds: 0 items, 1 failed" bounds
+
 # speed: the fake build-plain.sh copies the commit's ozen.sh as its command, so a tag and HEAD each sleep as written
 # speed_repo HEAD_BODY [TAG_BODY]: a tag v0.1.0 whose command runs TAG_BODY (sleep 0.05 s), then HEAD, whose
 # command runs HEAD_BODY. The third command checks the generated recipe, the one argument that is an absolute path.
