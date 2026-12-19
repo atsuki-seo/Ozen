@@ -1,0 +1,8 @@
+error TYP003 vagueAmount options-type-default.ozen:5:11-5:23 args=["salt"]: vague amount
+error NAM017 unknownDiagnostic options-type-default.ozen:12:30-12:34 args=["zork"]: unknown diagnostic
+result error errors=2 warnings=0 infos=0
+exit 1
+warning TYP003 vagueAmount options-type-default.ozen:5:11-5:23 args=["salt"]: vague amount
+error NAM017 unknownDiagnostic options-type-default.ozen:12:30-12:34 args=["zork"]: unknown diagnostic
+result error errors=1 warnings=1 infos=0
+exit 1

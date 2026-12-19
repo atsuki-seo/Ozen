@@ -1,0 +1,17 @@
+// args: check --options home
+// args: check --options loose
+recipe broth {
+  ingredients {
+    salt: [any amount]
+    water: 200 ml
+  }
+  let soup = mix([salt, water])
+}
+type StrictOptions : Options {
+  deny: [DiagnosticName] = [vagueAmount]
+  allow: [DiagnosticName] = [zork]
+}
+options home : StrictOptions {}
+options loose : StrictOptions {
+  deny: []
+}
