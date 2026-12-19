@@ -1819,7 +1819,7 @@ caps out of scope, and whether the dishes P4-2's comparison lists are hot.
 | S78 | documents | S78's greps of `docs/gates.md` and `reference/language.md` | leave `docs/gates.md` without the new lints | P2-1, P3-3 |
 | S63 | real path | `G-OJ-SAME` at each gate | change an output no line names | every gate |
 | S64 | surface | `G-OJ-SURFACE` | change `estimates/prelude.ozen` | every gate |
-| S65 | data | `G-CORE-DIAG-REGISTRY`, `G-CORE-DIAG-APPEND` | remove the new code's `ja.ftl` key | P1-4, P3-1 |
+| S65 | data | `G-CORE-DIAG-REGISTRY`, `G-CORE-DIAG-APPEND`, `G-STD-PHRASES` | remove the new code's `ja.ftl` key | P1-4, P3-1 |
 | S66 | cost | `G-OJ-LINT-TIME` | make `bounds` read each file 100 times | P3-4, P5-2 |
 | S67 | safety, cost | `G-CORE-SAFETY-SWEEP`, `G-CORE-SPEED` | make the people's count read the diners first | every gate |
 | S68 | end | the end commit's `grep -c 'plan:plans/ozen-one-judgment.md' ci/goals.tsv` is 0 | leave a `plan:` row | P5-3 |
@@ -1844,6 +1844,34 @@ scheduler's bound for an unknown time stay out of scope with their reasons (§1,
 Aspects that do not apply: platforms (no code of this plan is per platform; the `wasm` and platform jobs run the
 goldens, `G-OJ-CI`); time and order beyond S59 (no claim is about the order of steps or the time of a schedule but
 the units of S33, which the schedule prints); persistence beyond S54 (nothing else is saved).
+
+P5-1's audit (2026-12-19), of §1, §4 with §4.10, §8, §3's "Found by" paragraphs, §2's re-decisions and the goldens and
+cases the range adds. Each item is fixed with its test first, added, answered or put out of scope:
+
+| Item | What was missing | Test, answer or place | Break it by |
+| --- | --- | --- | --- |
+| An options type's default levels (D12, D13) | a fault of P1-3: `ozni_decl_default` checked a default of `allow`, `warn` or `deny`, a list of `DiagnosticName`, as a record and refused every name with `TYP015 type ["Record", "Value"]` (the range start gave none), and `options_levels` read the block and the flags only, not the type's default (P1-3's candidate) | golden `levels/options-type-default` (red at its parent): the default is read by a block that does not write the field, a written list wins, an unknown name in the default is `NAM017`; `ozni_sema_check_levels` with its line of `scripts/deciders.txt` (2) | check the default as a record again; read the block's lists only |
+| A unit's value naming an unknown unit (D6, U5) | `unit lump : Mass = 2 zork` and `unit mixed = 1 g 2 min` were unresolved with no diagnostic (P1-1's candidate) | golden `dim/unit-unknown-value` (red at its parent): `NAM011 unknownUnit` and `TYP001 dimension` at the value, from the build | let the build's `qty_parts` report nothing |
+| A make's servings that is not whole (D16) | `make salad(servings: 2.5)` bound the value with no place, so the made recipe's count of plates refused it with no `TYP045` (P3-1's candidate) | golden `people/make-servings-not-whole` (red at its parent): `TYP045` at the make's argument, named or positional, with the trail of the make's frame (`count_at`'s `trail`); a whole `3` still counts three plates | reset `servings_at` where `ozni_sema_eval_param` reads a bound `servings` |
+| `min` and `max` of two dimensions in a `takes` (D10, U3) | the `takes` named `[FIRST, SECOND]` where the call names `[SECOND, FIRST]`, the found dimension first (P2-1's candidate) | golden `builtins/min-max-dimension` (red at its parent) | report the built-ins' mismatch through `takes_both` |
+| S77's break | no golden held a string that `ozni_buf_json` and `ozni_buf_ozen_string` write apart (P4-1's correction) | the pin `syntax/multiline-string-tab` (`debug ast` of a `"""` string with a quote, a backslash and a tab; green at its parent and at the range start) | `render.c:347` written with `ozni_buf_json` fails it alone (measured) |
+| `put_json_food` (D19, U2) | the schedule's `TYPE/STATE` was written between quotes with no escape (P4-1's candidate) | written with `ozni_out_json_name` of the joined name; no input can fail first, since both names are identifiers (`lex_word`), so `G-OJ-SAME` with no line of §9 is the test. The other words `defs.c` and `record_out.c` write between quotes are the core's own constants (a keyword of the grammar, a slot's origin), not written text | — |
+| Named bounds above 8 (D18) | `G-CORE-BOUNDS` passes a named constant (P3-3's candidate) | `OZNI_MAX_DIMS` is tied to the row `dimensions` by a `static_assert` in `units.c` (15 stops the build, measured). `ANNOTATION_TARGETS` (10), `OZNI_TABLE_BLOCKS` (26) and the counts of enums size tables of the core itself, which no written program can pass: answered, no change | — |
+| A cycle of `vesselOrder` properties | P3-3 made the walk of a plate's vessel names stop past `typeDepth`; no golden held a property that names itself, on which the range start's build stops with a segmentation fault | the pin `vessels/order-cycle` (`MAC005 ["typeDepth", "32"]`; green at its parent). Naming the cycle as `TYP044` names a cycle of kinds is not D17's (properties are not kinds): a candidate for a later plan | — |
+| The `dinersUnread` check (D13, re-decided after P1-3) | no claim of §4 and no row above | goldens `safety/options-type-diners-name`, `safety/options-type-other-fields`; `G-CORE-SAFETY-SWEEP` (§3, "Found by P1-3") | remove the call in `ozni_decl_check`: the golden fails and the sweep gives 3 silent |
+| `ozni_sema_entry_units` (P3-1) | a decider §4.10 does not name | its line of `scripts/deciders.txt` (4), `G-CORE-LAYERS` rule `calls` | read an entry's `count` outside it |
+| S65's break | the removed `ja.ftl` key is caught by `G-STD-PHRASES`, not by `G-CORE-DIAG-REGISTRY` (P1-4) | S65's row above names `G-STD-PHRASES` | as the row |
+| Breaks no output can show | S6, S16, S31, S32, S46 and S76's second break, as written, change no golden (§3 for each); S52's and S53's breaks are `G-OJ-ONE` f and `G-CORE-WRITERS` (P4-1's corrections) | the break each paragraph of §3 names instead: S7 and S70 for S6, the load not resolving a default's names for S16, `calls` for S31, the diners read first for S32, a walk past `typeDepth` stopping as at a cycle for S46; no input can tell S76's two orders apart (answered) | as §3 names |
+| D20 not carried out | S56–S62 and S78's `G-STD-HEAT-TEMP` have no golden, lint or case on `main`: their rows describe the branch `e42-work` | answered by D20's re-decision; at `HEAD` S62's grep gives 1 and S78's grep of `docs/gates.md` 1 (measured), as the range start's rule of `temp` stays | — |
+| §4.10's table | it lacks what the tasks added | codes: `SAF009 dinersUnread`; functions: `ozni_sema_entry_units`, `ozni_sema_check_diner_fields`, `ozni_limit_value`, `ozni_intern_capital`, `ozni_sema_array`, `ozni_sema_check_levels`, `ozni_sema_levels_type`; the built-ins' identifier comes from the X macro, not a column (P2-1); the item `DiagnosticName` of `lang_items.def` (P5-1) | — |
+| The silent limits P3-3's tables lift | no golden past each old bound (a choice's 16 options, a plate's 16 items, …) | answered: §4 claims them unchanged (S49), `G-CORE-BOUNDS` holds the form and `G-CORE-OOM` the allocations; a golden per old bound would pin a size no input of the comparison reaches | — |
+| `made_portions`' tuple past `combineItems` (P3-2) | no golden | not reached: a recipe whose result is a tuple of 65 parts could not be written in a probe (the body's last call of an action of 65 outputs gives the make no tuple); the row's `MAC005` is shown for a list by `limits/internal-combineItems-over`. Left named | — |
+| P3-3's two faults under `G-CORE-OOM` | no claim | `G-CORE-OOM` (`until/same-value`, allocation 44 of 45; `settle`'s waves) | — |
+| The estimates' ninth source | `estimate.c:126` keeps 8 names of sources and drops the ninth with no diagnostic (P3-3's candidate; probe: ten sources on one `simmer` print `sources=s1,…,s8`, and the JSON's `estimates.sources` the same) | out of scope: the sources are collected by the estimates' models (`reading`'s `used`), plan F's part (§1) | — |
+| `build_one`'s buffers (`cli/src/main.c`) | a module name past 2,047 bytes is built into a cut folder | out of scope: no file of `cli/` changes (D5, `G-OJ-SURFACE`) | — |
+
+The items of §8 were read for a command that could decide them: none can, and the last item concerns the branch
+`e42-work`, since D20 was not carried out on `main`.
 
 ---
 
@@ -1962,7 +1990,7 @@ P4-1's writer; P4-3 changes no output and follows them.
 - Whether the messages of the new codes (`kindCycle`, `wholeCount`) and of `MAC005` for the new rows read well in both languages — Reason a command cannot decide: the checks prove the phrases exist and are used; whether a sentence is clear to a cook is a reading.
 - The record's coverage, which stops at line 10,000 of a file (§1) — Reason a command cannot decide: it is a cap of an output, which no golden reaches; whether a longer file is worth a change of the record's form is the owner's choice.
 - `repeat`'s argument `Range` in `TYP015 type ["Count", "Range"]` for `repeat 2.5` and `repeat 100001` (§1, out of scope) — Reason a command cannot decide: it reports and changes nothing; whether a better word is worth a change of that diagnostic's arguments is the owner's choice.
-- For the inputs that P4-2's comparison lists as gaining a `TYP042`, a thawed `Liquid` or another diagnostic from `temp: hot` (the exact lines of §9, which the comparison enumerates), whether the new judgment is the right one for that dish (D20 sets `temp` on every leaf of a heated pot) — Reason a command cannot decide: the comparison lists the inputs whose judgment changed; whether a cook would call that dish hot is a reading of the dish.
+- On the branch `e42-work` (D20 is not carried out on `main`), for the inputs that P4-2's comparison lists as gaining a `TYP042`, a thawed `Liquid` or another diagnostic from `temp: hot` (the exact lines of §9, which the comparison enumerates), whether the new judgment is the right one for that dish (D20 sets `temp` on every leaf of a heated pot) — Reason a command cannot decide: the comparison lists the inputs whose judgment changed; whether a cook would call that dish hot is a reading of the dish.
 
 ---
 
