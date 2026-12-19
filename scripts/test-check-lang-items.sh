@@ -89,6 +89,8 @@ EOF
 #define OZNI_NAME "ozen"
 EOF
   printf 'min # the built-in function min, not the unit\n' > "$work/case/allow.txt"
+  # The layer of each file of the core, in the form of scripts/layers.txt, which the rule analysis only reads.
+  printf 'core/sema.c\tcheck\ncore/ozni.h\tbase\n' > "$work/case/layers.txt"
   git -C "$work/case" init -q
 }
 
@@ -205,6 +207,37 @@ check "a second table without rows" 2 "" "no row in $work/case/core/estimate_ite
 fresh
 libraries+=(--std "$work/case/estimates")
 check "a second library folder without files" 2 "" "no .ozen file in $work/case/estimates"
+
+# A row of the second table with an owner is declared by that owner, as a row of the first table is.
+fresh
+second_table
+echo 'OZNI_LANG(low, value, Heat, "a heat of a step")' >> "$work/case/core/estimate_items.def"
+check estimates-owner-undeclared 1 \
+  "lang-items: 19 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
+  "not declared: low (a value of Heat)"
+
+# A file reads a row through its owner, its index or its place in its owner's values, or through the text of a .def
+# file, as well as by its name.
+fresh
+cat >> "$work/case/table.def" <<'TABLE'
+OZNI_LANG(Onion, ingredient, _, "an ingredient that the check and the analysis read")
+OZNI_LANG(raw, value, doneness, "the state before heating")
+TABLE
+cat > "$work/case/core/state.c" <<'C'
+static bool heated(Str axis) { return str_is(axis, LANG_OWNER(doneness, raw)); }
+static int levels(void) { return LANG_INDEX(cleaning, none, wash) + OZNI_LANG_N_Cleanup; }
+static const char *preferred(int k) { return LANG_NTH(Preference, fewerWashes, k); }
+C
+printf 'OZNI_FIELD("ingredient", "base", VALUE, "Onion", "", ONCE)\n' > "$work/case/core/fields.def"
+cat > "$work/case/core/estimate.c" <<'C'
+static bool read(Str a, Str b) {
+  return str_is(a, LANG(Onion)) || str_is(b, LANG_OF(doneness, raw)) || str_is(b, LANG_OF(cleaning, wash)) ||
+         str_is(b, LANG_OF(Preference, lessWaiting)) || str_is(b, LANG_OF(Cleanup, afterMeal));
+}
+C
+printf 'core/state.c\tcheck\ncore/fields.def\tcheck\ncore/estimate.c\tanalysis\n' >> "$work/case/layers.txt"
+check shared-item-owner-ok 0 \
+  "lang-items: 19 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 fresh
 echo 'OZNI_LANG(cut, value, shape, "a value with parameters")' >> "$work/case/table.def"
