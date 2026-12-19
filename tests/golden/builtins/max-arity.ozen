@@ -1,0 +1,15 @@
+// args: check
+action restMax(x: Food, wait: Time) -> x {
+  uses hands
+  takes max(wait)
+  waits: true
+}
+action soakMax(x: Food, wait: Time, more: Time) -> x {
+  uses hands
+  takes max(wait, more, wait)
+  waits: true
+}
+recipe dish {
+  let high = max(2 min)
+  let top = max(1 min, 2 min, 3 min)
+}

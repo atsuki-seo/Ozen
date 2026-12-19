@@ -1,0 +1,7 @@
+error TYP015 type len-arity.ozen:4:13-4:17 args=["List", "Quantity"]: type
+error NAM012 arity len-arity.ozen:9:24-9:26 args=["len"]: arity
+info SCH009 criticalPath len-arity.ozen:12:8-12:12 args=["0 s"]: critical path
+error TYP015 type len-arity.ozen:16:17-16:22 args=["List", "Quantity"]: type
+error NAM012 arity len-arity.ozen:17:27-17:28 args=["len"]: arity
+result error errors=4 warnings=0 infos=1
+exit 1

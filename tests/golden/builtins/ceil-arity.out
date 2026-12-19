@@ -1,0 +1,6 @@
+error NAM012 arity ceil-arity.ozen:4:20-4:24 args=["ceil"]: arity
+error NAM012 arity ceil-arity.ozen:4:26-4:30 args=["ceil"]: arity
+info SCH009 criticalPath ceil-arity.ozen:7:8-7:12 args=["0 s"]: critical path
+error NAM012 arity ceil-arity.ozen:8:24-8:29 args=["ceil"]: arity
+result error errors=3 warnings=0 infos=1
+exit 1

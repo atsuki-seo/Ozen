@@ -1,0 +1,9 @@
+// args: check
+action restNamed(x: Food, wait: Time) -> x {
+  uses hands
+  takes 1 min * ceil(2.5, foo: 1)
+  waits: true
+}
+recipe dish {
+  let up = ceil(2.5, foo: 1)
+}

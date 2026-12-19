@@ -1,0 +1,7 @@
+error NAM012 arity max-arity.ozen:4:9-4:18 args=["max"]: arity
+error NAM012 arity max-arity.ozen:9:25-9:29 args=["max"]: arity
+info SCH009 criticalPath max-arity.ozen:12:8-12:12 args=["0 s"]: critical path
+error NAM012 arity max-arity.ozen:13:14-13:24 args=["max"]: arity
+error NAM012 arity max-arity.ozen:14:31-14:36 args=["max"]: arity
+result error errors=4 warnings=0 infos=1
+exit 1

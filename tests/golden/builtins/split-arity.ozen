@@ -1,0 +1,12 @@
+// args: check
+action restSplit(x: Food, wait: Time) -> x {
+  uses hands
+  takes split(x, 100 g, wait)
+  waits: true
+}
+recipe dish {
+  ingredients {
+    rice: 300 g
+  }
+  let (most, rest) = split(rice, 100 g, 5 g)
+}

@@ -1,0 +1,9 @@
+// args: check
+action restMin(x: Food, wait: Time) -> x {
+  uses hands
+  takes min(wait, wait, wait)
+  waits: true
+}
+recipe dish {
+  let low = min(1 min, 2 min, 3 min)
+}

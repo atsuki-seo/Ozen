@@ -89,6 +89,17 @@ OZNI_FIELD("part.props", "density", QUANTITY, "Mass/Volume", "", ONCE, part_prop
 EOF
   printf 'OZNI_FIELD("ingredient.heating", "at", QUANTITY, "Length", "", ONCE, ingredient_heating_at)\n' \
     > "$r/core/src/estimate_fields.def"
+  printf 'OZNI_BUILTIN(ceil, 1, QTY, NONE, SAME)\nOZNI_BUILTIN(split, 2, FOOD, QTY, FOOD)\n' > "$r/core/src/builtins.def"
+  mkdir -p "$r/tests/golden/builtins"
+  for b in ceil split; do
+    g=$r/tests/golden/builtins/$b-arity
+    printf '// args: check\naction rest(wait: Time) {\n  takes %s(wait, wait, wait)\n}\n' "$b" > "$g.ozen"
+    printf 'recipe dish {\n  let a = %s(1, 2, 3)\n}\n' "$b" >> "$g.ozen"
+    printf 'error NAM012 arity %s-arity.ozen:3:23-3:27 args=["%s"]: arity\n' "$b" "$b" > "$g.out"
+    printf 'error NAM012 arity %s-arity.ozen:6:21-6:22 args=["%s"]: arity\n' "$b" "$b" >> "$g.out"
+  done
+  printf 'static takes_type takes_call(sema *s, ozni_str fn) {\n  return ozni_builtin_find(fn) != nullptr;\n}\n' \
+    > "$r/core/src/decl.c"
 }
 
 # expect NAME STATUS LAST-LINE-REGEX [OUTPUT-TEXT]
@@ -103,7 +114,7 @@ expect() {
     failed=$((failed + 1))
   fi
 }
-agree='^tables: 12 tables, 33 rows, 0 differences$'
+agree='^tables: 13 tables, 35 rows, 0 differences$'
 one=' 1 differences$'
 
 fresh
@@ -215,12 +226,47 @@ sed -i 's/, ingredient_heating_at)$/)/' "$r/core/src/estimate_fields.def"
 expect field-id-missing 1 "$one" "field ids: core/src/estimate_fields.def: a row without an identifier"
 
 fresh
+expect builtin-ok 0 "$agree"
+
+fresh
+rm "$r/tests/golden/builtins/split-arity.out"
+expect builtin-no-golden 1 "$one" "builtins: split has no golden tests/golden/builtins/split-arity.ozen with its .out"
+
+fresh
+sed -i '1d' "$r/tests/golden/builtins/ceil-arity.out"
+expect builtin-one-form 1 "$one" "builtins: tests/golden/builtins/ceil-arity.out has no NAM012 arity of ceil in a takes"
+
+fresh
+sed -i '2d' "$r/tests/golden/builtins/split-arity.out"
+expect builtin-takes-only 1 "$one" \
+  "builtins: tests/golden/builtins/split-arity.out has no NAM012 arity of split outside a takes"
+
+fresh
+printf '  if (str_is(fn, "ceil")) {\n    return out;\n  }\n' >> "$r/core/src/decl.c"
+expect builtin-text-compare 1 "$one" "builtins: core/src/decl.c:4 compares fn with the built-in ceil as text"
+
+fresh
+printf '  bool cut = str_eq(S(s, callee->text), "split");\n' >> "$r/core/src/decl.c"
+expect builtin-callee-compare 1 "$one" \
+  "builtins: core/src/decl.c:4 compares S(s, callee->text) with the built-in split as text"
+
+fresh
+printf 'OZNI_BUILTIN(max, 2, QTY, QTY, BOTH)\nOZNI_BUILTIN(volume, 1, FOOD, NONE, VOLUME)\n' >> "$r/core/src/builtins.def"
+for b in max volume; do
+  sed "s/ceil/$b/g" "$r/tests/golden/builtins/ceil-arity.ozen" > "$r/tests/golden/builtins/$b-arity.ozen"
+  sed "s/ceil/$b/g" "$r/tests/golden/builtins/ceil-arity.out" > "$r/tests/golden/builtins/$b-arity.out"
+done
+printf '  } else if (na->kind == OZNI_N_NamedArg && str_is(S(s, na->text), "max")) {\n' > "$r/core/src/serve.c"
+printf '  return str_is(x, "mass") ? READ_MASS : str_is(x, "volume") ? READ_VOLUME : READ_NONE;\n' > "$r/core/src/dish.c"
+expect builtin-other-word-ok 0 '^tables: 13 tables, 37 rows, 0 differences$'
+
+fresh
 : > "$r/core/src/removed.def"
 expect table-empty 1 ' [0-9]+ differences$' "removed syntax: 0 rows read"
 
 rm -rf "$r"
 mkdir -p "$r"
-expect empty-input 1 '^tables: 12 tables, 0 rows, [1-9][0-9]* differences$' "emit: 0 rows read"
+expect empty-input 1 '^tables: 13 tables, 0 rows, [1-9][0-9]* differences$' "emit: 0 rows read"
 
 echo "test-check-tables: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

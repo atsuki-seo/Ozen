@@ -1,0 +1,9 @@
+// args: check
+action restCeil(x: Food, wait: Time) -> x {
+  uses hands
+  takes ceil(wait, wait, wait)
+  waits: true
+}
+recipe dish {
+  let up = ceil(2 min, 3 min)
+}

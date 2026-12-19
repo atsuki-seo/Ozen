@@ -1,0 +1,5 @@
+error NAM013 unknownArgument ceil-named.ozen:4:27-4:33 args=["ceil", "foo"]: unknown argument
+info SCH009 criticalPath ceil-named.ozen:7:8-7:12 args=["0 s"]: critical path
+error NAM013 unknownArgument ceil-named.ozen:8:22-8:28 args=["ceil", "foo"]: unknown argument
+result error errors=2 warnings=0 infos=1
+exit 1

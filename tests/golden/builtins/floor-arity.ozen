@@ -1,0 +1,9 @@
+// args: check
+action restFloor(x: Food, wait: Time) -> x {
+  uses hands
+  takes floor(wait, wait)
+  waits: true
+}
+recipe dish {
+  let down = floor(2 min, 3 min)
+}

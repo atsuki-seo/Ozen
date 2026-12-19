@@ -1,0 +1,18 @@
+// args: check
+action restLen(x: Food, wait: Time) -> x {
+  uses hands
+  takes len(wait)
+  waits: true
+}
+action soakLen(x: Food, xs: [Time], wait: Time) -> x {
+  uses hands
+  takes wait * len(xs, xs)
+  waits: true
+}
+recipe dish {
+  ingredients {
+    rice: 300 g
+  }
+  let few = len(2 min)
+  let count = len([rice], 3)
+}
