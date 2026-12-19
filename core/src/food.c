@@ -121,8 +121,7 @@ food *ozni_sema_food_copy(sema *s, const food *src) {
   f->irpart = 0;
   f->irdiv = 0;
   f->in_label = 0;
-  f->waiting = false;
-  f->wait_request = 0;
+  f->made_by = 0;
   if (!ozni_sema_copy_axes(s, f, src)) {
     return f;
   }
@@ -143,6 +142,41 @@ food *ozni_sema_food_copy(sema *s, const food *src) {
         s->c->oom = true;
       }
     }
+  }
+  return f;
+}
+
+const food *ozni_sema_food_snapshot(sema *s, const food *src) {
+  if (src == nullptr) {
+    return nullptr;
+  }
+  food *f = ozni_arena_alloc(s->c->arena, sizeof *f);
+  if (f == nullptr) {
+    s->c->oom = true;
+    return nullptr;
+  }
+  *f = *src;
+  if (!ozni_sema_copy_axes(s, f, src)) {
+    return f;
+  }
+  if (src->derived != nullptr) {
+    f->derived = ozni_table_new(s->c->arena, sizeof(ozni_index));
+    for (ozni_index i = 0; f->derived != nullptr && i < ozni_table_count(src->derived); i++) {
+      if (!ozni_table_push(f->derived, ozni_table_get(src->derived, i), nullptr)) {
+        s->c->oom = true;
+      }
+    }
+    s->c->oom = s->c->oom || f->derived == nullptr;
+  }
+  if (src->comps != nullptr) {
+    f->comps = ozni_table_new(s->c->arena, sizeof(food *));
+    for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(src->comps); i++) {
+      const food *c = ozni_sema_food_snapshot(s, *(food *const *)ozni_table_get(src->comps, i));
+      if (c == nullptr || !ozni_table_push(f->comps, &c, nullptr)) {
+        s->c->oom = true;
+      }
+    }
+    s->c->oom = s->c->oom || f->comps == nullptr;
   }
   return f;
 }
@@ -752,9 +786,6 @@ food *ozni_sema_join_inputs(sema *s, food *out, uint32_t from, ozni_index afile,
   ozni_sema_amount_sum(s, items, n, file, call, &mix->amount);
   ozni_sema_gather(s, mix, items, n);
   mix->altered = true;
-  mix->waiting = out->waiting;
-  mix->waited = out->waited;
-  mix->wait_request = out->wait_request;
   return mix;
 }
 

@@ -60,70 +60,16 @@ static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozn
   return result;
 }
 
-static bool std_enum(sema *s, ozni_index afile, ozni_index type, const char *name) {
-  ozni_index df, dn;
-  return type != 0 && ozni_sema_find_from(s, afile, nd(s, afile, type)->text, &df, &dn) &&
-         nd(s, df, dn)->kind == OZNI_N_Enum && str_is(S(s, nd(s, df, dn)->text), name) &&
-         mod_at(s, ozni_sema_mod_of_file(s, df))->is_std;
-}
-
-static bool std_heat(sema *s, ozni_index afile, ozni_index pnode) {
-  return std_enum(s, afile, field_type_node(s, afile, pnode), LANG_OWNER(Heat, low));
-}
-
-static bool uncovered_lid(sema *s, ozni_index afile, const ozni_index *pnodes, const value *params, uint32_t np) {
-  for (uint32_t k = 0; k < np; k++) {
-    ozni_index type = field_type_node(s, afile, pnodes[k]), range;
-    if (params[k].kind == V_ENUM && type != 0 &&
-        std_enum(s, afile, ozni_sema_base_type(s, afile, type, &range), LANG_OWNER(Lid, uncovered)) &&
-        str_is(S(s, params[k].name), LANG_OF(Lid, uncovered))) {
-      return true;
-    }
-  }
-  return false;
-}
-
-static ozni_index heat_argument(sema *s, ozni_index afile, const ozni_index *pnodes, const value *params,
-                                uint32_t np) {
-  for (uint32_t k = 0; k < np; k++) {
-    if (params[k].kind == V_ENUM && std_heat(s, afile, pnodes[k])) {
-      return params[k].name;
-    }
-  }
-  return 0;
-}
-
-static void uneven_addition(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *call,
-                            ozni_index afile, ozni_index anode) {
-  if (!s->c->est.on || ozni_sema_ordered_output_arg(s, afile, anode, named(s, LANG(doneness))) == nullptr) {
-    return;
-  }
-  uint32_t m = 0;
-  for (uint32_t i = 0; i < n; i++) {
-    m += items[i].kind == V_FOOD ? leaves(items[i].f) : 0;
-  }
-  ozni_est_part *parts = ozni_arena_alloc(s->c->arena, (m + 1) * sizeof *parts);
-  ozni_index *types = ozni_arena_alloc(s->c->arena, (m + 1) * sizeof *types);
-  ozni_est_request *r = parts != nullptr && types != nullptr ? ozni_sema_est_request(s, OZNI_EST_ORDER) : nullptr;
-  if (r == nullptr) {
+static const food *const *snapshot_items(sema *s, const value *items, uint32_t n) {
+  const food **copies = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *copies);
+  if (copies == nullptr) {
     s->c->oom = true;
-    return;
+    return nullptr;
   }
-  uint32_t j = 0;
   for (uint32_t i = 0; i < n; i++) {
-    for (uint32_t k = 0; items[i].kind == V_FOOD && k < leaves(items[i].f); k++) {
-      const food *l = leaf(items[i].f, k);
-      parts[j] = ozni_sema_est_part(s, l);
-      types[j++] = l->type;
-    }
+    copies[i] = ozni_sema_food_snapshot(s, items[i].f);
   }
-  r->file = file;
-  r->at = call;
-  r->action = nd(s, afile, anode)->text;
-  r->stage = named(s, LANG_OF(doneness, done));
-  r->parts = parts;
-  r->types = types;
-  r->n = m;
+  return copies;
 }
 
 bool ozni_sema_enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name) {
@@ -517,7 +463,8 @@ static void check_dry_dims(sema *s, ozni_index file, ozni_index afile, const val
 
 static void combine_lists(sema *s, ozni_index file, const ozni_node *call, ozni_index afile, ozni_index anode,
                           value *params, const ozni_index *pnodes, const ozni_index *argnodes, uint32_t np,
-                          const ozni_table **litems, value *shown, const uint32_t *shown_of, uint32_t nshown) {
+                          const ozni_table **litems, value *shown, const uint32_t *shown_of, uint32_t nshown,
+                          ozni_step_arg *rargs) {
   for (uint32_t k = 0; k < np; k++) {
     litems[k] = nullptr;
     if (params[k].kind == V_LIST && params[k].items != nullptr) {
@@ -548,7 +495,8 @@ static void combine_lists(sema *s, ozni_index file, const ozni_node *call, ozni_
             argn = nd(s, file, arg);
           }
         }
-        uneven_addition(s, items, n < OZNI_LV_combineItems ? n : OZNI_LV_combineItems, file, call, afile, anode);
+        rargs[k].nitems = n < OZNI_LV_combineItems ? n : OZNI_LV_combineItems;
+        rargs[k].items = snapshot_items(s, items, rargs[k].nitems);
         litems[k] = params[k].items;
         params[k] =
             ozni_sema_combine(s, items, n < OZNI_LV_combineItems ? n : OZNI_LV_combineItems, litems[k], file,
@@ -737,10 +685,9 @@ static food *typed_output(sema *s, ozni_index file, const ozni_node *call, const
   return out;
 }
 
-static void apply_until_arg(sema *s, ozni_index file, const ozni_node *call, const ozni_node *until,
-                            const ozni_node *act, ozni_index afile, ozni_index anode, const value *params,
-                            const ozni_index *pnodes, const bool *set, uint32_t np, uint32_t dur, const food *heated,
-                            food *out, until_note *note) {
+static void apply_until_arg(sema *s, ozni_index file, const ozni_node *until, const ozni_node *act, ozni_index afile,
+                            ozni_index anode, const value *params, const bool *set, uint32_t np, uint32_t dur,
+                            const food *heated, food *out, until_note *note) {
   const food *in = nullptr;
   bool timed = false;
   for (uint32_t k = 0; k < np; k++) {
@@ -749,39 +696,6 @@ static void apply_until_arg(sema *s, ozni_index file, const ozni_node *call, con
   }
   in = heated != nullptr && field_on(s, afile, anode, OZNI_F_action_joins) ? heated : in;
   ozni_sema_apply_until(s, file, until, act, afile, anode, in, out, dur != 0, timed, note);
-  if (note->request != 0) {
-    ozni_est_request *r = ozni_table_at(s->asks.est_requests, note->request - 1);
-    r->file = file;
-    r->at = call;
-    r->heat = heat_argument(s, afile, pnodes, params, np);
-  }
-}
-
-static food *apply_written_times(sema *s, ozni_index file, const ozni_node *call, const ozni_node *act,
-                                 ozni_index afile, ozni_index anode, value *params, const ozni_index *pnames,
-                                 const ozni_index *pnodes, const bool *set, const bool *qfailed, uint32_t np,
-                                 uint32_t dur, const food *heated, food *out, uint32_t joined_from) {
-  bool uncovered = heated != nullptr && out != nullptr && uncovered_lid(s, afile, pnodes, params, np);
-  for (uint32_t k = 0; heated != nullptr && out != nullptr && k < np; k++) {
-    if ((dur >> k & 1) != 0 && set[k] && !qfailed[k] && params[k].kind == V_QTY && params[k].q.known) {
-      ozni_sema_written_time(s, file, call, act, heated, out, params[k].q.v);
-      if (uncovered) {
-        ozni_sema_evaporation(s, file, call, act, heated, heat_argument(s, afile, pnodes, params, np), params[k].q.v);
-        uncovered = false;
-      }
-    }
-  }
-  if (heated != nullptr && out != nullptr && field_on(s, afile, anode, OZNI_F_action_waits)) {
-    uint32_t k = 0;
-    while (k < np && !((dur >> k & 1) != 0 && set[k] && !qfailed[k] && params[k].kind == V_QTY && params[k].q.known)) {
-      k++;
-    }
-    ozni_sema_wait(s, file, call, heated, out, k < np, k < np ? params[k].q.v : (ozni_ival){0});
-  }
-  if (heated != nullptr && out != nullptr) {
-    out = ozni_sema_join_inputs(s, out, joined_from, afile, anode, params, pnames, pnodes, np, file, call);
-  }
-  return out;
 }
 
 static bool held_before(ozni_index hk, const value *params, const ozni_table *const *litems, uint32_t np,
@@ -804,9 +718,7 @@ static void note_unstated(sema *s, ozni_index file, const ozni_node *call, const
                           ozni_index anode, const value *params, const ozni_index *pnames, uint32_t np, uint32_t dur,
                           until_note *note) {
   note->time_unstated = time_unstated(s, afile, anode, params, pnames, np, dur, note);
-  if (note->pending) {
-    ((ozni_est_request *)ozni_table_at(s->asks.est_requests, note->request - 1))->unstated = note->time_unstated;
-  } else if (note->time_unstated && s->eval.quiet == 0) {
+  if (!note->pending && note->time_unstated && s->eval.quiet == 0) {
     unstated_time held = {file, call, act->text, s->eval.trail};
     if (s->asks.unstated_times == nullptr) {
       s->asks.unstated_times = ozni_table_new(s->c->arena, sizeof(unstated_time));
@@ -837,6 +749,60 @@ static void mark_held(sema *s, food *out, ozni_index irn, ozni_index prev, ozni_
   }
 }
 
+static const ozni_ival *written_times(sema *s, const value *params, const bool *set, const bool *qfailed, uint32_t np,
+                                     uint32_t dur, uint32_t *n) {
+  ozni_ival *times = ozni_arena_alloc(s->c->arena, (np + 1) * sizeof *times);
+  *n = 0;
+  if (times == nullptr) {
+    s->c->oom = true;
+    return nullptr;
+  }
+  for (uint32_t k = 0; k < np; k++) {
+    if ((dur >> k & 1) != 0 && set[k] && !qfailed[k] && params[k].kind == V_QTY && params[k].q.known) {
+      times[(*n)++] = params[k].q.v;
+    }
+  }
+  return times;
+}
+
+static void keep_step(sema *s, ozni_index file, const ozni_node *call, ozni_index afile, ozni_index anode,
+                        const value *params, const ozni_index *pnodes, uint32_t np, const ozni_step_arg *rargs,
+                        ozni_step_record *r, food *made, food *result) {
+  bool foods = false;
+  for (uint32_t k = 0; k < np; k++) {
+    foods = foods || params[k].kind == V_FOOD || rargs[k].items != nullptr;
+  }
+  ozni_step_arg *args = foods ? ozni_arena_alloc(s->c->arena, (np + 1) * sizeof *args) : nullptr;
+  if (args == nullptr) {
+    s->c->oom = s->c->oom || foods;
+    return;
+  }
+  for (uint32_t k = 0; k < np; k++) {
+    args[k] = rargs[k];
+    args[k].param = pnodes[k];
+    args[k].kind = params[k].kind;
+    args[k].name = params[k].name;
+    args[k].food = params[k].kind == V_FOOD ? ozni_sema_food_snapshot(s, params[k].f) : nullptr;
+  }
+  r->kind = OZNI_RECORD_STEP;
+  r->record = ozni_sema_record_on(s, mod_at(s, s->eval.mod));
+  r->file = file;
+  r->at = call;
+  r->action = nd(s, afile, anode)->text;
+  r->afile = afile;
+  r->anode = anode;
+  r->args = args;
+  r->nargs = np;
+  r->out = ozni_sema_food_snapshot(s, made);
+  uint32_t number = ozni_sema_push_record(s, r);
+  if (made != nullptr) {
+    made->made_by = number;
+  }
+  if (result != nullptr) {
+    result->made_by = number;
+  }
+}
+
 value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_index afile, ozni_index anode,
                             vessel_hint *vh, need_note *needs) {
   const ozni_node *call = nd(s, file, callnode);
@@ -860,7 +826,8 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
     return unknown();
   }
   const ozni_table *litems[OZNI_LV_actionParams];
-  combine_lists(s, file, call, afile, anode, params, pnodes, argnodes, np, litems, shown, shown_of, nshown);
+  ozni_step_arg rargs[OZNI_LV_actionParams] = {0};
+  combine_lists(s, file, call, afile, anode, params, pnodes, argnodes, np, litems, shown, shown_of, nshown, rargs);
   ozni_sema_note_requirements(s, file, call, afile, anode, params, pnames, np);
   bool unfit[OZNI_LV_actionParams] = {false};
   check_food_args(s, file, afile, anode, params, pnames, pnodes, argnodes, np, litems, unfit);
@@ -871,6 +838,8 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   value steps;
   if (call_steps(s, file, callnode, call, act, afile, anode, params, pnames, pnodes, set, np, dur, until, qfiles,
                  qnodes, qtrails, qfailed, refused, vh, needs, &note, &steps)) {
+    keep_step(s, file, call, afile, anode, params, pnodes, np, rargs,
+              &(ozni_step_record){.heated = UINT32_MAX, .rslot = UINT32_MAX}, nullptr, nullptr);
     return bad ? unknown() : steps;
   }
   consume_inputs(s, file, params, argnodes, litems, refused, np);
@@ -882,6 +851,8 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   if (field_on(s, afile, anode, OZNI_F_action_combine)) {
     for (uint32_t k = 0; k < np; k++) {
       if (params[k].kind == V_FOOD) {
+        keep_step(s, file, call, afile, anode, params, pnodes, np, rargs,
+                  &(ozni_step_record){.heated = UINT32_MAX, .rslot = UINT32_MAX}, nullptr, nullptr);
         return bad ? unknown() : params[k];
       }
     }
@@ -889,6 +860,8 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   if (output != 0 && nd(s, afile, output)->kind == OZNI_N_TupleType) {
     value parts = ozni_sema_butcher(s, act, afile, anode, output, params, pnames, pnodes, np, shown, nshown,
                                     shown_names, file, call);
+    keep_step(s, file, call, afile, anode, params, pnodes, np, rargs,
+              &(ozni_step_record){.heated = UINT32_MAX, .rslot = UINT32_MAX}, nullptr, nullptr);
     return bad ? unknown() : parts;
   }
   if (output != 0 && nd(s, afile, output)->kind == OZNI_N_TypeRef) {
@@ -897,10 +870,12 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
     bad = bad || lost;
   }
   if (until != nullptr && !lost) {
-    apply_until_arg(s, file, call, until, act, afile, anode, params, pnodes, set, np, dur, heated, out, &note);
+    apply_until_arg(s, file, until, act, afile, anode, params, set, np, dur, heated, out, &note);
   }
-  out = apply_written_times(s, file, call, act, afile, anode, params, pnames, pnodes, set, qfailed, np, dur, heated,
-                            out, joined_from);
+  food *made = out;
+  if (heated != nullptr && out != nullptr) {
+    out = ozni_sema_join_inputs(s, out, joined_from, afile, anode, params, pnames, pnodes, np, file, call);
+  }
   ozni_index hk = holding_kind(s, afile, anode);
   ozni_index prev = 0;
   bool found = held_before(hk, params, litems, np, &prev);
@@ -913,12 +888,22 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   s->irb.ir_call_node = callnode;
   note_unstated(s, file, call, act, afile, anode, params, pnames, np, dur, &note);
   ozni_index irn = ozni_sema_ir_record_call(s, act, afile, anode, params, pnames, np, out, nullptr, 0, &note);
-  if (note.request != 0) {
-    ((ozni_est_request *)ozni_table_at(s->asks.est_requests, note.request - 1))->irn = irn;
-  }
-  ozni_sema_rslot_call(
+  uint32_t time_slot = ozni_sema_rslot_call(
       s, file, act, afile, params, pnames, pnodes, set, np, dur, until, irn, false,
       irn != 0 && ((const ozni_ir_node *)ozni_table_get(s->irb.graph.nodes, irn - 1))->kind == OZNI_IR_CHOOSE, &note);
+  bool timed = false;
+  for (uint32_t k = 0; k < np; k++) {
+    timed = timed || ((dur >> k & 1) != 0 && set[k]);
+  }
+  ozni_step_record r = {.has_time = dur != 0,
+                        .timed = timed,
+                        .unstated = note.time_unstated,
+                        .heated = heated != nullptr ? joined_from : UINT32_MAX,
+                        .until = note.axis != 0 ? note.value : 0,
+                        .irn = irn,
+                        .rslot = time_slot};
+  r.times = written_times(s, params, set, qfailed, np, dur, &r.ntimes);
+  keep_step(s, file, call, afile, anode, params, pnodes, np, rargs, &r, made, out);
   mark_held(s, out, irn, prev, hk, fresh);
   value result = out != nullptr ? (value){.kind = V_FOOD, .f = out}
                : no_value || output != 0 ? unknown() : (value){.kind = V_NONE};

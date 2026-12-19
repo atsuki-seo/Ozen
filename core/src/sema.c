@@ -79,22 +79,20 @@ bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n) {
   return false;
 }
 
-ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind) {
-  if (s->asks.est_requests == nullptr) {
-    s->asks.est_requests = ozni_table_new(s->c->arena, sizeof(ozni_est_request));
+uint32_t ozni_sema_push_record(sema *s, const ozni_step_record *r) {
+  if (s->asks.step_records == nullptr) {
+    s->asks.step_records = ozni_table_new(s->c->arena, sizeof(ozni_step_record));
   }
-  ozni_est_request r = {.kind = kind,
-                        .quiet = s->eval.quiet > 0,
-                        .trail = s->eval.trail,
-                        .mod = s->eval.mod,
-                        .scope = s->eval.file,
-                        .rslot = UINT32_MAX,
-                        .flow = UINT32_MAX};
-  ozni_index at;
-  if (s->asks.est_requests == nullptr || !ozni_table_push(s->asks.est_requests, &r, &at)) {
-    return nullptr;
+  ozni_step_record made = *r;
+  made.quiet = s->eval.quiet > 0;
+  made.trail = s->eval.trail;
+  made.mod = s->eval.mod;
+  made.scope = s->eval.file;
+  if (s->asks.step_records == nullptr || !ozni_table_push(s->asks.step_records, &made, nullptr)) {
+    s->c->oom = true;
+    return 0;
   }
-  return ozni_table_at(s->asks.est_requests, at);
+  return ozni_table_count(s->asks.step_records);
 }
 
 bool ozni_sema_narrating(const sema *s) { return s->eval.quiet == 0 && s->eval.make_depth == 0; }

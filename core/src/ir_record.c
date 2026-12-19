@@ -568,12 +568,12 @@ static uint8_t arg_origin(bool set, const value *v, bool has_default, bool until
   return v->unstated ? RO_UNSTATED : v->vague ? RO_VAGUE : RO_STATED;
 }
 
-void ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_index afile, const value *params,
-                          const ozni_index *pnames, const ozni_index *pnodes, const bool *set, uint32_t np,
-                          uint32_t dur, const ozni_node *until, ozni_index irn, bool composite, bool variants,
-                          const until_note *note) {
+uint32_t ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_index afile, const value *params,
+                              const ozni_index *pnames, const ozni_index *pnodes, const bool *set, uint32_t np,
+                              uint32_t dur, const ozni_node *until, ozni_index irn, bool composite, bool variants,
+                              const until_note *note) {
   if (s->recs.rslots == nullptr || !s->eval.entry_is_recipe || s->eval.make_depth > 0 || s->eval.cframe != nullptr) {
-    return;
+    return UINT32_MAX;
   }
   uint32_t number = ozni_sema_ir_number(s, irn);
   ozni_index src = s->recs.stmt_node, sfile = s->recs.stmt_file;
@@ -602,12 +602,13 @@ void ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_i
     ozni_sema_rslot_add(s, (rslot){RS_ARGUMENT, o, act->text, until->text, number, sfile, src});
   }
   uint8_t d = RO_DEFINITION;
+  uint32_t slot = UINT32_MAX;
   if (!composite && !variants && has_time) {
     d = time_origin;
     if (time_origin == RO_UNSTATED && note->pending && s->recs.rslots != nullptr) {
-      ((ozni_est_request *)ozni_table_at(s->asks.est_requests, note->request - 1))->rslot =
-          ozni_table_count(s->recs.rslots);
+      slot = ozni_table_count(s->recs.rslots);
     }
   }
   ozni_sema_rslot_add(s, (rslot){RS_DURATION, d, act->text, 0, number, 0, 0});
+  return slot;
 }

@@ -16,7 +16,6 @@ ozni_sema_food_has
 put_value_arg
 ozni_sema_put_value_args
 args_style
-args_size
 comparison
 read_arg
 decl_param

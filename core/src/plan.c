@@ -1387,15 +1387,18 @@ void ozni_sema_unknown_times(sema *s) {
   if (s->asks.unstated_times != nullptr) {
     ozni_table_truncate(s->asks.unstated_times, 0);
   }
-  for (; s->asks.est_requests != nullptr && s->sched->time_done < s->settled->est_done; s->sched->time_done++) {
-    const ozni_est_request *r = ozni_table_get(s->asks.est_requests, s->sched->time_done);
-    if (r->kind != OZNI_EST_UNTIL || r->timed || r->estimated || !r->unstated) {
+  uint32_t judged = s->settled->results != nullptr ? ozni_table_count(s->settled->results) : 0;
+  for (; s->sched->time_done < s->settled->est_done && s->sched->time_done < judged; s->sched->time_done++) {
+    const ozni_step_record *r = ozni_table_get(s->asks.step_records, s->sched->time_done);
+    const ozni_est_result *res = ozni_table_get(s->settled->results, s->sched->time_done);
+    if (r->kind != OZNI_RECORD_STEP || r->until == 0 || !r->has_time || r->timed || res->estimated || !r->unstated) {
       continue;
     }
     ozni_sema_site_enter(s, (sema_site){was.mod, was.file, r->trail, r->quiet ? 1 : 0});
     ozni_str arg = S(s, r->action);
     diag_node(s, OZNI_D_SCH_durationUnknown, r->file, r->at, &arg, 1);
   }
+  s->sched->time_done = s->settled->est_done;
   ozni_sema_site_leave(s, was);
 }
 

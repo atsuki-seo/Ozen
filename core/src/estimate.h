@@ -4,8 +4,8 @@
 
 #include "buf.h"
 #include "ctx.h"
-#include "estimate_req.h"
 #include "sema.h"
+#include "step_record.h"
 
 typedef enum ozni_est_field_id : uint8_t {
 #define OZNI_FIELD(owner, name, sort, type, inside, repeat, id) OZNI_F_##id,
@@ -20,9 +20,46 @@ const char *ozni_est_field_name(ozni_est_field_id id);
 
 struct sema;
 
+/* What a model reads of a leaf, computed by the analysis from a copy of the check's food. */
+typedef struct ozni_est_part {
+  ozni_index file;
+  ozni_index node;
+  bool cut;
+  bool whole;
+  bool doneness;
+  bool heated;
+  bool liquid;
+  bool cold;
+  bool hot;
+  bool oil;
+  bool solid;
+  ozni_index stage;
+  ozni_qty size;
+  ozni_qty volume;
+  ozni_qty mass;
+} ozni_est_part;
+
+typedef struct ozni_est_volume {
+  ozni_ival v;
+  bool known;
+  bool liquid;
+} ozni_est_volume;
+
+/* The analysis' results for one record of the check, in the order of the records. */
+typedef struct ozni_est_result {
+  bool estimated;  /* an until: step whose time the estimates give */
+  bool waiting;    /* a wait whose time adds to the waits before it */
+  bool hazard;     /* a wait of a hazardous food, judged at the last step of its chain */
+  bool continued;  /* a wait a later wait of the same food continues */
+  uint8_t flow;    /* a flow record's ozni_est_flow */
+  ozni_index type; /* the hazardous leaf of a wait */
+  ozni_ival waited;
+} ozni_est_result;
+
 struct sema_estimates {
   uint32_t est_done;
   ozni_table *estimated_steps;
+  ozni_table *results;
 };
 
 enum { OZNI_EST_SOURCES = 8 };

@@ -309,15 +309,6 @@ static ozni_index args_style(const value_args *args) {
   return args->at[0].v.name;
 }
 
-static const value_arg *args_size(const value_args *args) {
-  for (uint32_t pos = 0; args != nullptr && pos < args->n; pos++) {
-    if (args->at[pos].v.kind == V_QTY) {
-      return &args->at[pos];
-    }
-  }
-  return nullptr;
-}
-
 typedef struct written_arg {
   ozni_index name;
   ozni_index at;
@@ -1212,46 +1203,6 @@ static bool is_cue(sema *s, ozni_index name) {
   return false;
 }
 
-ozni_est_part ozni_sema_est_part(sema *s, const food *c) {
-  ozni_est_part part = {.file = c->comps == nullptr ? c->file : NONE, .node = c->node};
-  for (uint32_t k = 0; k < c->naxes; k++) {
-    const axis_state *st = &c->axes[k];
-    if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, pieces))) {
-      const value_arg *size = args_size(st->args);
-      part.cut = true;
-      part.size = size != nullptr ? size->v.q : (ozni_qty){0};
-    } else if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, whole))) {
-      part.whole = true;
-    } else if (str_is(S(s, st->axis), LANG(doneness))) {
-      part.doneness = true;
-      part.heated = ozni_sema_axis_value_index(s, st, st->value) > 0;
-    }
-    bool temp = st->kind != AX_SET && str_is(S(s, st->axis), LANG_OWNER(temp, boiling));
-    int boil = temp ? ozni_sema_axis_value_index(s, st, named(s, LANG_OF(temp, boiling))) : -1;
-    int now = boil >= 0 ? ozni_sema_axis_value_index(s, st, st->value) : -1;
-    part.hot = part.hot || (now >= 0 && now >= boil);
-    part.cold = part.cold || (now >= 0 && now < boil);
-  }
-  part.liquid = ozni_sema_runny(s, c);
-  part.oil = part.liquid && ozni_sema_food_has(s, c, named(s, LANG(Oil)));
-  part.solid = !ozni_sema_food_has(s, c, named(s, LANG(Liquid)));
-  part.volume.known = ozni_sema_to_volume(s, c, &part.volume, nullptr);
-  part.mass.known = part.solid && ozni_sema_to_mass(s, c, &part.mass);
-  return part;
-}
-
-static ozni_est_part *est_parts(sema *s, const food *in, uint32_t n) {
-  ozni_est_part *parts = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *parts);
-  if (parts == nullptr) {
-    s->c->oom = true;
-    return nullptr;
-  }
-  for (uint32_t i = 0; i < n; i++) {
-    parts[i] = ozni_sema_est_part(s, in->comps != nullptr ? *(food *const *)ozni_table_get(in->comps, i) : in);
-  }
-  return parts;
-}
-
 void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, const ozni_node *act, ozni_index afile,
                            ozni_index anode, const food *in, food *out, bool has_time, bool timed, until_note *note) {
   const ozni_node *v = until->first != 0 ? nd(s, file, until->first) : nullptr;
@@ -1314,126 +1265,8 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
   if (!has_time) {
     return;
   }
-  uint32_t n = in->comps != nullptr ? ozni_table_count(in->comps) : 1;
-  ozni_est_part *parts = est_parts(s, in, n);
-  if (parts == nullptr) {
-    return;
-  }
-  ozni_index *types = in->comps != nullptr ? ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *types) : nullptr;
-  ozni_est_request *r = in->comps == nullptr || types != nullptr ? ozni_sema_est_request(s, OZNI_EST_UNTIL) : nullptr;
-  if (r == nullptr) {
-    s->c->oom = true;
-    return;
-  }
-  for (uint32_t i = 0; types != nullptr && i < n; i++) {
-    types[i] = (*(food *const *)ozni_table_get(in->comps, i))->type;
-  }
-  r->action = act->text;
-  r->stage = want;
-  r->parts = parts;
-  r->types = types;
-  r->n = n;
-  r->timed = timed;
-  r->record = ozni_sema_record_on(s, mod_at(s, s->eval.mod));
-  note->request = ozni_table_count(s->asks.est_requests);
   note->pending = !timed;
   note->unknown = note->unknown || !timed;
-}
-
-void ozni_sema_written_time(sema *s, ozni_index file, const ozni_node *call, const ozni_node *act, const food *in,
-                            const food *out, ozni_ival time) {
-  if (!s->c->est.on || leaves(in) != leaves(out) || composite(in) != composite(out)) {
-    return;
-  }
-  uint32_t n = leaves(in);
-  ozni_est_part *parts = est_parts(s, in, n);
-  ozni_index *types = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *types);
-  if (parts == nullptr || types == nullptr) {
-    s->c->oom = true;
-    return;
-  }
-  bool any = false;
-  for (uint32_t i = 0; i < n; i++) {
-    const food *before = leaf(in, i), *after = leaf(out, i);
-    types[i] = before->type;
-    for (uint32_t k = 0; k < after->naxes && k < before->naxes; k++) {
-      const axis_state *was = &before->axes[k], *now = &after->axes[k];
-      if (now->axis != was->axis || !str_is(S(s, now->axis), LANG(doneness))) {
-        continue;
-      }
-      if (ozni_sema_axis_value_index(s, was, was->value) < ozni_sema_axis_value_index(s, now, now->value)) {
-        parts[i].stage = now->value;
-        any = true;
-      }
-    }
-  }
-  ozni_est_request *r = any ? ozni_sema_est_request(s, OZNI_EST_WRITTEN) : nullptr;
-  if (r == nullptr) {
-    s->c->oom = s->c->oom || any;
-    return;
-  }
-  r->file = file;
-  r->at = call;
-  r->action = act->text;
-  r->parts = parts;
-  r->types = types;
-  r->n = n;
-  r->time = time;
-}
-
-void ozni_sema_evaporation(sema *s, ozni_index file, const ozni_node *call, const ozni_node *act, const food *in,
-                           ozni_index heat, ozni_ival time) {
-  if (!s->c->est.on) {
-    return;
-  }
-  uint32_t n = leaves(in);
-  ozni_est_part *parts = est_parts(s, in, n);
-  ozni_est_request *r = parts != nullptr ? ozni_sema_est_request(s, OZNI_EST_EVAPORATION) : nullptr;
-  if (r == nullptr) {
-    s->c->oom = true;
-    return;
-  }
-  r->file = file;
-  r->at = call;
-  r->action = act->text;
-  r->heat = heat;
-  r->parts = parts;
-  r->n = n;
-  r->time = time;
-}
-
-void ozni_sema_wait(sema *s, ozni_index file, const ozni_node *call, const food *in, food *out, bool known,
-                    ozni_ival time) {
-  out->waited = time;
-  out->waiting = known && (!in->waiting || ozni_ival_add(in->waited, time, &out->waited) == OZNI_OK);
-  out->wait_request = 0;
-  if (!out->waiting) {
-    return;
-  }
-  if (in->wait_request != 0) {
-    ((ozni_est_request *)ozni_table_at(s->asks.est_requests, in->wait_request - 1))->continued = true;
-  }
-  ozni_index hazard = named(s, LANG(Hazard));
-  uint32_t i = 0;
-  while (s->c->est.on && i < leaves(out) && !ozni_sema_food_has(s, leaf(out, i), hazard)) {
-    i++;
-  }
-  if (!s->c->est.on || i == leaves(out)) {
-    return;
-  }
-  ozni_index *types = ozni_arena_alloc(s->c->arena, sizeof *types);
-  ozni_est_request *r = types != nullptr ? ozni_sema_est_request(s, OZNI_EST_WAIT) : nullptr;
-  if (r == nullptr) {
-    s->c->oom = true;
-    return;
-  }
-  types[0] = leaf(out, i)->type;
-  r->file = file;
-  r->at = call;
-  r->time = out->waited;
-  r->types = types;
-  r->n = 1;
-  out->wait_request = ozni_table_count(s->asks.est_requests);
 }
 
 static bool effect_reaches(sema *s, ozni_index file, ozni_index action, ozni_index type, ozni_index axis,

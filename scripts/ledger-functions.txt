@@ -13,7 +13,7 @@ ozni_sema_check_whole_size
 plate_capacity
 ozni_sema_plate_capacities
 liquid_diag
-queue_flow
+flow_record
 liquid_order
 dish_of
 dish_field

@@ -380,25 +380,17 @@ void ozni_sema_plate_capacities(sema *s, const ozni_node *item, const food *f, o
   }
 }
 
-static void liquid_diag(sema *s, ozni_diag_id id, bool lower, const ozni_node *item, ozni_index vessel) {
-  if (s->asks.flow_request != 0) {
-    ozni_est_request *r = ozni_sema_est_request(s, OZNI_EST_LIQUID);
-    if (r == nullptr) {
-      s->c->oom = true;
-      return;
-    }
-    r->flow = s->asks.flow_request - 1;
-    r->file = s->eval.file;
-    r->at = item;
-    r->vessel = vessel;
+static void liquid_diag(sema *s, ozni_diag_id id, const ozni_node *item, ozni_index vessel) {
+  if (s->asks.flow_record != 0) {
+    ozni_sema_push_record(s, &(ozni_step_record){.kind = OZNI_RECORD_PLACEMENT,
+                                                 .file = s->eval.file,
+                                                 .at = item,
+                                                 .flow = s->asks.flow_record - 1,
+                                                 .vessel = vessel});
     return;
   }
-  ozni_index from = ozni_table_count(s->c->diags);
   ozni_str args[2] = {src_text(s, s->eval.file, item), S(s, vessel)};
   diag_node(s, id, s->eval.file, item, args, 2);
-  if (lower && ozni_table_count(s->c->diags) > from) {
-    ((ozni_diag *)ozni_table_at(s->c->diags, from))->lowered = true;
-  }
 }
 
 bool ozni_sema_runny(sema *s, const food *f) {
@@ -415,30 +407,13 @@ bool ozni_sema_runny(sema *s, const food *f) {
   return true;
 }
 
-static uint32_t queue_flow(sema *s, const food *f) {
-  uint32_t n = leaves(f);
-  ozni_est_volume *parts = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *parts);
-  if (parts == nullptr) {
-    s->c->oom = true;
-    return 0;
-  }
-  for (uint32_t k = 0; k < n; k++) {
-    ozni_qty q = {0};
-    bool known = ozni_sema_to_volume(s, leaf(f, k), &q, nullptr);
-    parts[k] = (ozni_est_volume){q.v, known, ozni_sema_runny(s, leaf(f, k))};
-  }
-  ozni_est_request *r = ozni_sema_est_request(s, OZNI_EST_FLOW);
-  if (r == nullptr) {
-    s->c->oom = true;
-    return 0;
-  }
-  r->volumes = parts;
-  r->n = n;
-  return ozni_table_count(s->asks.est_requests);
+static uint32_t flow_record(sema *s, const food *f) {
+  const food *plated = ozni_sema_food_snapshot(s, f);
+  return plated != nullptr ? ozni_sema_push_record(s, &(ozni_step_record){.kind = OZNI_RECORD_FLOW, .plated = plated}) : 0;
 }
 
 static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_index pn, ozni_index name,
-                         ozni_index hold, ozni_diag_id id, bool lower) {
+                         ozni_index hold, ozni_diag_id id) {
   const ozni_node *body = nd(s, pf, pn)->first != 0 ? nd(s, pf, nd(s, pf, pn)->first) : nullptr;
   if (body == nullptr || body->kind != OZNI_N_Call || body->first == 0 ||
       !str_is(S(s, nd(s, pf, body->first)->text), "vesselOrder")) {
@@ -448,7 +423,7 @@ static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_ind
     const ozni_node *an = nd(s, pf, a);
     if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), "dryOnly") && an->first != 0 &&
         str_is(S(s, nd(s, pf, an->first)->text), "true")) {
-      liquid_diag(s, id, lower, item, name);
+      liquid_diag(s, id, item, name);
       return;
     }
   }
@@ -457,7 +432,7 @@ static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_ind
     ozni_index vf, vd;
     if ((an->kind == OZNI_N_Name || an->kind == OZNI_N_TypeRef) && ozni_sema_find_from(s, pf, an->text, &vf, &vd) &&
         !ozni_sema_decl_has_trait(s, vf, vd, hold, 0)) {
-      liquid_diag(s, id, lower, item, an->text);
+      liquid_diag(s, id, item, an->text);
     }
   }
 }
@@ -748,9 +723,9 @@ void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, o
 
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold) {
   bool single = !composite(f), declared = ozni_sema_dish_liquid(s, f);
-  bool liquid = declared || (single && ozni_sema_runny(s, f)), lower = false;
-  s->asks.flow_request = !single && !declared && s->c->est.on ? queue_flow(s, f) : 0;
-  liquid = liquid || s->asks.flow_request != 0;
+  bool liquid = declared || (single && ozni_sema_runny(s, f));
+  s->asks.flow_record = !single && !declared ? flow_record(s, f) : 0;
+  liquid = liquid || s->asks.flow_record != 0;
   ozni_diag_id id = OZNI_D_TYP_vesselLiquid;
   for (ozni_index vs = on != 0 ? nd(s, s->eval.file, on)->first : 0; vs != 0; vs = nd(s, s->eval.file, vs)->next) {
     const ozni_node *vn = nd(s, s->eval.file, vs);
@@ -760,12 +735,12 @@ void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, cons
       continue;
     }
     if (liquid && vn->text != hold && nd(s, df, dn)->kind == OZNI_N_Property) {
-      liquid_order(s, item, df, dn, vn->text, hold, id, lower);
+      liquid_order(s, item, df, dn, vn->text, hold, id);
     } else if (liquid && vn->text != hold && !ozni_sema_decl_has_trait(s, df, dn, hold, 0)) {
-      liquid_diag(s, id, lower, item, vn->text);
+      liquid_diag(s, id, item, vn->text);
     }
   }
-  s->asks.flow_request = 0;
+  s->asks.flow_record = 0;
 }
 
 static const ozni_node *decl_node(const checker *k, ozni_index file, ozni_index i) {
