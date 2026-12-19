@@ -326,6 +326,14 @@ them, which are not in the default set. The sweep ends
 - `G-CORE-SIZE` (`scripts/rules_core.py size`): no tracked `.c` file of `core/src` or `cli/src`
   is longer than 2,500 lines, with no list of exceptions. It prints the longest file and the
   longest function, so a file that nears the cap is seen before it fails.
+- `G-CORE-BOUNDS` (`scripts/rules_core.py bounds`): no array of `core/src`, a parameter's
+  included, is bounded by a literal above 8, with no list of exceptions. A larger array is
+  bounded by a row's constant of `core/src/limits.def` (`OZNI_LV_actionParams`), whose guard
+  reports the row's `MAC005` before the array overflows; by `OZNI_U64_DIGITS` of
+  `core/src/buf.h`, for the decimal digits of a 64-bit integer; or it is a table that grows
+  (`ozni_sema_array`, `ozni_table`). The lint ties an array to its row and no more: that a guard
+  comes before each such array overflows is a golden's, and `G-CORE-LIMIT-PAIRS` proves one
+  `MAC005` per row.
 - The core calls no C library function but those of
   [scripts/core-libc-allowed.txt](../scripts/core-libc-allowed.txt) (`G-CORE-LIBC-CALLS` reads the
   sources, `G-CORE-PURE` the four libraries).

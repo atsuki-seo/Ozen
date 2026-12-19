@@ -919,6 +919,46 @@ def writers(r):
     r.none("integers written as decimal digits by hand outside core/src/buf.c", len(files), loops)
 
 
+C_DECLARATOR = re.compile(r"\b([A-Za-z_]\w*)(\s*\*[\s*]*|\s+)([A-Za-z_]\w*)\s*((?:\[[^\]\[;{}]*\]\s*)*)(?=[=,;)\[])")
+MORE_DECLARATOR = re.compile(r",\s*\**\s*([A-Za-z_]\w*)\s*((?:\[[^\]\[;{}]*\]\s*)+)")
+NOT_TYPES = {"return", "else", "case", "sizeof", "goto", "do", "if", "while", "for", "switch"}
+BOUND_MOST = 8
+
+
+def c_arrays(text):
+    """The (offset, type, name, bounds) of each declarator of an array in text, a parameter's included."""
+    found = []
+    for m in C_DECLARATOR.finditer(text):
+        if m.group(1) in NOT_TYPES:
+            continue
+        if m.group(4):
+            found.append((m.start(3), m.group(1), m.group(3), re.findall(r"\[([^\]]*)\]", m.group(4))))
+        depth, i, last = 0, m.end(), ""
+        while i < len(text) and (depth or not (text[i] in ";)" or (text[i] == "{" and last != "="))):
+            depth += {"(": 1, "{": 1, ")": -1, "}": -1}.get(text[i], 0)
+            last = text[i] if not text[i].isspace() else last
+            n = MORE_DECLARATOR.match(text, i) if text[i] == "," and depth == 0 else None
+            if n:
+                found.append((n.start(1), m.group(1), n.group(1), re.findall(r"\[([^\]]*)\]", n.group(2))))
+            i += 1
+    return found
+
+
+def bounds(r):
+    files = rulelib.tracked("core/src/*.c", "core/src/*.h")
+    arrays, found = 0, []
+    for path in sorted(files):
+        text = re.sub(r"^[ \t]*#.*$", lambda m: " " * len(m.group(0)), code_of(path, ""), flags=re.M)
+        for at, kind, name, dims in c_arrays(text):
+            arrays += 1
+            literals = [int(x, 0) for d in dims for x in re.findall(r"\b(0[xX][0-9a-fA-F]+|[0-9]+)[uUlL]*\b", d)]
+            if any(v > BOUND_MOST for v in literals):
+                found.append("%s:%d: %s %s%s" % (path, text.count("\n", 0, at) + 1, kind, name,
+                                                  "".join("[%s]" % d.strip() for d in dims)))
+    r.none("arrays of core/src bounded by a literal above %d, the digits written OZNI_U64_DIGITS" % BOUND_MOST, arrays,
+           found)
+
+
 SIZE_CAP = 2500
 
 
@@ -944,7 +984,7 @@ COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names, "includes": includes,
     "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "speed": speed, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
-    "unread-fields": unread_fields, "field-names": field_names, "writers": writers, "size": size, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
+    "unread-fields": unread_fields, "field-names": field_names, "writers": writers, "bounds": bounds, "size": size, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
 }
 
 if __name__ == "__main__":
