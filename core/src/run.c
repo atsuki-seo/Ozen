@@ -3,7 +3,6 @@
 
 #include "estimate.h"
 #include "lang.h"
-#include "limit.h"
 #include "plan.h"
 #include "safety.h"
 #include "sema.h"
@@ -90,9 +89,6 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   bool made = false;
   if (shown && !s->c->oom) {
     made = ozni_sema_schedule_entry(s, &o);
-    uint32_t start, end;
-    name_span(n, S(s, n->text), &start, &end);
-    ozni_limit_steps(s->c, (ozni_span){m->file, start, end}, s->eval.trail);
   }
   if ((s->outputs->steps || s->outputs->requires) && s->outputs->out != nullptr) {
     ozni_buf_puts(s->outputs->out, n->kind == OZNI_N_Menu ? "menu " : "recipe ");

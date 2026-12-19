@@ -1496,5 +1496,9 @@ bool ozni_sema_schedule_entry(sema *s, sched_out *o) {
     ozni_diag *d = ozni_table_at(s->c->diags, k);
     d->lowered = ozni_diag_reads_time(d->id);
   }
+  const ozni_node *entry = nd(s, s->eval.entry_file, s->eval.entry_node);
+  uint32_t start, end;
+  name_span(entry, S(s, entry->text), &start, &end);
+  ozni_limit_steps(s->c, (ozni_span){s->eval.entry_file, start, end}, s->eval.trail);
   return made;
 }
