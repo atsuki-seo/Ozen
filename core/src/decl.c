@@ -56,6 +56,13 @@ static takes_type takes_call(sema *s, ozni_index file, ozni_index e, const ozni_
   case RESULT_SAME:
     return ta.t[0];
   case RESULT_BOTH:
+    if (ta.t[0].kind == TT_DIM && ta.t[1].kind == TT_DIM && !dims_equal(ta.t[0].d, ta.t[1].d)) {
+      // As the call's check names them (eval.c): the second argument's dimension, found where the first's is wanted.
+      ozni_str args[2] = {S(s, ozni_sema_dim_name_text(s, ta.t[1].d)), S(s, ozni_sema_dim_name_text(s, ta.t[0].d))};
+      diag_node(s, OZNI_D_TYP_dimension, file, nd(s, file, a.at[1]), args, 2);
+      out.kind = TT_SILENT;
+      return out;
+    }
     return takes_both(s, file, ta.t[0], ta.t[1], a.at[1]);
   case RESULT_DIMENSIONLESS:
     out.kind = TT_DIM;
