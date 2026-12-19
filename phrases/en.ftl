@@ -406,6 +406,7 @@ diag-food-arithmetic = { $arg1 } does not combine foods; use mix([a, b]) or anot
 diag-kind-cycle = The parents of { $arg1 } lead back to { $arg1 }; a trait, kind or type cannot descend from itself
 diag-diners-unread = The field { $arg2 } of { $arg1 } holds diners, but only the field diners is read for their allergies; move them to diners
 diag-whole-count = { $arg1 } counts things and takes a whole number, not { $arg2 }
+diag-heating-not-judged = { $arg1 } is not checked against the estimates for { $arg2 } at { $arg3 }, for which they have no heating data; check that it is cooked through
 
 ## Text parts
 heading-ingredients = Ingredients

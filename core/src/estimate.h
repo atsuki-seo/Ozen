@@ -130,6 +130,9 @@ void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
                          ozni_index heat, const ozni_est_part *parts, uint32_t n, ozni_est_until *out);
 void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action,
                            const ozni_est_part *parts, uint32_t n, ozni_ival time, ozni_est_written *out);
+/* Whether the estimates give a time for the action to take the leaf to its part's stage. */
+bool ozni_estimate_heating_known(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action,
+                                 const ozni_est_part *part);
 void ozni_estimate_evaporation(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index heat,
                                const ozni_est_part *parts, uint32_t n, ozni_ival time, ozni_est_evaporation *out);
 bool ozni_estimate_wait(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_ival wait, ozni_est_wait *out);

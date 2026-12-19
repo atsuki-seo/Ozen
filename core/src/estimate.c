@@ -347,6 +347,13 @@ void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, 
   }
 }
 
+bool ozni_estimate_heating_known(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action,
+                                 const ozni_est_part *part) {
+  ozni_est_sources used = {0};
+  ozni_ival v;
+  return ozni_estimate_leaf_time(s, c, pr, action, part->stage, part, &used, &v);
+}
+
 void ozni_estimate_evaporation(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index heat,
                                const ozni_est_part *parts, uint32_t n, ozni_ival time, ozni_est_evaporation *out) {
   *out = (ozni_est_evaporation){0};

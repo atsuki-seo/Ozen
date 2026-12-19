@@ -27,6 +27,7 @@ reports.
 | `EST013` | `shortHeating` | warning | a heating step's written time is shorter than an ingredient's estimated time |
 | `EST014` | `hazardWait` | warning | waiting steps in a row on a food with a `Hazard` ingredient last longer than `waitLimit` |
 | `EST015` | `liquidBoilsAway` | warning | an uncovered step's written time is longer than its liquids last at the `evaporationRate` of its heat |
+| `EST016` | `heatingNotJudged` | info | a heating step's written time is not compared for an ingredient, since the estimates have no time for the action and the value |
 
 No code of the category `EST` is an error by default. `@deny`, `deny:` in the options and
 `--deny` raise them as they raise any code, and `--deny EST` names the whole category.
@@ -67,7 +68,7 @@ another change of severity hides: `provisional` for a value of the package that 
 primary source gives yet, the name of a source declared in `estimates/sources.ozen` for one that
 a source gives (`waitLimit` cites `cdcPreventingFoodPoisoning`), and `unsourced` for a value of
 the project without `@source`; every value of the package has one. Values of `std`, such as
-densities, are not listed, so a line for `EST002` alone ends with `sources=`.
+densities, are not listed, so a line for `EST002` or `EST016` alone ends with `sources=`.
 
 The JSON result (`schemaVersion` 3) always has the field `estimates`, with `on`, `version` and
 `sources` (an empty array when nothing was used); SARIF has the same object in
@@ -227,7 +228,7 @@ has no time: `SCH012`, with the estimates on or off. `ozen debug record` gives a
 this way the origin `estimate`; with the record checks on (`--record`), no time is estimated,
 and such a step is `SCH012`.
 
-### Written times (`EST013`)
+### Written times (`EST013`, `EST016`)
 
 A heating step written with a time, such as `simmer(5 min)`, is compared with the time of each
 ingredient it heats whose `doneness` before the step is below the value the step gives it, read
@@ -239,12 +240,37 @@ ingredient's time, both in whole seconds as for `ASM010`. Among such ingredients
 the largest lower end is named, and a step gets one `EST013`. A written time that reaches the
 lower end gives nothing, however long it is, and so does one that reaches it only once rounded
 (`424.5 s` against `425..819 s`); a time the parameter's default supplies is not written and is
-not compared; an ingredient already at the value, or without data for the action and the value,
-is not compared. A step written with a time and `until:` is compared with its written time, and
-a time that fails its own check is not compared. With the record checks on, the comparison is
-made as without them. An onion cut `cut(roughChop, 10 mm)` and simmered for `1 s` is `EST013`
-with `simmer`, `Onion`, `1 s` and `480..900 s`; simmered for `4..7 min`, with `240..420 s` in
-place of `1 s`; simmered for `8 min` or `5..9 min`, it gives nothing.
+not compared, and neither is an ingredient already at the value. An ingredient without data for
+the action and the value is not compared either, and the step says so: it is `EST016
+heatingNotJudged`, an info, with the action, the ingredient and the value, once for each
+ingredient and value however many of its leaves the step heats, whatever the ingredient's traits
+(a pot of dashi counts). The data is looked up by the action's name, so a project's action gets
+`EST016` unless a section of `heating` names it. A step written with a time and `until:` is
+compared with its written time, and a time that fails its own check is not compared. With the
+record checks on, the comparison is made as without them. An onion cut `cut(roughChop, 10 mm)`
+and simmered for `1 s` is `EST013` with `simmer`, `Onion`, `1 s` and `480..900 s`; simmered for
+`4..7 min`, with `240..420 s` in place of `1 s`; simmered for `8 min` or `5..9 min`, it gives
+nothing. Tofu simmered with the onion for `10 min` is `EST016` with `simmer`, `Tofu` and `done`,
+since the package has no time for tofu; the estimates line is printed with it.
+
+<!-- file: tofu.ozen -->
+```ozen
+recipe tofuSoup {
+  ingredients {
+    onion: 1 pcs
+    tofu: 1 pcs
+  }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), tofu |> cut(dice, 15 mm)] |> simmer(10 min)
+}
+```
+
+<!-- run: ozen check tofu.ozen -->
+```text
+info SCH009 criticalPath tofu.ozen:1:8-1:16 args=["900 s"]: critical path
+info EST016 heatingNotJudged tofu.ozen:6:14-6:98 args=["simmer", "Tofu", "done"]: heating not judged
+estimates version=0.5.0 sources=
+result ok errors=0 warnings=0 infos=2
+```
 
 ### Waits (`EST014`)
 

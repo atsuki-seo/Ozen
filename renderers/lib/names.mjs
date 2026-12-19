@@ -307,6 +307,7 @@ export const ARG_KINDS = {
   kindCycle: [],
   dinersUnread: ['name', 'name'],
   wholeCount: [],
+  heatingNotJudged: ['action', 'ingredient', 'value'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

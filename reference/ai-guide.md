@@ -291,6 +291,7 @@ recipe salad(servings: 2) {
 | TYP044 | `kindCycle` | The parents of <arg1> lead back to <arg1>; a trait, kind or type cannot descend from itself |
 | SAF009 | `dinersUnread` | The field <arg2> of <arg1> holds diners, but only the field diners is read for their allergies; move them to diners |
 | TYP045 | `wholeCount` | <arg1> counts things and takes a whole number, not <arg2> |
+| EST016 | `heatingNotJudged` | <arg1> is not checked against the estimates for <arg2> at <arg3>, for which they have no heating data; check that it is cooked through |
 
 ## Work loop
 

@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 162 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 163 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -1007,6 +1007,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: <arg1> counts things and takes a whole number, not <arg2>
+
+## EST016 `heatingNotJudged`
+
+- Category: EST
+- Severity: info
+- Message: <arg1> is not checked against the estimates for <arg2> at <arg3>, for which they have no heating data; check that it is cooked through
 
 ## Retired codes
 

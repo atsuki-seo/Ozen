@@ -217,23 +217,24 @@ static void estimate_order(sema *s, const ozni_step_record *r) {
   }
 }
 
-/* EST013: a written time shorter than the time a leaf whose doneness the step raises needs. */
-static void estimate_written(sema *s, const ozni_step_record *r, const food *in, ozni_ival time) {
+/* The leaves of a step's food with the value of doneness the step raises each to as its stage (0 where it raises
+   none), or nullptr when the step changes the number of its leaves or raises none. */
+static ozni_est_part *raised_parts(sema *s, const ozni_step_record *r, const food *in, ozni_index **types) {
   const food *out = r->out;
   if (leaves(in) != leaves(out) || composite(in) != composite(out)) {
-    return;
+    return nullptr;
   }
   uint32_t n = leaves(in);
   ozni_est_part *parts = parts_of(s, in, n);
-  ozni_index *types = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *types);
-  if (parts == nullptr || types == nullptr) {
+  *types = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof **types);
+  if (parts == nullptr || *types == nullptr) {
     s->c->oom = true;
-    return;
+    return nullptr;
   }
   bool any = false;
   for (uint32_t i = 0; i < n; i++) {
     const food *before = leaf(in, i), *after = leaf(out, i);
-    types[i] = before->type;
+    (*types)[i] = before->type;
     for (uint32_t k = 0; k < after->naxes && k < before->naxes; k++) {
       const axis_state *was = &before->axes[k], *now = &after->axes[k];
       if (now->axis != was->axis || !str_is(S(s, now->axis), LANG(doneness))) {
@@ -245,10 +246,13 @@ static void estimate_written(sema *s, const ozni_step_record *r, const food *in,
       }
     }
   }
+  return any ? parts : nullptr;
+}
+
+/* EST013: a written time shorter than the time a leaf whose doneness the step raises needs. */
+static void estimate_written(sema *s, const ozni_step_record *r, const ozni_est_part *parts, const ozni_index *types,
+                             uint32_t n, ozni_ival time) {
   ozni_est_written w;
-  if (!any) {
-    return;
-  }
   ozni_estimate_written(s, s->c, s->pr, r->action, parts, n, time, &w);
   if (!w.found) {
     return;
@@ -257,6 +261,19 @@ static void estimate_written(sema *s, const ozni_step_record *r, const food *in,
                       ozni_estimate_seconds(s->c, w.range)};
   if (emit(s, r, OZNI_D_EST_shortHeating, args, 4)) {
     ozni_estimates_note(s->c, &w.used);
+  }
+}
+
+/* EST016: a leaf whose doneness a step with a written time raises to a value the estimates give no time for. Two
+   leaves of one type and value say the same at the same place, and ozni_sema_report_once keeps one. */
+static void estimate_not_judged(sema *s, const ozni_step_record *r, const ozni_est_part *parts,
+                                const ozni_index *types, uint32_t n) {
+  for (uint32_t i = 0; i < n; i++) {
+    if (parts[i].stage == 0 || ozni_estimate_heating_known(s, s->c, s->pr, r->action, &parts[i])) {
+      continue;
+    }
+    ozni_str args[3] = {S(s, r->action), S(s, types[i]), S(s, parts[i].stage)};
+    emit(s, r, OZNI_D_EST_heatingNotJudged, args, 3);
   }
 }
 
@@ -326,12 +343,19 @@ static void estimate_step(sema *s, const ozni_step_record *r, ozni_est_result *r
     return;
   }
   bool uncovered = uncovered_lid(s, r);
+  ozni_index *types = nullptr;
+  ozni_est_part *raised = r->ntimes > 0 ? raised_parts(s, r, in, &types) : nullptr;
   for (uint32_t k = 0; k < r->ntimes; k++) {
-    estimate_written(s, r, in, r->times[k]);
+    if (raised != nullptr) {
+      estimate_written(s, r, raised, types, leaves(in), r->times[k]);
+    }
     if (uncovered) {
       estimate_evaporation(s, r, in, r->times[k]);
       uncovered = false;
     }
+  }
+  if (raised != nullptr) {
+    estimate_not_judged(s, r, raised, types, leaves(in));
   }
   estimate_wait(s, r, res);
 }
