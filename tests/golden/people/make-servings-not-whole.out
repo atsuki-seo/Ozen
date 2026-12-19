@@ -1,0 +1,24 @@
+info ASM008 smallToolsAssumed make-servings-not-whole.ozen:4:8-4:13 args=["MixingBowl"]: small tools assumed
+info ASM007 provisionalValue make-servings-not-whole.ozen:9:17-9:38 args=["mix"]: provisional value
+info ASM007 provisionalValue make-servings-not-whole.ozen:11:5-11:45 args=["plate"]: provisional value
+info ASM002 noPlating make-servings-not-whole.ozen:14:6-14:12 args=["dinner"]: no plating
+info ASM008 smallToolsAssumed make-servings-not-whole.ozen:14:6-14:12 args=["MixingBowl"] via make-servings-not-whole.ozen:15:14-15:39: small tools assumed
+error TYP045 wholeCount make-servings-not-whole.ozen:15:35-15:38 args=["servings", "2.5"]: whole count
+result error errors=1 warnings=0 infos=5
+exit 1
+info ASM008 smallToolsAssumed make-servings-not-whole.ozen:4:8-4:13 args=["MixingBowl"]: small tools assumed
+info ASM007 provisionalValue make-servings-not-whole.ozen:9:17-9:38 args=["mix"]: provisional value
+info ASM007 provisionalValue make-servings-not-whole.ozen:11:5-11:45 args=["plate"]: provisional value
+info ASM002 noPlating make-servings-not-whole.ozen:17:6-17:11 args=["lunch"]: no plating
+info ASM008 smallToolsAssumed make-servings-not-whole.ozen:17:6-17:11 args=["MixingBowl"] via make-servings-not-whole.ozen:18:14-18:29: small tools assumed
+error TYP045 wholeCount make-servings-not-whole.ozen:18:25-18:28 args=["servings", "1.5"]: whole count
+result error errors=1 warnings=0 infos=5
+exit 1
+info ASM008 smallToolsAssumed make-servings-not-whole.ozen:4:8-4:13 args=["MixingBowl"]: small tools assumed
+info ASM007 provisionalValue make-servings-not-whole.ozen:9:17-9:38 args=["mix"]: provisional value
+info ASM007 provisionalValue make-servings-not-whole.ozen:11:5-11:45 args=["plate"]: provisional value
+error KIT003 vesselShortage make-servings-not-whole.ozen:11:5-11:45 args=["FlatPlate", "3", "2"] via make-servings-not-whole.ozen:21:14-21:27: vessel shortage
+info ASM002 noPlating make-servings-not-whole.ozen:20:6-20:12 args=["supper"]: no plating
+info ASM008 smallToolsAssumed make-servings-not-whole.ozen:20:6-20:12 args=["MixingBowl"] via make-servings-not-whole.ozen:21:14-21:27: small tools assumed
+result error errors=1 warnings=0 infos=5
+exit 1

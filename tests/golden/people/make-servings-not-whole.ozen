@@ -1,0 +1,27 @@
+// args: check --entry dinner --kitchen home
+// args: check --entry lunch --kitchen home
+// args: check --entry supper --kitchen home
+recipe salad(servings: Count = 2) {
+  ingredients {
+    cucumber: 50 g per serving
+    salt: 1 g per serving
+  }
+  let dressed = mix([cucumber, salt])
+  serve main {
+    plate perPerson on FlatPlate { dressed }
+  }
+}
+menu dinner {
+  let side = make salad(servings: 2.5)
+}
+menu lunch {
+  let side = make salad(1.5)
+}
+menu supper {
+  let side = make salad(3)
+}
+kitchen home {
+  tableware {
+    plate: FlatPlate { count: 2 }
+  }
+}
