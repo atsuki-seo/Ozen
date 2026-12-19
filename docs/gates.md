@@ -125,8 +125,8 @@ the layers to its left, with no file of exceptions. A new file of `core/src` or 
 line in `scripts/layers.txt`. It also checks the parts of `struct sema` (`core/src/sema_int.h`): its
 members are `pr`, `c` and the parts that `scripts/layers.txt` lists as `part:NAME<TAB>LAYER`, and
 no other struct has a member of a part's name (rule `parts`); a file names no part of a layer to its
-right, but in the initializer of `struct sema` (`reach`); and a file of the output or the driver
-layer writes no member through a part of another layer, by an assignment, `++`, `--`, `&`, a
+right, but in the initializer of `struct sema` (`reach`); and a file of the analysis, the schedule,
+the output or the driver layer writes no member through a part of another layer, by an assignment, `++`, `--`, `&`, a
 designated initializer or `ozni_table_push`, `ozni_table_truncate` or `ozni_table_at` (`write`). `scripts/check-tables.py` (`G-CORE-TABLES`) compares the
 tables of the core with the tables of the reference and the bindings that repeat them, and wants
 each row of `core/src/fields.def` and `core/src/estimate_fields.def` to end with its identifier,

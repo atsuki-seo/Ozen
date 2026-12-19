@@ -33,9 +33,9 @@ EXTERNAL_DATA = re.compile(r"^(?!static\b|extern\b|typedef\b)(?:const\s+)?[A-Za-
 DECLARATION = re.compile(r"^(?:extern\s+)?[A-Za-z_][\w \t*]*?\b[A-Za-z_]\w*\s*\([^;{}=]*\)\s*;", re.M)
 SEMA = "core/src/sema_int.h"
 SEMA_FIXED = ("pr", "c")
-# The analysis and the schedule still write their results into the check's parts, so the rule write covers only
-# these layers.
-WRITE_LAYERS = ("output", "driver")
+# The layers whose files write no member through a part of another layer: the check alone writes its parts, and
+# the analysis keeps its results in its own part settled (plan F, D7).
+WRITE_LAYERS = ("analysis", "schedule", "output", "driver")
 STRUCT = re.compile(r"\b(?:struct|union)\s+(\w*)\s*\{")
 # The initializer of struct sema names every part, as its declaration does.
 SEMA_INIT = re.compile(r"\(\s*sema\s*\)\s*\{")
