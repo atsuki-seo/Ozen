@@ -443,6 +443,7 @@
 {"code":"SAF008","name":"safetyUnknown"},
 {"code":"PKG015","name":"dependencyErrors"},
 {"code":"TYP043","name":"foodArithmetic"},
-{"code":"TYP044","name":"kindCycle"}
+{"code":"TYP044","name":"kindCycle"},
+{"code":"SAF009","name":"dinersUnread"}
 ]}}
 exit 0
