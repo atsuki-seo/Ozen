@@ -1020,7 +1020,9 @@ static bool copy_tables(sema *s, plan_build *pb) {
     pb->case_array[k] = *(const ozni_sched_case *)ozni_table_get(pb->cases, k);
   }
   for (uint32_t k = 0; k < nunit; k++) {
-    pb->unit_array[k] = unit_info_for(s, ozni_table_get(pb->units, k));
+    const sched_unit *su = ozni_table_get(pb->units, k), *prev = k > 0 ? ozni_table_get(pb->units, k - 1) : nullptr;
+    bool same = prev != nullptr && prev->entry == su->entry && prev->kfile == su->kfile && prev->knode == su->knode;
+    pb->unit_array[k] = same ? pb->unit_array[k - 1] : unit_info_for(s, su);
   }
   return true;
 }
