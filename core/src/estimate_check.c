@@ -6,10 +6,6 @@
 #include "lang.h"
 #include "text.h"
 
-#define OZNI_LANG(name, kind, owner, use) [[maybe_unused]] static const char *const ITEM_##name = #name;
-#include "estimate_items.def"
-#undef OZNI_LANG
-
 typedef enum est_sort : uint8_t { EST_SORT_HEATING, EST_SORT_QUANTITY } est_sort;
 
 typedef enum est_repeat : uint8_t { EST_REPEAT_ONCE, EST_REPEAT_EACH } est_repeat;
@@ -52,6 +48,15 @@ static ozni_str source_text(const est_check *e, const ozni_node *v) {
 }
 
 const char *ozni_est_field_name(ozni_est_field_id id) { return est_rows[id].name; }
+
+const char *ozni_item_name(ozni_item id) {
+  static const char *const names[OZNI_ITEM_COUNT] = {
+#define OZNI_LANG(name, kind, owner, use) #name,
+#include "estimate_items.def"
+#undef OZNI_LANG
+  };
+  return names[id];
+}
 
 static const est_row *row_of(const char *owner, ozni_str name) {
   for (size_t i = 0; i < sizeof est_rows / sizeof est_rows[0]; i++) {
@@ -321,7 +326,7 @@ static void reversed_in(struct sema *s, est_check *e, ozni_index section, uint32
 }
 
 static bool heat_value(ozni_str key) {
-  return is(key, LANG_OF(Heat, low)) || is(key, LANG_OF(Heat, medium)) || is(key, LANG_OF(Heat, high));
+  return is(key, ITEM_OF(Heat, low)) || is(key, ITEM_OF(Heat, medium)) || is(key, ITEM_OF(Heat, high));
 }
 
 static void property_value(struct sema *s, est_check *e, ozni_index holder, ozni_str key, const char *over,
@@ -389,7 +394,7 @@ static void rates_of(struct sema *s, est_check *e, ozni_index property, const ch
 static void limit_of(struct sema *s, est_check *e, ozni_index property) {
   ozni_dimvec time;
   if (value_of(e, property) != 0 && ozni_sema_dims(s, LANG(Time), nullptr, &time)) {
-    property_value(s, e, property, word(ITEM_waitLimit), LANG(Time), nullptr, &time);
+    property_value(s, e, property, word(ITEM(waitLimit)), LANG(Time), nullptr, &time);
   }
 }
 
@@ -402,11 +407,11 @@ void ozni_estimate_check_sizes(struct sema *s, ozni_project *pr, bool bundled) {
     est_check e = {.k = {.pr = pr, .mod = mi, .file = m->file}};
     for (ozni_index d = own(&e, m->root)->first; d != 0 && !pr->c->oom; d = own(&e, d)->next) {
       const ozni_node *n = own(&e, d);
-      if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_riseTime)) {
-        rates_of(s, &e, d, ITEM_riseTime, LANG(Time), LANG(Volume));
-      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_evaporationRate)) {
-        rates_of(s, &e, d, ITEM_evaporationRate, LANG(Volume), LANG(Time));
-      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_waitLimit)) {
+      if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM(riseTime))) {
+        rates_of(s, &e, d, ITEM(riseTime), LANG(Time), LANG(Volume));
+      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM(evaporationRate))) {
+        rates_of(s, &e, d, ITEM(evaporationRate), LANG(Volume), LANG(Time));
+      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM(waitLimit))) {
         limit_of(s, &e, d);
       }
       for (ozni_index c = n->kind == OZNI_N_Ingredient || n->kind == OZNI_N_Extend ? n->first : 0; c != 0;

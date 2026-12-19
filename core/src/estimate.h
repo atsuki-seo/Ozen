@@ -18,6 +18,21 @@ const char *ozni_est_field_name(ozni_est_field_id id);
 
 #define EST_FIELD(id) ozni_est_field_name(OZNI_F_##id)
 
+/* The names that only the estimates read (estimate_items.def), read as lang.h reads the base table's: ITEM for a row
+   with the owner _, ITEM_OF for a value and ITEM_OWNER for the name of the value's owner. */
+typedef enum ozni_item : uint8_t {
+#define OZNI_LANG(name, kind, owner, use) OZNI_ITEM_##owner##_##name,
+#include "estimate_items.def"
+#undef OZNI_LANG
+  OZNI_ITEM_COUNT
+} ozni_item;
+
+const char *ozni_item_name(ozni_item id);
+
+#define ITEM(name) ozni_item_name(OZNI_ITEM___##name)
+#define ITEM_OF(owner, name) ozni_item_name(OZNI_ITEM_##owner##_##name)
+#define ITEM_OWNER(owner, name) ((void)OZNI_ITEM_##owner##_##name, #owner)
+
 struct sema;
 
 /* What a model reads of a leaf, computed by the analysis from a copy of the check's food. */

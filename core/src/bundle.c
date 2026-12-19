@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "estimate.h"
 #include "fields.h"
 #include "render.h"
 #include "resolve.h"
@@ -134,14 +135,10 @@ static void take_global(bundler *b) {
   }
 }
 
-#define OZNI_LANG(name, kind, owner, use) static const char *const ITEM_##name = #name;
-#include "estimate_items.def"
-#undef OZNI_LANG
-
 /* The estimates read their properties by name from the module of each step, so no name in a recipe
    leads to a module's own property; a bundle keeps the ones each kept module would read. */
 static void take_estimates(bundler *b) {
-  const char *const read[] = {ITEM_riseTime, ITEM_evaporationRate, ITEM_waitLimit};
+  const char *const read[] = {ITEM(riseTime), ITEM(evaporationRate), ITEM(waitLimit)};
   for (ozni_index mi = 0; mi < ozni_table_count(b->pr->modules); mi++) {
     if (!user_module(b, mi) || !module_used(b, mi)) {
       continue;

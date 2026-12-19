@@ -31,14 +31,14 @@ static ozni_est_part part_of(sema *s, const food *c) {
       const value_arg *size = size_arg(st->args);
       part.cut = true;
       part.size = size != nullptr ? size->v.q : (ozni_qty){0};
-    } else if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, whole))) {
+    } else if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), ITEM_OF(form, whole))) {
       part.whole = true;
     } else if (str_is(S(s, st->axis), LANG(doneness))) {
       part.doneness = true;
       part.heated = ozni_sema_axis_value_index(s, st, st->value) > 0;
     }
-    bool temp = st->kind != AX_SET && str_is(S(s, st->axis), LANG_OWNER(temp, boiling));
-    int boil = temp ? ozni_sema_axis_value_index(s, st, named(s, LANG_OF(temp, boiling))) : -1;
+    bool temp = st->kind != AX_SET && str_is(S(s, st->axis), ITEM_OWNER(temp, boiling));
+    int boil = temp ? ozni_sema_axis_value_index(s, st, named(s, ITEM_OF(temp, boiling))) : -1;
     int now = boil >= 0 ? ozni_sema_axis_value_index(s, st, st->value) : -1;
     part.hot = part.hot || (now >= 0 && now >= boil);
     part.cold = part.cold || (now >= 0 && now < boil);
@@ -74,7 +74,7 @@ static bool std_enum(sema *s, ozni_index afile, ozni_index type, const char *nam
 static ozni_index heat_argument(sema *s, const ozni_step_record *r) {
   for (uint32_t k = 0; k < r->nargs; k++) {
     if (r->args[k].kind == V_ENUM &&
-        std_enum(s, r->afile, field_type_node(s, r->afile, r->args[k].param), LANG_OWNER(Heat, low))) {
+        std_enum(s, r->afile, field_type_node(s, r->afile, r->args[k].param), ITEM_OWNER(Heat, low))) {
       return r->args[k].name;
     }
   }
@@ -86,8 +86,8 @@ static bool uncovered_lid(sema *s, const ozni_step_record *r) {
   for (uint32_t k = 0; k < r->nargs; k++) {
     ozni_index type = field_type_node(s, r->afile, r->args[k].param), range;
     if (r->args[k].kind == V_ENUM && type != 0 &&
-        std_enum(s, r->afile, ozni_sema_base_type(s, r->afile, type, &range), LANG_OWNER(Lid, uncovered)) &&
-        str_is(S(s, r->args[k].name), LANG_OF(Lid, uncovered))) {
+        std_enum(s, r->afile, ozni_sema_base_type(s, r->afile, type, &range), ITEM_OWNER(Lid, uncovered)) &&
+        str_is(S(s, r->args[k].name), ITEM_OF(Lid, uncovered))) {
       return true;
     }
   }

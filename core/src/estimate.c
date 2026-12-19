@@ -5,10 +5,6 @@
 #include "lang.h"
 #include "text.h"
 
-#define OZNI_LANG(name, kind, owner, use) static const char *const ITEM_##name = #name;
-#include "estimate_items.def"
-#undef OZNI_LANG
-
 static bool ozni_estimates_code(ozni_diag_id id) {
   return ozni_diag_layer(id) == OZNI_LAYER_ANALYSIS;
 }
@@ -268,7 +264,7 @@ static rise_kind rise_of(const reading *r, ozni_index heat, const ozni_est_part 
   }
   uint32_t kept = r->used->n;
   ozni_qty rate;
-  if (!any || !heat_rate(r, ITEM_riseTime, LANG(Time), LANG(Volume), heat, &rate)) {
+  if (!any || !heat_rate(r, ITEM(riseTime), LANG(Time), LANG(Volume), heat, &rate)) {
     r->used->n = kept;
     return RISE_NONE;
   }
@@ -375,7 +371,7 @@ void ozni_estimate_evaporation(struct sema *s, ozni_ctx *c, const ozni_project *
   reading r = {s, c, pr, &out->used};
   ozni_qty rate;
   ozni_ival away;
-  if (!any || !heat_rate(&r, ITEM_evaporationRate, LANG(Volume), LANG(Time), heat, &rate) ||
+  if (!any || !heat_rate(&r, ITEM(evaporationRate), LANG(Volume), LANG(Time), heat, &rate) ||
       !ival_divide(volume, rate.v, &away)) {
     return;
   }
@@ -395,7 +391,7 @@ bool ozni_estimate_wait(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozn
   ozni_index pf, pn;
   ozni_dimvec time;
   ozni_qty limit;
-  if (!ozni_sema_find(s, ITEM_waitLimit, &pf, &pn) || node_at(&r, pf, pn)->kind != OZNI_N_Property ||
+  if (!ozni_sema_find(s, ITEM(waitLimit), &pf, &pn) || node_at(&r, pf, pn)->kind != OZNI_N_Property ||
       !ozni_sema_dims(s, LANG(Time), nullptr, &time) ||
       ozni_estimate_value(s, pf, pn, &time, &limit) != OZNI_EST_FAULT_NONE || ozni_rat_cmp(wait.lo, limit.v.hi) <= 0) {
     return false;

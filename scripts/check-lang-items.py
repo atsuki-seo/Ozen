@@ -167,16 +167,66 @@ def literals(path):
     return out
 
 
+# The reads of a row of the base table (core/src/lang.h): by name, by its owner and name, through its index among its
+# owner's values (LANG_INDEX reads the first value and the one named), or through all its owner's values (LANG_NTH,
+# OZNI_LANG_N_).
+READS = re.compile(r"\b(?:(LANG|LANG_ID|LANG_STR)\(\s*(\w+)\s*\)"
+                   r"|(LANG_OF|LANG_OWNER)\(\s*(\w+)\s*,\s*(\w+)\s*\)"
+                   r"|OZNI_LANG_ID\(\s*(\w+)\s*,\s*(\w+)\s*\)"
+                   r"|LANG_INDEX\(\s*(\w+)\s*,\s*(\w+)\s*,\s*(\w+)\s*\)"
+                   r"|LANG_NTH\(\s*(\w+)\s*,|OZNI_LANG_N_(\w+)\b(?!\s*=))")
+BASE_SIDE = ("base", "check")
+
+
+def code(path):
+    """The text of a C file without comments, literals and preprocessor lines, which hold no read of a row."""
+    text = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', " ", read(path), flags=re.S)
+    return re.sub(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", " ", text, flags=re.M)
+
+
+def reads_of(path):
+    """The rows a file reads, as (name, owner), with (None, owner) for every value of an owner."""
+    out = set()
+    for m in READS.finditer(code(path)):
+        g = m.groups()
+        if g[0]:
+            out.add((g[1], "_"))
+        elif g[2]:
+            out.add((g[4], g[3]))
+        elif g[5]:
+            out.add((g[5], g[6]))
+        elif g[7]:
+            out |= {(g[8], g[7]), (g[9], g[7])}
+        else:
+            out.add((None, g[10] or g[11]))
+    return out
+
+
+def layers_of(path, core):
+    """The layer of each file of the core, from a file in the form of scripts/layers.txt, by the file's name."""
+    prefix = subprocess.run(["git", "-C", core, "rev-parse", "--show-prefix"], capture_output=True, text=True)
+    if prefix.returncode != 0:
+        fail(f"git rev-parse failed in {core}")
+    out = {}
+    for line in read(path).splitlines():
+        words = line.split("\t")
+        if len(words) == 2 and not line.startswith("#") and os.path.dirname(words[0]) + "/" == prefix.stdout.strip():
+            out[os.path.basename(words[0])] = words[1]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--table", required=True, action="append", help="a table of items; give it again for each table")
     ap.add_argument("--std", required=True, action="append", help="a library folder; give it again for each folder")
     ap.add_argument("--core", required=True)
     ap.add_argument("--allow", required=True)
+    ap.add_argument("--layers", required=True, help="the layer of each file of the core (scripts/layers.txt)")
     args = ap.parse_args()
 
-    rows = []
-    for table in args.table:
+    rows = rows_of(args.table[0], [])
+    base = len(rows)
+    for table in args.table[1:]:
         rows_of(table, rows)
     decls, values = set(), {}
     for folder in args.std:
@@ -247,11 +297,32 @@ def main():
         elif not named and not any(t == text for _, t in held):
             stale.append(f'stale: {args.allow}:{n}: "{text}" is a string literal of no file of the core')
 
-    for message in missing + outside + stale:
+    # A value of the base table that only the analysis reads belongs to the analysis' table (estimate_items.def). A
+    # definition's row is the base's whoever reads it by name: lang.c reserves the name (NAM024), and an item of the
+    # analysis' table is not reserved.
+    layer = layers_of(args.layers, args.core)
+    readers = {}
+    for path in files:
+        here = layer.get(os.path.basename(path))
+        for key in reads_of(path) if path.endswith((".c", ".h")) else ():
+            readers.setdefault(key, set()).add(here)
+        for _, text in literals(path) if path.endswith(".def") else ():
+            readers.setdefault((text, "*"), set()).add(here)
+    only = []
+    for name, kind, owner in rows[:base]:
+        by = readers.get((name, owner), set()) | readers.get((None, owner), set()) | readers.get((name, "*"), set())
+        if kind == "value" and "analysis" in by and not by & set(BASE_SIDE):
+            row = name if owner == "_" else f"{name} (a value of {owner})"
+            only.append(f"analysis only: {row}: no file of the base or the check reads it, and a file of the analysis "
+                        f"does; move its row to the analysis' table, estimate_items.def, and read it with ITEM, ITEM_OF or "
+                        f"ITEM_OWNER (estimate.h)")
+
+    for message in missing + outside + stale + only:
         sys.stderr.write(message + "\n")
     print(f"lang-items: {len(rows)} rows, {len(missing)} not declared, "
-          f"{len(outside)} literals outside the table and the allow list, {excused} excused, {len(stale)} stale")
-    return 1 if missing or outside or stale else 0
+          f"{len(outside)} literals outside the table and the allow list, {excused} excused, {len(stale)} stale, "
+          f"{len(only)} analysis only")
+    return 1 if missing or outside or stale or only else 0
 
 
 if __name__ == "__main__":
