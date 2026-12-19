@@ -196,10 +196,14 @@ typedef struct ir_slot {
   bool timed;
 } ir_slot;
 
+/* The place of a count's value, for TYP045: a value written outside the frame that reads it (a make's argument, read
+   in the made recipe) carries the trail of its own frame. */
 typedef struct count_at {
   ozni_index file;
   ozni_index node;
   ozni_index field;
+  ozni_index trail;
+  bool own_trail;
 } count_at;
 
 struct sema_estimates;

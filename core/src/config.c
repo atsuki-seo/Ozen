@@ -54,13 +54,13 @@ static bool entry_value(sema *s, const kentry *e, ozni_index name, count_at *at,
   for (ozni_index c = e->vnode != 0 ? nd(s, e->vfile, e->vnode)->first : 0; c != 0; c = nd(s, e->vfile, c)->next) {
     const ozni_node *cn = nd(s, e->vfile, c);
     if (cn->kind == OZNI_N_Entry && cn->text == name && cn->first != 0) {
-      *at = (count_at){e->vfile, cn->first, name};
+      *at = (count_at){.file = e->vfile, .node = cn->first, .field = name};
       return typed ? ozni_sema_typed_qty(s, e->vfile, cn->first, ff, field_type_node(s, ff, fn), out)
                    : ozni_sema_value_qty(s, e->vfile, cn->first, out);
     }
   }
   ozni_index def = typed ? field_default(s, ff, fn) : 0;
-  *at = (count_at){ff, def, name};
+  *at = (count_at){.file = ff, .node = def, .field = name};
   return def != 0 && ozni_sema_typed_qty(s, ff, def, ff, field_type_node(s, ff, fn), out);
 }
 

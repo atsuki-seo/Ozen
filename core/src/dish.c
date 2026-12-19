@@ -348,7 +348,8 @@ static uint32_t recipe_params(sema *s, ozni_index rfile, const ozni_node *rec, o
 }
 
 static bool bind_make_args(sema *s, const ozni_node *call, ozni_index callee, ozni_index rfile, const ozni_node *rec,
-                           const ozni_index *pnames, const ozni_index *pnodes, uint32_t np, value *vals, bool *set,
+                           const ozni_index *pnames, const ozni_index *pnodes, uint32_t np, value *vals,
+                           ozni_index *anodes, bool *set,
                            value *shown, ozni_index *shown_names, uint32_t *nshown_out, bool *bad_out, bool *unfit_out,
                            bool assigned, uint32_t diners, vessel_hint *vh, need_note *needs) {
   bool bad = false, unfit = false;
@@ -452,6 +453,7 @@ static bool bind_make_args(sema *s, const ozni_node *call, ozni_index callee, oz
       ozni_sema_people_error(s, 0, vnode, diners, v.q);
     }
     vals[k] = v;
+    anodes[k] = vnode;
     set[k] = true;
   }
   *nshown_out = nshown;
@@ -483,11 +485,30 @@ static bool serve_everyone(sema *s, const ozni_node *mk, ozni_index rfile, const
   return unfit;
 }
 
+/* The places of a make's arguments servings and people, which a count in the made recipe reports. */
+static void made_count_places(sema *s, const ozni_index *pnames, uint32_t np, const ozni_index *anodes, const bool *set,
+                              count_at *servings_at, count_at *people_at) {
+  *servings_at = *people_at = (count_at){0};
+  for (uint32_t k = 0; k < np; k++) {
+    bool servings = str_is(S(s, pnames[k]), "servings");
+    ozni_index file, node, trail;
+    bool *reported;
+    if (!set[k] || anodes[k] == 0 || !(servings || str_is(S(s, pnames[k]), "people")) ||
+        !ozni_sema_qty_site(s, s->eval.file, anodes[k], &file, &node, &trail, &reported)) {
+      continue;
+    }
+    *(servings ? servings_at : people_at) = (count_at){file, node, pnames[k], trail, true};
+  }
+}
+
 static value eval_recipe_body(sema *s, const ozni_node *mk, ozni_index rfile, ozni_index rnode, const ozni_node *rec,
-                              const ozni_index *pnames, uint32_t np, const value *vals, const bool *set, bool unfit,
+                              const ozni_index *pnames, uint32_t np, const value *vals, const ozni_index *anodes,
+                              const bool *set, bool unfit,
                               bool *nothing, bool *missed, ozni_table **made_allergens, vessel_hint *vh,
                               need_note *needs) {
   saved_entry saved = ozni_sema_save_entry(s);
+  count_at servings_at, people_at;
+  made_count_places(s, pnames, np, anodes, set, &servings_at, &people_at);
   ozni_table *outer_allergens = s->irb.allergens;
   s->irb.allergens = ozni_table_new(s->c->arena, sizeof(ozni_index));
   ozni_index outer_trail = s->eval.trail, via = 0;
@@ -509,7 +530,8 @@ static value eval_recipe_body(sema *s, const ozni_node *mk, ozni_index rfile, oz
   s->eval.last = unknown();
   s->eval.last_node = 0;
   s->eval.servings = (ozni_qty){0};
-  s->eval.servings_at = s->eval.people_at = (count_at){0};
+  s->eval.servings_at = servings_at;
+  s->eval.people_at = people_at;
   s->eval.servings_bad = s->config.options_servings_bad;
   s->eval.is_entry = false;
   s->eval.broken = false;
@@ -621,12 +643,13 @@ value ozni_sema_eval_make(sema *s, const ozni_node *mk, vessel_hint *vh, need_no
   const ozni_node *rec = nd(s, rfile, rnode);
   ozni_index pnames[OZNI_LV_recipeParams], pnodes[OZNI_LV_recipeParams];
   value vals[OZNI_LV_recipeParams], shown[OZNI_LV_recipeParams];
+  ozni_index anodes[OZNI_LV_recipeParams] = {0};
   ozni_index shown_names[OZNI_LV_recipeParams];
   bool set[OZNI_LV_recipeParams], bad, unfit;
   uint32_t nshown;
   uint32_t np = recipe_params(s, rfile, rec, pnames, pnodes, set);
-  if (!bind_make_args(s, call, callee, rfile, rec, pnames, pnodes, np, vals, set, shown, shown_names, &nshown, &bad,
-                      &unfit, assigned, diners, vh, needs)) {
+  if (!bind_make_args(s, call, callee, rfile, rec, pnames, pnodes, np, vals, anodes, set, shown, shown_names, &nshown,
+                      &bad, &unfit, assigned, diners, vh, needs)) {
     return unknown();
   }
   if (bad || s->eval.dry != 0) {
@@ -635,7 +658,7 @@ value ozni_sema_eval_make(sema *s, const ozni_node *mk, vessel_hint *vh, need_no
   unfit = serve_everyone(s, mk, rfile, pnames, pnodes, np, vals, set, assigned, diners) || unfit;
   bool nothing, missed;
   ozni_table *made_allergens;
-  value last = eval_recipe_body(s, mk, rfile, rnode, rec, pnames, np, vals, set, unfit, &nothing, &missed,
+  value last = eval_recipe_body(s, mk, rfile, rnode, rec, pnames, np, vals, anodes, set, unfit, &nothing, &missed,
                                 &made_allergens, vh, needs);
   ozni_index action = ozni_sema_prefixed(s, "make ", rec->text);
   bool foods = last.kind == V_LIST && last.items != nullptr && ozni_table_count(last.items) > 0;

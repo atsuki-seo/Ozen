@@ -717,7 +717,7 @@ static uint32_t count_cooks(sema *s) {
   ozni_qty q;
   uint32_t cooks = 0;
   bool read = cv != 0 && ozni_sema_value_qty(s, cf, cv, &q) &&
-              ozni_sema_count(s, q, OZNI_LI_cooks, (count_at){cf, cv, name}, &cooks);
+              ozni_sema_count(s, q, OZNI_LI_cooks, (count_at){.file = cf, .node = cv, .field = name}, &cooks);
   return read && cooks > 0 ? cooks : 1;
 }
 

@@ -103,7 +103,7 @@ uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_ra
 static bool options_servings(sema *s, ozni_qty *q, count_at *at) {
   ozni_index sf = s->config.ofile, name = ozni_sema_intern(s, "servings", 8);
   ozni_index sv = s->config.onode != 0 ? ozni_sema_options_value(s, name, &sf) : 0;
-  *at = (count_at){sf, sv, name};
+  *at = (count_at){.file = sf, .node = sv, .field = name};
   return sv != 0 && ozni_sema_value_qty(s, sf, sv, q);
 }
 
@@ -134,7 +134,10 @@ bool ozni_sema_count(sema *s, ozni_qty amount, ozni_limit_id row, count_at at, u
       if (at.file == s->config.ofile && (flags || node_in_block(s, at.file, s->config.onode, n))) {
         ozni_sema_diag_options(s, OZNI_D_TYP_wholeCount, n, args, 2);
       } else {
+        ozni_index trail = s->eval.trail;
+        s->eval.trail = at.own_trail ? at.trail : trail;
         diag_node(s, OZNI_D_TYP_wholeCount, at.file, n, args, 2);
+        s->eval.trail = trail;
       }
     }
     return false;
@@ -793,7 +796,6 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param) {
   if (ozni_sema_lookup_local(s, pn->text, &bound)) {
     if (bound.kind == V_QTY && str_is(S(s, pn->text), "servings")) {
       s->eval.servings = bound.q;
-      s->eval.servings_at = (count_at){0};
     }
     return;
   }
@@ -847,7 +849,8 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param) {
     }
     return;
   }
-  count_at at = {vfile, vnode, over != 0 ? ozni_sema_intern(s, "servings", 8) : pn->text};
+  ozni_index field = over != 0 ? ozni_sema_intern(s, "servings", 8) : pn->text;
+  count_at at = {.file = vfile, .node = vnode, .field = field};
   if (servings) {
     s->eval.servings = q;
     s->eval.servings_at = at;
