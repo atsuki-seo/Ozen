@@ -1621,9 +1621,10 @@ meats' values are plausible and whether a page is a guide.
 | S1 | path | `G-EB-SAME-P1` over every path the comparison runs, the bindings' outputs in CI (`G-PLAT-*`) | make the record only for `check` | P1-2 |
 | S2 | normal | `G-EB-SAME-P1` (`EST002`'s goldens) | make no plate record | P1-2 |
 | S3 | does not apply | `G-EB-SAME-P1` (`estimates/rise`'s four `SCH012` with `--estimates off`, every run with the estimates off) | skip the records with the estimates off (`rise`'s `SCH012` disappear) | P1-2 |
-| S3 | cost | `G-CORE-SPEED`; `G-CORE-OOM` | copy every leaf twice | P1-2 |
+| S3 | cost | `G-CORE-SPEED`; `G-CORE-OOM` | no break short of S17's fails the bound: P1-2's "copy every leaf twice" cost 1.01 times and passes `G-CORE-SPEED`'s 1.5 times `v0.9.0`'s time, which R2 allows (§5.3's end) | P1-2, P3-1 |
 | S4 | structure | `G-EB-BOUNDARY` `a` | keep `OZNI_EST_WAIT` in `state.c` | P1-2 |
 | S5 | structure | `G-EB-BOUNDARY` `d` | write a record's `irn` after it is made in `call.c` | P1-2 |
+| S5 | structure, after the plan | `G-CORE-LAYERS` rule `record`; `test-check-layers.sh` `record-changed-in-check`, `record-pushed-ok`, `record-name-missing` | take a record with `ozni_table_at` in `ozni_sema_push_record` (1 finding) | P3-1 |
 | S6 | structure | `G-EB-BOUNDARY` `b` | leave `uncovered_lid` in `call.c` | P1-2 |
 | S7 | structure | `G-EB-BOUNDARY` `c` | keep `waited` in `food` | P1-2 |
 | S8 | structure | `G-EB-BOUNDARY` `e`; `G-CORE-LAYERS` | give `step_record.h` the layer `analysis` | P1-2 |
@@ -1637,25 +1638,27 @@ meats' values are plausible and whether a page is a guide.
 | S15 | boundary | `G-EB-SAME-P1` | any of the breaks of S9–S14 | P1-2, P1-3, P1-4 |
 | S16 | data completeness | `G-EB-PINS` | remove a pin golden | P1-1 |
 | S17 | cost | `G-CORE-SPEED` | make a record for every expression | P1-2 |
-| S18 | data completeness | `G-CORE-LANG-ITEMS` (rule `analysis only`) | leave `Oil` in `lang_items.def` | P1-3 |
+| S18 | data completeness | `G-CORE-LANG-ITEMS` (rule `analysis only`) | leave `uncovered` in `lang_items.def`, read with `LANG_OF` (the six rows left: `6 analysis only`) | P1-3 |
+| S18 | does not apply | `test-check-lang-items.sh` `analysis-only-definition-ok`; green golden `names/oil-reserved` (a project's `ingredient Oil` is `NAM024` alone) | move `Oil` to `estimate_items.def`, read with `ITEM(Oil)` (the golden gains `SAF008`) | P1-3, P3-1 |
 | S19 | normal | `test-check-lang-items.sh` `analysis-only-item`, `shared-item-ok` | read the layers' file as empty | P1-3 |
-| S20 | does not apply | green `test-check-lang-items.sh` `estimates-owner-undeclared` (its own commit, a line of `scripts/red-first-exceptions.txt`) | read the owner of the second table's rows as `_` | P1-3 |
+| S20 | does not apply | green `test-check-lang-items.sh` `estimates-owner-undeclared` (its own commit; no line of `scripts/red-first-exceptions.txt`, which reads no self-test, §3) | read the owner of the second table's rows as `_` | P1-3 |
 | S21 | structure | `G-CORE-LAYERS` (rule `write`) | keep `place_time`'s write of `time_lo` | P1-4 |
 | S21 | path | `G-EB-SAME-P1` (the IR, the steps' JSON, the record's origin, the schedule) | let `record_out.c` read the slot's own origin only | P1-4 |
 | S22 | structure | `G-CORE-LAYERS` | keep the truncation in `plan.c` | P1-4 |
 | S23 | normal, does not apply | `test-check-layers.sh` `write-analysis`, `write-schedule`, `write-analysis-own-ok` | leave the analysis out of the rule's scope | P1-4 |
 | S24 | normal | golden `estimates/not-judged` | report nothing for a leaf without data | P2-1 |
-| S25 | boundary | golden `estimates/not-judged` (two `Dashi`) | report per leaf | P2-1 |
+| S25 | boundary | golden `estimates/not-judged` (two `Dashi`), held by `ozni_sema_report_once` | keep a second equal `EST016` in `ozni_sema_report_once` ("report per leaf" cannot fail: the analysis keeps no list, §3) | P2-1, P3-1 |
 | S26 | does not apply | golden `estimates/not-judged` (onion beside tofu) | report every raised leaf | P2-1 |
 | S27 | does not apply | green golden `estimates/not-judged-until` | report for `until:` steps | P2-1 |
 | S28 | does not apply | golden `estimates/not-judged` (a default time) | treat a default time as written | P2-1 |
 | S29 | does not apply | golden `estimates/not-judged` (a leaf already `done`) | report a leaf whose stage is unset | P2-1 |
-| S30 | path | golden `estimates/not-judged-project-action` | look the data up by the std's action of the same name | P2-1 |
+| S30 | path | golden `estimates/not-judged-project-action` | report only for the std's actions ("look the data up by the std's action of the same name" has no form: the std has no `sear`) | P2-1 |
+| S30 | path | green golden `estimates/not-judged-local-action` (a project's `fry` is judged by the package's `fry` sections, by its name, §3) | judge a project's action by no data (the onion `EST016` in place of `EST013`) | P3-1 |
 | S31 | does not apply | green golden `estimates/not-judged-off`; `G-API-ESTIMATES-LAYER` (variant `empty`) | report it with the estimates off | P2-1 |
-| S32 | levels | golden `estimates/not-judged-levels`; the goldens with `--deny EST` (§4.9) | make it a code of no category | P2-1 |
+| S32 | levels | golden `estimates/not-judged-levels`; the goldens with `--deny EST` (§4.9) | make it a warning ("a code of no category" does not build: `OZNI_D_EST_heatingNotJudged` carries the category) | P2-1, P3-1 |
 | S33 | path | golden `packages/not-judged-dependency` | show a dependency's infos | P2-1 |
 | S34 | path | golden `estimates/not-judged-record` | skip it with the record checks on | P2-1 |
-| S35 | path | golden `estimates/not-judged-menu` | skip the dishes of a menu | P2-1 |
+| S35 | path | golden `estimates/not-judged-menu` (the menu's own step); green golden `estimates/not-judged-made` (a recipe the menu makes, `--entry dinner`) | none fails them: the analysis has no flag of a menu, and a step reached through a trail, a step outside the entry's node and a made recipe's records made quiet leave both passing (§5.3's end) | P2-1, P3-1 |
 | S36 | output format | golden `estimates/not-judged-json` | leave `EST016` out of `reported` | P2-1 |
 | S37 | normal, does not apply | `test-compare-outputs.sh` `info-only-estimates-line`, `-changed`, `-other-layer` | accept any added line beside an info | P2-1 |
 | S38 | data completeness | `G-CORE-DIAG-APPEND`, `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `eb-diag-kinds.test.mjs`, `G-DOCS-ESTIMATES`, `G-DOCS-REFERENCE` | drop the phrase in Japanese | P2-1 |
@@ -1663,14 +1666,14 @@ meats' values are plausible and whether a page is a guide.
 | S40 | documents | `G-DOCS-EXAMPLES` (the count raised in `ci/goals.tsv`) | change the example's expected line | P2-1 |
 | S41 | data completeness | `G-STD-HAZARD-HEATING`; golden `estimates/meat-short` | leave `Buri` without data | P2-2 |
 | S42 | normal | golden `estimates/meat-short` | drop the chicken's `simmer` section | P2-2 |
-| S43 | boundary | golden `estimates/meat-bounds` | round the written time up | P2-2 |
-| S44 | path | golden `estimates/meat-until` | read stage data only for written times | P2-2 |
+| S43 | boundary | golden `estimates/meat-bounds` | round the written time's upper end up and add one second | P2-2 |
+| S44 | path | golden `estimates/meat-until` | let the `until:` model read no stage field | P2-2 |
 | S45 | data completeness | `G-STD-SOURCES`; `G-EB-SEARCHED` | a provisional value with no search | P2-2 |
 | S46 | data completeness | `G-STD-PROVENANCE`; `G-STD-CHECK` | a value with neither source nor `provisional` | P2-2 |
-| S47 | oracle | `G-EST-ORACLE` | change one meat's value in the core's copy only (a variant build) | P2-2 |
-| S48 | path | golden `estimates/meat-parts` | look the data up by the alias's own node | P2-2 |
+| S47 | oracle | `G-EST-ORACLE` | a build with the chicken's `fry` at `4..5 min`, the text left at `3..5 min` | P2-2 |
+| S48 | path | golden `estimates/meat-parts` | look the data up by the alias's own declaration (`part_of` taking `ozni_sema_find` of the leaf's type; `meat-short` still passes) | P3-1 |
 | S49 | normal | `G-STD-HAZARD-HEATING` | remove the chicken's section | P2-3 |
-| S50 | does not apply, boundary | `test-rules-docs.sh` `hazard-no-data`, `hazard-through-trait`, `hazard-empty-heating`, `hazard-data-ok`, `empty-input` | read only the traits written on the ingredient | P2-3 |
+| S50 | does not apply, boundary | `test-rules-docs.sh` `hazard-no-data`, `hazard-through-trait`, `hazard-empty-heating`, `hazard-empty-action`, `hazard-no-heating`, `hazard-data-ok`, `hazard-heating-empty-input` | read only the traits written on the ingredient | P2-3 |
 | S51 | cost | `G-REPO-LINT-BUDGET`; `grep -cP '^G-STD-HAZARD-HEATING\tlint\t' ci/goals.tsv` is 1 | give the row the gate `checks` | P2-3 |
 | S52 | boundary | `G-EB-SAME` | an output changed with no line | every gate |
 | S53 | does not apply | `G-EB-LANG` | print `EST016` with the estimates off | P2-5, P3-2 |
@@ -1679,20 +1682,23 @@ meats' values are plausible and whether a page is a guide.
 | S56 | versions | `G-REPO-EST-VERSION`; `estimates/package.ozen`'s `version: "0.6.0"` | leave the estimates at `v0.9.0`'s `0.5.0` | P3-3 |
 | S57 | release | `G-EB-RELEASE`; `G-REPO-RELEASE-PUBLISHED` | tag the commit before `Release 0.10.0` | P3-4 |
 | S58 | structure | `G-EB-BOUNDARY` `f` | keep `uneven_addition`'s read of `est.on` | P1-2 |
+| S58 | structure, after the plan | `G-CORE-LAYERS` rule `setting`; `test-check-layers.sh` `setting-read-in-check`, `setting-compared-in-check`, `setting-set-in-check-ok`, `setting-name-missing` | read `s->c->est.on` in `ozni_sema_call_action` (1 finding) | P3-1 |
 | S59 | time and order | `G-EB-SAME-P1` (the goldens of a `joins` action with `until:`, `EST013` and `EST015`) | take the leaves after `join_inputs` | P1-2 |
 | S60 | normal, path | `test-check-lang-items.sh` `shared-item-owner-ok`; `G-CORE-LANG-ITEMS`'s summary | count only `LANG(` and `LANG_OF(` as a read | P1-3 |
 | S61 | boundary | golden `estimates/not-judged-stage` | look the data up for `done` whatever the value | P2-1 |
 | S62 | path | golden `estimates/not-judged-timed-until` | skip a step with `until:` | P2-1 |
 | S63 | does not apply | green golden `estimates/not-judged-bad-time` | judge a time that failed its check | P2-1 |
-| S64 | does not apply | green golden `estimates/not-judged-separates` | report a step whose leaves change in number | P2-1 |
-| S65 | path | golden `estimates/not-judged-extended` (a project's section; a dependency's) | read only the package's sections | P2-1 |
-| S66 | persistence | golden `bundle/not-judged-bundled` | drop the project's estimates sections from a bundle | P2-1 |
+| S64 | does not apply | none reaches it: an action with `separates:` keeps the leaves of `x`, and its steps are judged (`G-EST-ORACLE`'s `EST013` and `EST016` cases of `boil`, `deepFry` and `parboil`); `estimates/not-judged-separates` is not written (§3) | skip the steps of an action with `separates:` (`oracle: 1349 cases, 75 differ`) | P2-1, P3-1 |
+| S65 | path | golden `estimates/not-judged-extended` (a project's section); `packages/not-judged-extended-dependency` (a dependency's) | let `ozni_project_estimates` take only the packaged sections | P2-1 |
+| S66 | persistence | golden `bundle/not-judged-bundled`; `bundle/not-judged-bundled-check` | drop the extensions from a bundle (`take_global` keeping only rules and checks) | P3-1 |
 | S67 | data completeness | `G-EST-ORACLE`'s check of the data; `test-es-oracle.sh` `meat-par-above-done` | a `par` range above `done` | P2-2 |
 | S68 | does not apply | `G-SAMPLE-CHECK`; `git diff --exit-code START -- samples` | a provisional value that warns `T2`'s chicken | P2-2 |
-| S69 | does not apply | `test-rules-docs.sh` `hazard-dirt-ok`, `hazard-alias-ok` | read every declaration with `Hazard` as an ingredient | P2-3 |
-| S70 | documents | `G-DOCS-EXAMPLES` (every row), `G-DOCS-SITE`, `G-DOCS-REFERENCE` | leave `README.md`'s soup example as at the range start | P2-1, P2-2 |
+| S69 | does not apply | `test-rules-docs.sh` `hazard-dirt-ok`, `hazard-alias-ok` | read `dirt` and `alias` lines of either case as ingredients (`hazard-dirt-ok` fails; `hazard-alias-ok` passes under it, since an alias names an ingredient) | P2-3 |
+| S70 | documents | `G-DOCS-EXAMPLES` (every row), `G-DOCS-SITE`, `G-DOCS-REFERENCE` | leave `docs/concept.md`'s examples as at the range start (`readme: 6 examples, 2 mismatches`; `README.md`'s soup does not change, §3) | P2-1, P2-2, P3-1 |
 | S71 | structure | `git grep -n ozni_estimate_check_sizes -- core` gives nothing; `G-EB-SAME` | keep the old name in `run.c` | P1-3 |
 | S72 | data completeness | red golden `estimates/sources-many` (text and JSON) | keep a fixed array of eight names | P2-4 |
+| S72 | boundary | `G-CORE-GOLDEN` (a source that several leaves of a step cite is named once) | add a name without looking for it in the list (`golden: 1735 passed, 135 failed`) | P3-1 |
+| S72 | cost | `G-CORE-OOM` (passed at P2-4: a failed push of the list sets `oom`) | not run by P3-1: a failed push that leaves `oom` unset | P2-4, P3-1 |
 
 The independent audit of the draft (27 findings, 2026-12-17) was taken in: the records are made with the estimates
 off too, since `until:` steps report `SCH012` from their request at the range start (S3, S58, D6); `G-EB-PINS` runs
@@ -1709,6 +1715,58 @@ the layers (D11); S53's paths; the counts of §8 made a task's commands (P2-1, P
 version in §3, not §9; P1-5's order; `step_records`; and the facts of §3 (377 files, the estimates' line, the function
 lists, the read functions, the dirts and aliases of the lint). None was left unanswered. §6's P3-1 adds the audit of
 the implementation.
+
+P3-1's audit of the implementation (2026-12-20, a subagent at `ec02f2f5`, reading §1, §3, §4, §8, §2's re-decisions,
+the pins, the goldens and cases the range wrote and `core/src/step_record.h`) found these, each answered by a row
+above or here:
+
+- **§5.1's claim that `G-CORE-LAYERS` holds `G-EB-BOUNDARY`'s counts after the plan did not hold.** A check file that
+  reads `s->c->est.on` (S58) or takes a record with `ozni_table_at` (S5) gave `0 findings`. The cases of
+  `34549b04` and the rules `setting` and `record` of `32f655cf` (`scripts/check-layers.py`, described in
+  `docs/gates.md`) hold both now: rows S5 and S58 "after the plan". The other counts are not held after the plan:
+  the kinds of request (`a`), the nine functions (`b`) and the three wait members (`c`) are names that left, and
+  each would come back as new code; the rule of includes keeps the analysis' headers out of the check, so a model
+  cannot be called from it. §5.1's sentence could read "`G-EB-BOUNDARY`'s counts `d` and `f` are held after the
+  plan by `G-CORE-LAYERS`'s rules `record` and `setting`, and `e` by its layer of `step_record.h`".
+- **S3's cost is a bound, not a pin.** P1-2's break (every leaf copied twice) cost 1.01 times and passed
+  `G-CORE-SPEED`, whose bound is 1.5 times `v0.9.0`'s time (R2); a break within the bound is no fault by the plan's
+  own measure, so the row's break is one past it.
+- **S64's premise did not hold** (P2-1): its row now says that an action with `separates:` is judged, with a break
+  run.
+- **S25, S32, S48 and S66 had breaks that could not be run in their tasks' files**; P3-1 ran one for each (the rows
+  name them): a second equal `EST016` kept in `ozni_sema_report_once` (`entry.c`) fails `estimates/not-judged`; the
+  code made a warning fails `not-judged-levels`; `part_of` looking the data up by the alias's own declaration fails
+  `meat-parts`; `take_global` (`bundle.c`) dropping the extensions fails `bundle/not-judged-bundled`.
+- **S35 had no golden of a dish of a menu**: `not-judged-menu` heats in the menu's own body. The green golden
+  `estimates/not-judged-made` (`c8c4cff9`) runs a menu with `--entry dinner` that makes a recipe of S24's step. No
+  break of the analysis fails it (three were tried, the row names them): the analysis judges a made recipe's
+  records as any other, with no flag of a menu to skip by, so the claim holds as the absence of such a filter.
+- **Two facts found by the tasks had no golden**: a project's action named like a std action is judged by the
+  package's data of that name (P2-1, §3), pinned by `estimates/not-judged-local-action`; `Oil` stays reserved by the
+  base table (P1-3, D9), pinned by `names/oil-reserved`. Both are green goldens of `c8c4cff9`, with S30's and S18's
+  rows.
+- **S70's break changed nothing**: `README.md`'s soup example is the range start's (§3), so the row's break is
+  `docs/concept.md`'s examples as at the range start.
+- **S72 had no row of its other aspects**: a source that several leaves cite is named once (the list still looks
+  before it adds), and an allocation of the list failed in turn reports `oom` (rows S72 "boundary" and "cost").
+- **D6's `until:` target is the value alone**: D6 names "the axis and the value", and `ozni_step_record` keeps
+  `until` (the value); the until model reads only the value, as the range start's request did (its `stage`), so no
+  output depends on the axis and no row is added.
+- **The rows' breaks as the tasks ran them** (§3's "For §5.3"): S18 (`uncovered` left in the base table), S20 (no
+  line of `scripts/red-first-exceptions.txt`), S30, S43, S44, S47, S50's names, S65 and S69 are written as run.
+- **The corrections of §4 and §5.2 that §3 records** ("could read", P1-3 to P2-3: S18, S19, S21, S25, S30, S38, S41,
+  S42, S50, S60, S64, S65, S67, S68, S69, the rows of §5.2) are left in §3; §4 and §5.2 are the plan as written.
+- **Answered and left, outside the plan's range**:
+  a recipe with a food parameter checked as an entry has an IR step with no input (`G-API-IR-INVARIANT`, P1-1); a
+  variant's `takes time / 2` gets the whole estimate (P1-1, `pin-variant-until`); `cli/src/main.c`'s `build_one`
+  truncates in silence (S54); a cycle of `vesselOrder` properties is `MAC005 internalLimit ["typeDepth", "32"]` at
+  the file's first column (`vessels/order-cycle`), not a cycle at the property.
+- **Answered and left, in the plan's range**: `until/no-data` and the `record/` goldens of an unknown time use pork,
+  which has data since P2-2 (`ASM010 600..900 s`); renaming one is a removed context for `G-EB-SAME` and changing its
+  food a changed input green at its parent, so they stay until the comparison has left with the plan.
+- **§8, what a command decides**: the first item's count of each sample's `EST016` (P2-1 wrote it in §3, before the
+  meats' data) is retaken at P3-1 and written in §8; the second item takes P2-2's sources (§3's draft); the third
+  item's count is P2-2's (§3).
 
 ---
 
@@ -1808,9 +1866,9 @@ P2-2.
 
 ## 8. Handed to the user
 
-- The words of `EST016` in English and Japanese (D11), and whether an info for every leaf not judged (a pot of dashi) reads as help or as noise in the samples' outputs; the count of each sample's `EST016`, written here by P2-1 (§3.1), is a command's — Reason a command cannot decide: whether a line helps a cook is a person's reading, and narrowing D11's scope (its alternatives A and B) after reading the counts is the owner's choice.
-- Whether the meats' values (D12) are plausible for a home kitchen, and each source P2-2 accepts or refuses as a guide; their numbers in the quote are `G-STD-SOURCES`'s — Reason a command cannot decide: the checker reads numbers in a quote, not whether the page is a guide in plan 7's sense or whether the numbers describe a home cook's piece of meat.
-- Each step of a sample, a golden or `site/index.html` that an accepted (sourced) value of D12 makes `EST013`, written here by P2-2 with the count (S68): whether the recipe or the value is wrong — Reason a command cannot decide: the count is a command's, but whether a recipe the project calls correct undercooks its meat is a cook's reading of the source against the recipe.
+- The words of `EST016` in English and Japanese (D11), and whether an info for every leaf not judged (a pot of dashi) reads as help or as noise in the samples' outputs; the count of each sample's `EST016` is a command's: over the runs of each `expect.yaml` with `check`, P2-1 counted `T1` 2, `T2` 12, `T3a` 2, `T3b` 2, `T4` 2, `dishLunch` 2, `menuA` 2, `menuC` 4 and `menuD` 4 (§3); with the meats' data, at P3-1 (`c8c4cff9`), they are `T2` 8 (`simmer` `Dashi`, `Tofu`), `T3a` 1 and `T3b` 1 (`simmer` `Dashi`), `dishLunch` 2 and `menuC` 2 (`simmer` `Dashi`) and `menuD` 2 (`fry` `Carrot`), and none in `T1`, `T4`, `menuA` and the other samples — Reason a command cannot decide: whether a line helps a cook is a person's reading, and narrowing D11's scope (its alternatives A and B) after reading the counts is the owner's choice.
+- Whether the meats' values (D12) are plausible for a home kitchen, and each source P2-2 accepts or refuses as a guide; their numbers in the quote are `G-STD-SOURCES`'s. P2-2 accepted seven values from five guides: Purdue Extension (pork strips fried 1 to 3 minutes or to 145 °F), Oregon State University Extension (chicken strips fried 3 to 5 minutes; 1-inch pieces simmered 10 minutes), Mississippi State University Extension (beef strips fried 3 to 5 minutes "until strips are browned", a colour and not a doneness), Sakai City's health centre (a 1 cm pork cutlet and 1.5 cm chicken pieces deep-fried 3 minutes at 180 ℃, the page's correct recipes beside its failures) and a health centre of Tokyo (buri pan-fried about 10 minutes after searing, a recipe sheet of a frailty programme, PDF); five values are provisional (pork simmered `10..15 min` and boiled `3..5 min`, beef and buri simmered `10..15 min`, chicken parboiled to `par` `1..2 min`). It refused FSIS's table of whole chicken pieces (25 to 50 minutes) and Oregon State's stir-fry of any protein (5 to 7 minutes), each of which would warn steps of the samples a person calls correct (`T2`'s chicken simmered `10 min`; the pork fried `3 min` of `T3a`, `T3b`, `menuA`, `menuC`). Each meat's time is a stage value whatever the size, so a whole breast or a thick cutlet is judged by the time of thin or bite-size pieces — Reason a command cannot decide: the checker reads numbers in a quote, not whether a city's recipe sheet or a university's recipe is a guide in plan 7's sense, whether "browned" means cooked through, or whether a size-free time suits a home cook's piece of meat.
+- Each step of a sample, a golden or `site/index.html` that an accepted (sourced) value of D12 makes `EST013`, written here by P2-2 with the count (S68): no step of a sample or of `site/index.html` is made `EST013` by an accepted value; two goldens' steps are (`state/effect-time.ozen:4`, pork fried `10 s`, Purdue; `renderers/test/inputs/record.ozen:22`, beef fried `120 s`, Mississippi State), both written as short steps, and the guides that would have warned samples were refused (§3); whether the recipe or the value is wrong — Reason a command cannot decide: the count is a command's, but whether a recipe the project calls correct undercooks its meat is a cook's reading of the source against the recipe.
 
 ---
 
