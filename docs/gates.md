@@ -202,7 +202,10 @@ where `*` as the context or as the path stands for every one; the exact line is 
 a line that no run counts for is reported as stale, so a `CONTEXT | *` whose runs all differ by a
 narrower line is stale too. A reason that begins with `info-only CODES:` (codes separated by commas) accepts
 the output only when the second build adds infos of those codes and changes nothing else, the
-counts of the summary included. A reason that begins with `except REGEX: ` (the regular
+counts of the summary included; when every code is of the analysis layer by `--layers` (by default
+`core/src/diag_layers.def` beside the script), a text output may also gain one line `estimates
+version=… sources=…` beside the added infos, since the CLI prints it whenever a code of the
+estimates is reported; a changed line, or one added with no info, is still a difference. A reason that begins with `except REGEX: ` (the regular
 expression ends at the first colon followed by a space) accepts the output only when removing
 every match of `REGEX` from the second build's stdout, stderr and each file it writes gives the
 first build's exactly, with the same exit status and the same files; a pattern that does not

@@ -295,6 +295,25 @@ SAME_DIFF = "same-diff: "
 STATUS_PARTS = {"status", "bundle status"}
 TEXT_INFO = re.compile(r"^info ([A-Z]{3}[0-9]{3}) ")
 TEXT_RESULT = re.compile(r"^(result \S+ errors=\d+ warnings=\d+ infos=)(\d+)$")
+TEXT_ESTIMATES = re.compile(r"^estimates version=\S* sources=\S*$")
+LAYER_ROW = re.compile(r"^OZNI_DIAG_(?:CODE_)?LAYER\((\w+), (\w+)\)$")
+LAYERS = {}
+
+
+def read_layers(path):
+    """The table of the diagnostics' layers: a code's own row, else its category's."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                m = LAYER_ROW.match(line.strip())
+                if m is not None:
+                    LAYERS[m.group(1)] = m.group(2)
+    except OSError as e:
+        fail(f"cannot read {path}: {e.strerror}")
+
+
+def of_analysis(codes):
+    return all(LAYERS.get(c, LAYERS.get(c[:3])) == "ANALYSIS" for c in codes)
 
 
 def added_only(old, new, extra):
@@ -310,10 +329,18 @@ def added_only(old, new, extra):
 
 
 def infos_text(old, new, codes):
+    """Added infos of the codes, and, when every code is of the analysis layer, the one line of the estimates that the
+    CLI prints when such a code is reported."""
     a, b = show(old), show(new)
+    line = of_analysis(codes)
     added = added_only([x for x in a if not TEXT_RESULT.match(x)], [x for x in b if not TEXT_RESULT.match(x)],
-                       lambda x: bool(TEXT_INFO.match(x)) and TEXT_INFO.match(x).group(1) in codes)
+                       lambda x: bool(TEXT_INFO.match(x)) and TEXT_INFO.match(x).group(1) in codes or
+                       line and bool(TEXT_ESTIMATES.match(x)))
     if added is None:
+        return False
+    lines = [x for x in added if TEXT_ESTIMATES.match(x)]
+    added = [x for x in added if not TEXT_ESTIMATES.match(x)]
+    if len(lines) > 1 or lines and not added:
         return False
     ra = [TEXT_RESULT.match(x) for x in a if TEXT_RESULT.match(x)]
     rb = [TEXT_RESULT.match(x) for x in b if TEXT_RESULT.match(x)]
@@ -564,6 +591,9 @@ def main():
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--header", default=os.path.join(here, "..", "core", "include", "ozen.h"))
+    ap.add_argument("--layers", default=os.path.join(here, "..", "core", "src", "diag_layers.def"),
+                    help="the table of the diagnostics' layers; an info-only line whose codes are all of the analysis "
+                    "layer also allows the line of the estimates printed beside the added infos")
     ap.add_argument("--entries-script", default=os.path.join(here, "golden-entries.sh"))
     ap.add_argument("--list", action="store_true", help="print the runs instead of running them")
     ap.add_argument("--base-inputs", help="a folder holding the inputs of the first build at the same relative paths; "
@@ -578,6 +608,7 @@ def main():
         if not os.access(p, os.X_OK):
             fail(f"not a program: {p}")
     allowed, bad = read_changed(a.changed) if a.changed else ({}, [])
+    read_layers(a.layers)
     work = tempfile.mkdtemp(prefix="compare-")
     try:
         tree = os.path.join(work, "tree")
