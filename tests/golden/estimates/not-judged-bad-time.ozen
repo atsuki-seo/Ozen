@@ -1,0 +1,5 @@
+// args: check
+recipe noTime {
+  ingredients { tofu: 1 pcs, water: 500 ml }
+  let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(0 s)
+}
