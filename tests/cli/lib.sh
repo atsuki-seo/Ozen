@@ -37,3 +37,19 @@ recipe $2 {
 }
 OZEN
 }
+
+# Gives the estimates a time for recipe's simmered rice, so that the step is judged and no info of the estimates
+# (EST016) comes before the lines a test reads.
+judged() {
+  cat >> "$1" <<'OZEN'
+extend ingredient Rice {
+  estimates {
+    heating {
+      simmer {
+        done: 15..20 min @source(provisional)
+      }
+    }
+  }
+}
+OZEN
+}

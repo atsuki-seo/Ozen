@@ -28,6 +28,7 @@ while IFS= read -r line || [ -n "$line" ]; do
   cd "$work/line-$n" || exit 1
   package
   recipe soup.ozen soup
+  judged soup.ozen
   file out/kept.txt <<< kept
   before=$(tree)
   out=$("$ozen" "${argv[@]}" 2>&1 < /dev/null)
@@ -74,6 +75,7 @@ PY
     cd "$work/outside-$outside" || exit 1
     package
     recipe soup.ozen soup
+    judged soup.ozen
     file out/kept.txt <<< kept
     before=$(tree)
     out=$("$ozen" "${argv[@]}" 2>&1 < /dev/null)

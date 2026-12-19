@@ -26,4 +26,4 @@ emitted=$("$ozen" check --record --format json --emit record meal.ozen | codes)
 want "$emitted" "$plain" "the diagnostics with --emit record"
 sarif=$("$ozen" check --record --format sarif meal.ozen)
 rules=$(python3 -c 'import json,sys; print(" ".join(r["id"] for r in json.load(sys.stdin)["runs"][0]["tool"]["driver"]["rules"]))' <<< "$sarif")
-want "$rules" "REC004 REC005 SCH009" "sarif rules"
+want "$rules" "REC004 REC005 SCH009 EST016" "sarif rules"

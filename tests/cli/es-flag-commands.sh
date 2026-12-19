@@ -3,6 +3,7 @@
 . "$(dirname "$0")/lib.sh"
 package
 recipe rice.ozen plainRice
+judged rice.ozen
 on_of() { grep -oE '"estimates":\{"on":(true|false)' "$1" | sed 's/.*://'; }
 "$ozen" check --format json --estimates off rice > check.json
 want "$?" 0 "check status"
