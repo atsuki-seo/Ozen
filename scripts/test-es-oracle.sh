@@ -373,5 +373,24 @@ fresh
 echo stage > "$work/unjudged"
 expect not-judged-broken 'oracle: 232 cases, 87 differ' 1 '^Rice fry for 60 s to done: want \[\["fry", "Rice", "done"\]\], got \[\["fry", "done", "done"\]\]$'
 
+fresh
+cat >> "$work/pkg/ingredients.ozen" <<'OZEN'
+extend ingredient Chicken {
+  estimates {
+    heating {
+      parboil {
+        par: 3..4 min @source(provisional)
+        done: 1..2 min @source(provisional)
+      }
+    }
+  }
+}
+OZEN
+expect meat-par-above-done 'oracle: 256 cases, 15 differ' 1 '^data: Chicken: the lower end of parboil\.par is not below that of parboil\.done$'
+
+fresh
+sed -i 's/par: 1\.\.2 min @source(provisional)/par: 0..2 min @source(provisional)/' "$work/pkg/ingredients.ozen"
+expect meat-lower-end-zero 'oracle: 222 cases, 3 differ' 1 '^data: Egg: the lower end of simmer\.par is not above 0$'
+
 echo "test-es-oracle: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
