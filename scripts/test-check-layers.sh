@@ -351,6 +351,24 @@ fresh
 driver 'void ozni_run(sema *s) { s->outputs->steps = 1; }'
 expect write-own-driver-ok 0 '^layers: 13 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
 
+# The analysis and the schedule write no member through a part of the check either (plan F, D10): the analysis keeps
+# its results in its part settled.
+fresh
+printf 'void ozni_est_place(sema *s) { s->irb.ir_count = 3; }\n' >> "$r/core/src/est.c"
+expect write-analysis 1 ' 1 findings, ' "write	core/src/est.c	irb	"
+
+fresh
+printf 'void ozni_sch_reported(sema *s) { ozni_table_truncate(s->asks.unstated_times, 0); }\n' > "$r/core/src/sch.c"
+printf 'core/src/sch.c\tschedule\n' >> "$r/scripts/layers.txt"
+expect write-schedule 1 ' 1 findings, ' "write	core/src/sch.c	asks	"
+
+fresh
+sed -i 's/^struct sema_sched;$/struct sema_estimates;\n&/; s/^  sema_requests asks;$/&\n  struct sema_estimates *settled;/' "$r/core/src/sema_int.h"
+printf 'part:settled\tanalysis\n' >> "$r/scripts/layers.txt"
+printf 'void ozni_est_keep(sema *s, int *r) { s->settled->est_done = s->irb.ir_count; ozni_table_push(s->settled->results, r, 0); }\n' \
+  >> "$r/core/src/est.c"
+expect write-analysis-own-ok 0 "$pass_line"
+
 # The narration (D14) is a part by value, a buffer that the check writes and only the driver prints.
 narration() {
   sed -i 's/^  sema_requests asks;$/&\n  ozni_buf narration;/' "$r/core/src/sema_int.h"
