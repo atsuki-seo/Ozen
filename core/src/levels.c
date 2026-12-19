@@ -396,7 +396,7 @@ static void report_dependencies(levels *l) {
     if (errors[p] == 0) {
       continue;
     }
-    char num[20];
+    char num[OZNI_U64_DIGITS];
     ozni_str args[2] = {text_of(pr->c, ((const ozni_package *)ozni_table_get(pr->packages, p))->name),
                         {num, ozni_u64_digits(num, errors[p])}};
     if (!ozni_diag_add(pr->c, OZNI_D_PKG_dependencyErrors, requires_entry(l, p), 0, args, 2)) {
@@ -419,7 +419,14 @@ bool ozni_apply_levels(ozni_project *pr) {
       add_diag(&l, OZNI_D_NAM_unknownDiagnostic, 0, 0, 0, sel);
     }
   }
-  uint64_t fixed_levels = 0;
+  bool *fixed_levels = ozni_arena_alloc(pr->c->arena, set->nlevels + 1);
+  if (fixed_levels == nullptr) {
+    pr->c->oom = true;
+    return false;
+  }
+  for (size_t k = 0; k < set->nlevels; k++) {
+    fixed_levels[k] = false;
+  }
   for (ozni_index i = 0; i < total && !pr->c->oom; i++) {
     ozni_diag *d = ozni_table_at(pr->c->diags, i);
     if (d->hidden) {
@@ -459,8 +466,8 @@ bool ozni_apply_levels(ozni_project *pr) {
         const ozni_node *an = nd(&l, best->file, best->node);
         add_diag(&l, OZNI_D_SAF_fixedSeverity, best->file, an->span.start, an->span.end, text_of(pr->c, best->sel));
         d = ozni_table_at(pr->c->diags, i);
-      } else if (best == nullptr && by < set->nlevels && by < 64 && (fixed_levels >> by & 1) == 0) {
-        fixed_levels |= (uint64_t)1 << by;
+      } else if (best == nullptr && by < set->nlevels && !fixed_levels[by]) {
+        fixed_levels[by] = true;
         add_diag(&l, OZNI_D_SAF_fixedSeverity, 0, 0, 0,
                  (ozni_str){set->level_names[by], (uint32_t)strlen(set->level_names[by])});
         d = ozni_table_at(pr->c->diags, i);
