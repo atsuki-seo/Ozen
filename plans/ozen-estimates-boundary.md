@@ -342,6 +342,10 @@ of the data no estimate read was the estimates `0.5.0`, which `0.9.0` carries).
   the owner `_` (plan G removed `nominalCutSize` and `CutStyle`). Plan D made the check read `Heat`, `Lid` and `temp`
   through `LANG_OWNER` (`call.c:71`, `:78`, `state.c:1229`), which S60 counts as a read of the check, so those reads
   move to the analysis with P1-2 before P1-3 can move the rows. The decision holds.
+- Re-decided at P1-3 (2026-12-19): `Oil` stays in the base table and the rule judges the values of the base table only,
+  since a definition's row there is the base's reservation of its name (`ozni_lang_reserved`, `NAM024`) and an item of
+  `estimate_items.def` is not reserved; moving `Oil` changes the diagnostics of a project that declares `Oil` (§3).
+  Reason: P1 changes no output, and a name the compiler reads stays one a project cannot take.
 
 ### D10. The rule `write` over the analysis and the schedule [decided]
 
@@ -748,6 +752,99 @@ of the data no estimate read was the estimates `0.5.0`, which `0.9.0` carries).
     reads only the records that have a result. The range start had no table to fail (its requests held their results).
   - `G-EB-BOUNDARY` after P1-2: `boundary: 0 0 0 0 0 0` (`RECORDS=step_records` as the block has it).
   - P1-1 and P1-2 change no output, so §9 gains no `- Changed output:` line.
+- **Found by P1-3 and P1-4.**
+  - **P1-3 (2026-12-19)**: the rule of S60 run on the core after P1-2 finds six rows, not seven: `boiling` (`temp`),
+    `whole` (`form`), `low`, `medium`, `high` (`Heat`) and `uncovered` (`Lid`). They move to
+    `core/src/estimate_items.def`, which now holds nine rows (`riseTime`, `evaporationRate`, `waitLimit` with the owner
+    `_`, and the six values). The new rule run on `740bc9c6`'s tables and code gives the same six findings.
+  - **`Oil` stays in the base table** (found by P1-3, a fact the plan missed). A definition's row of
+    `core/src/lang_items.def` is also the base's reservation of its name: `ozni_lang_reserved` (`core/src/lang.c`)
+    reads every row whose kind is not `value`, and `collect_item` (`core/src/resolve.c`) refuses a project's
+    declaration of such a name before it is added (`NAM024`). The std's ingredients are reserved a second way
+    (`check_overrides`, `resolve.c`), which reports `NAM024` but keeps the declaration. With the row moved, a project
+    that declares `Oil` beside a recipe that deep-fries in oil gets `NAM024` and more (probe `f13-probe`, `740bc9c6`'s
+    build against a build with the row moved; each adds, among others): `ingredient Oil` adds `SAF008`; `trait`, `kind`, `vessel`, `dirt`,
+    `property`, `enum`, `type`, `dish` and `unit Oil` add `TYP029` and `SAF008`; `axis Oil` adds `TYP008`; `action Oil`
+    adds `TYP038`; `dimension Oil` adds `TYP029` and `TYP015`. The items of `estimate_items.def` are not reserved (a
+    project may declare its own `riseTime`, which the estimates read from the step's module, `bundle.c`'s
+    `take_estimates`). So the rule `analysis only` judges the values of the base table only, and a definition's row is
+    the base's whoever reads it by name (self-test `analysis-only-definition-ok`).
+  - How the analysis reads the items: `core/src/estimate.h` gives one enum of `estimate_items.def` (`ozni_item`) and
+    `ITEM(NAME)`, `ITEM_OF(OWNER, NAME)` and `ITEM_OWNER(OWNER, NAME)`, as `lang.h` gives `LANG`, `LANG_OF` and
+    `LANG_OWNER`; `ozni_item_name` is defined in `core/src/estimate_check.c` beside `ozni_est_field_name`. The constants
+    `ITEM_NAME` that `estimate.c`, `estimate_check.c` and `bundle.c` each defined from the table are gone (`bundle.c`
+    includes `estimate.h`). `scripts/rules_core.py lang-items` (`G-CORE-LANG-ITEMS`'s second row) wants each row of
+    `estimate_items.def` read with `ITEM` (owner `_`) or `ITEM_OF`/`ITEM_OWNER` (a value); `scripts/test-rules-core.sh`
+    spells its fixture so and gains `lang-items-owned-row` and `lang-items-owned-row-by-name`. §4.10's D9 row and §7's
+    P1-3 row could name `scripts/rules_core.py` and `scripts/test-rules-core.sh`.
+  - `scripts/check-lang-items.py` takes `--layers` (the layer of each file of the core, by its path under the git prefix
+    of `--core`). A read of a row is `LANG`, `LANG_ID`, `LANG_STR`, `LANG_OF`, `LANG_OWNER`, `OZNI_LANG_ID`,
+    `LANG_INDEX` (its first value and the one named), `LANG_NTH` and `OZNI_LANG_N_OWNER` (every value of the owner; the
+    latter is how `plan.c` counts `cleaning`, `Cleanup` and `Preference`), or a `.def` file's string literal; comments,
+    literals and preprocessor lines of a C file hold no read (`lang.h`'s own `#define`s). The finding is `analysis only:
+    NAME (a value of OWNER): ...`, and the summary ends `, N analysis only`. `G-CORE-LANG-ITEMS` at P1-3's end:
+    `lang-items: 96 rows, 0 not declared, 0 literals outside the table and the allow list, 29 excused, 0 stale, 0
+    analysis only` and `lang-items: 23 items, 0 failed`.
+  - **The self-test commits need no line of `scripts/red-first-exceptions.txt`**: `scripts/check-red-first.sh` reads
+    only the goldens, the samples, the renderers' tests, the CLI tests, the property tests and the flag table, and a
+    line for a commit that adds none of them is `stale: ... adds no expectation` (`--lint` fails). Tried with lines for
+    `fc4e8989` (P1-3's green cases) and `f5518ef0` (P1-4's cases): `red-first-exceptions: 1 files, 19 lines, 0 refused,
+    2 stale`. §6's P1-3 ("in their own commit with its line of `scripts/red-first-exceptions.txt`") and §5.3's S20 row
+    ("a line of `scripts/red-first-exceptions.txt`") do not apply to a self-test case; the green cases are a commit of
+    their own.
+  - At the parent of the cases' commit (`64024180`), every case of `scripts/test-check-lang-items.sh` fails, since the
+    parent's script refuses `--layers` (63 of 63); six lang-items cases of `scripts/test-rules-core.sh` fail (the
+    parent reads `ITEM_NAME`).
+  - S71: `ozni_estimate_check_sizes` is `ozni_estimate_check_values` (`estimate.h`, `estimate_check.c`, `run.c`'s two
+    calls); `git grep -n ozni_estimate_check_sizes -- core` gives nothing.
+  - `G-EB-SAME` at P1-3's end (`b16f2bce`): `compare: 3037 contexts, 90457 runs, 0 differ, 0 allowed, 0 stale, 0.0%
+    allowed`.
+  - **P1-4 (2026-12-19)**: the analysis keeps, for each step with `until:` it estimated, an `ozni_est_step` (the IR
+    node, the record slot of its time, the estimate) in `s->settled->estimated_steps` (in place of a table of IR
+    numbers), and `s->settled->entry_steps`, the first of them that the entry being run estimated (set at the start of
+    `ozni_sema_estimate_stage`, once per entry). `place_time` and its writes into the IR node, its variants and the time
+    slots, and `estimate_until`'s write of `RO_ESTIMATE`, are gone; `keep_estimate` pushes the step.
+  - Two readers in `core/src/estimate.h`, where D7 names one: `ozni_estimate_step_time(s, irn, variant, &lo, &hi)` (the
+    estimate where the step was estimated and a slot of the node or of the variant waits for it, `pending` and not
+    `timed`, else the check's time; false when the time stays unknown, the check's `time_unknown` unless the step was
+    estimated) and `ozni_estimate_slot(s, slot)` (whether a record slot of the entry holds an estimated time). The
+    origin is a second function because a record slot is found by its index in `s->recs.rslots`, which
+    `ozni_sema_begin_entry` empties at each entry (`entry.c`), and carries no IR node; `ozni_estimate_slot` reads only
+    the entry's estimates (`entry_steps`).
+  - The readers (§3.1's confirmation for P1-4): `ir_out.c` (a node's `time` and `timeUnknown` in the IR's JSON, a
+    variant's `time`, the slots of `debug ir`), `plan.c` (`unknown_times`, `add_alts`' times of each alternative) and
+    `record_out.c` (`slot_origin`) read through the two functions; `ozni_sema_schedule_entry` reads whether the entry
+    estimated a step from `entry_steps` (it read the IR numbers after `ir_base`); `ozni_sema_unknown_times` reads the
+    results as P1-2 left it. `plan.c`'s `same_cut` still reads a node's `time_lo` and `time_hi`, only for a node with no
+    slot of its own time, where no estimate goes. No reader is left of `ir_slot`'s `unknown`, which only `place_time`
+    changed: the member is gone. The steps' JSON (`plan_out.c`) reads the schedule's tasks, not the IR. Nothing else
+    reads `time_lo`, `time_hi`, `time_unknown` or a slot's origin after the analysis.
+  - When the step was not estimated, `place_time` changed nothing at the range start: it set `time_unknown` to the
+    record's `unstated`, which is the `note->time_unstated` that `ozni_sema_ir_record_call` had written (the note is set
+    by `note_unstated` before the IR node and not changed after), and each slot's `unknown` to the same.
+  - The IR that `ozni_sema_run` hands to its caller (`outputs.ir_keep = s.irb.graph`, `run.c`) no longer carries the
+    estimated times; its one caller is `core/tests/unit/test_ir.c`, which reads no time.
+  - The list of unstated times is emptied by `ozni_sema_end_entry` (`entry.c`); `ozni_sema_unknown_times` only reads it.
+    Between the two, only the schedule and the outputs run, and neither reads the list (`eval.c`'s `reported_in` reads
+    it while the entry is checked).
+  - The rule `write`: `WRITE_LAYERS = ("analysis", "schedule", "output", "driver")` (`scripts/check-layers.py`), with
+    `docs/gates.md` and `core/README.md`; `G-CORE-LAYERS` `layers: 94 files, 4807 edges, 0 findings, 0 malformed`.
+    At the parent of the cases' commit (`f5518ef0`), `write-analysis` and `write-schedule` fail (0 findings) and
+    `write-analysis-own-ok` passes. `core/README.md`'s paragraph of the parts changes; §7's P1-4 row could name it
+    (`G-EB-SURFACE` allows it).
+  - P1-3 and P1-4 change no output, so §9 gains no `- Changed output:` line.
+  Corrections of §4 found there:
+  - S18 could read: `whole`, `boiling`, `low`, `medium`, `high` and `uncovered` (the values that only the analysis
+    reads) are rows of `core/src/estimate_items.def` and not of `core/src/lang_items.def`; `Oil`, a definition, stays in
+    the base table, which reserves its name (`NAM024`, §3).
+  - S19 could add: a definition's row that only the analysis reads passes, since the base reserves its name (self-test
+    `analysis-only-definition-ok`).
+  - S60 could add `OZNI_LANG_N_` to the indirect reads.
+  - S21 could name `ozni_estimate_step_time` and `ozni_estimate_slot`.
+  For §5.3:
+  - S18's break could read "leave `uncovered` in `lang_items.def`, read with `LANG_OF`" (the six rows left as at
+    `740bc9c6`: `G-CORE-LANG-ITEMS` gives `6 analysis only`).
+  - S20's test is a green case in its own commit, with no line of `scripts/red-first-exceptions.txt` (§3).
 
 ### 3.1 To confirm at the start of a phase
 
