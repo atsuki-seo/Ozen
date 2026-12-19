@@ -945,6 +945,13 @@ r=$(bounds_repo); printf 'static char last[8];\n' >> "$r/core/src/a.c"; commit "
 expect bounds-eight-ok "$r" 0 "bounds: 6 items, 0 failed" bounds
 r=$(bounds_repo); printf 'uint32_t digits(char out[OZNI_U64_DIGITS], uint64_t v);\n' >> "$r/core/src/a.h"; commit "$r"
 expect bounds-digits-ok "$r" 0 "bounds: 6 items, 0 failed" bounds
+# A declarator after a pointer's or after an initializer's is an array too.
+r=$(bounds_repo); printf 'static void wave(ozni_rat *all) {\n  ozni_rat *serves = all, fresh[64];\n}\n' >> "$r/core/src/a.c"
+commit "$r"
+expect bounds-after-pointer "$r" 1 "bounds: 6 items, 1 failed" bounds
+saw bounds-after-pointer-shown '      | core/src/a.c:9: ozni_rat fresh[64]'
+r=$(bounds_repo); printf 'static int pair[2] = {1, 2}, more[16];\n' >> "$r/core/src/a.c"; commit "$r"
+expect bounds-after-initializer "$r" 1 "bounds: 7 items, 1 failed" bounds
 r=$(bounds_repo); mkdir -p "$r/cli/src"; printf 'static char dir[4096];\n' > "$r/cli/src/main.c"; commit "$r"
 expect bounds-other-folder-ok "$r" 0 "bounds: 5 items, 0 failed" bounds
 r=$(new_repo); echo x > "$r/README"; commit "$r"
