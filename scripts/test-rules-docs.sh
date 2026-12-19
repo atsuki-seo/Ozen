@@ -255,6 +255,35 @@ expect min-table-unknown-ingredient "$d" 1 "min-doneness-table: 11 items, 1 fail
 d=$(new_repo)
 expect min-table-empty-input "$d" 1 "min-doneness-table: 0 items, 4 failed" min-doneness-table
 
+hazard_repo() {
+  local r
+  r=$(new_repo)
+  mkdir -p "$r/stdlib" "$r/estimates"
+  printf 'trait Meat\ntrait Hazard\ntrait Smelly\n%s\n' "$2" > "$r/stdlib/prelude.ozen"
+  printf '%s\n' "$3" > "$r/estimates/ingredients.ozen"
+  eval "$1=\$r"
+}
+pork=$'ingredient Pork : Meat, Hazard {\n  props {\n    minDoneness: done\n  }\n}'
+pork_data=$'extend ingredient Pork {\n  estimates {\n    heating {\n      fry {\n        done: 1..3 min @source(provisional)\n      }\n    }\n  }\n}'
+hazard_repo d "$pork" "$pork_data"
+expect hazard-data-ok "$d" 0 "hazard-heating: 2 items, 0 failed" hazard-heating
+hazard_repo d "$pork" ""
+expect hazard-no-data "$d" 1 "hazard-heating: 2 items, 1 failed" hazard-heating
+hazard_repo d $'trait RawFood : Hazard\ntrait Poultry : Meat, RawFood\ningredient Chicken : Poultry {\n}' "$pork_data"
+expect hazard-through-trait "$d" 1 "hazard-heating: 2 items, 1 failed" hazard-heating
+hazard_repo d "$pork" $'extend ingredient Pork {\n  estimates {\n    heating {\n    }\n  }\n}'
+expect hazard-empty-heating "$d" 1 "hazard-heating: 2 items, 1 failed" hazard-heating
+hazard_repo d "$pork" $'extend ingredient Pork {\n  estimates {\n    heating {\n      fry {\n      }\n    }\n  }\n}'
+expect hazard-empty-action "$d" 1 "hazard-heating: 2 items, 1 failed" hazard-heating
+hazard_repo d "$pork" $'extend ingredient Pork {\n  estimates {\n    thickness: 10..20 mm @source(provisional)\n  }\n}'
+expect hazard-no-heating "$d" 1 "hazard-heating: 2 items, 1 failed" hazard-heating
+hazard_repo d $'dirt rawMeat : Hazard, Smelly\n'"$pork" "$pork_data"
+expect hazard-dirt-ok "$d" 0 "hazard-heating: 2 items, 0 failed" hazard-heating
+hazard_repo d "$pork"$'\nalias Komagire = Pork<form: pieces(style: biteSize)>' "$pork_data"
+expect hazard-alias-ok "$d" 0 "hazard-heating: 2 items, 0 failed" hazard-heating
+d=$(new_repo)
+expect hazard-heating-empty-input "$d" 1 "hazard-heating: 0 items, 2 failed" hazard-heating
+
 std_check_repo() {
   local d f
   d=$(new_repo)
