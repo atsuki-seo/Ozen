@@ -1,0 +1,15 @@
+// args: check
+action restMin(x: Food, wait: Time) -> x {
+  uses hands
+  takes min(wait, 2 g)
+  waits: true
+}
+action restMax(x: Food, wait: Time) -> x<temp: room> {
+  uses hands
+  takes max(2 g, wait)
+  waits: true
+}
+recipe dish {
+  let low = min(2 min, 2 g)
+  let high = max(2 g, 2 min)
+}
