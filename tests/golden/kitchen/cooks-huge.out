@@ -1,0 +1,10 @@
+schedule salad level=2 cooks=1
+  0..60 (60) %2 trim by cook1 [board#1]
+  60..90 (66) %3 discard by cook1
+  total 90
+error MAC005 internalLimit cooks-huge.ozen:1:1-1:1 args=["cooks", "99"]: internal limit
+info ASM002 noPlating cooks-huge.ozen:15:8-15:13 args=["salad"]: no plating
+info ASM007 provisionalValue cooks-huge.ozen:20:3-20:19 args=["discard"]: provisional value
+warning SCH101 tooManyCooks cooks-huge.ozen:22:9-22:14: too many cooks
+result error errors=1 warnings=1 infos=2
+exit 1

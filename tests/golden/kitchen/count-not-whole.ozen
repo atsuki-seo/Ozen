@@ -1,0 +1,34 @@
+// args: check --entry dinner --kitchen home --options today
+// args: check --cooks 2.5 --entry dinner --kitchen home
+// args: check --entry dinner --kitchen home --options typed
+action trim(x: Food) -> x {
+  uses hands, CuttingSurface; takes 1 min
+  leaves: x on CuttingSurface
+  waits: true
+}
+type TypedOptions : Options {
+  cooks: Count = 2.5
+}
+kitchen home {
+  places {
+    floor: Floor { capacity: 4 }
+    stove: IHStove { burners: 1.5 }
+  }
+  tools {
+    board: CuttingBoard { count: 1.5 }
+  }
+  tableware {
+    plate: FlatPlate { count: 2 }
+  }
+}
+menu dinner(people: 2.5) {
+  let leaf = buy Lettuce 100 g
+  let trimmed = trim(leaf)
+  serve main {
+    plate perPerson on FlatPlate { trimmed }
+  }
+}
+options today {
+  cooks: 2.5
+}
+options typed : TypedOptions {}

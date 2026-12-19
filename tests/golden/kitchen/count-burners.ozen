@@ -1,0 +1,24 @@
+// args: check --format json --emit schedule --entry soup --kitchen fits
+// args: check --entry soup --kitchen big
+action heat(x: Food) -> x {
+  uses hands, Stove; takes 1 min
+  leaves: x on Stove
+  waits: true
+}
+kitchen fits {
+  places {
+    stove: IHStove { count: 49, burners: 2 }
+  }
+}
+kitchen big {
+  places {
+    stove: IHStove { count: 50, burners: 2 }
+  }
+}
+recipe soup {
+  ingredients {
+    water: 500 ml
+  }
+  let hot = heat(water)
+  discard(hot)
+}

@@ -1,0 +1,5 @@
+error MAC005 internalLimit cli-cooks-over.ozen:1:1-1:1 args=["cooks", "99"]: internal limit
+info ASM002 noPlating cli-cooks-over.ozen:15:8-15:13 args=["salad"]: no plating
+info ASM007 provisionalValue cli-cooks-over.ozen:20:3-20:19 args=["discard"]: provisional value
+result error errors=1 warnings=0 infos=2
+exit 1

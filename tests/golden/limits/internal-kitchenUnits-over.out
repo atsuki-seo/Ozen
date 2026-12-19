@@ -1,0 +1,13 @@
+schedule salad level=2 cooks=1
+  0..60 (60) %2 trim by cook1
+  60..90 (66) %3 discard by cook1
+  total 90
+error MAC005 internalLimit internal-kitchenUnits-over.ozen:1:1-1:1 args=["kitchenUnits", "99"]: internal limit
+info ASM002 noPlating internal-kitchenUnits-over.ozen:13:8-13:13 args=["salad"]: no plating
+error KIT002 requiresUnmet internal-kitchenUnits-over.ozen:17:17-17:30 args=["CuttingSurface"]: requires unmet
+info ASM007 provisionalValue internal-kitchenUnits-over.ozen:18:3-18:19 args=["discard"]: provisional value
+result error errors=2 warnings=0 infos=2
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":2,"entry":"salad","files":["internal-kitchenUnits-over.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":2},"diagnostics":[{"code":"MAC005","name":"internalLimit","category":"MAC","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":1,"column":1},"end":{"line":1,"column":1}},"args":["kitchenUnits","99"],"related":[],"fixes":[]},{"code":"ASM002","name":"noPlating","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":13,"column":8},"end":{"line":13,"column":13}},"args":["salad"],"related":[],"fixes":[]},{"code":"KIT002","name":"requiresUnmet","category":"KIT","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":17,"column":17},"end":{"line":17,"column":30}},"args":["CuttingSurface"],"related":[],"fixes":[]},{"code":"ASM007","name":"provisionalValue","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":18,"column":3},"end":{"line":18,"column":19}},"args":["discard"],"related":[],"fixes":[]}],"schedules":[{"name":"salad","schedule":{"schemaVersion":1,"cooks":1,"cleanup":"none","rules":[],"waves":[],"dishes":[],"resources":[{"id":"floor#1","kind":"Floor","capacity":1,"category":"fixture"},{"id":"counter#1","kind":"Counter","capacity":1,"category":"place"},{"id":"sink#1","kind":"Sink","capacity":1,"category":"fixture"}],"tasks":[{"id":2,"kind":"op","op":"trim","deps":[],"start":{"num":0,"den":1},"endHi":{"num":60,"den":1},"endLo":{"num":60,"den":1},"cook":1,"uses":[],"leaves":[],"food":"Lettuce/-","targets":[],"unattended":false,"wave":null},{"id":3,"kind":"op","op":"discard","deps":[2],"start":{"num":60,"den":1},"endHi":{"num":90,"den":1},"endLo":{"num":66,"den":1},"cook":1,"uses":[],"leaves":[],"food":"Lettuce/-","targets":[],"unattended":false,"wave":null}],"holds":[]}
+}]}
+exit 1

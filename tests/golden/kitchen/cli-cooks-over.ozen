@@ -1,0 +1,21 @@
+// args: check --cooks 100 --entry salad --kitchen home
+action trim(x: Food) -> x {
+  uses hands, CuttingSurface; takes 1 min
+  leaves: x on CuttingSurface
+  waits: true
+}
+kitchen home {
+  places {
+    floor: Floor { capacity: 100 }
+  }
+  tools {
+    board: CuttingBoard { count: 1 }
+  }
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let trimmed = trim(lettuce)
+  discard(trimmed)
+}

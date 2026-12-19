@@ -1,0 +1,24 @@
+error TYP045 wholeCount count-not-whole.ozen:15:31-15:34 args=["burners", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:18:34-18:37 args=["count", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:24:21-24:24 args=["people", "2.5"]: whole count
+error KIT002 requiresUnmet count-not-whole.ozen:26:17-26:27 args=["CuttingSurface"]: requires unmet
+info ASM007 provisionalValue count-not-whole.ozen:28:5-28:45 args=["plate"]: provisional value
+error TYP045 wholeCount count-not-whole.ozen:32:10-32:13 args=["cooks", "2.5"]: whole count
+result error errors=5 warnings=0 infos=1
+exit 1
+error TYP045 wholeCount count-not-whole.ozen:15:31-15:34 args=["burners", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:18:34-18:37 args=["count", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:24:21-24:24 args=["people", "2.5"]: whole count
+error KIT002 requiresUnmet count-not-whole.ozen:26:17-26:27 args=["CuttingSurface"]: requires unmet
+info ASM007 provisionalValue count-not-whole.ozen:28:5-28:45 args=["plate"]: provisional value
+error TYP045 wholeCount <options>:2:10-2:13 args=["cooks", "2.5"]: whole count
+result error errors=5 warnings=0 infos=1
+exit 1
+error TYP045 wholeCount count-not-whole.ozen:10:18-10:21 args=["cooks", "2.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:15:31-15:34 args=["burners", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:18:34-18:37 args=["count", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:24:21-24:24 args=["people", "2.5"]: whole count
+error KIT002 requiresUnmet count-not-whole.ozen:26:17-26:27 args=["CuttingSurface"]: requires unmet
+info ASM007 provisionalValue count-not-whole.ozen:28:5-28:45 args=["plate"]: provisional value
+result error errors=5 warnings=0 infos=1
+exit 1

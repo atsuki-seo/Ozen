@@ -1,0 +1,19 @@
+// args: debug schedule --entry salad --kitchen home
+// args: check --format json --emit schedule --entry salad --kitchen home
+action trim(x: Food) -> x {
+  uses hands, CuttingSurface; takes 1 min
+  leaves: x on CuttingSurface
+  waits: true
+}
+kitchen home {
+  tools {
+    board: CuttingBoard { count: 100 }
+  }
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let trimmed = trim(lettuce)
+  discard(trimmed)
+}
