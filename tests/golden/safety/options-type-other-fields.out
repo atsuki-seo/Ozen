@@ -1,0 +1,9 @@
+info ASM004 unlimitedEquipment options-type-other-fields.ozen:16:6-16:12: unlimited equipment
+info ASM007 provisionalValue options-type-other-fields.ozen:19:5-19:38 args=["plate"]: provisional value
+error SAF004 allergen options-type-other-fields.ozen:19:5-19:38 args=["wheat", "bread"]: allergen
+result error errors=1 warnings=0 infos=2
+exit 1
+info ASM004 unlimitedEquipment options-type-other-fields.ozen:16:6-16:12: unlimited equipment
+info ASM007 provisionalValue options-type-other-fields.ozen:19:5-19:38 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=2
+exit 0
