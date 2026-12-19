@@ -1,0 +1,22 @@
+// args: check --entry dinner --kitchen home
+// args: check --entry lunch --kitchen home
+property loopPlate = vesselOrder(loopPlate, FlatPlate)
+property eitherPlate = vesselOrder(otherPlate, FlatPlate)
+property otherPlate = vesselOrder(eitherPlate)
+menu dinner(people: 2) {
+  let bread = buy Naan 3 pcs
+  serve main {
+    plate perPerson on loopPlate { bread }
+  }
+}
+menu lunch(people: 2) {
+  let bread = buy Naan 3 pcs
+  serve main {
+    plate perPerson on eitherPlate { bread }
+  }
+}
+kitchen home {
+  tableware {
+    plate: FlatPlate { count: 2 }
+  }
+}
