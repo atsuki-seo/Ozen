@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include "sema_int.h"
 
+static_assert((int)OZNI_MAX_DIMS == (int)OZNI_LV_dimensions,
+              "a dimension vector holds each dimension that the row dimensions allows");
+
 static bool rat_parse(const char *p, size_t n, ozni_rat *out) {
   int64_t num = 0, den = 1;
   size_t i = 0;
