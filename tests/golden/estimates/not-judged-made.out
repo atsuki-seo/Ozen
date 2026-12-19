@@ -1,0 +1,8 @@
+info EST016 heatingNotJudged not-judged-made.ozen:4:13-4:63 args=["simmer", "Tofu", "done"]: heating not judged
+info ASM007 provisionalValue not-judged-made.ozen:4:14-4:38 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment not-judged-made.ozen:6:6-6:12: unlimited equipment
+info SCH009 criticalPath not-judged-made.ozen:6:6-6:12 args=["540 s"]: critical path
+info ASM007 provisionalValue not-judged-made.ozen:9:5-9:41 args=["plate"]: provisional value
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=5
+exit 0

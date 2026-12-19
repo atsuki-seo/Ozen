@@ -1,0 +1,9 @@
+// args: check
+ingredient Oil {
+  axes: temp
+  initial: { temp: room }
+}
+recipe karaage {
+  ingredients { chicken: 300 g, oil: 500 ml }
+  let fried = deepFry(chicken |> cut(biteSize, 30 mm), oil, 3 min)
+}

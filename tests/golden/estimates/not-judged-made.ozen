@@ -1,0 +1,11 @@
+// args: check --entry dinner
+recipe soup {
+  ingredients { tofu: 1 pcs, water: 500 ml }
+  let pot = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
+}
+menu dinner(people: 2) {
+  let bowl = make soup
+  serve main {
+    plate perPerson on SoupBowl { bowl }
+  }
+}

@@ -1,0 +1,13 @@
+// args: check
+action fry(x: Food, time: Time in 0 s<..) -> x<doneness: done> {
+  uses hands, HeatSource<stovetop>, FryingPan
+  takes time
+}
+recipe onions {
+  ingredients { onion: 1 pcs }
+  let fried = onion |> peel |> cut(slice, 3 mm) |> fry(time: 1 s)
+}
+recipe tofu {
+  ingredients { tofu: 1 pcs }
+  let fried = tofu |> cut(dice, 15 mm) |> fry(time: 1 min)
+}

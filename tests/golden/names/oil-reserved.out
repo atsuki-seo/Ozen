@@ -1,0 +1,4 @@
+error NAM024 reservedName oil-reserved.ozen:2:1-5:2 args=["Oil"]: reserved name
+info SCH009 criticalPath oil-reserved.ozen:6:8-6:15 args=["360 s"]: critical path
+result error errors=1 warnings=0 infos=1
+exit 1

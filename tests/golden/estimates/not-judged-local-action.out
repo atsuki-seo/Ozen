@@ -1,0 +1,8 @@
+info NAM006 localOverride not-judged-local-action.ozen:2:1-5:2 args=["fry", "std.prelude"]: local override
+info SCH009 criticalPath not-judged-local-action.ozen:6:8-6:14 args=["301 s"]: critical path
+warning EST013 shortHeating not-judged-local-action.ozen:8:15-8:66 args=["fry", "Onion", "1 s", "300..430 s"]: short heating
+info SCH009 criticalPath not-judged-local-action.ozen:10:8-10:12 args=["240 s"]: critical path
+info EST016 heatingNotJudged not-judged-local-action.ozen:12:15-12:59 args=["fry", "Tofu", "done"]: heating not judged
+estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
+result ok errors=0 warnings=1 infos=4
+exit 0
