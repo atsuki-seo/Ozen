@@ -146,22 +146,27 @@ def ir_lines(text):
     return [l for l in text.splitlines() if l.startswith("ir ") or l.startswith("  ")]
 
 
-def time_parts(line):
-    open_at = line.rfind(" [")
-    if open_at < 0 or not line.endswith("]"):
-        return None, []
-    return open_at, line[open_at + 2:-1].split("; ")
+# The bracketed resources and time of an IR line: the step's, or each variant's of a choose ({ a [...] | b [...] }).
+def time_groups(line):
+    if line.endswith("]"):
+        open_at = line.rfind(" [")
+        return [] if open_at < 0 else [(open_at + 2, len(line) - 1)]
+    groups, at = [], line.rfind(" { ") + 3 if line.endswith(" }") and " { " in line else len(line)
+    while (o := line.find(" [", at)) >= 0 and (c := line.find("]", o)) >= 0:
+        groups.append((o + 2, c))
+        at = c + 1
+    return groups
 
 
 def masked(line):
-    open_at, parts = time_parts(line)
-    if open_at is None:
-        return line
-    return line[:open_at + 2] + "; ".join("*" if TIME.match(p) else p for p in parts) + "]"
+    for start, end in reversed(time_groups(line)):
+        parts = line[start:end].split("; ")
+        line = line[:start] + "; ".join("*" if TIME.match(p) else p for p in parts) + line[end:]
+    return line
 
 
 def unknown_time(line):
-    return "?" in time_parts(line)[1]
+    return any("?" in line[start:end].split("; ") for start, end in time_groups(line))
 
 
 def time_losses(label, ozen, rundir, base, timeout):

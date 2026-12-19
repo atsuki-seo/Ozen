@@ -224,6 +224,20 @@ sed -i '/SCH012/d; s/warnings=1/warnings=0/' "$g/one.off"
 sed -i '/SCH009/d; s/infos=1/infos=0/' "$g/one.on"
 expect time-without-estimate "$one" 1 '1 steps lose their time with the estimates off, and 0 ASM010'
 
+# A choose: each variant's time is estimated with the estimates on and unknown with them off.
+variants() {
+  printf 'ir a\n  %%1 = in onion : Onion 1 pcs\n  %%2 = choose simmer %%1 until=doneness >= done : Onion -> Onion { pot [HeatSource, Pot; %s] | pan [HeatSource, %s; %s; unattended] }\n' "$1" "$2" "$1"
+}
+fresh
+variants '480..900 s' Pan > "$g/one.ir-on"
+variants '?' Pan > "$g/one.ir-off"
+expect ir-variants "$ok" 0 -
+
+fresh
+variants '480..900 s' Pan > "$g/one.ir-on"
+variants '?' Wok > "$g/one.ir-off"
+expect ir-variant-other "$one" 1 'debug ir differs: .*Wok; \?;'
+
 fresh
 cp "$g/one.ir-on" "$g/one.ir-off"
 expect time-kept "$one" 1 '0 steps lose their time with the estimates off, and 1 ASM010'
