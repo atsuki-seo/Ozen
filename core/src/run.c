@@ -131,7 +131,7 @@ bool ozni_sema_std(ozni_project *pr) {
     return false;
   }
   ozni_decl_check(&s, true);
-  ozni_estimate_check_sizes(&s, pr, true);
+  ozni_estimate_check_values(&s, pr, true);
   ozni_sema_end_entry(&s);
   return !pr->c->oom;
 }
@@ -156,7 +156,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   ozni_sema_setup_configs(&s);
   if (pr->c->est.on) {
     ozni_estimate_check(pr, false);
-    ozni_estimate_check_sizes(&s, pr, false);
+    ozni_estimate_check_values(&s, pr, false);
   }
   if (!ozni_safety_marks(pr)) {
     return false;
