@@ -1,0 +1,33 @@
+// args: check --entry main --kitchen home
+kind Tray : Tool
+type TraySpec : EquipmentSpec {
+  holdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: Mass = 300 g
+  holdbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: Mass = 300 g
+}
+action spread(x: Food) -> x<surface has wet> {
+  uses Tray<holdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa >= 100 g>; takes 1 min
+}
+action press(x: Food) -> x<surface has wet> {
+  uses Tray<holdbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb >= 100 g>; takes 1 min
+}
+kitchen home {
+  places {
+    counter: Counter
+  }
+  tools {
+    tray: Tray { holdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 50 g, holdbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 50 g }
+  }
+}
+recipe main {
+  ingredients {
+    leaf: Lettuce 1 pcs
+  }
+  let wetted = spread(leaf)
+  let pressed = press(wetted)
+  if kitchen.tray.holdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa > 3 min {
+    discard(wetted)
+  }
+  if kitchen.tray.holdbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb > 3 min {
+    store(pressed)
+  }
+}

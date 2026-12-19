@@ -1,0 +1,9 @@
+info ASM002 noPlating long-field.ozen:21:8-21:12 args=["main"]: no plating
+error KIT002 requiresUnmet long-field.ozen:25:16-25:28 args=["Tray<holdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa >= 100 g>"]: requires unmet
+error KIT002 requiresUnmet long-field.ozen:26:17-26:30 args=["Tray<holdbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb >= 100 g>"]: requires unmet
+info SCH002 kitchenDependent long-field.ozen:27:6-27:82 args=["kitchen.tray.holdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]: kitchen dependent
+error TYP001 dimension long-field.ozen:27:6-27:90 args=["Mass", "Time"]: dimension
+info SCH002 kitchenDependent long-field.ozen:30:6-30:83 args=["kitchen.tray.holdbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]: kitchen dependent
+error TYP001 dimension long-field.ozen:30:6-30:91 args=["Mass", "Time"]: dimension
+result error errors=4 warnings=0 infos=3
+exit 1

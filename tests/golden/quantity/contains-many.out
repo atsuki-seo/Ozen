@@ -1,0 +1,12 @@
+recipe salad
+  sixteen : Mix16 100 ml
+  seventeen : Mix17 100 ml
+  extraA : Part1 100 g
+  extraB : Part1 100 g
+  %1 = combine([sixteen, extraA]) : Mixture<contains Mix16, contains Part1> 150..200 g with RawEdible
+  %2 = combine([seventeen, extraB]) : Mixture<contains Mix17, contains Part1> 150..200 g with RawEdible
+  %3 = discard(%1)
+  %4 = discard(%2)
+info SCH009 criticalPath contains-many.ozen:112:8-112:13 args=["30 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

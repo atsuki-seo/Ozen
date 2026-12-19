@@ -1,0 +1,32 @@
+// args: debug steps
+ingredient Saba : Fish, Hazard, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  parts {
+    p1
+    p2
+    p3
+    p4
+    p5
+    p6
+    p7
+    p8
+    p9
+    p10
+  }
+  props {
+    minDoneness: raw
+  }
+}
+action cut9(x: Food) -> (x<p1>, x<p2>, x<p3>, x<p4>, x<p5>, x<p6>, x<p7>, x<p8>, x<p9>) { takes 0 s }
+action cut10(x: Food) -> (x<p1>, x<p2>, x<p3>, x<p4>, x<p5>, x<p6>, x<p7>, x<p8>, x<p9>, x<p10>) { takes 0 s }
+recipe nine {
+  ingredients { saba: 1000 g }
+  let (a1, a2, a3, a4, a5, a6, a7, a8, a9) = cut9(saba)
+  store(a9)
+}
+recipe ten {
+  ingredients { saba: 1000 g }
+  let (b1, b2, b3, b4, b5, b6, b7, b8, b9, b10) = cut10(saba)
+  store(b10)
+}

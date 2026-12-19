@@ -1,0 +1,12 @@
+recipe saladyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy(servings: Count = 1) {
+  ingredients {
+    leaf: Lettuce 1 pcs
+  }
+  let torn = leaf |> tear
+}
+recipe salad(servings: Count = 1) {
+  ingredients {
+    leaf: Lettuce 1 pcs
+  }
+  let torn = leaf |> tear
+}

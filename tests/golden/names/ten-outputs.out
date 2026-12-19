@@ -1,0 +1,12 @@
+recipe nine
+  saba : Saba 1000 g
+  %1 = cut9(saba) : (Saba<p1> 0..1000 g, Saba<p2> 0..1000 g, Saba<p3> 0..1000 g, Saba<p4> 0..1000 g, Saba<p5> 0..1000 g, Saba<p6> 0..1000 g, Saba<p7> 0..1000 g, Saba<p8> 0..1000 g, Saba<p9> 0..1000 g)
+  %2 = store(%1.9)
+recipe ten
+  saba : Saba 1000 g
+  %1 = cut10(saba) : (Saba<p1> 0..1000 g, Saba<p2> 0..1000 g, Saba<p3> 0..1000 g, Saba<p4> 0..1000 g, Saba<p5> 0..1000 g, Saba<p6> 0..1000 g, Saba<p7> 0..1000 g, Saba<p8> 0..1000 g, Saba<p9> 0..1000 g, Saba<p10> 0..1000 g)
+  %2 = store(%1.10)
+info SCH009 criticalPath ten-outputs.ozen:23:8-23:12 args=["60 s"]: critical path
+info SCH009 criticalPath ten-outputs.ozen:28:8-28:11 args=["60 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0

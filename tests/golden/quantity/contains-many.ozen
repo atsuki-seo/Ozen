@@ -1,0 +1,123 @@
+// args: debug steps
+ingredient Part1 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 1.0 g/ml
+  }
+}
+ingredient Part2 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 0.5 g/ml
+  }
+}
+ingredient Part3 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 1.0 g/ml
+  }
+}
+ingredient Part4 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 0.5 g/ml
+  }
+}
+ingredient Part5 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 1.0 g/ml
+  }
+}
+ingredient Part6 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 0.5 g/ml
+  }
+}
+ingredient Part7 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 1.0 g/ml
+  }
+}
+ingredient Part8 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 0.5 g/ml
+  }
+}
+ingredient Part9 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 1.0 g/ml
+  }
+}
+ingredient Part10 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 0.5 g/ml
+  }
+}
+ingredient Part11 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 1.0 g/ml
+  }
+}
+ingredient Part12 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 0.5 g/ml
+  }
+}
+ingredient Part13 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 1.0 g/ml
+  }
+}
+ingredient Part14 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 0.5 g/ml
+  }
+}
+ingredient Part15 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 1.0 g/ml
+  }
+}
+ingredient Part16 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 0.5 g/ml
+  }
+}
+ingredient Part17 : Vegetable {
+  axes: doneness, form
+  props {
+    density: 1.0 g/ml
+  }
+}
+ingredient Mix16 {
+  axes: doneness, form
+  contains: { Part1: 0..100 %, Part2: 0..100 %, Part3: 0..100 %, Part4: 0..100 %, Part5: 0..100 %, Part6: 0..100 %, Part7: 0..100 %, Part8: 0..100 %, Part9: 0..100 %, Part10: 0..100 %, Part11: 0..100 %, Part12: 0..100 %, Part13: 0..100 %, Part14: 0..100 %, Part15: 0..100 %, Part16: 0..100 % }
+}
+ingredient Mix17 {
+  axes: doneness, form
+  contains: { Part1: 0..100 %, Part2: 0..100 %, Part3: 0..100 %, Part4: 0..100 %, Part5: 0..100 %, Part6: 0..100 %, Part7: 0..100 %, Part8: 0..100 %, Part9: 0..100 %, Part10: 0..100 %, Part11: 0..100 %, Part12: 0..100 %, Part13: 0..100 %, Part14: 0..100 %, Part15: 0..100 %, Part16: 0..100 %, Part17: 0..100 % }
+}
+recipe salad {
+  ingredients {
+    sixteen: Mix16 100 ml
+    seventeen: Mix17 100 ml
+    extraA: Part1 100 g
+    extraB: Part1 100 g
+  }
+  let first = combine([sixteen, extraA])
+  let second = combine([seventeen, extraB])
+  discard(first)
+  discard(second)
+}
