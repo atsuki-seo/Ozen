@@ -1,0 +1,8 @@
+// args: check
+recipe soup @allow("""a"b\c
+d	e""") {
+  ingredients {
+    water: 500 ml
+  }
+  discard(water)
+}

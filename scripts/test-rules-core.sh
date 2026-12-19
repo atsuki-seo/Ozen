@@ -867,6 +867,71 @@ expect writers-two-functions-ok "$r" 0 "writers: 7 items, 0 failed" writers
 r=$(writers_repo); printf "static char last(uint32_t x) { return x ? (char)('0' + x %% 10) : '{'; }\n" >> "$r/core/src/units.c"
 printf 'static uint32_t drop(uint32_t x) { x /= 10; return x; }\n' >> "$r/core/src/units.c"; commit "$r"
 expect writers-brace-literal-ok "$r" 0 "writers: 7 items, 0 failed" writers
+# The range start's put_json_str of plan_out.c with the escapes of jstr: a quote and a line break written in strings.
+r=$(writers_repo); cat >> "$r/core/src/record_out.c" <<'EOF'
+
+static void put_text(ozni_buf *b, ozni_str v) {
+  ozni_buf_puts(b, "\"");
+  for (size_t i = 0; i < v.len; i++) {
+    ozni_buf_puts(b, v.p[i] == '"' ? "\\\"" : v.p[i] == '\n' ? "\\u000a" : "");
+  }
+  ozni_buf_puts(b, "\"");
+}
+EOF
+commit "$r"
+expect writers-escape-copy "$r" 1 "writers: 8 items, 1 failed" writers
+saw writers-escape-copy-quote-shown '      | core/src/record_out.c:13: the escape "\\\"" written by hand'
+saw writers-escape-copy-unicode-shown '      | core/src/record_out.c:13: the escape "\\u000a" written by hand'
+# The escapes as character arrays: ozni_buf_json's two arrays and jstr's assignment.
+r=$(writers_repo); cat >> "$r/core/src/units.c" <<'EOF'
+static void put_escape(ozni_buf *b, unsigned char ch, char *hex) {
+  char esc[2] = {'\\', (char)ch};
+  ozni_buf_put(b, esc, 2);
+  char more[6] = {'\\', 'u', '0', '0', '0', '0'};
+  hex[0] = '\\';
+}
+EOF
+commit "$r"
+expect writers-escape-array "$r" 1 "writers: 7 items, 1 failed" writers
+saw writers-escape-array-brace-shown "      | core/src/units.c:3: the escape '\\\\' written by hand"
+saw writers-escape-array-hex-shown "      | core/src/units.c:5: the escape '\\\\' written by hand"
+saw writers-escape-array-assign-shown "      | core/src/units.c:6: the escape '\\\\' written by hand"
+# The lexer reads a backslash: a comparison and a case write no escape.
+r=$(writers_repo); cat >> "$r/core/src/units.c" <<'EOF'
+static bool escaped(char ch, char e) {
+  switch (e) {
+  case '\\':
+    return ch == '\\' || e != '\\';
+  }
+  return false;
+}
+EOF
+commit "$r"
+expect writers-escape-read-ok "$r" 0 "writers: 7 items, 0 failed" writers
+# The range start's ozni_buf_quoted and ozni_buf_json of buf.c.
+r=$(writers_repo); cat >> "$r/core/src/buf.c" <<'EOF'
+void ozni_buf_quoted(ozni_buf *b, const char *s, size_t n) {
+  for (size_t i = 0; i < n; i++) {
+    const char *rep = s[i] == '"' ? "\\\"" : s[i] == '\\' ? "\\\\" : s[i] == '\n' ? "\\n" : nullptr;
+    ozni_buf_puts(b, rep != nullptr ? rep : "");
+  }
+}
+void ozni_buf_json(ozni_buf *b, const char *s, size_t n) {
+  static const char hex[] = "0123456789abcdef";
+  for (size_t i = 0; i < n; i++) {
+    unsigned char ch = (unsigned char)s[i];
+    if (ch == '"' || ch == '\\') {
+      char esc[2] = {'\\', (char)ch};
+      ozni_buf_put(b, esc, 2);
+    } else {
+      char esc[6] = {'\\', 'u', '0', '0', hex[ch >> 4], hex[ch & 15]};
+      ozni_buf_put(b, esc, 6);
+    }
+  }
+}
+EOF
+commit "$r"
+expect writers-buf-escape-ok "$r" 0 "writers: 7 items, 0 failed" writers
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/layers.txt"; commit "$r"
 expect writers-empty-input "$r" 1 "writers: 0 items, 3 failed" writers
 
