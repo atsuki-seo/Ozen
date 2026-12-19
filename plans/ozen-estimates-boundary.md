@@ -845,6 +845,104 @@ of the data no estimate read was the estimates `0.5.0`, which `0.9.0` carries).
   - S18's break could read "leave `uncovered` in `lang_items.def`, read with `LANG_OF`" (the six rows left as at
     `740bc9c6`: `G-CORE-LANG-ITEMS` gives `6 analysis only`).
   - S20's test is a green case in its own commit, with no line of `scripts/red-first-exceptions.txt` (§3).
+- **Found by P2-1.**
+  - **P2-1 (2026-12-20)**: `EST016 heatingNotJudged` (info, category `EST`) is the last row of
+    `core/src/diag_codes.def`. The analysis (`core/src/estimate_stage.c`) computes once per step the leaves whose
+    doneness the step raises (`raised_parts`, the loop `estimate_written` had) and passes them to `EST013`
+    (`estimate_written`, once per written time) and to `EST016` (`estimate_not_judged`, once per step);
+    `ozni_estimate_heating_known` (`core/src/estimate.c`, declared in `core/src/estimate.h`) asks
+    `ozni_estimate_leaf_time` for the action and the leaf's stage. Its arguments are the action, the leaf's type and
+    the value (`["simmer", "Tofu", "done"]`).
+  - **One info per type and value is the core's, not the model's**: two leaves of one type and value give two equal
+    diagnostics at one place, and `ozni_sema_report_once` (`core/src/entry.c`) drops the second. The analysis keeps
+    no list of its own; the break "report per leaf" of S25 cannot fail (with the analysis' own check removed,
+    `estimates/not-judged` still passes), so S25's row of §5.3 is held by `ozni_sema_report_once`.
+  - **Two dashi leaves stay two only when they differ**: `[dashi, more]` of two `Dashi` combines into one leaf; the
+    golden's S25 recipe chills one first (`more |> chill(10 min)`), so the mixture holds `Dashi` and
+    `Dashi<temp: chilled>`.
+  - **A project's action named like a std action reads the std's data** (§3.1's confirmation): a project's `action
+    fry(...)` (`NAM006 localOverride`) is judged with the package's `fry` sections: a sliced onion fried `1 s` is
+    `EST013 ["fry", "Onion", "1 s", "300..430 s"]`, a tofu `EST016 ["fry", "Tofu", "done"]`. The data is looked up by
+    the action's name.
+  - **S64's premise does not hold** (a fact the plan missed): the std's actions with `separates:` (`boil`,
+    `boilFromCold`, `deepFry`, `parboil`) name a parameter other than `x`, so the step's food keeps its leaves, and
+    the written-time model judges them (`EST013` for an egg boiled `1 s` at the range start; `EST016` for a tofu, the
+    oracle's `boil`, `deepFry` and `parboil` cases); a project's `joins` action keeps them too (the record's `out` is
+    the output before the join). No input found makes `leaves(in) != leaves(out)` for a plain call, so the green
+    golden `estimates/not-judged-separates` is not written; S64 could read "a step whose leaves change in number is
+    not judged (no input reaches it: an action with `separates:` keeps the leaves of `x`)", and its rows of §5.2 and
+    §5.3 leave, or name the guard in `raised_parts` as unreachable.
+  - **A dependency's `extend ingredient` reaches the user's foods without an import**: in
+    `packages/not-judged-extended-dependency`, `deps/pantry/data.ozen`'s `extend ingredient Tofu` removes the tofu's
+    `EST016` of the user's recipe; `import pantry.data.{Tofu}` is `NAM001` (the file declares no `Tofu`).
+  - **`EST007` only where the package has data**: a project's `extend ingredient Onion` is `EST007`, its `extend
+    ingredient Tofu` and `extend ingredient Pork` are not (the package has no section for them); S65's "(`EST007`
+    for the project's)" holds for a type with package data.
+  - **The definitions' paths print the diagnostics too**: `check.emit-definitions`, `check.emit-all`,
+    `check.mask-bindings`, `check.mask-bindings-types`, `check.mask-golden-json` and `render` print one JSON whose
+    first line holds the diagnostics, so a plain `same-diff` of the registry's line refuses each context that gains
+    `EST016` (2061 runs differ on each of these paths, about 378 contexts with an `EST016`). Their `* | PATH` lines of
+    §9 are `mask REGEX: same-diff:`, the mask taking out an `EST016` object of `"diagnostics"` (with the comma on
+    either side, or alone) and `"infos":N`; `debug.definitions` prints the definitions alone and takes a plain
+    `same-diff`. `render` of a project with errors prints its diagnostics as text (58 contexts), which the JSON mask
+    does not cover: each has a line `CONTEXT | render | info-only EST016: …`.
+  - **`* | * | info-only EST016` in place of a line per path**: `scripts/compare-outputs.py` takes `CONTEXT | *`
+    before `* | *` and `* | PATH` before `CONTEXT | *`, so one `* | *` line covers every path that prints
+    diagnostics and lets a new golden's `CONTEXT | *` line take its runs; a new golden needs a `CONTEXT | PATH` line
+    only on a definitions' path whose `* | PATH` line refuses it.
+  - **`bundle.unbundle` of a project with errors**: `tests/golden/record/none-default-package`'s bundle fails and
+    prints its diagnostics, which gain two `EST016`; `unbundle` reads that text and reports one `SYN003` more for
+    each added line, so the run has a line of its own.
+  - **The counts** (`/tmp/claude-1000/s/508008018468/scratchpad/f21-count.py`, the probe `ebnow/unjudged`'s
+    command reading `EST016` from `check`'s output, at `HEAD` of the branch): 413 distinct lines of an input, an
+    action, a type and a value in 349 of 1,814 inputs (the range start's 398 in 336, and the new goldens); by value
+    392 `done`, 19 `par`, 2 `surface`; `simmer` of `Dashi` 148; the five `Hazard` ingredients 129 lines in 115
+    inputs. The comparison of the range start with `HEAD` (no `--changed` file): 22,053 runs differ in 3,037
+    contexts, of which 2,061 on each JSON path of the definitions. 341 expected outputs of `tests/golden` change
+    (every changed line an `EST016`, the estimates' line, the result's counts, a JSON line that differs only by
+    them, or the registry's line); the documents: 2 examples of `cli/README.md`, 23 of `reference/language.md`, 3 of
+    `docs/concept.md` and one new of `reference/estimates.md`; `README.md`, `renderers/README.md` and
+    `site/index.html` do not change.
+  - **The oracle**: `scripts/es-oracle.py` builds 90 cases of `EST016` from the std's text (the 15 ingredients with
+    a `doneness` axis that does not start at `done`, times the six timed actions whose output sets `doneness`), so it
+    counts 929 cases; at `HEAD` 0 differ, with the core of the parent 80 (the cases that want an `EST016`; the
+    package has data for 10 of the 90). `scripts/rules_build.py` wants at least 900 (it wanted 60).
+  - **The variant `empty`'s probe** (S31): `api-estimates-layer` reads `tests/golden/estimates/written-short.ozen`:
+    no `EST016` with the package, at least one with the variant `empty`; `api-estimates-layer: 40 items`.
+  - **The kinds of the arguments**: three, `['action', 'ingredient', 'value']`; the value is shown by its phrase
+    (`value-done`, "cooked through"; "火が通った").
+  Corrections of §4, §5.2 and §5.3 found there:
+  - S25 could add: "(the core's `ozni_sema_report_once` keeps one of two equal diagnostics)".
+  - S30 could read `EST016 ["sear", "Pork", "done"]` (the arguments carry the value, D11).
+  - S38 could read `['action', 'ingredient', 'value']`.
+  - S64: see §3 above (no input reaches it).
+  - S65 could read "(`EST007` for the project's section of a type the package has data for)".
+  - §5.2's P2-1 row: `estimates/not-judged-separates` is not written (S64, §3); `scripts/test-compare-outputs.sh` has
+    also `info-only-estimates-line-alone` and `info-only-estimates-line-layers`; `scripts/test-rules-build.sh` has
+    `api-estimates-layer-empty-judged` and `api-estimates-layer-new-not-judged`; S65's dependency is
+    `packages/not-judged-extended-dependency`, S66's checked bundle `bundle/not-judged-bundled-check`.
+  - §5.3 S25: the break "report per leaf" cannot fail (`ozni_sema_report_once`); S32: "make it a code of no category"
+    does not build (`OZNI_D_EST_heatingNotJudged` carries the category); S30: the std has no `sear`, so "look the data
+    up by the std's action of the same name" has no form; the break run is "report only for the std's actions"
+    (fails `not-judged-project-action`); S65: "read only the package's sections" run as `ozni_project_estimates`
+    taking only `packaged` sections (fails `not-judged-extended` and `packages/not-judged-extended-dependency`); S35
+    ("skip the dishes of a menu") and S66 ("drop the project's estimates sections from a bundle") were not run: the
+    analysis has no menu flag to skip by, and the bundle's writer is outside P2-1's files.
+  Also found:
+  - **The CLI tests change** (a fact the plan missed; §4.10's D11 row and §7's P2-1 row name no file of `tests/cli`):
+    `lib.sh`'s `recipe` simmers rice `20 min`, which the estimates cannot judge, so `G-CLI-TESTS` failed 6 of 80
+    cases. `4feb3814` updates `lr-emits-same`, `lr-formats-same` (the estimates' version read from
+    `estimates/package.ozen`), `out-layout` and `record-emit`, and adds `judged` to `lib.sh` (a rice simmer time) for
+    `flag-matrix` and `es-flag-commands`, whose cases read the first line of an option's error and compare `debug ir`
+    with the estimates on and off. `G-EB-SURFACE` does not read `tests/`.
+  - **A stray line in §5's first block**: `568c1896` put the line `- After the line of the phase gate P1: ...` inside
+    the bash block of `G-EB-SAME` (after `P1=...`); run as written, bash tries the command `-`. It reads as a §9 line
+    and belongs there (or is dropped).
+  For §8:
+  - The samples' `EST016`, counted over the runs of each `expect.yaml` with `check`: `T1` 2 (`fry` and `simmer`
+    `Buri`), `T2` 12 (`simmer` `Chicken`, `Dashi`, `Tofu`), `T3a` 2 and `T3b` 2 (`fry` `Pork`, `simmer` `Dashi`), `T4` 2
+    (`fry` `Karubi`), `dishLunch` 2 (`simmer` `Dashi`), `menuA` 2 (`fry` `Komagire`), `menuC` 4 (`fry` `Pork`, `simmer`
+    `Dashi`), `menuD` 4 (`fry` `Carrot`, `Komagire`); `G-SAMPLE-CHECK` passes with `samples/` unchanged.
 
 ### 3.1 To confirm at the start of a phase
 
@@ -1118,7 +1216,6 @@ repository root, by hand, at the tasks and phase gates of §6.
 EB=plans/ozen-estimates-boundary.md
 START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$EB")
 P1=$(sed -n 's/^- Phase gate P1: .*push `\([0-9a-f]\{8,40\}\)`.*$/\1/p' "$EB")
-- After the line of the phase gate P1: `G-EB-SAME-P1` `compare: 3037 contexts, 90457 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-EB-LANG` `lang: 0 differ, 1 compare`.
 here=$PWD; w=$(mktemp -d)
 scripts/build-plain.sh "$START" "$w/base" >/dev/null && scripts/build-plain.sh HEAD "$w/new" >/dev/null
 git worktree add --detach "$w/start" "$START" >/dev/null
@@ -1563,6 +1660,100 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0-2: push `108d0fb1` (the start); ci.yml run 50479536719 and agents.yml run 50479536660 succeeded; `G-EB-SAME` against itself at P0-1 `compare: 3032 contexts, 90289 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`.
 - Phase gate P1: `push-local: 53 goals, 53 passed, 0 failed, 11 not run` (a first run timed out on `limits/internal-tableware-exact` under the sanitizer builds; `3db4d3be` reads a kitchen entry's unit facts once for all its units, 3.37 s to 0.06 s, no output changed); `G-EB-SAME` `compare: 3037 contexts, 90457 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-EB-SURFACE` `surface: 0 0`; `G-EB-BOUNDARY` `boundary: 0 0 0 0 0 0`; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `3db4d3be904c7d751797faf67fb4ef4270925145`; ci.yml run 50501601867 and agents.yml run 50501601838 succeeded.
+- After the line of the phase gate P1: `G-EB-SAME-P1` `compare: 3037 contexts, 90457 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-EB-LANG` `lang: 0 differ, 1 compare`.
+- Changed output: * | * | info-only EST016: a step written with a time that raises a leaf's doneness to a value the estimates give no time for is EST016 heatingNotJudged, an info, once for each type and value, and the line of the estimates is printed beside it (D11, S24, S36)
+- Changed output: * | check.emit-definitions | mask ,\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\},|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|"infos":\d+: same-diff: the definitions list the diagnostic names, which gain EST016 heatingNotJudged; the mask takes out the EST016 infos the run reports and the counts of infos (D11, S38)
+- Changed output: * | check.emit-all | mask ,\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\},|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|"infos":\d+: same-diff: the definitions list the diagnostic names, which gain EST016 heatingNotJudged; the mask takes out the EST016 infos the run reports and the counts of infos (D11, S38)
+- Changed output: * | check.mask-bindings | mask ,\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\},|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|"infos":\d+: same-diff: the definitions list the diagnostic names, which gain EST016 heatingNotJudged; the mask takes out the EST016 infos the run reports and the counts of infos (D11, S38)
+- Changed output: * | check.mask-bindings-types | mask ,\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\},|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|"infos":\d+: same-diff: the definitions list the diagnostic names, which gain EST016 heatingNotJudged; the mask takes out the EST016 infos the run reports and the counts of infos (D11, S38)
+- Changed output: * | check.mask-golden-json | mask ,\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\},|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|"infos":\d+: same-diff: the definitions list the diagnostic names, which gain EST016 heatingNotJudged; the mask takes out the EST016 infos the run reports and the counts of infos (D11, S38)
+- Changed output: * | render | mask ,\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\},|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|"infos":\d+: same-diff: the definitions list the diagnostic names, which gain EST016 heatingNotJudged; the mask takes out the EST016 infos the run reports and the counts of infos (D11, S38)
+- Changed output: * | as-written: check --format json --emit definitions | mask ,\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\},|\{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"\w+","defaultSeverity":"info","span":\{"file":\d+,"start":\{[^{}\n]*\},"end":\{[^{}\n]*\}\},"args":\[[^\]\n]*\],"related":\[[^\]\n]*\],"fixes":\[\]\}|"infos":\d+: same-diff: the definitions list the diagnostic names, which gain EST016 heatingNotJudged; the mask takes out the EST016 infos the run reports and the counts of infos (D11, S38)
+- Changed output: * | debug.definitions | same-diff: the definitions list the diagnostic names, which gain EST016 heatingNotJudged (D11, S38)
+- Changed output: * | as-written: debug definitions | same-diff: the definitions list the diagnostic names, which gain EST016 heatingNotJudged (D11, S38)
+- Changed output: tests/golden/actiondef/separates-not-duplicate.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/argcheck/default-once.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/argcheck/list-for-food.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/args/make-arg-dimension.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/bounds/make-arg-range.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/bundle/annotation-scope.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/bundle/dish-bundled.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/composite/assembly-type.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/composite/trait-as-type.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/cue/state-unchanged.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/deepfry/after-simmer.ozen --kitchen home --options today | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/deepfry/burner.ozen --kitchen home --options today | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/deepfry/oil-consumed.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/deepfry/preheat-oil.ozen --kitchen home --options today | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/deepfry/same-temp.ozen --kitchen home --options today | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/defs/meta-ignored-schedule.ozen --kitchen home --options today | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/defs/meta-ignored.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/dish/concentration-alias.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/dish/decl.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/dish/definitions.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/dish/liquid-flat.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/dish/shared.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/egg/mixture-same-type-other-doneness.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/estimates/order-no-hardness.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/estimates/until-target.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/kitchen/capacity-unknown-unit.ozen --kitchen home | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/limits/internal-containsDepth-over.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/limits/steps-unknown-time.ozen --entry dinner --kitchen home --options today --max-steps 100 | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/linear/list-alias.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/linear/list-bound-after-use.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/linear/list-item-used.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/linear/list-literal-used.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/linear/unused-divided.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/menus/split-pass.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/names/axis-param-names.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/people/make-unfit.ozen --entry dinner | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/quantity/undetermined-amount.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/record/buy-inline.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/record/marks-wrong-place.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/record/none-default-package | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/record/unstated-servings-per.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/record/until-unstated.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/safety/allergen-angle.ozen --options wheatFree | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/safety/allergen-paren.ozen --options wheatFree | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/safety/joins-allergen.ozen --options today | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/samepot/same-vessel-fail.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/silent/default-enum.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/silent/enum-other.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/silent/enum-quantity.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/silent/make-args.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/silent/string-for-food.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/stages/make-entry-only.ozen --entry dinner | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/state/ordered-ge.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/state/ordered-no-regress.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/until/food-data-later.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/until/food-first-below.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/until/same-value.ozen | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: samples/T2 --kitchen home --options mixedUp --entry dinner | render | info-only EST016: render stops at the project's errors and prints its diagnostics as text, which gain EST016 heatingNotJudged and the line of the estimates (D11, S24)
+- Changed output: tests/golden/record/none-default-package | bundle.unbundle | bundle refuses the project for its error and prints its diagnostics, which gain two EST016 heatingNotJudged and the line of the estimates; unbundle reads that text and reports one SYN003 more for each added line (D11, S24)
+- Changed output: tests/golden/estimates/not-judged-levels.ozen | * | new golden: EST016 heatingNotJudged of a tofu simmered 5 min, and none where @allow(heatingNotJudged) hides it, which the range start refuses (NAM017) (D11, S32)
+- Changed output: tests/golden/estimates/not-judged-levels.ozen | check.emit-definitions | new golden: EST016 heatingNotJudged of a tofu simmered 5 min, and none where @allow(heatingNotJudged) hides it, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen | check.emit-all | new golden: EST016 heatingNotJudged of a tofu simmered 5 min, and none where @allow(heatingNotJudged) hides it, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen | check.mask-bindings | new golden: EST016 heatingNotJudged of a tofu simmered 5 min, and none where @allow(heatingNotJudged) hides it, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen | check.mask-bindings-types | new golden: EST016 heatingNotJudged of a tofu simmered 5 min, and none where @allow(heatingNotJudged) hides it, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen | check.mask-golden-json | new golden: EST016 heatingNotJudged of a tofu simmered 5 min, and none where @allow(heatingNotJudged) hides it, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --allow heatingNotJudged | * | new golden: --allow heatingNotJudged hides EST016, which the range start refuses (NAM017) (D11, S32)
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --allow heatingNotJudged | check.emit-definitions | new golden: --allow heatingNotJudged hides EST016, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --allow heatingNotJudged | check.emit-all | new golden: --allow heatingNotJudged hides EST016, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --allow heatingNotJudged | check.mask-bindings | new golden: --allow heatingNotJudged hides EST016, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --allow heatingNotJudged | check.mask-bindings-types | new golden: --allow heatingNotJudged hides EST016, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --allow heatingNotJudged | check.mask-golden-json | new golden: --allow heatingNotJudged hides EST016, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny EST | * | new golden: --deny EST makes EST016 an error beside the @allow(heatingNotJudged) the range start refuses (NAM017) (D11, S32)
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny EST | check.emit-definitions | new golden: --deny EST makes EST016 an error beside the @allow(heatingNotJudged) the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny EST | check.emit-all | new golden: --deny EST makes EST016 an error beside the @allow(heatingNotJudged) the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny EST | check.mask-bindings | new golden: --deny EST makes EST016 an error beside the @allow(heatingNotJudged) the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny EST | check.mask-bindings-types | new golden: --deny EST makes EST016 an error beside the @allow(heatingNotJudged) the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny EST | check.mask-golden-json | new golden: --deny EST makes EST016 an error beside the @allow(heatingNotJudged) the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny heatingNotJudged | * | new golden: --deny heatingNotJudged makes EST016 an error, which the range start refuses (NAM017) (D11, S32)
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny heatingNotJudged | check.emit-definitions | new golden: --deny heatingNotJudged makes EST016 an error, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny heatingNotJudged | check.emit-all | new golden: --deny heatingNotJudged makes EST016 an error, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny heatingNotJudged | check.mask-bindings | new golden: --deny heatingNotJudged makes EST016 an error, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny heatingNotJudged | check.mask-bindings-types | new golden: --deny heatingNotJudged makes EST016 an error, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
+- Changed output: tests/golden/estimates/not-judged-levels.ozen --deny heatingNotJudged | check.mask-golden-json | new golden: --deny heatingNotJudged makes EST016 an error, which the range start refuses (NAM017) (D11, S32); the definitions also list EST016 heatingNotJudged
 
 ---
 
