@@ -54,16 +54,28 @@ info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["SYN"]: fixed severity
 error SYN010 inputTooLarge limits.ozen:1:1-1:1 args=["91", "20"]: input too large
 result error errors=1 warnings=0 infos=1
 exit 1
-error MAC005 internalLimit cycle.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
-info SAF002 fixedSeverity cycle.ozen:1:1-1:1 args=["internalLimit"]: fixed severity
+error TYP044 kindCycle cycle.ozen:1:1-1:19 args=["Husk", "Chaff", "Husk"]: kind cycle
 info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: critical path
+error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: safety unknown
 error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: undercooked
+result error errors=3 warnings=0 infos=1
+exit 1
+error TYP044 kindCycle cycle.ozen:1:1-1:19 args=["Husk", "Chaff", "Husk"]: kind cycle
+info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: critical path
+error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: safety unknown
+error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: undercooked
+result error errors=3 warnings=0 infos=1
+exit 1
+error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+info SAF002 fixedSeverity deep.ozen:1:1-1:1 args=["internalLimit"]: fixed severity
+info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: critical path
+error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: undercooked
 result error errors=2 warnings=0 infos=2
 exit 1
-error MAC005 internalLimit cycle.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
-info SAF002 fixedSeverity cycle.ozen:1:1-1:1 args=["MAC"]: fixed severity
-info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: critical path
-error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: undercooked
+error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+info SAF002 fixedSeverity deep.ozen:1:1-1:1 args=["MAC"]: fixed severity
+info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: critical path
+error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: undercooked
 result error errors=2 warnings=0 infos=2
 exit 1
 info SAF002 fixedSeverity twice.ozen:1:1-1:1 args=["SYN"]: fixed severity

@@ -1,0 +1,41 @@
+trait Rind0
+trait Rind1 : Rind0
+trait Rind2 : Rind1
+trait Rind3 : Rind2
+trait Rind4 : Rind3
+trait Rind5 : Rind4
+trait Rind6 : Rind5
+trait Rind7 : Rind6
+trait Rind8 : Rind7
+trait Rind9 : Rind8
+trait Rind10 : Rind9
+trait Rind11 : Rind10
+trait Rind12 : Rind11
+trait Rind13 : Rind12
+trait Rind14 : Rind13
+trait Rind15 : Rind14
+trait Rind16 : Rind15
+trait Rind17 : Rind16
+trait Rind18 : Rind17
+trait Rind19 : Rind18
+trait Rind20 : Rind19
+trait Rind21 : Rind20
+trait Rind22 : Rind21
+trait Rind23 : Rind22
+trait Rind24 : Rind23
+trait Rind25 : Rind24
+trait Rind26 : Rind25
+trait Rind27 : Rind26
+trait Rind28 : Rind27
+trait Rind29 : Rind28
+trait Rind30 : Rind29
+trait Rind31 : Rind30
+trait Rind32 : Rind31
+ingredient Spelt : Meat, Hazard, Rind32 {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+}
+recipe speltSlices {
+  ingredients { spelt: Spelt 200 g }
+  let sliced = cut(spelt, style: slice)
+}

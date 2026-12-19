@@ -16,4 +16,6 @@ check --max-input-bytes 20 limits.ozen
 check --max-input-bytes 20 --allow SYN limits.ozen
 check --allow internalLimit cycle.ozen
 check --allow MAC cycle.ozen
+check --allow internalLimit deep.ozen
+check --allow MAC deep.ozen
 check --allow SYN twice.ozen
