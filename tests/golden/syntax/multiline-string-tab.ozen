@@ -1,0 +1,5 @@
+// args: debug ast --no-spans
+phrases ja """
+dish-gohan = "\\x"	ごはん
+"""
+recipe gohan {}

@@ -1,0 +1,6 @@
+File multiline-string-tab.ozen
+  Phrases ja
+    MlString "\ndish-gohan = \"\\\\x\"	ごはん\n"
+  Recipe gohan
+    Block
+exit 0
