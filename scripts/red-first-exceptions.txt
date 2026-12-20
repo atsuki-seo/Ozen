@@ -4,22 +4,3 @@
 # saying why the test passes at its own commit. `check-red-first.sh --lint` (G-REPO-EXCEPTIONS) refuses another form
 # and fails on a stale line: one whose commit adds no expectation, or is an ancestor of the newest v* tag that is an
 # ancestor of HEAD, so the commit after a release tag removes the lines the tag made stale.
-47fb0538abfcfef91544debdaa6aae71cb37e1ff cannot fail first because its lines pin how the range start answers, which no commit before it changes
-e6d8d462dbe5ca2df6f772ab220115ae35f75ebe cannot fail first because it pins the whole-project check that the entry resolution must leave unchanged
-91e4fcbb85b6d9c9d4d98f4b5b453b2d2cd0f98b cannot fail first because the core already resolved the default entry and the bundle field before the command used it
-4a919ac712cd2af07022d89b8d783eea67ae8b0c cannot fail first because a category beside one of its diagnostics was never the same diagnostic
-27ad0a0560782a3b61a0b620e2758441f0d00360 cannot fail first because the README already had the table of the emit values that plan G wrote
-dd58dc78f4bb684de5847763189a08e194bf5cc9 cannot fail first because the audit pins claims that the code of Phases 2 and 3 already holds
-4c1b6d399f8f3308c13498d9414c6d60c52bc5a1 cannot fail first because it pins the range start's cut key on both sides of its limit, which plan D must keep
-9b7706804829c803cdbef39e0cf2271ce06410f7 cannot fail first because it pins the range start's wash mark food on both sides of its limit, which plan D must keep
-69e4c513fb2b98f2c7fcac084d55bbb367ae08ec cannot fail first because it pins the load's one report of an undefined name in a default, which P1-3 must keep
-482111a3998c06e59770525e79fc7e50be5f1a70 cannot fail first because it pins the fields of an options type that hold no diner, which the check of diner fields must keep
-1d64a63b5f68feb3b1ca0bc6623610f5b82cfc4c cannot fail first because it pins the plates of the most people the limit row allows, which the one count keeps
-12615c176e3272632862e5932a8fb5673957d376 cannot fail first because it pins the counts at their rows (99 units, 99 cooks, 9,999 plates), which the rows kitchenUnits, cooks and tableware must keep
-2911c31f88d0f8639c064ce8290c0b6bace0a531 cannot fail first because it pins the definitions' \n and \t of an annotation's argument, which jstr wrote and the one JSON writer keeps
-04c387c13657a896a95d5baff7e3c64375e9ed2f cannot fail first because it pins the bundle's Ozen string literals, which unbundle reads back and the one JSON writer must leave unchanged
-2faf13d34c8bc3d75fa28af8870b6ff8f090a010 cannot fail first because it pins debug ast's Ozen literal of a string holding a raw tab, which the one JSON writer must not take
-9d9cdc8bcbb9c978ec11a4fcb5ab7c5b63517dd1 cannot fail first because it pins the limit typeDepth for a vesselOrder cycle, where the range start crashed
-fda79a8375ade84963164b67e138088ae3cdd5e0 cannot fail first because it pins the range start's estimated time of a variant and the chains of waiting steps, which the step records must keep
-d7e7720a14e154ff29d1a5194615f757d8bf5d29 cannot fail first because it pins the steps the info of a step not judged must leave without EST016
-c8c4cff94207c85f2a8bcd1a21e333cf482bb70a cannot fail first because the goldens pin paths that already behave so: a recipe made by a menu, a project's action named like a std action, Oil reserved by the base table
