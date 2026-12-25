@@ -389,8 +389,9 @@ them, which are not in the default set. The sweep ends
 No personal address is published. Every address of a commit, a tag, a tracked file or a
 commit message, and the local `user.email`, must match a line of
 [scripts/email-allowed.txt](../scripts/email-allowed.txt): the noreply address of any GitHub
-account, addresses at `example.org` and `example.invalid`, and the noreply addresses of
-GitHub and of the co-author line. In the maintainer's clone `G-REPO-NOREPLY` also wants the
+account, addresses at `example.org` and `example.invalid`, the noreply addresses of
+GitHub and of Claude's co-author line, and `cursoragent@cursor.com` on a Grok Build
+co-author line. In the maintainer's clone `G-REPO-NOREPLY` also wants the
 local `user.email` to be the owner's noreply address.
 
 No personal path is published either. [scripts/personal-patterns.txt](../scripts/personal-patterns.txt)
