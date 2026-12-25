@@ -88,9 +88,8 @@ try:
     jobs = json.load(sys.stdin).get("jobs", [])
 except ValueError:
     jobs = []
-print(", ".join(j["name"] for j in jobs if j.get("conclusion") == "failure"))
+print(", ".join(j["name"] for j in jobs if j.get("conclusion") not in (None, "success", "skipped")))
 ' <<< "$view")
-    [ "$conclusion" = failure ] || [ -n "$failed_jobs" ] || continue
   fi
   done_kinds="$done_kinds$kind "
   [ "$kind" = push ] && push_seen=1
