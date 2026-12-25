@@ -205,6 +205,8 @@ open(p, "w").write(s.replace(a, b))
 PY
 }
 expect workflows-good "$(wf_repo)" workflows 0 '^workflows: [0-9]+ items, 0 failed$'
+r=$(wf_repo); wf_edit "$r" agents.yml "          ref: \${{ github.event.pull_request.head.sha || github.sha }}" ""
+expect workflows-pr-merge-checkout "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  agents: pull request head'
 r=$(wf_repo); wf_edit "$r" ci.yml "group: ci-\${{ github.ref }}-\${{ github.event_name }}-\${{ github.event_name == 'push' && 'push' || github.run_id }}" "group: ci-\${{ github.ref }}-\${{ github.event_name }}"
 expect workflows-concurrency "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  ci: concurrency group'
 r=$(wf_repo); wf_edit "$r" ci.yml "OZEN_OOM_SHARD: 2/2" "OZEN_OOM_SHARD: 1/2"
