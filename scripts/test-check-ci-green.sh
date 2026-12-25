@@ -61,6 +61,10 @@ printf '[%s,%s]\n' "$(run 202 cancelled schedule)" "$(run 101 success)" > "$work
 printf '%s\n' '{"jobs": [{"name": "ios", "conclusion": "cancelled"}]}' > "$work/gh/jobs-202.json"
 expect cancelled-run 1 "main is red: run 202 of sha202 (schedule) failed: ios"
 
+printf '[%s,%s]\n' "$(run 302 cancelled push)" "$(run 301 success push)" > "$work/gh/runs.json"
+printf '%s\n' '{"jobs": [{"name": "linux", "conclusion": "cancelled"}, {"name": "checks", "conclusion": "cancelled"}]}' > "$work/gh/jobs-302.json"
+expect cancelled-push 0 "main is green: run 301 of sha301"
+
 printf '[]\n' > "$work/gh/runs.json"
 expect empty-input 1 "unknown: no decisive push run of ci.yml on main"
 
