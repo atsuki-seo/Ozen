@@ -90,6 +90,9 @@ except ValueError:
     jobs = []
 print(", ".join(j["name"] for j in jobs if j.get("conclusion") not in (None, "success", "skipped")))
 ' <<< "$view")
+    if [ "$kind" = push ] && [ "$conclusion" = cancelled ]; then
+      continue
+    fi
   fi
   done_kinds="$done_kinds$kind "
   [ "$kind" = push ] && push_seen=1
