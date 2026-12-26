@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Idempotent Cloud install. Safe to run twice on a prepared disk.
+
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+
+export PATH="/usr/local/bin:$HOME/.local/bin:$PATH"
+if [ -x /usr/local/ozen-venv/bin/python3 ]; then
+  export PATH="/usr/local/ozen-venv/bin:$PATH"
+fi
+
+start=$(date +%s)
+scripts/setup.sh
+scripts/build-plain.sh HEAD build/cloud
+scripts/goals.sh --lint
+if command -v clang >/dev/null 2>&1 && command -v cmake >/dev/null 2>&1; then
+  scripts/goals.sh --push-local
+else
+  echo "cloud-install: skip --push-local (clang or cmake missing)"
+fi
+echo "cloud-install: $(( $(date +%s) - start )) s"

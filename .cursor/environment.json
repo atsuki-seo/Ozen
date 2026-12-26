@@ -1,0 +1,4 @@
+{
+  "baseInstall": "bash scripts/cloud-base-install.sh",
+  "install": "bash scripts/cloud-install.sh"
+}

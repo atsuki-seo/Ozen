@@ -1,0 +1,2 @@
+ts	facts	unit	skipped	ci_run	build_id	notify
+2026-12-26T07:20:00Z	main a241df05 VERSION 0.10.0; push 51898827937 success; dispatch 51904180270 success; schedule 50782312320 failure; check-ci-green exit 0; Cloud environments none	define-loop	language refactor ci-lint until Build succeeds	51898827937	-	unset
