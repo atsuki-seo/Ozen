@@ -41,9 +41,22 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v3
+      # A retried run must replace the leftover github-pages artifact, or deploy-pages fails.
+      - name: Archive the site for Pages
+        run: |
+          tar --dereference --hard-dereference \
+            --directory out/site \
+            -cvf "$RUNNER_TEMP/artifact.tar" \
+            --exclude=.git \
+            --exclude=.github \
+            .
+      - uses: actions/upload-artifact@v4
         with:
-          path: out/site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+          overwrite: true
 
       - id: deployment
         uses: actions/deploy-pages@v4
