@@ -429,6 +429,8 @@ by hand; the push-class jobs run then too. The tag-class job runs on a release t
 
 - `agents` (push): the addresses of every commit, the lint goals, run once, which write `HEAD`'s SHA and their last line to `out/goals/lint-time.txt`, where `G-REPO-LINT-BUDGET` reads their time and wants at most 20000 ms, twice the commit-time budget; the agent files against `.rulesync/`, and `G-REPO-SCHEDULE-AGE` (the maintainer's tier), which fails when the newest successful scheduled or hand run of `ci.yml` on `main` is more than 14 whole days old, when there is none, and when `gh` fails or answers something it cannot read; 14 days allow one missed Monday. When it fails, start the schedule class by hand (`gh workflow run ci.yml --ref main`, below)
 
+The Cloud closed loop is [cloud-loop.md](cloud-loop.md). `G-REPO-CLOUD-WORK` (lint) reads [cloud-work.tsv](cloud-work.tsv) and fails when the file is empty, a required column is missing, or a row is short. `scripts/cloud-observe.sh` reads the raw `gh` lists on each start. `scripts/cloud-lock.sh` keeps repair, the daily unit, and pull-request work from writing at the same time.
+
 [`.github/workflows/release.yml`](../.github/workflows/release.yml):
 
 - `publish` (tag): waits for the `ci.yml` run of the tag (`scripts/check-ci-green.sh --sha`) and goes on only when it succeeded, then the release with its checksums, then `G-REPO-RELEASE-PUBLISHED` on it

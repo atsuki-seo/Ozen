@@ -9,6 +9,8 @@ coverage renderers/tools/browser-run.mjs helper drives the browser for browser-t
 coverage renderers/tools/bundle.mjs build bundles the renderers for the browser
 coverage renderers/tools/render-all.mjs helper renders the goldens and samples for the renderer goals
 coverage scripts/build-core.sh build builds the configurations of the core
+coverage scripts/cloud-base-install.sh build installs the Cloud VM tools of the closed loop
+coverage scripts/cloud-install.sh build prepares the Cloud VM checkout of the closed loop
 coverage scripts/build-wasm.sh build builds the WebAssembly core with Emscripten
 coverage tests/props/irprops.py library the helpers of the property tests
 coverage tools/stdcheck/common.py library the helpers of the std checks
