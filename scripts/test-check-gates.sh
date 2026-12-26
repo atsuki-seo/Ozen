@@ -49,7 +49,7 @@ on:
     tags: ['v*']
   workflow_dispatch:
   schedule:
-    - cron: '17 3 * * 1'
+    - cron: '0 3 * * 1'
 permissions:
   contents: read
   actions: read

@@ -9,7 +9,7 @@ This file is the definition. The work log is [cloud-work.tsv](cloud-work.tsv). T
 - The newest decisive push run of `ci.yml` on `main` succeeded, and `agents.yml` on that commit succeeded.
 - No pull request of this repository is open, or the open one is the unit of this run.
 - A Cloud VM can run `scripts/setup.sh`, `scripts/goals.sh --lint`, and `scripts/build-plain.sh`, and can read CI for jobs it cannot run.
-- Weekly CI is not stale. Whether a later successful `workflow_dispatch` closes a failed weekly `schedule` is unset. See Preferences.
+- Weekly CI is not stale. A later successful `workflow_dispatch` closes a failed weekly `schedule`. Weekly CI runs Monday 12:00 Asia/Tokyo.
 - Tool versions on the VM match `toolchain.txt` where the desired state names a pin: clang 17.0.0 from Swift 6.2.3, CMake, Node.js, and the Python packages. gcc may differ on a development machine; `scripts/setup.sh` reports that.
 
 ## Observed state
@@ -62,7 +62,7 @@ The daily procedure therefore reads the raw lists through `scripts/cloud-observe
 
 One run does one unit, or none.
 
-1. If the push or agents run is red, or the newer of the newest completed schedule and the newest completed dispatch failed, repair only. A failed weekly schedule followed by a later successful dispatch is reported. Whether that dispatch closes the weekly failure stays a preference.
+1. If the push or agents run is red, or the newer of the newest completed schedule and the newest completed dispatch failed, repair only. A later successful dispatch closes a failed weekly schedule.
 2. If this repository has an open pull request, close its CI and review comments.
 3. Strengthen a gate or CI check that missed a failure, or that is weak, duplicate, or a false positive.
 4. Move code without changing outputs.
@@ -88,14 +88,14 @@ Repair, the daily unit, and pull-request work share one writer. `scripts/cloud-l
 
 ## Heartbeat
 
-A start that never ran, a start that did nothing, a failed start, and a successful start must be distinguishable at the notify target. Silence is not success. The notify target is unset. See Preferences.
+A start that never ran, a start that did nothing, a failed start, and a successful start must be distinguishable. Silence is not success. The notify target is deferred. GitHub records and Automation run history are the record until a target is named.
 
 ## Automations
 
 Three automations, left disabled until the enable conditions hold:
 
 1. Repair. GitHub CI completion. `Workflow run completed` matches only a `push` run. Schedule and dispatch do not match it. `CI completed` can fire once per check. The repair prompt re-reads every list and takes the lock.
-2. Daily unit. Time and time zone stay unset. A candidate is 09:00 Asia/Tokyo. That candidate is a preference.
+2. Daily unit. 09:00 Asia/Tokyo.
 3. Pull request. Pull request events and review comments.
 
 Enable only when all of these are true:
@@ -103,17 +103,16 @@ Enable only when all of these are true:
 - A Cloud Build succeeded.
 - The environment reads this repository's `.cursor/environment.json`.
 - The three prompts do not take each other's unit.
-- A failed run and a run that did nothing both notify the chosen target.
 - Repair and the daily unit cannot both change code for the same failure.
-- The preferences below are set.
+- The preferences below are set, except the notify target, which the owner deferred.
 
 ## Preferences
 
-These stay unset until the owner names them:
+Set on 2026-12-26:
 
-- Daily time and time zone.
-- Which notify target to use when more than one works.
-- Whether a later successful dispatch closes a failed weekly schedule.
-- Whether an automation runs as Me or as a service account.
+- Daily time and time zone: 09:00 Asia/Tokyo.
+- Notify target: deferred. Do not send to a personal email.
+- A later successful dispatch closes a failed weekly schedule.
+- Automations run as Me. This is a personal account.
 
-To set one, say the value in chat. The next run writes it here and only then enables the matching automation.
+To change one, say the new value in chat. The next run writes it here.

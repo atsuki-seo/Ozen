@@ -331,7 +331,7 @@ def workflows(r):
     r.want("ci: pull requests into main", pr.get("branches") == ["main"] and pr.get("paths-ignore") == ["plans/**"])
     r.want("ci: push to main and v* tags", push.get("branches") == ["main"] and push.get("tags") == ["v*"])
     r.want("ci: paths-ignore", push.get("paths-ignore") == ["plans/**"])
-    r.want("ci: schedule", on.get("schedule") == [{"cron": "17 3 * * 1"}])
+    r.want("ci: schedule", on.get("schedule") == [{"cron": "0 3 * * 1"}])
     conc = d.get("concurrency") or {}
     r.want("ci: concurrency group", conc.get("group") == "ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'push' && 'push' || github.run_id }}"
            and conc.get("cancel-in-progress") is True)

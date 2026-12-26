@@ -93,7 +93,7 @@ def fields(row):
     return {"conclusion": p[4], "created": p[5] if len(p) > 5 else ""}
 
 p, s, d, a = fields(push), fields(schedule), fields(dispatch), fields(agents)
-print("observe: weekly schedule %s dispatch %s preference unset" % (s["conclusion"], d["conclusion"]))
+print("observe: weekly schedule %s dispatch %s closed by later dispatch" % (s["conclusion"], d["conclusion"]))
 weekly = s if s["created"] >= d["created"] else d
 verdict = "green"
 if p["conclusion"] != "success" or a["conclusion"] != "success" or weekly["conclusion"] != "success":

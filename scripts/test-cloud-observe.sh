@@ -65,7 +65,7 @@ expect running-push 1 'newest push is still running'
 
 run ci.yml push "${ok/EVENT/push}"
 run ci.yml schedule '[{"databaseId":3,"headSha":"ccc","status":"completed","conclusion":"failure","event":"schedule","displayTitle":"ci","createdAt":"2026-12-21T00:00:00Z"}]'
-expect failed-schedule-then-dispatch 0 'weekly schedule failure dispatch success'
+expect failed-schedule-then-dispatch 0 'weekly schedule failure dispatch success closed by later dispatch'
 
 run ci.yml schedule '[{"databaseId":4,"headSha":"ddd","status":"completed","conclusion":"failure","event":"schedule","displayTitle":"ci","createdAt":"2026-12-27T00:00:00Z"}]'
 expect newer-failed-schedule 1 '^observe: verdict red$'

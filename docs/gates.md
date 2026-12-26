@@ -408,7 +408,7 @@ personal path. Both fail on an empty list or a pattern of another form.
 [ci/jobs.txt](../ci/jobs.txt) lists every CI job with its workflow and its class. A push to
 `main` and a pull request into `main` run the push-class jobs, unless they change only
 `plans/`. The schedule-class jobs,
-which are slow, run every Monday, on a release tag (`v*`) and when the workflow is started
+which are slow, run every Monday at 12:00 Asia/Tokyo (`0 3 * * 1` UTC), on a release tag (`v*`) and when the workflow is started
 by hand; the push-class jobs run then too. The tag-class job runs on a release tag.
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml):
