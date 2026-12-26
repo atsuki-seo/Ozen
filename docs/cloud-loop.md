@@ -41,7 +41,7 @@ Each input is green, red, unknown, or out of scope.
 
 Unknown stops the run. Unknown is not green and not "did nothing".
 
-Jobs the Linux VM runs: `scripts/setup.sh`, `scripts/goals.sh --lint`, `scripts/build-plain.sh`, and `--push-local` when the pinned tools are present. Jobs the VM does not run: wasm, ios, android, fuzz. Those stay on CI until a measurement shows the VM can run them.
+Jobs the Linux VM runs: `scripts/setup.sh`, `scripts/goals.sh --lint`, and `scripts/build-plain.sh`. `--push-local` sets `OZEN_PUSH_RANGE=origin/main..HEAD`. On a clone whose `HEAD` is `origin/main` that range is empty, and `G-REPO-PUBLIC` fails because it examined nothing. The install skips `--push-local` in that case and reads CI for the push-class jobs. Jobs the VM does not run: wasm, ios, android, fuzz. Those stay on CI until a measurement shows the VM can run them.
 
 ### What `scripts/check-ci-green.sh` does today
 

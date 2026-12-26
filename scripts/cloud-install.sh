@@ -22,7 +22,11 @@ scripts/setup.sh
 scripts/build-plain.sh HEAD build/cloud
 scripts/goals.sh --lint
 if command -v clang >/dev/null 2>&1 && command -v cmake >/dev/null 2>&1; then
-  scripts/goals.sh --push-local
+  if git rev-parse -q --verify origin/main >/dev/null && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+    echo "cloud-install: skip --push-local (HEAD is origin/main, so origin/main..HEAD examines nothing)"
+  else
+    scripts/goals.sh --push-local
+  fi
 else
   echo "cloud-install: skip --push-local (clang or cmake missing)"
 fi
