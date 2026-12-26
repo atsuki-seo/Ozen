@@ -6,3 +6,4 @@
 [A-Za-z0-9._%+-]+@example\.invalid	a reserved domain for examples (RFC 6761)
 noreply@github\.com	the address of commits made on GitHub, named by the documents
 noreply@anthropic\.com	the co-author line of commits written with Claude
+cursoragent@cursor\.com	the co-author line of commits written with Grok Build

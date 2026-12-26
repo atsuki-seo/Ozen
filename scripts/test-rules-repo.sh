@@ -205,6 +205,8 @@ open(p, "w").write(s.replace(a, b))
 PY
 }
 expect workflows-good "$(wf_repo)" workflows 0 '^workflows: [0-9]+ items, 0 failed$'
+r=$(wf_repo); wf_edit "$r" agents.yml "          ref: \${{ github.event.pull_request.head.sha || github.sha }}" ""
+expect workflows-pr-merge-checkout "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  agents: pull request head'
 r=$(wf_repo); wf_edit "$r" ci.yml "group: ci-\${{ github.ref }}-\${{ github.event_name }}-\${{ github.event_name == 'push' && 'push' || github.run_id }}" "group: ci-\${{ github.ref }}-\${{ github.event_name }}"
 expect workflows-concurrency "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  ci: concurrency group'
 r=$(wf_repo); wf_edit "$r" ci.yml "OZEN_OOM_SHARD: 2/2" "OZEN_OOM_SHARD: 1/2"
@@ -486,35 +488,35 @@ nr_repo() { # NOTES-CONTENT [LIST-CONTENT]; the list defaults to the real one
   git -C "$r" config --local user.email "$NR"
   printf '%s\n' "$r"
 }
-NRL='^noreply: 15 items, 0 failed$'
+NRL='^noreply: 17 items, 0 failed$'
 expect noreply-good "$(nr_repo notes)" noreply 0 "$NRL" '^ok    addresses in tracked files: 0 found, all allowed$'
 expect noreply-allowed-addresses "$(nr_repo "write to t@example.org or noreply@github.com or $NR")" noreply 0 "$NRL" '^ok    addresses in tracked files: 3 found, all allowed$'
-expect noreply-address-not-allowed "$(nr_repo "write to $OTHER")" noreply 1 '^noreply: 15 items, 1 failed$' "^FAIL  address not allowed: notes.txt:1:$OTHER\$"
+expect noreply-address-not-allowed "$(nr_repo "write to $OTHER")" noreply 1 '^noreply: 17 items, 1 failed$' "^FAIL  address not allowed: notes.txt:1:$OTHER\$"
 expect noreply-partial-pattern "$(nr_repo 'write to me@example.org' "$(printf 'example\\.org\ta part of an address')")" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  address not allowed: notes.txt:1:me@example.org$'
 expect noreply-list-no-reason "$(nr_repo notes '[A-Za-z]+@example\.org')" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  lines of scripts/email-allowed.txt: 1 of 1'
 bad_list=$(printf '(broken\ta line that is no regular expression\n[A-Za-z0-9._%%+-]+@example\\.org\texamples')
 expect noreply-list-bad-regex "$(nr_repo notes "$bad_list")" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' 'not an extended regular expression|^FAIL  addresses in tracked files'
 expect noreply-list-no-lines "$(nr_repo notes '# REGEX<TAB>REASON')" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  allowed addresses: '
 r=$(nr_repo notes); git -C "$r" -c user.name=t -c user.email="$OTHER" commit -q --allow-empty -m other
-expect noreply-commit-email-not-allowed "$r" noreply 1 '^noreply: 16 items, 1 failed$' '^FAIL  commit emails not allowed: 1 of 2'
+expect noreply-commit-email-not-allowed "$r" noreply 1 '^noreply: 18 items, 1 failed$' '^FAIL  commit emails not allowed: 1 of 2'
 r=$(nr_repo notes); git -C "$r" -c user.name=t -c user.email="$OTHER" tag -a v1 -m v1
-expect noreply-tagger-not-allowed "$r" noreply 1 '^noreply: 16 items, 1 failed$' "^FAIL  annotated tags with a tagger not allowed: .*$OTHER"
+expect noreply-tagger-not-allowed "$r" noreply 1 '^noreply: 18 items, 1 failed$' "^FAIL  annotated tags with a tagger not allowed: .*$OTHER"
 r=$(nr_repo notes); git -C "$r" -c user.name=t -c user.email=$NR tag -a v1 -m v1; git -C "$r" tag v2
-expect noreply-lightweight-tag "$r" noreply 0 '^noreply: 16 items, 0 failed$'
+expect noreply-lightweight-tag "$r" noreply 0 '^noreply: 18 items, 0 failed$'
 r=$(nr_repo notes); git -C "$r" config --local user.email "$OTHER"
-expect noreply-local-email-not-allowed "$r" noreply 1 '^noreply: 15 items, 1 failed$' '^FAIL  local user.email not allowed'
+expect noreply-local-email-not-allowed "$r" noreply 1 '^noreply: 17 items, 1 failed$' '^FAIL  local user.email not allowed'
 r=$(nr_repo notes); git -C "$r" config --local --unset user.email
-expect noreply-local-email-missing "$r" noreply 1 '^noreply: 15 items, 1 failed$' '^FAIL  local user.email not allowed'
+expect noreply-local-email-missing "$r" noreply 1 '^noreply: 17 items, 1 failed$' '^FAIL  local user.email not allowed'
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS=true OZEN_MAINTAINER="
 r=$(nr_repo notes); git -C "$r" config --local --unset user.email
-expect noreply-actions-no-local-email "$r" noreply 0 '^noreply: 14 items, 0 failed$' '^skip  local user.email'
+expect noreply-actions-no-local-email "$r" noreply 0 '^noreply: 16 items, 0 failed$' '^skip  local user.email'
 r=$(nr_repo notes); git -C "$r" config --local user.email "$OTHER"
-expect noreply-actions-other-local-email "$r" noreply 1 '^noreply: 15 items, 1 failed$' '^FAIL  local user.email not allowed'
+expect noreply-actions-other-local-email "$r" noreply 1 '^noreply: 17 items, 1 failed$' '^FAIL  local user.email not allowed'
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER="
 r=$(nr_repo notes); git -C "$r" config --local user.email 12345+someone@users.noreply.github.com
 expect noreply-contributor-other-noreply "$r" noreply 0 "$NRL"
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER=1"
-expect noreply-maintainer-other-noreply "$r" noreply 1 '^noreply: 15 items, 1 failed$' '^FAIL  local user.email of the maintainer'
+expect noreply-maintainer-other-noreply "$r" noreply 1 '^noreply: 17 items, 1 failed$' '^FAIL  local user.email of the maintainer'
 expect noreply-maintainer-own-noreply "$(nr_repo notes)" noreply 0 "$NRL" '^ok    local user.email of the maintainer: '
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS=true CI=true GITHUB_REPOSITORY=atsuki-seo/Ozen GITHUB_EVENT_NAME=push OZEN_CI_SKIPS_OK=1 OZEN_MAINTAINER=0"
 r=$(nr_repo notes); git -C "$r" config --local user.email 12345+someone@users.noreply.github.com

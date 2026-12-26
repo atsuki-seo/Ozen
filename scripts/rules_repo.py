@@ -294,13 +294,14 @@ def workflows(r):
     r.eq("agents: pull request trigger", 1, hits(a, r"^  pull_request:"))
     r.grep0("agents: path filters", r"paths(-ignore)?:", a)
     r.eq("agents: full history", 1, hits(a, r"fetch-depth: 0"))
+    r.eq("agents: pull request head", 1, hits(a, re.escape("ref: ${{ github.event.pull_request.head.sha || github.sha }}")))
     r.eq("agents: noreply step", 1, hits(a, r"goals\.sh G-REPO-NOREPLY"))
     r.eq("agents: lint and job steps", 2, hits(a, r"goals\.sh --lint$|goals\.sh --job agents$"))
     r.grep0("agents: a step runs check-schedule-age.sh, which the goal G-REPO-SCHEDULE-AGE runs", r"check-schedule-age\.sh", a)
     age = [l.split("\t")[1:5] for l in text_lines("ci/goals.tsv") if l.startswith("G-REPO-SCHEDULE-AGE\t")]
     r.want("G-REPO-SCHEDULE-AGE: one row, gate agents, tier maintainer, tool gh, scripts/check-schedule-age.sh",
            age == [["agents", "maintainer", "gh", "scripts/check-schedule-age.sh"]], age)
-    r.eq("agents: push range", 1, hits(a, re.escape("OZEN_PUSH_RANGE: ${{ github.event.before }}..${{ github.sha }}")))
+    r.eq("agents: push range", 1, hits(a, re.escape("OZEN_PUSH_RANGE: ${{ github.event.pull_request.base.sha || github.event.before }}..${{ github.event.pull_request.head.sha || github.sha }}")))
     r.grep0("agents: generate check step", r"generate --check", a)
     r.grep0("ci: lint step", r"goals\.sh --lint", c)
     r.grep0("OZEN_CI_SKIPS_OK outside the runner, the two scripts that read it and the self-tests", r"OZEN_CI_SKIPS_OK",
