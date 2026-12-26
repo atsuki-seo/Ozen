@@ -2,7 +2,7 @@
 
 A Cloud VM judges its own work from measured evidence. A run with no measurement is not a success. Each start reads the live state again. The start reason is not evidence.
 
-This file is the definition. The work log is [cloud-work.tsv](cloud-work.tsv). The observer is `scripts/cloud-observe.sh`. The lock is `scripts/cloud-lock.sh`. The log gate is `G-REPO-CLOUD-WORK`.
+This file is the definition. The work log is [cloud-work.tsv](cloud-work.tsv). The observer is `scripts/cloud-observe.sh`. The lock is `scripts/cloud-lock.sh`. The log gate is `G-REPO-CLOUD-WORK`. The automation prompts are [cloud-automations.md](cloud-automations.md).
 
 ## Desired state
 
@@ -92,20 +92,13 @@ A start that never ran, a start that did nothing, a failed start, and a successf
 
 ## Automations
 
-Three automations, left disabled until the enable conditions hold:
+Three automations follow [cloud-automations.md](cloud-automations.md):
 
 1. Repair. GitHub CI completion. `Workflow run completed` matches only a `push` run. Schedule and dispatch do not match it. `CI completed` can fire once per check. The repair prompt re-reads every list and takes the lock.
 2. Daily unit. 09:00 Asia/Tokyo.
 3. Pull request. Pull request events and review comments. The run reviews the diff, fixes CI and review findings, and lands the pull request on `main` when CI is green and no review comment remains open.
 
-Enable only when all of these are true:
-
-- A Cloud Build succeeded.
-- The environment reads this repository's `.cursor/environment.json`.
-- The three prompts do not take each other's unit.
-- A failed run and a run that did nothing both notify Discord.
-- Repair and the daily unit cannot both change code for the same failure.
-- The preferences below are set.
+Each run notifies Discord through `scripts/cloud-notify.sh`.
 
 ## Preferences
 
