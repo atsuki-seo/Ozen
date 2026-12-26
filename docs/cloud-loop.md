@@ -63,7 +63,7 @@ The daily procedure therefore reads the raw lists through `scripts/cloud-observe
 One run does one unit, or none.
 
 1. If the push or agents run is red, or the newer of the newest completed schedule and the newest completed dispatch failed, repair only. A later successful dispatch closes a failed weekly schedule.
-2. If this repository has an open pull request, close its CI and review comments.
+2. If this repository has an open pull request, review its diff, close its CI and review comments, and land it on `main` when those checks are green. One pull request is either a move that does not change outputs, or a behavior fix, not both.
 3. Strengthen a gate or CI check that missed a failure, or that is weak, duplicate, or a false positive.
 4. Move code without changing outputs.
 5. Change the language only when the layer is known and a plan plus goldens can judge it.
@@ -96,7 +96,7 @@ Three automations, left disabled until the enable conditions hold:
 
 1. Repair. GitHub CI completion. `Workflow run completed` matches only a `push` run. Schedule and dispatch do not match it. `CI completed` can fire once per check. The repair prompt re-reads every list and takes the lock.
 2. Daily unit. 09:00 Asia/Tokyo.
-3. Pull request. Pull request events and review comments.
+3. Pull request. Pull request events and review comments. The run reviews the diff, fixes CI and review findings, and lands the pull request on `main` when CI is green and no review comment remains open.
 
 Enable only when all of these are true:
 
