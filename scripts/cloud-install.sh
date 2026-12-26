@@ -13,6 +13,10 @@ if [ -x /usr/local/ozen-venv/bin/python3 ]; then
   export PATH="/usr/local/ozen-venv/bin:$PATH"
 fi
 
+# The Cloud VM's default user.email is not on scripts/email-allowed.txt.
+git config --local user.name "atsuki.seo"
+git config --local user.email "146819854+atsuki-seo@users.noreply.github.com"
+
 start=$(date +%s)
 scripts/setup.sh
 scripts/build-plain.sh HEAD build/cloud

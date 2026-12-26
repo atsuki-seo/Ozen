@@ -69,4 +69,5 @@ sudo "$venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsons
 printf '%s\n' 'PATH="/usr/local/ozen-venv/bin:/usr/local/bin:/usr/bin:/bin"' | sudo tee /etc/environment >/dev/null
 printf '%s\n' 'export PATH="/usr/local/ozen-venv/bin:/usr/local/bin:$PATH"' | sudo tee /etc/profile.d/ozen-cloud.sh >/dev/null
 
+export PATH="/usr/local/ozen-venv/bin:/usr/local/bin:$PATH"
 echo "cloud-base-install: gcc $(gcc -dumpfullversion) clang $(clang --version | sed -nE '1s/.*clang version ([0-9][0-9.]*).*/\1/p') cmake $(cmake --version | sed -nE '1s/^cmake version ([0-9][0-9.]*).*/\1/p') node $(node --version) python3 $(python3 -c 'import platform; print(platform.python_version())') gh $(gh --version | head -n 1)"
