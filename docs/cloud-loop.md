@@ -62,7 +62,7 @@ The daily procedure therefore reads the raw lists through `scripts/cloud-observe
 
 One run does one unit, or none.
 
-1. If `main` is red, or the newest completed schedule or dispatch failed, repair only.
+1. If the push or agents run is red, or the newer of the newest completed schedule and the newest completed dispatch failed, repair only. A failed weekly schedule followed by a later successful dispatch is reported. Whether that dispatch closes the weekly failure stays a preference.
 2. If this repository has an open pull request, close its CI and review comments.
 3. Strengthen a gate or CI check that missed a failure, or that is weak, duplicate, or a false positive.
 4. Move code without changing outputs.
