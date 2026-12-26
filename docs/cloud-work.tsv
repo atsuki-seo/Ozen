@@ -1,2 +1,3 @@
 ts	facts	unit	skipped	ci_run	build_id	notify
 2026-12-26T07:20:00Z	main a241df05 VERSION 0.10.0; push 51898827937 success; dispatch 51904180270 success; schedule 50782312320 failure; check-ci-green exit 0; Cloud environments none	define-loop	language refactor ci-lint until Build succeeds	51898827937	-	unset
+2026-12-26T09:02:00Z	Build bld-20261226-146bb0b3-1b40-4099-873c-372fcf372b40 succeeded on 14b3532; install 37 s; lint 57 goals; tools match pins; --push-local skipped on main clone	environment	language refactor; automations stay disabled until preferences	51924250205	bld-20261226-146bb0b3-1b40-4099-873c-372fcf372b40	unset
