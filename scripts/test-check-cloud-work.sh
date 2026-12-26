@@ -41,5 +41,19 @@ expect planted-missing-unit 1 '^cloud-work: 1 rows, [1-9][0-9]* failed$' missing
 
 expect missing-file 1 '^cloud-work: 0 rows, [1-9][0-9]* failed$' no-such.tsv
 
+git init -q "$work/repo"
+git -C "$work/repo" -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m base
+mkdir -p "$work/repo/docs"
+printf '%s\n%s\n' "$header" "$good" > "$work/repo/docs/cloud-work.tsv"
+printf 'https://discord.com/api/webhooks/%s/%s\n' 1 not-a-real-token > "$work/repo/leak.txt"
+git -C "$work/repo" add docs/cloud-work.tsv leak.txt
+cases=$((cases + 1))
+out=$("$checker" --root "$work/repo" docs/cloud-work.tsv 2>&1)
+st=$?
+if [ "$st" -eq 0 ] || ! grep -q 'tracked webhook URL' <<< "$out"; then
+  echo "FAIL planted-webhook: status $st, out '$out'" >&2
+  failed=$((failed + 1))
+fi
+
 echo "test-check-cloud-work: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

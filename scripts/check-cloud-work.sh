@@ -63,5 +63,13 @@ if [ "$rows" -lt 1 ]; then
   fail "no data rows"
 fi
 
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  leaks=$(git grep -nE 'discord(app)?\.com/api/webhooks/[0-9]+/' -- . || true)
+  if [ -n "$leaks" ]; then
+    fail "tracked webhook URL"
+    printf '%s\n' "$leaks" >&2
+  fi
+fi
+
 echo "cloud-work: $rows rows, $failed failed"
 [ "$failed" -eq 0 ] && [ "$rows" -ge 1 ]

@@ -88,7 +88,7 @@ Repair, the daily unit, and pull-request work share one writer. `scripts/cloud-l
 
 ## Heartbeat
 
-A start that never ran, a start that did nothing, a failed start, and a successful start must be distinguishable. Silence is not success. The notify target is deferred. GitHub records and Automation run history are the record until a target is named.
+A start that never ran, a start that did nothing, a failed start, and a successful start must be distinguishable. Silence is not success. `scripts/cloud-notify.sh` posts one line to Discord. The webhook URL is `OZEN_DISCORD_WEBHOOK`, or `~/.config/ozen/discord-webhook` on the owner's machine. The URL is not in this repository.
 
 ## Automations
 
@@ -103,15 +103,16 @@ Enable only when all of these are true:
 - A Cloud Build succeeded.
 - The environment reads this repository's `.cursor/environment.json`.
 - The three prompts do not take each other's unit.
+- A failed run and a run that did nothing both notify Discord.
 - Repair and the daily unit cannot both change code for the same failure.
-- The preferences below are set, except the notify target, which the owner deferred.
+- The preferences below are set.
 
 ## Preferences
 
 Set on 2026-12-26:
 
 - Daily time and time zone: 09:00 Asia/Tokyo.
-- Notify target: deferred. Do not send to a personal email.
+- Notify target: Discord. The webhook URL stays out of this repository. Do not send to a personal email.
 - A later successful dispatch closes a failed weekly schedule.
 - Automations run as Me. This is a personal account.
 
