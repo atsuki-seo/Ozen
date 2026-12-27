@@ -470,6 +470,7 @@
 {"code":"SAF009","name":"dinersUnread"},
 {"code":"TYP045","name":"wholeCount"},
 {"code":"EST016","name":"heatingNotJudged"},
-{"code":"ASM013","name":"callForm"}
+{"code":"ASM013","name":"callForm"},
+{"code":"ASM014","name":"holeUnfilled"}
 ]}}
 exit 1

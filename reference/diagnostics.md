@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 164 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 165 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -1019,6 +1019,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: ASM
 - Severity: info
 - Message: <arg1> is written in call form; write <arg2>
+
+## ASM014 `holeUnfilled`
+
+- Category: ASM
+- Severity: error
+- Message: This hole is not filled; write <arg1> in place of _
 
 ## Retired codes
 

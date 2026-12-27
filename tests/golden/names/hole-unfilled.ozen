@@ -1,0 +1,6 @@
+recipe soup {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> _
+}

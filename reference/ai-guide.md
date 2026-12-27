@@ -90,6 +90,7 @@ recipe salad(servings: 2) {
 
 | Action | Parameters | Required state |
 | --- | --- | --- |
+| `bake` | `x: Food, time: Time in 0 s<.., until: until doneness` | any |
 | `beat` | `x: Food<shell: open>` | x: shell: open |
 | `blend` | `x: Food<shell != intact>` | x: shell != intact |
 | `boil` | `x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness` | water: temp: boiling |
@@ -108,6 +109,7 @@ recipe salad(servings: 2) {
 | `fillet` | `x: Food<RoundFish>` | x: RoundFish |
 | `freeze` | `x: Food, time: Time in 0 s<..` | any |
 | `fry` | `x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning` | x: shell != intact |
+| `grill` | `x: Food, time: Time in 0 s<.., until: until doneness, browning` | any |
 | `layer` | `x: Food<shell != intact>` | x: shell != intact |
 | `loosen` | `x: Food<Noodle, form: clumped>` | x: Noodle, form: clumped |
 | `mix` | `x: Food<shell != intact>` | x: shell != intact |
@@ -118,6 +120,7 @@ recipe salad(servings: 2) {
 | `season` | `x: Food<shell != intact>, with: Food<Seasoning>` | x: shell != intact; with: Seasoning |
 | `simmer` | `x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Lid? = none, until: until doneness` | any |
 | `soak` | `x: Food, time: Time in 0 s<.. = 30 min` | any |
+| `steam` | `x: Food, time: Time in 0 s<.., until: until doneness` | any |
 | `store` | `x: Food` | any |
 | `tear` | `x: Food<LeafyVegetable>` | x: LeafyVegetable |
 | `warm` | `x: Food` | any |
@@ -293,6 +296,7 @@ recipe salad(servings: 2) {
 | TYP045 | `wholeCount` | <arg1> counts things and takes a whole number, not <arg2> |
 | EST016 | `heatingNotJudged` | <arg1> is not checked against the estimates for <arg2> at <arg3>, for which they have no heating data; check that it is cooked through |
 | ASM013 | `callForm` | <arg1> is written in call form; write <arg2> |
+| ASM014 | `holeUnfilled` | This hole is not filled; write <arg1> in place of _ |
 
 ## Work loop
 

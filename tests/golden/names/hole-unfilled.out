@@ -1,0 +1,10 @@
+info SCH009 criticalPath hole-unfilled.ozen:1:8-1:12 args=["0 s"]: The critical path is 0 s
+--> hole-unfilled.ozen:1
+ | recipe soup {
+ |        ^~~~
+error ASM014 holeUnfilled hole-unfilled.ozen:5:25-5:26 args=["wash, soak, peel, crack (Food<shell: intact, doneness: raw>), beat (Food<shell: open>), loosen (Food<Noodle, form: clumped>), drain (Food<surface has wet>), cut (Food<form: whole, skin != intact, shell != intact | form: whole, SkinEdible | form: pieces>), fillet (Food<RoundFish>), tear (Food<LeafyVegetable>), fry, bake, steam, grill, simmer, deepFry"]: This hole is not filled; write wash, soak, peel, crack (Food<shell: intact, doneness: raw>), beat (Food<shell: open>), loosen (Food<Noodle, form: clumped>), drain (Food<surface has wet>), cut (Food<form: whole, skin != intact, shell != intact | form: whole, SkinEdible | form: pieces>), fillet (Food<RoundFish>), tear (Food<LeafyVegetable>), fry, bake, steam, grill, simmer, deepFry in place of _
+--> hole-unfilled.ozen:5
+ |   let peeled = onion |> _
+ |                         ^
+result error errors=1 warnings=0 infos=1
+exit 1

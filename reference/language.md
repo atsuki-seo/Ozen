@@ -3227,7 +3227,7 @@ error TYP038 effectMissing stir.ozen:1:8-1:12 args=["stir"]: stir declares no ef
 --> stir.ozen:1
  | action stir(x: Food<shell != intact>) -> x {
  |        ^~~~
-error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:782:8-782:11: fold declares what mix declares: the same parameters, output, uses, leaves, marks and variants; call mix, or take the time as a parameter
+error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:870:8-870:11: fold declares what mix declares: the same parameters, output, uses, leaves, marks and variants; call mix, or take the time as a parameter
 --> stir.ozen:7
  | action fold(x: Food<shell != intact>) -> x {
  |        ^~~~
@@ -3387,6 +3387,10 @@ error TYP029 declarationKind ladle.ozen:2:15-2:23 args=["SoupBowl", "trait, kind
 --> ladle.ozen:2
  |   uses hands, SoupBowl
  |               ^~~~~~~~
+info NAM006 localOverride ladle.ozen:6:1-9:2 args=["grill", "std.prelude"]: grill overrides the definition from std.prelude
+--> ladle.ozen:6
+ | action grill(x: Food) -> x<doneness: done | doneness: par> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP028 effectForm ladle.ozen:6:27-6:59 args=["grill", "<doneness: done | doneness: par>"]: <doneness: done | doneness: par> cannot be written in grill; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> ladle.ozen:6
  | action grill(x: Food) -> x<doneness: done | doneness: par> {
@@ -3415,7 +3419,7 @@ error TYP028 effectForm ladle.ozen:13:41-13:56 args=["whisk", "<form: blended>"]
 --> ladle.ozen:13
  | action whisk(x: Egg, y: Milk) -> Mixture<form: blended> { uses hands; takes 1 min }
  |                                         ^~~~~~~~~~~~~~~
-result error errors=10 warnings=0 infos=0
+result error errors=10 warnings=0 infos=1
 ```
 
 `SoupBowl` is a vessel, which `uses` does not take ([Definitions](#definitions)).
@@ -3456,6 +3460,10 @@ ir potatoes
   %2 = op wash %1 : Potato<surface has soil> -> Potato<surface has wet> 2 pcs [hands, Washing; 60..180 s]
   %3 = choose steam %2 time=600 s : Potato<surface has wet> -> Potato<doneness: done, surface has wet> 2 pcs { pot [HeatSource<stovetop>, Pot; 600 s] | microwave [HeatSource<microwave>, Container; 300 s; unattended] }
   %4 = op chill %3 time=900 s : Potato<doneness: done, surface has wet> -> Potato<doneness: done, surface has wet, temp: chilled> 2 pcs [Chilling; 900 s; unattended]
+info NAM006 localOverride steam.ozen:1:1-10:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> steam.ozen:1
+ | action steam(x: Food, time: Time in 0 s<..) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged steam.ozen:14:5-14:23 args=["steam", "Potato", "done"]: steam is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> steam.ozen:14
  |     x |> steam(10 min) |> chill(15 min)
@@ -3469,7 +3477,7 @@ info SCH009 criticalPath steam.ozen:18:8-18:16 args=["1380 s"]: The critical pat
  | recipe potatoes(servings: 2) {
  |        ^~~~~~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 ```
 
 The steps of an action are checked once, where they are written, against the types of its

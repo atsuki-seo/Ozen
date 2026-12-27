@@ -2,10 +2,27 @@
 
 # Standard library actions
 
-`std` defines 34 actions. Each entry gives the call, the sentence a recipe text uses,
+`std` defines 37 actions. Each entry gives the call, the sentence a recipe text uses,
 the parameters with their types, the state each input must be in, and the equipment it uses.
 A type such as `Food<skin: removed>` means any ingredient in that state; `|` separates
 alternatives.
+
+## `bake`
+
+```
+bake(x: Food, time: Time in 0 s<.., until: until doneness) -> x<doneness: done, temp: hot>
+```
+
+Recipe text: "Bake <x> for <time>"
+
+Parameters:
+
+- `x`: `Food`
+- `time`: `Time in 0 s<..`
+- `until`: `until doneness`
+
+- Uses `HeatSource<oven>`
+- Takes `time`
 
 ## `beat`
 
@@ -48,7 +65,7 @@ Requires:
 ## `boil`
 
 ```
-boil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness) -> x<doneness: done>
+boil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness) -> x<doneness: done, temp: hot>
 ```
 
 Recipe text: "Boil <x> in <water> for <time>"
@@ -70,7 +87,7 @@ Requires:
 ## `boilFromCold`
 
 ```
-boilFromCold(x: Food, water: Water, time: Time in 0 s<.., until: until doneness) -> x<doneness: done>
+boilFromCold(x: Food, water: Water, time: Time in 0 s<.., until: until doneness) -> x<doneness: done, temp: hot>
 ```
 
 Recipe text: "Put <x> in cold <water>, bring it to a boil and boil for <time>"
@@ -145,7 +162,7 @@ Parameters:
 ## `cookRice`
 
 ```
-cookRice(x: Rice<hydration: soaked>, water: Water, until: until doneness) -> x<doneness: done>
+cookRice(x: Rice<hydration: soaked>, water: Water, until: until doneness) -> x<doneness: done, temp: hot>
 ```
 
 Recipe text: "Cook <x> with <water>"
@@ -213,7 +230,7 @@ Requires:
 ## `deepFry`
 
 ```
-deepFry(x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC, until: until doneness, browning) -> x<doneness: done, browning: golden>
+deepFry(x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC, until: until doneness, browning) -> x<doneness: done, browning: golden, temp: hot>
 ```
 
 Recipe text: "Deep-fry <x> in oil at <temp> for <time>"
@@ -325,7 +342,7 @@ Parameters:
 ## `fry`
 
 ```
-fry(x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning) -> x<doneness: done, browning: light>
+fry(x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning) -> x<doneness: done, browning: light, temp: hot>
 ```
 
 Recipe text: "Fry <x> over <heat> heat for <time>"
@@ -342,6 +359,23 @@ Requires:
 - `x` is `shell != intact`
 
 - Uses `hands`, `HeatSource<stovetop>`, `FryingPan<heated: heat>`
+- Takes `time`
+
+## `grill`
+
+```
+grill(x: Food, time: Time in 0 s<.., until: until doneness, browning) -> x<doneness: done, browning: light, temp: hot>
+```
+
+Recipe text: "Grill <x> for <time>"
+
+Parameters:
+
+- `x`: `Food`
+- `time`: `Time in 0 s<..`
+- `until`: `until doneness, browning`
+
+- Uses `HeatSource<stovetop>`
 - Takes `time`
 
 ## `layer`
@@ -404,7 +438,7 @@ Requires:
 ## `parboil`
 
 ```
-parboil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness) -> x<doneness: par>
+parboil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness) -> x<doneness: par, temp: hot>
 ```
 
 Recipe text: "Parboil <x> in <water> for <time>"
@@ -496,7 +530,7 @@ Requires:
 ## `simmer`
 
 ```
-simmer(x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Lid? = none, until: until doneness) -> x<doneness: done>
+simmer(x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Lid? = none, until: until doneness) -> x<doneness: done, temp: hot>
 ```
 
 Recipe text: "Simmer <x> over <heat> heat for <time>"
@@ -526,6 +560,23 @@ Parameters:
 - `time`: `Time in 0 s<..`, default `30 min`
 
 - Uses `Container`
+- Takes `time`
+
+## `steam`
+
+```
+steam(x: Food, time: Time in 0 s<.., until: until doneness) -> x<doneness: done, temp: hot>
+```
+
+Recipe text: "Steam <x> for <time>"
+
+Parameters:
+
+- `x`: `Food`
+- `time`: `Time in 0 s<..`
+- `until`: `until doneness`
+
+- Uses `HeatSource<stovetop>`, `Pot`
 - Takes `time`
 
 ## `store`
