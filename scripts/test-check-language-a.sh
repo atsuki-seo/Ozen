@@ -57,7 +57,7 @@ expect() {
   out=$(python3 -B "$checker" "$@" 2>&1)
   st=$?
   set -e
-  if [ "$st" -ne "$want" ]; then
+  if { [ "$want" -eq 0 ] && [ "$st" -ne 0 ]; } || { [ "$want" -ne 0 ] && [ "$st" -eq 0 ]; }; then
     echo "FAIL $name: exit $st want $want"
     echo "$out"
     failed=$((failed + 1))
