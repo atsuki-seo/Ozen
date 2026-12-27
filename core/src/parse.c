@@ -123,22 +123,24 @@ static void diag_at(parser *p, ozni_diag_id id, uint32_t start, uint32_t end, co
   }
 }
 
-static void unexpected(parser *p) {
+static void unexpected(parser *p, const char *want) {
   if (p->failed) {
     return;
   }
   const ozni_token *t = cur(p);
-  ozni_str arg;
+  ozni_str args[2];
   if (t->kind == OZNI_T_EOF) {
-    arg = (ozni_str){"end of input", 12};
+    args[0] = (ozni_str){"end of input", 12};
   } else if (t->kind == OZNI_T_SEP && t->text == 0) {
-    arg = (ozni_str){"newline", 7};
+    args[0] = (ozni_str){"newline", 7};
   } else {
     const char *s = p->c->srcs[p->file].text;
-    arg = (ozni_str){s + t->start, t->end - t->start};
+    args[0] = (ozni_str){s + t->start, t->end - t->start};
   }
-  diag_at(p, t->kind == OZNI_T_KEYWORD ? OZNI_D_SYN_reservedWord : OZNI_D_SYN_unexpectedToken, t->start, t->end, &arg,
-          1);
+  const char *need = want != nullptr ? want : "another token";
+  args[1] = (ozni_str){need, (uint32_t)strlen(need)};
+  diag_at(p, t->kind == OZNI_T_KEYWORD ? OZNI_D_SYN_reservedWord : OZNI_D_SYN_unexpectedToken, t->start, t->end, args,
+          2);
   p->failed = true;
 }
 
@@ -147,7 +149,7 @@ static bool expect(parser *p, ozni_tok_kind k) {
     return false;
   }
   if (!at(p, k)) {
-    unexpected(p);
+    unexpected(p, ozni_tok_word(k));
     return false;
   }
   advance(p);
@@ -159,7 +161,7 @@ static ozni_index expect_ident(parser *p) {
     return 0;
   }
   if (!at(p, OZNI_T_IDENT)) {
-    unexpected(p);
+    unexpected(p, "a name");
     return 0;
   }
   ozni_index text = cur(p)->text;
@@ -280,7 +282,7 @@ static bool list_sep(parser *p) {
 static ozni_index qual_name(parser *p) {
   uint32_t start = cur(p)->start;
   if (!at(p, OZNI_T_IDENT)) {
-    unexpected(p);
+    unexpected(p, "a name");
     return 0;
   }
   mark(p, OZNI_R_qual_name);
@@ -487,7 +489,7 @@ static ozni_index record_into(parser *p, ozni_index n) {
   skip_seps(p);
   while (!at(p, OZNI_T_RBRACE) && !p->failed) {
     if (!at(p, OZNI_T_IDENT) && !at(p, OZNI_T_KEYWORD)) {
-      unexpected(p);
+      unexpected(p, "a field name");
       break;
     }
     mark(p, OZNI_R_record_entry);
@@ -635,14 +637,14 @@ static ozni_index primary(parser *p) {
       if (choose) {
         set_text(p, n, name_of(p, n));
         if (!p->failed && !at_word(p, "from")) {
-          unexpected(p);
+          unexpected(p, "from");
         }
         advance(p);
       }
       items_into(p, n, OZNI_T_RBRACE);
       return p->failed ? 0 : finish(p, n);
     }
-    unexpected(p);
+    unexpected(p, "an expression");
     return 0;
   case OZNI_T_EOF:
   case OZNI_T_SEP:
@@ -674,7 +676,7 @@ static ozni_index primary(parser *p) {
   case OZNI_T_PIPE_GT:
     break;
   }
-  unexpected(p);
+  unexpected(p, "an expression");
   return 0;
 }
 
@@ -1021,7 +1023,7 @@ static ozni_index type_args(parser *p, ozni_index parent) {
     for (;;) {
       mark(p, OZNI_R_type_arg);
       if (!at(p, OZNI_T_IDENT)) {
-        unexpected(p);
+        unexpected(p, "a name");
         break;
       }
       if (text_is(p, cur(p), "contains") && kind_at(p, 1) == OZNI_T_IDENT && !text_is(p, tok_at(p, 1), "has") &&
@@ -1248,7 +1250,7 @@ static ozni_index type_field(parser *p) {
   mark(p, OZNI_R_type_field);
   mark(p, OZNI_R_word);
   if (!at(p, OZNI_T_IDENT) && !at(p, OZNI_T_KEYWORD)) {
-    unexpected(p);
+    unexpected(p, "a field name");
     return 0;
   }
   ozni_index n = node_here(p, OZNI_N_TypeField);
@@ -1301,7 +1303,7 @@ static void params(parser *p, ozni_index parent) {
 static void paren_params(parser *p, ozni_index parent, bool required) {
   if (!at(p, OZNI_T_LPAREN)) {
     if (required) {
-      unexpected(p);
+      unexpected(p, "(");
     }
     return;
   }
@@ -1324,7 +1326,7 @@ static bool block_end(parser *p) {
   if (at(p, OZNI_T_RBRACE)) {
     return true;
   }
-  unexpected(p);
+  unexpected(p, "newline or }");
   return false;
 }
 
@@ -1347,7 +1349,7 @@ static ozni_index let_stmt(parser *p) {
       add(p, n, finish(p, b));
       if (!at(p, OZNI_T_COMMA)) {
         if (k == 0) {
-          unexpected(p);
+          unexpected(p, ",");
         }
         break;
       }
@@ -1653,7 +1655,7 @@ static ozni_index member(parser *p, body_kind kind) {
     set_text(p, n, cur(p)->text);
     advance(p);
   } else {
-    unexpected(p);
+    unexpected(p, "a name");
     return 0;
   }
   if (p->failed) {
@@ -1998,7 +2000,7 @@ static ozni_index decl(parser *p) {
         }
         advance(p);
       } else if (!axis) {
-        unexpected(p);
+        unexpected(p, "ordered");
       }
     }
     value_set(p, n);
@@ -2023,7 +2025,7 @@ static ozni_index decl(parser *p) {
       set_text(p, n, name_of(p, n));
     }
     if (!at_word(p, "after")) {
-      unexpected(p);
+      unexpected(p, "after");
       return 0;
     }
     advance(p);
@@ -2082,7 +2084,7 @@ static ozni_index decl(parser *p) {
     advance(p);
     bool ingredient = at_word(p, "ingredient");
     if (!ingredient && !at_word(p, "action")) {
-      unexpected(p);
+      unexpected(p, "ingredient or action");
       return 0;
     }
     if (ingredient && n != 0) {
@@ -2133,7 +2135,7 @@ static ozni_index decl(parser *p) {
   if (text_is(p, t, "dish")) {
     return dish_decl(p);
   }
-  unexpected(p);
+  unexpected(p, "a declaration");
   return 0;
 }
 
@@ -2187,7 +2189,7 @@ static bool item(parser *p, ozni_index parent) {
     if (is_decl_word(p)) {
       n = decl(p);
     } else {
-      unexpected(p);
+      unexpected(p, "a declaration");
     }
     n = p->failed ? 0 : n;
     if (n != 0) {
@@ -2202,7 +2204,7 @@ static bool item(parser *p, ozni_index parent) {
     uint32_t start = cur(p)->start;
     const char *s = p->c->srcs[p->file].text;
     if (!at(p, OZNI_T_IDENT)) {
-      unexpected(p);
+      unexpected(p, "a name");
     } else {
       mark(p, OZNI_R_qual_name);
       advance(p);
@@ -2250,7 +2252,7 @@ static bool item(parser *p, ozni_index parent) {
       skip_seps(p);
       while (!at(p, OZNI_T_RBRACE) && !at(p, OZNI_T_EOF) && !p->oom && !p->c->limit_hit) {
         if (item(p, n) && !at(p, OZNI_T_SEP) && !at(p, OZNI_T_RBRACE)) {
-          unexpected(p);
+          unexpected(p, "newline or }");
         }
         if (p->failed) {
           sync(p);
@@ -2277,7 +2279,7 @@ static bool item(parser *p, ozni_index parent) {
     if (!p->failed && (at(p, OZNI_T_STRING) || at(p, OZNI_T_MLSTRING))) {
       add(p, n, string_node(p));
     } else {
-      unexpected(p);
+      unexpected(p, "a string");
     }
     n = p->failed ? 0 : finish(p, n);
   } else if (at_word(p, "bundle") && kind_at(p, 1) == OZNI_T_LBRACE) {
@@ -2301,7 +2303,7 @@ static bool item(parser *p, ozni_index parent) {
             }
             advance(p);
           } else {
-            unexpected(p);
+            unexpected(p, "a string");
           }
           add(p, n, finish(p, f));
         } else {
@@ -2317,7 +2319,7 @@ static bool item(parser *p, ozni_index parent) {
     }
     n = p->failed ? 0 : finish(p, n);
   } else {
-    unexpected(p);
+    unexpected(p, "a statement");
     return false;
   }
   add(p, parent, n);
@@ -2350,7 +2352,7 @@ bool ozni_parse(ozni_ctx *c, ozni_index file, ozni_ast *ast) {
   skip_seps(&p);
   while (!at(&p, OZNI_T_EOF) && !p.oom && !c->limit_hit) {
     if (item(&p, ast->root) && !at(&p, OZNI_T_SEP) && !at(&p, OZNI_T_EOF)) {
-      unexpected(&p);
+      unexpected(&p, "newline");
     }
     if (p.failed) {
       sync(&p);

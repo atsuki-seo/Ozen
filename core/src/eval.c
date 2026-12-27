@@ -5,6 +5,22 @@
 static value eval_split(sema *s, const ozni_node *call, ozni_index fnode, value fv, value qv);
 static void use_within(sema *s, ozni_index holder, ozni_index name, const value *v);
 
+static void note_value(sema *s, ozni_index name, const food *f) {
+  ozni_buf *b = s->c->values_json;
+  if (b == nullptr || f == nullptr) {
+    return;
+  }
+  ozni_str nm = S(s, name);
+  ozni_buf_puts(b, b->len > 0 ? ",{\"name\":" : "{\"name\":");
+  ozni_buf_json(b, nm.p, nm.len);
+  ozni_buf_puts(b, ",\"type\":");
+  ozni_buf tmp = {.a = s->c->allocator};
+  ozni_sema_put_food_line(s, &tmp, f);
+  ozni_buf_json(b, tmp.p != nullptr ? tmp.p : "", tmp.len);
+  ozni_buf_discard(&tmp);
+  ozni_buf_puts(b, "}");
+}
+
 static value compare(sema *s, const ozni_node *n, ozni_str op, value l, value r) {
   if (!dims_equal(l.q.d, r.q.d)) {
     ozni_str args[2] = {S(s, ozni_sema_dim_name_text(s, l.q.d)), S(s, ozni_sema_dim_name_text(s, r.q.d))};
@@ -976,6 +992,7 @@ static void eval_ingredients(sema *s, const ozni_node *n, vessel_hint *vh, need_
     if (s->irb.decl_ings != nullptr && !ozni_table_push(s->irb.decl_ings, &di, nullptr)) {
       s->c->oom = true;
     }
+    note_value(s, item->text, f);
     if (ozni_sema_narrating(s)) {
       ozni_buf_puts(&s->narration, "  ");
       ozni_str nm = S(s, item->text);
@@ -1355,6 +1372,7 @@ void ozni_sema_eval_nested(sema *s, ozni_index block, vessel_hint *vh, need_note
       s->eval.broken = s->eval.broken || ozni_sema_failed(s, &v);
       if (v.kind == V_FOOD) {
         ozni_sema_label(v.f, n->text, (ozni_span){s->eval.file, n->name_start, n->name_end});
+        note_value(s, n->text, v.f);
         s->eval.last = v;
         s->eval.last_node = n->first;
       } else if ((v.kind == V_LIST || v.kind == V_TUPLE) && v.items != nullptr && ozni_table_count(v.items) > 0) {

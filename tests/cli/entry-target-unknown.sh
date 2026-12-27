@@ -8,7 +8,7 @@ cd project || exit 1
 package
 recipe soup.ozen soup
 recipe rice.ozen rice
-line='error NAM010 noEntry package.ozen:1:1-1:1 args=["nosuch"]: no entry'
+line='error NAM010 noEntry package.ozen:1:1-1:1 args=["nosuch"]: There is no menu or recipe to use as the entry'
 for cmd in check build bundle "debug entry" "debug ir" "debug schedule" "debug steps" "debug requires" "debug record" \
   "debug definitions"; do
   read -ra words <<< "$cmd"

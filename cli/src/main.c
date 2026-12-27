@@ -13,6 +13,8 @@
 #include "../../core/include/ozen.h"
 #include "ozni.h"
 #include "agents_template.h"
+#include "diagtext.h"
+#include "lookup.h"
 #include "sarif.h"
 
 #ifndef OZEN_VERSION
@@ -311,6 +313,8 @@ static void put_usage(FILE *f) {
         "       ozen bundle [ENTRY|DIR] [-o FILE]\n"
         "       ozen unbundle FILE [-o DIR]\n"
         "       ozen fix [FILE]\n"
+        "       ozen explain CODE|NAME\n"
+        "       ozen doc [NAME]\n"
         "       ozen debug ast [--no-spans] [--rules] FILE\n"
         "       ozen debug modules\n"
         "       ozen debug definitions [FILE]\n"
@@ -979,7 +983,13 @@ static int emit_text(const ozni_allocator *a, char *text, int has_errors) {
     fputs("ozen: out of memory\n", stderr);
     return 2;
   }
-  fputs(text, stdout);
+  const char *lang = opt.lang != nullptr ? opt.lang : "en";
+  char *rewritten = nullptr;
+  if (strcmp(lang, "ja") == 0 || strcmp(lang, "en") == 0) {
+    rewritten = ozen_rewrite_check_text(text, lang, nullptr);
+  }
+  fputs(rewritten != nullptr ? rewritten : text, stdout);
+  free(rewritten);
   ozni_free_text(a, text);
   return has_errors ? 1 : 0;
 }
@@ -1845,6 +1855,12 @@ static int check(const ozni_allocator *a, int nargs, char **args, ozni_mode mode
   int errors = 0;
   rc = text_run(a, &p, mode, opt.entry, core_target(target), &text, &errors);
   if (rc == -1) {
+    if (opt.lang != nullptr && strcmp(opt.lang, "ja") != 0 && strcmp(opt.lang, "en") != 0) {
+      fprintf(stderr, "cli: --lang takes ja or en\n");
+      ozni_free_text(a, text);
+      free_project(&p);
+      return 2;
+    }
     rc = emit_text(a, text, errors);
   }
   free_project(&p);
@@ -2033,6 +2049,10 @@ int main(int argc, char **argv) {
     return unbundle(&a, nargs, args);
   case CMD_FIX:
     return fix_cmd(&a, nargs, args);
+  case CMD_EXPLAIN:
+    return nargs == 1 ? ozen_explain(&a, args[0], opt.lang) : usage();
+  case CMD_DOC:
+    return ozen_doc(&a, nargs, args, opt.format);
   case CMD_VERSION:
     puts("ozen " OZEN_VERSION);
     return 0;

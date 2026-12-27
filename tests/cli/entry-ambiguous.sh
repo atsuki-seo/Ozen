@@ -16,7 +16,7 @@ recipe brunch {
   let washed = wash(rice)
 }
 OZEN
-line='error NAM009 ambiguousEntry menus/meals.ozen:1:1-1:1 args=["menus.meals.brunch", "menus.meals.lunch"]: ambiguous entry'
+line='error NAM009 ambiguousEntry menus/meals.ozen:1:1-1:1 args=["menus.meals.brunch", "menus.meals.lunch"]: There are several entries (menus.meals.brunch, menus.meals.lunch); choose one with --entry'
 for cmd in build check bundle "debug entry"; do
   read -ra words <<< "$cmd"
   msg=$("$ozen" "${words[@]}" menus.meals 2>&1)

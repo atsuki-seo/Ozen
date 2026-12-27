@@ -52,5 +52,6 @@ typedef struct ozni_token {
 } ozni_token;
 
 [[nodiscard]] bool ozni_lex(ozni_ctx *c, ozni_index file, ozni_table *tokens);
+const char *ozni_tok_word(ozni_tok_kind k);
 
 #endif

@@ -11,6 +11,8 @@ cases=0
 failed=0
 
 fake="$work/ozen"
+ja_undef=$(sed -n 's/^diag-undefined = //p' "$here/../phrases/ja.ftl" | head -n 1)
+ja_undef=${ja_undef//\{ \$arg1 \}/simer}
 cat > "$fake" << 'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -18,12 +20,16 @@ args=("$@")
 fmt=text
 file=""
 deny=""
+lang=en
+emit=""
 for ((i = 0; i < ${#args[@]}; i++)); do
   case "${args[$i]}" in
     --format) fmt=${args[$((i + 1))]}; i=$((i + 1)) ;;
     --fixes) ;;
     --deny) deny=${args[$((i + 1))]}; i=$((i + 1)) ;;
-    check|debug|definitions) ;;
+    --lang) lang=${args[$((i + 1))]}; i=$((i + 1)) ;;
+    --emit) emit=${args[$((i + 1))]}; i=$((i + 1)) ;;
+    check|debug|definitions|explain|doc) ;;
     *) file=${args[$i]} ;;
   esac
 done
@@ -31,9 +37,27 @@ if [ "${args[0]}" = debug ]; then
   printf '%s\n' '{"definitions":[{"name":"HomeOptions","members":[{"field":"heat"},{"field":"check"}]}]}'
   exit 0
 fi
+if [ "${args[0]}" = explain ]; then
+  printf '%s\n' 'NAM001 undefined'
+  printf '%s\n' 'bad example: tests/golden/names/undefined.ozen'
+  exit 0
+fi
+if [ "${args[0]}" = doc ]; then
+  if [ "$fmt" = json ]; then
+    printf '%s\n' '{"name":"Onion"}'
+  else
+    printf '%s\n' 'action cut'
+  fi
+  exit 0
+fi
 if [ "$fmt" = json ]; then
   if [ "$file" = double.ozen ]; then
     printf '%s\n' '{"diagnostics":[{"code":"LIN001","related":[{"kind":"firstUse"}]}]}'
+  elif [ "$file" = syn.ozen ]; then
+    printf '%s\n' '{"diagnostics":[{"code":"SYN003","args":["3",")"]}]}'
+  elif [ "${emit:-}" = types ]; then
+    printf '%s\n' '{"values":[{"name":"water","type":"Water 400 ml"}]}'
+    exit 0
   else
     printf '%s\n' '{"diagnostics":[{"code":"NAM001","args":["simer","simmer"]},{"code":"TYP006","fixes":[{"replacement":"onion |> peel","span":{"file":0}}]}]}'
   fi
@@ -44,13 +68,18 @@ if [ -n "$deny" ]; then
   exit 1
 fi
 if [ "$file" = a.ozen ]; then
-  printf '%s\n' 'error NAM001 undefined a.ozen:7:14-7:19 args=["simer", "simmer"] fixes=["simmer"]: undefined'
+  if [ "${lang:-en}" = ja ]; then
+    printf '%s\n' 'error NAM001 undefined a.ozen:7:14-7:19 args=["simer", "simmer"]: JA_UNDEF_MARK'
+  else
+    printf '%s\n' 'error NAM001 undefined a.ozen:7:14-7:19 args=["simer", "simmer"] fixes=["onion |> peel"]: simer is not defined'
+  fi
   printf '%s\n' ' |        ^~~~~'
   printf '%s\n' 'error TYP006 stateRequired a.ozen:6:18-6:23 args=["cut", "x", "onion"] fixes=["onion |> peel"]: state required'
   exit 1
 fi
 exit 2
 EOF
+sed -i "s/JA_UNDEF_MARK/${ja_undef}/" "$fake"
 chmod +x "$fake"
 
 expect() {

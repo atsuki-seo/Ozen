@@ -34,6 +34,7 @@ export function expectedKeys(defs, types = null) {
     if (d.kind === 'axis') for (const v of d.values || []) keys.set(`value-${kebab(v)}`, ['x']);
     if (d.kind === 'action') keys.set(`action-${kebab(d.name)}`, d.params.flatMap((p) => [p.name, `${p.name}-kind`]));
     if (d.kind === 'ingredient') keys.set(`ingredient-${kebab(d.name)}`, NAME_VARS);
+    if (d.kind === 'trait') keys.set(`trait-${kebab(d.name)}`, NAME_VARS);
     if (d.kind === 'ingredient' || d.kind === 'trait') {
       for (const m of d.members || []) if (m.section === 'parts') partNames(m.members, parts);
     }

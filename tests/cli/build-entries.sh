@@ -26,7 +26,7 @@ grep -q '"entry":"indented"' out/index.json && fail "build --entry soup built an
 before=$(cat out/index.json)
 out=$("$ozen" build nosuch --format sarif 2>&1)
 want "$?" 1 "build nosuch status"
-want "$(head -n 1 <<< "$out")" 'error NAM010 noEntry odd.ozen:1:1-1:1 args=["nosuch"]: no entry' "build nosuch"
+want "$(head -n 1 <<< "$out")" 'error NAM010 noEntry odd.ozen:1:1-1:1 args=["nosuch"]: There is no menu or recipe to use as the entry' "build nosuch"
 want "$(cat out/index.json)" "$before" "build nosuch keeps out/"
 out=$("$ozen" build --entry nosuch 2>&1)
 want "$?" 1 "build --entry nosuch status"

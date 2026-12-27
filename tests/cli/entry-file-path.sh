@@ -30,7 +30,7 @@ for form in "$work/pkg/soup.ozen" ../pkg/soup.ozen side/../soup.ozen; do
 done
 want "$(run debug entry "$work/pkg/side/lunch.ozen")" "entry recipe lunch
 exit 0" "ozen debug entry of side/lunch.ozen by its absolute path"
-want "$(run debug entry ../outside/solo.ozen)" 'error NAM010 noEntry package.ozen:1:1-1:1 args=["../outside/solo.ozen"]: no entry
+want "$(run debug entry ../outside/solo.ozen)" 'error NAM010 noEntry package.ozen:1:1-1:1 args=["../outside/solo.ozen"]: There is no menu or recipe to use as the entry
 --> package.ozen:1
  | package demo {
  | ^

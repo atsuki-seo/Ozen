@@ -146,10 +146,11 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   c.set.json = true;
   c.set.api = true;
   ozni_project pr;
-  ozni_buf sched = {.a = a}, ir = {.a = a}, steps = {.a = a}, record = {.a = a};
+  ozni_buf sched = {.a = a}, ir = {.a = a}, steps = {.a = a}, record = {.a = a}, values = {.a = a};
   c.ir_json = (emit & OZNI_EMIT_ir) != 0 ? &ir : nullptr;
   c.steps_json = (emit & OZNI_EMIT_steps) != 0 ? &steps : nullptr;
   c.record_json = (emit & OZNI_EMIT_record) != 0 ? &record : nullptr;
+  c.values_json = (emit & OZNI_EMIT_types) != 0 ? &values : nullptr;
   bool loaded = ozni_project_load(&c, srcs, n, &pr);
   if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && ozni_project_entry(&pr, c.set.pick)) {
     loaded = ozni_sema_run(&pr, (emit & (OZNI_EMIT_schedule | OZNI_EMIT_steps)) != 0 ? OZNI_OUT_SCHEDULE : OZNI_OUT_NONE, &sched, nullptr);
@@ -191,6 +192,12 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
         !ozni_render_public(&pr, &b, emit)) {
       b.failed = true;
     }
+    if ((emit & OZNI_EMIT_types) != 0) {
+      ozni_buf_puts(&b, ",\"values\":[");
+      bool ok = !c.oom && !values.failed && values.p != nullptr;
+      ozni_buf_put(&b, ok ? values.p : "", ok ? values.len : 0);
+      ozni_buf_puts(&b, "]");
+    }
     ozni_buf_puts(&b, "}\n");
     out = ozni_buf_finish(&b);
   } else {
@@ -200,6 +207,7 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   ozni_buf_discard(&ir);
   ozni_buf_discard(&steps);
   ozni_buf_discard(&record);
+  ozni_buf_discard(&values);
   *has_errors = errors;
   ozni_ctx_free(&c);
   return out;

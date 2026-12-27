@@ -76,7 +76,7 @@ compile() {
     2>>"$dir/build.log"
 }
 pids=()
-for src in core:core/src/*.c core:gen/std_embedded.c core:gen/estimates_embedded.c cli:cli/src/main.c cli:cli/src/sarif.c; do
+for src in core:core/src/*.c core:gen/std_embedded.c core:gen/estimates_embedded.c cli:cli/src/main.c cli:cli/src/sarif.c cli:cli/src/diagtext.c cli:cli/src/lookup.c; do
   part=${src%%:*}
   for f in ${src#*:}; do
     compile "$part" "$f" &

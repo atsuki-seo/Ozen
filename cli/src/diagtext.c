@@ -1,0 +1,425 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+#define _XOPEN_SOURCE 700
+#include "diagtext.h"
+
+#include <ctype.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+typedef struct phrase {
+  char *key;
+  char *body;
+} phrase;
+
+typedef struct phrases {
+  phrase *items;
+  size_t n;
+} phrases;
+
+static char *read_file(const char *path) {
+  FILE *f = fopen(path, "rb");
+  if (f == nullptr) {
+    return nullptr;
+  }
+  size_t cap = 4096, n = 0;
+  char *buf = malloc(cap + 1);
+  while (buf != nullptr) {
+    size_t got = fread(buf + n, 1, cap - n, f);
+    n += got;
+    if (got == 0) {
+      break;
+    }
+    if (n == cap) {
+      char *bigger = realloc(buf, cap * 2 + 1);
+      if (bigger == nullptr) {
+        free(buf);
+        buf = nullptr;
+        break;
+      }
+      buf = bigger;
+      cap *= 2;
+    }
+  }
+  fclose(f);
+  if (buf != nullptr) {
+    buf[n] = '\0';
+  }
+  return buf;
+}
+
+static char *copy_n(const char *s, size_t n) {
+  char *out = malloc(n + 1);
+  if (out != nullptr) {
+    memcpy(out, s, n);
+    out[n] = '\0';
+  }
+  return out;
+}
+
+static void kebab(const char *name, char *out, size_t cap) {
+  size_t n = 0;
+  for (size_t i = 0; name[i] != '\0' && n + 2 < cap; i++) {
+    unsigned char ch = (unsigned char)name[i];
+    if (isupper(ch) && i > 0 && (islower((unsigned char)name[i - 1]) || isdigit((unsigned char)name[i - 1]) ||
+                                (name[i + 1] != '\0' && islower((unsigned char)name[i + 1])))) {
+      out[n++] = '-';
+    }
+    out[n++] = (char)tolower(ch);
+  }
+  out[n] = '\0';
+}
+
+static bool load_ftl(phrases *ph, const char *path) {
+  char *text = read_file(path);
+  if (text == nullptr) {
+    return false;
+  }
+  char *line = text;
+  phrase *cur = nullptr;
+  while (*line != '\0') {
+    char *nl = strchr(line, '\n');
+    if (nl != nullptr) {
+      *nl = '\0';
+    }
+    if (line[0] != '\0' && line[0] != '#' && line[0] != ' ' && line[0] != '\t' && strchr(line, '=') != nullptr) {
+      char *eq = strchr(line, '=');
+      *eq = '\0';
+      char *key = line;
+      while (*key != '\0' && isspace((unsigned char)key[strlen(key) - 1])) {
+        key[strlen(key) - 1] = '\0';
+      }
+      char *body = eq + 1;
+      while (*body == ' ') {
+        body++;
+      }
+      phrase *bigger = realloc(ph->items, (ph->n + 1) * sizeof *ph->items);
+      if (bigger == nullptr) {
+        free(text);
+        return false;
+      }
+      ph->items = bigger;
+      ph->items[ph->n++] = (phrase){copy_n(key, strlen(key)), copy_n(body, strlen(body))};
+      cur = &ph->items[ph->n - 1];
+    } else if (cur != nullptr && (line[0] == ' ' || line[0] == '\t')) {
+      size_t old = strlen(cur->body), add = strlen(line);
+      char *bigger = realloc(cur->body, old + add + 2);
+      if (bigger != nullptr) {
+        bigger[old] = '\n';
+        memcpy(bigger + old + 1, line, add + 1);
+        cur->body = bigger;
+      }
+    } else {
+      cur = nullptr;
+    }
+    if (nl == nullptr) {
+      break;
+    }
+    line = nl + 1;
+  }
+  free(text);
+  return ph->n > 0;
+}
+
+static const char *find_phrase(const phrases *ph, const char *key) {
+  for (size_t i = 0; i < ph->n; i++) {
+    if (strcmp(ph->items[i].key, key) == 0) {
+      return ph->items[i].body;
+    }
+  }
+  return nullptr;
+}
+
+static void free_phrases(phrases *ph) {
+  for (size_t i = 0; i < ph->n; i++) {
+    free(ph->items[i].key);
+    free(ph->items[i].body);
+  }
+  free(ph->items);
+}
+
+static char *sibling_phrases(const char *argv0, const char *lang) {
+  const char *env = getenv("OZEN_PHRASES");
+  char path[4096];
+  if (env != nullptr) {
+    snprintf(path, sizeof path, "%s/%s.ftl", env, lang);
+    if (access(path, R_OK) == 0) {
+      return copy_n(path, strlen(path));
+    }
+  }
+  char exe[4096];
+  ssize_t n = readlink("/proc/self/exe", exe, sizeof exe - 1);
+  if (n > 0) {
+    exe[n] = '\0';
+    const char *slash = strrchr(exe, '/');
+    if (slash != nullptr) {
+      snprintf(path, sizeof path, "%.*s/../../phrases/%s.ftl", (int)(slash - exe), exe, lang);
+      if (access(path, R_OK) == 0) {
+        return copy_n(path, strlen(path));
+      }
+    }
+  }
+  if (argv0 != nullptr) {
+    const char *slash = strrchr(argv0, '/');
+    if (slash != nullptr) {
+      snprintf(path, sizeof path, "%.*s/../../phrases/%s.ftl", (int)(slash - argv0), argv0, lang);
+      if (access(path, R_OK) == 0) {
+        return copy_n(path, strlen(path));
+      }
+    }
+  }
+  snprintf(path, sizeof path, "phrases/%s.ftl", lang);
+  if (access(path, R_OK) == 0) {
+    return copy_n(path, strlen(path));
+  }
+  return nullptr;
+}
+
+static void append(char **out, size_t *len, size_t *cap, const char *s, size_t n) {
+  if (*len + n + 1 > *cap) {
+    size_t next = (*cap == 0 ? 256 : *cap);
+    while (next < *len + n + 1) {
+      next *= 2;
+    }
+    char *bigger = realloc(*out, next);
+    if (bigger == nullptr) {
+      return;
+    }
+    *out = bigger;
+    *cap = next;
+  }
+  memcpy(*out + *len, s, n);
+  *len += n;
+  (*out)[*len] = '\0';
+}
+
+static char *interpolate(const char *body, char **args, size_t nargs) {
+  char *out = nullptr;
+  size_t len = 0, cap = 0;
+  for (size_t i = 0; body[i] != '\0';) {
+    if (body[i] == '{' && body[i + 1] == ' ' && body[i + 2] == '$' && strncmp(body + i + 3, "arg", 3) == 0) {
+      size_t k = i + 6;
+      unsigned idx = 0;
+      while (isdigit((unsigned char)body[k])) {
+        idx = idx * 10 + (unsigned)(body[k] - '0');
+        k++;
+      }
+      if (body[k] == ' ' && body[k + 1] == '}' && idx >= 1 && idx <= nargs) {
+        append(&out, &len, &cap, args[idx - 1], strlen(args[idx - 1]));
+        i = k + 2;
+        continue;
+      }
+    }
+    append(&out, &len, &cap, body + i, 1);
+    i++;
+  }
+  return out;
+}
+
+static const char *skip_space(const char *s) {
+  while (*s == ' ' || *s == '\t' || *s == '\n') {
+    s++;
+  }
+  return s;
+}
+
+static char *format_phrase(const char *body, char **args, size_t nargs) {
+  const char *sel = strstr(body, " ->");
+  if (sel == nullptr || body[0] != '{' || strstr(body, "$arg") == nullptr) {
+    return interpolate(body, args, nargs);
+  }
+  const char *p = body + 1;
+  p = skip_space(p);
+  unsigned idx = 0;
+  if (p[0] == '$' && strncmp(p + 1, "arg", 3) == 0) {
+    p += 4;
+    while (isdigit((unsigned char)*p)) {
+      idx = idx * 10 + (unsigned)(*p - '0');
+      p++;
+    }
+  }
+  const char *want = (idx >= 1 && idx <= nargs) ? args[idx - 1] : "";
+  const char *chosen = nullptr;
+  const char *fallback = nullptr;
+  p = strstr(body, "->");
+  if (p == nullptr) {
+    return interpolate(body, args, nargs);
+  }
+  p += 2;
+  while (*p != '\0') {
+    p = skip_space(p);
+    bool star = false;
+    if (*p == '*') {
+      star = true;
+      p++;
+    }
+    if (*p != '[') {
+      break;
+    }
+    p++;
+    const char *key = p;
+    while (*p != '\0' && *p != ']') {
+      p++;
+    }
+    size_t kn = (size_t)(p - key);
+    if (*p == ']') {
+      p++;
+    }
+    p = skip_space(p);
+    const char *text = p;
+    while (*p != '\0' && *p != '[' && !(*p == '*' && p[1] == '[') && *p != '}') {
+      p++;
+    }
+    const char *end = p;
+    while (end > text && (end[-1] == ' ' || end[-1] == '\n' || end[-1] == '\t')) {
+      end--;
+    }
+    if (star) {
+      fallback = text;
+    }
+    if (strlen(want) == kn && memcmp(want, key, kn) == 0) {
+      chosen = text;
+      break;
+    }
+    if (star) {
+      chosen = text;
+    }
+  }
+  const char *use = chosen != nullptr ? chosen : fallback;
+  if (use == nullptr) {
+    return interpolate(body, args, nargs);
+  }
+  char *piece = copy_n(use, strlen(use));
+  if (piece == nullptr) {
+    return nullptr;
+  }
+  char *cut = strchr(piece, '}');
+  if (cut != nullptr) {
+    *cut = '\0';
+  }
+  char *out = interpolate(piece, args, nargs);
+  free(piece);
+  return out;
+}
+
+static size_t parse_args(const char *line, char **args, size_t cap) {
+  const char *p = strstr(line, " args=[");
+  if (p == nullptr) {
+    return 0;
+  }
+  p += 7;
+  size_t n = 0;
+  while (*p != '\0' && *p != ']' && n < cap) {
+    if (*p == '"') {
+      p++;
+      const char *start = p;
+      while (*p != '\0' && *p != '"') {
+        if (*p == '\\' && p[1] != '\0') {
+          p += 2;
+        } else {
+          p++;
+        }
+      }
+      args[n++] = copy_n(start, (size_t)(p - start));
+      if (*p == '"') {
+        p++;
+      }
+    } else {
+      p++;
+    }
+  }
+  return n;
+}
+
+char *ozen_rewrite_check_text(const char *text, const char *lang, const char *argv0) {
+  const char *use = lang != nullptr ? lang : "en";
+  char *path = sibling_phrases(argv0, use);
+  phrases ph = {0};
+  if (path == nullptr || !load_ftl(&ph, path)) {
+    free(path);
+    return nullptr;
+  }
+  free(path);
+  char *out = nullptr;
+  size_t len = 0, cap = 0;
+  const char *line = text;
+  while (*line != '\0') {
+    const char *nl = strchr(line, '\n');
+    size_t n = nl != nullptr ? (size_t)(nl - line) : strlen(line);
+    bool diag = (n > 6 && (strncmp(line, "error ", 6) == 0 || strncmp(line, "info ", 5) == 0)) ||
+                (n > 8 && strncmp(line, "warning ", 8) == 0);
+    const char *msg = nullptr;
+    if (diag) {
+      for (size_t i = 0; i + 1 < n; i++) {
+        if (line[i] == ':' && line[i + 1] == ' ') {
+          msg = line + i + 2;
+        }
+      }
+    }
+    if (msg != nullptr) {
+      const char *name = line;
+      while (*name != '\0' && *name != ' ') {
+        name++;
+      }
+      if (*name == ' ') {
+        name++;
+      }
+      while (*name != '\0' && *name != ' ') {
+        name++;
+      }
+      if (*name == ' ') {
+        name++;
+      }
+      const char *name_end = name;
+      while (*name_end != '\0' && *name_end != ' ') {
+        name_end++;
+      }
+      char dname[64], key[80];
+      size_t dn = (size_t)(name_end - name);
+      if (dn >= sizeof dname) {
+        dn = sizeof dname - 1;
+      }
+      memcpy(dname, name, dn);
+      dname[dn] = '\0';
+      kebab(dname, key + 5, sizeof key - 5);
+      memcpy(key, "diag-", 5);
+      const char *body = find_phrase(&ph, key);
+      if (body != nullptr) {
+        char *args[9] = {0};
+        size_t nargs = parse_args(line, args, 9);
+        char *formatted = format_phrase(body, args, nargs);
+        append(&out, &len, &cap, line, (size_t)(msg - line));
+        if (formatted != nullptr) {
+          append(&out, &len, &cap, formatted, strlen(formatted));
+          free(formatted);
+        }
+        if (nargs >= 2 && strcmp(dname, "undefined") == 0) {
+          const char *hint = find_phrase(&ph, "diag-close-name");
+          char *one[1] = {args[1]};
+          char *extra = hint != nullptr ? format_phrase(hint, one, 1) : nullptr;
+          if (extra != nullptr) {
+            append(&out, &len, &cap, extra, strlen(extra));
+            free(extra);
+          }
+        }
+        for (size_t i = 0; i < nargs; i++) {
+          free(args[i]);
+        }
+      } else {
+        append(&out, &len, &cap, line, n);
+      }
+    } else {
+      append(&out, &len, &cap, line, n);
+    }
+    if (nl != nullptr) {
+      append(&out, &len, &cap, "\n", 1);
+      line = nl + 1;
+    } else {
+      break;
+    }
+  }
+  free_phrases(&ph);
+  return out;
+}

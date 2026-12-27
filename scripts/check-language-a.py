@@ -110,6 +110,51 @@ def main():
         members = home[0].get("members") if home else []
         want("type members", any(m.get("field") == "heat" for m in members) and any(m.get("field") == "check" for m in members), str(members))
 
+        code, out, err = run(ozen, ["check", "a.ozen"], work)
+        want("check english phrase", "simer is not defined" in out, out)
+        code, out, err = run(ozen, ["check", "--lang", "ja", "a.ozen"], work)
+        ja_path = next((p for p in (
+            os.path.join(os.getcwd(), "phrases", "ja.ftl"),
+            os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(ozen))), "phrases", "ja.ftl"),
+        ) if os.path.isfile(p)), None)
+        ja = open(ja_path, encoding="utf-8").read() if ja_path else ""
+        mark = next((ln.split("=", 1)[1].strip() for ln in ja.splitlines() if ln.startswith("diag-undefined =")), "")
+        want("check japanese phrase", mark != "" and mark.replace("{ $arg1 }", "simer") in out, out)
+
+        open(os.path.join(work, "syn.ozen"), "w", encoding="utf-8").write(
+            "recipe soup {\n  ingredients { water: 400 ml }\n  let soup = boil(water 3 min)\n}\n"
+        )
+        code, out, err = run(ozen, ["check", "--format", "json", "syn.ozen"], work)
+        try:
+            data = json.loads(out)
+        except json.JSONDecodeError:
+            data = {}
+        syn = [d for d in data.get("diagnostics", []) if d.get("code") == "SYN003"]
+        want("syntax expected token", syn and len(syn[0].get("args") or []) >= 2, str(syn))
+
+        repo = os.path.dirname(os.path.dirname(os.path.dirname(ozen)))
+        code, out, err = run(ozen, ["explain", "NAM001"], repo if os.path.isdir(os.path.join(repo, "tests", "golden")) else work)
+        want("explain code", code == 0 and "NAM001" in out and "bad example" in out, out)
+        code, out, err = run(ozen, ["doc", "cut"], work)
+        want("doc cut", code == 0 and "cut" in out, out)
+        code, out, err = run(ozen, ["doc", "--format", "json", "Onion"], work)
+        try:
+            data = json.loads(out)
+        except json.JSONDecodeError:
+            data = {}
+        want("doc json", data.get("name") == "Onion", out[:200])
+
+        open(os.path.join(work, "ok.ozen"), "w", encoding="utf-8").write(
+            "recipe soup {\n  ingredients { water: 400 ml }\n  let soup = simmer(water, 10 min)\n}\n"
+        )
+        code, out, err = run(ozen, ["check", "--format", "json", "--emit", "types", "ok.ozen"], work)
+        try:
+            data = json.loads(out)
+        except json.JSONDecodeError:
+            data = {}
+        values = data.get("values") or []
+        want("value types", any(v.get("name") == "water" and "Water" in (v.get("type") or "") for v in values), str(values))
+
     print("language-a: %d probes, %d failed" % (n, len(failed)))
     for line in failed:
         print("FAIL", line)

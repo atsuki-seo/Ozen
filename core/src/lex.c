@@ -289,3 +289,14 @@ bool ozni_lex(ozni_ctx *c, ozni_index file, ozni_table *tokens) {
   }
   return lx.ok;
 }
+
+const char *ozni_tok_word(ozni_tok_kind k) {
+  static const char *const words[] = {
+      "end of input", "newline",     "a name", "a keyword", "a number", "a fraction", "a string",
+      "a string",     "(",           ")",      "{",         "}",        "[",          "]",
+      "<",            ">",           "<=",     ">=",        "==",       "!=",         "=",
+      ":",            ",",           ".",      "..",        "+",        "-",          "*",
+      "/",            "?",           "|",      "@",         "$",        "%",          "->",
+      "=>",           "|>"};
+  return (size_t)k < sizeof words / sizeof words[0] ? words[k] : "another token";
+}

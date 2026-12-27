@@ -95,6 +95,10 @@ cli/src/flags.def	entry
 cli/src/main.c	entry
 cli/src/sarif.c	entry
 cli/src/sarif.h	entry
+cli/src/diagtext.c	entry
+cli/src/diagtext.h	entry
+cli/src/lookup.c	entry
+cli/src/lookup.h	entry
 core/include/ozen.h	entry
 core/src/api.c	entry
 gen:std_embedded	check

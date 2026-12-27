@@ -17,9 +17,9 @@ JSON
 full() {
   mkdir -p "$1"
   printf '%s\n' "action-cook-rice = { \$x }を炊く" "ingredient-pork = 豚肉" "part-belly = バラ" "part-shoulder-loin = 肩ロース" \
-    "vessel-soup-bowl = 汁椀" "part-collar = カマ" "diag-undefined = { \$arg1 } は定義されていません" > "$1/ja.ftl"
+    "vessel-soup-bowl = 汁椀" "part-collar = カマ" "trait-round-fish = 円筒形の魚" "diag-undefined = { \$arg1 } は定義されていません" > "$1/ja.ftl"
   printf '%s\n' "action-cook-rice = Cook { \$x }" "ingredient-pork = pork" "part-belly = belly" \
-    "part-shoulder-loin = shoulder loin" "vessel-soup-bowl = soup bowl" "part-collar = collar" "diag-undefined =" "    { \$arg1 } is not defined" > "$1/en.ftl"
+    "part-shoulder-loin = shoulder loin" "vessel-soup-bowl = soup bowl" "part-collar = collar" "trait-round-fish = round fish" "diag-undefined =" "    { \$arg1 } is not defined" > "$1/en.ftl"
 }
 cases=0
 failed=0
@@ -34,14 +34,14 @@ expect() {
   fi
 }
 full "$work/ok"
-expect complete "phrases: 7 keys, 0 missing in ja, 0 missing in en, 0 unknown args" 0 "$work/ok"
+expect complete "phrases: 8 keys, 0 missing in ja, 0 missing in en, 0 unknown args" 0 "$work/ok"
 full "$work/missing"
 sed -i '/^part-belly/d' "$work/missing/en.ftl"
-expect missing-en "phrases: 7 keys, 0 missing in ja, 1 missing in en, 0 unknown args" 1 "$work/missing"
+expect missing-en "phrases: 8 keys, 0 missing in ja, 1 missing in en, 0 unknown args" 1 "$work/missing"
 full "$work/unknown"
 sed -i 's/^action-cook-rice = .*/action-cook-rice = { $x }を{ $time }炊く/' "$work/unknown/ja.ftl"
-expect unknown-arg "phrases: 7 keys, 0 missing in ja, 0 missing in en, 1 unknown args" 1 "$work/unknown"
-expect no-files "phrases: 7 keys, 7 missing in ja, 7 missing in en, 0 unknown args" 1 "$work/none"
+expect unknown-arg "phrases: 8 keys, 0 missing in ja, 0 missing in en, 1 unknown args" 1 "$work/unknown"
+expect no-files "phrases: 8 keys, 8 missing in ja, 8 missing in en, 0 unknown args" 1 "$work/none"
 echo '{"definitions": [{"kind": "axis", "name": "skin", "params": [], "values": ["intact", "removed"], "members": []}], "diagnostics": []}' > "$work/axis.json"
 mkdir -p "$work/axis"
 printf '%s\n' "value-intact = そのまま" "value-removed = 取り除いた" "field-tools = 道具" > "$work/axis/ja.ftl"

@@ -128,7 +128,7 @@ OZEN
 same check --kitchen home --entry karubiDon
 out=$("$ozen" check --kitchen home --entry karubiDon 2>&1)
 want "$?" 0 "check --kitchen home --entry karubiDon: status"
-want "$out" "$(printf '%s\n%s\n%s\n%s\n%s' 'info ASM007 provisionalValue karubiDon.ozen:5:5-5:43 args=["plate"]: provisional value' \
+want "$out" "$(printf '%s\n%s\n%s\n%s\n%s' 'info ASM007 provisionalValue karubiDon.ozen:5:5-5:43 args=["plate"]: The time to plate is a provisional value' \
   '--> karubiDon.ozen:5' \
   ' |     plate perPerson on Donburi { topping }' \
   ' |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~' \

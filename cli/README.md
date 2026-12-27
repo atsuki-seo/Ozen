@@ -14,6 +14,8 @@ ozen render [OPTIONS] [ENTRY|FILE]                   # text or HTML through the 
 ozen bundle [ENTRY|DIR] [-o FILE]                    # one shareable file
 ozen unbundle FILE [-o DIR]                          # back to module files
 ozen fix [FILE]                                      # apply each unique non-safety fix
+ozen explain CODE|NAME                               # a diagnostic with a bad and a fixed example
+ozen doc [NAME]                                      # a std definition, or every name
 ozen debug ast [--no-spans] [--rules] FILE           # the syntax tree of one file
 ozen debug modules                                   # each module with its file
 ozen debug definitions [FILE]                        # every definition, as JSON
@@ -91,7 +93,7 @@ recipe tea {
 
 <!-- run: ozen check nosuch -->
 ```text
-error NAM010 noEntry menus/meals.ozen:1:1-1:1 args=["nosuch"]: no entry
+error NAM010 noEntry menus/meals.ozen:1:1-1:1 args=["nosuch"]: There is no menu or recipe to use as the entry
 --> menus/meals.ozen:1
  | recipe rice {
  | ^
@@ -181,15 +183,15 @@ schedule lunch level=2 cooks=1
   1500..1560 (1518) %10 plate perPerson by cook1 [bowl#1, bowl#2]
   serve main at 1560
   total 1560
-info ASM007 provisionalValue soup.ozen:7:18-7:31 args=["peel"]: provisional value
+info ASM007 provisionalValue soup.ozen:7:18-7:31 args=["peel"]: The time to peel is a provisional value
 --> soup.ozen:7
  |   let onionCut = onion |> peel |> cut(slice, 3 mm)
  |                  ^~~~~~~~~~~~~
-info ASM007 provisionalValue soup.ozen:8:19-8:56 args=["cut"]: provisional value
+info ASM007 provisionalValue soup.ozen:8:19-8:56 args=["cut"]: The time to cut is a provisional value
 --> soup.ozen:8
  |   let carrotCut = carrot |> peel |> cut(rollCut, 20 mm)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: provisional value
+info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: The time to plate is a provisional value
 --> soup.ozen:15
  |     plate perPerson on SoupBowl { soupPot }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -213,23 +215,23 @@ schedule lunch level=0
   1200..1260 (1218) %10 plate perPerson
   serve main at 1260
   total 1260
-info ASM007 provisionalValue soup.ozen:7:18-7:51 args=["cut"]: provisional value
+info ASM007 provisionalValue soup.ozen:7:18-7:51 args=["cut"]: The time to cut is a provisional value
 --> soup.ozen:7
  |   let onionCut = onion |> peel |> cut(slice, 3 mm)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue soup.ozen:7:18-7:31 args=["peel"]: provisional value
+info ASM007 provisionalValue soup.ozen:7:18-7:31 args=["peel"]: The time to peel is a provisional value
 --> soup.ozen:7
  |   let onionCut = onion |> peel |> cut(slice, 3 mm)
  |                  ^~~~~~~~~~~~~
-info ASM004 unlimitedEquipment soup.ozen:12:6-12:11: unlimited equipment
+info ASM004 unlimitedEquipment soup.ozen:12:6-12:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> soup.ozen:12
  | menu lunch(people: 2) {
  |      ^~~~~
-info SCH009 criticalPath soup.ozen:12:6-12:11 args=["1260 s"]: critical path
+info SCH009 criticalPath soup.ozen:12:6-12:11 args=["1260 s"]: The critical path is 1260 s
 --> soup.ozen:12
  | menu lunch(people: 2) {
  |      ^~~~~
-info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: provisional value
+info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: The time to plate is a provisional value
 --> soup.ozen:15
  |     plate perPerson on SoupBowl { soupPot }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -306,6 +308,8 @@ row; `schedule` adds `schedules`, the list of every schedule of the entry.
 | `types` | `types` |
 | `record` | `record` |
 
+`--emit types` also adds `values`, each bound value of the entry with its type and state.
+
 `--fixes` adds the fixes the compiler proposes to each diagnostic line of the text output, as
 `fixes=[...]` before the message; the result JSON and SARIF always carry them, so
 `ozen check` refuses it with `--format json` and `--format sarif`. `ozen build` (in `ir.txt`),
@@ -327,15 +331,15 @@ recipe potatoes(servings: 2) {
 
 <!-- run: ozen check --fixes potatoes.ozen -->
 ```text
-info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
+info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: The critical path is 1020 s
 --> potatoes.ozen:1
  | recipe potatoes(servings: 2) {
  |        ^~~~~~~~
-info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: boil is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> potatoes.ozen:6
  |   let boiled = potato |> peel |> boil(water, 15 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"] fixes=["water |> boilWater"]: state required
+error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"] fixes=["water |> boilWater"]: water is not in the state that boil needs for water
 --> potatoes.ozen:6
  |   let boiled = potato |> peel |> boil(water, 15 min)
  |                                       ^~~~~
@@ -436,31 +440,31 @@ recipe potatoes(servings: 2) {
 
 <!-- run: ozen bundle --entry potatoes -->
 ```text
-info ASM002 noPlating potatoes.ozen:1:8-1:16 args=["potatoes"]: no plating
+info ASM002 noPlating potatoes.ozen:1:8-1:16 args=["potatoes"]: potatoes has no plating, so it is scheduled only up to cooking
 --> potatoes.ozen:1
  | recipe potatoes(servings: 2) {
  |        ^~~~~~~~
-info ASM004 unlimitedEquipment potatoes.ozen:1:8-1:16: unlimited equipment
+info ASM004 unlimitedEquipment potatoes.ozen:1:8-1:16: Without a kitchen, equipment and cooks were treated as unlimited
 --> potatoes.ozen:1
  | recipe potatoes(servings: 2) {
  |        ^~~~~~~~
-info ASM005 defaultServings potatoes.ozen:1:8-1:16 args=["2"]: default servings
+info ASM005 defaultServings potatoes.ozen:1:8-1:16 args=["2"]: No servings were given, so 2 were assumed
 --> potatoes.ozen:1
  | recipe potatoes(servings: 2) {
  |        ^~~~~~~~
-info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
+info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: The critical path is 1020 s
 --> potatoes.ozen:1
  | recipe potatoes(servings: 2) {
  |        ^~~~~~~~
-info ASM007 provisionalValue potatoes.ozen:6:16-6:30 args=["peel"]: provisional value
+info ASM007 provisionalValue potatoes.ozen:6:16-6:30 args=["peel"]: The time to peel is a provisional value
 --> potatoes.ozen:6
  |   let boiled = potato |> peel |> boil(water, 15 min)
  |                ^~~~~~~~~~~~~~
-info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: boil is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> potatoes.ozen:6
  |   let boiled = potato |> peel |> boil(water, 15 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"]: state required
+error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"]: water is not in the state that boil needs for water
 --> potatoes.ozen:6
  |   let boiled = potato |> peel |> boil(water, 15 min)
  |                                       ^~~~~
@@ -499,19 +503,19 @@ recipe tea {
 
 <!-- run: ozen check tea-bundle.ozen -->
 ```text
-info ASM002 noPlating tea-bundle.ozen:16:8-16:11 args=["tea"]: no plating
+info ASM002 noPlating tea-bundle.ozen:16:8-16:11 args=["tea"]: tea has no plating, so it is scheduled only up to cooking
 --> tea-bundle.ozen:16
  | recipe tea {
  |        ^~~
-info ASM004 unlimitedEquipment tea-bundle.ozen:16:8-16:11: unlimited equipment
+info ASM004 unlimitedEquipment tea-bundle.ozen:16:8-16:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> tea-bundle.ozen:16
  | recipe tea {
  |        ^~~
-info SCH009 criticalPath tea-bundle.ozen:16:8-16:11 args=["600 s"]: critical path
+info SCH009 criticalPath tea-bundle.ozen:16:8-16:11 args=["600 s"]: The critical path is 600 s
 --> tea-bundle.ozen:16
  | recipe tea {
  |        ^~~
-info ASM007 provisionalValue tea-bundle.ozen:20:13-20:31 args=["boilWater"]: provisional value
+info ASM007 provisionalValue tea-bundle.ozen:20:13-20:31 args=["boilWater"]: The time to boilWater is a provisional value
 --> tea-bundle.ozen:20
  |   let tea = water |> boilWater
  |             ^~~~~~~~~~~~~~~~~~

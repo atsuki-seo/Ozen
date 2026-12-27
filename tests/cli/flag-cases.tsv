@@ -37,7 +37,7 @@
 --entry	empty	check --entry ""	2	^cli: --entry names nothing$
 --entry	empty	build --entry ""	2	^cli: --entry names nothing$
 --entry	empty	check --entry --strict	2	^cli: --entry needs a value$
---entry	unknown	build --entry nosuch	1	^error NAM010 noEntry package\.ozen:1:1-1:1 args=\["nosuch"\]: no entry$
+--entry	unknown	build --entry nosuch	1	^error NAM010 noEntry package\.ozen:1:1-1:1 args=\["nosuch"\]: There is no menu or recipe to use as the entry$
 --entry	unread	debug definitions --entry soup	2	^cli: --entry applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
 --entry	unread	debug modules --entry soup	2	^cli: --entry applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
 --servings	twice	check --servings 2 --servings 5	2	^cli: --servings given twice$
@@ -100,8 +100,8 @@
 --format	empty	check --format ""	2	^cli: --format names nothing$
 --format	empty	check --format	2	^cli: --format needs a value$
 --format	unknown	check --format bogus	2	^usage: ozen 
---format	unread	render --format sarif	2	^cli: --format applies to check, build and debug schedule only$
---format	unread	debug ir --format json	2	^cli: --format applies to check, build and debug schedule only$
+--format	unread	render --format sarif	2	^cli: --format applies to check, build, debug schedule and doc only$
+--format	unread	debug ir --format json	2	^cli: --format applies to check, build, debug schedule and doc only$
 --format	unread	build --format json	2	^cli: build takes --format sarif only$
 --format	unread	build --format text	2	^cli: build takes --format sarif only$
 --format	unread	debug schedule --format sarif	2	^cli: debug schedule takes --format text and json only$
@@ -158,7 +158,7 @@
 --lang	twice	render --lang ja --lang en	2	^cli: --lang given twice$
 --lang	empty	render --lang ""	2	^cli: --lang names nothing$
 --lang	unknown	render --lang xx	0	^<!DOCTYPE html>
---lang	unread	build --lang ja	2	^cli: --lang applies to render only$
+--lang	unread	build --lang ja	2	^cli: --lang applies to check, render and explain only$
 --dialect	twice	render --dialect a --dialect b	2	^cli: --dialect given twice$
 --dialect	empty	render --dialect ""	2	^cli: --dialect names nothing$
 --dialect	unknown	render --dialect nosuch	0	^<!DOCTYPE html>

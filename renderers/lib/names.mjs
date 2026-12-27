@@ -37,6 +37,11 @@ export function words(identifier) {
   return identifier.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
 }
 
+export function traitName(ph, name, opts = {}) {
+  const args = { stage: opts.stage ?? 'adult', dialect: opts.dialect ?? 'kanto', context: opts.context ?? 'any' };
+  return ph.format(keyFor('trait', name), args, name);
+}
+
 export function foodName(ph, food, opts = {}) {
   const args = { stage: opts.stage ?? 'adult', dialect: opts.dialect ?? 'kanto', context: opts.context ?? 'any' };
   const mechanical = food.part ? `${food.type}<${food.part}>` : food.type;

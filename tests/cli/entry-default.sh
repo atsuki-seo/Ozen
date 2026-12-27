@@ -24,7 +24,7 @@ want "$(OZEN_NODE="$work/node.sh" "$ozen" render | entry_of)" '"entry":"dinner"'
 grep -qx '  entry: dinner' "$work/dinner.bundle" || fail "bundle: $(grep 'entry:' "$work/dinner.bundle")"
 want "$("$ozen" check --format json | entry_of)" "" "check without a spec names no entry"
 sed 's/dinner/lunch/' dinner.ozen > lunch.ozen
-both='error NAM009 ambiguousEntry dinner.ozen:1:1-1:1 args=["dinner", "lunch"]: ambiguous entry'
+both='error NAM009 ambiguousEntry dinner.ozen:1:1-1:1 args=["dinner", "lunch"]: There are several entries (dinner, lunch); choose one with --entry'
 want "$("$ozen" debug entry 2>&1 | head -n 1)" "$both" "debug entry of two menus"
 want "$("$ozen" bundle -o "$work/two.bundle" 2>&1 | head -n 1)" "$both" "bundle of two menus"
 [ ! -e "$work/two.bundle" ] || fail "bundle of two menus wrote a bundle"

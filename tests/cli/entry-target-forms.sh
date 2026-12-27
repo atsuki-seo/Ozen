@@ -40,7 +40,7 @@ want "$("$ozen" check soup 2>&1)" "$("$ozen" check --entry soup 2>&1)" "check so
 want "$("$ozen" check menus.meals.brunch 2>&1)" "$("$ozen" check --entry brunch 2>&1)" "check menus.meals.brunch"
 want "$("$ozen" check menus.meals --entry lunch 2>&1)" "$("$ozen" check --entry menus.meals.lunch 2>&1)" \
   "check menus.meals --entry lunch"
-both='error NAM009 ambiguousEntry menus/meals.ozen:1:1-1:1 args=["side.lunch", "side.lunch.special"]: ambiguous entry'
+both='error NAM009 ambiguousEntry menus/meals.ozen:1:1-1:1 args=["side.lunch", "side.lunch.special"]: There are several entries (side.lunch, side.lunch.special); choose one with --entry'
 for cmd in check "debug entry" "debug ir" bundle; do
   read -ra words <<< "$cmd"
   out=$("$ozen" "${words[@]}" side.lunch 2>&1)
