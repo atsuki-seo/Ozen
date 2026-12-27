@@ -1,7 +1,15 @@
+info ASM013 callForm unknown-time-expect.ozen:8:14-8:42 args=["cut(pork, dice, size: 20 mm)", "pork |> cut(dice, size: 20 mm)"]: cut(pork, dice, size: 20 mm) is written in call form; write pork |> cut(dice, size: 20 mm)
+--> unknown-time-expect.ozen:8
+ |   let meat = cut(pork, dice, size: 20 mm)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:26 args=["peel"]: The time to peel is a provisional value
 --> unknown-time-expect.ozen:9
  |   let veg = onion |> peel |> cut(dice, size: 10 mm)
  |             ^~~~~~~~~~~~~
+info ASM013 callForm unknown-time-expect.ozen:10:14-10:58 args=["simmer([meat, veg], until: doneness >= done)", "[meat, veg] |> simmer(until: doneness >= done)"]: simmer([meat, veg], until: doneness >= done) is written in call form; write [meat, veg] |> simmer(until: doneness >= done)
+--> unknown-time-expect.ozen:10
+ |   let soft = simmer([meat, veg], until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown unknown-time-expect.ozen:10:14-10:58 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> unknown-time-expect.ozen:10
  |   let soft = simmer([meat, veg], until: doneness >= done)
@@ -10,12 +18,20 @@ info ASM007 provisionalValue unknown-time-expect.ozen:14:16-14:48 args=["cut"]: 
 --> unknown-time-expect.ozen:14
  |   let sliced = cut(cucumber, slice, size: 3 mm) @expect(washInserted)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-time-expect.ozen:14:16-14:48 args=["cut(cucumber, slice, size: 3 mm)", "cucumber |> cut(slice, size: 3 mm)"]: cut(cucumber, slice, size: 3 mm) is written in call form; write cucumber |> cut(slice, size: 3 mm)
+--> unknown-time-expect.ozen:14
+ |   let sliced = cut(cucumber, slice, size: 3 mm) @expect(washInserted)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-time-expect.ozen:21:5-21:42 args=["plate"]: The time to plate is a provisional value
 --> unknown-time-expect.ozen:21
  |     plate perPerson on SmallBowl { cold }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=3
+result ok errors=0 warnings=1 infos=6
 exit 0
+info ASM013 callForm unknown-time-expect.ozen:8:14-8:42 args=["cut(pork, dice, size: 20 mm)", "pork |> cut(dice, size: 20 mm)"]: cut(pork, dice, size: 20 mm) is written in call form; write pork |> cut(dice, size: 20 mm)
+--> unknown-time-expect.ozen:8
+ |   let meat = cut(pork, dice, size: 20 mm)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:52 args=["cut"]: The time to cut is a provisional value
 --> unknown-time-expect.ozen:9
  |   let veg = onion |> peel |> cut(dice, size: 10 mm)
@@ -28,10 +44,18 @@ info ASM010 estimatedDuration unknown-time-expect.ozen:10:14-10:58 args=["simmer
 --> unknown-time-expect.ozen:10
  |   let soft = simmer([meat, veg], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-time-expect.ozen:10:14-10:58 args=["simmer([meat, veg], until: doneness >= done)", "[meat, veg] |> simmer(until: doneness >= done)"]: simmer([meat, veg], until: doneness >= done) is written in call form; write [meat, veg] |> simmer(until: doneness >= done)
+--> unknown-time-expect.ozen:10
+ |   let soft = simmer([meat, veg], until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-time-expect.ozen:14:16-14:48 args=["cut(cucumber, slice, size: 3 mm)", "cucumber |> cut(slice, size: 3 mm)"]: cut(cucumber, slice, size: 3 mm) is written in call form; write cucumber |> cut(slice, size: 3 mm)
+--> unknown-time-expect.ozen:14
+ |   let sliced = cut(cucumber, slice, size: 3 mm) @expect(washInserted)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-time-expect.ozen:20:5-20:41 args=["plate"]: The time to plate is a provisional value
 --> unknown-time-expect.ozen:20
  |     plate perPerson on DeepPlate { hot }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=7
 exit 0

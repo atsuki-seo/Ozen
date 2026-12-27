@@ -2,18 +2,34 @@ info SCH009 criticalPath wait-long.ozen:4:8-4:15 args=["18480 s"]: The critical 
 --> wait-long.ozen:4
  | recipe karaage {
  |        ^~~~~~~
+info ASM013 callForm wait-long.ozen:6:15-6:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-long.ozen:6
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-long.ozen:7:16-7:32 args=["rest(fried, 5 h)", "fried |> rest(5 h)"]: rest(fried, 5 h) is written in call form; write fried |> rest(5 h)
+--> wait-long.ozen:7
+ |   let cooled = rest(fried, 5 h)
+ |                ^~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-long.ozen:7:16-7:32 args=["Chicken", "18000 s", "7200 s"]: Chicken waits 18000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-long.ozen:7
  |   let cooled = rest(fried, 5 h)
  |                ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=3
 exit 0
 info SCH009 criticalPath wait-long.ozen:4:8-4:15 args=["18480 s"]: The critical path is 18480 s
 --> wait-long.ozen:4
  | recipe karaage {
  |        ^~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm wait-long.ozen:6:15-6:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-long.ozen:6
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-long.ozen:7:16-7:32 args=["rest(fried, 5 h)", "fried |> rest(5 h)"]: rest(fried, 5 h) is written in call form; write fried |> rest(5 h)
+--> wait-long.ozen:7
+ |   let cooled = rest(fried, 5 h)
+ |                ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0
 error REC003 servingsMissing wait-long.ozen:4:8-4:15 args=["karaage"]: karaage has no servings; write the servings, or servings: [unstated]
 --> wait-long.ozen:4
@@ -39,6 +55,10 @@ error REC004 positionMissing wait-long.ozen:6:3-6:60 args=["cut"]: cut has no po
 --> wait-long.ozen:6
  |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-long.ozen:6:15-6:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-long.ozen:6
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument wait-long.ozen:6:15-6:60 args=["deepFry", "temp", "170 degC"]: deepFry takes temp from its definition (170 degC); write the value, [any amount] or [unstated]
 --> wait-long.ozen:6
  |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
@@ -51,10 +71,14 @@ error REC004 positionMissing wait-long.ozen:7:3-7:32 args=["rest"]: rest has no 
 --> wait-long.ozen:7
  |   let cooled = rest(fried, 5 h)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-long.ozen:7:16-7:32 args=["rest(fried, 5 h)", "fried |> rest(5 h)"]: rest(fried, 5 h) is written in call form; write fried |> rest(5 h)
+--> wait-long.ozen:7
+ |   let cooled = rest(fried, 5 h)
+ |                ^~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-long.ozen:7:16-7:32 args=["Chicken", "18000 s", "7200 s"]: Chicken waits 18000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-long.ozen:7
  |   let cooled = rest(fried, 5 h)
  |                ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning
-result error errors=8 warnings=1 infos=1
+result error errors=8 warnings=1 infos=3
 exit 1

@@ -10,7 +10,15 @@ error NAM014 duplicateArgument rule-cases.ozen:11:47-11:68 args=["rule", "sameTo
 --> rule-cases.ozen:11
  | rule after Dusty: none, wash before sameTool, wash before  sameTool
  |                                               ^~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=0
+info ASM013 callForm rule-cases.ozen:42:16-42:28 args=["mark(turnip)", "turnip |> mark"]: mark(turnip) is written in call form; write turnip |> mark
+--> rule-cases.ozen:42
+ |   let marked = mark(turnip)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm rule-cases.ozen:43:16-43:37 args=["garnish(nori, marked)", "nori |> garnish(marked)"]: garnish(nori, marked) is written in call form; write nori |> garnish(marked)
+--> rule-cases.ozen:43
+ |   let topped = garnish(nori, marked)
+ |                ^~~~~~~~~~~~~~~~~~~~~
+result error errors=3 warnings=0 infos=2
 exit 1
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":2,"entry":null,"files":["rule-cases.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":3,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":9,"column":59},"end":{"line":9,"column":80}},"args":["afterMuddy","RawEdible"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":10,"column":37},"end":{"line":10,"column":41}},"args":["afterSandy","Sandy"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":11,"column":47},"end":{"line":11,"column":68}},"args":["rule","sameTool"],"related":[],"fixes":[]}]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":2,"entry":null,"files":["rule-cases.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":3,"warnings":0,"infos":2},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":9,"column":59},"end":{"line":9,"column":80}},"args":["afterMuddy","RawEdible"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":10,"column":37},"end":{"line":10,"column":41}},"args":["afterSandy","Sandy"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":11,"column":47},"end":{"line":11,"column":68}},"args":["rule","sameTool"],"related":[],"fixes":[]},{"code":"ASM013","name":"callForm","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":42,"column":16},"end":{"line":42,"column":28}},"args":["mark(turnip)","turnip |> mark"],"related":[],"fixes":[]},{"code":"ASM013","name":"callForm","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":43,"column":16},"end":{"line":43,"column":37}},"args":["garnish(nori, marked)","nori |> garnish(marked)"],"related":[],"fixes":[]}]}
 exit 1

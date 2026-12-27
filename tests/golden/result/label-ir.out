@@ -11,6 +11,14 @@ info ASM007 provisionalValue label-ir.ozen:6:15-6:39 args=["cut"]: The time to c
 --> label-ir.ozen:6
  |   let diced = cut(tomato, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-ir.ozen:6:15-6:39 args=["cut(tomato, style: dice)", "tomato |> cut(style: dice)"]: cut(tomato, style: dice) is written in call form; write tomato |> cut(style: dice)
+--> label-ir.ozen:6
+ |   let diced = cut(tomato, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-ir.ozen:12:14-12:34 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> label-ir.ozen:12
+ |   let soup = simmer(dashi, 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged label-ir.ozen:12:14-12:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> label-ir.ozen:12
  |   let soup = simmer(dashi, 5 min)
@@ -28,5 +36,5 @@ info ASM007 provisionalValue label-ir.ozen:20:5-20:43 args=["plate"]: The time t
  |     plate shared on Bowl { salad, leaves }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=5
+result ok errors=0 warnings=0 infos=7
 exit 0

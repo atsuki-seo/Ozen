@@ -2,5 +2,9 @@ info SCH009 criticalPath pinch-strict-ok.ozen:2:8-2:15 args=["30 s"]: The critic
 --> pinch-strict-ok.ozen:2
  | recipe onigiri {
  |        ^~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm pinch-strict-ok.ozen:6:3-6:16 args=["discard(salt)", "salt |> discard"]: discard(salt) is written in call form; write salt |> discard
+--> pinch-strict-ok.ozen:6
+ |   discard(salt)
+ |   ^~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

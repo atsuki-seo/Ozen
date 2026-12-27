@@ -2,6 +2,14 @@ schedule dinner level=1 cooks=1
   0..120 (120) %2+%5 slice2 by cook1
   120..150 (126) %3 discard by cook1
   total 150
+info ASM013 callForm shared-cutting.ozen:10:16-10:28 args=["slice2(negi)", "negi |> slice2"]: slice2(negi) is written in call form; write negi |> slice2
+--> shared-cutting.ozen:10
+ |   let sliced = slice2(negi)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm shared-cutting.ozen:16:16-16:28 args=["slice2(negi)", "negi |> slice2"]: slice2(negi) is written in call form; write negi |> slice2
+--> shared-cutting.ozen:16
+ |   let sliced = slice2(negi)
+ |                ^~~~~~~~~~~~
 info ASM002 noPlating shared-cutting.ozen:18:6-18:12 args=["dinner"]: dinner has no plating, so it is scheduled only up to cooking
 --> shared-cutting.ozen:18
  | menu dinner {
@@ -14,5 +22,9 @@ info ASM007 provisionalValue shared-cutting.ozen:20:3-20:21 args=["discard"]: Th
 --> shared-cutting.ozen:20
  |   discard(ramenBowl)
  |   ^~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+info ASM013 callForm shared-cutting.ozen:20:3-20:21 args=["discard(ramenBowl)", "ramenBowl |> discard"]: discard(ramenBowl) is written in call form; write ramenBowl |> discard
+--> shared-cutting.ozen:20
+ |   discard(ramenBowl)
+ |   ^~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=6
 exit 0

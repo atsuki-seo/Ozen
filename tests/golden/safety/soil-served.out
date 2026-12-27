@@ -22,6 +22,10 @@ info SCH009 criticalPath soil-served.ozen:33:8-33:13 args=["240 s"]: The critica
 --> soil-served.ozen:33
  | recipe mixed {
  |        ^~~~~
+info ASM013 callForm soil-served.ozen:38:14-38:61 args=["mix([first |> muddy |> scrub, second |> muddy])", "[first |> muddy |> scrub, second |> muddy] |> mix"]: mix([first |> muddy |> scrub, second |> muddy]) is written in call form; write [first |> muddy |> scrub, second |> muddy] |> mix
+--> soil-served.ozen:38
+ |   let both = mix([first |> muddy |> scrub, second |> muddy])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed soil-served.ozen:38:14-38:61 args=["Radish"]: The Radish still has soil on it; wash or peel it before serving
 --> soil-served.ozen:38
  |   let both = mix([first |> muddy |> scrub, second |> muddy])
@@ -78,12 +82,16 @@ info SCH009 criticalPath soil-served.ozen:63:8-63:13 args=["480 s"]: The critica
 --> soil-served.ozen:63
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm soil-served.ozen:68:16-68:92 args=["mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)])", "[carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)] |> mix"]: mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)]) is written in call form; write [carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)] |> mix
+--> soil-served.ozen:68
+ |   let tossed = mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed soil-served.ozen:68:16-68:92 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> soil-served.ozen:68
  |   let tossed = mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)])
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=8 warnings=1 infos=12
+result error errors=8 warnings=1 infos=14
 exit 1
 info SAF002 fixedSeverity soil-served.ozen:1:1-1:1 args=["soilServed"]: The severity of soilServed cannot be changed
 --> soil-served.ozen:1
@@ -113,6 +121,10 @@ info SCH009 criticalPath soil-served.ozen:33:8-33:13 args=["240 s"]: The critica
 --> soil-served.ozen:33
  | recipe mixed {
  |        ^~~~~
+info ASM013 callForm soil-served.ozen:38:14-38:61 args=["mix([first |> muddy |> scrub, second |> muddy])", "[first |> muddy |> scrub, second |> muddy] |> mix"]: mix([first |> muddy |> scrub, second |> muddy]) is written in call form; write [first |> muddy |> scrub, second |> muddy] |> mix
+--> soil-served.ozen:38
+ |   let both = mix([first |> muddy |> scrub, second |> muddy])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed soil-served.ozen:38:14-38:61 args=["Radish"]: The Radish still has soil on it; wash or peel it before serving
 --> soil-served.ozen:38
  |   let both = mix([first |> muddy |> scrub, second |> muddy])
@@ -169,10 +181,14 @@ info SCH009 criticalPath soil-served.ozen:63:8-63:13 args=["480 s"]: The critica
 --> soil-served.ozen:63
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm soil-served.ozen:68:16-68:92 args=["mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)])", "[carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)] |> mix"]: mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)]) is written in call form; write [carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)] |> mix
+--> soil-served.ozen:68
+ |   let tossed = mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed soil-served.ozen:68:16-68:92 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> soil-served.ozen:68
  |   let tossed = mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)])
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=8 warnings=1 infos=13
+result error errors=8 warnings=1 infos=15
 exit 1

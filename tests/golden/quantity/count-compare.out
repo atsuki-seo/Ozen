@@ -5,5 +5,9 @@ info SCH009 criticalPath count-compare.ozen:2:8-2:14 args=["5400 s"]: The critic
 --> count-compare.ozen:2
  | recipe kakuni(servings: Count = 6) {
  |        ^~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm count-compare.ozen:7:19-7:39 args=["simmer(pork, 90 min)", "pork |> simmer(90 min)"]: simmer(pork, 90 min) is written in call form; write pork |> simmer(90 min)
+--> count-compare.ozen:7
+ |     let braised = simmer(pork, 90 min)
+ |                   ^~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

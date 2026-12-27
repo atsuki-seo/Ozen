@@ -14,6 +14,14 @@ error LIN006 unended options-names.ozen:10:7-10:17 args=["washedRice", "Rice<sur
 --> options-names.ozen:10
  |   let washedRice = wash(bowlRice)
  |       ^~~~~~~~~~
+info ASM013 callForm options-names.ozen:10:20-10:34 args=["wash(bowlRice)", "bowlRice |> wash"]: wash(bowlRice) is written in call form; write bowlRice |> wash
+--> options-names.ozen:10
+ |   let washedRice = wash(bowlRice)
+ |                    ^~~~~~~~~~~~~~
+info ASM013 callForm options-names.ozen:11:17-11:42 args=["mix([beans, salt, water])", "[beans, salt, water] |> mix"]: mix([beans, salt, water]) is written in call form; write [beans, salt, water] |> mix
+--> options-names.ozen:11
+ |   let sprouts = mix([beans, salt, water])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked options-names.ozen:11:17-11:42 args=["BeanSprouts", "raw"]: BeanSprouts is undercooked (raw)
 --> options-names.ozen:11
  |   let sprouts = mix([beans, salt, water])
@@ -22,5 +30,5 @@ error NAM014 duplicateArgument options-names.ozen:16:22-16:29 args=["Options", "
 --> options-names.ozen:16
  |   deny: [deprecated, unended]
  |                      ^~~~~~~
-result error errors=5 warnings=1 infos=0
+result error errors=5 warnings=1 infos=2
 exit 1

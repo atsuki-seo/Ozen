@@ -2,13 +2,25 @@ info SCH009 criticalPath make-no-result-food.ozen:2:8-2:13 args=["30 s"]: The cr
 --> make-no-result-food.ozen:2
  | recipe plain {
  |        ^~~~~
+info ASM013 callForm make-no-result-food.ozen:6:3-6:15 args=["discard(egg)", "egg |> discard"]: discard(egg) is written in call form; write egg |> discard
+--> make-no-result-food.ozen:6
+ |   discard(egg)
+ |   ^~~~~~~~~~~~
 info SCH009 criticalPath make-no-result-food.ozen:8:8-8:12 args=["180 s"]: The critical path is 180 s
 --> make-no-result-food.ozen:8
  | recipe main {
  |        ^~~~
+info ASM013 callForm make-no-result-food.ozen:12:3-12:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> make-no-result-food.ozen:12
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm make-no-result-food.ozen:14:15-14:27 args=["wash(result)", "result |> wash"]: wash(result) is written in call form; write result |> wash
+--> make-no-result-food.ozen:14
+ |   let third = wash(result)
+ |               ^~~~~~~~~~~~
 error TYP015 type make-no-result-food.ozen:14:20-14:26 args=["Food", "Nothing"]: The types differ (Food and Nothing)
 --> make-no-result-food.ozen:14
  |   let third = wash(result)
  |                    ^~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=5
 exit 1

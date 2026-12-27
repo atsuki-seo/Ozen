@@ -11,5 +11,33 @@ info SCH009 criticalPath round-fish-fillet.ozen:2:8-2:19 args=["1980 s"]: The cr
 --> round-fish-fillet.ozen:2
  | recipe buriSashimi {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm round-fish-fillet.ozen:6:64-6:76 args=["fillet(buri)", "buri |> fillet"]: fillet(buri) is written in call form; write buri |> fillet
+--> round-fish-fillet.ozen:6
+ |   let (head, collar, back, belly, frame, skin, guts, scales) = fillet(buri)
+ |                                                                ^~~~~~~~~~~~
+info ASM013 callForm round-fish-fillet.ozen:7:16-7:39 args=["cut(back, slice, 10 mm)", "back |> cut(slice, 10 mm)"]: cut(back, slice, 10 mm) is written in call form; write back |> cut(slice, 10 mm)
+--> round-fish-fillet.ozen:7
+ |   let sliced = cut(back, slice, 10 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm round-fish-fillet.ozen:8:3-8:14 args=["store(head)", "head |> store"]: store(head) is written in call form; write head |> store
+--> round-fish-fillet.ozen:8
+ |   store(head)
+ |   ^~~~~~~~~~~
+info ASM013 callForm round-fish-fillet.ozen:9:3-9:16 args=["store(collar)", "collar |> store"]: store(collar) is written in call form; write collar |> store
+--> round-fish-fillet.ozen:9
+ |   store(collar)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm round-fish-fillet.ozen:10:3-10:15 args=["store(belly)", "belly |> store"]: store(belly) is written in call form; write belly |> store
+--> round-fish-fillet.ozen:10
+ |   store(belly)
+ |   ^~~~~~~~~~~~
+info ASM013 callForm round-fish-fillet.ozen:11:3-11:15 args=["store(frame)", "frame |> store"]: store(frame) is written in call form; write frame |> store
+--> round-fish-fillet.ozen:11
+ |   store(frame)
+ |   ^~~~~~~~~~~~
+info ASM013 callForm round-fish-fillet.ozen:12:3-12:14 args=["store(skin)", "skin |> store"]: store(skin) is written in call form; write skin |> store
+--> round-fish-fillet.ozen:12
+ |   store(skin)
+ |   ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=8
 exit 0

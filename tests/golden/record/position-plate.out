@@ -2,6 +2,14 @@ info SCH009 criticalPath position-plate.ozen:5:8-5:13 args=["240 s"]: The critic
 --> position-plate.ozen:5
  | recipe salad(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 3) {
  |        ^~~~~
+info ASM013 callForm position-plate.ozen:10:14-10:27 args=["tear(lettuce)", "lettuce |> tear"]: tear(lettuce) is written in call form; write lettuce |> tear
+--> position-plate.ozen:10
+ |   let torn = tear(lettuce) @source(step: 1)
+ |              ^~~~~~~~~~~~~
+info ASM013 callForm position-plate.ozen:11:16-11:46 args=["cut(tomato, slice, size: 5 mm)", "tomato |> cut(slice, size: 5 mm)"]: cut(tomato, slice, size: 5 mm) is written in call form; write tomato |> cut(slice, size: 5 mm)
+--> position-plate.ozen:11
+ |   let sliced = cut(tomato, slice, size: 5 mm) @source(step: 2)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error KIT005 vesselMissing position-plate.ozen:13:5-13:29: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 --> position-plate.ozen:13
  |     plate perPerson { torn }
@@ -14,5 +22,5 @@ error KIT005 vesselMissing position-plate.ozen:14:5-14:48: This plate has no ves
 --> position-plate.ozen:14
  |     plate perPerson { sliced } @source(step: 3)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=3
 exit 1

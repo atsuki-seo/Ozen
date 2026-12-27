@@ -10,6 +10,14 @@ info SCH009 criticalPath output-properties.ozen:2:8-2:17 args=["720 s"]: The cri
 --> output-properties.ozen:2
  | recipe creamSoup {
  |        ^~~~~~~~~
+info ASM013 callForm output-properties.ozen:7:16-7:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> output-properties.ozen:7
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
+info ASM013 callForm output-properties.ozen:8:18-8:48 args=["simmer([peeled, milk], 10 min)", "[peeled, milk] |> simmer(10 min)"]: simmer([peeled, milk], 10 min) is written in call form; write [peeled, milk] |> simmer(10 min)
+--> output-properties.ozen:8
+ |   let simmered = simmer([peeled, milk], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating output-properties.ozen:8:18-8:48 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-properties.ozen:8
  |   let simmered = simmer([peeled, milk], 10 min)
@@ -23,5 +31,5 @@ info SCH009 criticalPath output-properties.ozen:10:6-10:11 args=["720 s"]: The c
  | menu lunch {
  |      ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=3
+result ok errors=0 warnings=1 infos=5
 exit 0

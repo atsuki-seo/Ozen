@@ -38,6 +38,10 @@ error REC004 positionMissing unstated-place.ozen:15:5-15:15 args=["water"]: wate
 --> unstated-place.ozen:15
  |     water: 1 L
  |     ^~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:17:3-17:15 args=["discard(oil)", "oil |> discard"]: discard(oil) is written in call form; write oil |> discard
+--> unstated-place.ozen:17
+ |   discard(oil)
+ |   ^~~~~~~~~~~~
 error REC004 positionMissing unstated-place.ozen:17:3-17:15 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:17
  |   discard(oil)
@@ -46,10 +50,22 @@ error REC004 positionMissing unstated-place.ozen:18:3-18:62 args=["crack"]: crac
 --> unstated-place.ozen:18
  |   let cracked = fry(crack(egg), 2 * [unstated], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:18:17-18:62 args=["fry(crack(egg), 2 * [unstated], heat: medium)", "crack(egg) |> fry(2 * [unstated], heat: medium)"]: fry(crack(egg), 2 * [unstated], heat: medium) is written in call form; write crack(egg) |> fry(2 * [unstated], heat: medium)
+--> unstated-place.ozen:18
+ |   let cracked = fry(crack(egg), 2 * [unstated], heat: medium)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:18:21-18:31 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> unstated-place.ozen:18
+ |   let cracked = fry(crack(egg), 2 * [unstated], heat: medium)
+ |                     ^~~~~~~~~~
 error TYP024 unstatedPlace unstated-place.ozen:18:37-18:47: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:18
  |   let cracked = fry(crack(egg), 2 * [unstated], heat: medium)
  |                                     ^~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:19:3-19:19 args=["discard(cracked)", "cracked |> discard"]: discard(cracked) is written in call form; write cracked |> discard
+--> unstated-place.ozen:19
+ |   discard(cracked)
+ |   ^~~~~~~~~~~~~~~~
 error REC004 positionMissing unstated-place.ozen:19:3-19:19 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:19
  |   discard(cracked)
@@ -58,6 +74,10 @@ error REC004 positionMissing unstated-place.ozen:20:3-20:61 args=["simmer"]: sim
 --> unstated-place.ozen:20
  |   let boiled = simmer([water, [unstated]], 1 min, heat: low)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:20:16-20:61 args=["simmer([water, [unstated]], 1 min, heat: low)", "[water, [unstated]] |> simmer(1 min, heat: low)"]: simmer([water, [unstated]], 1 min, heat: low) is written in call form; write [water, [unstated]] |> simmer(1 min, heat: low)
+--> unstated-place.ozen:20
+ |   let boiled = simmer([water, [unstated]], 1 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP024 unstatedPlace unstated-place.ozen:20:31-20:41: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:20
  |   let boiled = simmer([water, [unstated]], 1 min, heat: low)
@@ -70,6 +90,10 @@ error REC004 positionMissing unstated-place.ozen:22:3-22:51 args=["fry"]: fry ha
 --> unstated-place.ozen:22
  |   let fried = fry([unstated], 1 min, heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:22:15-22:51 args=["fry([unstated], 1 min, heat: medium)", "[unstated] |> fry(1 min, heat: medium)"]: fry([unstated], 1 min, heat: medium) is written in call form; write [unstated] |> fry(1 min, heat: medium)
+--> unstated-place.ozen:22
+ |   let fried = fry([unstated], 1 min, heat: medium)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP024 unstatedPlace unstated-place.ozen:22:19-22:29: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:22
  |   let fried = fry([unstated], 1 min, heat: medium)
@@ -78,6 +102,10 @@ error TYP024 unstatedPlace unstated-place.ozen:23:34-23:44: [unstated] can only 
 --> unstated-place.ozen:23
  |   let sideDish = make side(size: [unstated])
  |                                  ^~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:24:3-24:20 args=["discard(sideDish)", "sideDish |> discard"]: discard(sideDish) is written in call form; write sideDish |> discard
+--> unstated-place.ozen:24
+ |   discard(sideDish)
+ |   ^~~~~~~~~~~~~~~~~
 error REC004 positionMissing unstated-place.ozen:24:3-24:20 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:24
  |   discard(sideDish)
@@ -90,10 +118,22 @@ error REC004 positionMissing unstated-place.ozen:26:3-26:63 args=["peel"]: peel 
 --> unstated-place.ozen:26
  |   let sliced = cut(peel(onion), slice, size: 1 mm..[unstated])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:26:16-26:63 args=["cut(peel(onion), slice, size: 1 mm..[unstated])", "peel(onion) |> cut(slice, size: 1 mm..[unstated])"]: cut(peel(onion), slice, size: 1 mm..[unstated]) is written in call form; write peel(onion) |> cut(slice, size: 1 mm..[unstated])
+--> unstated-place.ozen:26
+ |   let sliced = cut(peel(onion), slice, size: 1 mm..[unstated])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:26:20-26:31 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unstated-place.ozen:26
+ |   let sliced = cut(peel(onion), slice, size: 1 mm..[unstated])
+ |                    ^~~~~~~~~~~
 error TYP024 unstatedPlace unstated-place.ozen:26:52-26:62: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:26
  |   let sliced = cut(peel(onion), slice, size: 1 mm..[unstated])
  |                                                    ^~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:27:3-27:18 args=["discard(sliced)", "sliced |> discard"]: discard(sliced) is written in call form; write sliced |> discard
+--> unstated-place.ozen:27
+ |   discard(sliced)
+ |   ^~~~~~~~~~~~~~~
 error REC004 positionMissing unstated-place.ozen:27:3-27:18 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:27
  |   discard(sliced)
@@ -138,10 +178,22 @@ error REC004 positionMissing unstated-place.ozen:34:3-34:65 args=["wash"]: wash 
 --> unstated-place.ozen:34
  |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:34:16-34:65 args=["boil(wash(rice), boilWater(boilingWater), 10 min)", "wash(rice) |> boil(boilWater(boilingWater), 10 min)"]: boil(wash(rice), boilWater(boilingWater), 10 min) is written in call form; write wash(rice) |> boil(boilWater(boilingWater), 10 min)
+--> unstated-place.ozen:34
+ |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged unstated-place.ozen:34:16-34:65 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> unstated-place.ozen:34
  |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:34:21-34:31 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> unstated-place.ozen:34
+ |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
+ |                     ^~~~~~~~~~
+info ASM013 callForm unstated-place.ozen:34:33-34:56 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> unstated-place.ozen:34
+ |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
+ |                                 ^~~~~~~~~~~~~~~~~~~~~~~
 error TYP024 unstatedPlace unstated-place.ozen:37:32-37:42: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:37
  |   tools { pot: Pot { capacity: [unstated] } }
@@ -151,5 +203,5 @@ error TYP024 unstatedPlace unstated-place.ozen:40:10-40:20: [unstated] can only 
  |   cooks: [unstated]
  |          ^~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=35 warnings=0 infos=3
+result error errors=35 warnings=0 infos=16
 exit 1

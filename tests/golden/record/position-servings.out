@@ -15,10 +15,14 @@ info SCH009 criticalPath position-servings.ozen:5:8-5:13 args=["300 s"]: The cri
 --> position-servings.ozen:5
  | recipe broth(servings: 2..3) @source(homeNotes, heading: 1, note: 2) @lines(heading: 1, note: 2) {
  |        ^~~~~
+info ASM013 callForm position-servings.ozen:7:16-7:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> position-servings.ozen:7
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged position-servings.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> position-servings.ozen:7
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

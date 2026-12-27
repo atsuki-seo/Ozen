@@ -22,10 +22,18 @@ error SAF008 safetyUnknown unknown-parent.ozen:21:5-21:23 args=["Bread", "NAM001
 --> unknown-parent.ozen:21
  |     bread: Bread 1 pcs
  |     ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-parent.ozen:23:16-23:40 args=["cut(bread, style: slice)", "bread |> cut(style: slice)"]: cut(bread, style: slice) is written in call form; write bread |> cut(style: slice)
+--> unknown-parent.ozen:23
+ |   let sliced = cut(bread, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-parent.ozen:27:5-27:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
 --> unknown-parent.ozen:27
  |     ham: Ham 100 g
  |     ^~~~~~~~~~~~~~
+info ASM013 callForm unknown-parent.ozen:29:16-29:38 args=["cut(ham, style: slice)", "ham |> cut(style: slice)"]: cut(ham, style: slice) is written in call form; write ham |> cut(style: slice)
+--> unknown-parent.ozen:29
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-parent.ozen:29:16-29:38 args=["Ham", "raw"]: Ham is undercooked (raw)
 --> unknown-parent.ozen:29
  |   let sliced = cut(ham, style: slice)
@@ -34,7 +42,11 @@ error SAF008 safetyUnknown unknown-parent.ozen:33:5-33:21 args=["Roll", "NAM001"
 --> unknown-parent.ozen:33
  |     roll: Roll 1 pcs
  |     ^~~~~~~~~~~~~~~~
-result error errors=9 warnings=0 infos=0
+info ASM013 callForm unknown-parent.ozen:35:16-35:39 args=["cut(roll, style: slice)", "roll |> cut(style: slice)"]: cut(roll, style: slice) is written in call form; write roll |> cut(style: slice)
+--> unknown-parent.ozen:35
+ |   let sliced = cut(roll, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=9 warnings=0 infos=3
 exit 1
 error TYP035 traitArgumentIgnored unknown-parent.ozen:3:23-3:30 args=["Alergen", "<wheat>"]: The arguments <wheat> of Alergen are not read, since Alergen declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…>
 --> unknown-parent.ozen:3
@@ -48,10 +60,18 @@ error SAF008 safetyUnknown unknown-parent.ozen:21:5-21:23 args=["Bread", "NAM001
 --> unknown-parent.ozen:21
  |     bread: Bread 1 pcs
  |     ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-parent.ozen:23:16-23:40 args=["cut(bread, style: slice)", "bread |> cut(style: slice)"]: cut(bread, style: slice) is written in call form; write bread |> cut(style: slice)
+--> unknown-parent.ozen:23
+ |   let sliced = cut(bread, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-parent.ozen:27:5-27:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
 --> unknown-parent.ozen:27
  |     ham: Ham 100 g
  |     ^~~~~~~~~~~~~~
+info ASM013 callForm unknown-parent.ozen:29:16-29:38 args=["cut(ham, style: slice)", "ham |> cut(style: slice)"]: cut(ham, style: slice) is written in call form; write ham |> cut(style: slice)
+--> unknown-parent.ozen:29
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-parent.ozen:29:16-29:38 args=["Ham", "raw"]: Ham is undercooked (raw)
 --> unknown-parent.ozen:29
  |   let sliced = cut(ham, style: slice)
@@ -60,5 +80,9 @@ error SAF008 safetyUnknown unknown-parent.ozen:33:5-33:21 args=["Roll", "NAM001"
 --> unknown-parent.ozen:33
  |     roll: Roll 1 pcs
  |     ^~~~~~~~~~~~~~~~
-result error errors=6 warnings=0 infos=0
+info ASM013 callForm unknown-parent.ozen:35:16-35:39 args=["cut(roll, style: slice)", "roll |> cut(style: slice)"]: cut(roll, style: slice) is written in call form; write roll |> cut(style: slice)
+--> unknown-parent.ozen:35
+ |   let sliced = cut(roll, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=6 warnings=0 infos=3
 exit 1

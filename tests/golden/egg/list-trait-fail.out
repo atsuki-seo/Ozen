@@ -2,9 +2,13 @@ info SCH009 criticalPath list-trait-fail.ozen:1:8-1:18 args=["360 s"]: The criti
 --> list-trait-fail.ozen:1
  | recipe sweetCream {
  |        ^~~~~~~~~~
+info ASM013 callForm list-trait-fail.ozen:6:17-6:37 args=["whip([cream, sugar])", "[cream, sugar] |> whip"]: whip([cream, sugar]) is written in call form; write [cream, sugar] |> whip
+--> list-trait-fail.ozen:6
+ |   let whipped = whip([cream, sugar])
+ |                 ^~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired list-trait-fail.ozen:6:30-6:35 args=["whip", "x", "sugar"]: sugar is not in the state that whip needs for x
 --> list-trait-fail.ozen:6
  |   let whipped = whip([cream, sugar])
  |                              ^~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -10,6 +10,22 @@ info SCH009 criticalPath qualified-call.ozen:4:8-4:12 args=["900 s"]: The critic
 --> qualified-call.ozen:4
  | recipe soup {
  |        ^~~~
+info ASM013 callForm qualified-call.ozen:9:18-9:51 args=["p.cut(p.peel(onion), slice, 3 mm)", "p.peel(onion) |> p.cut(slice, 3 mm)"]: p.cut(p.peel(onion), slice, 3 mm) is written in call form; write p.peel(onion) |> p.cut(slice, 3 mm)
+--> qualified-call.ozen:9
+ |   let onionCut = p.cut(p.peel(onion), slice, 3 mm)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm qualified-call.ozen:9:24-9:37 args=["p.peel(onion)", "onion |> p.peel"]: p.peel(onion) is written in call form; write onion |> p.peel
+--> qualified-call.ozen:9
+ |   let onionCut = p.cut(p.peel(onion), slice, 3 mm)
+ |                        ^~~~~~~~~~~~~
+info ASM013 callForm qualified-call.ozen:10:19-10:54 args=["prelude.cut(carrot, rollCut, 20 mm)", "carrot |> prelude.cut(rollCut, 20 mm)"]: prelude.cut(carrot, rollCut, 20 mm) is written in call form; write carrot |> prelude.cut(rollCut, 20 mm)
+--> qualified-call.ozen:10
+ |   let carrotCut = prelude.cut(carrot, rollCut, 20 mm)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm qualified-call.ozen:11:14-11:53 args=["p.simmer([onionCut, carrotCut], 10 min)", "[onionCut, carrotCut] |> p.simmer(10 min)"]: p.simmer([onionCut, carrotCut], 10 min) is written in call form; write [onionCut, carrotCut] |> p.simmer(10 min)
+--> qualified-call.ozen:11
+ |   let soup = p.simmer([onionCut, carrotCut], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating qualified-call.ozen:11:14-11:53 args=["simmer", "Carrot", "600 s", "720..1080 s"]: simmer for 600 s is shorter than the 720..1080 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> qualified-call.ozen:11
  |   let soup = p.simmer([onionCut, carrotCut], 10 min)
@@ -19,5 +35,5 @@ error SAF007 soilServed qualified-call.ozen:11:14-11:53 args=["Carrot"]: The Car
  |   let soup = p.simmer([onionCut, carrotCut], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=1 infos=1
+result error errors=1 warnings=1 infos=5
 exit 1

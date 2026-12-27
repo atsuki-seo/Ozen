@@ -10,5 +10,9 @@ error LIN006 unended unended-ingredient.ozen:5:5-5:9 args=["salt", "Salt"]: salt
 --> unended-ingredient.ozen:5
  |     salt: 1 g
  |     ^~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm unended-ingredient.ozen:7:16-7:26 args=["wash(tofu)", "tofu |> wash"]: wash(tofu) is written in call form; write tofu |> wash
+--> unended-ingredient.ozen:7
+ |   let washed = wash(tofu)
+ |                ^~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 exit 1

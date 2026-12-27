@@ -18,10 +18,18 @@ info SCH009 criticalPath soil-removed.ozen:2:8-2:14 args=["240 s"]: The critical
 --> soil-removed.ozen:2
  | recipe washed {
  |        ^~~~~~
+info ASM013 callForm soil-removed.ozen:5:3-5:15 args=["store(clean)", "clean |> store"]: store(clean) is written in call form; write clean |> store
+--> soil-removed.ozen:5
+ |   store(clean)
+ |   ^~~~~~~~~~~~
 info SCH009 criticalPath soil-removed.ozen:7:8-7:14 args=["180 s"]: The critical path is 180 s
 --> soil-removed.ozen:7
  | recipe peeled {
  |        ^~~~~~
+info ASM013 callForm soil-removed.ozen:10:3-10:15 args=["store(clean)", "clean |> store"]: store(clean) is written in call form; write clean |> store
+--> soil-removed.ozen:10
+ |   store(clean)
+ |   ^~~~~~~~~~~~
 info SCH009 criticalPath soil-removed.ozen:12:8-12:16 args=["660 s"]: The critical path is 660 s
 --> soil-removed.ozen:12
  | recipe simmered {
@@ -30,6 +38,10 @@ warning EST013 shortHeating soil-removed.ozen:14:16-14:40 args=["simmer", "Carro
 --> soil-removed.ozen:14
  |   let cooked = carrot |> simmer(10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm soil-removed.ozen:15:3-15:16 args=["store(cooked)", "cooked |> store"]: store(cooked) is written in call form; write cooked |> store
+--> soil-removed.ozen:15
+ |   store(cooked)
+ |   ^~~~~~~~~~~~~
 info SCH009 criticalPath soil-removed.ozen:17:8-17:13 args=["660 s"]: The critical path is 660 s
 --> soil-removed.ozen:17
  | recipe fried {
@@ -38,6 +50,10 @@ info EST016 heatingNotJudged soil-removed.ozen:19:16-19:37 args=["fry", "Potato"
 --> soil-removed.ozen:19
  |   let cooked = potato |> fry(10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm soil-removed.ozen:20:3-20:16 args=["store(cooked)", "cooked |> store"]: store(cooked) is written in call form; write cooked |> store
+--> soil-removed.ozen:20
+ |   store(cooked)
+ |   ^~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=5
+result ok errors=0 warnings=1 infos=9
 exit 0

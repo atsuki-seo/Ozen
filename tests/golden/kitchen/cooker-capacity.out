@@ -1,6 +1,30 @@
+info ASM013 callForm cooker-capacity.ozen:17:16-17:49 args=["cookWith(soak(wash(rice)), water)", "soak(wash(rice)) |> cookWith(water)"]: cookWith(soak(wash(rice)), water) is written in call form; write soak(wash(rice)) |> cookWith(water)
+--> cooker-capacity.ozen:17
+ |   let cooked = cookWith(soak(wash(rice)), water)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cooker-capacity.ozen:17:25-17:41 args=["soak(wash(rice))", "wash(rice) |> soak"]: soak(wash(rice)) is written in call form; write wash(rice) |> soak
+--> cooker-capacity.ozen:17
+ |   let cooked = cookWith(soak(wash(rice)), water)
+ |                         ^~~~~~~~~~~~~~~~
+info ASM013 callForm cooker-capacity.ozen:17:30-17:40 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> cooker-capacity.ozen:17
+ |   let cooked = cookWith(soak(wash(rice)), water)
+ |                              ^~~~~~~~~~
+info ASM013 callForm cooker-capacity.ozen:24:16-24:49 args=["cookWith(soak(wash(rice)), water)", "soak(wash(rice)) |> cookWith(water)"]: cookWith(soak(wash(rice)), water) is written in call form; write soak(wash(rice)) |> cookWith(water)
+--> cooker-capacity.ozen:24
+ |   let cooked = cookWith(soak(wash(rice)), water)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH013 equipmentOverflow cooker-capacity.ozen:24:16-24:49 args=["RiceCooker", "900 ml", "540 ml"]: The food does not fit in the RiceCooker (900 ml for 540 ml); use a larger one or cook it in batches
 --> cooker-capacity.ozen:24
  |   let cooked = cookWith(soak(wash(rice)), water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=0
+info ASM013 callForm cooker-capacity.ozen:24:25-24:41 args=["soak(wash(rice))", "wash(rice) |> soak"]: soak(wash(rice)) is written in call form; write wash(rice) |> soak
+--> cooker-capacity.ozen:24
+ |   let cooked = cookWith(soak(wash(rice)), water)
+ |                         ^~~~~~~~~~~~~~~~
+info ASM013 callForm cooker-capacity.ozen:24:30-24:40 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> cooker-capacity.ozen:24
+ |   let cooked = cookWith(soak(wash(rice)), water)
+ |                              ^~~~~~~~~~
+result ok errors=0 warnings=1 infos=6
 exit 0

@@ -1,2 +1,6 @@
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm internal-diners-exact.ozen:7:17-7:38 args=["blend([banana, milk])", "[banana, milk] |> blend"]: blend([banana, milk]) is written in call form; write [banana, milk] |> blend
+--> internal-diners-exact.ozen:7
+ |   let blended = blend([banana, milk])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=1
 exit 0

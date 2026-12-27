@@ -2,5 +2,13 @@ info SCH009 criticalPath unstated-servings.ozen:1:8-1:16 args=["150 s"]: The cri
 --> unstated-servings.ozen:1
  | recipe friedEgg(servings: [unstated]) {
  |        ^~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm unstated-servings.ozen:3:15-3:37 args=["fry(crack(egg), 2 min)", "crack(egg) |> fry(2 min)"]: fry(crack(egg), 2 min) is written in call form; write crack(egg) |> fry(2 min)
+--> unstated-servings.ozen:3
+ |   let fried = fry(crack(egg), 2 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-servings.ozen:3:19-3:29 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> unstated-servings.ozen:3
+ |   let fried = fry(crack(egg), 2 min)
+ |                   ^~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

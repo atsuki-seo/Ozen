@@ -2,6 +2,10 @@ info ASM007 provisionalValue allergy-made.ozen:7:17-7:38 args=["blend"]: The tim
 --> allergy-made.ozen:7
  |   let blended = blend([banana, milk])
  |                 ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm allergy-made.ozen:7:17-7:38 args=["blend([banana, milk])", "[banana, milk] |> blend"]: blend([banana, milk]) is written in call form; write [banana, milk] |> blend
+--> allergy-made.ozen:7
+ |   let blended = blend([banana, milk])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment allergy-made.ozen:9:6-9:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> allergy-made.ozen:9
  | menu lunch(people: 2) {
@@ -14,5 +18,5 @@ error SAF004 allergen allergy-made.ozen:12:5-12:39 args=["milk", "drink"]: milk 
 --> allergy-made.ozen:12
  |     plate perPerson on Glass { drink }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=4
 exit 1

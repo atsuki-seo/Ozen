@@ -11,6 +11,14 @@ info ASM007 provisionalValue no-dish-type.ozen:6:15-6:39 args=["cut"]: The time 
 --> no-dish-type.ozen:6
  |   let diced = cut(tomato, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm no-dish-type.ozen:6:15-6:39 args=["cut(tomato, style: dice)", "tomato |> cut(style: dice)"]: cut(tomato, style: dice) is written in call form; write tomato |> cut(style: dice)
+--> no-dish-type.ozen:6
+ |   let diced = cut(tomato, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm no-dish-type.ozen:12:17-12:33 args=["fry(beef, 5 min)", "beef |> fry(5 min)"]: fry(beef, 5 min) is written in call form; write beef |> fry(5 min)
+--> no-dish-type.ozen:12
+ |   let grilled = fry(beef, 5 min)
+ |                 ^~~~~~~~~~~~~~~~
 info ASM002 noPlating no-dish-type.ozen:14:6-14:12 args=["dinner"]: dinner has no plating, so it is scheduled only up to cooking
 --> no-dish-type.ozen:14
  | menu dinner {
@@ -27,9 +35,21 @@ info ASM007 provisionalValue no-dish-type.ozen:16:16-16:26 args=["mix"]: The tim
 --> no-dish-type.ozen:16
  |   let tossed = mix(salad)
  |                ^~~~~~~~~~
+info ASM013 callForm no-dish-type.ozen:16:16-16:26 args=["mix(salad)", "salad |> mix"]: mix(salad) is written in call form; write salad |> mix
+--> no-dish-type.ozen:16
+ |   let tossed = mix(salad)
+ |                ^~~~~~~~~~
 info ASM007 provisionalValue no-dish-type.ozen:18:18-18:44 args=["season"]: The time to season is a provisional value
 --> no-dish-type.ozen:18
  |   let seasoned = season(beef, buy Salt 1 g)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=6
+info ASM013 callForm no-dish-type.ozen:18:18-18:44 args=["season(beef, buy Salt 1 g)", "beef |> season(buy Salt 1 g)"]: season(beef, buy Salt 1 g) is written in call form; write beef |> season(buy Salt 1 g)
+--> no-dish-type.ozen:18
+ |   let seasoned = season(beef, buy Salt 1 g)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm no-dish-type.ozen:19:3-19:30 args=["combine([tossed, seasoned])", "[tossed, seasoned] |> combine"]: combine([tossed, seasoned]) is written in call form; write [tossed, seasoned] |> combine
+--> no-dish-type.ozen:19
+ |   combine([tossed, seasoned])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=11
 exit 0

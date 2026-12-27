@@ -16,9 +16,29 @@ record crispPotato checks=off
   duration %5 definition
   coverage ingredient 1 referred refs=1
   coverage step 1 referred refs=1
+info ASM013 callForm origin-composite-call.ozen:4:16-4:40 args=["fry(x, time, heat: heat)", "x |> fry(time, heat: heat)"]: fry(x, time, heat: heat) is written in call form; write x |> fry(time, heat: heat)
+--> origin-composite-call.ozen:4
+ |     let once = fry(x, time, heat: heat)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-composite-call.ozen:5:17-5:44 args=["fry(once, time, heat: heat)", "once |> fry(time, heat: heat)"]: fry(once, time, heat: heat) is written in call form; write once |> fry(time, heat: heat)
+--> origin-composite-call.ozen:5
+ |     let twice = fry(once, time, heat: heat)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath origin-composite-call.ozen:8:8-8:19 args=["540 s"]: The critical path is 540 s
 --> origin-composite-call.ozen:8
  | recipe crispPotato(servings: 1) @lines(ingredient: 1, step: 1) {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm origin-composite-call.ozen:10:15-10:73 args=["fryTwice(cut(peel(potato), slice, size: 5 mm), heat: high)", "cut(peel(potato), slice, size: 5 mm) |> fryTwice(heat: high)"]: fryTwice(cut(peel(potato), slice, size: 5 mm), heat: high) is written in call form; write cut(peel(potato), slice, size: 5 mm) |> fryTwice(heat: high)
+--> origin-composite-call.ozen:10
+ |   let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), heat: high) @source(step: 1)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-composite-call.ozen:10:24-10:60 args=["cut(peel(potato), slice, size: 5 mm)", "peel(potato) |> cut(slice, size: 5 mm)"]: cut(peel(potato), slice, size: 5 mm) is written in call form; write peel(potato) |> cut(slice, size: 5 mm)
+--> origin-composite-call.ozen:10
+ |   let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), heat: high) @source(step: 1)
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-composite-call.ozen:10:28-10:40 args=["peel(potato)", "potato |> peel"]: peel(potato) is written in call form; write potato |> peel
+--> origin-composite-call.ozen:10
+ |   let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), heat: high) @source(step: 1)
+ |                            ^~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=6
 exit 0

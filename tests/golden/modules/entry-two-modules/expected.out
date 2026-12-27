@@ -16,14 +16,18 @@ info SCH009 criticalPath a.ozen:1:8-1:13 args=["300 s"]: The critical path is 30
 --> a.ozen:1
  | recipe lunch {
  |        ^~~~~
+info ASM013 callForm a.ozen:5:18-5:38 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> a.ozen:5
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged a.ozen:5:18-5:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> a.ozen:5
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=5
 exit 0
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":"lunch","files":["a.ozen","b.ozen","package.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":4},"diagnostics":[{"code":"ASM002","name":"noPlating","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":13}},"args":["lunch"],"related":[],"fixes":[]},{"code":"ASM004","name":"unlimitedEquipment","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":13}},"args":[],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":13}},"args":["300 s"],"related":[],"fixes":[]},{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":5,"column":18},"end":{"line":5,"column":38}},"args":["simmer","Dashi","done"],"related":[],"fixes":[]}]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":"lunch","files":["a.ozen","b.ozen","package.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":5},"diagnostics":[{"code":"ASM002","name":"noPlating","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":13}},"args":["lunch"],"related":[],"fixes":[]},{"code":"ASM004","name":"unlimitedEquipment","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":13}},"args":[],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":13}},"args":["300 s"],"related":[],"fixes":[]},{"code":"ASM013","name":"callForm","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":5,"column":18},"end":{"line":5,"column":38}},"args":["simmer(dashi, 5 min)","dashi |> simmer(5 min)"],"related":[],"fixes":[]},{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":5,"column":18},"end":{"line":5,"column":38}},"args":["simmer","Dashi","done"],"related":[],"fixes":[]}]}
 exit 0
 entry recipe lunch
 exit 0

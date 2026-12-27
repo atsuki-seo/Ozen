@@ -2,9 +2,13 @@ info SCH009 criticalPath use-within-bad-arg.ozen:5:8-5:20 args=["300 s"]: The cr
 --> use-within-bad-arg.ozen:5
  | recipe whippedCream {
  |        ^~~~~~~~~~~~
+info ASM013 callForm use-within-bad-arg.ozen:10:17-10:38 args=["whisk([cream, sugar])", "[cream, sugar] |> whisk"]: whisk([cream, sugar]) is written in call form; write [cream, sugar] |> whisk
+--> use-within-bad-arg.ozen:10
+ |   let whipped = whisk([cream, sugar]) @useWithin(10 g)
+ |                 ^~~~~~~~~~~~~~~~~~~~~
 error TYP001 dimension use-within-bad-arg.ozen:10:50-10:54 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> use-within-bad-arg.ozen:10
  |   let whipped = whisk([cream, sugar]) @useWithin(10 g)
  |                                                  ^~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

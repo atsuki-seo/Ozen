@@ -30,5 +30,9 @@ info SCH009 criticalPath check-codes.ozen:15:8-15:12 args=["960 s"]: The critica
 --> check-codes.ozen:15
  | recipe soup(servings: 2) -> CabbageSoup {
  |        ^~~~
-result error errors=7 warnings=0 infos=1
+info ASM013 callForm check-codes.ozen:22:18-22:55 args=["simmer([leaves, water, salt], 10 min)", "[leaves, water, salt] |> simmer(10 min)"]: simmer([leaves, water, salt], 10 min) is written in call form; write [leaves, water, salt] |> simmer(10 min)
+--> check-codes.ozen:22
+ |   let simmered = simmer([leaves, water, salt], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=7 warnings=0 infos=2
 exit 1

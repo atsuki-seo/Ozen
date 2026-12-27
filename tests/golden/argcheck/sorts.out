@@ -2,57 +2,117 @@ info SCH009 criticalPath sorts.ozen:6:8-6:13 args=["480 s"]: The critical path i
 --> sorts.ozen:6
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm sorts.ozen:13:3-13:12 args=["wash(5 g)", "5 g |> wash"]: wash(5 g) is written in call form; write 5 g |> wash
+--> sorts.ozen:13
+ |   wash(5 g)
+ |   ^~~~~~~~~
 error TYP015 type sorts.ozen:13:8-13:11 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> sorts.ozen:13
  |   wash(5 g)
  |        ^~~
+info ASM013 callForm sorts.ozen:14:3-14:13 args=["wash(high)", "high |> wash"]: wash(high) is written in call form; write high |> wash
+--> sorts.ozen:14
+ |   wash(high)
+ |   ^~~~~~~~~~
 error TYP015 type sorts.ozen:14:8-14:12 args=["Food", "Value"]: The types differ (Food and Value)
 --> sorts.ozen:14
  |   wash(high)
  |        ^~~~
+info ASM013 callForm sorts.ozen:15:3-15:14 args=["wash(Knife)", "Knife |> wash"]: wash(Knife) is written in call form; write Knife |> wash
+--> sorts.ozen:15
+ |   wash(Knife)
+ |   ^~~~~~~~~~~
 error TYP015 type sorts.ozen:15:8-15:13 args=["Food", "Equipment"]: The types differ (Food and Equipment)
 --> sorts.ozen:15
  |   wash(Knife)
  |        ^~~~~
+info ASM013 callForm sorts.ozen:16:3-16:16 args=["wash(Cabbage)", "Cabbage |> wash"]: wash(Cabbage) is written in call form; write Cabbage |> wash
+--> sorts.ozen:16
+ |   wash(Cabbage)
+ |   ^~~~~~~~~~~~~
 error TYP015 type sorts.ozen:16:8-16:15 args=["Food", "Definition"]: The types differ (Food and Definition)
 --> sorts.ozen:16
  |   wash(Cabbage)
  |        ^~~~~~~
+info ASM013 callForm sorts.ozen:17:3-17:30 args=["warmTool(Knife, onion, low)", "Knife |> warmTool(onion, low)"]: warmTool(Knife, onion, low) is written in call form; write Knife |> warmTool(onion, low)
+--> sorts.ozen:17
+ |   warmTool(Knife, onion, low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type sorts.ozen:17:19-17:24 args=["Quantity", "Food"]: The types differ (Quantity and Food)
 --> sorts.ozen:17
  |   warmTool(Knife, onion, low)
  |                   ^~~~~
+info ASM013 callForm sorts.ozen:18:3-18:29 args=["warmTool(Knife, high, low)", "Knife |> warmTool(high, low)"]: warmTool(Knife, high, low) is written in call form; write Knife |> warmTool(high, low)
+--> sorts.ozen:18
+ |   warmTool(Knife, high, low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type sorts.ozen:18:19-18:23 args=["Quantity", "Value"]: The types differ (Quantity and Value)
 --> sorts.ozen:18
  |   warmTool(Knife, high, low)
  |                   ^~~~
+info ASM013 callForm sorts.ozen:19:3-19:31 args=["warmTool(Knife, Peeler, low)", "Knife |> warmTool(Peeler, low)"]: warmTool(Knife, Peeler, low) is written in call form; write Knife |> warmTool(Peeler, low)
+--> sorts.ozen:19
+ |   warmTool(Knife, Peeler, low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type sorts.ozen:19:19-19:25 args=["Quantity", "Equipment"]: The types differ (Quantity and Equipment)
 --> sorts.ozen:19
  |   warmTool(Knife, Peeler, low)
  |                   ^~~~~~
+info ASM013 callForm sorts.ozen:20:3-20:33 args=["warmTool(Knife, 1 min, carrot)", "Knife |> warmTool(1 min, carrot)"]: warmTool(Knife, 1 min, carrot) is written in call form; write Knife |> warmTool(1 min, carrot)
+--> sorts.ozen:20
+ |   warmTool(Knife, 1 min, carrot)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type sorts.ozen:20:26-20:32 args=["Heat", "Food"]: The types differ (Heat and Food)
 --> sorts.ozen:20
  |   warmTool(Knife, 1 min, carrot)
  |                          ^~~~~~
+info ASM013 callForm sorts.ozen:21:3-21:30 args=["warmTool(Knife, 2 min, 5 g)", "Knife |> warmTool(2 min, 5 g)"]: warmTool(Knife, 2 min, 5 g) is written in call form; write Knife |> warmTool(2 min, 5 g)
+--> sorts.ozen:21
+ |   warmTool(Knife, 2 min, 5 g)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type sorts.ozen:21:26-21:29 args=["Heat", "Quantity"]: The types differ (Heat and Quantity)
 --> sorts.ozen:21
  |   warmTool(Knife, 2 min, 5 g)
  |                          ^~~
+info ASM013 callForm sorts.ozen:22:3-22:33 args=["warmTool(Knife, 3 min, Peeler)", "Knife |> warmTool(3 min, Peeler)"]: warmTool(Knife, 3 min, Peeler) is written in call form; write Knife |> warmTool(3 min, Peeler)
+--> sorts.ozen:22
+ |   warmTool(Knife, 3 min, Peeler)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type sorts.ozen:22:26-22:32 args=["Heat", "Equipment"]: The types differ (Heat and Equipment)
 --> sorts.ozen:22
  |   warmTool(Knife, 3 min, Peeler)
  |                          ^~~~~~
+info ASM013 callForm sorts.ozen:23:3-23:31 args=["warmTool(potato, 4 min, low)", "potato |> warmTool(4 min, low)"]: warmTool(potato, 4 min, low) is written in call form; write potato |> warmTool(4 min, low)
+--> sorts.ozen:23
+ |   warmTool(potato, 4 min, low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type sorts.ozen:23:12-23:18 args=["Equipment", "Food"]: The types differ (Equipment and Food)
 --> sorts.ozen:23
  |   warmTool(potato, 4 min, low)
  |            ^~~~~~
+info ASM013 callForm sorts.ozen:24:3-24:30 args=["warmTool(6 min, 5 min, low)", "6 min |> warmTool(5 min, low)"]: warmTool(6 min, 5 min, low) is written in call form; write 6 min |> warmTool(5 min, low)
+--> sorts.ozen:24
+ |   warmTool(6 min, 5 min, low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type sorts.ozen:24:12-24:17 args=["Equipment", "Quantity"]: The types differ (Equipment and Quantity)
 --> sorts.ozen:24
  |   warmTool(6 min, 5 min, low)
  |            ^~~~~
+info ASM013 callForm sorts.ozen:25:3-25:29 args=["warmTool(high, 7 min, low)", "high |> warmTool(7 min, low)"]: warmTool(high, 7 min, low) is written in call form; write high |> warmTool(7 min, low)
+--> sorts.ozen:25
+ |   warmTool(high, 7 min, low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type sorts.ozen:25:12-25:16 args=["Equipment", "Value"]: The types differ (Equipment and Value)
 --> sorts.ozen:25
  |   warmTool(high, 7 min, low)
  |            ^~~~
-result error errors=13 warnings=0 infos=1
+info ASM013 callForm sorts.ozen:26:3-26:30 args=["warmTool(Knife, 8 min, low)", "Knife |> warmTool(8 min, low)"]: warmTool(Knife, 8 min, low) is written in call form; write Knife |> warmTool(8 min, low)
+--> sorts.ozen:26
+ |   warmTool(Knife, 8 min, low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm sorts.ozen:27:3-27:16 args=["wash(lettuce)", "lettuce |> wash"]: wash(lettuce) is written in call form; write lettuce |> wash
+--> sorts.ozen:27
+ |   wash(lettuce)
+ |   ^~~~~~~~~~~~~
+result error errors=13 warnings=0 infos=16
 exit 1

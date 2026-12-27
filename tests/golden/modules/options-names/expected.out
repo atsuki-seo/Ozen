@@ -6,15 +6,23 @@ warning TYP003 vagueAmount main.ozen:3:23-3:35 args=["salt"]: The amount of salt
 --> main.ozen:3
  |   ingredients { salt: [any amount] }
  |                       ^~~~~~~~~~~~
+info ASM013 callForm main.ozen:4:18-4:29 args=["mix([salt])", "[salt] |> mix"]: mix([salt]) is written in call form; write [salt] |> mix
+--> main.ozen:4
+ |   let seasoned = mix([salt])
+ |                  ^~~~~~~~~~~
 error NAM017 unknownDiagnostic opts.ozen:3:10-3:17 args=["nosuchA"]: There is no diagnostic named nosuchA
 --> opts.ozen:3
  |   warn: [nosuchA]
  |          ^~~~~~~
-result error errors=1 warnings=1 infos=1
+result error errors=1 warnings=1 infos=2
 exit 1
+info ASM013 callForm main.ozen:4:18-4:29 args=["mix([salt])", "[salt] |> mix"]: mix([salt]) is written in call form; write [salt] |> mix
+--> main.ozen:4
+ |   let seasoned = mix([salt])
+ |                  ^~~~~~~~~~~
 error NAM017 unknownDiagnostic opts.ozen:3:10-3:17 args=["nosuchA"]: There is no diagnostic named nosuchA
 --> opts.ozen:3
  |   warn: [nosuchA]
  |          ^~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

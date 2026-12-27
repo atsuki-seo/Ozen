@@ -37,9 +37,21 @@ error REC004 positionMissing origin-choose.ozen:4:3-4:61 args=["wash"]: wash has
 --> origin-choose.ozen:4
  |   let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-choose.ozen:4:16-4:61 args=["cookRice(soak(wash(rice), 30 min), riceWater)", "soak(wash(rice), 30 min) |> cookRice(riceWater)"]: cookRice(soak(wash(rice), 30 min), riceWater) is written in call form; write soak(wash(rice), 30 min) |> cookRice(riceWater)
+--> origin-choose.ozen:4
+ |   let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen origin-choose.ozen:4:16-4:61 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> origin-choose.ozen:4
  |   let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=5 warnings=0 infos=2
+info ASM013 callForm origin-choose.ozen:4:25-4:49 args=["soak(wash(rice), 30 min)", "wash(rice) |> soak(30 min)"]: soak(wash(rice), 30 min) is written in call form; write wash(rice) |> soak(30 min)
+--> origin-choose.ozen:4
+ |   let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
+ |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-choose.ozen:4:30-4:40 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> origin-choose.ozen:4
+ |   let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
+ |                              ^~~~~~~~~~
+result error errors=5 warnings=0 infos=5
 exit 1

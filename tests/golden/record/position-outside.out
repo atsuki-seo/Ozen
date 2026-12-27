@@ -2,6 +2,10 @@ info SCH009 criticalPath position-outside.ozen:5:8-5:13 args=["360 s"]: The crit
 --> position-outside.ozen:5
  | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 2) {
  |        ^~~~~
+info ASM013 callForm position-outside.ozen:7:16-7:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> position-outside.ozen:7
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1..3)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged position-outside.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> position-outside.ozen:7
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1..3)
@@ -10,10 +14,14 @@ error REC006 unknownPosition position-outside.ozen:7:62-7:66 args=["step", "3", 
 --> position-outside.ozen:7
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1..3)
  |                                                              ^~~~
+info ASM013 callForm position-outside.ozen:8:16-8:35 args=["rest(warmed, 1 min)", "warmed |> rest(1 min)"]: rest(warmed, 1 min) is written in call form; write warmed |> rest(1 min)
+--> position-outside.ozen:8
+ |   let rested = rest(warmed, 1 min) @source(step: 2, note: 1)
+ |                ^~~~~~~~~~~~~~~~~~~
 error REC006 unknownPosition position-outside.ozen:8:59-8:60 args=["note", "1", "0"]: note line 1 is outside the 0 lines that @lines declares
 --> position-outside.ozen:8
  |   let rested = rest(warmed, 1 min) @source(step: 2, note: 1)
  |                                                           ^
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=4
 exit 1

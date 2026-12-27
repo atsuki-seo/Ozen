@@ -27,10 +27,22 @@ info SCH009 criticalPath effect-raise.ozen:2:8-2:16 args=["1500 s"]: The critica
 --> effect-raise.ozen:2
  | recipe untilPar {
  |        ^~~~~~~~
+info ASM013 callForm effect-raise.ozen:8:16-8:61 args=["boil(carrot, boilWater(boilingWater), 10 min)", "carrot |> boil(boilWater(boilingWater), 10 min)"]: boil(carrot, boilWater(boilingWater), 10 min) is written in call form; write carrot |> boil(boilWater(boilingWater), 10 min)
+--> effect-raise.ozen:8
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged effect-raise.ozen:8:16-8:61 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> effect-raise.ozen:8
  |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-raise.ozen:8:29-8:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> effect-raise.ozen:8
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-raise.ozen:9:3-9:57 args=["simmer([boiled, onion], 5 min, until: doneness >= par)", "[boiled, onion] |> simmer(5 min, until: doneness >= par)"]: simmer([boiled, onion], 5 min, until: doneness >= par) is written in call form; write [boiled, onion] |> simmer(5 min, until: doneness >= par)
+--> effect-raise.ozen:9
+ |   simmer([boiled, onion], 5 min, until: doneness >= par)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST001 unevenAddition effect-raise.ozen:9:3-9:57 args=["Carrot", "Onion"]: Onion is added raw after Carrot is heated, so they cook unevenly
 --> effect-raise.ozen:9
  |   simmer([boiled, onion], 5 min, until: doneness >= par)
@@ -47,10 +59,22 @@ info SCH009 criticalPath effect-raise.ozen:11:8-11:17 args=["1380 s"]: The criti
 --> effect-raise.ozen:11
  | recipe parboiled {
  |        ^~~~~~~~~
+info ASM013 callForm effect-raise.ozen:18:16-18:61 args=["boil(carrot, boilWater(boilingWater), 10 min)", "carrot |> boil(boilWater(boilingWater), 10 min)"]: boil(carrot, boilWater(boilingWater), 10 min) is written in call form; write carrot |> boil(boilWater(boilingWater), 10 min)
+--> effect-raise.ozen:18
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged effect-raise.ozen:18:16-18:61 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> effect-raise.ozen:18
  |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-raise.ozen:18:29-18:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> effect-raise.ozen:18
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-raise.ozen:19:3-19:60 args=["parboil([boiled, onion], boilWater(boilingWater2), 3 min)", "[boiled, onion] |> parboil(boilWater(boilingWater2), 3 min)"]: parboil([boiled, onion], boilWater(boilingWater2), 3 min) is written in call form; write [boiled, onion] |> parboil(boilWater(boilingWater2), 3 min)
+--> effect-raise.ozen:19
+ |   parboil([boiled, onion], boilWater(boilingWater2), 3 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged effect-raise.ozen:19:3-19:60 args=["parboil", "Onion", "par"]: parboil is not checked against the estimates for Onion at par, for which they have no heating data; check that it is cooked through
 --> effect-raise.ozen:19
  |   parboil([boiled, onion], boilWater(boilingWater2), 3 min)
@@ -59,10 +83,22 @@ error SAF007 soilServed effect-raise.ozen:19:3-19:60 args=["Carrot"]: The Carrot
 --> effect-raise.ozen:19
  |   parboil([boiled, onion], boilWater(boilingWater2), 3 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-raise.ozen:19:28-19:52 args=["boilWater(boilingWater2)", "boilingWater2 |> boilWater"]: boilWater(boilingWater2) is written in call form; write boilingWater2 |> boilWater
+--> effect-raise.ozen:19
+ |   parboil([boiled, onion], boilWater(boilingWater2), 3 min)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath effect-raise.ozen:21:8-21:18 args=["420 s"]: The critical path is 420 s
 --> effect-raise.ozen:21
  | recipe friedAgain {
  |        ^~~~~~~~~~
+info ASM013 callForm effect-raise.ozen:27:16-27:41 args=["deepFry(pork, oil, 5 min)", "pork |> deepFry(oil, 5 min)"]: deepFry(pork, oil, 5 min) is written in call form; write pork |> deepFry(oil, 5 min)
+--> effect-raise.ozen:27
+ |   let golden = deepFry(pork, oil, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-raise.ozen:28:3-28:32 args=["fry([golden, cabbage], 2 min)", "[golden, cabbage] |> fry(2 min)"]: fry([golden, cabbage], 2 min) is written in call form; write [golden, cabbage] |> fry(2 min)
+--> effect-raise.ozen:28
+ |   fry([golden, cabbage], 2 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=2 warnings=1 infos=7
+result error errors=2 warnings=1 infos=16
 exit 1

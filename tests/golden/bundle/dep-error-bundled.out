@@ -6,6 +6,10 @@ info ASM007 provisionalValue dep-error-bundled.ozen:16:16-16:38 args=["cut"]: Th
 --> dep-error-bundled.ozen:16
  |   let sliced = cut(ham, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm dep-error-bundled.ozen:16:16-16:38 args=["cut(ham, style: slice)", "ham |> cut(style: slice)"]: cut(ham, style: slice) is written in call form; write ham |> cut(style: slice)
+--> dep-error-bundled.ozen:16
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment dep-error-bundled.ozen:19:6-19:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> dep-error-bundled.ozen:19
  | menu dinner(people: 1) {
@@ -22,13 +26,17 @@ error NAM001 undefined dep-error-bundled.ozen:28:24-28:31 args=["Hazzard", "Haza
 --> dep-error-bundled.ozen:28
  | ingredient Ham : Meat, Hazzard {
  |                        ^~~~~~~
-result error errors=2 warnings=0 infos=4
+result error errors=2 warnings=0 infos=5
 exit 1
 error SAF008 safetyUnknown dep-error-bundled.ozen:15:17-15:31 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
 --> dep-error-bundled.ozen:15
  |   ingredients { ham: Ham 200 g }
  |                 ^~~~~~~~~~~~~~
 info ASM007 provisionalValue dep-error-bundled.ozen:16:16-16:38 args=["cut"]: The time to cut is a provisional value
+--> dep-error-bundled.ozen:16
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm dep-error-bundled.ozen:16:16-16:38 args=["cut(ham, style: slice)", "ham |> cut(style: slice)"]: cut(ham, style: slice) is written in call form; write ham |> cut(style: slice)
 --> dep-error-bundled.ozen:16
  |   let sliced = cut(ham, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~
@@ -44,5 +52,5 @@ info ASM007 provisionalValue dep-error-bundled.ozen:22:5-22:42 args=["plate"]: T
 --> dep-error-bundled.ozen:22
  |     plate perPerson on Platter { sliced }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=5
 exit 1

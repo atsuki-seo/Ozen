@@ -2,10 +2,14 @@ info SCH009 criticalPath liquid-soup-bowl.ozen:2:8-2:17 args=["960 s"]: The crit
 --> liquid-soup-bowl.ozen:2
  | recipe onionSoup {
  |        ^~~~~~~~~
+info ASM013 callForm liquid-soup-bowl.ozen:8:14-8:45 args=["simmer([dashi, onions], 10 min)", "[dashi, onions] |> simmer(10 min)"]: simmer([dashi, onions], 10 min) is written in call form; write [dashi, onions] |> simmer(10 min)
+--> liquid-soup-bowl.ozen:8
+ |   let soup = simmer([dashi, onions], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged liquid-soup-bowl.ozen:8:14-8:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> liquid-soup-bowl.ozen:8
  |   let soup = simmer([dashi, onions], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

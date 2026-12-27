@@ -6,9 +6,17 @@ warning NAM018 expectUnfulfilled expect-unfulfilled.ozen:3:44-3:60 args=["unende
 --> expect-unfulfilled.ozen:3
  |   let (portion, rest) = split(rice, 100 g) @expect(unended)
  |                                            ^~~~~~~~~~~~~~~~
+info ASM013 callForm expect-unfulfilled.ozen:4:16-4:29 args=["wash(portion)", "portion |> wash"]: wash(portion) is written in call form; write portion |> wash
+--> expect-unfulfilled.ozen:4
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
 error SAF001 undercooked expect-unfulfilled.ozen:4:16-4:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> expect-unfulfilled.ozen:4
  |   let washed = wash(portion)
  |                ^~~~~~~~~~~~~
-result error errors=1 warnings=1 infos=1
+info ASM013 callForm expect-unfulfilled.ozen:5:3-5:14 args=["store(rest)", "rest |> store"]: store(rest) is written in call form; write rest |> store
+--> expect-unfulfilled.ozen:5
+ |   store(rest)
+ |   ^~~~~~~~~~~
+result error errors=1 warnings=1 infos=3
 exit 1

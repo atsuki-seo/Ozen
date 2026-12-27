@@ -2,9 +2,13 @@ info SCH009 criticalPath unitless-time.ozen:1:8-1:18 args=["33 s"]: The critical
 --> unitless-time.ozen:1
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
+info ASM013 callForm unitless-time.ozen:5:15-5:35 args=["fry(egg |> crack, 3)", "egg |> crack |> fry(3)"]: fry(egg |> crack, 3) is written in call form; write egg |> crack |> fry(3)
+--> unitless-time.ozen:5
+ |   let fried = fry(egg |> crack, 3)
+ |               ^~~~~~~~~~~~~~~~~~~~
 error TYP001 dimension unitless-time.ozen:5:33-5:34 args=["Dimensionless", "Time"]: The dimensions differ (Dimensionless and Time)
 --> unitless-time.ozen:5
  |   let fried = fry(egg |> crack, 3)
  |                                 ^
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

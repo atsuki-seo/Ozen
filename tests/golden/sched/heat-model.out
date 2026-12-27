@@ -14,7 +14,23 @@ info ASM010 estimatedDuration heat-model.ozen:7:19-7:84 args=["simmer", "720..10
 --> heat-model.ozen:7
  |   let smallStew = simmer(cut(a, style: dice, size: 20 mm), until: doneness >= done)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-model.ozen:7:19-7:84 args=["simmer(cut(a, style: dice, size: 20 mm), until: doneness >= done)", "cut(a, style: dice, size: 20 mm) |> simmer(until: doneness >= done)"]: simmer(cut(a, style: dice, size: 20 mm), until: doneness >= done) is written in call form; write cut(a, style: dice, size: 20 mm) |> simmer(until: doneness >= done)
+--> heat-model.ozen:7
+ |   let smallStew = simmer(cut(a, style: dice, size: 20 mm), until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-model.ozen:7:26-7:58 args=["cut(a, style: dice, size: 20 mm)", "a |> cut(style: dice, size: 20 mm)"]: cut(a, style: dice, size: 20 mm) is written in call form; write a |> cut(style: dice, size: 20 mm)
+--> heat-model.ozen:7
+ |   let smallStew = simmer(cut(a, style: dice, size: 20 mm), until: doneness >= done)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-model.ozen:8:3-8:21 args=["discard(smallStew)", "smallStew |> discard"]: discard(smallStew) is written in call form; write smallStew |> discard
+--> heat-model.ozen:8
+ |   discard(smallStew)
+ |   ^~~~~~~~~~~~~~~~~~
 info ASM010 estimatedDuration heat-model.ozen:9:19-9:84 args=["simmer", "1440..2160 s", "heating"]: The time of simmer is estimated as 1440..2160 s by heating
+--> heat-model.ozen:9
+ |   let largeStew = simmer(cut(b, style: dice, size: 40 mm), until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-model.ozen:9:19-9:84 args=["simmer(cut(b, style: dice, size: 40 mm), until: doneness >= done)", "cut(b, style: dice, size: 40 mm) |> simmer(until: doneness >= done)"]: simmer(cut(b, style: dice, size: 40 mm), until: doneness >= done) is written in call form; write cut(b, style: dice, size: 40 mm) |> simmer(until: doneness >= done)
 --> heat-model.ozen:9
  |   let largeStew = simmer(cut(b, style: dice, size: 40 mm), until: doneness >= done)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -22,6 +38,10 @@ error SAF007 soilServed heat-model.ozen:9:19-9:84 args=["Carrot"]: The Carrot st
 --> heat-model.ozen:9
  |   let largeStew = simmer(cut(b, style: dice, size: 40 mm), until: doneness >= done)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-model.ozen:9:26-9:58 args=["cut(b, style: dice, size: 40 mm)", "b |> cut(style: dice, size: 40 mm)"]: cut(b, style: dice, size: 40 mm) is written in call form; write b |> cut(style: dice, size: 40 mm)
+--> heat-model.ozen:9
+ |   let largeStew = simmer(cut(b, style: dice, size: 40 mm), until: doneness >= done)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=8
 exit 1

@@ -19,13 +19,25 @@ error REC004 positionMissing schedule-estimate.ozen:4:3-4:51 args=["peel"]: peel
 --> schedule-estimate.ozen:4
  |   let sliced = cut(peel(onion), slice, size: 3 mm)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-estimate.ozen:4:16-4:51 args=["cut(peel(onion), slice, size: 3 mm)", "peel(onion) |> cut(slice, size: 3 mm)"]: cut(peel(onion), slice, size: 3 mm) is written in call form; write peel(onion) |> cut(slice, size: 3 mm)
+--> schedule-estimate.ozen:4
+ |   let sliced = cut(peel(onion), slice, size: 3 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-estimate.ozen:4:20-4:31 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> schedule-estimate.ozen:4
+ |   let sliced = cut(peel(onion), slice, size: 3 mm)
+ |                    ^~~~~~~~~~~
 error REC004 positionMissing schedule-estimate.ozen:5:3-5:65 args=["fry"]: fry has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-estimate.ozen:5
  |   let fried = fry(sliced, heat: medium, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-estimate.ozen:5:15-5:65 args=["fry(sliced, heat: medium, until: doneness >= done)", "sliced |> fry(heat: medium, until: doneness >= done)"]: fry(sliced, heat: medium, until: doneness >= done) is written in call form; write sliced |> fry(heat: medium, until: doneness >= done)
+--> schedule-estimate.ozen:5
+ |   let fried = fry(sliced, heat: medium, until: doneness >= done)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-estimate.ozen:5:15-5:65 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> schedule-estimate.ozen:5
  |   let fried = fry(sliced, heat: medium, until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=5 warnings=1 infos=0
+result error errors=5 warnings=1 infos=3
 exit 1

@@ -6,10 +6,22 @@ info SCH009 criticalPath wait-user-action.ozen:7:8-7:11 args=["9480 s"]: The cri
 --> wait-user-action.ozen:7
  | recipe sat {
  |        ^~~
+info ASM013 callForm wait-user-action.ozen:9:15-9:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-user-action.ozen:9
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-user-action.ozen:10:15-10:30 args=["sit(fried, 1 h)", "fried |> sit(1 h)"]: sit(fried, 1 h) is written in call form; write fried |> sit(1 h)
+--> wait-user-action.ozen:10
+ |   let first = sit(fried, 1 h)
+ |               ^~~~~~~~~~~~~~~
+info ASM013 callForm wait-user-action.ozen:11:16-11:34 args=["rest(first, 1.5 h)", "first |> rest(1.5 h)"]: rest(first, 1.5 h) is written in call form; write first |> rest(1.5 h)
+--> wait-user-action.ozen:11
+ |   let second = rest(first, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-user-action.ozen:11:16-11:34 args=["Chicken", "9000 s", "7200 s"]: Chicken waits 9000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-user-action.ozen:11
  |   let second = rest(first, 1.5 h)
  |                ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=5
 exit 0

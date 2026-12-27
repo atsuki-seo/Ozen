@@ -10,9 +10,21 @@ error TYP006 stateRequired level-compare.ozen:20:18-20:29 args=["serveHot", "x",
 --> level-compare.ozen:20
  |   let warmOnly = a |> reheat |> serveHot
  |                  ^~~~~~~~~~~
+info ASM013 callForm level-compare.ozen:21:3-21:20 args=["discard(warmOnly)", "warmOnly |> discard"]: discard(warmOnly) is written in call form; write warmOnly |> discard
+--> level-compare.ozen:21
+ |   discard(warmOnly)
+ |   ^~~~~~~~~~~~~~~~~
+info ASM013 callForm level-compare.ozen:23:3-23:18 args=["discard(boiled)", "boiled |> discard"]: discard(boiled) is written in call form; write boiled |> discard
+--> level-compare.ozen:23
+ |   discard(boiled)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm level-compare.ozen:25:3-25:18 args=["discard(cooled)", "cooled |> discard"]: discard(cooled) is written in call form; write cooled |> discard
+--> level-compare.ozen:25
+ |   discard(cooled)
+ |   ^~~~~~~~~~~~~~~
 error TYP006 stateRequired level-compare.ozen:26:18-26:19 args=["serveCold", "x", "d"]: d is not in the state that serveCold needs for x
 --> level-compare.ozen:26
  |   let roomTemp = d |> serveCold
  |                  ^
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=5
 exit 1

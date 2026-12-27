@@ -6,5 +6,9 @@ error LIN006 unended unused-if.ozen:9:9-9:18 args=["carrotCut", "Carrot<form: pi
 --> unused-if.ozen:9
  |     let carrotCut = carrot |> peel |> cut(rollCut, 20 mm)
  |         ^~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm unused-if.ozen:11:14-11:47 args=["simmer([water, onionCut], 15 min)", "[water, onionCut] |> simmer(15 min)"]: simmer([water, onionCut], 15 min) is written in call form; write [water, onionCut] |> simmer(15 min)
+--> unused-if.ozen:11
+ |   let soup = simmer([water, onionCut], 15 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

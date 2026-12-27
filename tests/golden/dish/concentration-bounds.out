@@ -2,10 +2,18 @@ info SCH009 criticalPath concentration-bounds.ozen:14:8-14:14 args=["900 s"]: Th
 --> concentration-bounds.ozen:14
  | recipe inside -> OnionSoup {
  |        ^~~~~~
+info ASM013 callForm concentration-bounds.ozen:20:14-20:79 args=["simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)", "[onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)
+--> concentration-bounds.ozen:20
+ |   let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration-bounds.ozen:22:8-22:12 args=["0 s"]: The critical path is 0 s
 --> concentration-bounds.ozen:22
  | recipe ends -> Syrup {
  |        ^~~~
+info ASM013 callForm concentration-bounds.ozen:27:15-27:37 args=["combine([sugar, salt])", "[sugar, salt] |> combine"]: combine([sugar, salt]) is written in call form; write [sugar, salt] |> combine
+--> concentration-bounds.ozen:27
+ |   let mixed = combine([sugar, salt])
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration-bounds.ozen:29:8-29:13 args=["900 s"]: The critical path is 900 s
 --> concentration-bounds.ozen:29
  | recipe point -> PointSoup {
@@ -16,5 +24,9 @@ error TYP041 concentrationMismatch concentration-bounds.ozen:29:17-29:26 args=["
 --> concentration-bounds.ozen:29
  | recipe point -> PointSoup {
  |                 ^~~~~~~~~
-result error errors=1 warnings=0 infos=3
+info ASM013 callForm concentration-bounds.ozen:35:14-35:79 args=["simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)", "[onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)
+--> concentration-bounds.ozen:35
+ |   let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=6
 exit 1

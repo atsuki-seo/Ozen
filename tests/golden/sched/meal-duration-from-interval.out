@@ -7,6 +7,18 @@ schedule dinner level=1 cooks=1
   serve main at 180
   serve sweets at 1620
   total 1620
+info ASM013 callForm meal-duration-from-interval.ozen:10:17-10:38 args=["chopA(lettuce, 2 min)", "lettuce |> chopA(2 min)"]: chopA(lettuce, 2 min) is written in call form; write lettuce |> chopA(2 min)
+--> meal-duration-from-interval.ozen:10
+ |   let chopped = chopA(lettuce, 2 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meal-duration-from-interval.ozen:16:16-16:32 args=["rest(ice, 5 min)", "ice |> rest(5 min)"]: rest(ice, 5 min) is written in call form; write ice |> rest(5 min)
+--> meal-duration-from-interval.ozen:16
+ |   let rested = rest(ice, 5 min)
+ |                ^~~~~~~~~~~~~~~~
+info ASM013 callForm meal-duration-from-interval.ozen:17:17-17:37 args=["chopA(rested, 3 min)", "rested |> chopA(3 min)"]: chopA(rested, 3 min) is written in call form; write rested |> chopA(3 min)
+--> meal-duration-from-interval.ozen:17
+ |   let whipped = chopA(rested, 3 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment meal-duration-from-interval.ozen:19:6-19:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> meal-duration-from-interval.ozen:19
  | menu dinner {
@@ -15,5 +27,5 @@ info ASM007 provisionalValue meal-duration-from-interval.ozen:23:5-23:48 args=["
 --> meal-duration-from-interval.ozen:23
  |     plate perPerson on FlatPlate { saladPlate }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=5
 exit 0

@@ -10,9 +10,17 @@ error LIN006 unended nested-annotations.ozen:8:7-8:17 args=["washedRice", "Rice<
 --> nested-annotations.ozen:8
  |   let washedRice = wash(bowlRice)
  |       ^~~~~~~~~~
+info ASM013 callForm nested-annotations.ozen:8:20-8:34 args=["wash(bowlRice)", "bowlRice |> wash"]: wash(bowlRice) is written in call form; write bowlRice |> wash
+--> nested-annotations.ozen:8
+ |   let washedRice = wash(bowlRice)
+ |                    ^~~~~~~~~~~~~~
+info ASM013 callForm nested-annotations.ozen:9:23-9:40 args=["wash(bowlSprouts)", "bowlSprouts |> wash"]: wash(bowlSprouts) is written in call form; write bowlSprouts |> wash
+--> nested-annotations.ozen:9
+ |   let washedSprouts = wash(bowlSprouts)
+ |                       ^~~~~~~~~~~~~~~~~
 error SAF001 undercooked nested-annotations.ozen:9:23-9:40 args=["BeanSprouts", "raw"]: BeanSprouts is undercooked (raw)
 --> nested-annotations.ozen:9
  |   let washedSprouts = wash(bowlSprouts)
  |                       ^~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=3
 exit 1

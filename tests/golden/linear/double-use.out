@@ -2,6 +2,10 @@ info SCH009 criticalPath double-use.ozen:1:8-1:13 args=["210 s"]: The critical p
 --> double-use.ozen:1
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm double-use.ozen:4:3-4:18 args=["discard(washed)", "washed |> discard"]: discard(washed) is written in call form; write washed |> discard
+--> double-use.ozen:4
+ |   discard(washed)
+ |   ^~~~~~~~~~~~~~~
 error LIN001 doubleUse double-use.ozen:5:21-5:25 args=["rice"] firstUse double-use.ozen:3:16-3:20: rice is used twice
 --> double-use.ozen:5
  |   let washedAgain = rice |> wash
@@ -10,5 +14,5 @@ error SAF001 undercooked double-use.ozen:5:21-5:33 args=["Rice", "raw"]: Rice is
 --> double-use.ozen:5
  |   let washedAgain = rice |> wash
  |                     ^~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

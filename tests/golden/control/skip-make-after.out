@@ -2,6 +2,10 @@ info ASM007 provisionalValue skip-make-after.ozen:22:3-22:15 args=["discard"]: T
 --> skip-make-after.ozen:22
  |   discard(egg)
  |   ^~~~~~~~~~~~
+info ASM013 callForm skip-make-after.ozen:22:3-22:15 args=["discard(egg)", "egg |> discard"]: discard(egg) is written in call form; write egg |> discard
+--> skip-make-after.ozen:22
+ |   discard(egg)
+ |   ^~~~~~~~~~~~
 info ASM002 noPlating skip-make-after.ozen:27:8-27:12 args=["main"]: main has no plating, so it is scheduled only up to cooking
 --> skip-make-after.ozen:27
  | recipe main {
@@ -26,9 +30,13 @@ info ASM007 provisionalValue skip-make-after.ozen:33:16-33:35 args=["wash"]: The
 --> skip-make-after.ozen:33
  |   let second = wash(rice / result)
  |                ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm skip-make-after.ozen:33:16-33:35 args=["wash(rice / result)", "rice / result |> wash"]: wash(rice / result) is written in call form; write rice / result |> wash
+--> skip-make-after.ozen:33
+ |   let second = wash(rice / result)
+ |                ^~~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic skip-make-after.ozen:33:21-33:34 args=["/", "Food"]: / does not combine foods; use mix([a, b]) or another action
 --> skip-make-after.ozen:33
  |   let second = wash(rice / result)
  |                     ^~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=7
+result error errors=1 warnings=0 infos=9
 exit 1

@@ -10,6 +10,10 @@ info ASM002 noPlating count-huge.ozen:12:8-12:13 args=["salad"]: salad has no pl
 --> count-huge.ozen:12
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm count-huge.ozen:16:17-16:30 args=["trim(lettuce)", "lettuce |> trim"]: trim(lettuce) is written in call form; write lettuce |> trim
+--> count-huge.ozen:16
+ |   let trimmed = trim(lettuce)
+ |                 ^~~~~~~~~~~~~
 error KIT002 requiresUnmet count-huge.ozen:16:17-16:30 args=["CuttingSurface"]: The kitchen has no CuttingSurface
 --> count-huge.ozen:16
  |   let trimmed = trim(lettuce)
@@ -18,5 +22,9 @@ info ASM007 provisionalValue count-huge.ozen:17:3-17:19 args=["discard"]: The ti
 --> count-huge.ozen:17
  |   discard(trimmed)
  |   ^~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+info ASM013 callForm count-huge.ozen:17:3-17:19 args=["discard(trimmed)", "trimmed |> discard"]: discard(trimmed) is written in call form; write trimmed |> discard
+--> count-huge.ozen:17
+ |   discard(trimmed)
+ |   ^~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=4
 exit 1

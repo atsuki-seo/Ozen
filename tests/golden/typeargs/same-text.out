@@ -2,6 +2,10 @@ info SCH009 criticalPath same-text.ozen:2:8-2:18 args=["180 s"]: The critical pa
 --> same-text.ozen:2
  | recipe fitsResult -> Carrot<form: pieces(dice, 20..40 mm)> {
  |        ^~~~~~~~~~
+info ASM013 callForm same-text.ozen:4:16-4:40 args=["cut(carrot, dice, 30 mm)", "carrot |> cut(dice, 30 mm)"]: cut(carrot, dice, 30 mm) is written in call form; write carrot |> cut(dice, 30 mm)
+--> same-text.ozen:4
+ |   let pieces = cut(carrot, dice, 30 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed same-text.ozen:4:16-4:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> same-text.ozen:4
  |   let pieces = cut(carrot, dice, 30 mm)
@@ -14,6 +18,10 @@ error TYP019 outputMismatch same-text.ozen:6:23-6:60 args=["largeResult", "Carro
 --> same-text.ozen:6
  | recipe largeResult -> Carrot<form: pieces(dice, 20..40 mm)> {
  |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm same-text.ozen:8:16-8:40 args=["cut(carrot, dice, 50 mm)", "carrot |> cut(dice, 50 mm)"]: cut(carrot, dice, 50 mm) is written in call form; write carrot |> cut(dice, 50 mm)
+--> same-text.ozen:8
+ |   let pieces = cut(carrot, dice, 50 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed same-text.ozen:8:16-8:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> same-text.ozen:8
  |   let pieces = cut(carrot, dice, 50 mm)
@@ -26,6 +34,10 @@ info TYP019 outputMismatch same-text.ozen:10:24-10:61 args=["partlyResult", "Car
 --> same-text.ozen:10
  | recipe partlyResult -> Carrot<form: pieces(dice, 20..40 mm)> {
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm same-text.ozen:12:16-12:44 args=["cut(carrot, dice, 35..45 mm)", "carrot |> cut(dice, 35..45 mm)"]: cut(carrot, dice, 35..45 mm) is written in call form; write carrot |> cut(dice, 35..45 mm)
+--> same-text.ozen:12
+ |   let pieces = cut(carrot, dice, 35..45 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed same-text.ozen:12:16-12:44 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> same-text.ozen:12
  |   let pieces = cut(carrot, dice, 35..45 mm)
@@ -34,10 +46,18 @@ info SCH009 criticalPath same-text.ozen:14:8-14:16 args=["210 s"]: The critical 
 --> same-text.ozen:14
  | recipe required {
  |        ^~~~~~~~
+info ASM013 callForm same-text.ozen:21:3-21:19 args=["discard(fitting)", "fitting |> discard"]: discard(fitting) is written in call form; write fitting |> discard
+--> same-text.ozen:21
+ |   discard(fitting)
+ |   ^~~~~~~~~~~~~~~~
 error TYP006 stateRequired same-text.ozen:22:18-22:43 args=["medium", "x", "large |> cut(dice, 50 mm)"]: large |> cut(dice, 50 mm) is not in the state that medium needs for x
 --> same-text.ozen:22
  |   let oversize = large |> cut(dice, 50 mm) |> medium
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm same-text.ozen:23:3-23:20 args=["discard(oversize)", "oversize |> discard"]: discard(oversize) is written in call form; write oversize |> discard
+--> same-text.ozen:23
+ |   discard(oversize)
+ |   ^~~~~~~~~~~~~~~~~
 error SAF007 soilServed same-text.ozen:24:21-24:61 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> same-text.ozen:24
  |   let overlapping = partly |> cut(dice, 35..45 mm) |> medium
@@ -46,5 +66,5 @@ info TYP006 stateRequired same-text.ozen:24:21-24:51 args=["medium", "x", "partl
 --> same-text.ozen:24
  |   let overlapping = partly |> cut(dice, 35..45 mm) |> medium
  |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=6 warnings=0 infos=6
+result error errors=6 warnings=0 infos=11
 exit 1

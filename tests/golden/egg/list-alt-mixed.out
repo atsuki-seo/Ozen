@@ -2,6 +2,10 @@ info SCH009 criticalPath list-alt-mixed.ozen:1:8-1:13 args=["180 s"]: The critic
 --> list-alt-mixed.ozen:1
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm list-alt-mixed.ozen:6:16-6:49 args=["cut([carrot, onion], slice, 3 mm)", "[carrot, onion] |> cut(slice, 3 mm)"]: cut([carrot, onion], slice, 3 mm) is written in call form; write [carrot, onion] |> cut(slice, 3 mm)
+--> list-alt-mixed.ozen:6
+ |   let sliced = cut([carrot, onion], slice, 3 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed list-alt-mixed.ozen:6:16-6:49 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-alt-mixed.ozen:6
  |   let sliced = cut([carrot, onion], slice, 3 mm)
@@ -10,5 +14,5 @@ error TYP006 stateRequired list-alt-mixed.ozen:6:29-6:34 args=["cut", "x", "onio
 --> list-alt-mixed.ozen:6
  |   let sliced = cut([carrot, onion], slice, 3 mm)
  |                             ^~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

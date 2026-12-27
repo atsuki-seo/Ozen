@@ -6,6 +6,14 @@ info EST016 heatingNotJudged ok-units.ozen:8:16-8:91 args=["boil", "Potato", "do
 --> ok-units.ozen:8
  |   let sliced = potato |> peel |> cut(slice, 3 mm) |> boil(boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm ok-units.ozen:8:59-8:82 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> ok-units.ozen:8
+ |   let sliced = potato |> peel |> cut(slice, 3 mm) |> boil(boilWater(boilingWater), 10 min)
+ |                                                           ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm ok-units.ozen:9:14-9:38 args=["combine([fried, sliced])", "[fried, sliced] |> combine"]: combine([fried, sliced]) is written in call form; write [fried, sliced] |> combine
+--> ok-units.ozen:9
+ |   let dish = combine([fried, sliced])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=4
 exit 0

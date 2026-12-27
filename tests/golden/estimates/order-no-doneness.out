@@ -6,6 +6,14 @@ info SCH009 criticalPath order-no-doneness.ozen:10:8-10:17 args=["1080 s"]: The 
 --> order-no-doneness.ozen:10
  | recipe stoneSoup {
  |        ^~~~~~~~~
+info ASM013 callForm order-no-doneness.ozen:16:16-16:37 args=["simmer(leaves, 5 min)", "leaves |> simmer(5 min)"]: simmer(leaves, 5 min) is written in call form; write leaves |> simmer(5 min)
+--> order-no-doneness.ozen:16
+ |   let cooked = simmer(leaves, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm order-no-doneness.ozen:17:14-17:46 args=["simmer([cooked, pebble], 10 min)", "[cooked, pebble] |> simmer(10 min)"]: simmer([cooked, pebble], 10 min) is written in call form; write [cooked, pebble] |> simmer(10 min)
+--> order-no-doneness.ozen:17
+ |   let soup = simmer([cooked, pebble], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=3
 exit 0

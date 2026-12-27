@@ -2,6 +2,10 @@ info SCH009 criticalPath named-positional.ozen:4:8-4:13 args=["180 s"]: The crit
 --> named-positional.ozen:4
  | recipe named -> Carrot<form: pieces(style: dice, size: 20..40 mm)> {
  |        ^~~~~
+info ASM013 callForm named-positional.ozen:6:16-6:53 args=["cut(carrot, size: 30 mm, style: dice)", "carrot |> cut(size: 30 mm, style: dice)"]: cut(carrot, size: 30 mm, style: dice) is written in call form; write carrot |> cut(size: 30 mm, style: dice)
+--> named-positional.ozen:6
+ |   let pieces = cut(carrot, size: 30 mm, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed named-positional.ozen:6:16-6:53 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> named-positional.ozen:6
  |   let pieces = cut(carrot, size: 30 mm, style: dice)
@@ -10,21 +14,41 @@ info SCH009 criticalPath named-positional.ozen:8:8-8:16 args=["210 s"]: The crit
 --> named-positional.ozen:8
  | recipe required {
  |        ^~~~~~~~
+info ASM013 callForm named-positional.ozen:18:3-18:22 args=["discard(inPosition)", "inPosition |> discard"]: discard(inPosition) is written in call form; write inPosition |> discard
+--> named-positional.ozen:18
+ |   discard(inPosition)
+ |   ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm named-positional.ozen:20:3-20:18 args=["discard(inName)", "inName |> discard"]: discard(inName) is written in call form; write inName |> discard
+--> named-positional.ozen:20
+ |   discard(inName)
+ |   ^~~~~~~~~~~~~~~
 error TYP006 stateRequired named-positional.ozen:21:23-21:48 args=["byPosition", "x", "third |> cut(dice, 50 mm)"]: third |> cut(dice, 50 mm) is not in the state that byPosition needs for x
 --> named-positional.ozen:21
  |   let largePosition = third |> cut(dice, 50 mm) |> byPosition
  |                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm named-positional.ozen:22:3-22:25 args=["discard(largePosition)", "largePosition |> discard"]: discard(largePosition) is written in call form; write largePosition |> discard
+--> named-positional.ozen:22
+ |   discard(largePosition)
+ |   ^~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired named-positional.ozen:23:19-23:45 args=["byName", "x", "fourth |> cut(dice, 50 mm)"]: fourth |> cut(dice, 50 mm) is not in the state that byName needs for x
 --> named-positional.ozen:23
  |   let largeName = fourth |> cut(dice, 50 mm) |> byName
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm named-positional.ozen:24:3-24:21 args=["discard(largeName)", "largeName |> discard"]: discard(largeName) is written in call form; write largeName |> discard
+--> named-positional.ozen:24
+ |   discard(largeName)
+ |   ^~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired named-positional.ozen:25:20-25:46 args=["byName", "x", "fifth |> cut(slice, 30 mm)"]: fifth |> cut(slice, 30 mm) is not in the state that byName needs for x
 --> named-positional.ozen:25
  |   let otherStyle = fifth |> cut(slice, 30 mm) |> byName
  |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm named-positional.ozen:26:3-26:22 args=["discard(otherStyle)", "otherStyle |> discard"]: discard(otherStyle) is written in call form; write otherStyle |> discard
+--> named-positional.ozen:26
+ |   discard(otherStyle)
+ |   ^~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed named-positional.ozen:27:18-27:56 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> named-positional.ozen:27
  |   let anyStyle = sixth |> cut(slice, 30 mm) |> sizeOnly
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=5 warnings=0 infos=2
+result error errors=5 warnings=0 infos=8
 exit 1

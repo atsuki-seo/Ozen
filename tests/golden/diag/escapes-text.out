@@ -6,5 +6,9 @@ error NAM017 unknownDiagnostic escapes-text.ozen:2:20-3:7 args=["\"\"\"a\"b\\c\n
 --> escapes-text.ozen:2
  | recipe soup @allow("""a"b\c
  |                    ^~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm escapes-text.ozen:7:3-7:17 args=["discard(water)", "water |> discard"]: discard(water) is written in call form; write water |> discard
+--> escapes-text.ozen:7
+ |   discard(water)
+ |   ^~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -1,10 +1,18 @@
+info ASM013 callForm servings-capacity.ozen:16:13-16:34 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> servings-capacity.ozen:16
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged servings-capacity.ozen:16:13-16:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> servings-capacity.ozen:16
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0
+info ASM013 callForm servings-capacity.ozen:16:13-16:34 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> servings-capacity.ozen:16
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged servings-capacity.ozen:16:13-16:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> servings-capacity.ozen:16
  |   let hot = simmer(dashi, 10 min)
@@ -14,5 +22,5 @@ warning SCH013 equipmentOverflow servings-capacity.ozen:16:13-16:34 args=["Pot",
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

@@ -6,5 +6,9 @@ error TYP012 rangeViolation servings-header-zero.ozen:1:23-1:24 args=["servings"
 --> servings-header-zero.ozen:1
  | recipe soup(servings: 0) {
  |                       ^
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm servings-header-zero.ozen:5:16-5:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> servings-header-zero.ozen:5
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

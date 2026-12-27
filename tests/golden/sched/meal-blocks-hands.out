@@ -7,6 +7,18 @@ schedule dinner level=1 cooks=1
   serve main at 180
   serve sweets at 2220
   total 2220
+info ASM013 callForm meal-blocks-hands.ozen:10:17-10:38 args=["chopA(lettuce, 2 min)", "lettuce |> chopA(2 min)"]: chopA(lettuce, 2 min) is written in call form; write lettuce |> chopA(2 min)
+--> meal-blocks-hands.ozen:10
+ |   let chopped = chopA(lettuce, 2 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meal-blocks-hands.ozen:16:16-16:33 args=["rest(ice, 20 min)", "ice |> rest(20 min)"]: rest(ice, 20 min) is written in call form; write ice |> rest(20 min)
+--> meal-blocks-hands.ozen:16
+ |   let rested = rest(ice, 20 min)
+ |                ^~~~~~~~~~~~~~~~~
+info ASM013 callForm meal-blocks-hands.ozen:17:17-17:37 args=["chopA(rested, 3 min)", "rested |> chopA(3 min)"]: chopA(rested, 3 min) is written in call form; write rested |> chopA(3 min)
+--> meal-blocks-hands.ozen:17
+ |   let whipped = chopA(rested, 3 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment meal-blocks-hands.ozen:19:6-19:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> meal-blocks-hands.ozen:19
  | menu dinner {
@@ -15,5 +27,5 @@ info ASM007 provisionalValue meal-blocks-hands.ozen:23:5-23:48 args=["plate"]: T
 --> meal-blocks-hands.ozen:23
  |     plate perPerson on FlatPlate { saladPlate }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=5
 exit 0

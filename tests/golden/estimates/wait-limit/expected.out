@@ -10,10 +10,26 @@ info SCH009 criticalPath dimension.ozen:2:8-2:21 args=["5880 s"]: The critical p
 --> dimension.ozen:2
  | recipe dimensionRest {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm dimension.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> dimension.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm dimension.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> dimension.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath imported.ozen:2:8-2:20 args=["5880 s"]: The critical path is 5880 s
 --> imported.ozen:2
  | recipe importedRest {
  |        ^~~~~~~~~~~~
+info ASM013 callForm imported.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> imported.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm imported.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> imported.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait imported.ozen:5:16-5:34 args=["Chicken", "5400 s", "3600 s"]: Chicken waits 5400 s in a row, longer than the 3600 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> imported.ozen:5
  |   let cooled = rest(fried, 1.5 h)
@@ -26,6 +42,14 @@ info SCH009 criticalPath own.ozen:2:8-2:15 args=["5880 s"]: The critical path is
 --> own.ozen:2
  | recipe ownRest {
  |        ^~~~~~~
+info ASM013 callForm own.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> own.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm own.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> own.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait own.ozen:5:16-5:34 args=["Chicken", "5400 s", "3600 s"]: Chicken waits 5400 s in a row, longer than the 3600 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> own.ozen:5
  |   let cooled = rest(fried, 1.5 h)
@@ -34,10 +58,26 @@ info SCH009 criticalPath package-limit.ozen:1:8-1:20 args=["5880 s"]: The critic
 --> package-limit.ozen:1
  | recipe packageShort {
  |        ^~~~~~~~~~~~
+info ASM013 callForm package-limit.ozen:3:15-3:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> package-limit.ozen:3
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm package-limit.ozen:4:16-4:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> package-limit.ozen:4
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath package-limit.ozen:6:8-6:19 args=["9480 s"]: The critical path is 9480 s
 --> package-limit.ozen:6
  | recipe packageLong {
  |        ^~~~~~~~~~~
+info ASM013 callForm package-limit.ozen:8:15-8:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> package-limit.ozen:8
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm package-limit.ozen:9:16-9:34 args=["rest(fried, 2.5 h)", "fried |> rest(2.5 h)"]: rest(fried, 2.5 h) is written in call form; write fried |> rest(2.5 h)
+--> package-limit.ozen:9
+ |   let cooled = rest(fried, 2.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait package-limit.ozen:9:16-9:34 args=["Chicken", "9000 s", "7200 s"]: Chicken waits 9000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> package-limit.ozen:9
  |   let cooled = rest(fried, 2.5 h)
@@ -50,6 +90,14 @@ info SCH009 criticalPath ranged.ozen:2:8-2:18 args=["5880 s"]: The critical path
 --> ranged.ozen:2
  | recipe rangedRest {
  |        ^~~~~~~~~~
+info ASM013 callForm ranged.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> ranged.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm ranged.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> ranged.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info EST007 estimatesOverride record.ozen:1:1-1:34 args=["waitLimit", "estimates.prelude"]: The estimates of waitLimit here replace those of estimates.prelude
 --> record.ozen:1
  | property waitLimit = { low: 2 h }
@@ -62,6 +110,14 @@ info SCH009 criticalPath record.ozen:2:8-2:18 args=["5880 s"]: The critical path
 --> record.ozen:2
  | recipe recordRest {
  |        ^~~~~~~~~~
+info ASM013 callForm record.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> record.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm record.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> record.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info EST007 estimatesOverride reversed.ozen:1:1-1:28 args=["waitLimit", "estimates.prelude"]: The estimates of waitLimit here replace those of estimates.prelude
 --> reversed.ozen:1
  | property waitLimit = 3..2 h
@@ -78,6 +134,14 @@ info SCH009 criticalPath reversed.ozen:2:8-2:20 args=["5880 s"]: The critical pa
 --> reversed.ozen:2
  | recipe reversedRest {
  |        ^~~~~~~~~~~~
+info ASM013 callForm reversed.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> reversed.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm reversed.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> reversed.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info EST007 estimatesOverride zero.ozen:1:1-1:25 args=["waitLimit", "estimates.prelude"]: The estimates of waitLimit here replace those of estimates.prelude
 --> zero.ozen:1
  | property waitLimit = 0 h
@@ -90,37 +154,101 @@ info SCH009 criticalPath zero.ozen:2:8-2:16 args=["5880 s"]: The critical path i
 --> zero.ozen:2
  | recipe zeroRest {
  |        ^~~~~~~~
+info ASM013 callForm zero.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> zero.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm zero.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> zero.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,unsourced
-result error errors=1 warnings=7 infos=15
+result error errors=1 warnings=7 infos=33
 exit 1
 info SCH009 criticalPath dimension.ozen:2:8-2:21 args=["5880 s"]: The critical path is 5880 s
 --> dimension.ozen:2
  | recipe dimensionRest {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm dimension.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> dimension.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm dimension.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> dimension.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath imported.ozen:2:8-2:20 args=["5880 s"]: The critical path is 5880 s
 --> imported.ozen:2
  | recipe importedRest {
  |        ^~~~~~~~~~~~
+info ASM013 callForm imported.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> imported.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm imported.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> imported.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath own.ozen:2:8-2:15 args=["5880 s"]: The critical path is 5880 s
 --> own.ozen:2
  | recipe ownRest {
  |        ^~~~~~~
+info ASM013 callForm own.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> own.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm own.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> own.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath package-limit.ozen:1:8-1:20 args=["5880 s"]: The critical path is 5880 s
 --> package-limit.ozen:1
  | recipe packageShort {
  |        ^~~~~~~~~~~~
+info ASM013 callForm package-limit.ozen:3:15-3:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> package-limit.ozen:3
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm package-limit.ozen:4:16-4:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> package-limit.ozen:4
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath package-limit.ozen:6:8-6:19 args=["9480 s"]: The critical path is 9480 s
 --> package-limit.ozen:6
  | recipe packageLong {
  |        ^~~~~~~~~~~
+info ASM013 callForm package-limit.ozen:8:15-8:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> package-limit.ozen:8
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm package-limit.ozen:9:16-9:34 args=["rest(fried, 2.5 h)", "fried |> rest(2.5 h)"]: rest(fried, 2.5 h) is written in call form; write fried |> rest(2.5 h)
+--> package-limit.ozen:9
+ |   let cooled = rest(fried, 2.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath ranged.ozen:2:8-2:18 args=["5880 s"]: The critical path is 5880 s
 --> ranged.ozen:2
  | recipe rangedRest {
  |        ^~~~~~~~~~
+info ASM013 callForm ranged.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> ranged.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm ranged.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> ranged.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath record.ozen:2:8-2:18 args=["5880 s"]: The critical path is 5880 s
 --> record.ozen:2
  | recipe recordRest {
  |        ^~~~~~~~~~
+info ASM013 callForm record.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> record.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm record.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> record.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 error TYP033 reversedRange reversed.ozen:1:22-1:28 args=["3..2 h"]: The range 3..2 h runs from high to low; write the smaller end first
 --> reversed.ozen:1
  | property waitLimit = 3..2 h
@@ -129,9 +257,25 @@ info SCH009 criticalPath reversed.ozen:2:8-2:20 args=["5880 s"]: The critical pa
 --> reversed.ozen:2
  | recipe reversedRest {
  |        ^~~~~~~~~~~~
+info ASM013 callForm reversed.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> reversed.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm reversed.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> reversed.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath zero.ozen:2:8-2:16 args=["5880 s"]: The critical path is 5880 s
 --> zero.ozen:2
  | recipe zeroRest {
  |        ^~~~~~~~
-result error errors=1 warnings=0 infos=9
+info ASM013 callForm zero.ozen:4:15-4:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> zero.ozen:4
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm zero.ozen:5:16-5:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> zero.ozen:5
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=27
 exit 1

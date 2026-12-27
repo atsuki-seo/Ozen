@@ -6,10 +6,22 @@ error TYP033 reversedRange range-reversed-amount.ozen:4:12-4:22 args=["300..100 
 --> range-reversed-amount.ozen:4
  |     onion: 300..100 g
  |            ^~~~~~~~~~
+info ASM013 callForm range-reversed-amount.ozen:7:19-7:40 args=["simmer(onion, 10 min)", "onion |> simmer(10 min)"]: simmer(onion, 10 min) is written in call form; write onion |> simmer(10 min)
+--> range-reversed-amount.ozen:7
+ |   let onionSoup = simmer(onion, 10 min)
+ |                   ^~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating range-reversed-amount.ozen:7:19-7:40 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> range-reversed-amount.ozen:7
  |   let onionSoup = simmer(onion, 10 min)
  |                   ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm range-reversed-amount.ozen:8:3-8:21 args=["discard(onionSoup)", "onionSoup |> discard"]: discard(onionSoup) is written in call form; write onionSoup |> discard
+--> range-reversed-amount.ozen:8
+ |   discard(onionSoup)
+ |   ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm range-reversed-amount.ozen:9:20-9:42 args=["simmer(carrot, 10 min)", "carrot |> simmer(10 min)"]: simmer(carrot, 10 min) is written in call form; write carrot |> simmer(10 min)
+--> range-reversed-amount.ozen:9
+ |   let carrotSoup = simmer(carrot, 10 min)
+ |                    ^~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating range-reversed-amount.ozen:9:20-9:42 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: simmer for 600 s is shorter than the 1020..2160 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> range-reversed-amount.ozen:9
  |   let carrotSoup = simmer(carrot, 10 min)
@@ -19,5 +31,5 @@ error SAF007 soilServed range-reversed-amount.ozen:9:20-9:42 args=["Carrot"]: Th
  |   let carrotSoup = simmer(carrot, 10 min)
  |                    ^~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=2 warnings=2 infos=1
+result error errors=2 warnings=2 infos=4
 exit 1

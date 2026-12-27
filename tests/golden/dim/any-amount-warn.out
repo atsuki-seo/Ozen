@@ -6,5 +6,9 @@ warning TYP003 vagueAmount any-amount-warn.ozen:3:11-3:23 args=["salt"]: The amo
 --> any-amount-warn.ozen:3
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=1
+info ASM013 callForm any-amount-warn.ozen:5:3-5:16 args=["discard(salt)", "salt |> discard"]: discard(salt) is written in call form; write salt |> discard
+--> any-amount-warn.ozen:5
+ |   discard(salt)
+ |   ^~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=2
 exit 0

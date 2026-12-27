@@ -6,10 +6,14 @@ error NAM001 undefined source-not-a-source.ozen:3:11-3:16 args=["Water", "layer"
 --> source-not-a-source.ozen:3
  |   @source(Water, heading: 1)
  |           ^~~~~
+info ASM013 callForm source-not-a-source.ozen:6:16-6:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> source-not-a-source.ozen:6
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged source-not-a-source.ozen:6:16-6:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> source-not-a-source.ozen:6
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

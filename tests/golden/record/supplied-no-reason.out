@@ -38,10 +38,18 @@ error TYP025 recordMark supplied-no-reason.ozen:9:24-9:57 args=["supplied", "rea
 --> supplied-no-reason.ozen:9
  |     pepper: Pepper 1 g @supplied(ingredient, reason: "")
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-no-reason.ozen:11:16-11:68 args=["simmer(mix([dashi, salt, pepper]), 5 min, heat: low)", "mix([dashi, salt, pepper]) |> simmer(5 min, heat: low)"]: simmer(mix([dashi, salt, pepper]), 5 min, heat: low) is written in call form; write mix([dashi, salt, pepper]) |> simmer(5 min, heat: low)
+--> supplied-no-reason.ozen:11
+ |   let warmed = simmer(mix([dashi, salt, pepper]), 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged supplied-no-reason.ozen:11:16-11:68 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> supplied-no-reason.ozen:11
  |   let warmed = simmer(mix([dashi, salt, pepper]), 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-no-reason.ozen:11:23-11:49 args=["mix([dashi, salt, pepper])", "[dashi, salt, pepper] |> mix"]: mix([dashi, salt, pepper]) is written in call form; write [dashi, salt, pepper] |> mix
+--> supplied-no-reason.ozen:11
+ |   let warmed = simmer(mix([dashi, salt, pepper]), 5 min, heat: low) @source(step: 1)
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=4 warnings=0 infos=2
+result error errors=4 warnings=0 infos=4
 exit 1

@@ -3,9 +3,13 @@ schedule dinner level=2 cooks=1
   1800..1860 (1818) %3 plate perPerson by cook1 [don#1, don#2, don#3, don#4]
   serve main at 1860
   total 1860
+info ASM013 callForm count-exact.ozen:9:16-9:27 args=["stewB(pork)", "pork |> stewB"]: stewB(pork) is written in call form; write pork |> stewB
+--> count-exact.ozen:9
+ |   let stewed = stewB(pork)
+ |                ^~~~~~~~~~~
 info ASM007 provisionalValue count-exact.ozen:14:5-14:44 args=["plate"]: The time to plate is a provisional value
 --> count-exact.ozen:14
  |     plate perPerson on Donburi { stewBowl }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0

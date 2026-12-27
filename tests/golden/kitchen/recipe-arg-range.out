@@ -1,6 +1,10 @@
+info ASM013 callForm recipe-arg-range.ozen:4:16-4:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> recipe-arg-range.ozen:4
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
 error TYP012 rangeViolation recipe-arg-range.ozen:7:13-7:15 args=["servings", "30", "1..20"]: The value 30 of servings is outside 1..20
 --> recipe-arg-range.ozen:7
  |   servings: 30
  |             ^~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

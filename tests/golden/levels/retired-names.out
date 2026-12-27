@@ -2,10 +2,22 @@ error NAM017 unknownDiagnostic retired-names.ozen:3:26-3:37 args=["unusedValue"]
 --> retired-names.ozen:3
  | recipe onionSalad @allow(unusedValue) {
  |                          ^~~~~~~~~~~
+info ASM013 callForm retired-names.ozen:8:21-8:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> retired-names.ozen:8
+ |   let onionPeeled = peel(onion)
+ |                     ^~~~~~~~~~~
 error LIN006 unended retired-names.ozen:9:7-9:19 args=["carrotPeeled", "Carrot<skin: removed>"]: carrotPeeled (Carrot<skin: removed>) never ends: serve it, give it to a step, store it or discard it
 --> retired-names.ozen:9
  |   let carrotPeeled = peel(carrot)
  |       ^~~~~~~~~~~~
+info ASM013 callForm retired-names.ozen:9:22-9:34 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> retired-names.ozen:9
+ |   let carrotPeeled = peel(carrot)
+ |                      ^~~~~~~~~~~~
+info ASM013 callForm retired-names.ozen:10:16-10:45 args=["cut(onionPeeled, slice, 2 mm)", "onionPeeled |> cut(slice, 2 mm)"]: cut(onionPeeled, slice, 2 mm) is written in call form; write onionPeeled |> cut(slice, 2 mm)
+--> retired-names.ozen:10
+ |   let sliced = cut(onionPeeled, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-names.ozen:13:11-13:22 args=["unusedValue"]: There is no diagnostic named unusedValue
 --> retired-names.ozen:13
  |   allow: [unusedValue, leftoverPart]
@@ -18,7 +30,7 @@ error NAM017 unknownDiagnostic retired-names.ozen:14:10-14:26 args=["lightlyCook
 --> retired-names.ozen:14
  |   warn: [lightlyCookedEgg]
  |          ^~~~~~~~~~~~~~~~
-result error errors=5 warnings=0 infos=0
+result error errors=5 warnings=0 infos=3
 exit 1
 error NAM017 unknownDiagnostic retired-names.ozen:1:1-1:1 args=["leftoverPart"]: There is no diagnostic named leftoverPart
 --> retired-names.ozen:1
@@ -40,10 +52,22 @@ error NAM017 unknownDiagnostic retired-names.ozen:3:26-3:37 args=["unusedValue"]
 --> retired-names.ozen:3
  | recipe onionSalad @allow(unusedValue) {
  |                          ^~~~~~~~~~~
+info ASM013 callForm retired-names.ozen:8:21-8:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> retired-names.ozen:8
+ |   let onionPeeled = peel(onion)
+ |                     ^~~~~~~~~~~
 error LIN006 unended retired-names.ozen:9:7-9:19 args=["carrotPeeled", "Carrot<skin: removed>"]: carrotPeeled (Carrot<skin: removed>) never ends: serve it, give it to a step, store it or discard it
 --> retired-names.ozen:9
  |   let carrotPeeled = peel(carrot)
  |       ^~~~~~~~~~~~
+info ASM013 callForm retired-names.ozen:9:22-9:34 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> retired-names.ozen:9
+ |   let carrotPeeled = peel(carrot)
+ |                      ^~~~~~~~~~~~
+info ASM013 callForm retired-names.ozen:10:16-10:45 args=["cut(onionPeeled, slice, 2 mm)", "onionPeeled |> cut(slice, 2 mm)"]: cut(onionPeeled, slice, 2 mm) is written in call form; write onionPeeled |> cut(slice, 2 mm)
+--> retired-names.ozen:10
+ |   let sliced = cut(onionPeeled, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-names.ozen:13:11-13:22 args=["unusedValue"]: There is no diagnostic named unusedValue
 --> retired-names.ozen:13
  |   allow: [unusedValue, leftoverPart]
@@ -56,5 +80,5 @@ error NAM017 unknownDiagnostic retired-names.ozen:14:10-14:26 args=["lightlyCook
 --> retired-names.ozen:14
  |   warn: [lightlyCookedEgg]
  |          ^~~~~~~~~~~~~~~~
-result error errors=8 warnings=0 infos=1
+result error errors=8 warnings=0 infos=4
 exit 1

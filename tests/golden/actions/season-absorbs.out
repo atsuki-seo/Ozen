@@ -16,19 +16,43 @@ info SCH009 criticalPath season-absorbs.ozen:3:8-3:14 args=["390 s"]: The critic
 --> season-absorbs.ozen:3
  | recipe salted {
  |        ^~~~~~
+info ASM013 callForm season-absorbs.ozen:9:18-9:44 args=["season(leaves, with: salt)", "leaves |> season(with: salt)"]: season(leaves, with: salt) is written in call form; write leaves |> season(with: salt)
+--> season-absorbs.ozen:9
+ |   let seasoned = season(leaves, with: salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath season-absorbs.ozen:11:8-11:13 args=["420 s"]: The critical path is 420 s
 --> season-absorbs.ozen:11
  | recipe twice {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm season-absorbs.ozen:18:18-18:66 args=["season(season(leaves, with: salt), with: pepper)", "season(leaves, with: salt) |> season(with: pepper)"]: season(season(leaves, with: salt), with: pepper) is written in call form; write season(leaves, with: salt) |> season(with: pepper)
+--> season-absorbs.ozen:18
+ |   let seasoned = season(season(leaves, with: salt), with: pepper)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm season-absorbs.ozen:18:25-18:51 args=["season(leaves, with: salt)", "leaves |> season(with: salt)"]: season(leaves, with: salt) is written in call form; write leaves |> season(with: salt)
+--> season-absorbs.ozen:18
+ |   let seasoned = season(season(leaves, with: salt), with: pepper)
+ |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0
 info SCH009 criticalPath season-absorbs.ozen:3:8-3:14 args=["390 s"]: The critical path is 390 s
 --> season-absorbs.ozen:3
  | recipe salted {
  |        ^~~~~~
+info ASM013 callForm season-absorbs.ozen:9:18-9:44 args=["season(leaves, with: salt)", "leaves |> season(with: salt)"]: season(leaves, with: salt) is written in call form; write leaves |> season(with: salt)
+--> season-absorbs.ozen:9
+ |   let seasoned = season(leaves, with: salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath season-absorbs.ozen:11:8-11:13 args=["420 s"]: The critical path is 420 s
 --> season-absorbs.ozen:11
  | recipe twice {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm season-absorbs.ozen:18:18-18:66 args=["season(season(leaves, with: salt), with: pepper)", "season(leaves, with: salt) |> season(with: pepper)"]: season(season(leaves, with: salt), with: pepper) is written in call form; write season(leaves, with: salt) |> season(with: pepper)
+--> season-absorbs.ozen:18
+ |   let seasoned = season(season(leaves, with: salt), with: pepper)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm season-absorbs.ozen:18:25-18:51 args=["season(leaves, with: salt)", "leaves |> season(with: salt)"]: season(leaves, with: salt) is written in call form; write leaves |> season(with: salt)
+--> season-absorbs.ozen:18
+ |   let seasoned = season(season(leaves, with: salt), with: pepper)
+ |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0

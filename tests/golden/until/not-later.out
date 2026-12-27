@@ -2,9 +2,13 @@ info SCH009 criticalPath not-later.ozen:1:8-1:17 args=["1440 s"]: The critical p
 --> not-later.ozen:1
  | recipe boiledEgg {
  |        ^~~~~~~~~
+info ASM013 callForm not-later.ozen:3:28-3:51 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> not-later.ozen:3
+ |   let boiled = egg |> boil(boilWater(boilingWater), 10 min) |> peel
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~
 error TYP023 untilTarget not-later.ozen:4:47-4:62 args=["simmer", "doneness >= par"]: simmer cannot go on until doneness >= par
 --> not-later.ozen:4
  |   let warmed = boiled |> simmer(2 min, until: doneness >= par)
  |                                               ^~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

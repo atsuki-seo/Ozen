@@ -74,6 +74,10 @@ info EST016 heatingNotJudged internal-allergens-exact.ozen:8:14-8:57 args=["boil
 --> internal-allergens-exact.ozen:8
  |   let done = odd |> boil(boilWater(boilingWater), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm internal-allergens-exact.ozen:8:26-8:49 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> internal-allergens-exact.ozen:8
+ |   let done = odd |> boil(boilWater(boilingWater), 3 min)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=17 warnings=0 infos=2
+result error errors=17 warnings=0 infos=3
 exit 1

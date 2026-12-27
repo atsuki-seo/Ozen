@@ -14,5 +14,9 @@ error NAM003 rebind rebind-stays.ozen:8:7-8:13 args=["sliced"]: sliced is alread
 --> rebind-stays.ozen:8
  |   let sliced = mix([sliced, water])
  |       ^~~~~~
-result error errors=3 warnings=0 infos=1
+info ASM013 callForm rebind-stays.ozen:8:16-8:36 args=["mix([sliced, water])", "[sliced, water] |> mix"]: mix([sliced, water]) is written in call form; write [sliced, water] |> mix
+--> rebind-stays.ozen:8
+ |   let sliced = mix([sliced, water])
+ |                ^~~~~~~~~~~~~~~~~~~~
+result error errors=3 warnings=0 infos=2
 exit 1

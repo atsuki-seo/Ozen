@@ -26,9 +26,13 @@ error TYP006 stateRequired value-arg-definition.ozen:15:16-15:37 args=["fine", "
 --> value-arg-definition.ozen:15
  |   let coarse = a |> cut(dice, 50 mm) |> fine
  |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm value-arg-definition.ozen:16:3-16:18 args=["discard(coarse)", "coarse |> discard"]: discard(coarse) is written in call form; write coarse |> discard
+--> value-arg-definition.ozen:16
+ |   discard(coarse)
+ |   ^~~~~~~~~~~~~~~
 error SAF007 soilServed value-arg-definition.ozen:17:15-17:43 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> value-arg-definition.ozen:17
  |   let small = b |> cut(dice, 5 mm) |> fine
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=7 warnings=0 infos=1
+result error errors=7 warnings=0 infos=2
 exit 1

@@ -18,6 +18,10 @@ info SCH009 criticalPath absorbs-field.ozen:42:8-42:14 args=["1200 s"]: The crit
 --> absorbs-field.ozen:42
  | recipe cooked {
  |        ^~~~~~
+info ASM013 callForm absorbs-field.ozen:47:17-47:43 args=["plump(rice, water, 20 min)", "rice |> plump(water, 20 min)"]: plump(rice, water, 20 min) is written in call form; write rice |> plump(water, 20 min)
+--> absorbs-field.ozen:47
+ |   let plumped = plump(rice, water, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-field.ozen:47:17-47:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-field.ozen:47
  |   let plumped = plump(rice, water, 20 min)
@@ -26,8 +30,12 @@ info SCH009 criticalPath absorbs-field.ozen:49:8-49:18 args=["60 s"]: The critic
 --> absorbs-field.ozen:49
  | recipe cookedBoth {
  |        ^~~~~~~~~~
+info ASM013 callForm absorbs-field.ozen:55:17-55:46 args=["plumpBoth(rice, water, stock)", "rice |> plumpBoth(water, stock)"]: plumpBoth(rice, water, stock) is written in call form; write rice |> plumpBoth(water, stock)
+--> absorbs-field.ozen:55
+ |   let plumped = plumpBoth(rice, water, stock)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=4 warnings=0 infos=3
+result error errors=4 warnings=0 infos=5
 exit 1
 ir cooked
   %1 = in rice : Rice 300 g
@@ -58,6 +66,10 @@ info SCH009 criticalPath absorbs-field.ozen:42:8-42:14 args=["1200 s"]: The crit
 --> absorbs-field.ozen:42
  | recipe cooked {
  |        ^~~~~~
+info ASM013 callForm absorbs-field.ozen:47:17-47:43 args=["plump(rice, water, 20 min)", "rice |> plump(water, 20 min)"]: plump(rice, water, 20 min) is written in call form; write rice |> plump(water, 20 min)
+--> absorbs-field.ozen:47
+ |   let plumped = plump(rice, water, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-field.ozen:47:17-47:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-field.ozen:47
  |   let plumped = plump(rice, water, 20 min)
@@ -66,6 +78,10 @@ info SCH009 criticalPath absorbs-field.ozen:49:8-49:18 args=["60 s"]: The critic
 --> absorbs-field.ozen:49
  | recipe cookedBoth {
  |        ^~~~~~~~~~
+info ASM013 callForm absorbs-field.ozen:55:17-55:46 args=["plumpBoth(rice, water, stock)", "rice |> plumpBoth(water, stock)"]: plumpBoth(rice, water, stock) is written in call form; write rice |> plumpBoth(water, stock)
+--> absorbs-field.ozen:55
+ |   let plumped = plumpBoth(rice, water, stock)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=4 warnings=0 infos=3
+result error errors=4 warnings=0 infos=5
 exit 1

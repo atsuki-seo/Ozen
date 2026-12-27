@@ -2,9 +2,25 @@ info SCH009 criticalPath user-axis.ozen:8:8-8:17 args=["30 s"]: The critical pat
 --> user-axis.ozen:8
  | recipe hiyayakko {
  |        ^~~~~~~~~
+info ASM013 callForm user-axis.ozen:13:13-13:27 args=["slab(softTofu)", "softTofu |> slab"]: slab(softTofu) is written in call form; write softTofu |> slab
+--> user-axis.ozen:13
+ |   let bad = slab(softTofu)
+ |             ^~~~~~~~~~~~~~
 error TYP006 stateRequired user-axis.ozen:13:18-13:26 args=["slab", "x", "softTofu"]: softTofu is not in the state that slab needs for x
 --> user-axis.ozen:13
  |   let bad = slab(softTofu)
  |                  ^~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm user-axis.ozen:14:3-14:15 args=["discard(bad)", "bad |> discard"]: discard(bad) is written in call form; write bad |> discard
+--> user-axis.ozen:14
+ |   discard(bad)
+ |   ^~~~~~~~~~~~
+info ASM013 callForm user-axis.ozen:15:14-15:38 args=["slab(press(pressedTofu))", "press(pressedTofu) |> slab"]: slab(press(pressedTofu)) is written in call form; write press(pressedTofu) |> slab
+--> user-axis.ozen:15
+ |   let good = slab(press(pressedTofu))
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm user-axis.ozen:15:19-15:37 args=["press(pressedTofu)", "pressedTofu |> press"]: press(pressedTofu) is written in call form; write pressedTofu |> press
+--> user-axis.ozen:15
+ |   let good = slab(press(pressedTofu))
+ |                   ^~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=5
 exit 1

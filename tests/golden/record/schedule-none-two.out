@@ -26,21 +26,41 @@ error REC004 positionMissing schedule-none-two.ozen:7:3-7:56 args=["crack"]: cra
 --> schedule-none-two.ozen:7
  |   let first = fry(crack(egg), [unstated], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none-two.ozen:7:15-7:56 args=["fry(crack(egg), [unstated], heat: medium)", "crack(egg) |> fry([unstated], heat: medium)"]: fry(crack(egg), [unstated], heat: medium) is written in call form; write crack(egg) |> fry([unstated], heat: medium)
+--> schedule-none-two.ozen:7
+ |   let first = fry(crack(egg), [unstated], heat: medium)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none-two.ozen:7:15-7:56 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> schedule-none-two.ozen:7
  |   let first = fry(crack(egg), [unstated], heat: medium)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none-two.ozen:7:19-7:29 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> schedule-none-two.ozen:7
+ |   let first = fry(crack(egg), [unstated], heat: medium)
+ |                   ^~~~~~~~~~
 error REC004 positionMissing schedule-none-two.ozen:8:3-8:61 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-two.ozen:8
  |   let second = fry(crack(other), [any amount], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none-two.ozen:8:16-8:61 args=["fry(crack(other), [any amount], heat: medium)", "crack(other) |> fry([any amount], heat: medium)"]: fry(crack(other), [any amount], heat: medium) is written in call form; write crack(other) |> fry([any amount], heat: medium)
+--> schedule-none-two.ozen:8
+ |   let second = fry(crack(other), [any amount], heat: medium)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none-two.ozen:8:16-8:61 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> schedule-none-two.ozen:8
  |   let second = fry(crack(other), [any amount], heat: medium)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none-two.ozen:8:20-8:32 args=["crack(other)", "other |> crack"]: crack(other) is written in call form; write other |> crack
+--> schedule-none-two.ozen:8
+ |   let second = fry(crack(other), [any amount], heat: medium)
+ |                    ^~~~~~~~~~~~
 error REC004 positionMissing schedule-none-two.ozen:9:3-9:34 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-two.ozen:9
  |   let dish = mix([first, second])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=7 warnings=2 infos=0
+info ASM013 callForm schedule-none-two.ozen:9:14-9:34 args=["mix([first, second])", "[first, second] |> mix"]: mix([first, second]) is written in call form; write [first, second] |> mix
+--> schedule-none-two.ozen:9
+ |   let dish = mix([first, second])
+ |              ^~~~~~~~~~~~~~~~~~~~
+result error errors=7 warnings=2 infos=5
 exit 1

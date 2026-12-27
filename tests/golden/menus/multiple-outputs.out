@@ -10,9 +10,25 @@ info SCH009 criticalPath multiple-outputs.ozen:3:8-3:18 args=["0 s"]: The critic
 --> multiple-outputs.ozen:3
  | recipe filletBuri(fish: Buri) -> (Buri<back>, Buri<collar>, Buri<frame>) {
  |        ^~~~~~~~~~
+info ASM013 callForm multiple-outputs.ozen:4:31-4:44 args=["fillet3(fish)", "fish |> fillet3"]: fillet3(fish) is written in call form; write fish |> fillet3
+--> multiple-outputs.ozen:4
+ |   let (back, collar, frame) = fillet3(fish)
+ |                               ^~~~~~~~~~~~~
 info SCH009 criticalPath multiple-outputs.ozen:6:6-6:12 args=["180 s"]: The critical path is 180 s
 --> multiple-outputs.ozen:6
  | menu dinner {
  |      ^~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm multiple-outputs.ozen:9:16-9:39 args=["cut(back, style: slice)", "back |> cut(style: slice)"]: cut(back, style: slice) is written in call form; write back |> cut(style: slice)
+--> multiple-outputs.ozen:9
+ |   let sliced = cut(back, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm multiple-outputs.ozen:10:3-10:16 args=["store(collar)", "collar |> store"]: store(collar) is written in call form; write collar |> store
+--> multiple-outputs.ozen:10
+ |   store(collar)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm multiple-outputs.ozen:11:3-11:17 args=["discard(frame)", "frame |> discard"]: discard(frame) is written in call form; write frame |> discard
+--> multiple-outputs.ozen:11
+ |   discard(frame)
+ |   ^~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=6
 exit 0

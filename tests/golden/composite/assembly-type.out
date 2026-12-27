@@ -9,14 +9,22 @@ info SCH009 criticalPath assembly-type.ozen:2:8-2:18 args=["1380 s"]: The critic
 --> assembly-type.ozen:2
  | recipe carrotRice {
  |        ^~~~~~~~~~
+info ASM013 callForm assembly-type.ozen:8:16-8:61 args=["boil(carrot, boilWater(boilingWater), 10 min)", "carrot |> boil(boilWater(boilingWater), 10 min)"]: boil(carrot, boilWater(boilingWater), 10 min) is written in call form; write carrot |> boil(boilWater(boilingWater), 10 min)
+--> assembly-type.ozen:8
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged assembly-type.ozen:8:16-8:61 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> assembly-type.ozen:8
  |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm assembly-type.ozen:8:29-8:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> assembly-type.ozen:8
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed assembly-type.ozen:9:3-9:28 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> assembly-type.ozen:9
  |   assemble { rice, boiled }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=4
 exit 1

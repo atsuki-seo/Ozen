@@ -2,6 +2,10 @@ info ASM007 provisionalValue allergy-choice.ozen:6:16-6:26 args=["wash"]: The ti
 --> allergy-choice.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm allergy-choice.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> allergy-choice.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked allergy-choice.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> allergy-choice.ozen:6
  |   let washed = wash(rice)
@@ -18,5 +22,5 @@ info ASM007 provisionalValue allergy-choice.ozen:11:5-11:44 args=["plate"]: The 
 --> allergy-choice.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=4
 exit 1

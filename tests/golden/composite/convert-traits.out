@@ -22,6 +22,14 @@ info SCH009 criticalPath convert-traits.ozen:39:8-39:14 args=["780 s"]: The crit
 --> convert-traits.ozen:39
  | recipe cooked {
  |        ^~~~~~
+info ASM013 callForm convert-traits.ozen:44:15-44:53 args=["grindPaste(fry(chicken, 10 min), salt)", "fry(chicken, 10 min) |> grindPaste(salt)"]: grindPaste(fry(chicken, 10 min), salt) is written in call form; write fry(chicken, 10 min) |> grindPaste(salt)
+--> convert-traits.ozen:44
+ |   let paste = grindPaste(fry(chicken, 10 min), salt)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm convert-traits.ozen:44:26-44:46 args=["fry(chicken, 10 min)", "chicken |> fry(10 min)"]: fry(chicken, 10 min) is written in call form; write chicken |> fry(10 min)
+--> convert-traits.ozen:44
+ |   let paste = grindPaste(fry(chicken, 10 min), salt)
+ |                          ^~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked convert-traits.ozen:46:36-46:41 args=["Paste", "raw"]: Paste is undercooked (raw)
 --> convert-traits.ozen:46
  |     plate perPerson on FlatPlate { paste }
@@ -30,17 +38,37 @@ info SCH009 criticalPath convert-traits.ozen:49:8-49:12 args=["180 s"]: The crit
 --> convert-traits.ozen:49
  | recipe buri {
  |        ^~~~
+info ASM013 callForm convert-traits.ozen:55:15-55:41 args=["grindPaste(buri, salt / 2)", "buri |> grindPaste(salt / 2)"]: grindPaste(buri, salt / 2) is written in call form; write buri |> grindPaste(salt / 2)
+--> convert-traits.ozen:55
+ |   let paste = grindPaste(buri, salt / 2)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm convert-traits.ozen:56:15-56:44 args=["grindPaste(lettuce, salt / 2)", "lettuce |> grindPaste(salt / 2)"]: grindPaste(lettuce, salt / 2) is written in call form; write lettuce |> grindPaste(salt / 2)
+--> convert-traits.ozen:56
+ |   let green = grindPaste(lettuce, salt / 2)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath convert-traits.ozen:61:8-61:12 args=["180 s"]: The critical path is 180 s
 --> convert-traits.ozen:61
  | recipe safe {
  |        ^~~~
+info ASM013 callForm convert-traits.ozen:66:15-66:39 args=["grindSafe(chicken, salt)", "chicken |> grindSafe(salt)"]: grindSafe(chicken, salt) is written in call form; write chicken |> grindSafe(salt)
+--> convert-traits.ozen:66
+ |   let paste = grindSafe(chicken, salt)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath convert-traits.ozen:71:8-71:11 args=["210 s"]: The critical path is 210 s
 --> convert-traits.ozen:71
  | recipe two {
  |        ^~~
+info ASM013 callForm convert-traits.ozen:77:15-77:54 args=["grindPaste(lettuce, [crack(egg), milk])", "lettuce |> grindPaste([crack(egg), milk])"]: grindPaste(lettuce, [crack(egg), milk]) is written in call form; write lettuce |> grindPaste([crack(egg), milk])
+--> convert-traits.ozen:77
+ |   let paste = grindPaste(lettuce, [crack(egg), milk])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm convert-traits.ozen:77:36-77:46 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> convert-traits.ozen:77
+ |   let paste = grindPaste(lettuce, [crack(egg), milk])
+ |                                    ^~~~~~~~~~
 error SAF001 undercooked convert-traits.ozen:79:36-79:41 args=["Paste", "raw"]: Paste is undercooked (raw)
 --> convert-traits.ozen:79
  |     plate perPerson on FlatPlate { paste }
  |                                    ^~~~~
-result error errors=6 warnings=0 infos=5
+result error errors=6 warnings=0 infos=12
 exit 1

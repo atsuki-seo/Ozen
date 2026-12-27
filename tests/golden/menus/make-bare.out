@@ -7,9 +7,13 @@ info SCH009 criticalPath make-bare.ozen:2:8-2:19 args=["180 s"]: The critical pa
 --> make-bare.ozen:2
  | recipe tomatoSalad {
  |        ^~~~~~~~~~~
+info ASM013 callForm make-bare.ozen:4:15-4:39 args=["cut(tomato, style: dice)", "tomato |> cut(style: dice)"]: cut(tomato, style: dice) is written in call form; write tomato |> cut(style: dice)
+--> make-bare.ozen:4
+ |   let diced = cut(tomato, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath make-bare.ozen:6:6-6:12 args=["180 s"]: The critical path is 180 s
 --> make-bare.ozen:6
  | menu dinner {
  |      ^~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

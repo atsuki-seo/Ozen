@@ -24,9 +24,13 @@ info ASM007 provisionalValue main.ozen:4:3-4:17 args=["discard"]: The time to di
 --> main.ozen:4
  |   discard(first)
  |   ^~~~~~~~~~~~~~
+info ASM013 callForm main.ozen:4:3-4:17 args=["discard(first)", "first |> discard"]: discard(first) is written in call form; write first |> discard
+--> main.ozen:4
+ |   discard(first)
+ |   ^~~~~~~~~~~~~~
 info ASM007 provisionalValue pantryxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.ozen:11:14-11:26 args=["tear"]: The time to tear is a provisional value
 --> pantryxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.ozen:11
  |   let torn = leaf |> tear
  |              ^~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=5
+result ok errors=0 warnings=0 infos=6
 exit 0

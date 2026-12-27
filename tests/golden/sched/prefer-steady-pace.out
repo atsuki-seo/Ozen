@@ -7,9 +7,37 @@ schedule teishoku level=2 cooks=2
   240..300 (300) %6 fold by cook1
   600..660 (660) %9 fold by cook1
   total 660
+info ASM013 callForm prefer-steady-pace.ozen:25:17-25:29 args=["trim(carrot)", "carrot |> trim"]: trim(carrot) is written in call form; write carrot |> trim
+--> prefer-steady-pace.ozen:25
+ |   let carrot0 = trim(carrot)
+ |                 ^~~~~~~~~~~~
+info ASM013 callForm prefer-steady-pace.ozen:26:17-26:30 args=["sear(carrot0)", "carrot0 |> sear"]: sear(carrot0) is written in call form; write carrot0 |> sear
+--> prefer-steady-pace.ozen:26
+ |   let carrot1 = sear(carrot0)
+ |                 ^~~~~~~~~~~~~
+info ASM013 callForm prefer-steady-pace.ozen:27:18-27:31 args=["trim(lettuce)", "lettuce |> trim"]: trim(lettuce) is written in call form; write lettuce |> trim
+--> prefer-steady-pace.ozen:27
+ |   let lettuce0 = trim(lettuce)
+ |                  ^~~~~~~~~~~~~
+info ASM013 callForm prefer-steady-pace.ozen:28:18-28:32 args=["fold(lettuce0)", "lettuce0 |> fold"]: fold(lettuce0) is written in call form; write lettuce0 |> fold
+--> prefer-steady-pace.ozen:28
+ |   let lettuce1 = fold(lettuce0)
+ |                  ^~~~~~~~~~~~~~
+info ASM013 callForm prefer-steady-pace.ozen:29:18-29:31 args=["stew(cabbage)", "cabbage |> stew"]: stew(cabbage) is written in call form; write cabbage |> stew
+--> prefer-steady-pace.ozen:29
+ |   let cabbage0 = stew(cabbage)
+ |                  ^~~~~~~~~~~~~
+info ASM013 callForm prefer-steady-pace.ozen:30:18-30:32 args=["fold(cabbage0)", "cabbage0 |> fold"]: fold(cabbage0) is written in call form; write cabbage0 |> fold
+--> prefer-steady-pace.ozen:30
+ |   let cabbage1 = fold(cabbage0)
+ |                  ^~~~~~~~~~~~~~
+info ASM013 callForm prefer-steady-pace.ozen:31:16-31:27 args=["sear(onion)", "onion |> sear"]: sear(onion) is written in call form; write onion |> sear
+--> prefer-steady-pace.ozen:31
+ |   let onion0 = sear(onion)
+ |                ^~~~~~~~~~~
 error SAF007 soilServed prefer-steady-pace.ozen:32:13-32:50 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> prefer-steady-pace.ozen:32
  |   let all = [carrot1, lettuce1, cabbage1, onion0]
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=7
 exit 1

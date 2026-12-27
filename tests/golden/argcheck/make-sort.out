@@ -2,6 +2,10 @@ info SCH009 criticalPath make-sort.ozen:2:8-2:16 args=["300 s"]: The critical pa
 --> make-sort.ozen:2
  | recipe misoSoup(servings: Count = 2) {
  |        ^~~~~~~~
+info ASM013 callForm make-sort.ozen:6:14-6:34 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> make-sort.ozen:6
+ |   let soup = simmer(dashi, 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged make-sort.ozen:6:14-6:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> make-sort.ozen:6
  |   let soup = simmer(dashi, 5 min)
@@ -10,6 +14,10 @@ info SCH009 criticalPath make-sort.ozen:8:8-8:17 args=["60 s"]: The critical pat
 --> make-sort.ozen:8
  | recipe naanPlate(bread: Naan) {
  |        ^~~~~~~~~
+info ASM013 callForm make-sort.ozen:9:17-9:28 args=["warm(bread)", "bread |> warm"]: warm(bread) is written in call form; write bread |> warm
+--> make-sort.ozen:9
+ |   let toasted = warm(bread)
+ |                 ^~~~~~~~~~~
 info SCH009 criticalPath make-sort.ozen:11:6-11:15 args=["0 s"]: The critical path is 0 s
 --> make-sort.ozen:11
  | menu breakfast {
@@ -31,5 +39,5 @@ info SCH009 criticalPath make-sort.ozen:17:6-17:12 args=["300 s"]: The critical 
  | menu dinner {
  |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=6
+result error errors=2 warnings=0 infos=8
 exit 1

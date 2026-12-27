@@ -2,9 +2,13 @@ info SCH009 criticalPath named-arg.ozen:1:8-1:18 args=["33 s"]: The critical pat
 --> named-arg.ozen:1
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
+info ASM013 callForm named-arg.ozen:5:15-5:44 args=["fry(egg |> crack, time: 3 ml)", "egg |> crack |> fry(time: 3 ml)"]: fry(egg |> crack, time: 3 ml) is written in call form; write egg |> crack |> fry(time: 3 ml)
+--> named-arg.ozen:5
+ |   let fried = fry(egg |> crack, time: 3 ml)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP001 dimension named-arg.ozen:5:39-5:43 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> named-arg.ozen:5
  |   let fried = fry(egg |> crack, time: 3 ml)
  |                                       ^~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

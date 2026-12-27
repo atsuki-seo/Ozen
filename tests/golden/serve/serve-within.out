@@ -5,6 +5,14 @@ schedule dinner level=1 cooks=1
   1860..1920 (1878) %6 plate perPerson by cook1
   serve main at 1920
   total 1920
+info ASM013 callForm serve-within.ozen:9:16-9:27 args=["stewB(pork)", "pork |> stewB"]: stewB(pork) is written in call form; write pork |> stewB
+--> serve-within.ozen:9
+ |   let cooked = stewB(pork)
+ |                ^~~~~~~~~~~
+info ASM013 callForm serve-within.ozen:15:16-15:35 args=["rest(dashi, 10 min)", "dashi |> rest(10 min)"]: rest(dashi, 10 min) is written in call form; write dashi |> rest(10 min)
+--> serve-within.ozen:15
+ |   let cooked = rest(dashi, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment serve-within.ozen:17:6-17:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> serve-within.ozen:17
  | menu dinner {
@@ -13,5 +21,5 @@ info ASM007 provisionalValue serve-within.ozen:21:5-21:65 args=["plate"]: The ti
 --> serve-within.ozen:21
  |     plate perPerson on SoupBowl { soupBowl } @serveWithin(5 min)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -10,7 +10,15 @@ info ASM002 noPlating cooks-huge.ozen:15:8-15:13 args=["salad"]: salad has no pl
 --> cooks-huge.ozen:15
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm cooks-huge.ozen:19:17-19:30 args=["trim(lettuce)", "lettuce |> trim"]: trim(lettuce) is written in call form; write lettuce |> trim
+--> cooks-huge.ozen:19
+ |   let trimmed = trim(lettuce)
+ |                 ^~~~~~~~~~~~~
 info ASM007 provisionalValue cooks-huge.ozen:20:3-20:19 args=["discard"]: The time to discard is a provisional value
+--> cooks-huge.ozen:20
+ |   discard(trimmed)
+ |   ^~~~~~~~~~~~~~~~
+info ASM013 callForm cooks-huge.ozen:20:3-20:19 args=["discard(trimmed)", "trimmed |> discard"]: discard(trimmed) is written in call form; write trimmed |> discard
 --> cooks-huge.ozen:20
  |   discard(trimmed)
  |   ^~~~~~~~~~~~~~~~
@@ -18,5 +26,5 @@ warning SCH101 tooManyCooks cooks-huge.ozen:22:9-22:14: There are more cooks tha
 --> cooks-huge.ozen:22
  | options today {
  |         ^~~~~
-result error errors=1 warnings=1 infos=2
+result error errors=1 warnings=1 infos=4
 exit 1

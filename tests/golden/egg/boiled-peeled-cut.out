@@ -9,5 +9,9 @@ info SCH009 criticalPath boiled-peeled-cut.ozen:2:8-2:17 args=["1500 s"]: The cr
 --> boiled-peeled-cut.ozen:2
  | recipe eggSlices {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm boiled-peeled-cut.ozen:4:28-4:51 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> boiled-peeled-cut.ozen:4
+ |   let sliced = egg |> boil(boilWater(boilingWater), 10 min) |> peel |> cut(slice, 5 mm)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

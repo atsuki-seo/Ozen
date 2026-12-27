@@ -2,9 +2,13 @@ info SCH009 criticalPath list-ok.ozen:1:8-1:13 args=["300 s"]: The critical path
 --> list-ok.ozen:1
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm list-ok.ozen:7:16-7:55 args=["cut([peeledOnion, carrot], slice, 3 mm)", "[peeledOnion, carrot] |> cut(slice, 3 mm)"]: cut([peeledOnion, carrot], slice, 3 mm) is written in call form; write [peeledOnion, carrot] |> cut(slice, 3 mm)
+--> list-ok.ozen:7
+ |   let sliced = cut([peeledOnion, carrot], slice, 3 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed list-ok.ozen:7:16-7:55 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-ok.ozen:7
  |   let sliced = cut([peeledOnion, carrot], slice, 3 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

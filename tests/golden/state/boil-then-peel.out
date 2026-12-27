@@ -12,6 +12,10 @@ info EST016 heatingNotJudged boil-then-peel.ozen:4:16-4:63 args=["boil", "Potato
 --> boil-then-peel.ozen:4
  |   let peeled = potato |> boil(boilWater(boilingWater), 20 min) |> peel
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm boil-then-peel.ozen:4:31-4:54 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> boil-then-peel.ozen:4
+ |   let peeled = potato |> boil(boilWater(boilingWater), 20 min) |> peel
+ |                               ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

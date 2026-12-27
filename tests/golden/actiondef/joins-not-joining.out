@@ -19,6 +19,10 @@ ir poured
   %1 = in milk : Milk 200 ml
   %2 = in cream : Cream 50 ml
   %3 = op pour %1, %2 : Milk, Cream -> Mixture 200 ml with Allergen<milk> [hands; 60 s]
+info ASM013 callForm joins-not-joining.ozen:7:16-7:40 args=["combine([into, blended])", "[into, blended] |> combine"]: combine([into, blended]) is written in call form; write [into, blended] |> combine
+--> joins-not-joining.ozen:7
+ |     let both = combine([into, blended])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-joining.ozen:24:8-24:14 args=["90 s"]: The critical path is 90 s
 --> joins-not-joining.ozen:24
  | recipe folded {
@@ -27,16 +31,28 @@ info SCH009 criticalPath joins-not-joining.ozen:31:8-31:16 args=["300 s"]: The c
 --> joins-not-joining.ozen:31
  | recipe gathered {
  |        ^~~~~~~~
+info ASM013 callForm joins-not-joining.ozen:37:14-37:77 args=["gatherInto([lettuce |> tear, tomato |> cut(dice)], into: cream)", "[lettuce |> tear, tomato |> cut(dice)] |> gatherInto(into: cream)"]: gatherInto([lettuce |> tear, tomato |> cut(dice)], into: cream) is written in call form; write [lettuce |> tear, tomato |> cut(dice)] |> gatherInto(into: cream)
+--> joins-not-joining.ozen:37
+ |   let bowl = gatherInto([lettuce |> tear, tomato |> cut(dice)], into: cream)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-joining.ozen:40:8-40:14 args=["240 s"]: The critical path is 240 s
 --> joins-not-joining.ozen:40
  | recipe gutted {
  |        ^~~~~~
+info ASM013 callForm joins-not-joining.ozen:46:17-46:40 args=["cut(back, style: slice)", "back |> cut(style: slice)"]: cut(back, style: slice) is written in call form; write back |> cut(style: slice)
+--> joins-not-joining.ozen:46
+ |   let sashimi = cut(back, style: slice)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-joining.ozen:48:8-48:14 args=["60 s"]: The critical path is 60 s
 --> joins-not-joining.ozen:48
  | recipe poured {
  |        ^~~~~~
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=7
 exit 0
+info ASM013 callForm joins-not-joining.ozen:7:16-7:40 args=["combine([into, blended])", "[into, blended] |> combine"]: combine([into, blended]) is written in call form; write [into, blended] |> combine
+--> joins-not-joining.ozen:7
+ |     let both = combine([into, blended])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-joining.ozen:24:8-24:14 args=["90 s"]: The critical path is 90 s
 --> joins-not-joining.ozen:24
  | recipe folded {
@@ -45,13 +61,21 @@ info SCH009 criticalPath joins-not-joining.ozen:31:8-31:16 args=["300 s"]: The c
 --> joins-not-joining.ozen:31
  | recipe gathered {
  |        ^~~~~~~~
+info ASM013 callForm joins-not-joining.ozen:37:14-37:77 args=["gatherInto([lettuce |> tear, tomato |> cut(dice)], into: cream)", "[lettuce |> tear, tomato |> cut(dice)] |> gatherInto(into: cream)"]: gatherInto([lettuce |> tear, tomato |> cut(dice)], into: cream) is written in call form; write [lettuce |> tear, tomato |> cut(dice)] |> gatherInto(into: cream)
+--> joins-not-joining.ozen:37
+ |   let bowl = gatherInto([lettuce |> tear, tomato |> cut(dice)], into: cream)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-joining.ozen:40:8-40:14 args=["240 s"]: The critical path is 240 s
 --> joins-not-joining.ozen:40
  | recipe gutted {
  |        ^~~~~~
+info ASM013 callForm joins-not-joining.ozen:46:17-46:40 args=["cut(back, style: slice)", "back |> cut(style: slice)"]: cut(back, style: slice) is written in call form; write back |> cut(style: slice)
+--> joins-not-joining.ozen:46
+ |   let sashimi = cut(back, style: slice)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-joining.ozen:48:8-48:14 args=["60 s"]: The critical path is 60 s
 --> joins-not-joining.ozen:48
  | recipe poured {
  |        ^~~~~~
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=7
 exit 0

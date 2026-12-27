@@ -14,6 +14,10 @@ info ASM007 provisionalValue kitchen-written-field.ozen:15:3-15:16 args=["discar
 --> kitchen-written-field.ozen:15
  |   discard(rice)
  |   ^~~~~~~~~~~~~
+info ASM013 callForm kitchen-written-field.ozen:15:3-15:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> kitchen-written-field.ozen:15
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
 info SCH002 kitchenDependent kitchen-written-field.ozen:16:6-16:26 args=["kitchen.pan.capacity"]: kitchen.pan.capacity depends on the kitchen
 --> kitchen-written-field.ozen:16
  |   if kitchen.pan.capacity > 3 g {
@@ -26,5 +30,5 @@ error NAM011 unknownUnit kitchen-written-field.ozen:19:29-19:32 args=["l", "g"]:
 --> kitchen-written-field.ozen:19
  |   if kitchen.pot.capacity > 3 l {
  |                             ^~~
-result error errors=3 warnings=0 infos=4
+result error errors=3 warnings=0 infos=5
 exit 1

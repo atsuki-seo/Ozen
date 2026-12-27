@@ -6,6 +6,14 @@ error TYP019 outputMismatch checked-in-make.ozen:2:44-2:76 args=["slicedOnion", 
 --> checked-in-make.ozen:2
  | recipe slicedOnion(size: Length = 3 mm) -> Onion<form: pieces(slice, 3 mm)> {
  |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm checked-in-make.ozen:6:16-6:45 args=["cut(peel(onion), slice, size)", "peel(onion) |> cut(slice, size)"]: cut(peel(onion), slice, size) is written in call form; write peel(onion) |> cut(slice, size)
+--> checked-in-make.ozen:6
+ |   let sliced = cut(peel(onion), slice, size)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm checked-in-make.ozen:6:20-6:31 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> checked-in-make.ozen:6
+ |   let sliced = cut(peel(onion), slice, size)
+ |                    ^~~~~~~~~~~
 info SCH009 criticalPath checked-in-make.ozen:8:8-8:18 args=["420 s"]: The critical path is 420 s
 --> checked-in-make.ozen:8
  | recipe onionWater(size: Length = 3 mm) -> Mixture<contains Onion<form: pieces(slice, 3 mm)>> {
@@ -14,10 +22,26 @@ error TYP026 containsMismatch checked-in-make.ozen:8:51-8:92 args=["onionWater",
 --> checked-in-make.ozen:8
  | recipe onionWater(size: Length = 3 mm) -> Mixture<contains Onion<form: pieces(slice, 3 mm)>> {
  |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm checked-in-make.ozen:13:16-13:59 args=["mix([cut(peel(onion), slice, size), water])", "[cut(peel(onion), slice, size), water] |> mix"]: mix([cut(peel(onion), slice, size), water]) is written in call form; write [cut(peel(onion), slice, size), water] |> mix
+--> checked-in-make.ozen:13
+ |   let soaked = mix([cut(peel(onion), slice, size), water])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm checked-in-make.ozen:13:21-13:50 args=["cut(peel(onion), slice, size)", "peel(onion) |> cut(slice, size)"]: cut(peel(onion), slice, size) is written in call form; write peel(onion) |> cut(slice, size)
+--> checked-in-make.ozen:13
+ |   let soaked = mix([cut(peel(onion), slice, size), water])
+ |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm checked-in-make.ozen:13:25-13:36 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> checked-in-make.ozen:13
+ |   let soaked = mix([cut(peel(onion), slice, size), water])
+ |                         ^~~~~~~~~~~
 info SCH009 criticalPath checked-in-make.ozen:15:6-15:11 args=["420 s"]: The critical path is 420 s
 --> checked-in-make.ozen:15
  | menu lunch {
  |      ^~~~~
+info ASM013 callForm checked-in-make.ozen:18:3-18:28 args=["combine([sliced, soaked])", "[sliced, soaked] |> combine"]: combine([sliced, soaked]) is written in call form; write [sliced, soaked] |> combine
+--> checked-in-make.ozen:18
+ |   combine([sliced, soaked])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath checked-in-make.ozen:20:6-20:12 args=["300 s"]: The critical path is 300 s
 --> checked-in-make.ozen:20
  | menu dinner {
@@ -26,5 +50,5 @@ info SCH009 criticalPath checked-in-make.ozen:23:6-23:12 args=["420 s"]: The cri
 --> checked-in-make.ozen:23
  | menu supper {
  |      ^~~~~~
-result error errors=2 warnings=0 infos=5
+result error errors=2 warnings=0 infos=11
 exit 1

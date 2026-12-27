@@ -2,9 +2,13 @@ info SCH009 criticalPath unstated-place-food.ozen:1:8-1:20 args=["120 s"]: The c
 --> unstated-place-food.ozen:1
  | recipe friedNothing {
  |        ^~~~~~~~~~~~
+info ASM013 callForm unstated-place-food.ozen:2:15-2:37 args=["fry([unstated], 2 min)", "[unstated] |> fry(2 min)"]: fry([unstated], 2 min) is written in call form; write [unstated] |> fry(2 min)
+--> unstated-place-food.ozen:2
+ |   let fried = fry([unstated], 2 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 error TYP024 unstatedPlace unstated-place-food.ozen:2:19-2:29: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place-food.ozen:2
  |   let fried = fry([unstated], 2 min)
  |                   ^~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -5,5 +5,9 @@ info SCH009 criticalPath trait-defined-parts.ozen:3:8-3:18 args=["0 s"]: The cri
 --> trait-defined-parts.ozen:3
  | recipe buriDaikon {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm trait-defined-parts.ozen:5:17-5:34 args=["braise(buriBelly)", "buriBelly |> braise"]: braise(buriBelly) is written in call form; write buriBelly |> braise
+--> trait-defined-parts.ozen:5
+ |   let braised = braise(buriBelly)
+ |                 ^~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

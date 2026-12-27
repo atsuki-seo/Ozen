@@ -1,14 +1,34 @@
+info ASM013 callForm composite-range.ozen:3:17-3:26 args=["fry(x, t)", "x |> fry(t)"]: fry(x, t) is written in call form; write x |> fry(t)
+--> composite-range.ozen:3
+ |     let fried = fry(x, t)
+ |                 ^~~~~~~~~
+info ASM013 callForm composite-range.ozen:8:17-8:26 args=["fry(x, t)", "x |> fry(t)"]: fry(x, t) is written in call form; write x |> fry(t)
+--> composite-range.ozen:8
+ |     let fried = fry(x, t)
+ |                 ^~~~~~~~~
+info ASM013 callForm composite-range.ozen:9:18-9:32 args=["rest(fried, t)", "fried |> rest(t)"]: rest(fried, t) is written in call form; write fried |> rest(t)
+--> composite-range.ozen:9
+ |     let rested = rest(fried, t)
+ |                  ^~~~~~~~~~~~~~
 info SCH009 criticalPath composite-range.ozen:12:8-12:18 args=["30 s"]: The critical path is 30 s
 --> composite-range.ozen:12
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
+info ASM013 callForm composite-range.ozen:16:14-16:38 args=["quick(egg |> crack, 0 s)", "egg |> crack |> quick(0 s)"]: quick(egg |> crack, 0 s) is written in call form; write egg |> crack |> quick(0 s)
+--> composite-range.ozen:16
+ |   let done = quick(egg |> crack, 0 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~
 error TYP012 rangeViolation composite-range.ozen:16:34-16:37 args=["time", "0 s", "0 s<.."]: The value 0 s of time is outside 0 s<..
 --> composite-range.ozen:16
  |   let done = quick(egg |> crack, 0 s)
  |                                  ^~~
+info ASM013 callForm composite-range.ozen:17:15-17:31 args=["twice(done, 0 s)", "done |> twice(0 s)"]: twice(done, 0 s) is written in call form; write done |> twice(0 s)
+--> composite-range.ozen:17
+ |   let again = twice(done, 0 s)
+ |               ^~~~~~~~~~~~~~~~
 error TYP012 rangeViolation composite-range.ozen:17:27-17:30 args=["time", "0 s", "0 s<.."]: The value 0 s of time is outside 0 s<..
 --> composite-range.ozen:17
  |   let again = twice(done, 0 s)
  |                           ^~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=6
 exit 1

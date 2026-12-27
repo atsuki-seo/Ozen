@@ -10,7 +10,11 @@ error SAF008 safetyUnknown unknown-dirt.ozen:11:5-11:25 args=["Mussel", "NAM001"
 --> unknown-dirt.ozen:11
  |     mussel: Mussel 100 g
  |     ^~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm unknown-dirt.ozen:13:16-13:41 args=["cut(mussel, style: slice)", "mussel |> cut(style: slice)"]: cut(mussel, style: slice) is written in call form; write mussel |> cut(style: slice)
+--> unknown-dirt.ozen:13
+ |   let sliced = cut(mussel, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 exit 1
 info SCH009 criticalPath unknown-dirt.ozen:9:8-9:20 args=["180 s"]: The critical path is 180 s
 --> unknown-dirt.ozen:9
@@ -20,5 +24,9 @@ error SAF008 safetyUnknown unknown-dirt.ozen:11:5-11:25 args=["Mussel", "NAM001"
 --> unknown-dirt.ozen:11
  |     mussel: Mussel 100 g
  |     ^~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm unknown-dirt.ozen:13:16-13:41 args=["cut(mussel, style: slice)", "mussel |> cut(style: slice)"]: cut(mussel, style: slice) is written in call form; write mussel |> cut(style: slice)
+--> unknown-dirt.ozen:13
+ |   let sliced = cut(mussel, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

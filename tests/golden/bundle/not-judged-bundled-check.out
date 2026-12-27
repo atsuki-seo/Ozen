@@ -26,6 +26,10 @@ info EST016 heatingNotJudged not-judged-bundled-check.ozen:26:14-26:36 args=["si
 --> not-judged-bundled-check.ozen:26
  |   let soup = dashi |> simmer(5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm not-judged-bundled-check.ozen:27:14-27:35 args=["combine([meat, soup])", "[meat, soup] |> combine"]: combine([meat, soup]) is written in call form; write [meat, soup] |> combine
+--> not-judged-bundled-check.ozen:27
+ |   let both = combine([meat, soup])
+ |              ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=6
+result ok errors=0 warnings=1 infos=7
 exit 0

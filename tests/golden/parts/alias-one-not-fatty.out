@@ -2,9 +2,13 @@ info SCH009 criticalPath alias-one-not-fatty.ozen:3:8-3:14 args=["0 s"]: The cri
 --> alias-one-not-fatty.ozen:3
  | recipe nikomi {
  |        ^~~~~~
+info ASM013 callForm alias-one-not-fatty.ozen:5:17-5:34 args=["braise(mixedPork)", "mixedPork |> braise"]: braise(mixedPork) is written in call form; write mixedPork |> braise
+--> alias-one-not-fatty.ozen:5
+ |   let braised = braise(mixedPork)
+ |                 ^~~~~~~~~~~~~~~~~
 error TYP011 aliasCandidates alias-one-not-fatty.ozen:5:24-5:33 args=["braise", "x", "mixedPork", "leg"]: The candidate leg of mixedPork does not fit x of braise
 --> alias-one-not-fatty.ozen:5
  |   let braised = braise(mixedPork)
  |                        ^~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

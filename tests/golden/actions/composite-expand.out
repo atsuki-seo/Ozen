@@ -2,9 +2,21 @@ ir dicedOnion
   %1 = in onion : Onion 1 pcs
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=dice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(dice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+info ASM013 callForm composite-expand.ozen:4:18-4:25 args=["peel(x)", "x |> peel"]: peel(x) is written in call form; write x |> peel
+--> composite-expand.ozen:4
+ |     let peeled = peel(x)
+ |                  ^~~~~~~
+info ASM013 callForm composite-expand.ozen:5:17-5:41 args=["cut(peeled, style: dice)", "peeled |> cut(style: dice)"]: cut(peeled, style: dice) is written in call form; write peeled |> cut(style: dice)
+--> composite-expand.ozen:5
+ |     let cubed = cut(peeled, style: dice)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath composite-expand.ozen:8:8-8:18 args=["300 s"]: The critical path is 300 s
 --> composite-expand.ozen:8
  | recipe dicedOnion {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm composite-expand.ozen:10:15-10:31 args=["prepOnion(onion)", "onion |> prepOnion"]: prepOnion(onion) is written in call form; write onion |> prepOnion
+--> composite-expand.ozen:10
+ |   let diced = prepOnion(onion)
+ |               ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -200,12 +200,16 @@ info SCH009 criticalPath cups.ozen:4:8-4:14 args=["780 s"]: The critical path is
 --> cups.ozen:4
  | recipe drinks {
  |        ^~~~~~
+info ASM013 callForm cups.ozen:9:14-9:55 args=["simmer([milk, water |> boilWater], 3 min)", "[milk, water |> boilWater] |> simmer(3 min)"]: simmer([milk, water |> boilWater], 3 min) is written in call form; write [milk, water |> boilWater] |> simmer(3 min)
+--> cups.ozen:9
+ |   let chai = simmer([milk, water |> boilWater], 3 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged cups.ozen:9:14-9:55 args=["simmer", "Milk", "done"]: simmer is not checked against the estimates for Milk at done, for which they have no heating data; check that it is cooked through
 --> cups.ozen:9
  |   let chai = simmer([milk, water |> boilWater], 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 ```
 
 Declarations may come in any order. A name that two imports make visible is `ambiguous`
@@ -327,7 +331,11 @@ error TYP001 dimension sweet.ozen:4:18-4:29 args=["Mass", "Volume"]: The dimensi
 --> sweet.ozen:4
  |     sugar: Sugar 20 g 2 tbsp
  |                  ^~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm sweet.ozen:7:16-7:42 args=["season(fried, with: sugar)", "fried |> season(with: sugar)"]: season(fried, with: sugar) is written in call form; write fried |> season(with: sugar)
+--> sweet.ozen:7
+ |   let glazed = season(fried, with: sugar)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 ```
 
 ## Statements and calls
@@ -377,7 +385,11 @@ error NAM003 rebind calls.ozen:9:7-9:8 args=["c"]: c is already bound
 --> calls.ozen:9
  |   let c = fry(c, 8 min, heat: high)
  |       ^
-result error errors=4 warnings=0 infos=1
+info ASM013 callForm calls.ozen:9:11-9:36 args=["fry(c, 8 min, heat: high)", "c |> fry(8 min, heat: high)"]: fry(c, 8 min, heat: high) is written in call form; write c |> fry(8 min, heat: high)
+--> calls.ozen:9
+ |   let c = fry(c, 8 min, heat: high)
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=4 warnings=0 infos=2
 ```
 
 The right of `|>` is a name or a call, a qualified one included (`onion |> p.peel`); anything
@@ -432,11 +444,15 @@ error TYP006 stateRequired egg.ozen:5:16-5:19 args=["beat", "x", "egg"]: egg is 
 --> egg.ozen:5
  |   let beaten = egg |> beat
  |                ^~~
+info ASM013 callForm egg.ozen:6:16-6:45 args=["fry(beaten, 2 min, heat: low)", "beaten |> fry(2 min, heat: low)"]: fry(beaten, 2 min, heat: low) is written in call form; write beaten |> fry(2 min, heat: low)
+--> egg.ozen:6
+ |   let cooked = fry(beaten, 2 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired egg.ozen:6:20-6:26 args=["fry", "x", "beaten"]: beaten is not in the state that fry needs for x
 --> egg.ozen:6
  |   let cooked = fry(beaten, 2 min, heat: low)
  |                    ^~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 ```
 
 `beat` needs `shell: open`, and an egg starts `shell: intact`. Cracking it first fixes the
@@ -528,7 +544,15 @@ error TYP006 stateRequired absent.ozen:13:14-13:17 args=["stir", "x", "egg"]: eg
 --> absent.ozen:13
  |   let eggy = egg |> stir
  |              ^~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm absent.ozen:14:3-14:17 args=["discard(plain)", "plain |> discard"]: discard(plain) is written in call form; write plain |> discard
+--> absent.ozen:14
+ |   discard(plain)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm absent.ozen:15:3-15:16 args=["discard(eggy)", "eggy |> discard"]: discard(eggy) is written in call form; write eggy |> discard
+--> absent.ozen:15
+ |   discard(eggy)
+ |   ^~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=3
 ```
 
 Every ingredient of `std` but `Water` has `form`, `surface` and `temp`, and `Water` has `temp`
@@ -657,6 +681,10 @@ info SCH009 criticalPath reach.ozen:1:8-1:12 args=["1200 s"]: The critical path 
 --> reach.ozen:1
  | recipe soup {
  |        ^~~~
+info ASM013 callForm reach.ozen:6:16-6:68 args=["simmer([onion |> peel |> cut(slice), water], 10 min)", "[onion |> peel |> cut(slice), water] |> simmer(10 min)"]: simmer([onion |> peel |> cut(slice), water], 10 min) is written in call form; write [onion |> peel |> cut(slice), water] |> simmer(10 min)
+--> reach.ozen:6
+ |   let cooked = simmer([onion |> peel |> cut(slice), water], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP023 untilTarget reach.ozen:7:46-7:62 args=["simmer", "doneness >= done"]: simmer cannot go on until doneness >= done
 --> reach.ozen:7
  |   let again = cooked |> simmer(5 min, until: doneness >= done)
@@ -681,7 +709,11 @@ error TYP023 untilTarget reach.ozen:20:42-20:48 args=["simmer", "30 min"]: simme
 --> reach.ozen:20
  |   let timed = d |> wash |> simmer(until: 30 min)
  |                                          ^~~~~~
-result error errors=5 warnings=0 infos=2
+info ASM013 callForm reach.ozen:21:13-21:47 args=["mix([browned, below, bare, timed])", "[browned, below, bare, timed] |> mix"]: mix([browned, below, bare, timed]) is written in call form; write [browned, below, bare, timed] |> mix
+--> reach.ozen:21
+ |   let pot = mix([browned, below, bare, timed])
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=5 warnings=0 infos=4
 ```
 
 `simmer` can say whether its pot is covered: `lid: covered` or `lid: uncovered`, the values of
@@ -771,7 +803,11 @@ error LIN006 unended salad.ozen:10:3-10:19 args=["cucumber |> wash", "Cucumber<s
 --> salad.ozen:10
  |   cucumber |> wash
  |   ^~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm salad.ozen:11:14-11:34 args=["mix([leaves, cubes])", "[leaves, cubes] |> mix"]: mix([leaves, cubes]) is written in call form; write [leaves, cubes] |> mix
+--> salad.ozen:11
+ |   let bowl = mix([leaves, cubes])
+ |              ^~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 ```
 
 Seasoning the bowl with the dressing ends both, and `store(dressing)` or `discard(dressing)`
@@ -821,11 +857,15 @@ error TYP019 outputMismatch gohan.ozen:1:17-1:27 args=["gohan", "Rice<surface ha
 --> gohan.ozen:1
  | recipe gohan -> CookedRice {
  |                 ^~~~~~~~~~
+info ASM013 callForm gohan.ozen:5:16-5:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> gohan.ozen:5
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked gohan.ozen:5:16-5:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> gohan.ozen:5
  |   let soaked = soak(rice)
  |                ^~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 ```
 
 The type of a mixture lists the ingredients in it, each with its state, as in
@@ -857,7 +897,11 @@ error TYP026 containsMismatch soup.ozen:1:29-1:57 args=["onionSoup", "contains O
 --> soup.ozen:1
  | recipe onionSoup -> Mixture<contains Onion<form: pieces>> {
  |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm soup.ozen:7:14-7:45 args=["simmer([peeled, water], 10 min)", "[peeled, water] |> simmer(10 min)"]: simmer([peeled, water], 10 min) is written in call form; write [peeled, water] |> simmer(10 min)
+--> soup.ozen:7
+ |   let soup = simmer([peeled, water], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 ```
 
 A recipe with several results declares them in parentheses, `-> (A, B)`, and its last step
@@ -896,8 +940,12 @@ info SCH009 criticalPath rice.ozen:9:6-9:12 args=["1440 s"]: The critical path i
 --> rice.ozen:9
  | menu dinner(people: 2) {
  |      ^~~~~~
+info ASM013 callForm rice.ozen:11:3-11:15 args=["store(later)", "later |> store"]: store(later) is written in call form; write later |> store
+--> rice.ozen:11
+ |   store(later)
+ |   ^~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 ```
 
 A type written after `->` checks the one recipe that writes it. A dish that several recipes
@@ -979,6 +1027,10 @@ info SCH009 criticalPath soup.ozen:6:8-6:14 args=["900 s"]: The critical path is
 --> soup.ozen:6
  | recipe sliced -> OnionSoup {
  |        ^~~~~~
+info ASM013 callForm soup.ozen:11:14-11:66 args=["simmer([onion |> peel |> cut(slice), dashi], 10 min)", "[onion |> peel |> cut(slice), dashi] |> simmer(10 min)"]: simmer([onion |> peel |> cut(slice), dashi], 10 min) is written in call form; write [onion |> peel |> cut(slice), dashi] |> simmer(10 min)
+--> soup.ozen:11
+ |   let soup = simmer([onion |> peel |> cut(slice), dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soup.ozen:14:8-14:13 args=["720 s"]: The critical path is 720 s
 --> soup.ozen:14
  | recipe whole -> OnionSoup {
@@ -987,6 +1039,10 @@ error TYP026 containsMismatch soup.ozen:14:17-14:26 args=["whole", "contains Oni
 --> soup.ozen:14
  | recipe whole -> OnionSoup {
  |                 ^~~~~~~~~
+info ASM013 callForm soup.ozen:19:14-19:52 args=["simmer([onion |> peel, dashi], 10 min)", "[onion |> peel, dashi] |> simmer(10 min)"]: simmer([onion |> peel, dashi], 10 min) is written in call form; write [onion |> peel, dashi] |> simmer(10 min)
+--> soup.ozen:19
+ |   let soup = simmer([onion |> peel, dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soup.ozen:22:6-22:12 args=["960 s"]: The critical path is 960 s
 --> soup.ozen:22
  | menu dinner {
@@ -995,7 +1051,7 @@ error TYP014 vesselLiquid soup.ozen:25:36-25:40 args=["soup", "FlatPlate"]: soup
 --> soup.ozen:25
  |     plate perPerson on FlatPlate { soup }
  |                                    ^~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=5
 ```
 
 **`concentration { Salt: 0.6..1.2 % }`** gives, for each key, the share by mass of the foods the
@@ -1050,6 +1106,10 @@ warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "
 --> soup.ozen:5
  | recipe mild -> OnionSoup {
  |                ^~~~~~~~~
+info ASM013 callForm soup.ozen:11:14-11:72 args=["simmer([onion |> peel |> cut(slice), water, salt], 10 min)", "[onion |> peel |> cut(slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(slice), water, salt] |> simmer(10 min)
+--> soup.ozen:11
+ |   let soup = simmer([onion |> peel |> cut(slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soup.ozen:14:8-14:13 args=["900 s"]: The critical path is 900 s
 --> soup.ozen:14
  | recipe salty -> OnionSoup {
@@ -1060,7 +1120,11 @@ error TYP041 concentrationMismatch soup.ozen:14:17-14:26 args=["salty", "Salt", 
 --> soup.ozen:14
  | recipe salty -> OnionSoup {
  |                 ^~~~~~~~~
-result error errors=1 warnings=1 infos=2
+info ASM013 callForm soup.ozen:20:14-20:72 args=["simmer([onion |> peel |> cut(slice), water, salt], 10 min)", "[onion |> peel |> cut(slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(slice), water, salt] |> simmer(10 min)
+--> soup.ozen:20
+ |   let soup = simmer([onion |> peel |> cut(slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=1 infos=4
 ```
 
 An onion weighs a range, so the share of the mild soup is a range too, partly inside the
@@ -1116,6 +1180,10 @@ info SCH009 criticalPath salad.ozen:5:8-5:20 args=["2190 s"]: The critical path 
 --> salad.ozen:5
  | recipe chilledSalad -> ColdSalad {
  |        ^~~~~~~~~~~~
+info ASM013 callForm salad.ozen:11:16-11:40 args=["season(cold, with: salt)", "cold |> season(with: salt)"]: season(cold, with: salt) is written in call form; write cold |> season(with: salt)
+--> salad.ozen:11
+ |   let salted = season(cold, with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath salad.ozen:14:8-14:17 args=["360 s"]: The critical path is 360 s
 --> salad.ozen:14
  | recipe roomSalad -> ColdSalad {
@@ -1130,7 +1198,7 @@ error TYP042 serveTemperature salad.ozen:26:36-26:40 args=["room", "chilled", "r
 --> salad.ozen:26
  |     plate perPerson on FlatPlate { room } @chilled
  |                                    ^~~~
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=4
 ```
 
 A plated value of a dish with `serve:` waits for its serving in a fridge (`chilled`) or a
@@ -1182,7 +1250,11 @@ warning OZN901 portion soup.ozen:7:29-7:40: portion
 --> soup.ozen:7
  | recipe soup(servings: 2) -> CabbageSoup {
  |                             ^~~~~~~~~~~
-result ok errors=0 warnings=1 infos=1
+info ASM013 callForm soup.ozen:14:18-14:55 args=["simmer([leaves, water, salt], 10 min)", "[leaves, water, salt] |> simmer(10 min)"]: simmer([leaves, water, salt], 10 min) is written in call form; write [leaves, water, salt] |> simmer(10 min)
+--> soup.ozen:14
+ |   let simmered = simmer([leaves, water, salt], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=2
 ```
 
 The soup weighs 700 g for two servings, 350 g a serving, with 1.5 g of salt a serving.
@@ -1253,7 +1325,11 @@ error TYP006 stateRequired dice.ozen:14:15-14:42 args=["largeDice", "x", "c |> c
 --> dice.ozen:14
  |   let apart = c |> cut(dice, size: 10 mm) |> largeDice
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+info ASM013 callForm dice.ozen:15:14-15:40 args=["mix([fits, partly, apart])", "[fits, partly, apart] |> mix"]: mix([fits, partly, apart]) is written in call form; write [fits, partly, apart] |> mix
+--> dice.ozen:15
+ |   let bowl = mix([fits, partly, apart])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=3
 ```
 
 <!-- run: ozen check --strict dice.ozen -->
@@ -1270,7 +1346,11 @@ error TYP006 stateRequired dice.ozen:14:15-14:42 args=["largeDice", "x", "c |> c
 --> dice.ozen:14
  |   let apart = c |> cut(dice, size: 10 mm) |> largeDice
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=1 infos=1
+info ASM013 callForm dice.ozen:15:14-15:40 args=["mix([fits, partly, apart])", "[fits, partly, apart] |> mix"]: mix([fits, partly, apart]) is written in call form; write [fits, partly, apart] |> mix
+--> dice.ozen:15
+ |   let bowl = mix([fits, partly, apart])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=1 infos=2
 ```
 
 ## Water, oil and absorbed foods
@@ -1431,6 +1511,14 @@ info EST016 heatingNotJudged sides.ozen:8:18-8:88 args=["parboil", "Potato", "pa
 --> sides.ozen:8
  |   let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(boilWater(water), 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm sides.ozen:8:64-8:80 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> sides.ozen:8
+ |   let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(boilWater(water), 3 min)
+ |                                                                ^~~~~~~~~~~~~~~~
+info ASM013 callForm sides.ozen:9:18-9:41 args=["mix([sliced, blanched])", "[sliced, blanched] |> mix"]: mix([sliced, blanched]) is written in call form; write [sliced, blanched] |> mix
+--> sides.ozen:9
+ |   let plateful = mix([sliced, blanched])
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked sides.ozen:9:18-9:41 args=["Chicken", "raw"]: Chicken is undercooked (raw)
 --> sides.ozen:9
  |   let plateful = mix([sliced, blanched])
@@ -1440,7 +1528,7 @@ warning SAF006 lightlyCooked sides.ozen:9:18-9:41 args=["Potato"]: The Potato is
  |   let plateful = mix([sliced, blanched])
  |                  ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result error errors=1 warnings=1 infos=2
+result error errors=1 warnings=1 infos=4
 ```
 
 Every ingredient of `std` writes its `minDoneness`; [stdlib/README.md](../stdlib/README.md)
@@ -1485,11 +1573,15 @@ info SCH009 criticalPath shellfish.ozen:14:8-14:15 args=["300 s"]: The critical 
 --> shellfish.ozen:14
  | recipe sashimi {
  |        ^~~~~~~
+info ASM013 callForm shellfish.ozen:19:18-19:58 args=["mix([scallop |> cut(slice, 5 mm), clam])", "[scallop |> cut(slice, 5 mm), clam] |> mix"]: mix([scallop |> cut(slice, 5 mm), clam]) is written in call form; write [scallop |> cut(slice, 5 mm), clam] |> mix
+--> shellfish.ozen:19
+ |   let plateful = mix([scallop |> cut(slice, 5 mm), clam])
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked shellfish.ozen:19:18-19:58 args=["Clam", "raw"]: Clam is undercooked (raw)
 --> shellfish.ozen:19
  |   let plateful = mix([scallop |> cut(slice, 5 mm), clam])
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 ```
 
 The raw scallop passes, the raw clam is `undercooked`, and the oyster could never reach its
@@ -1529,11 +1621,15 @@ info SCH009 criticalPath sticks.ozen:1:8-1:14 args=["480 s"]: The critical path 
 --> sticks.ozen:1
  | recipe sticks(servings: 2) {
  |        ^~~~~~
+info ASM013 callForm sticks.ozen:8:16-8:51 args=["mix([carrotSticks, cucumberSticks])", "[carrotSticks, cucumberSticks] |> mix"]: mix([carrotSticks, cucumberSticks]) is written in call form; write [carrotSticks, cucumberSticks] |> mix
+--> sticks.ozen:8
+ |   let sticks = mix([carrotSticks, cucumberSticks])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed sticks.ozen:8:16-8:51 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> sticks.ozen:8
  |   let sticks = mix([carrotSticks, cucumberSticks])
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 ```
 
 A diagnostic of `SAF` keeps its severity ([Fixed diagnostics](#fixed-diagnostics)): `allow`,
@@ -1587,7 +1683,11 @@ info TYP040 cutLarger stew.ozen:7:19-7:59 args=["Potato", "100..200 mm", "70..12
 --> stew.ozen:7
  |   let potatoCut = potato |> peel |> cut(dice, 100..200 mm)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=2
+info ASM013 callForm stew.ozen:8:13-8:51 args=["simmer([carrotCut, potatoCut], 20 min)", "[carrotCut, potatoCut] |> simmer(20 min)"]: simmer([carrotCut, potatoCut], 20 min) is written in call form; write [carrotCut, potatoCut] |> simmer(20 min)
+--> stew.ozen:8
+ |   let pot = simmer([carrotCut, potatoCut], 20 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=3
 ```
 
 ## Menus and serving
@@ -1633,6 +1733,10 @@ info ASM007 provisionalValue lunch.ozen:6:18-6:31 args=["peel"]: The time to pee
 --> lunch.ozen:6
  |   let onionCut = onion |> peel |> cut(slice, 3 mm)
  |                  ^~~~~~~~~~~~~
+info ASM013 callForm lunch.ozen:7:14-7:47 args=["simmer([water, onionCut], 15 min)", "[water, onionCut] |> simmer(15 min)"]: simmer([water, onionCut], 15 min) is written in call form; write [water, onionCut] |> simmer(15 min)
+--> lunch.ozen:7
+ |   let soup = simmer([water, onionCut], 15 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment lunch.ozen:10:6-10:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> lunch.ozen:10
  | menu lunch(people: 2) {
@@ -1645,7 +1749,7 @@ info ASM007 provisionalValue lunch.ozen:13:5-13:44 args=["plate"]: The time to p
 --> lunch.ozen:13
  |     plate perPerson on SoupBowl { soupPot }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=5
+result ok errors=0 warnings=0 infos=6
 ```
 
 The info `unlimitedEquipment` says that no kitchen was given, so the check assumed enough
@@ -1729,6 +1833,10 @@ info EST016 heatingNotJudged lunch.ozen:5:16-5:46 args=["simmer", "Rice", "done"
 --> lunch.ozen:5
  |   let cooked = rice |> wash |> simmer(20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lunch.ozen:12:13-12:33 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> lunch.ozen:12
+ |   let hot = simmer(dashi, 5 min)
+ |             ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged lunch.ozen:12:13-12:33 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> lunch.ozen:12
  |   let hot = simmer(dashi, 5 min)
@@ -1746,7 +1854,7 @@ error TYP014 vesselLiquid lunch.ozen:20:36-20:37 args=["s", "smallBowl"]: s is a
  |     plate perPerson on smallBowl { s }
  |                                    ^
 estimates version=0.6.0 sources=
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=6
 ```
 
 The kitchen has one rice bowl, so the second person's rice goes in the donburi. The soup is a
@@ -1805,7 +1913,19 @@ info ASM007 provisionalValue dinner.ozen:5:14-5:27 args=["tear"]: The time to te
 --> dinner.ozen:5
  |   let torn = tear(lettuce)
  |              ^~~~~~~~~~~~~
+info ASM013 callForm dinner.ozen:5:14-5:27 args=["tear(lettuce)", "lettuce |> tear"]: tear(lettuce) is written in call form; write lettuce |> tear
+--> dinner.ozen:5
+ |   let torn = tear(lettuce)
+ |              ^~~~~~~~~~~~~
+info ASM013 callForm dinner.ozen:12:17-12:37 args=["chill(cream, 20 min)", "cream |> chill(20 min)"]: chill(cream, 20 min) is written in call form; write cream |> chill(20 min)
+--> dinner.ozen:12
+ |   let chilled = chill(cream, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue dinner.ozen:13:17-13:30 args=["whip"]: The time to whip is a provisional value
+--> dinner.ozen:13
+ |   let whipped = whip(chilled)
+ |                 ^~~~~~~~~~~~~
+info ASM013 callForm dinner.ozen:13:17-13:30 args=["whip(chilled)", "chilled |> whip"]: whip(chilled) is written in call form; write chilled |> whip
 --> dinner.ozen:13
  |   let whipped = whip(chilled)
  |                 ^~~~~~~~~~~~~
@@ -1817,7 +1937,7 @@ info ASM007 provisionalValue dinner.ozen:20:5-20:48 args=["plate"]: The time to 
 --> dinner.ozen:20
  |     plate perPerson on FlatPlate { saladPlate }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=7
 ```
 
 A `serve` without `after` is served no earlier than the `serve` before it, with no meal in
@@ -1855,6 +1975,10 @@ schedule dinner level=1 cooks=1
   serve main at 2460
   serve dessert at 2460
   total 2460
+info ASM013 callForm dinner.ozen:6:16-6:45 args=["simmer([pork, water], 40 min)", "[pork, water] |> simmer(40 min)"]: simmer([pork, water], 40 min) is written in call form; write [pork, water] |> simmer(40 min)
+--> dinner.ozen:6
+ |   let stewed = simmer([pork, water], 40 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment dinner.ozen:9:6-9:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> dinner.ozen:9
  | menu dinner(people: 2) {
@@ -1863,7 +1987,7 @@ info ASM007 provisionalValue dinner.ozen:16:5-16:37 args=["plate"]: The time to 
 --> dinner.ozen:16
  |     plate perPerson on Glass { ice }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 ```
 
 A recipe that is the entry is scheduled up to its last step, and plated only when it writes a
@@ -2009,6 +2133,10 @@ schedule sides level=2 cooks=1
   660..720 (678) %8 plate shared by cook1 [flat#1]
   serve main at 720
   total 720
+info ASM013 callForm sides.ozen:11:14-11:30 args=["doubleBoil(milk)", "milk |> doubleBoil"]: doubleBoil(milk) is written in call form; write milk |> doubleBoil
+--> sides.ozen:11
+ |   let warm = doubleBoil(milk)
+ |              ^~~~~~~~~~~~~~~~
 error SCH005 capacityShortage sides.ozen:11:14-11:30 args=["Pot", "2", "1"]: Not enough Pot (needs 2, has 1)
 --> sides.ozen:11
  |   let warm = doubleBoil(milk)
@@ -2022,7 +2150,7 @@ error KIT002 requiresUnmet sides.ozen:12:15-12:51 args=["FryingPan<heated: heat>
  |   let fried = potato |> wash |> peel |> fry(5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 ```
 
 A step needs a cook for its whole time when its `uses` names `hands` and it is not
@@ -2059,7 +2187,19 @@ schedule soups level=1 cooks=1
   1200..1200 (1200) %13 combine unattended
   1200..1320 (1230) %14 mix by cook1
   total 1320
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm watch.ozen:8:17-8:93 args=["simmer([a |> peel |> cut(slice, 3 mm), wa], 10 min, until: doneness >= done)", "[a |> peel |> cut(slice, 3 mm), wa] |> simmer(10 min, until: doneness >= done)"]: simmer([a |> peel |> cut(slice, 3 mm), wa], 10 min, until: doneness >= done) is written in call form; write [a |> peel |> cut(slice, 3 mm), wa] |> simmer(10 min, until: doneness >= done)
+--> watch.ozen:8
+ |   let watched = simmer([a |> peel |> cut(slice, 3 mm), wa], 10 min, until: doneness >= done)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm watch.ozen:9:14-9:65 args=["simmer([b |> peel |> cut(slice, 3 mm), wb], 10 min)", "[b |> peel |> cut(slice, 3 mm), wb] |> simmer(10 min)"]: simmer([b |> peel |> cut(slice, 3 mm), wb], 10 min) is written in call form; write [b |> peel |> cut(slice, 3 mm), wb] |> simmer(10 min)
+--> watch.ozen:9
+ |   let left = simmer([b |> peel |> cut(slice, 3 mm), wb], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm watch.ozen:10:14-10:34 args=["mix([watched, left])", "[watched, left] |> mix"]: mix([watched, left]) is written in call form; write [watched, left] |> mix
+--> watch.ozen:10
+ |   let both = mix([watched, left])
+ |              ^~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 ```
 
 A step can start when the steps whose values it takes have ended and its cook and units are
@@ -2114,7 +2254,11 @@ schedule lunch level=2 cooks=1
   1920..1980 (1938) %9 plate shared by cook1 [bowl#1]
   serve main at 1980
   total 1980
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm lunch.ozen:8:14-8:53 args=["simmer([potato |> peel, water], 30 min)", "[potato |> peel, water] |> simmer(30 min)"]: simmer([potato |> peel, water], 30 min) is written in call form; write [potato |> peel, water] |> simmer(30 min)
+--> lunch.ozen:8
+ |   let stew = simmer([potato |> peel, water], 30 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=1
 ```
 
 The scheduler also plans the ties in the reverse order, plans that reuse the units already
@@ -2188,7 +2332,11 @@ info SCH006 washInserted dinner.ozen:7:15-7:53 args=["knife#1", "rawMeat"]: A wa
 --> dinner.ozen:7
  |   let salad = cabbage |> wash |> cut(julienne, 2 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm dinner.ozen:8:14-8:66 args=["simmer([chicken |> cut(dice, 20 mm), water], 30 min)", "[chicken |> cut(dice, 20 mm), water] |> simmer(30 min)"]: simmer([chicken |> cut(dice, 20 mm), water], 30 min) is written in call form; write [chicken |> cut(dice, 20 mm), water] |> simmer(30 min)
+--> dinner.ozen:8
+ |   let stew = simmer([chicken |> cut(dice, 20 mm), water], 30 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 ```
 
 A food with allergen kinds, whether from `Allergen<k>` among its parents, a trait's parents, a
@@ -2312,7 +2460,11 @@ schedule salad level=2 cooks=1
   600..600 (600) %7 combine unattended
   600..720 (630) %8 mix by cook1 [mixing#1]
   total 720
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm raw.ozen:6:15-6:88 args=["mix([onion |> peel |> cut(slice), carrot |> peel |> cut(julienne, 2 mm)])", "[onion |> peel |> cut(slice), carrot |> peel |> cut(julienne, 2 mm)] |> mix"]: mix([onion |> peel |> cut(slice), carrot |> peel |> cut(julienne, 2 mm)]) is written in call form; write [onion |> peel |> cut(slice), carrot |> peel |> cut(julienne, 2 mm)] |> mix
+--> raw.ozen:6
+ |   let salad = mix([onion |> peel |> cut(slice), carrot |> peel |> cut(julienne, 2 mm)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=1
 ```
 
 A `uses` of `K<heated: T>` preheats the unit: an unattended `preheat` line, as long as the
@@ -2365,7 +2517,19 @@ schedule stew level=2 cooks=1
   1320..1320 (1320) %11 combine unattended
   1320..1620 (1620) %12 simmer unattended [stove#1, pot#2]
   total 1620
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm stew.ozen:8:18-8:57 args=["simmer([water, potato |> peel], 20 min)", "[water, potato |> peel] |> simmer(20 min)"]: simmer([water, potato |> peel], 20 min) is written in call form; write [water, potato |> peel] |> simmer(20 min)
+--> stew.ozen:8
+ |   let potatoes = simmer([water, potato |> peel], 20 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm stew.ozen:9:17-9:56 args=["simmer([dashi, carrot |> peel], 10 min)", "[dashi, carrot |> peel] |> simmer(10 min)"]: simmer([dashi, carrot |> peel], 10 min) is written in call form; write [dashi, carrot |> peel] |> simmer(10 min)
+--> stew.ozen:9
+ |   let carrots = simmer([dashi, carrot |> peel], 10 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm stew.ozen:10:14-10:48 args=["simmer([carrots, potatoes], 5 min)", "[carrots, potatoes] |> simmer(5 min)"]: simmer([carrots, potatoes], 5 min) is written in call form; write [carrots, potatoes] |> simmer(5 min)
+--> stew.ozen:10
+ |   let stew = simmer([carrots, potatoes], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 ```
 
 Two cuts of one ingredient in the same style and size, made straight from the ingredient
@@ -2419,6 +2583,10 @@ kitchen home {
 
 <!-- run: ozen check -k home soup.ozen -->
 ```text
+info ASM013 callForm soup.ozen:5:14-5:35 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> soup.ozen:5
+ |   let soup = simmer(dashi, 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged soup.ozen:5:14-5:35 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> soup.ozen:5
  |   let soup = simmer(dashi, 10 min)
@@ -2432,11 +2600,15 @@ warning SCH001 vesselOverflow soup.ozen:7:35-7:39 args=["SoupBowl", "400 ml", "3
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=2 infos=1
+result ok errors=0 warnings=2 infos=2
 ```
 
 <!-- run: ozen check -k home -s 2 soup.ozen -->
 ```text
+info ASM013 callForm soup.ozen:5:14-5:35 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> soup.ozen:5
+ |   let soup = simmer(dashi, 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged soup.ozen:5:14-5:35 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> soup.ozen:5
  |   let soup = simmer(dashi, 10 min)
@@ -2446,7 +2618,7 @@ warning SCH001 vesselOverflow soup.ozen:7:35-7:39 args=["SoupBowl", "400 ml", "3
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 ```
 
 Two servings fit the pot, and one serving is still too much for the bowl. A leaf whose volume
@@ -2615,8 +2787,12 @@ info EST016 heatingNotJudged fries.ozen:5:15-5:51 args=["fry", "Potato", "done"]
 --> fries.ozen:5
  |   let fried = potato |> wash |> peel |> fry(5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm fries.ozen:7:17-7:34 args=["fry(fried, 5 min)", "fried |> fry(5 min)"]: fry(fried, 5 min) is written in call form; write fried |> fry(5 min)
+--> fries.ozen:7
+ |     let crisp = fry(fried, 5 min)
+ |                 ^~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 ```
 
 A flag replaces the same field of the block. A severity is decided in this order, later
@@ -2665,6 +2841,10 @@ info TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5
 --> soup.ozen:5
  | recipe mild -> OnionSoup {
  |                ^~~~~~~~~
+info ASM013 callForm soup.ozen:11:14-11:72 args=["simmer([onion |> peel |> cut(slice), water, salt], 10 min)", "[onion |> peel |> cut(slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(slice), water, salt] |> simmer(10 min)
+--> soup.ozen:11
+ |   let soup = simmer([onion |> peel |> cut(slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soup.ozen:14:8-14:14 args=["480 s"]: The critical path is 480 s
 --> soup.ozen:14
  | recipe pickle {
@@ -2673,7 +2853,11 @@ error TYP003 vagueAmount soup.ozen:17:11-17:23 args=["salt"]: The amount of salt
 --> soup.ozen:17
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=3
+info ASM013 callForm soup.ozen:19:16-19:59 args=["mix([cucumber |> wash |> cut(slice), salt])", "[cucumber |> wash |> cut(slice), salt] |> mix"]: mix([cucumber |> wash |> cut(slice), salt]) is written in call form; write [cucumber |> wash |> cut(slice), salt] |> mix
+--> soup.ozen:19
+ |   let salted = mix([cucumber |> wash |> cut(slice), salt])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=5
 ```
 
 `--strict` (or `strict: on`) also raises the `possible` `TYP041` to a warning:
@@ -2688,6 +2872,10 @@ warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "
 --> soup.ozen:5
  | recipe mild -> OnionSoup {
  |                ^~~~~~~~~
+info ASM013 callForm soup.ozen:11:14-11:72 args=["simmer([onion |> peel |> cut(slice), water, salt], 10 min)", "[onion |> peel |> cut(slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(slice), water, salt] |> simmer(10 min)
+--> soup.ozen:11
+ |   let soup = simmer([onion |> peel |> cut(slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soup.ozen:14:8-14:14 args=["480 s"]: The critical path is 480 s
 --> soup.ozen:14
  | recipe pickle {
@@ -2696,7 +2884,11 @@ error TYP003 vagueAmount soup.ozen:17:11-17:23 args=["salt"]: The amount of salt
 --> soup.ozen:17
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
-result error errors=1 warnings=1 infos=2
+info ASM013 callForm soup.ozen:19:16-19:59 args=["mix([cucumber |> wash |> cut(slice), salt])", "[cucumber |> wash |> cut(slice), salt] |> mix"]: mix([cucumber |> wash |> cut(slice), salt]) is written in call form; write [cucumber |> wash |> cut(slice), salt] |> mix
+--> soup.ozen:19
+ |   let salted = mix([cucumber |> wash |> cut(slice), salt])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=1 infos=4
 ```
 
 `diners` lists the people at the table. Its length must be the number of people
@@ -2879,6 +3071,10 @@ warning TYP003 vagueAmount lunch.ozen:11:11-11:23 args=["salt"]: The amount of s
 --> lunch.ozen:11
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
+info ASM013 callForm lunch.ozen:13:17-13:45 args=["mix([lettuce |> tear, salt])", "[lettuce |> tear, salt] |> mix"]: mix([lettuce |> tear, salt]) is written in call form; write [lettuce |> tear, salt] |> mix
+--> lunch.ozen:13
+ |   let dressed = mix([lettuce |> tear, salt])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment lunch.ozen:16:6-16:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> lunch.ozen:16
  | menu lunch(people: 2) {
@@ -2888,7 +3084,7 @@ info ASM007 provisionalValue lunch.ozen:19:5-19:42 args=["plate"]: The time to p
  |     plate perPerson on FlatPlate { side }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=1 infos=4
+result ok errors=0 warnings=1 infos=5
 ```
 
 ## Defining actions
@@ -2927,12 +3123,16 @@ info SCH009 criticalPath blanch.ozen:10:8-10:14 args=["420 s"]: The critical pat
 --> blanch.ozen:10
  | recipe greens(servings: 2) {
  |        ^~~~~~
+info ASM013 callForm blanch.ozen:15:14-15:35 args=["blanch(pieces, 2 min)", "pieces |> blanch(2 min)"]: blanch(pieces, 2 min) is written in call form; write pieces |> blanch(2 min)
+--> blanch.ozen:15
+ |   let soft = blanch(pieces, 2 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged blanch.ozen:15:14-15:35 args=["blanch", "Carrot", "par"]: blanch is not checked against the estimates for Carrot at par, for which they have no heating data; check that it is cooked through
 --> blanch.ozen:15
  |   let soft = blanch(pieces, 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 ```
 
 **Parameters.** A parameter's type gives its sort:
@@ -3039,7 +3239,11 @@ info SCH009 criticalPath stir.ozen:20:8-20:13 args=["600 s"]: The critical path 
 --> stir.ozen:20
  | recipe salad {
  |        ^~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm stir.ozen:25:14-25:58 args=["fold([lettuce |> tear, tomato |> cut(dice)])", "[lettuce |> tear, tomato |> cut(dice)] |> fold"]: fold([lettuce |> tear, tomato |> cut(dice)]) is written in call form; write [lettuce |> tear, tomato |> cut(dice)] |> fold
+--> stir.ozen:25
+ |   let bowl = fold([lettuce |> tear, tomato |> cut(dice)]) |> stir |> settle
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 ```
 
 `stir` changes nothing, and `fold` declares what `mix` of `std` declares; calling `mix` in
@@ -3100,6 +3304,10 @@ info SCH009 criticalPath soup.ozen:5:8-5:16 args=["960 s"]: The critical path is
 --> soup.ozen:5
  | recipe misoSoup -> Soup {
  |        ^~~~~~~~
+info ASM013 callForm soup.ozen:11:18-11:79 args=["simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min)", "[water |> boilWater, tofu |> cut(dice, 15 mm)] |> simmer(3 min)"]: simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min) is written in call form; write [water |> boilWater, tofu |> cut(dice, 15 mm)] |> simmer(3 min)
+--> soup.ozen:11
+ |   let simmered = simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged soup.ozen:11:18-11:79 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> soup.ozen:11
  |   let simmered = simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min)
@@ -3108,6 +3316,10 @@ info SCH009 criticalPath soup.ozen:15:8-15:16 args=["960 s"]: The critical path 
 --> soup.ozen:15
  | recipe reversed {
  |        ^~~~~~~~
+info ASM013 callForm soup.ozen:21:18-21:79 args=["simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min)", "[water |> boilWater, tofu |> cut(dice, 15 mm)] |> simmer(3 min)"]: simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min) is written in call form; write [water |> boilWater, tofu |> cut(dice, 15 mm)] |> simmer(3 min)
+--> soup.ozen:21
+ |   let simmered = simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged soup.ozen:21:18-21:79 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> soup.ozen:21
  |   let simmered = simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min)
@@ -3117,7 +3329,7 @@ error TYP006 stateRequired soup.ozen:22:14-22:22 args=["dissolve", "x", "simmere
  |   let soup = simmered |> dissolve(into: miso)
  |              ^~~~~~~~
 estimates version=0.6.0 sources=
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=6
 ```
 
 The soup of `misoSoup` is `Mixture<contains Water<temp: boiling>, contains Tofu<doneness: done, form: pieces(dice,
@@ -3307,6 +3519,14 @@ recipe onions {
 
 <!-- run: ozen check prep.ozen -->
 ```text
+info ASM013 callForm prep.ozen:3:18-3:25 args=["peel(x)", "x |> peel"]: peel(x) is written in call form; write x |> peel
+--> prep.ozen:3
+ |     let peeled = peel(x)
+ |                  ^~~~~~~
+info ASM013 callForm prep.ozen:4:17-4:34 args=["cut(peeled, dice)", "peeled |> cut(dice)"]: cut(peeled, dice) is written in call form; write peeled |> cut(dice)
+--> prep.ozen:4
+ |     let cubed = cut(peeled, dice)
+ |                 ^~~~~~~~~~~~~~~~~
 error TYP006 stateRequired prep.ozen:16:5-16:6 args=["cut", "x", "x"]: x is not in the state that cut needs for x
 --> prep.ozen:16
  |     x |> cut(dice)
@@ -3323,11 +3543,15 @@ error TYP019 outputMismatch prep.ozen:29:14-29:29 args=["prepSlices", "Onion<for
 --> prep.ozen:29
  |   let more = c |> prepSlices
  |              ^~~~~~~~~~~~~~~
+info ASM013 callForm prep.ozen:31:14-31:53 args=["mix([diced, sliced, more, any, peeled])", "[diced, sliced, more, any, peeled] |> mix"]: mix([diced, sliced, more, any, peeled]) is written in call form; write [diced, sliced, more, any, peeled] |> mix
+--> prep.ozen:31
+ |   let bowl = mix([diced, sliced, more, any, peeled])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM001 undefined prep.ozen:31:45-31:51 args=["peeled", "Peeler"]: peeled is not defined; did you mean Peeler?
 --> prep.ozen:31
  |   let bowl = mix([diced, sliced, more, any, peeled])
  |                                             ^~~~~~
-result error errors=4 warnings=0 infos=1
+result error errors=4 warnings=0 infos=4
 ```
 
 `prepAny` cuts a food that may still have its skin, which is reported once in its steps and
@@ -3639,6 +3863,10 @@ info SCH009 criticalPath cuts.ozen:23:8-23:15 args=["330 s"]: The critical path 
 --> cuts.ozen:23
  | recipe platter {
  |        ^~~~~~~
+info ASM013 callForm cuts.ozen:30:14-30:78 args=["season([a |> render, b |> cut(slice, 2 mm), minced], with: salt)", "[a |> render, b |> cut(slice, 2 mm), minced] |> season(with: salt)"]: season([a |> render, b |> cut(slice, 2 mm), minced], with: salt) is written in call form; write [a |> render, b |> cut(slice, 2 mm), minced] |> season(with: salt)
+--> cuts.ozen:30
+ |   let dish = season([a |> render, b |> cut(slice, 2 mm), minced], with: salt)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked cuts.ozen:30:14-30:78 args=["Cut", "raw"]: Cut is undercooked (raw)
 --> cuts.ozen:30
  |   let dish = season([a |> render, b |> cut(slice, 2 mm), minced], with: salt)
@@ -3651,7 +3879,7 @@ error TYP011 aliasCandidates cuts.ozen:30:22-30:23 args=["render", "x", "a", "Le
 --> cuts.ozen:30
  |   let dish = season([a |> render, b |> cut(slice, 2 mm), minced], with: salt)
  |                      ^
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=2
 ```
 
 `Lean` is not `Marbled`, so `render` refuses a `Cut`. The raw `Cut` is undercooked because
@@ -3705,12 +3933,16 @@ info SCH009 criticalPath units.ozen:9:8-9:12 args=["5760 s"]: The critical path 
 --> units.ozen:9
  | recipe soup {
  |        ^~~~
+info ASM013 callForm units.ozen:15:13-15:82 args=["simmer([water, cabbage |> wash |> cut(roughChop), stock], 1 h 30 min)", "[water, cabbage |> wash |> cut(roughChop), stock] |> simmer(1 h 30 min)"]: simmer([water, cabbage |> wash |> cut(roughChop), stock], 1 h 30 min) is written in call form; write [water, cabbage |> wash |> cut(roughChop), stock] |> simmer(1 h 30 min)
+--> units.ozen:15
+ |   let pot = simmer([water, cabbage |> wash |> cut(roughChop), stock], 1 h 30 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged units.ozen:15:13-15:82 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> units.ozen:15
  |   let pot = simmer([water, cabbage |> wash |> cut(roughChop), stock], 1 h 30 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 ```
 
 **`property`**: `property NAME = VALUE` names a group of diagnostics or a serving annotation
@@ -3753,7 +3985,11 @@ error TYP040 cutLarger pickle.ozen:14:16-14:54 args=["Carrot", "250 mm", "150..2
 --> pickle.ozen:14
  |   let sticks = carrot |> peel |> cut(rollCut, 250 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm pickle.ozen:15:17-15:58 args=["mix([sticks, salt, sugar, water, pepper])", "[sticks, salt, sugar, water, pepper] |> mix"]: mix([sticks, salt, sugar, water, pepper]) is written in call form; write [sticks, salt, sugar, water, pepper] |> mix
+--> pickle.ozen:15
+ |   let pickled = mix([sticks, salt, sugar, water, pepper])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 ```
 
 **`enum`**: `enum NAME { a, b, c }` declares the values of a parameter or of a value argument,
@@ -4029,11 +4265,23 @@ recipe sweetOmelet(servings: [unstated])
 
 <!-- run: ozen check --record sweetOmelet.ozen -->
 ```text
+info ASM013 callForm sweetOmelet.ozen:18:15-18:41 args=["mix([beaten, sugar, salt])", "[beaten, sugar, salt] |> mix"]: mix([beaten, sugar, salt]) is written in call form; write [beaten, sugar, salt] |> mix
+--> sweetOmelet.ozen:18
+ |   let mixed = mix([beaten, sugar, salt])  @source(step: 2)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm sweetOmelet.ozen:19:15-19:101 args=["fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)", "season(mixed, with: oil) |> fry([unstated], heat: [any amount], until: doneness >= done)"]: fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done) is written in call form; write season(mixed, with: oil) |> fry([unstated], heat: [any amount], until: doneness >= done)
+--> sweetOmelet.ozen:19
+ |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown sweetOmelet.ozen:19:15-19:101 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> sweetOmelet.ozen:19
  |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=0
+info ASM013 callForm sweetOmelet.ozen:19:19-19:43 args=["season(mixed, with: oil)", "mixed |> season(with: oil)"]: season(mixed, with: oil) is written in call form; write mixed |> season(with: oil)
+--> sweetOmelet.ozen:19
+ |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=3
 ```
 
 ## Built-in functions
@@ -4196,11 +4444,15 @@ error NAM001 undefined pork.ozen:10:20-10:24 args=["beef", "Beef"]: beef is not 
 --> pork.ozen:10
  |     let late = fry(beef, 1 min)
  |                    ^~~~
+info ASM013 callForm pork.ozen:12:17-12:33 args=["fry(pork, 8 min)", "pork |> fry(8 min)"]: fry(pork, 8 min) is written in call form; write pork |> fry(8 min)
+--> pork.ozen:12
+ |     let fried = fry(pork, 8 min)
+ |                 ^~~~~~~~~~~~~~~~
 error TYP015 type pork.ozen:14:6-14:11 args=["Bool", "Quantity"]: The types differ (Bool and Quantity)
 --> pork.ozen:14
  |   if 5 min {
  |      ^~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 ```
 
 The `else` branch is taken, and the first branch is still checked: `beef` is `undefined`, and
@@ -4278,11 +4530,23 @@ schedule layeredCream level=1 cooks=1
   1560..1560 (1560) %4 combine unattended
   1560..1680 (1590) %5 mix by cook1
   total 1680
+info ASM013 callForm cream.ozen:5:17-5:28 args=["whip(cream)", "cream |> whip"]: whip(cream) is written in call form; write cream |> whip
+--> cream.ozen:5
+ |   let whipped = whip(cream) @useWithin(10 min)
+ |                 ^~~~~~~~~~~
 warning SCH011 useWithinMissed cream.ozen:5:29-5:47 args=["whipped", "1200 s", "600 s"]: whipped waits 1200 s before it is used, over its limit of 600 s
 --> cream.ozen:5
  |   let whipped = whip(cream) @useWithin(10 min)
  |                             ^~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=0
+info ASM013 callForm cream.ozen:6:16-6:41 args=["rest(whipped / 2, 20 min)", "whipped / 2 |> rest(20 min)"]: rest(whipped / 2, 20 min) is written in call form; write whipped / 2 |> rest(20 min)
+--> cream.ozen:6
+ |   let rested = rest(whipped / 2, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cream.ozen:7:17-7:43 args=["mix([rested, whipped / 2])", "[rested, whipped / 2] |> mix"]: mix([rested, whipped / 2]) is written in call form; write [rested, whipped / 2] |> mix
+--> cream.ozen:7
+ |   let layered = mix([rested, whipped / 2])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=3
 ```
 
 The time of `@useWithin` runs from the end of the step that makes the value to the start of
@@ -4336,7 +4600,15 @@ schedule tea level=2 cooks=1
   2520..2580 hold float [freezer#1]
   serve main at 2580
   total 2580
+info ASM013 callForm float.ozen:6:14-6:33 args=["chill(milk, 40 min)", "milk |> chill(40 min)"]: chill(milk, 40 min) is written in call form; write milk |> chill(40 min)
+--> float.ozen:6
+ |   let cold = chill(milk, 40 min)
+ |              ^~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue float.ozen:7:17-7:28 args=["whip"]: The time to whip is a provisional value
+--> float.ozen:7
+ |   let whipped = whip(cream) @useWithin(5 min)
+ |                 ^~~~~~~~~~~
+info ASM013 callForm float.ozen:7:17-7:28 args=["whip(cream)", "cream |> whip"]: whip(cream) is written in call form; write cream |> whip
 --> float.ozen:7
  |   let whipped = whip(cream) @useWithin(5 min)
  |                 ^~~~~~~~~~~
@@ -4344,11 +4616,15 @@ info ASM007 provisionalValue float.ozen:8:16-8:36 args=["mix"]: The time to mix 
 --> float.ozen:8
  |   let topped = mix([cold, whipped])
  |                ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm float.ozen:8:16-8:36 args=["mix([cold, whipped])", "[cold, whipped] |> mix"]: mix([cold, whipped]) is written in call form; write [cold, whipped] |> mix
+--> float.ozen:8
+ |   let topped = mix([cold, whipped])
+ |                ^~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue float.ozen:14:5-14:47 args=["plate"]: The time to plate is a provisional value
 --> float.ozen:14
  |     plate perPerson on Glass { float } @frozen
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=6
 ```
 
 ## Reserved words
@@ -4468,7 +4744,11 @@ info SCH009 criticalPath old.ozen:6:8-6:13 args=["480 s"]: The critical path is 
 --> old.ozen:6
  | recipe salad {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm old.ozen:13:15-13:43 args=["mix([cabbageCut, carrotCut])", "[cabbageCut, carrotCut] |> mix"]: mix([cabbageCut, carrotCut]) is written in call form; write [cabbageCut, carrotCut] |> mix
+--> old.ozen:13
+ |   let mixed = mix([cabbageCut, carrotCut])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 ```
 
 ## Checking
@@ -4545,6 +4825,10 @@ info SCH009 criticalPath tea.ozen:8:8-8:12 args=["180 s"]: The critical path is 
 --> tea.ozen:8
  | recipe rice {
  |        ^~~~
+info ASM013 callForm tea.ozen:12:16-12:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> tea.ozen:12
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked tea.ozen:12:16-12:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> tea.ozen:12
  |   let washed = wash(rice)
@@ -4553,7 +4837,7 @@ error TYP032 durationMissing tea.ozen:15:8-15:13 args=["rinse"]: rinse has no du
 --> tea.ozen:15
  | action rinse(x: Food) -> x<surface has wet> {
  |        ^~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 ```
 
 Without `--entry`, `ozen check` and the modes of `ozen debug` that check take no entry, even
@@ -4775,16 +5059,24 @@ error SAF008 safetyUnknown fixed.ozen:8:5-8:19 args=["Ham", "NAM001"]: The safet
 --> fixed.ozen:8
  |     ham: Ham 100 g
  |     ^~~~~~~~~~~~~~
+info ASM013 callForm fixed.ozen:11:15-11:51 args=["fry(pork |> cut(dice, 10 mm), 5 min)", "pork |> cut(dice, 10 mm) |> fry(5 min)"]: fry(pork |> cut(dice, 10 mm), 5 min) is written in call form; write pork |> cut(dice, 10 mm) |> fry(5 min)
+--> fixed.ozen:11
+ |   let fried = fry(pork |> cut(dice, 10 mm), 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged fixed.ozen:12:16-12:46 args=["simmer", "Rice", "done"]: simmer is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> fixed.ozen:12
  |   let cooked = rice |> wash |> simmer(20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm fixed.ozen:13:14-13:40 args=["mix([cooked + ham, fried])", "[cooked + ham, fried] |> mix"]: mix([cooked + ham, fried]) is written in call form; write [cooked + ham, fried] |> mix
+--> fixed.ozen:13
+ |   let bowl = mix([cooked + ham, fried])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic fixed.ozen:13:19-13:31 args=["+", "Food"]: + does not combine foods; use mix([a, b]) or another action
 --> fixed.ozen:13
  |   let bowl = mix([cooked + ham, fried])
  |                   ^~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result error errors=5 warnings=0 infos=2
+result error errors=5 warnings=0 infos=4
 ```
 
 `--allow NAM` hides the two `undefined` but not what they leave unchecked, and `--allow TYP`
@@ -4808,16 +5100,24 @@ error SAF008 safetyUnknown fixed.ozen:8:5-8:19 args=["Ham", "NAM001"]: The safet
 --> fixed.ozen:8
  |     ham: Ham 100 g
  |     ^~~~~~~~~~~~~~
+info ASM013 callForm fixed.ozen:11:15-11:51 args=["fry(pork |> cut(dice, 10 mm), 5 min)", "pork |> cut(dice, 10 mm) |> fry(5 min)"]: fry(pork |> cut(dice, 10 mm), 5 min) is written in call form; write pork |> cut(dice, 10 mm) |> fry(5 min)
+--> fixed.ozen:11
+ |   let fried = fry(pork |> cut(dice, 10 mm), 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged fixed.ozen:12:16-12:46 args=["simmer", "Rice", "done"]: simmer is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> fixed.ozen:12
  |   let cooked = rice |> wash |> simmer(20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm fixed.ozen:13:14-13:40 args=["mix([cooked + ham, fried])", "[cooked + ham, fried] |> mix"]: mix([cooked + ham, fried]) is written in call form; write [cooked + ham, fried] |> mix
+--> fixed.ozen:13
+ |   let bowl = mix([cooked + ham, fried])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic fixed.ozen:13:19-13:31 args=["+", "Food"]: + does not combine foods; use mix([a, b]) or another action
 --> fixed.ozen:13
  |   let bowl = mix([cooked + ham, fried])
  |                   ^~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result error errors=3 warnings=0 infos=3
+result error errors=3 warnings=0 infos=5
 ```
 
 **Dependencies.** The diagnostics of a dependency's files are not shown to the project, but for

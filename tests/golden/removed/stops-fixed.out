@@ -16,9 +16,13 @@ error SAF008 safetyUnknown stops-fixed.ozen:10:17-10:39 args=["Scallop", "SYN018
 --> stops-fixed.ozen:10
  |   ingredients { scallop: Scallop 200 g }
  |                 ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm stops-fixed.ozen:11:16-11:42 args=["cut(scallop, style: slice)", "scallop |> cut(style: slice)"]: cut(scallop, style: slice) is written in call form; write scallop |> cut(style: slice)
+--> stops-fixed.ozen:11
+ |   let sliced = cut(scallop, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked stops-fixed.ozen:11:16-11:42 args=["Scallop", "raw"]: Scallop is undercooked (raw)
 --> stops-fixed.ozen:11
  |   let sliced = cut(scallop, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=2
+result error errors=3 warnings=0 infos=3
 exit 1

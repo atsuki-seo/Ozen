@@ -1,9 +1,17 @@
 recipe gohan
   requires Container
   variants cookRice: pot | microwave
+info ASM013 callForm variant-filtered.ozen:13:16-13:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> variant-filtered.ozen:13
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm variant-filtered.ozen:14:16-14:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
+--> variant-filtered.ozen:14
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen variant-filtered.ozen:14:16-14:43 args=["cookRice", "microwave", "cooker", "unavailable"]: cookRice uses microwave ({ $reason })
 --> variant-filtered.ozen:14
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=3
 exit 0

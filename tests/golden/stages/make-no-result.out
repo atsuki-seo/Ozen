@@ -2,10 +2,18 @@ info SCH009 criticalPath make-no-result.ozen:7:8-7:13 args=["30 s"]: The critica
 --> make-no-result.ozen:7
  | recipe plain {
  |        ^~~~~
+info ASM013 callForm make-no-result.ozen:11:3-11:15 args=["discard(egg)", "egg |> discard"]: discard(egg) is written in call form; write egg |> discard
+--> make-no-result.ozen:11
+ |   discard(egg)
+ |   ^~~~~~~~~~~~
 info SCH009 criticalPath make-no-result.ozen:16:8-16:13 args=["180 s"]: The critical path is 180 s
 --> make-no-result.ozen:16
  | recipe apple {
  |        ^~~~~
+info ASM013 callForm make-no-result.ozen:21:16-21:35 args=["wash(rice / result)", "rice / result |> wash"]: wash(rice / result) is written in call form; write rice / result |> wash
+--> make-no-result.ozen:21
+ |   let second = wash(rice / result)
+ |                ^~~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic make-no-result.ozen:21:21-21:34 args=["/", "Food"]: / does not combine foods; use mix([a, b]) or another action
 --> make-no-result.ozen:21
  |   let second = wash(rice / result)
@@ -14,6 +22,14 @@ info SCH009 criticalPath make-no-result.ozen:23:8-23:12 args=["180 s"]: The crit
 --> make-no-result.ozen:23
  | recipe bean {
  |        ^~~~
+info ASM013 callForm make-no-result.ozen:27:3-27:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> make-no-result.ozen:27
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm make-no-result.ozen:28:16-28:33 args=["wash(rice / nope)", "rice / nope |> wash"]: wash(rice / nope) is written in call form; write rice / nope |> wash
+--> make-no-result.ozen:28
+ |   let second = wash(rice / nope)
+ |                ^~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic make-no-result.ozen:28:21-28:32 args=["/", "Food"]: / does not combine foods; use mix([a, b]) or another action
 --> make-no-result.ozen:28
  |   let second = wash(rice / nope)
@@ -26,6 +42,14 @@ info SCH009 criticalPath make-no-result.ozen:30:8-30:12 args=["180 s"]: The crit
 --> make-no-result.ozen:30
  | recipe corn {
  |        ^~~~
+info ASM013 callForm make-no-result.ozen:34:3-34:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> make-no-result.ozen:34
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm make-no-result.ozen:36:16-36:28 args=["wash(result)", "result |> wash"]: wash(result) is written in call form; write result |> wash
+--> make-no-result.ozen:36
+ |   let second = wash(result)
+ |                ^~~~~~~~~~~~
 error TYP015 type make-no-result.ozen:36:21-36:27 args=["Food", "Nothing"]: The types differ (Food and Nothing)
 --> make-no-result.ozen:36
  |   let second = wash(result)
@@ -34,17 +58,33 @@ info SCH009 criticalPath make-no-result.ozen:38:8-38:12 args=["180 s"]: The crit
 --> make-no-result.ozen:38
  | recipe date {
  |        ^~~~
+info ASM013 callForm make-no-result.ozen:42:3-42:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> make-no-result.ozen:42
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
 error TYP015 type make-no-result.ozen:43:16-43:20 args=["Value", "Definition"]: The types differ (Value and Definition)
 --> make-no-result.ozen:43
  |   let result = wash
  |                ^~~~
+info ASM013 callForm make-no-result.ozen:44:16-44:35 args=["wash(rice / result)", "rice / result |> wash"]: wash(rice / result) is written in call form; write rice / result |> wash
+--> make-no-result.ozen:44
+ |   let second = wash(rice / result)
+ |                ^~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath make-no-result.ozen:46:8-46:16 args=["180 s"]: The critical path is 180 s
 --> make-no-result.ozen:46
  | recipe eggplant {
  |        ^~~~~~~~
+info ASM013 callForm make-no-result.ozen:50:3-50:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> make-no-result.ozen:50
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
 error TYP024 unstatedPlace make-no-result.ozen:51:16-51:26: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> make-no-result.ozen:51
  |   let result = [unstated]
  |                ^~~~~~~~~~
-result error errors=6 warnings=0 infos=6
+info ASM013 callForm make-no-result.ozen:52:16-52:35 args=["wash(rice / result)", "rice / result |> wash"]: wash(rice / result) is written in call form; write rice / result |> wash
+--> make-no-result.ozen:52
+ |   let second = wash(rice / result)
+ |                ^~~~~~~~~~~~~~~~~~~
+result error errors=6 warnings=0 infos=16
 exit 1

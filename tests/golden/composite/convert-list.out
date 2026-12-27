@@ -10,6 +10,26 @@ info SCH009 criticalPath convert-list.ozen:14:8-14:13 args=["210 s"]: The critic
 --> convert-list.ozen:14
  | recipe caseA {
  |        ^~~~~
+info ASM013 callForm convert-list.ozen:20:3-20:16 args=["discard(pork)", "pork |> discard"]: discard(pork) is written in call form; write pork |> discard
+--> convert-list.ozen:20
+ |   discard(pork)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm convert-list.ozen:21:3-21:16 args=["discard(milk)", "milk |> discard"]: discard(milk) is written in call form; write milk |> discard
+--> convert-list.ozen:21
+ |   discard(milk)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm convert-list.ozen:22:15-22:37 args=["blendAll([pork, milk])", "[pork, milk] |> blendAll"]: blendAll([pork, milk]) is written in call form; write [pork, milk] |> blendAll
+--> convert-list.ozen:22
+ |   let paste = blendAll([pork, milk])
+ |               ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm convert-list.ozen:23:15-23:39 args=["blendTwo(crack(egg), [])", "crack(egg) |> blendTwo([])"]: blendTwo(crack(egg), []) is written in call form; write crack(egg) |> blendTwo([])
+--> convert-list.ozen:23
+ |   let other = blendTwo(crack(egg), [])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm convert-list.ozen:23:24-23:34 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> convert-list.ozen:23
+ |   let other = blendTwo(crack(egg), [])
+ |                        ^~~~~~~~~~
 error SAF001 undercooked convert-list.ozen:25:36-25:41 args=["Paste", "raw"]: Paste is undercooked (raw)
 --> convert-list.ozen:25
  |     plate perPerson on FlatPlate { paste, other }
@@ -18,5 +38,5 @@ error SAF001 undercooked convert-list.ozen:25:43-25:48 args=["Paste", "raw"]: Pa
 --> convert-list.ozen:25
  |     plate perPerson on FlatPlate { paste, other }
  |                                           ^~~~~
-result error errors=4 warnings=0 infos=1
+result error errors=4 warnings=0 infos=6
 exit 1

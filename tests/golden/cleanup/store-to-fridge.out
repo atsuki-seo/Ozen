@@ -3,9 +3,17 @@ schedule gohan level=2 cooks=1
   0..600 (600) %4 steep unattended [sink#1]
   600..660 (618) %3 store by cook1 [fridge#1]
   total 660
+info ASM013 callForm store-to-fridge.ozen:16:3-16:14 args=["store(rest)", "rest |> store"]: store(rest) is written in call form; write rest |> store
+--> store-to-fridge.ozen:16
+ |   store(rest)
+ |   ^~~~~~~~~~~
+info ASM013 callForm store-to-fridge.ozen:17:17-17:31 args=["steep(portion)", "portion |> steep"]: steep(portion) is written in call form; write portion |> steep
+--> store-to-fridge.ozen:17
+ |   let steeped = steep(portion)
+ |                 ^~~~~~~~~~~~~~
 error SAF001 undercooked store-to-fridge.ozen:17:17-17:31 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> store-to-fridge.ozen:17
  |   let steeped = steep(portion)
  |                 ^~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=2
 exit 1

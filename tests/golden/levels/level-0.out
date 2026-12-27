@@ -14,5 +14,9 @@ info ASM007 provisionalValue level-0.ozen:2:35-2:53 args=["plate"]: The time to 
 --> level-0.ozen:2
  | recipe curry(servings: Count = 4) @vessel(DeepPlate) {
  |                                   ^~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=4
+info ASM013 callForm level-0.ozen:4:15-4:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> level-0.ozen:4
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0

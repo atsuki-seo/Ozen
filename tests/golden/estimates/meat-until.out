@@ -6,6 +6,10 @@ info ASM010 estimatedDuration meat-until.ozen:5:14-5:87 args=["simmer", "1080..1
 --> meat-until.ozen:5
  |   let soup = simmer([chicken |> cut(biteSize, 30 mm), water], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meat-until.ozen:5:14-5:87 args=["simmer([chicken |> cut(biteSize, 30 mm), water], until: doneness >= done)", "[chicken |> cut(biteSize, 30 mm), water] |> simmer(until: doneness >= done)"]: simmer([chicken |> cut(biteSize, 30 mm), water], until: doneness >= done) is written in call form; write [chicken |> cut(biteSize, 30 mm), water] |> simmer(until: doneness >= done)
+--> meat-until.ozen:5
+ |   let soup = simmer([chicken |> cut(biteSize, 30 mm), water], until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath meat-until.ozen:7:8-7:17 args=["360 s"]: The critical path is 360 s
 --> meat-until.ozen:7
  | recipe porkFried {
@@ -23,8 +27,12 @@ info ASM010 estimatedDuration meat-until.ozen:13:15-13:51 args=["fry", "600 s", 
  |   let fried = buri |> fry(until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=osuSweetSourChicken,provisional,purduePorkNoodleBowl,tamaFuchuBuriTeriyaki
-result ok errors=0 warnings=0 infos=6
+result ok errors=0 warnings=0 infos=7
 exit 0
+info ASM013 callForm meat-until.ozen:5:14-5:87 args=["simmer([chicken |> cut(biteSize, 30 mm), water], until: doneness >= done)", "[chicken |> cut(biteSize, 30 mm), water] |> simmer(until: doneness >= done)"]: simmer([chicken |> cut(biteSize, 30 mm), water], until: doneness >= done) is written in call form; write [chicken |> cut(biteSize, 30 mm), water] |> simmer(until: doneness >= done)
+--> meat-until.ozen:5
+ |   let soup = simmer([chicken |> cut(biteSize, 30 mm), water], until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown meat-until.ozen:5:14-5:87 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> meat-until.ozen:5
  |   let soup = simmer([chicken |> cut(biteSize, 30 mm), water], until: doneness >= done)
@@ -37,5 +45,5 @@ warning SCH012 durationUnknown meat-until.ozen:13:15-13:51 args=["fry"]: the tim
 --> meat-until.ozen:13
  |   let fried = buri |> fry(until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=3 infos=0
+result ok errors=0 warnings=3 infos=1
 exit 0

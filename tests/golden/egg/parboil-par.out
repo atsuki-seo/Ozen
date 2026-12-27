@@ -10,6 +10,10 @@ warning SAF006 lightlyCooked parboil-par.ozen:3:20-3:66 args=["Egg"]: The Egg is
 --> parboil-par.ozen:3
  |   let softBoiled = egg |> parboil(boilWater(boilingWater), 3 min)
  |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm parboil-par.ozen:3:35-3:58 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> parboil-par.ozen:3
+ |   let softBoiled = egg |> parboil(boilWater(boilingWater), 3 min)
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0

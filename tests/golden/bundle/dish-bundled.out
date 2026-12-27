@@ -30,6 +30,10 @@ error TYP041 concentrationMismatch dish-bundled.ozen:33:42-33:51 args=["onionSou
 --> dish-bundled.ozen:33
  | recipe onionSoup(servings: Count = 2) -> OnionSoup {
  |                                          ^~~~~~~~~
+info ASM013 callForm dish-bundled.ozen:39:14-39:79 args=["simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min)", "[onion |> peel |> cut(style: slice), dashi, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), dashi, salt] |> simmer(10 min)
+--> dish-bundled.ozen:39
+ |   let soup = simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dish-bundled.ozen:39:14-39:79 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> dish-bundled.ozen:39
  |   let soup = simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min)
@@ -43,5 +47,5 @@ info ASM007 provisionalValue dish-bundled.ozen:39:22-39:35 args=["peel"]: The ti
  |   let soup = simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min)
  |                      ^~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=1 infos=6
+result error errors=3 warnings=1 infos=7
 exit 1

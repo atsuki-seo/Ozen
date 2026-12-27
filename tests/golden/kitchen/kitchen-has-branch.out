@@ -5,5 +5,9 @@ info SCH002 kitchenDependent kitchen-has-branch.ozen:15:6-15:23 args=["kitchen.h
 --> kitchen-has-branch.ozen:15
  |   if kitchen.has(Oven) {
  |      ^~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm kitchen-has-branch.ozen:18:17-18:33 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> kitchen-has-branch.ozen:18
+ |     let fried = fry(pork, 5 min)
+ |                 ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

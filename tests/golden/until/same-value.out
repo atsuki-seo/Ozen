@@ -6,6 +6,10 @@ info EST016 heatingNotJudged same-value.ozen:3:14-3:60 args=["parboil", "Egg", "
 --> same-value.ozen:3
  |   let soft = egg |> parboil(boilWater(boilingWater), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm same-value.ozen:3:29-3:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> same-value.ozen:3
+ |   let soft = egg |> parboil(boilWater(boilingWater), 3 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating same-value.ozen:4:16-4:61 args=["simmer", "Egg", "120 s", "180..300 s"]: simmer for 120 s is shorter than the 180..300 s that the Egg needs by the estimates; heat it longer, or check that it is cooked through
 --> same-value.ozen:4
  |   let warmed = soft |> simmer(2 min, until: doneness >= par)
@@ -15,5 +19,5 @@ error TYP023 untilTarget same-value.ozen:4:45-4:60 args=["simmer", "doneness >= 
  |   let warmed = soft |> simmer(2 min, until: doneness >= par)
  |                                             ^~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=1 infos=2
+result error errors=1 warnings=1 infos=3
 exit 1

@@ -5,5 +5,9 @@ info SCH009 criticalPath untaken-buy.ozen:2:8-2:12 args=["300 s"]: The critical 
 --> untaken-buy.ozen:2
  | recipe stew(servings: Count = 2) {
  |        ^~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm untaken-buy.ozen:10:17-10:33 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> untaken-buy.ozen:10
+ |     let fried = fry(pork, 5 min)
+ |                 ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

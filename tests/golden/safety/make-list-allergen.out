@@ -2,6 +2,14 @@ info ASM007 provisionalValue make-list-allergen.ozen:12:14-12:37 args=["cut"]: T
 --> make-list-allergen.ozen:12
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:12:14-12:37 args=["cut(naan, style: slice)", "naan |> cut(style: slice)"]: cut(naan, style: slice) is written in call form; write naan |> cut(style: slice)
+--> make-list-allergen.ozen:12
+ |   let torn = cut(naan, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:13:14-13:40 args=["cut(cabbage, style: slice)", "cabbage |> cut(style: slice)"]: cut(cabbage, style: slice) is written in call form; write cabbage |> cut(style: slice)
+--> make-list-allergen.ozen:13
+ |   let leaf = cut(cabbage, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment make-list-allergen.ozen:37:6-37:15: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:37
  | menu lunchMade(people: 2) {
@@ -18,12 +26,20 @@ error TYP015 type make-list-allergen.ozen:40:34-40:38 args=["Food", "List"]: The
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |                                  ^~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=5
 exit 1
 info ASM007 provisionalValue make-list-allergen.ozen:12:14-12:37 args=["cut"]: The time to cut is a provisional value
 --> make-list-allergen.ozen:12
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:12:14-12:37 args=["cut(naan, style: slice)", "naan |> cut(style: slice)"]: cut(naan, style: slice) is written in call form; write naan |> cut(style: slice)
+--> make-list-allergen.ozen:12
+ |   let torn = cut(naan, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:13:14-13:40 args=["cut(cabbage, style: slice)", "cabbage |> cut(style: slice)"]: cut(cabbage, style: slice) is written in call form; write cabbage |> cut(style: slice)
+--> make-list-allergen.ozen:13
+ |   let leaf = cut(cabbage, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment make-list-allergen.ozen:37:6-37:15: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:37
  | menu lunchMade(people: 2) {
@@ -36,7 +52,7 @@ error SAF004 allergen make-list-allergen.ozen:40:5-40:40 args=["wheat", "both"]:
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=5
 exit 1
 error TYP019 outputMismatch make-list-allergen.ozen:16:20-16:24 args=["twoTyped", "[Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>]"]: The output type of twoTyped differs from its result ([Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>])
 --> make-list-allergen.ozen:16
@@ -46,6 +62,14 @@ info ASM007 provisionalValue make-list-allergen.ozen:21:14-21:37 args=["cut"]: T
 --> make-list-allergen.ozen:21
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:21:14-21:37 args=["cut(naan, style: slice)", "naan |> cut(style: slice)"]: cut(naan, style: slice) is written in call form; write naan |> cut(style: slice)
+--> make-list-allergen.ozen:21
+ |   let torn = cut(naan, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:22:14-22:40 args=["cut(cabbage, style: slice)", "cabbage |> cut(style: slice)"]: cut(cabbage, style: slice) is written in call form; write cabbage |> cut(style: slice)
+--> make-list-allergen.ozen:22
+ |   let leaf = cut(cabbage, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment make-list-allergen.ozen:43:6-43:16: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:43
  | menu lunchTyped(people: 2) {
@@ -62,7 +86,7 @@ error TYP015 type make-list-allergen.ozen:46:34-46:38 args=["Food", "List"]: The
 --> make-list-allergen.ozen:46
  |     plate perPerson on Donburi { both }
  |                                  ^~~~
-result error errors=3 warnings=0 infos=3
+result error errors=3 warnings=0 infos=5
 exit 1
 error TYP019 outputMismatch make-list-allergen.ozen:16:20-16:24 args=["twoTyped", "[Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>]"]: The output type of twoTyped differs from its result ([Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>])
 --> make-list-allergen.ozen:16
@@ -72,6 +96,14 @@ info ASM007 provisionalValue make-list-allergen.ozen:21:14-21:37 args=["cut"]: T
 --> make-list-allergen.ozen:21
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:21:14-21:37 args=["cut(naan, style: slice)", "naan |> cut(style: slice)"]: cut(naan, style: slice) is written in call form; write naan |> cut(style: slice)
+--> make-list-allergen.ozen:21
+ |   let torn = cut(naan, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:22:14-22:40 args=["cut(cabbage, style: slice)", "cabbage |> cut(style: slice)"]: cut(cabbage, style: slice) is written in call form; write cabbage |> cut(style: slice)
+--> make-list-allergen.ozen:22
+ |   let leaf = cut(cabbage, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment make-list-allergen.ozen:43:6-43:16: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:43
  | menu lunchTyped(people: 2) {
@@ -84,7 +116,7 @@ error SAF004 allergen make-list-allergen.ozen:46:5-46:40 args=["wheat", "both"]:
 --> make-list-allergen.ozen:46
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=5
 exit 1
 ir lunchMade
   %1 = in naan : Naan 1 pcs
@@ -97,6 +129,14 @@ info ASM007 provisionalValue make-list-allergen.ozen:12:14-12:37 args=["cut"]: T
 --> make-list-allergen.ozen:12
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:12:14-12:37 args=["cut(naan, style: slice)", "naan |> cut(style: slice)"]: cut(naan, style: slice) is written in call form; write naan |> cut(style: slice)
+--> make-list-allergen.ozen:12
+ |   let torn = cut(naan, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:13:14-13:40 args=["cut(cabbage, style: slice)", "cabbage |> cut(style: slice)"]: cut(cabbage, style: slice) is written in call form; write cabbage |> cut(style: slice)
+--> make-list-allergen.ozen:13
+ |   let leaf = cut(cabbage, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment make-list-allergen.ozen:37:6-37:15: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:37
  | menu lunchMade(people: 2) {
@@ -113,9 +153,13 @@ error TYP015 type make-list-allergen.ozen:40:34-40:38 args=["Food", "List"]: The
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |                                  ^~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=5
 exit 1
 info ASM007 provisionalValue make-list-allergen.ozen:31:14-31:37 args=["cut"]: The time to cut is a provisional value
+--> make-list-allergen.ozen:31
+ |   let torn = cut(naan, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:31:14-31:37 args=["cut(naan, style: slice)", "naan |> cut(style: slice)"]: cut(naan, style: slice) is written in call form; write naan |> cut(style: slice)
 --> make-list-allergen.ozen:31
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
@@ -123,6 +167,18 @@ info ASM007 provisionalValue make-list-allergen.ozen:32:3-32:16 args=["discard"]
 --> make-list-allergen.ozen:32
  |   discard(torn)
  |   ^~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:32:3-32:16 args=["discard(torn)", "torn |> discard"]: discard(torn) is written in call form; write torn |> discard
+--> make-list-allergen.ozen:32
+ |   discard(torn)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:33:14-33:40 args=["cut(cabbage, style: slice)", "cabbage |> cut(style: slice)"]: cut(cabbage, style: slice) is written in call form; write cabbage |> cut(style: slice)
+--> make-list-allergen.ozen:33
+ |   let leaf = cut(cabbage, style: slice)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-list-allergen.ozen:34:16-34:43 args=["cut(cucumber, style: slice)", "cucumber |> cut(style: slice)"]: cut(cucumber, style: slice) is written in call form; write cucumber |> cut(style: slice)
+--> make-list-allergen.ozen:34
+ |   let sticks = cut(cucumber, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment make-list-allergen.ozen:49:6-49:17: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:49
  | menu lunchGreens(people: 2) {
@@ -135,5 +191,5 @@ error SAF004 allergen make-list-allergen.ozen:52:5-52:42 args=["wheat", "greens"
 --> make-list-allergen.ozen:52
  |     plate perPerson on Donburi { greens }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=8
 exit 1

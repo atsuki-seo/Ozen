@@ -18,6 +18,10 @@ error REC004 positionMissing default-two.ozen:7:3-7:26 args=["warmUp"]: warmUp h
 --> default-two.ozen:7
  |   let warm = warmUp(milk)
  |   ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-two.ozen:7:14-7:26 args=["warmUp(milk)", "milk |> warmUp"]: warmUp(milk) is written in call form; write milk |> warmUp
+--> default-two.ozen:7
+ |   let warm = warmUp(milk)
+ |              ^~~~~~~~~~~~
 error REC002 defaultArgument default-two.ozen:7:14-7:26 args=["warmUp", "heat", "low"]: warmUp takes heat from its definition (low); write the value, [any amount] or [unstated]
 --> default-two.ozen:7
  |   let warm = warmUp(milk)
@@ -26,5 +30,5 @@ error REC002 defaultArgument default-two.ozen:7:14-7:26 args=["warmUp", "time", 
 --> default-two.ozen:7
  |   let warm = warmUp(milk)
  |              ^~~~~~~~~~~~
-result error errors=6 warnings=0 infos=1
+result error errors=6 warnings=0 infos=2
 exit 1

@@ -9,6 +9,18 @@ schedule dinner level=2 cooks=1
   2160..2220 (2178) %9 plate perPerson by cook1
   serve main at 2220
   total 2220
+info ASM013 callForm fridge-capacity-when-written.ozen:10:16-10:31 args=["tossIt(lettuce)", "lettuce |> tossIt"]: tossIt(lettuce) is written in call form; write lettuce |> tossIt
+--> fridge-capacity-when-written.ozen:10
+ |   let tossed = tossIt(lettuce)
+ |                ^~~~~~~~~~~~~~~
+info ASM013 callForm fridge-capacity-when-written.ozen:16:16-16:31 args=["tossIt(cabbage)", "cabbage |> tossIt"]: tossIt(cabbage) is written in call form; write cabbage |> tossIt
+--> fridge-capacity-when-written.ozen:16
+ |   let tossed = tossIt(cabbage)
+ |                ^~~~~~~~~~~~~~~
+info ASM013 callForm fridge-capacity-when-written.ozen:25:16-25:27 args=["stewB(pork)", "pork |> stewB"]: stewB(pork) is written in call form; write pork |> stewB
+--> fridge-capacity-when-written.ozen:25
+ |   let stewed = stewB(pork)
+ |                ^~~~~~~~~~~
 info ASM007 provisionalValue fridge-capacity-when-written.ozen:32:5-32:56 args=["plate"]: The time to plate is a provisional value
 --> fridge-capacity-when-written.ozen:32
  |     plate perPerson on SmallBowl { saladBowl } @chilled
@@ -17,5 +29,5 @@ error SCH005 capacityShortage fridge-capacity-when-written.ozen:33:5-33:55 args=
 --> fridge-capacity-when-written.ozen:33
  |     plate perPerson on SmallBowl { slawBowl } @chilled
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=4
 exit 1

@@ -8,6 +8,10 @@ error TYP041 concentrationMismatch decl.ozen:11:34-11:43 args=["onionSoup", "Sal
 --> decl.ozen:11
  | recipe onionSoup(servings: 2) -> OnionSoup {
  |                                  ^~~~~~~~~
+info ASM013 callForm decl.ozen:17:14-17:45 args=["simmer([sliced, dashi], 10 min)", "[sliced, dashi] |> simmer(10 min)"]: simmer([sliced, dashi], 10 min) is written in call form; write [sliced, dashi] |> simmer(10 min)
+--> decl.ozen:17
+ |   let soup = simmer([sliced, dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged decl.ozen:17:14-17:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> decl.ozen:17
  |   let soup = simmer([sliced, dashi], 10 min)
@@ -23,7 +27,7 @@ error TYP042 serveTemperature decl.ozen:22:35-22:39 args=["soup", "chilled", "ro
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=4
 exit 1
 File decl.ozen
   Dish OnionSoup 3:1-10:2

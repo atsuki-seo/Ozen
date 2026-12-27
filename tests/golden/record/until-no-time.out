@@ -18,10 +18,18 @@ error REC004 positionMissing until-no-time.ozen:7:3-7:44 args=["cut"]: cut has n
 --> until-no-time.ozen:7
  |   let sliced = cut(pork, slice, size: 3 mm)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-no-time.ozen:7:16-7:44 args=["cut(pork, slice, size: 3 mm)", "pork |> cut(slice, size: 3 mm)"]: cut(pork, slice, size: 3 mm) is written in call form; write pork |> cut(slice, size: 3 mm)
+--> until-no-time.ozen:7
+ |   let sliced = cut(pork, slice, size: 3 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing until-no-time.ozen:8:3-8:66 args=["simmer"]: simmer has no position in the source; write @source, or @supplied when the source does not have it
 --> until-no-time.ozen:8
  |   let stewed = simmer(sliced, heat: low, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-no-time.ozen:8:16-8:66 args=["simmer(sliced, heat: low, until: doneness >= done)", "sliced |> simmer(heat: low, until: doneness >= done)"]: simmer(sliced, heat: low, until: doneness >= done) is written in call form; write sliced |> simmer(heat: low, until: doneness >= done)
+--> until-no-time.ozen:8
+ |   let stewed = simmer(sliced, heat: low, until: doneness >= done)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-no-time.ozen:8:16-8:66 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> until-no-time.ozen:8
  |   let stewed = simmer(sliced, heat: low, until: doneness >= done)
@@ -30,13 +38,29 @@ error REC004 positionMissing until-no-time.ozen:9:3-9:91 args=["peel"]: peel has
 --> until-no-time.ozen:9
  |   let browned = fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-no-time.ozen:9:17-9:91 args=["fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)", "cut(peel(onion), slice, size: 2 mm) |> fry(heat: medium, until: translucent)"]: fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent) is written in call form; write cut(peel(onion), slice, size: 2 mm) |> fry(heat: medium, until: translucent)
+--> until-no-time.ozen:9
+ |   let browned = fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-no-time.ozen:9:17-9:91 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> until-no-time.ozen:9
  |   let browned = fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-no-time.ozen:9:21-9:56 args=["cut(peel(onion), slice, size: 2 mm)", "peel(onion) |> cut(slice, size: 2 mm)"]: cut(peel(onion), slice, size: 2 mm) is written in call form; write peel(onion) |> cut(slice, size: 2 mm)
+--> until-no-time.ozen:9
+ |   let browned = fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)
+ |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-no-time.ozen:9:25-9:36 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> until-no-time.ozen:9
+ |   let browned = fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)
+ |                         ^~~~~~~~~~~
 error REC004 positionMissing until-no-time.ozen:10:3-10:36 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> until-no-time.ozen:10
  |   let dish = mix([stewed, browned])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=8 warnings=2 infos=0
+info ASM013 callForm until-no-time.ozen:10:14-10:36 args=["mix([stewed, browned])", "[stewed, browned] |> mix"]: mix([stewed, browned]) is written in call form; write [stewed, browned] |> mix
+--> until-no-time.ozen:10
+ |   let dish = mix([stewed, browned])
+ |              ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=8 warnings=2 infos=6
 exit 1

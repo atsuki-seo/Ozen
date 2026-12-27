@@ -7,7 +7,15 @@ menu dinner
   %1 = make steamedRice() : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 2, %2: 2 }
+info ASM013 callForm choose-default-even.ozen:4:16-4:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> choose-default-even.ozen:4
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
 info ASM007 provisionalValue choose-default-even.ozen:5:16-5:43 args=["cookRice"]: The time to cookRice is a provisional value
+--> choose-default-even.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm choose-default-even.ozen:5:16-5:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
 --> choose-default-even.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -31,5 +39,5 @@ info ASM001 evenChoice choose-default-even.ozen:8:16-8:74 args=["perPerson", "4"
 --> choose-default-even.ozen:8
  |   let staple = choose perPerson from { make steamedRice, buy Naan 2 pcs }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=6
+result ok errors=0 warnings=0 infos=8
 exit 0

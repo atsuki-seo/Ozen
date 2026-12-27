@@ -2,11 +2,15 @@ info SCH009 criticalPath min-doneness-mixture.ozen:10:8-10:13 args=["0 s"]: The 
 --> min-doneness-mixture.ozen:10
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm min-doneness-mixture.ozen:15:14-15:40 args=["combine([lettuce, sprout])", "[lettuce, sprout] |> combine"]: combine([lettuce, sprout]) is written in call form; write [lettuce, sprout] |> combine
+--> min-doneness-mixture.ozen:15
+ |   let dish = combine([lettuce, sprout])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked min-doneness-mixture.ozen:15:14-15:40 args=["Sprout", "raw"]: Sprout is undercooked (raw)
 --> min-doneness-mixture.ozen:15
  |   let dish = combine([lettuce, sprout])
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1
 recipe salad
   lettuce : Lettuce 100 g
@@ -16,9 +20,13 @@ info SCH009 criticalPath min-doneness-mixture.ozen:10:8-10:13 args=["0 s"]: The 
 --> min-doneness-mixture.ozen:10
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm min-doneness-mixture.ozen:15:14-15:40 args=["combine([lettuce, sprout])", "[lettuce, sprout] |> combine"]: combine([lettuce, sprout]) is written in call form; write [lettuce, sprout] |> combine
+--> min-doneness-mixture.ozen:15
+ |   let dish = combine([lettuce, sprout])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked min-doneness-mixture.ozen:15:14-15:40 args=["Sprout", "raw"]: Sprout is undercooked (raw)
 --> min-doneness-mixture.ozen:15
  |   let dish = combine([lettuce, sprout])
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

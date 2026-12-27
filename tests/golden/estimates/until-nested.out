@@ -2,7 +2,15 @@ info SCH009 criticalPath until-nested.ozen:2:8-2:15 args=["1500 s"]: The critica
 --> until-nested.ozen:2
  | recipe eggSoup {
  |        ^~~~~~~
+info ASM013 callForm until-nested.ozen:8:20-8:88 args=["mix([onion |> peel |> cut(dice, 10 mm), carrot |> cut(dice, 20 mm)])", "[onion |> peel |> cut(dice, 10 mm), carrot |> cut(dice, 20 mm)] |> mix"]: mix([onion |> peel |> cut(dice, 10 mm), carrot |> cut(dice, 20 mm)]) is written in call form; write [onion |> peel |> cut(dice, 10 mm), carrot |> cut(dice, 20 mm)] |> mix
+--> until-nested.ozen:8
+ |   let vegetables = mix([onion |> peel |> cut(dice, 10 mm), carrot |> cut(dice, 20 mm)])
+ |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM010 estimatedDuration until-nested.ozen:9:14-9:73 args=["simmer", "180..1080 s", "heating"]: The time of simmer is estimated as 180..1080 s by heating
+--> until-nested.ozen:9
+ |   let soup = simmer([vegetables, egg |> crack], until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-nested.ozen:9:14-9:73 args=["simmer([vegetables, egg |> crack], until: doneness >= done)", "[vegetables, egg |> crack] |> simmer(until: doneness >= done)"]: simmer([vegetables, egg |> crack], until: doneness >= done) is written in call form; write [vegetables, egg |> crack] |> simmer(until: doneness >= done)
 --> until-nested.ozen:9
  |   let soup = simmer([vegetables, egg |> crack], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -11,5 +19,5 @@ error SAF007 soilServed until-nested.ozen:9:14-9:73 args=["Carrot"]: The Carrot 
  |   let soup = simmer([vegetables, egg |> crack], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=4
 exit 1

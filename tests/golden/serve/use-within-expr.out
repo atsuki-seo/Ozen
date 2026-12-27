@@ -6,13 +6,25 @@ schedule bananaCream level=1 cooks=2
   1320..1380 (1338) %8 plate perPerson by cook1
   serve main at 1380
   total 1380
+info ASM013 callForm use-within-expr.ozen:14:3-14:50 args=["whisk([cream, sugar], 5 min) @useWithin(10 min)", "[cream, sugar] |> whisk(5 min)"]: whisk([cream, sugar], 5 min) @useWithin(10 min) is written in call form; write [cream, sugar] |> whisk(5 min)
+--> use-within-expr.ozen:14
+ |   whisk([cream, sugar], 5 min) @useWithin(10 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment use-within-expr.ozen:16:6-16:17: Without a kitchen, equipment and cooks were treated as unlimited
 --> use-within-expr.ozen:16
  | menu bananaCream(people: 2) {
  |      ^~~~~~~~~~~
+info ASM013 callForm use-within-expr.ozen:19:16-19:37 args=["whisk(banana, 20 min)", "banana |> whisk(20 min)"]: whisk(banana, 20 min) is written in call form; write banana |> whisk(20 min)
+--> use-within-expr.ozen:19
+ |   let sliced = whisk(banana, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-expr.ozen:20:16-20:36 args=["top(sliced, whipped)", "sliced |> top(whipped)"]: top(sliced, whipped) is written in call form; write sliced |> top(whipped)
+--> use-within-expr.ozen:20
+ |   let topped = top(sliced, whipped)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue use-within-expr.ozen:22:5-22:44 args=["plate"]: The time to plate is a provisional value
 --> use-within-expr.ozen:22
  |     plate perPerson on DeepPlate { topped }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=5
 exit 0

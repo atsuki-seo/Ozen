@@ -6,9 +6,25 @@ error TYP017 annotationTarget use-within-on-ingredient.ozen:13:16-13:34 args=["u
 --> use-within-on-ingredient.ozen:13
  |     egg: 1 pcs @useWithin(10 min)
  |                ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-on-ingredient.ozen:17:16-17:42 args=["whisk([egg, water], 5 min)", "[egg, water] |> whisk(5 min)"]: whisk([egg, water], 5 min) is written in call form; write [egg, water] |> whisk(5 min)
+--> use-within-on-ingredient.ozen:17
+ |   let batter = whisk([egg, water], 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-on-ingredient.ozen:18:16-18:37 args=["whisk(potato, 20 min)", "potato |> whisk(20 min)"]: whisk(potato, 20 min) is written in call form; write potato |> whisk(20 min)
+--> use-within-on-ingredient.ozen:18
+ |   let sliced = whisk(potato, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-on-ingredient.ozen:19:16-19:36 args=["coat(sliced, batter)", "sliced |> coat(batter)"]: coat(sliced, batter) is written in call form; write sliced |> coat(batter)
+--> use-within-on-ingredient.ozen:19
+ |   let coated = coat(sliced, batter)
+ |                ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-on-ingredient.ozen:20:15-20:34 args=["fryBattered(coated)", "coated |> fryBattered"]: fryBattered(coated) is written in call form; write coated |> fryBattered
+--> use-within-on-ingredient.ozen:20
+ |   let fried = fryBattered(coated)
+ |               ^~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed use-within-on-ingredient.ozen:20:15-20:34 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> use-within-on-ingredient.ozen:20
  |   let fried = fryBattered(coated)
  |               ^~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=5
 exit 1

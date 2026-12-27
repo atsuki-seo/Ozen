@@ -7,5 +7,9 @@ info SCH009 criticalPath density-convert.ozen:2:8-2:19 args=["120 s"]: The criti
 --> density-convert.ozen:2
  | recipe simpleSyrup {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm density-convert.ozen:7:15-7:34 args=["mix([water, sugar])", "[water, sugar] |> mix"]: mix([water, sugar]) is written in call form; write [water, sugar] |> mix
+--> density-convert.ozen:7
+ |   let syrup = mix([water, sugar])
+ |               ^~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

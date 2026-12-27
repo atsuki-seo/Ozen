@@ -8,5 +8,17 @@ info SCH009 criticalPath raw-edible-mixture.ozen:2:8-2:17 args=["180 s"]: The cr
 --> raw-edible-mixture.ozen:2
  | recipe buriSalad {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm raw-edible-mixture.ozen:7:16-7:39 args=["cut(buri, slice, 10 mm)", "buri |> cut(slice, 10 mm)"]: cut(buri, slice, 10 mm) is written in call form; write buri |> cut(slice, 10 mm)
+--> raw-edible-mixture.ozen:7
+ |   let sliced = cut(buri, slice, 10 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm raw-edible-mixture.ozen:8:18-8:46 args=["cut(cabbage, julienne, 1 mm)", "cabbage |> cut(julienne, 1 mm)"]: cut(cabbage, julienne, 1 mm) is written in call form; write cabbage |> cut(julienne, 1 mm)
+--> raw-edible-mixture.ozen:8
+ |   let shredded = cut(cabbage, julienne, 1 mm)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm raw-edible-mixture.ozen:9:14-9:41 args=["combine([sliced, shredded])", "[sliced, shredded] |> combine"]: combine([sliced, shredded]) is written in call form; write [sliced, shredded] |> combine
+--> raw-edible-mixture.ozen:9
+ |   let dish = combine([sliced, shredded])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -2,13 +2,37 @@ info SCH009 criticalPath list-portions.ozen:2:8-2:14 args=["900 s"]: The critica
 --> list-portions.ozen:2
  | recipe halves(servings: 1) {
  |        ^~~~~~
+info ASM013 callForm list-portions.ozen:9:15-9:35 args=["fry(pork / 2, 5 min)", "pork / 2 |> fry(5 min)"]: fry(pork / 2, 5 min) is written in call form; write pork / 2 |> fry(5 min)
+--> list-portions.ozen:9
+ |   let fried = fry(pork / 2, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-portions.ozen:10:14-10:52 args=["simmer([combine(both), fried], 10 min)", "[combine(both), fried] |> simmer(10 min)"]: simmer([combine(both), fried], 10 min) is written in call form; write [combine(both), fried] |> simmer(10 min)
+--> list-portions.ozen:10
+ |   let stew = simmer([combine(both), fried], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-portions.ozen:10:22-10:35 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-portions.ozen:10
+ |   let stew = simmer([combine(both), fried], 10 min)
+ |                      ^~~~~~~~~~~~~
 info SCH009 criticalPath list-portions.ozen:12:8-12:13 args=["900 s"]: The critical path is 900 s
 --> list-portions.ozen:12
  | recipe whole(servings: 1) {
  |        ^~~~~
+info ASM013 callForm list-portions.ozen:19:15-19:35 args=["fry(pork / 2, 5 min)", "pork / 2 |> fry(5 min)"]: fry(pork / 2, 5 min) is written in call form; write pork / 2 |> fry(5 min)
+--> list-portions.ozen:19
+ |   let fried = fry(pork / 2, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-portions.ozen:20:14-20:52 args=["simmer([combine(both), fried], 10 min)", "[combine(both), fried] |> simmer(10 min)"]: simmer([combine(both), fried], 10 min) is written in call form; write [combine(both), fried] |> simmer(10 min)
+--> list-portions.ozen:20
+ |   let stew = simmer([combine(both), fried], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-portions.ozen:20:22-20:35 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-portions.ozen:20
+ |   let stew = simmer([combine(both), fried], 10 min)
+ |                      ^~~~~~~~~~~~~
 error LIN002 insufficient list-portions.ozen:20:30-20:34 args=["pork", "100 g", "50 g"]: Not enough pork (needs 100 g, has 50 g)
 --> list-portions.ozen:20
  |   let stew = simmer([combine(both), fried], 10 min)
  |                              ^~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=8
 exit 1

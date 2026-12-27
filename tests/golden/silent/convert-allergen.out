@@ -3,9 +3,13 @@ menu dessert
   %2 = whip(%1) : Cream<form: foam> 200 ml
   serve main
     plate perPerson on Glass { %2 }
+info ASM013 callForm convert-allergen.ozen:3:15-3:37 args=["whip(buy Cream 200 ml)", "buy Cream 200 ml |> whip"]: whip(buy Cream 200 ml) is written in call form; write buy Cream 200 ml |> whip
+--> convert-allergen.ozen:3
+ |   let cream = whip(buy Cream 200 ml)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen convert-allergen.ozen:5:5-5:39 args=["milk", "cream"]: milk may get mixed in
 --> convert-allergen.ozen:5
  |     plate perPerson on Glass { cream }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

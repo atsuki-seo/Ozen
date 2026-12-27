@@ -4,9 +4,21 @@ recipe gohan
   %1 = wash(rice) : Rice<surface has wet> 300 g
   %2 = soak(%1) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
   %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 698.26..699.988 g
+info ASM013 callForm count-options.ozen:7:16-7:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> count-options.ozen:7
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm count-options.ozen:8:16-8:28 args=["soak(washed)", "washed |> soak"]: soak(washed) is written in call form; write washed |> soak
+--> count-options.ozen:8
+ |   let soaked = soak(washed)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm count-options.ozen:9:16-9:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
+--> count-options.ozen:9
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen count-options.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> count-options.ozen:9
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -14,10 +14,14 @@ info SCH009 criticalPath position-other-source.ozen:8:8-8:13 args=["300 s"]: The
 --> position-other-source.ozen:8
  | recipe broth(servings: 1) @source(homeNotes) @lines(ingredient: 1, step: 1) {
  |        ^~~~~
+info ASM013 callForm position-other-source.ozen:10:16-10:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> position-other-source.ozen:10
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1) @source(otherNotes, step: 3)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged position-other-source.ozen:10:16-10:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> position-other-source.ozen:10
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1) @source(otherNotes, step: 3)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

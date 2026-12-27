@@ -22,14 +22,30 @@ error REC004 positionMissing buy-inline.ozen:4:3-4:65 args=["wash"]: wash has no
 --> buy-inline.ozen:4
  |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm buy-inline.ozen:4:16-4:65 args=["boil(wash(rice), boilWater(boilingWater), 10 min)", "wash(rice) |> boil(boilWater(boilingWater), 10 min)"]: boil(wash(rice), boilWater(boilingWater), 10 min) is written in call form; write wash(rice) |> boil(boilWater(boilingWater), 10 min)
+--> buy-inline.ozen:4
+ |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged buy-inline.ozen:4:16-4:65 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> buy-inline.ozen:4
  |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm buy-inline.ozen:4:21-4:31 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> buy-inline.ozen:4
+ |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
+ |                     ^~~~~~~~~~
+info ASM013 callForm buy-inline.ozen:4:33-4:56 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> buy-inline.ozen:4
+ |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
+ |                                 ^~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing buy-inline.ozen:5:3-5:45 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> buy-inline.ozen:5
  |   let seasoned = mix([cooked, buy Salt 1 g])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm buy-inline.ozen:5:18-5:45 args=["mix([cooked, buy Salt 1 g])", "[cooked, buy Salt 1 g] |> mix"]: mix([cooked, buy Salt 1 g]) is written in call form; write [cooked, buy Salt 1 g] |> mix
+--> buy-inline.ozen:5
+ |   let seasoned = mix([cooked, buy Salt 1 g])
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC008 inlineIngredient buy-inline.ozen:5:31-5:43 args=["Salt"]: Salt is bought inside the steps; declare it in ingredients
 --> buy-inline.ozen:5
  |   let seasoned = mix([cooked, buy Salt 1 g])
@@ -47,5 +63,5 @@ error REC008 inlineIngredient buy-inline.ozen:7:33-7:47 args=["Wakame"]: Wakame 
  |     plate perPerson { seasoned, buy Wakame 2 g }
  |                                 ^~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=10 warnings=0 infos=2
+result error errors=10 warnings=0 infos=6
 exit 1

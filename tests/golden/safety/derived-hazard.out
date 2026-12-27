@@ -6,6 +6,10 @@ info SCH009 criticalPath derived-hazard.ozen:23:8-23:13 args=["180 s"]: The crit
 --> derived-hazard.ozen:23
  | recipe paste {
  |        ^~~~~
+info ASM013 callForm derived-hazard.ozen:28:15-28:40 args=["grindPaste(chicken, salt)", "chicken |> grindPaste(salt)"]: grindPaste(chicken, salt) is written in call form; write chicken |> grindPaste(salt)
+--> derived-hazard.ozen:28
+ |   let paste = grindPaste(chicken, salt)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked derived-hazard.ozen:30:36-30:41 args=["Paste", "raw"]: Paste is undercooked (raw)
 --> derived-hazard.ozen:30
  |     plate perPerson on FlatPlate { paste }
@@ -22,5 +26,5 @@ error SAF008 safetyUnknown derived-hazard.ozen:40:5-40:27 args=["Tartare", "TYP0
 --> derived-hazard.ozen:40
  |     tartare: Tartare 100 g
  |     ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=3
+result error errors=3 warnings=0 infos=4
 exit 1

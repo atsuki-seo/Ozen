@@ -2,9 +2,13 @@ info SCH009 criticalPath exclusive-empty.ozen:5:8-5:17 args=["0 s"]: The critica
 --> exclusive-empty.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
+info ASM013 callForm exclusive-empty.ozen:9:17-9:31 args=["stack(tofu, 1)", "tofu |> stack(1)"]: stack(tofu, 1) is written in call form; write tofu |> stack(1)
+--> exclusive-empty.ozen:9
+ |   let stacked = stack(tofu, 1)
+ |                 ^~~~~~~~~~~~~~
 error TYP012 rangeViolation exclusive-empty.ozen:9:29-9:30 args=["layers", "1", "1<..1"]: The value 1 of layers is outside 1<..1
 --> exclusive-empty.ozen:9
  |   let stacked = stack(tofu, 1)
  |                             ^
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

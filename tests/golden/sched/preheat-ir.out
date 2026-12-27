@@ -1,9 +1,13 @@
 ir roastPotato
   %1 = in potato : Potato<surface has soil> 1 pcs
   %2 = op roast %1 : Potato<surface has soil> -> Potato<doneness: done, surface has soil> 1 pcs [HeatSource<oven, heated: 200 degC>; 1800 s; unattended]
+info ASM013 callForm preheat-ir.ozen:14:17-14:30 args=["roast(potato)", "potato |> roast"]: roast(potato) is written in call form; write potato |> roast
+--> preheat-ir.ozen:14
+ |   let roasted = roast(potato)
+ |                 ^~~~~~~~~~~~~
 error SAF007 soilServed preheat-ir.ozen:14:17-14:30 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> preheat-ir.ozen:14
  |   let roasted = roast(potato)
  |                 ^~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

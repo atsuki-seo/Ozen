@@ -19,6 +19,10 @@ error REC004 positionMissing schedule-none-serve-within.ozen:10:3-10:38 args=["t
 --> schedule-none-serve-within.ozen:10
  |   let topped = topIt(ice, [unstated])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none-serve-within.ozen:10:16-10:38 args=["topIt(ice, [unstated])", "ice |> topIt([unstated])"]: topIt(ice, [unstated]) is written in call form; write ice |> topIt([unstated])
+--> schedule-none-serve-within.ozen:10
+ |   let topped = topIt(ice, [unstated])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none-serve-within.ozen:10:16-10:38 args=["topIt"]: the time of topIt is not known, so the schedule counts it as no time
 --> schedule-none-serve-within.ozen:10
  |   let topped = topIt(ice, [unstated])
@@ -35,5 +39,5 @@ warning SCH010 serveWithinMissed schedule-none-serve-within.ozen:15:32-15:38 arg
 --> schedule-none-serve-within.ozen:15
  |     plate perPerson on Glass { topped } @serveWithin(30 s)
  |                                ^~~~~~
-result error errors=4 warnings=2 infos=2
+result error errors=4 warnings=2 infos=3
 exit 1

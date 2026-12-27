@@ -4,9 +4,17 @@ schedule roastedPotato level=2 cooks=1
   4200..5400 (4800) preheat oven#1 to 200 degC unattended [oven#1]
   5400..7200 (7200) %3 roast unattended [oven#1]
   total 7200
+info ASM013 callForm preheat-hotter-backward.ozen:17:15-17:27 args=["bake(potato)", "potato |> bake"]: bake(potato) is written in call form; write potato |> bake
+--> preheat-hotter-backward.ozen:17
+ |   let baked = bake(potato)
+ |               ^~~~~~~~~~~~
+info ASM013 callForm preheat-hotter-backward.ozen:18:17-18:29 args=["roast(baked)", "baked |> roast"]: roast(baked) is written in call form; write baked |> roast
+--> preheat-hotter-backward.ozen:18
+ |   let browned = roast(baked)
+ |                 ^~~~~~~~~~~~
 error SAF007 soilServed preheat-hotter-backward.ozen:18:17-18:29 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> preheat-hotter-backward.ozen:18
  |   let browned = roast(baked)
  |                 ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=2
 exit 1

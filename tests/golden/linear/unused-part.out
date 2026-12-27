@@ -6,9 +6,17 @@ error LIN006 unended unused-part.ozen:3:17-3:22 args=["spare", "Rice"]: spare (R
 --> unused-part.ozen:3
  |   let (cooking, spare) = split(rice, 300 g)
  |                 ^~~~~
+info ASM013 callForm unused-part.ozen:4:16-4:29 args=["wash(cooking)", "cooking |> wash"]: wash(cooking) is written in call form; write cooking |> wash
+--> unused-part.ozen:4
+ |   let washed = wash(cooking)
+ |                ^~~~~~~~~~~~~
+info ASM013 callForm unused-part.ozen:5:3-5:23 args=["soak(washed, 30 min)", "washed |> soak(30 min)"]: soak(washed, 30 min) is written in call form; write washed |> soak(30 min)
+--> unused-part.ozen:5
+ |   soak(washed, 30 min)
+ |   ^~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unused-part.ozen:5:3-5:23 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> unused-part.ozen:5
  |   soak(washed, 30 min)
  |   ^~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=3
 exit 1

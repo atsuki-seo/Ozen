@@ -2,9 +2,13 @@ info SCH009 criticalPath level-flag-order-allow.ozen:2:8-2:15 args=["120 s"]: Th
 --> level-flag-order-allow.ozen:2
  | recipe onigiri {
  |        ^~~~~~~
+info ASM013 callForm level-flag-order-allow.ozen:7:18-7:35 args=["mix([rice, salt])", "[rice, salt] |> mix"]: mix([rice, salt]) is written in call form; write [rice, salt] |> mix
+--> level-flag-order-allow.ozen:7
+ |   let seasoned = mix([rice, salt])
+ |                  ^~~~~~~~~~~~~~~~~
 error SAF001 undercooked level-flag-order-allow.ozen:7:18-7:35 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> level-flag-order-allow.ozen:7
  |   let seasoned = mix([rice, salt])
  |                  ^~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

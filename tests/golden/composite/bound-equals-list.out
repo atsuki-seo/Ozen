@@ -62,6 +62,18 @@ info SCH009 criticalPath bound-equals-list.ozen:12:8-12:20 args=["1320 s"]: The 
 --> bound-equals-list.ozen:12
  | recipe notEqualList {
  |        ^~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:18:16-18:58 args=["boil(egg, boilWater(boilingWater), 10 min)", "egg |> boil(boilWater(boilingWater), 10 min)"]: boil(egg, boilWater(boilingWater), 10 min) is written in call form; write egg |> boil(boilWater(boilingWater), 10 min)
+--> bound-equals-list.ozen:18
+ |   let boiled = boil(egg, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:18:26-18:49 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> bound-equals-list.ozen:18
+ |   let boiled = boil(egg, boilWater(boilingWater), 10 min)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:19:3-19:23 args=["mix([boiled, water])", "[boiled, water] |> mix"]: mix([boiled, water]) is written in call form; write [boiled, water] |> mix
+--> bound-equals-list.ozen:19
+ |   mix([boiled, water])
+ |   ^~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired bound-equals-list.ozen:19:8-19:14 args=["mix", "x", "boiled"]: boiled is not in the state that mix needs for x
 --> bound-equals-list.ozen:19
  |   mix([boiled, water])
@@ -70,6 +82,22 @@ info SCH009 criticalPath bound-equals-list.ozen:21:8-21:21 args=["1320 s"]: The 
 --> bound-equals-list.ozen:21
  | recipe notEqualBound {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:27:16-27:58 args=["boil(egg, boilWater(boilingWater), 10 min)", "egg |> boil(boilWater(boilingWater), 10 min)"]: boil(egg, boilWater(boilingWater), 10 min) is written in call form; write egg |> boil(boilWater(boilingWater), 10 min)
+--> bound-equals-list.ozen:27
+ |   let boiled = boil(egg, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:27:26-27:49 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> bound-equals-list.ozen:27
+ |   let boiled = boil(egg, boilWater(boilingWater), 10 min)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:28:15-28:39 args=["combine([boiled, water])", "[boiled, water] |> combine"]: combine([boiled, water]) is written in call form; write [boiled, water] |> combine
+--> bound-equals-list.ozen:28
+ |   let mixed = combine([boiled, water])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:29:3-29:13 args=["mix(mixed)", "mixed |> mix"]: mix(mixed) is written in call form; write mixed |> mix
+--> bound-equals-list.ozen:29
+ |   mix(mixed)
+ |   ^~~~~~~~~~
 error TYP006 stateRequired bound-equals-list.ozen:29:7-29:12 args=["mix", "x", "mixed"]: mixed is not in the state that mix needs for x
 --> bound-equals-list.ozen:29
  |   mix(mixed)
@@ -78,26 +106,94 @@ info SCH009 criticalPath bound-equals-list.ozen:31:8-31:17 args=["180 s"]: The c
 --> bound-equals-list.ozen:31
  | recipe equalList {
  |        ^~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:36:3-36:43 args=["rinsePeeled([peel(onion), peel(carrot)])", "[peel(onion), peel(carrot)] |> rinsePeeled"]: rinsePeeled([peel(onion), peel(carrot)]) is written in call form; write [peel(onion), peel(carrot)] |> rinsePeeled
+--> bound-equals-list.ozen:36
+ |   rinsePeeled([peel(onion), peel(carrot)])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:36:16-36:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> bound-equals-list.ozen:36
+ |   rinsePeeled([peel(onion), peel(carrot)])
+ |                ^~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:36:29-36:41 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> bound-equals-list.ozen:36
+ |   rinsePeeled([peel(onion), peel(carrot)])
+ |                             ^~~~~~~~~~~~
 info SCH009 criticalPath bound-equals-list.ozen:38:8-38:18 args=["180 s"]: The critical path is 180 s
 --> bound-equals-list.ozen:38
  | recipe equalBound {
  |        ^~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:43:15-43:51 args=["combine([peel(onion), peel(carrot)])", "[peel(onion), peel(carrot)] |> combine"]: combine([peel(onion), peel(carrot)]) is written in call form; write [peel(onion), peel(carrot)] |> combine
+--> bound-equals-list.ozen:43
+ |   let mixed = combine([peel(onion), peel(carrot)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:43:24-43:35 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> bound-equals-list.ozen:43
+ |   let mixed = combine([peel(onion), peel(carrot)])
+ |                        ^~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:43:37-43:49 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> bound-equals-list.ozen:43
+ |   let mixed = combine([peel(onion), peel(carrot)])
+ |                                     ^~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:44:3-44:21 args=["rinsePeeled(mixed)", "mixed |> rinsePeeled"]: rinsePeeled(mixed) is written in call form; write mixed |> rinsePeeled
+--> bound-equals-list.ozen:44
+ |   rinsePeeled(mixed)
+ |   ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath bound-equals-list.ozen:46:8-46:15 args=["660 s"]: The critical path is 660 s
 --> bound-equals-list.ozen:46
  | recipe hasList {
  |        ^~~~~~~
+info ASM013 callForm bound-equals-list.ozen:51:3-51:48 args=["drain([wash(cucumber), soak(wakame, 10 min)])", "[wash(cucumber), soak(wakame, 10 min)] |> drain"]: drain([wash(cucumber), soak(wakame, 10 min)]) is written in call form; write [wash(cucumber), soak(wakame, 10 min)] |> drain
+--> bound-equals-list.ozen:51
+ |   drain([wash(cucumber), soak(wakame, 10 min)])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:51:10-51:24 args=["wash(cucumber)", "cucumber |> wash"]: wash(cucumber) is written in call form; write cucumber |> wash
+--> bound-equals-list.ozen:51
+ |   drain([wash(cucumber), soak(wakame, 10 min)])
+ |          ^~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:51:26-51:46 args=["soak(wakame, 10 min)", "wakame |> soak(10 min)"]: soak(wakame, 10 min) is written in call form; write wakame |> soak(10 min)
+--> bound-equals-list.ozen:51
+ |   drain([wash(cucumber), soak(wakame, 10 min)])
+ |                          ^~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath bound-equals-list.ozen:53:8-53:16 args=["660 s"]: The critical path is 660 s
 --> bound-equals-list.ozen:53
  | recipe hasBound {
  |        ^~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:58:15-58:62 args=["combine([wash(cucumber), soak(wakame, 10 min)])", "[wash(cucumber), soak(wakame, 10 min)] |> combine"]: combine([wash(cucumber), soak(wakame, 10 min)]) is written in call form; write [wash(cucumber), soak(wakame, 10 min)] |> combine
+--> bound-equals-list.ozen:58
+ |   let mixed = combine([wash(cucumber), soak(wakame, 10 min)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:58:24-58:38 args=["wash(cucumber)", "cucumber |> wash"]: wash(cucumber) is written in call form; write cucumber |> wash
+--> bound-equals-list.ozen:58
+ |   let mixed = combine([wash(cucumber), soak(wakame, 10 min)])
+ |                        ^~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:58:40-58:60 args=["soak(wakame, 10 min)", "wakame |> soak(10 min)"]: soak(wakame, 10 min) is written in call form; write wakame |> soak(10 min)
+--> bound-equals-list.ozen:58
+ |   let mixed = combine([wash(cucumber), soak(wakame, 10 min)])
+ |                                        ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:59:3-59:15 args=["drain(mixed)", "mixed |> drain"]: drain(mixed) is written in call form; write mixed |> drain
+--> bound-equals-list.ozen:59
+ |   drain(mixed)
+ |   ^~~~~~~~~~~~
 info SCH009 criticalPath bound-equals-list.ozen:61:8-61:19 args=["1260 s"]: The critical path is 1260 s
 --> bound-equals-list.ozen:61
  | recipe orderedList {
  |        ^~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:67:16-67:61 args=["boil(carrot, boilWater(boilingWater), 10 min)", "carrot |> boil(boilWater(boilingWater), 10 min)"]: boil(carrot, boilWater(boilingWater), 10 min) is written in call form; write carrot |> boil(boilWater(boilingWater), 10 min)
+--> bound-equals-list.ozen:67
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged bound-equals-list.ozen:67:16-67:61 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> bound-equals-list.ozen:67
  |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:67:29-67:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> bound-equals-list.ozen:67
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:68:3-68:28 args=["holdWarm([boiled, sugar])", "[boiled, sugar] |> holdWarm"]: holdWarm([boiled, sugar]) is written in call form; write [boiled, sugar] |> holdWarm
+--> bound-equals-list.ozen:68
+ |   holdWarm([boiled, sugar])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed bound-equals-list.ozen:68:3-68:28 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> bound-equals-list.ozen:68
  |   holdWarm([boiled, sugar])
@@ -110,10 +206,26 @@ info SCH009 criticalPath bound-equals-list.ozen:70:8-70:20 args=["1260 s"]: The 
 --> bound-equals-list.ozen:70
  | recipe orderedBound {
  |        ^~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:76:16-76:61 args=["boil(carrot, boilWater(boilingWater), 10 min)", "carrot |> boil(boilWater(boilingWater), 10 min)"]: boil(carrot, boilWater(boilingWater), 10 min) is written in call form; write carrot |> boil(boilWater(boilingWater), 10 min)
+--> bound-equals-list.ozen:76
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged bound-equals-list.ozen:76:16-76:61 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> bound-equals-list.ozen:76
  |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:76:29-76:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> bound-equals-list.ozen:76
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:77:15-77:39 args=["combine([boiled, sugar])", "[boiled, sugar] |> combine"]: combine([boiled, sugar]) is written in call form; write [boiled, sugar] |> combine
+--> bound-equals-list.ozen:77
+ |   let mixed = combine([boiled, sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm bound-equals-list.ozen:78:3-78:18 args=["holdWarm(mixed)", "mixed |> holdWarm"]: holdWarm(mixed) is written in call form; write mixed |> holdWarm
+--> bound-equals-list.ozen:78
+ |   holdWarm(mixed)
+ |   ^~~~~~~~~~~~~~~
 error SAF007 soilServed bound-equals-list.ozen:78:3-78:18 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> bound-equals-list.ozen:78
  |   holdWarm(mixed)
@@ -123,5 +235,5 @@ error TYP006 stateRequired bound-equals-list.ozen:78:12-78:17 args=["holdWarm", 
  |   holdWarm(mixed)
  |            ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=6 warnings=0 infos=10
+result error errors=6 warnings=0 infos=38
 exit 1

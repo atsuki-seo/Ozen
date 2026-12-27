@@ -18,5 +18,9 @@ error TYP029 declarationKind kind-untyped-line.ozen:5:5-5:14 args=["Vegetable", 
 --> kind-untyped-line.ozen:5
  |     vegetable: 100 g
  |     ^~~~~~~~~
-result error errors=4 warnings=0 infos=1
+info ASM013 callForm kind-untyped-line.ozen:9:13-9:46 args=["combine([peeled, pot, vegetable])", "[peeled, pot, vegetable] |> combine"]: combine([peeled, pot, vegetable]) is written in call form; write [peeled, pot, vegetable] |> combine
+--> kind-untyped-line.ozen:9
+ |   let all = combine([peeled, pot, vegetable])
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=4 warnings=0 infos=2
 exit 1

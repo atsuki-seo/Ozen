@@ -12,6 +12,10 @@ info SCH009 criticalPath effect-parameter-value.ozen:12:8-12:15 args=["270 s"]: 
 --> effect-parameter-value.ozen:12
  | recipe chopped {
  |        ^~~~~~~
+info ASM013 callForm effect-parameter-value.ozen:19:3-19:17 args=["discard(diced)", "diced |> discard"]: discard(diced) is written in call form; write diced |> discard
+--> effect-parameter-value.ozen:19
+ |   discard(diced)
+ |   ^~~~~~~~~~~~~~
 error SAF001 undercooked effect-parameter-value.ozen:20:16-20:39 args=["Potato", "raw"]: Potato is undercooked (raw)
 --> effect-parameter-value.ozen:20
  |   let smooth = potato |> mash(blended)
@@ -24,5 +28,5 @@ error TYP013 axisValue effect-parameter-value.ozen:21:31-21:36 args=["form", "lu
 --> effect-parameter-value.ozen:21
  |   let chunky = carrot |> mash(lumpy)
  |                               ^~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=2
 exit 1

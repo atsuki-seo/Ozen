@@ -2,9 +2,13 @@ info SCH009 criticalPath mixture-par.ozen:4:8-4:20 args=["900 s"]: The critical 
 --> mixture-par.ozen:4
  | recipe oyakoTopping {
  |        ^~~~~~~~~~~~
+info ASM013 callForm mixture-par.ozen:11:17-11:41 args=["coddle([cooked, beaten])", "[cooked, beaten] |> coddle"]: coddle([cooked, beaten]) is written in call form; write [cooked, beaten] |> coddle
+--> mixture-par.ozen:11
+ |   let topping = coddle([cooked, beaten])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~
 warning SAF006 lightlyCooked mixture-par.ozen:11:17-11:41 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> mixture-par.ozen:11
  |   let topping = coddle([cooked, beaten])
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

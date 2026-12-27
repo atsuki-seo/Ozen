@@ -25,10 +25,18 @@ info SCH009 criticalPath effect-each-axis.ozen:2:8-2:15 args=["180 s"]: The crit
 --> effect-each-axis.ozen:2
  | recipe browned {
  |        ^~~~~~~
+info ASM013 callForm effect-each-axis.ozen:8:3-8:36 args=["fry([pork, cabbage, salt], 3 min)", "[pork, cabbage, salt] |> fry(3 min)"]: fry([pork, cabbage, salt], 3 min) is written in call form; write [pork, cabbage, salt] |> fry(3 min)
+--> effect-each-axis.ozen:8
+ |   fry([pork, cabbage, salt], 3 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath effect-each-axis.ozen:10:8-10:14 args=["180 s"]: The critical path is 180 s
 --> effect-each-axis.ozen:10
  | recipe shaped {
  |        ^~~~~~
+info ASM013 callForm effect-each-axis.ozen:15:3-15:37 args=["cut([carrot, cabbage], dice, 5 mm)", "[carrot, cabbage] |> cut(dice, 5 mm)"]: cut([carrot, cabbage], dice, 5 mm) is written in call form; write [carrot, cabbage] |> cut(dice, 5 mm)
+--> effect-each-axis.ozen:15
+ |   cut([carrot, cabbage], dice, 5 mm)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed effect-each-axis.ozen:15:3-15:37 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> effect-each-axis.ozen:15
  |   cut([carrot, cabbage], dice, 5 mm)
@@ -37,13 +45,25 @@ info SCH009 criticalPath effect-each-axis.ozen:17:8-17:16 args=["90 s"]: The cri
 --> effect-each-axis.ozen:17
  | recipe smoothie {
  |        ^~~~~~~~
+info ASM013 callForm effect-each-axis.ozen:22:3-22:28 args=["blend([strawberry, milk])", "[strawberry, milk] |> blend"]: blend([strawberry, milk]) is written in call form; write [strawberry, milk] |> blend
+--> effect-each-axis.ozen:22
+ |   blend([strawberry, milk])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath effect-each-axis.ozen:24:8-24:15 args=["1380 s"]: The critical path is 1380 s
 --> effect-each-axis.ozen:24
  | recipe prepped {
  |        ^~~~~~~
+info ASM013 callForm effect-each-axis.ozen:30:3-30:44 args=["soak(wash([rice, cabbage, salt]), 20 min)", "wash([rice, cabbage, salt]) |> soak(20 min)"]: soak(wash([rice, cabbage, salt]), 20 min) is written in call form; write wash([rice, cabbage, salt]) |> soak(20 min)
+--> effect-each-axis.ozen:30
+ |   soak(wash([rice, cabbage, salt]), 20 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked effect-each-axis.ozen:30:3-30:44 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> effect-each-axis.ozen:30
  |   soak(wash([rice, cabbage, salt]), 20 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=4
+info ASM013 callForm effect-each-axis.ozen:30:8-30:35 args=["wash([rice, cabbage, salt])", "[rice, cabbage, salt] |> wash"]: wash([rice, cabbage, salt]) is written in call form; write [rice, cabbage, salt] |> wash
+--> effect-each-axis.ozen:30
+ |   soak(wash([rice, cabbage, salt]), 20 min)
+ |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=9
 exit 1

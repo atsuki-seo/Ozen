@@ -10,10 +10,18 @@ warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: The E
 --> lightly-cooked.ozen:23
  |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:23:38-23:61 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> lightly-cooked.ozen:23
+ |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
+ |                                      ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: The critical path is 30 s
 --> lightly-cooked.ozen:25
  | recipe crackedEgg {
  |        ^~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:29:17-29:27 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> lightly-cooked.ozen:29
+ |   let cracked = crack(egg)
+ |                 ^~~~~~~~~~
 error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> lightly-cooked.ozen:29
  |   let cracked = crack(egg)
@@ -22,10 +30,18 @@ info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: The crit
 --> lightly-cooked.ozen:31
  | recipe blanchedScallop {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:36:18-36:66 args=["parboil(scallop, boilWater(boilingWater), 1 min)", "scallop |> parboil(boilWater(boilingWater), 1 min)"]: parboil(scallop, boilWater(boilingWater), 1 min) is written in call form; write scallop |> parboil(boilWater(boilingWater), 1 min)
+--> lightly-cooked.ozen:36
+ |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: parboil is not checked against the estimates for Scallop at par, for which they have no heating data; check that it is cooked through
 --> lightly-cooked.ozen:36
  |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:36:35-36:58 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> lightly-cooked.ozen:36
+ |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: The critical path is 60 s
 --> lightly-cooked.ozen:38
  | recipe rawOyster {
@@ -34,16 +50,28 @@ info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: The crit
 --> lightly-cooked.ozen:46
  | recipe blanchedChicken {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:51:18-51:66 args=["parboil(chicken, boilWater(boilingWater), 2 min)", "chicken |> parboil(boilWater(boilingWater), 2 min)"]: parboil(chicken, boilWater(boilingWater), 2 min) is written in call form; write chicken |> parboil(boilWater(boilingWater), 2 min)
+--> lightly-cooked.ozen:51
+ |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: Chicken is undercooked (par)
 --> lightly-cooked.ozen:51
  |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:51:35-51:58 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> lightly-cooked.ozen:51
+ |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: The critical path is 180 s
 --> lightly-cooked.ozen:53
  | recipe friedBeef {
  |        ^~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:57:15-57:31 args=["fry(beef, 3 min)", "beef |> fry(3 min)"]: fry(beef, 3 min) is written in call form; write beef |> fry(3 min)
+--> lightly-cooked.ozen:57
+ |   let fried = fry(beef, 3 min)
+ |               ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=1 infos=8
+result error errors=2 warnings=1 infos=15
 exit 1
 info SAF002 fixedSeverity lightly-cooked.ozen:1:1-1:1 args=["lightlyCooked"]: The severity of lightlyCooked cannot be changed
 --> lightly-cooked.ozen:1
@@ -61,10 +89,18 @@ warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: The E
 --> lightly-cooked.ozen:23
  |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:23:38-23:61 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> lightly-cooked.ozen:23
+ |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
+ |                                      ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: The critical path is 30 s
 --> lightly-cooked.ozen:25
  | recipe crackedEgg {
  |        ^~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:29:17-29:27 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> lightly-cooked.ozen:29
+ |   let cracked = crack(egg)
+ |                 ^~~~~~~~~~
 error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> lightly-cooked.ozen:29
  |   let cracked = crack(egg)
@@ -73,10 +109,18 @@ info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: The crit
 --> lightly-cooked.ozen:31
  | recipe blanchedScallop {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:36:18-36:66 args=["parboil(scallop, boilWater(boilingWater), 1 min)", "scallop |> parboil(boilWater(boilingWater), 1 min)"]: parboil(scallop, boilWater(boilingWater), 1 min) is written in call form; write scallop |> parboil(boilWater(boilingWater), 1 min)
+--> lightly-cooked.ozen:36
+ |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: parboil is not checked against the estimates for Scallop at par, for which they have no heating data; check that it is cooked through
 --> lightly-cooked.ozen:36
  |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:36:35-36:58 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> lightly-cooked.ozen:36
+ |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: The critical path is 60 s
 --> lightly-cooked.ozen:38
  | recipe rawOyster {
@@ -85,16 +129,28 @@ info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: The crit
 --> lightly-cooked.ozen:46
  | recipe blanchedChicken {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:51:18-51:66 args=["parboil(chicken, boilWater(boilingWater), 2 min)", "chicken |> parboil(boilWater(boilingWater), 2 min)"]: parboil(chicken, boilWater(boilingWater), 2 min) is written in call form; write chicken |> parboil(boilWater(boilingWater), 2 min)
+--> lightly-cooked.ozen:51
+ |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: Chicken is undercooked (par)
 --> lightly-cooked.ozen:51
  |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:51:35-51:58 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> lightly-cooked.ozen:51
+ |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: The critical path is 180 s
 --> lightly-cooked.ozen:53
  | recipe friedBeef {
  |        ^~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:57:15-57:31 args=["fry(beef, 3 min)", "beef |> fry(3 min)"]: fry(beef, 3 min) is written in call form; write beef |> fry(3 min)
+--> lightly-cooked.ozen:57
+ |   let fried = fry(beef, 3 min)
+ |               ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=1 infos=9
+result error errors=2 warnings=1 infos=16
 exit 1
 info SAF002 fixedSeverity lightly-cooked.ozen:1:1-1:1 args=["SAF"]: The severity of SAF cannot be changed
 --> lightly-cooked.ozen:1
@@ -112,10 +168,18 @@ warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: The E
 --> lightly-cooked.ozen:23
  |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:23:38-23:61 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> lightly-cooked.ozen:23
+ |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
+ |                                      ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: The critical path is 30 s
 --> lightly-cooked.ozen:25
  | recipe crackedEgg {
  |        ^~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:29:17-29:27 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> lightly-cooked.ozen:29
+ |   let cracked = crack(egg)
+ |                 ^~~~~~~~~~
 error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> lightly-cooked.ozen:29
  |   let cracked = crack(egg)
@@ -124,10 +188,18 @@ info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: The crit
 --> lightly-cooked.ozen:31
  | recipe blanchedScallop {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:36:18-36:66 args=["parboil(scallop, boilWater(boilingWater), 1 min)", "scallop |> parboil(boilWater(boilingWater), 1 min)"]: parboil(scallop, boilWater(boilingWater), 1 min) is written in call form; write scallop |> parboil(boilWater(boilingWater), 1 min)
+--> lightly-cooked.ozen:36
+ |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: parboil is not checked against the estimates for Scallop at par, for which they have no heating data; check that it is cooked through
 --> lightly-cooked.ozen:36
  |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:36:35-36:58 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> lightly-cooked.ozen:36
+ |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: The critical path is 60 s
 --> lightly-cooked.ozen:38
  | recipe rawOyster {
@@ -136,14 +208,26 @@ info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: The crit
 --> lightly-cooked.ozen:46
  | recipe blanchedChicken {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:51:18-51:66 args=["parboil(chicken, boilWater(boilingWater), 2 min)", "chicken |> parboil(boilWater(boilingWater), 2 min)"]: parboil(chicken, boilWater(boilingWater), 2 min) is written in call form; write chicken |> parboil(boilWater(boilingWater), 2 min)
+--> lightly-cooked.ozen:51
+ |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: Chicken is undercooked (par)
 --> lightly-cooked.ozen:51
  |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:51:35-51:58 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> lightly-cooked.ozen:51
+ |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: The critical path is 180 s
 --> lightly-cooked.ozen:53
  | recipe friedBeef {
  |        ^~~~~~~~~
+info ASM013 callForm lightly-cooked.ozen:57:15-57:31 args=["fry(beef, 3 min)", "beef |> fry(3 min)"]: fry(beef, 3 min) is written in call form; write beef |> fry(3 min)
+--> lightly-cooked.ozen:57
+ |   let fried = fry(beef, 3 min)
+ |               ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=1 infos=9
+result error errors=2 warnings=1 infos=16
 exit 1

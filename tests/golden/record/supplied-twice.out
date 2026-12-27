@@ -10,10 +10,18 @@ error NAM014 duplicateArgument supplied-twice.ozen:8:64-8:100 args=["salt", "sup
 --> supplied-twice.ozen:8
  |     salt: Salt 1 g @supplied(ingredient, reason: "not listed") @supplied(amount, reason: "a pinch")
  |                                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-twice.ozen:10:16-10:60 args=["simmer(mix([dashi, salt]), 5 min, heat: low)", "mix([dashi, salt]) |> simmer(5 min, heat: low)"]: simmer(mix([dashi, salt]), 5 min, heat: low) is written in call form; write mix([dashi, salt]) |> simmer(5 min, heat: low)
+--> supplied-twice.ozen:10
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged supplied-twice.ozen:10:16-10:60 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> supplied-twice.ozen:10
  |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-twice.ozen:10:23-10:41 args=["mix([dashi, salt])", "[dashi, salt] |> mix"]: mix([dashi, salt]) is written in call form; write [dashi, salt] |> mix
+--> supplied-twice.ozen:10
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 1)
+ |                       ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=4
 exit 1

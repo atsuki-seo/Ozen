@@ -18,5 +18,9 @@ info ASM007 provisionalValue extend-in-assumptions.ozen:9:16-9:26 args=["warm"]:
 --> extend-in-assumptions.ozen:9
  |   let warmed = warm(naan)
  |                ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=5
+info ASM013 callForm extend-in-assumptions.ozen:9:16-9:26 args=["warm(naan)", "naan |> warm"]: warm(naan) is written in call form; write naan |> warm
+--> extend-in-assumptions.ozen:9
+ |   let warmed = warm(naan)
+ |                ^~~~~~~~~~
+result ok errors=0 warnings=0 infos=6
 exit 0

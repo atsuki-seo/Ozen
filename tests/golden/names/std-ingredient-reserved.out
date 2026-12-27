@@ -10,7 +10,11 @@ error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carro
 --> std-ingredient-reserved.ozen:20
  |   ingredients { carrot: 1 pcs }
  |                 ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm std-ingredient-reserved.ozen:21:16-21:41 args=["cut(carrot, style: slice)", "carrot |> cut(style: slice)"]: cut(carrot, style: slice) is written in call form; write carrot |> cut(style: slice)
+--> std-ingredient-reserved.ozen:21
+ |   let sliced = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 exit 1
 info SAF002 fixedSeverity std-ingredient-reserved.ozen:1:1-1:1 args=["reservedName"]: The severity of reservedName cannot be changed
 --> std-ingredient-reserved.ozen:1
@@ -28,7 +32,11 @@ error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carro
 --> std-ingredient-reserved.ozen:20
  |   ingredients { carrot: 1 pcs }
  |                 ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+info ASM013 callForm std-ingredient-reserved.ozen:21:16-21:41 args=["cut(carrot, style: slice)", "carrot |> cut(style: slice)"]: cut(carrot, style: slice) is written in call form; write carrot |> cut(style: slice)
+--> std-ingredient-reserved.ozen:21
+ |   let sliced = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=3
 exit 1
 info SAF002 fixedSeverity std-ingredient-reserved.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
 --> std-ingredient-reserved.ozen:1
@@ -46,5 +54,9 @@ error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carro
 --> std-ingredient-reserved.ozen:20
  |   ingredients { carrot: 1 pcs }
  |                 ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+info ASM013 callForm std-ingredient-reserved.ozen:21:16-21:41 args=["cut(carrot, style: slice)", "carrot |> cut(style: slice)"]: cut(carrot, style: slice) is written in call form; write carrot |> cut(style: slice)
+--> std-ingredient-reserved.ozen:21
+ |   let sliced = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=3
 exit 1

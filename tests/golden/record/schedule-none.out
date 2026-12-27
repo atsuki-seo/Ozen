@@ -18,13 +18,21 @@ error REC004 positionMissing schedule-none.ozen:4:3-4:27 args=["crack"]: crack h
 --> schedule-none.ozen:4
  |   let cracked = crack(egg)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none.ozen:4:17-4:27 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> schedule-none.ozen:4
+ |   let cracked = crack(egg)
+ |                 ^~~~~~~~~~
 error REC004 positionMissing schedule-none.ozen:5:3-5:53 args=["fry"]: fry has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none.ozen:5
  |   let fried = fry(cracked, [unstated], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none.ozen:5:15-5:53 args=["fry(cracked, [unstated], heat: medium)", "cracked |> fry([unstated], heat: medium)"]: fry(cracked, [unstated], heat: medium) is written in call form; write cracked |> fry([unstated], heat: medium)
+--> schedule-none.ozen:5
+ |   let fried = fry(cracked, [unstated], heat: medium)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none.ozen:5:15-5:53 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> schedule-none.ozen:5
  |   let fried = fry(cracked, [unstated], heat: medium)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=5 warnings=1 infos=0
+result error errors=5 warnings=1 infos=2
 exit 1

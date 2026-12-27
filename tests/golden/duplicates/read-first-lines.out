@@ -10,9 +10,13 @@ error NAM014 duplicateArgument read-first-lines.ozen:6:5-6:17 args=["onionStew",
 --> read-first-lines.ozen:6
  |     onion: 1 pcs
  |     ^~~~~~~~~~~~
+info ASM013 callForm read-first-lines.ozen:8:15-8:35 args=["mix([onion, carrot])", "[onion, carrot] |> mix"]: mix([onion, carrot]) is written in call form; write [onion, carrot] |> mix
+--> read-first-lines.ozen:8
+ |   let mixed = mix([onion, carrot])
+ |               ^~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed read-first-lines.ozen:8:15-8:35 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> read-first-lines.ozen:8
  |   let mixed = mix([onion, carrot])
  |               ^~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=2
 exit 1

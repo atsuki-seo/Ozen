@@ -11,6 +11,10 @@ info SCH009 criticalPath soil-initial.ozen:11:8-11:13 args=["1380 s"]: The criti
 --> soil-initial.ozen:11
  | recipe roots {
  |        ^~~~~
+info ASM013 callForm soil-initial.ozen:18:14-18:70 args=["simmer([carrot, potato, burdock, onion |> peel], 20 min)", "[carrot, potato, burdock, onion |> peel] |> simmer(20 min)"]: simmer([carrot, potato, burdock, onion |> peel], 20 min) is written in call form; write [carrot, potato, burdock, onion |> peel] |> simmer(20 min)
+--> soil-initial.ozen:18
+ |   let soup = simmer([carrot, potato, burdock, onion |> peel], 20 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating soil-initial.ozen:18:14-18:70 args=["simmer", "Onion", "1200 s", "2580..6570 s"]: simmer for 1200 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> soil-initial.ozen:18
  |   let soup = simmer([carrot, potato, burdock, onion |> peel], 20 min)
@@ -19,13 +23,21 @@ info EST016 heatingNotJudged soil-initial.ozen:18:14-18:70 args=["simmer", "Burd
 --> soil-initial.ozen:18
  |   let soup = simmer([carrot, potato, burdock, onion |> peel], 20 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm soil-initial.ozen:19:3-19:14 args=["store(soup)", "soup |> store"]: store(soup) is written in call form; write soup |> store
+--> soil-initial.ozen:19
+ |   store(soup)
+ |   ^~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=4
 exit 0
 info SCH009 criticalPath soil-initial.ozen:11:8-11:13 args=["1380 s"]: The critical path is 1380 s
 --> soil-initial.ozen:11
  | recipe roots {
  |        ^~~~~
+info ASM013 callForm soil-initial.ozen:18:14-18:70 args=["simmer([carrot, potato, burdock, onion |> peel], 20 min)", "[carrot, potato, burdock, onion |> peel] |> simmer(20 min)"]: simmer([carrot, potato, burdock, onion |> peel], 20 min) is written in call form; write [carrot, potato, burdock, onion |> peel] |> simmer(20 min)
+--> soil-initial.ozen:18
+ |   let soup = simmer([carrot, potato, burdock, onion |> peel], 20 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating soil-initial.ozen:18:14-18:70 args=["simmer", "Onion", "1200 s", "2580..6570 s"]: simmer for 1200 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> soil-initial.ozen:18
  |   let soup = simmer([carrot, potato, burdock, onion |> peel], 20 min)
@@ -34,6 +46,10 @@ info EST016 heatingNotJudged soil-initial.ozen:18:14-18:70 args=["simmer", "Burd
 --> soil-initial.ozen:18
  |   let soup = simmer([carrot, potato, burdock, onion |> peel], 20 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm soil-initial.ozen:19:3-19:14 args=["store(soup)", "soup |> store"]: store(soup) is written in call form; write soup |> store
+--> soil-initial.ozen:19
+ |   store(soup)
+ |   ^~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=4
 exit 0

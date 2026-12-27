@@ -30,25 +30,61 @@ error REC004 positionMissing default-written.ozen:9:3-9:51 args=["crack"]: crack
 --> default-written.ozen:9
  |   let one = fry(crack(first), 3 min, heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-written.ozen:9:13-9:51 args=["fry(crack(first), 3 min, heat: medium)", "crack(first) |> fry(3 min, heat: medium)"]: fry(crack(first), 3 min, heat: medium) is written in call form; write crack(first) |> fry(3 min, heat: medium)
+--> default-written.ozen:9
+ |   let one = fry(crack(first), 3 min, heat: medium)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-written.ozen:9:17-9:29 args=["crack(first)", "first |> crack"]: crack(first) is written in call form; write first |> crack
+--> default-written.ozen:9
+ |   let one = fry(crack(first), 3 min, heat: medium)
+ |                 ^~~~~~~~~~~~
 error REC004 positionMissing default-written.ozen:10:3-10:58 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> default-written.ozen:10
  |   let two = fry(crack(second), 3 min, heat: [any amount])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-written.ozen:10:13-10:58 args=["fry(crack(second), 3 min, heat: [any amount])", "crack(second) |> fry(3 min, heat: [any amount])"]: fry(crack(second), 3 min, heat: [any amount]) is written in call form; write crack(second) |> fry(3 min, heat: [any amount])
+--> default-written.ozen:10
+ |   let two = fry(crack(second), 3 min, heat: [any amount])
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-written.ozen:10:17-10:30 args=["crack(second)", "second |> crack"]: crack(second) is written in call form; write second |> crack
+--> default-written.ozen:10
+ |   let two = fry(crack(second), 3 min, heat: [any amount])
+ |                 ^~~~~~~~~~~~~
 error REC004 positionMissing default-written.ozen:11:3-11:57 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> default-written.ozen:11
  |   let three = fry(crack(third), 3 min, heat: [unstated])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-written.ozen:11:15-11:57 args=["fry(crack(third), 3 min, heat: [unstated])", "crack(third) |> fry(3 min, heat: [unstated])"]: fry(crack(third), 3 min, heat: [unstated]) is written in call form; write crack(third) |> fry(3 min, heat: [unstated])
+--> default-written.ozen:11
+ |   let three = fry(crack(third), 3 min, heat: [unstated])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-written.ozen:11:19-11:31 args=["crack(third)", "third |> crack"]: crack(third) is written in call form; write third |> crack
+--> default-written.ozen:11
+ |   let three = fry(crack(third), 3 min, heat: [unstated])
+ |                   ^~~~~~~~~~~~
 error REC004 positionMissing default-written.ozen:12:3-12:39 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> default-written.ozen:12
  |   let four = fry(crack(fourth), 3 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-written.ozen:12:14-12:39 args=["fry(crack(fourth), 3 min)", "crack(fourth) |> fry(3 min)"]: fry(crack(fourth), 3 min) is written in call form; write crack(fourth) |> fry(3 min)
+--> default-written.ozen:12
+ |   let four = fry(crack(fourth), 3 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument default-written.ozen:12:14-12:39 args=["fry", "heat", "medium"]: fry takes heat from its definition (medium); write the value, [any amount] or [unstated]
 --> default-written.ozen:12
  |   let four = fry(crack(fourth), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-written.ozen:12:18-12:31 args=["crack(fourth)", "fourth |> crack"]: crack(fourth) is written in call form; write fourth |> crack
+--> default-written.ozen:12
+ |   let four = fry(crack(fourth), 3 min)
+ |                  ^~~~~~~~~~~~~
 error REC004 positionMissing default-written.ozen:13:3-13:46 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> default-written.ozen:13
  |   let together = mix([one, two, three, four])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=12 warnings=0 infos=1
+info ASM013 callForm default-written.ozen:13:18-13:46 args=["mix([one, two, three, four])", "[one, two, three, four] |> mix"]: mix([one, two, three, four]) is written in call form; write [one, two, three, four] |> mix
+--> default-written.ozen:13
+ |   let together = mix([one, two, three, four])
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=12 warnings=0 infos=10
 exit 1

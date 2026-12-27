@@ -1,6 +1,10 @@
+info ASM013 callForm no-variant-left.ozen:9:16-9:26 args=["warm(naan)", "naan |> warm"]: warm(naan) is written in call form; write naan |> warm
+--> no-variant-left.ozen:9
+ |   let washed = warm(naan)
+ |                ^~~~~~~~~~
 error KIT001 noVariant no-variant-left.ozen:9:16-9:26 args=["warm", "microwave, toaster, pan"]: No way to do warm fits the kitchen (candidates: microwave, toaster, pan)
 --> no-variant-left.ozen:9
  |   let washed = warm(naan)
  |                ^~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

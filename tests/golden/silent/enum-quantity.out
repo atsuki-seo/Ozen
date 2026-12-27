@@ -2,9 +2,13 @@ info SCH009 criticalPath enum-quantity.ozen:2:8-2:15 args=["180 s"]: The critica
 --> enum-quantity.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
+info ASM013 callForm enum-quantity.ozen:6:3-6:30 args=["fry(pork, 3 min, heat: 5 g)", "pork |> fry(3 min, heat: 5 g)"]: fry(pork, 3 min, heat: 5 g) is written in call form; write pork |> fry(3 min, heat: 5 g)
+--> enum-quantity.ozen:6
+ |   fry(pork, 3 min, heat: 5 g)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type enum-quantity.ozen:6:26-6:29 args=["Heat", "Quantity"]: The types differ (Heat and Quantity)
 --> enum-quantity.ozen:6
  |   fry(pork, 3 min, heat: 5 g)
  |                          ^~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

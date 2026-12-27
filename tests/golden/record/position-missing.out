@@ -14,6 +14,10 @@ error REC004 positionMissing position-missing.ozen:8:5-8:19 args=["salt"]: salt 
 --> position-missing.ozen:8
  |     salt: Salt 1 g
  |     ^~~~~~~~~~~~~~
+info ASM013 callForm position-missing.ozen:10:18-10:36 args=["mix([dashi, salt])", "[dashi, salt] |> mix"]: mix([dashi, salt]) is written in call form; write [dashi, salt] |> mix
+--> position-missing.ozen:10
+ |   let seasoned = mix([dashi, salt]) @source(step: 1)
+ |                  ^~~~~~~~~~~~~~~~~~
 error REC004 positionMissing position-missing.ozen:11:3-11:67 args=["simmer"]: simmer has no position in the source; write @source, or @supplied when the source does not have it
 --> position-missing.ozen:11
  |   let warmed = seasoned |> simmer(5 min, heat: low) |> rest(1 min)
@@ -23,5 +27,5 @@ info EST016 heatingNotJudged position-missing.ozen:11:16-11:52 args=["simmer", "
  |   let warmed = seasoned |> simmer(5 min, heat: low) |> rest(1 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=4 warnings=0 infos=2
+result error errors=4 warnings=0 infos=3
 exit 1

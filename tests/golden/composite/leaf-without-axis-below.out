@@ -2,9 +2,21 @@ info SCH009 criticalPath leaf-without-axis-below.ozen:7:8-7:13 args=["240 s"]: T
 --> leaf-without-axis-below.ozen:7
  | recipe below {
  |        ^~~~~
+info ASM013 callForm leaf-without-axis-below.ozen:12:15-12:45 args=["combine([wash(carrot), sugar])", "[wash(carrot), sugar] |> combine"]: combine([wash(carrot), sugar]) is written in call form; write [wash(carrot), sugar] |> combine
+--> leaf-without-axis-below.ozen:12
+ |   let mixed = combine([wash(carrot), sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-below.ozen:12:24-12:36 args=["wash(carrot)", "carrot |> wash"]: wash(carrot) is written in call form; write carrot |> wash
+--> leaf-without-axis-below.ozen:12
+ |   let mixed = combine([wash(carrot), sugar])
+ |                        ^~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-below.ozen:13:3-13:18 args=["keepCool(mixed)", "mixed |> keepCool"]: keepCool(mixed) is written in call form; write mixed |> keepCool
+--> leaf-without-axis-below.ozen:13
+ |   keepCool(mixed)
+ |   ^~~~~~~~~~~~~~~
 error TYP006 stateRequired leaf-without-axis-below.ozen:13:12-13:17 args=["keepCool", "x", "mixed"]: mixed is not in the state that keepCool needs for x
 --> leaf-without-axis-below.ozen:13
  |   keepCool(mixed)
  |            ^~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=4
 exit 1

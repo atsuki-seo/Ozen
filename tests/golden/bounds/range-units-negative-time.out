@@ -2,9 +2,13 @@ info SCH009 criticalPath range-units-negative-time.ozen:1:8-1:12 args=["0 s"]: T
 --> range-units-negative-time.ozen:1
  | recipe soup {
  |        ^~~~
+info ASM013 callForm range-units-negative-time.ozen:5:18-5:47 args=["simmer(dashi, -5 min..-1 min)", "dashi |> simmer(-5 min..-1 min)"]: simmer(dashi, -5 min..-1 min) is written in call form; write dashi |> simmer(-5 min..-1 min)
+--> range-units-negative-time.ozen:5
+ |   let simmered = simmer(dashi, -5 min..-1 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP012 rangeViolation range-units-negative-time.ozen:5:32-5:46 args=["time", "-5 min..-1 min", "0 s<.."]: The value -5 min..-1 min of time is outside 0 s<..
 --> range-units-negative-time.ozen:5
  |   let simmered = simmer(dashi, -5 min..-1 min)
  |                                ^~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

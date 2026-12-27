@@ -6,7 +6,11 @@ info SCH009 criticalPath trait-arg-not-enum.ozen:11:8-11:11 args=["180 s"]: The 
 --> trait-arg-not-enum.ozen:11
  | recipe bun(servings: 1) -> NoWheat {
  |        ^~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm trait-arg-not-enum.ozen:13:16-13:38 args=["cut(bun, style: slice)", "bun |> cut(style: slice)"]: cut(bun, style: slice) is written in call form; write bun |> cut(style: slice)
+--> trait-arg-not-enum.ozen:13
+ |   let sliced = cut(bun, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1
 error TYP013 axisValue trait-arg-not-enum.ozen:9:18-9:23 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> trait-arg-not-enum.ozen:9
@@ -16,5 +20,9 @@ info SCH009 criticalPath trait-arg-not-enum.ozen:11:8-11:11 args=["180 s"]: The 
 --> trait-arg-not-enum.ozen:11
  | recipe bun(servings: 1) -> NoWheat {
  |        ^~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm trait-arg-not-enum.ozen:13:16-13:38 args=["cut(bun, style: slice)", "bun |> cut(style: slice)"]: cut(bun, style: slice) is written in call form; write bun |> cut(style: slice)
+--> trait-arg-not-enum.ozen:13
+ |   let sliced = cut(bun, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

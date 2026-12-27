@@ -6,7 +6,11 @@ info SCH009 criticalPath package-visible.ozen:13:8-13:16 args=["600 s"]: The cri
 --> package-visible.ozen:13
  | recipe taroStew {
  |        ^~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm package-visible.ozen:17:16-17:36 args=["simmer(taro, 10 min)", "taro |> simmer(10 min)"]: simmer(taro, 10 min) is written in call form; write taro |> simmer(10 min)
+--> package-visible.ozen:17
+ |   let cooked = simmer(taro, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1
 error NAM001 undefined package-visible.ozen:4:13-4:22 args=["waitLimit"]: waitLimit is not defined
 --> package-visible.ozen:4
@@ -20,10 +24,14 @@ info SCH009 criticalPath package-visible.ozen:13:8-13:16 args=["600 s"]: The cri
 --> package-visible.ozen:13
  | recipe taroStew {
  |        ^~~~~~~~
+info ASM013 callForm package-visible.ozen:17:16-17:36 args=["simmer(taro, 10 min)", "taro |> simmer(10 min)"]: simmer(taro, 10 min) is written in call form; write taro |> simmer(10 min)
+--> package-visible.ozen:17
+ |   let cooked = simmer(taro, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged package-visible.ozen:17:16-17:36 args=["simmer", "Taro", "done"]: simmer is not checked against the estimates for Taro at done, for which they have no heating data; check that it is cooked through
 --> package-visible.ozen:17
  |   let cooked = simmer(taro, 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=1 infos=2
+result error errors=1 warnings=1 infos=3
 exit 1

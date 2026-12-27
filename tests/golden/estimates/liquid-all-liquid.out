@@ -2,6 +2,10 @@ info SCH009 criticalPath liquid-all-liquid.ozen:2:8-2:17 args=["360 s"]: The cri
 --> liquid-all-liquid.ozen:2
  | recipe milkDashi {
  |        ^~~~~~~~~
+info ASM013 callForm liquid-all-liquid.ozen:7:16-7:44 args=["simmer([dashi, milk], 5 min)", "[dashi, milk] |> simmer(5 min)"]: simmer([dashi, milk], 5 min) is written in call form; write [dashi, milk] |> simmer(5 min)
+--> liquid-all-liquid.ozen:7
+ |   let warmed = simmer([dashi, milk], 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged liquid-all-liquid.ozen:7:16-7:44 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> liquid-all-liquid.ozen:7
  |   let warmed = simmer([dashi, milk], 5 min)
@@ -15,5 +19,5 @@ warning EST002 liquidOnDryVessel liquid-all-liquid.ozen:9:36-9:42 args=["warmed"
  |     plate perPerson on FlatPlate { warmed }
  |                                    ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=3
+result ok errors=0 warnings=1 infos=4
 exit 0

@@ -22,5 +22,9 @@ info ASM007 provisionalValue skip-made-result.ozen:22:14-22:24 args=["wash"]: Th
 --> skip-made-result.ozen:22
  |   let pear = wash(pork)
  |              ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=6
+info ASM013 callForm skip-made-result.ozen:22:14-22:24 args=["wash(pork)", "pork |> wash"]: wash(pork) is written in call form; write pork |> wash
+--> skip-made-result.ozen:22
+ |   let pear = wash(pork)
+ |              ^~~~~~~~~~
+result ok errors=0 warnings=0 infos=7
 exit 0

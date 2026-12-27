@@ -6,9 +6,13 @@ info SCH009 criticalPath default-dim.ozen:7:8-7:16 args=["1200 s"]: The critical
 --> default-dim.ozen:7
  | recipe coldRice {
  |        ^~~~~~~~
+info ASM013 callForm default-dim.ozen:11:17-11:36 args=["steep(rice, 20 min)", "rice |> steep(20 min)"]: steep(rice, 20 min) is written in call form; write rice |> steep(20 min)
+--> default-dim.ozen:11
+ |   let steeped = steep(rice, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked default-dim.ozen:11:17-11:36 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> default-dim.ozen:11
  |   let steeped = steep(rice, 20 min)
  |                 ^~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

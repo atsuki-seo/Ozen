@@ -6,14 +6,22 @@ error TYP029 declarationKind kind-follow-vessel.ozen:18:5-18:8 args=["Pot", "ing
 --> kind-follow-vessel.ozen:18
  |     pot: 2 pcs
  |     ^~~
+info ASM013 callForm kind-follow-vessel.ozen:20:16-20:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> kind-follow-vessel.ozen:20
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged kind-follow-vessel.ozen:20:16-20:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> kind-follow-vessel.ozen:20
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm kind-follow-vessel.ozen:21:13-21:35 args=["combine([boiled, pot])", "[boiled, pot] |> combine"]: combine([boiled, pot]) is written in call form; write [boiled, pot] |> combine
+--> kind-follow-vessel.ozen:21
+ |   let all = combine([boiled, pot])
+ |             ^~~~~~~~~~~~~~~~~~~~~~
 error TYP029 declarationKind kind-follow-vessel.ozen:27:24-27:29 args=["Onion", "vessel, a property made with vesselOrder", "ingredient"]: Onion (ingredient) cannot be written here; this position takes: vessel, a property made with vesselOrder
 --> kind-follow-vessel.ozen:27
  |     plate perPerson on Onion { made }
  |                        ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=3
 exit 1

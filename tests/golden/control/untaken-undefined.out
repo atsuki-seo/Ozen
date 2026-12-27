@@ -6,9 +6,13 @@ error NAM001 undefined untaken-undefined.ozen:7:18-7:22 args=["wahs"]: wahs is n
 --> untaken-undefined.ozen:7
  |     let rinsed = wahs(rice)
  |                  ^~~~
+info ASM013 callForm untaken-undefined.ozen:9:18-9:28 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> untaken-undefined.ozen:9
+ |     let washed = wash(rice)
+ |                  ^~~~~~~~~~
 error SAF001 undercooked untaken-undefined.ozen:9:18-9:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> untaken-undefined.ozen:9
  |     let washed = wash(rice)
  |                  ^~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

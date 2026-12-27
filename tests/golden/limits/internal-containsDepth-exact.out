@@ -6,6 +6,10 @@ info EST016 heatingNotJudged internal-containsDepth-exact.ozen:48:14-48:59 args=
 --> internal-containsDepth-exact.ozen:48
  |   let done = chain |> boil(boilWater(boilingWater), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm internal-containsDepth-exact.ozen:48:28-48:51 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> internal-containsDepth-exact.ozen:48
+ |   let done = chain |> boil(boilWater(boilingWater), 3 min)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

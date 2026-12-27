@@ -7,13 +7,33 @@ schedule porkAndCabbage level=2 cooks=1
   720..780 (780) %7 warmUp by cook1 [pan#1]
   780..810 (786) %4 discard by cook1
   total 810
+info ASM013 callForm dirt-from-leaves.ozen:27:17-27:27 args=["chop(pork)", "pork |> chop"]: chop(pork) is written in call form; write pork |> chop
+--> dirt-from-leaves.ozen:27
+ |   let chopped = chop(pork)
+ |                 ^~~~~~~~~~
+info ASM013 callForm dirt-from-leaves.ozen:28:16-28:29 args=["sear(chopped)", "chopped |> sear"]: sear(chopped) is written in call form; write chopped |> sear
+--> dirt-from-leaves.ozen:28
+ |   let seared = sear(chopped)
+ |                ^~~~~~~~~~~~~
+info ASM013 callForm dirt-from-leaves.ozen:29:3-29:18 args=["discard(seared)", "seared |> discard"]: discard(seared) is written in call form; write seared |> discard
+--> dirt-from-leaves.ozen:29
+ |   discard(seared)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm dirt-from-leaves.ozen:30:24-30:37 args=["chop(cabbage)", "cabbage |> chop"]: chop(cabbage) is written in call form; write cabbage |> chop
+--> dirt-from-leaves.ozen:30
+ |   let choppedCabbage = chop(cabbage)
+ |                        ^~~~~~~~~~~~~
 info SCH006 washInserted dirt-from-leaves.ozen:30:24-30:37 args=["board#1", "rawMeat"]: A wash of board#1 was inserted (dirt: rawMeat)
 --> dirt-from-leaves.ozen:30
  |   let choppedCabbage = chop(cabbage)
  |                        ^~~~~~~~~~~~~
+info ASM013 callForm dirt-from-leaves.ozen:31:16-31:38 args=["warmUp(choppedCabbage)", "choppedCabbage |> warmUp"]: warmUp(choppedCabbage) is written in call form; write choppedCabbage |> warmUp
+--> dirt-from-leaves.ozen:31
+ |   let warmed = warmUp(choppedCabbage)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info SCH006 washInserted dirt-from-leaves.ozen:31:16-31:38 args=["pan#1", "oil"]: A wash of pan#1 was inserted (dirt: oil)
 --> dirt-from-leaves.ozen:31
  |   let warmed = warmUp(choppedCabbage)
  |                ^~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=7
 exit 0

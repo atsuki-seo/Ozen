@@ -18,11 +18,39 @@ info ASM010 estimatedDuration heat-thickness-by-cut.ozen:8:19-8:85 args=["simmer
 --> heat-thickness-by-cut.ozen:8
  |   let sliceStew = simmer(cut(a, style: slice, size: 10 mm), until: doneness >= done)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-thickness-by-cut.ozen:8:19-8:85 args=["simmer(cut(a, style: slice, size: 10 mm), until: doneness >= done)", "cut(a, style: slice, size: 10 mm) |> simmer(until: doneness >= done)"]: simmer(cut(a, style: slice, size: 10 mm), until: doneness >= done) is written in call form; write cut(a, style: slice, size: 10 mm) |> simmer(until: doneness >= done)
+--> heat-thickness-by-cut.ozen:8
+ |   let sliceStew = simmer(cut(a, style: slice, size: 10 mm), until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-thickness-by-cut.ozen:8:26-8:59 args=["cut(a, style: slice, size: 10 mm)", "a |> cut(style: slice, size: 10 mm)"]: cut(a, style: slice, size: 10 mm) is written in call form; write a |> cut(style: slice, size: 10 mm)
+--> heat-thickness-by-cut.ozen:8
+ |   let sliceStew = simmer(cut(a, style: slice, size: 10 mm), until: doneness >= done)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-thickness-by-cut.ozen:9:3-9:21 args=["discard(sliceStew)", "sliceStew |> discard"]: discard(sliceStew) is written in call form; write sliceStew |> discard
+--> heat-thickness-by-cut.ozen:9
+ |   discard(sliceStew)
+ |   ^~~~~~~~~~~~~~~~~~
 info ASM010 estimatedDuration heat-thickness-by-cut.ozen:10:18-10:83 args=["simmer", "540..810 s", "heating"]: The time of simmer is estimated as 540..810 s by heating
 --> heat-thickness-by-cut.ozen:10
  |   let diceStew = simmer(cut(b, style: dice, size: 10 mm), until: doneness >= done)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-thickness-by-cut.ozen:10:18-10:83 args=["simmer(cut(b, style: dice, size: 10 mm), until: doneness >= done)", "cut(b, style: dice, size: 10 mm) |> simmer(until: doneness >= done)"]: simmer(cut(b, style: dice, size: 10 mm), until: doneness >= done) is written in call form; write cut(b, style: dice, size: 10 mm) |> simmer(until: doneness >= done)
+--> heat-thickness-by-cut.ozen:10
+ |   let diceStew = simmer(cut(b, style: dice, size: 10 mm), until: doneness >= done)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-thickness-by-cut.ozen:10:25-10:57 args=["cut(b, style: dice, size: 10 mm)", "b |> cut(style: dice, size: 10 mm)"]: cut(b, style: dice, size: 10 mm) is written in call form; write b |> cut(style: dice, size: 10 mm)
+--> heat-thickness-by-cut.ozen:10
+ |   let diceStew = simmer(cut(b, style: dice, size: 10 mm), until: doneness >= done)
+ |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-thickness-by-cut.ozen:11:3-11:20 args=["discard(diceStew)", "diceStew |> discard"]: discard(diceStew) is written in call form; write diceStew |> discard
+--> heat-thickness-by-cut.ozen:11
+ |   discard(diceStew)
+ |   ^~~~~~~~~~~~~~~~~
 info ASM010 estimatedDuration heat-thickness-by-cut.ozen:12:19-12:89 args=["simmer", "540..810 s", "heating"]: The time of simmer is estimated as 540..810 s by heating
+--> heat-thickness-by-cut.ozen:12
+ |   let chunkStew = simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-thickness-by-cut.ozen:12:19-12:89 args=["simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done)", "cut(c, style: roughChop, size: 10 mm) |> simmer(until: doneness >= done)"]: simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done) is written in call form; write cut(c, style: roughChop, size: 10 mm) |> simmer(until: doneness >= done)
 --> heat-thickness-by-cut.ozen:12
  |   let chunkStew = simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -30,6 +58,10 @@ error SAF007 soilServed heat-thickness-by-cut.ozen:12:19-12:89 args=["Carrot"]: 
 --> heat-thickness-by-cut.ozen:12
  |   let chunkStew = simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm heat-thickness-by-cut.ozen:12:26-12:63 args=["cut(c, style: roughChop, size: 10 mm)", "c |> cut(style: roughChop, size: 10 mm)"]: cut(c, style: roughChop, size: 10 mm) is written in call form; write c |> cut(style: roughChop, size: 10 mm)
+--> heat-thickness-by-cut.ozen:12
+ |   let chunkStew = simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=12
 exit 1

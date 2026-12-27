@@ -7,9 +7,13 @@ info SCH009 criticalPath mixture-hazard-allergen.ozen:2:8-2:17 args=["120 s"]: T
 --> mixture-hazard-allergen.ozen:2
  | recipe porkCream {
  |        ^~~~~~~~~
+info ASM013 callForm mixture-hazard-allergen.ozen:7:15-7:32 args=["mix([pork, milk])", "[pork, milk] |> mix"]: mix([pork, milk]) is written in call form; write [pork, milk] |> mix
+--> mixture-hazard-allergen.ozen:7
+ |   let mixed = mix([pork, milk])
+ |               ^~~~~~~~~~~~~~~~~
 error SAF001 undercooked mixture-hazard-allergen.ozen:7:15-7:32 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> mixture-hazard-allergen.ozen:7
  |   let mixed = mix([pork, milk])
  |               ^~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

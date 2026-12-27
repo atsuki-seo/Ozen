@@ -2,6 +2,10 @@ info ASM007 provisionalValue read-first-diners.ozen:8:17-8:38 args=["blend"]: Th
 --> read-first-diners.ozen:8
  |   let blended = blend([banana, milk])
  |                 ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm read-first-diners.ozen:8:17-8:38 args=["blend([banana, milk])", "[banana, milk] |> blend"]: blend([banana, milk]) is written in call form; write [banana, milk] |> blend
+--> read-first-diners.ozen:8
+ |   let blended = blend([banana, milk])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment read-first-diners.ozen:10:6-10:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> read-first-diners.ozen:10
  | menu lunch(people: 1) {
@@ -26,9 +30,13 @@ error NAM014 duplicateArgument read-first-diners.ozen:22:3-22:40 args=["Options"
 --> read-first-diners.ozen:22
  |   diners: [Diner { allergies: [milk] }]
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=0 infos=3
+result error errors=4 warnings=0 infos=4
 exit 1
 info ASM007 provisionalValue read-first-diners.ozen:8:17-8:38 args=["blend"]: The time to blend is a provisional value
+--> read-first-diners.ozen:8
+ |   let blended = blend([banana, milk])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm read-first-diners.ozen:8:17-8:38 args=["blend([banana, milk])", "[banana, milk] |> blend"]: blend([banana, milk]) is written in call form; write [banana, milk] |> blend
 --> read-first-diners.ozen:8
  |   let blended = blend([banana, milk])
  |                 ^~~~~~~~~~~~~~~~~~~~~
@@ -52,5 +60,5 @@ error NAM014 duplicateArgument read-first-diners.ozen:22:3-22:40 args=["Options"
 --> read-first-diners.ozen:22
  |   diners: [Diner { allergies: [milk] }]
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=3
+result error errors=3 warnings=0 infos=4
 exit 1

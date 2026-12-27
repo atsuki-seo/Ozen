@@ -10,12 +10,16 @@ warning book:OZN901 big recipes/soup.ozen:3:42-3:51 via menus/dinner.ozen:4:14-4
 --> recipes/soup.ozen:3
  | recipe onionSoup(servings: Count = 2) -> OnionSoup {
  |                                          ^~~~~~~~~
+info ASM013 callForm recipes/soup.ozen:9:14-9:79 args=["simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min)", "[onion |> peel |> cut(style: slice), dashi, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), dashi, salt] |> simmer(10 min)
+--> recipes/soup.ozen:9
+ |   let soup = simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min) |> chill(30 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged recipes/soup.ozen:9:14-9:79 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> recipes/soup.ozen:9
  |   let soup = simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min) |> chill(30 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=3
+result ok errors=0 warnings=1 infos=4
 exit 0
 bundle {
   std: "{{STD_VERSION}}"

@@ -18,18 +18,50 @@ error SAF008 safetyUnknown undefined-leaf.ozen:11:5-11:15 args=["Bar", "NAM001"]
 --> undefined-leaf.ozen:11
  |     bar: 100 g
  |     ^~~~~~~~~~
+info ASM013 callForm undefined-leaf.ozen:14:3-14:72 args=["discard(doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]))", "doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]) |> discard"]: discard(doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo])) is written in call form; write doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]) |> discard
+--> undefined-leaf.ozen:14
+ |   discard(doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]))
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm undefined-leaf.ozen:14:11-14:71 args=["doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo])", "[boil(onion, boilWater(boilingWater), 5 min), foo] |> doneOnly"]: doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]) is written in call form; write [boil(onion, boilWater(boilingWater), 5 min), foo] |> doneOnly
+--> undefined-leaf.ozen:14
+ |   discard(doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]))
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm undefined-leaf.ozen:14:21-14:64 args=["boil(onion, boilWater(boilingWater), 5 min)", "onion |> boil(boilWater(boilingWater), 5 min)"]: boil(onion, boilWater(boilingWater), 5 min) is written in call form; write onion |> boil(boilWater(boilingWater), 5 min)
+--> undefined-leaf.ozen:14
+ |   discard(doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]))
+ |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged undefined-leaf.ozen:14:21-14:64 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> undefined-leaf.ozen:14
  |   discard(doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]))
  |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm undefined-leaf.ozen:14:33-14:56 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> undefined-leaf.ozen:14
+ |   discard(doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]))
+ |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm undefined-leaf.ozen:15:15-15:34 args=["combine([foo, bar])", "[foo, bar] |> combine"]: combine([foo, bar]) is written in call form; write [foo, bar] |> combine
+--> undefined-leaf.ozen:15
+ |   let mixed = combine([foo, bar])
+ |               ^~~~~~~~~~~~~~~~~~~
 error LIN001 doubleUse undefined-leaf.ozen:15:24-15:27 args=["foo"] firstUse undefined-leaf.ozen:14:66-14:69: foo is used twice
 --> undefined-leaf.ozen:15
  |   let mixed = combine([foo, bar])
  |                        ^~~
+info ASM013 callForm undefined-leaf.ozen:16:3-16:27 args=["discard(doneOnly(mixed))", "doneOnly(mixed) |> discard"]: discard(doneOnly(mixed)) is written in call form; write doneOnly(mixed) |> discard
+--> undefined-leaf.ozen:16
+ |   discard(doneOnly(mixed))
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm undefined-leaf.ozen:16:11-16:26 args=["doneOnly(mixed)", "mixed |> doneOnly"]: doneOnly(mixed) is written in call form; write mixed |> doneOnly
+--> undefined-leaf.ozen:16
+ |   discard(doneOnly(mixed))
+ |           ^~~~~~~~~~~~~~~
+info ASM013 callForm undefined-leaf.ozen:17:3-17:16 args=["doneOnly(bar)", "bar |> doneOnly"]: doneOnly(bar) is written in call form; write bar |> doneOnly
+--> undefined-leaf.ozen:17
+ |   doneOnly(bar)
+ |   ^~~~~~~~~~~~~
 error LIN001 doubleUse undefined-leaf.ozen:17:12-17:15 args=["bar"] firstUse undefined-leaf.ozen:15:29-15:32: bar is used twice
 --> undefined-leaf.ozen:17
  |   doneOnly(bar)
  |            ^~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=6 warnings=0 infos=2
+result error errors=6 warnings=0 infos=10
 exit 1

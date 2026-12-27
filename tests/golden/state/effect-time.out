@@ -8,6 +8,10 @@ info SCH009 criticalPath effect-time.ozen:2:8-2:13 args=["10 s"]: The critical p
 --> effect-time.ozen:2
  | recipe brief {
  |        ^~~~~
+info ASM013 callForm effect-time.ozen:4:15-4:30 args=["fry(pork, 10 s)", "pork |> fry(10 s)"]: fry(pork, 10 s) is written in call form; write pork |> fry(10 s)
+--> effect-time.ozen:4
+ |   let fried = fry(pork, 10 s)
+ |               ^~~~~~~~~~~~~~~
 warning EST013 shortHeating effect-time.ozen:4:15-4:30 args=["fry", "Pork", "10 s", "60..180 s"]: fry for 10 s is shorter than the 60..180 s that the Pork needs by the estimates; heat it longer, or check that it is cooked through
 --> effect-time.ozen:4
  |   let fried = fry(pork, 10 s)
@@ -16,6 +20,10 @@ info SCH009 criticalPath effect-time.ozen:6:8-6:12 args=["600 s"]: The critical 
 --> effect-time.ozen:6
  | recipe long {
  |        ^~~~
+info ASM013 callForm effect-time.ozen:8:15-8:32 args=["fry(pork, 10 min)", "pork |> fry(10 min)"]: fry(pork, 10 min) is written in call form; write pork |> fry(10 min)
+--> effect-time.ozen:8
+ |   let fried = fry(pork, 10 min)
+ |               ^~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=purduePorkNoodleBowl
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=4
 exit 0

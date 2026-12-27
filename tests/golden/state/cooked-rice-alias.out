@@ -29,6 +29,10 @@ info EST016 heatingNotJudged cooked-rice-alias.ozen:4:16-4:61 args=["boil", "Ric
 --> cooked-rice-alias.ozen:4
  |   let boiled = rice |> boil(boilWater(boilingWater), 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cooked-rice-alias.ozen:4:29-4:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> cooked-rice-alias.ozen:4
+ |   let boiled = rice |> boil(boilWater(boilingWater), 20 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath cooked-rice-alias.ozen:6:8-6:18 args=["1800 s"]: The critical path is 1800 s
 --> cooked-rice-alias.ozen:6
  | recipe boiledDone -> Rice<doneness: done> {
@@ -37,6 +41,10 @@ info EST016 heatingNotJudged cooked-rice-alias.ozen:8:16-8:61 args=["boil", "Ric
 --> cooked-rice-alias.ozen:8
  |   let boiled = rice |> boil(boilWater(boilingWater), 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cooked-rice-alias.ozen:8:29-8:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> cooked-rice-alias.ozen:8
+ |   let boiled = rice |> boil(boilWater(boilingWater), 20 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath cooked-rice-alias.ozen:10:8-10:19 args=["3000 s"]: The critical path is 3000 s
 --> cooked-rice-alias.ozen:10
  | recipe cookedAlias -> CookedRice {
@@ -66,5 +74,5 @@ error SAF001 undercooked cooked-rice-alias.ozen:20:16-20:36 args=["Rice", "raw"]
  |   let soaked = rice |> soak(30 min)
  |                ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=9
+result error errors=2 warnings=0 infos=11
 exit 1

@@ -6,9 +6,21 @@ schedule roastedVegetables level=2 cooks=1
   3000..3000 (3000) %5 combine unattended
   3000..3300 (3300) %6 rest unattended
   total 3300
+info ASM013 callForm preheat-basic.ozen:15:23-15:36 args=["roast(potato)", "potato |> roast"]: roast(potato) is written in call form; write potato |> roast
+--> preheat-basic.ozen:15
+ |   let roastedPotato = roast(potato)
+ |                       ^~~~~~~~~~~~~
+info ASM013 callForm preheat-basic.ozen:16:22-16:34 args=["roast(onion)", "onion |> roast"]: roast(onion) is written in call form; write onion |> roast
+--> preheat-basic.ozen:16
+ |   let roastedOnion = roast(onion)
+ |                      ^~~~~~~~~~~~
+info ASM013 callForm preheat-basic.ozen:17:16-17:58 args=["rest([roastedPotato, roastedOnion], 5 min)", "[roastedPotato, roastedOnion] |> rest(5 min)"]: rest([roastedPotato, roastedOnion], 5 min) is written in call form; write [roastedPotato, roastedOnion] |> rest(5 min)
+--> preheat-basic.ozen:17
+ |   let rested = rest([roastedPotato, roastedOnion], 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed preheat-basic.ozen:17:16-17:58 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> preheat-basic.ozen:17
  |   let rested = rest([roastedPotato, roastedOnion], 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=3
 exit 1

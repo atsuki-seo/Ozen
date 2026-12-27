@@ -1,3 +1,7 @@
+info ASM013 callForm effect-lost-forms.ozen:4:18-4:34 args=["simmer(x, 5 min)", "x |> simmer(5 min)"]: simmer(x, 5 min) is written in call form; write x |> simmer(5 min)
+--> effect-lost-forms.ozen:4
+ |     let cooked = simmer(x, 5 min)
+ |                  ^~~~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:4:25-4:26 args=["simmer", "Lettuce"]: simmer changes nothing in Lettuce: no ingredient in it has an axis that simmer changes
 --> effect-lost-forms.ozen:4
  |     let cooked = simmer(x, 5 min)
@@ -10,26 +14,62 @@ info SCH009 criticalPath effect-lost-forms.ozen:15:8-15:17 args=["300 s"]: The c
 --> effect-lost-forms.ozen:15
  | recipe composite {
  |        ^~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:19:15-19:32 args=["softCook(lettuce)", "lettuce |> softCook"]: softCook(lettuce) is written in call form; write lettuce |> softCook
+--> effect-lost-forms.ozen:19
+ |   let first = softCook(lettuce)
+ |               ^~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:20:3-20:13 args=["mix(first)", "first |> mix"]: mix(first) is written in call form; write first |> mix
+--> effect-lost-forms.ozen:20
+ |   mix(first)
+ |   ^~~~~~~~~~
 info SCH009 criticalPath effect-lost-forms.ozen:22:8-22:13 args=["120 s"]: The critical path is 120 s
 --> effect-lost-forms.ozen:22
  | recipe chain {
  |        ^~~~~
+info ASM013 callForm effect-lost-forms.ozen:27:15-27:34 args=["fry(lettuce, 1 min)", "lettuce |> fry(1 min)"]: fry(lettuce, 1 min) is written in call form; write lettuce |> fry(1 min)
+--> effect-lost-forms.ozen:27
+ |   let first = fry(lettuce, 1 min)
+ |               ^~~~~~~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:27:19-27:26 args=["fry", "Lettuce"]: fry changes nothing in Lettuce: no ingredient in it has an axis that fry changes
 --> effect-lost-forms.ozen:27
  |   let first = fry(lettuce, 1 min)
  |                   ^~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:28:16-28:36 args=["simmer(first, 2 min)", "first |> simmer(2 min)"]: simmer(first, 2 min) is written in call form; write first |> simmer(2 min)
+--> effect-lost-forms.ozen:28
+ |   let second = simmer(first, 2 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:29:15-29:38 args=["combine([second, salt])", "[second, salt] |> combine"]: combine([second, salt]) is written in call form; write [second, salt] |> combine
+--> effect-lost-forms.ozen:29
+ |   let third = combine([second, salt])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:30:3-30:15 args=["drain(third)", "third |> drain"]: drain(third) is written in call form; write third |> drain
+--> effect-lost-forms.ozen:30
+ |   drain(third)
+ |   ^~~~~~~~~~~~
 info SCH009 criticalPath effect-lost-forms.ozen:32:8-32:14 args=["120 s"]: The critical path is 120 s
 --> effect-lost-forms.ozen:32
  | recipe untils {
  |        ^~~~~~
+info ASM013 callForm effect-lost-forms.ozen:38:3-38:40 args=["simmer(sugar, until: doneness >= par)", "sugar |> simmer(until: doneness >= par)"]: simmer(sugar, until: doneness >= par) is written in call form; write sugar |> simmer(until: doneness >= par)
+--> effect-lost-forms.ozen:38
+ |   simmer(sugar, until: doneness >= par)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:38:10-38:15 args=["simmer", "Sugar"]: simmer changes nothing in Sugar: no ingredient in it has an axis that simmer changes
 --> effect-lost-forms.ozen:38
  |   simmer(sugar, until: doneness >= par)
  |          ^~~~~
+info ASM013 callForm effect-lost-forms.ozen:39:3-39:27 args=["fry(salt, until: golden)", "salt |> fry(until: golden)"]: fry(salt, until: golden) is written in call form; write salt |> fry(until: golden)
+--> effect-lost-forms.ozen:39
+ |   fry(salt, until: golden)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:39:7-39:11 args=["fry", "Salt"]: fry changes nothing in Salt: no ingredient in it has an axis that fry changes
 --> effect-lost-forms.ozen:39
  |   fry(salt, until: golden)
  |       ^~~~
+info ASM013 callForm effect-lost-forms.ozen:40:18-40:59 args=["fry(oil, 2 min, until: browning >= light)", "oil |> fry(2 min, until: browning >= light)"]: fry(oil, 2 min, until: browning >= light) is written in call form; write oil |> fry(2 min, until: browning >= light)
+--> effect-lost-forms.ozen:40
+ |   let friedOil = fry(oil, 2 min, until: browning >= light)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:40:22-40:25 args=["fry", "Oil"]: fry changes nothing in Oil: no ingredient in it has an axis that fry changes
 --> effect-lost-forms.ozen:40
  |   let friedOil = fry(oil, 2 min, until: browning >= light)
@@ -46,18 +86,54 @@ error NAM001 undefined effect-lost-forms.ozen:44:10-44:13 args=["Foo"]: Foo is n
 --> effect-lost-forms.ozen:44
  |     foo: Foo 10 g
  |          ^~~
+info ASM013 callForm effect-lost-forms.ozen:48:3-48:27 args=["discard(fry(foo, 1 min))", "fry(foo, 1 min) |> discard"]: discard(fry(foo, 1 min)) is written in call form; write fry(foo, 1 min) |> discard
+--> effect-lost-forms.ozen:48
+ |   discard(fry(foo, 1 min))
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:48:11-48:26 args=["fry(foo, 1 min)", "foo |> fry(1 min)"]: fry(foo, 1 min) is written in call form; write foo |> fry(1 min)
+--> effect-lost-forms.ozen:48
+ |   discard(fry(foo, 1 min))
+ |           ^~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:49:17-49:67 args=["glaze(boil(onion, boilWater(boilingWater), 3 min))", "boil(onion, boilWater(boilingWater), 3 min) |> glaze"]: glaze(boil(onion, boilWater(boilingWater), 3 min)) is written in call form; write boil(onion, boilWater(boilingWater), 3 min) |> glaze
+--> effect-lost-forms.ozen:49
+ |   let seventh = glaze(boil(onion, boilWater(boilingWater), 3 min))
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:49:23-49:66 args=["boil(onion, boilWater(boilingWater), 3 min)", "onion |> boil(boilWater(boilingWater), 3 min)"]: boil(onion, boilWater(boilingWater), 3 min) is written in call form; write onion |> boil(boilWater(boilingWater), 3 min)
+--> effect-lost-forms.ozen:49
+ |   let seventh = glaze(boil(onion, boilWater(boilingWater), 3 min))
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged effect-lost-forms.ozen:49:23-49:66 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> effect-lost-forms.ozen:49
  |   let seventh = glaze(boil(onion, boilWater(boilingWater), 3 min))
  |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:49:35-49:58 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> effect-lost-forms.ozen:49
+ |   let seventh = glaze(boil(onion, boilWater(boilingWater), 3 min))
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:50:3-50:16 args=["mark(seventh)", "seventh |> mark"]: mark(seventh) is written in call form; write seventh |> mark
+--> effect-lost-forms.ozen:50
+ |   mark(seventh)
+ |   ^~~~~~~~~~~~~
 info SCH009 criticalPath effect-lost-forms.ozen:52:8-52:16 args=["3000 s"]: The critical path is 3000 s
 --> effect-lost-forms.ozen:52
  | recipe variants {
  |        ^~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:58:15-58:54 args=["cookRice(soak(rice, 30 min), riceWater)", "soak(rice, 30 min) |> cookRice(riceWater)"]: cookRice(soak(rice, 30 min), riceWater) is written in call form; write soak(rice, 30 min) |> cookRice(riceWater)
+--> effect-lost-forms.ozen:58
+ |   let third = cookRice(soak(rice, 30 min), riceWater)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen effect-lost-forms.ozen:58:15-58:54 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> effect-lost-forms.ozen:58
  |   let third = cookRice(soak(rice, 30 min), riceWater)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:58:24-58:42 args=["soak(rice, 30 min)", "rice |> soak(30 min)"]: soak(rice, 30 min) is written in call form; write rice |> soak(30 min)
+--> effect-lost-forms.ozen:58
+ |   let third = cookRice(soak(rice, 30 min), riceWater)
+ |                        ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:59:3-59:22 args=["soak(water, 10 min)", "water |> soak(10 min)"]: soak(water, 10 min) is written in call form; write water |> soak(10 min)
+--> effect-lost-forms.ozen:59
+ |   soak(water, 10 min)
+ |   ^~~~~~~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:59:8-59:13 args=["soak", "Water"]: soak changes nothing in Water: no ingredient in it has an axis that soak changes
 --> effect-lost-forms.ozen:59
  |   soak(water, 10 min)
@@ -66,6 +142,38 @@ info SCH009 criticalPath effect-lost-forms.ozen:61:8-61:13 args=["2580 s"]: The 
 --> effect-lost-forms.ozen:61
  | recipe parts {
  |        ^~~~~
+info ASM013 callForm effect-lost-forms.ozen:66:3-66:16 args=["discard(head)", "head |> discard"]: discard(head) is written in call form; write head |> discard
+--> effect-lost-forms.ozen:66
+ |   discard(head)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:67:3-67:18 args=["discard(collar)", "collar |> discard"]: discard(collar) is written in call form; write collar |> discard
+--> effect-lost-forms.ozen:67
+ |   discard(collar)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:68:3-68:17 args=["discard(frame)", "frame |> discard"]: discard(frame) is written in call form; write frame |> discard
+--> effect-lost-forms.ozen:68
+ |   discard(frame)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:69:3-69:16 args=["discard(skin)", "skin |> discard"]: discard(skin) is written in call form; write skin |> discard
+--> effect-lost-forms.ozen:69
+ |   discard(skin)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:70:16-70:26 args=["wash(back)", "back |> wash"]: wash(back) is written in call form; write back |> wash
+--> effect-lost-forms.ozen:70
+ |   let washed = wash(back)
+ |                ^~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:71:3-71:18 args=["discard(washed)", "washed |> discard"]: discard(washed) is written in call form; write washed |> discard
+--> effect-lost-forms.ozen:71
+ |   discard(washed)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:72:3-72:25 args=["boilWater(wash(belly))", "wash(belly) |> boilWater"]: boilWater(wash(belly)) is written in call form; write wash(belly) |> boilWater
+--> effect-lost-forms.ozen:72
+ |   boilWater(wash(belly))
+ |   ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:72:13-72:24 args=["wash(belly)", "belly |> wash"]: wash(belly) is written in call form; write belly |> wash
+--> effect-lost-forms.ozen:72
+ |   boilWater(wash(belly))
+ |             ^~~~~~~~~~~
 error TYP006 stateRequired effect-lost-forms.ozen:72:13-72:24 args=["boilWater", "x", "wash(belly)"]: wash(belly) is not in the state that boilWater needs for x
 --> effect-lost-forms.ozen:72
  |   boilWater(wash(belly))
@@ -74,14 +182,26 @@ info SCH009 criticalPath effect-lost-forms.ozen:78:8-78:13 args=["180 s"]: The c
 --> effect-lost-forms.ozen:78
  | recipe named {
  |        ^~~~~
+info ASM013 callForm effect-lost-forms.ozen:84:15-84:43 args=["fry(x: lettuce, time: 1 min)", "x: lettuce |> fry(time: 1 min)"]: fry(x: lettuce, time: 1 min) is written in call form; write x: lettuce |> fry(time: 1 min)
+--> effect-lost-forms.ozen:84
+ |   let first = fry(x: lettuce, time: 1 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:84:22-84:29 args=["fry", "Lettuce"]: fry changes nothing in Lettuce: no ingredient in it has an axis that fry changes
 --> effect-lost-forms.ozen:84
  |   let first = fry(x: lettuce, time: 1 min)
  |                      ^~~~~~~
+info ASM013 callForm effect-lost-forms.ozen:85:16-85:34 args=["twice(onion, salt)", "onion |> twice(salt)"]: twice(onion, salt) is written in call form; write onion |> twice(salt)
+--> effect-lost-forms.ozen:85
+ |   let second = twice(onion, salt)
+ |                ^~~~~~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:85:29-85:33 args=["twice", "Salt"]: twice changes nothing in Salt: no ingredient in it has an axis that twice changes
 --> effect-lost-forms.ozen:85
  |   let second = twice(onion, salt)
  |                             ^~~~
+info ASM013 callForm effect-lost-forms.ozen:87:5-87:17 args=["wash(second)", "second |> wash"]: wash(second) is written in call form; write second |> wash
+--> effect-lost-forms.ozen:87
+ |     wash(second)
+ |     ^~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=12 warnings=0 infos=9
+result error errors=12 warnings=0 infos=39
 exit 1

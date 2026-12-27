@@ -2,6 +2,10 @@ info SCH009 criticalPath part-exact.ozen:2:8-2:14 args=["0 s"]: The critical pat
 --> part-exact.ozen:2
  | recipe halves {
  |        ^~~~~~
+info ASM013 callForm part-exact.ozen:6:3-6:32 args=["combine([rice / 2, rice / 2])", "[rice / 2, rice / 2] |> combine"]: combine([rice / 2, rice / 2]) is written in call form; write [rice / 2, rice / 2] |> combine
+--> part-exact.ozen:6
+ |   combine([rice / 2, rice / 2])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked part-exact.ozen:6:3-6:32 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-exact.ozen:6
  |   combine([rice / 2, rice / 2])
@@ -10,6 +14,10 @@ info SCH009 criticalPath part-exact.ozen:8:8-8:18 args=["0 s"]: The critical pat
 --> part-exact.ozen:8
  | recipe threeParts {
  |        ^~~~~~~~~~
+info ASM013 callForm part-exact.ozen:12:3-12:42 args=["combine([rice / 2, rice / 3, rice / 6])", "[rice / 2, rice / 3, rice / 6] |> combine"]: combine([rice / 2, rice / 3, rice / 6]) is written in call form; write [rice / 2, rice / 3, rice / 6] |> combine
+--> part-exact.ozen:12
+ |   combine([rice / 2, rice / 3, rice / 6])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked part-exact.ozen:12:3-12:42 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-exact.ozen:12
  |   combine([rice / 2, rice / 3, rice / 6])
@@ -18,6 +26,10 @@ info SCH009 criticalPath part-exact.ozen:14:8-14:16 args=["0 s"]: The critical p
 --> part-exact.ozen:14
  | recipe splitAll {
  |        ^~~~~~~~
+info ASM013 callForm part-exact.ozen:19:3-19:24 args=["combine([most, rest])", "[most, rest] |> combine"]: combine([most, rest]) is written in call form; write [most, rest] |> combine
+--> part-exact.ozen:19
+ |   combine([most, rest])
+ |   ^~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked part-exact.ozen:19:3-19:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-exact.ozen:19
  |   combine([most, rest])
@@ -30,5 +42,5 @@ error SAF001 undercooked part-exact.ozen:25:21-25:40 args=["Rice", "raw"]: Rice 
 --> part-exact.ozen:25
  |   let (all, none) = split(rice, 1200 g)
  |                     ^~~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=0 infos=4
+result error errors=4 warnings=0 infos=7
 exit 1

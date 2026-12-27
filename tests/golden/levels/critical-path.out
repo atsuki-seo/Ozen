@@ -8,5 +8,21 @@ info SCH009 criticalPath critical-path.ozen:2:8-2:17 args=["2010 s"]: The critic
 --> critical-path.ozen:2
  | recipe gohanPrep {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm critical-path.ozen:7:16-7:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> critical-path.ozen:7
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm critical-path.ozen:8:16-8:28 args=["soak(washed)", "washed |> soak"]: soak(washed) is written in call form; write washed |> soak
+--> critical-path.ozen:8
+ |   let soaked = soak(washed)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm critical-path.ozen:9:3-9:18 args=["discard(soaked)", "soaked |> discard"]: discard(soaked) is written in call form; write soaked |> discard
+--> critical-path.ozen:9
+ |   discard(soaked)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm critical-path.ozen:10:16-10:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> critical-path.ozen:10
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0

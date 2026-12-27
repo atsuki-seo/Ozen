@@ -14,10 +14,14 @@ info SCH009 criticalPath std-version-check.ozen:8:8-8:12 args=["300 s"]: The cri
 --> std-version-check.ozen:8
  | recipe soup {
  |        ^~~~
+info ASM013 callForm std-version-check.ozen:12:18-12:38 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> std-version-check.ozen:12
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged std-version-check.ozen:12:18-12:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> std-version-check.ozen:12
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=5
 exit 1

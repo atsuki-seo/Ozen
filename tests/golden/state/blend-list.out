@@ -7,5 +7,9 @@ info SCH009 criticalPath blend-list.ozen:2:8-2:22 args=["90 s"]: The critical pa
 --> blend-list.ozen:2
  | recipe strawberryMilk {
  |        ^~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm blend-list.ozen:7:15-7:40 args=["blend([strawberry, milk])", "[strawberry, milk] |> blend"]: blend([strawberry, milk]) is written in call form; write [strawberry, milk] |> blend
+--> blend-list.ozen:7
+ |   let shake = blend([strawberry, milk])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

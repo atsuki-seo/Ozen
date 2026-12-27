@@ -12,6 +12,10 @@ warning EST013 shortHeating no-shell-value.ozen:5:17-5:64 args=["boil", "Egg", "
 --> no-shell-value.ozen:5
  |   let poached = cracked |> boil(boilWater(boilingWater), 3 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm no-shell-value.ozen:5:33-5:56 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> no-shell-value.ozen:5
+ |   let poached = cracked |> boil(boilWater(boilingWater), 3 min)
+ |                                 ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

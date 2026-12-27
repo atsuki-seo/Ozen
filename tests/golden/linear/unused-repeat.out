@@ -2,5 +2,13 @@ info SCH009 criticalPath unused-repeat.ozen:1:8-1:18 args=["480 s"]: The critica
 --> unused-repeat.ozen:1
  | recipe porkGinger {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm unused-repeat.ozen:7:17-7:37 args=["fry(pork / 2, 8 min)", "pork / 2 |> fry(8 min)"]: fry(pork / 2, 8 min) is written in call form; write pork / 2 |> fry(8 min)
+--> unused-repeat.ozen:7
+ |     let fried = fry(pork / 2, 8 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unused-repeat.ozen:9:18-9:46 args=["cut(cabbage, julienne, 2 mm)", "cabbage |> cut(julienne, 2 mm)"]: cut(cabbage, julienne, 2 mm) is written in call form; write cabbage |> cut(julienne, 2 mm)
+--> unused-repeat.ozen:9
+ |   let shredded = cut(cabbage, julienne, 2 mm)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

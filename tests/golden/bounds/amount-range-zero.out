@@ -6,5 +6,9 @@ error TYP021 nonPositiveAmount amount-range-zero.ozen:3:11-3:17 args=["salt", "0
 --> amount-range-zero.ozen:3
  |     salt: 0..2 g
  |           ^~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm amount-range-zero.ozen:5:15-5:24 args=["mix(salt)", "salt |> mix"]: mix(salt) is written in call form; write salt |> mix
+--> amount-range-zero.ozen:5
+ |   let mixed = mix(salt)
+ |               ^~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

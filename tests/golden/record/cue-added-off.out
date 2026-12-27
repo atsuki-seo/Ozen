@@ -1,11 +1,31 @@
+info ASM013 callForm cue-added-off.ozen:8:17-8:61 args=["simmer(wash(rice), heat: low, until: sticky)", "wash(rice) |> simmer(heat: low, until: sticky)"]: simmer(wash(rice), heat: low, until: sticky) is written in call form; write wash(rice) |> simmer(heat: low, until: sticky)
+--> cue-added-off.ozen:8
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-added-off.ozen:8:17-8:61 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> cue-added-off.ozen:8
  |   let pounded = simmer(wash(rice), heat: low, until: sticky)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-added-off.ozen:8:24-8:34 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> cue-added-off.ozen:8
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                        ^~~~~~~~~~
+info ASM013 callForm cue-added-off.ozen:9:15-9:68 args=["simmer(wash(mochi), 10 min, heat: low, until: sticky)", "wash(mochi) |> simmer(10 min, heat: low, until: sticky)"]: simmer(wash(mochi), 10 min, heat: low, until: sticky) is written in call form; write wash(mochi) |> simmer(10 min, heat: low, until: sticky)
+--> cue-added-off.ozen:9
+ |   let timed = simmer(wash(mochi), 10 min, heat: low, until: sticky)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged cue-added-off.ozen:9:15-9:68 args=["simmer", "Rice", "done"]: simmer is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> cue-added-off.ozen:9
  |   let timed = simmer(wash(mochi), 10 min, heat: low, until: sticky)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-added-off.ozen:9:22-9:33 args=["wash(mochi)", "mochi |> wash"]: wash(mochi) is written in call form; write mochi |> wash
+--> cue-added-off.ozen:9
+ |   let timed = simmer(wash(mochi), 10 min, heat: low, until: sticky)
+ |                      ^~~~~~~~~~~
+info ASM013 callForm cue-added-off.ozen:10:14-10:35 args=["mix([pounded, timed])", "[pounded, timed] |> mix"]: mix([pounded, timed]) is written in call form; write [pounded, timed] |> mix
+--> cue-added-off.ozen:10
+ |   let dish = mix([pounded, timed])
+ |              ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=6
 exit 0

@@ -6,5 +6,9 @@ error NAM011 unknownUnit unknown-unit.ozen:2:23-2:32 args=["parsecs"]: The unit 
 --> unknown-unit.ozen:2
  |   ingredients { rice: 3 parsecs }
  |                       ^~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm unknown-unit.ozen:3:3-3:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> unknown-unit.ozen:3
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

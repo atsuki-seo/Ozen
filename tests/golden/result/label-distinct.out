@@ -6,11 +6,23 @@ info ASM007 provisionalValue label-distinct.ozen:7:19-7:31 args=["crack"]: The t
 --> label-distinct.ozen:7
  |   let scrambled = egg |> crack |> beat |> fry(2 min)
  |                   ^~~~~~~~~~~~
+info ASM013 callForm label-distinct.ozen:8:14-8:36 args=["mix([scrambled, rice])", "[scrambled, rice] |> mix"]: mix([scrambled, rice]) is written in call form; write [scrambled, rice] |> mix
+--> label-distinct.ozen:8
+ |   let bowl = mix([scrambled, rice])
+ |              ^~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-distinct.ozen:15:15-15:39 args=["cut"]: The time to cut is a provisional value
 --> label-distinct.ozen:15
  |   let diced = cut(tomato, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-distinct.ozen:15:15-15:39 args=["cut(tomato, style: dice)", "tomato |> cut(style: dice)"]: cut(tomato, style: dice) is written in call form; write tomato |> cut(style: dice)
+--> label-distinct.ozen:15
+ |   let diced = cut(tomato, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-distinct.ozen:16:14-16:32 args=["mix"]: The time to mix is a provisional value
+--> label-distinct.ozen:16
+ |   let bowl = mix([diced, rice])
+ |              ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-distinct.ozen:16:14-16:32 args=["mix([diced, rice])", "[diced, rice] |> mix"]: mix([diced, rice]) is written in call form; write [diced, rice] |> mix
 --> label-distinct.ozen:16
  |   let bowl = mix([diced, rice])
  |              ^~~~~~~~~~~~~~~~~~
@@ -22,5 +34,5 @@ info ASM007 provisionalValue label-distinct.ozen:21:5-21:40 args=["plate"]: The 
 --> label-distinct.ozen:21
  |     plate perPerson on Donburi { bowl }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=6
+result ok errors=0 warnings=0 infos=9
 exit 0

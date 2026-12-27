@@ -6,13 +6,25 @@ error TYP033 reversedRange range-reversed-units.ozen:4:12-4:23 args=["1 kg..300 
 --> range-reversed-units.ozen:4
  |     onion: 1 kg..300 g
  |            ^~~~~~~~~~~
+info ASM013 callForm range-reversed-units.ozen:7:19-7:45 args=["simmer(onion, 1 h..30 min)", "onion |> simmer(1 h..30 min)"]: simmer(onion, 1 h..30 min) is written in call form; write onion |> simmer(1 h..30 min)
+--> range-reversed-units.ozen:7
+ |   let onionSoup = simmer(onion, 1 h..30 min)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP033 reversedRange range-reversed-units.ozen:7:33-7:44 args=["1 h..30 min"]: The range 1 h..30 min runs from high to low; write the smaller end first
 --> range-reversed-units.ozen:7
  |   let onionSoup = simmer(onion, 1 h..30 min)
  |                                 ^~~~~~~~~~~
+info ASM013 callForm range-reversed-units.ozen:8:3-8:21 args=["discard(onionSoup)", "onionSoup |> discard"]: discard(onionSoup) is written in call form; write onionSoup |> discard
+--> range-reversed-units.ozen:8
+ |   discard(onionSoup)
+ |   ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm range-reversed-units.ozen:9:20-9:47 args=["simmer(carrot, 30 min..1 h)", "carrot |> simmer(30 min..1 h)"]: simmer(carrot, 30 min..1 h) is written in call form; write carrot |> simmer(30 min..1 h)
+--> range-reversed-units.ozen:9
+ |   let carrotSoup = simmer(carrot, 30 min..1 h)
+ |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed range-reversed-units.ozen:9:20-9:47 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> range-reversed-units.ozen:9
  |   let carrotSoup = simmer(carrot, 30 min..1 h)
  |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=4
 exit 1

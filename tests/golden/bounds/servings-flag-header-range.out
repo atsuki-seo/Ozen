@@ -1,6 +1,10 @@
+info ASM013 callForm servings-flag-header-range.ozen:6:16-6:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> servings-flag-header-range.ozen:6
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
 error TYP012 rangeViolation <options>:2:13-2:14 args=["servings", "0", "1.."]: The value 0 of servings is outside 1..
 --> <options>:2
  |   servings: 0
  |             ^
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

@@ -25,6 +25,10 @@ info ASM007 provisionalValue main.ozen:7:14-7:34 args=["layer"]: The time to lay
 --> main.ozen:7
  |   let meal = layer([rice, fried])
  |              ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm main.ozen:7:14-7:34 args=["layer([rice, fried])", "[rice, fried] |> layer"]: layer([rice, fried]) is written in call form; write [rice, fried] |> layer
+--> main.ozen:7
+ |   let meal = layer([rice, fried])
+ |              ^~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue pantry/house.ozen:6:16-6:67 args=["cookRice"]: The time to cookRice is a provisional value
 --> pantry/house.ozen:6
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
@@ -37,5 +41,5 @@ info SCH003 variantChosen pantry/house.ozen:6:16-6:67 args=["cookRice", "microwa
 --> pantry/house.ozen:6
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=7
+result ok errors=0 warnings=0 infos=8
 exit 0

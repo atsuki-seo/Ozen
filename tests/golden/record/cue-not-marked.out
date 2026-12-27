@@ -18,9 +18,17 @@ error REC004 positionMissing cue-not-marked.ozen:5:3-5:61 args=["wash"]: wash ha
 --> cue-not-marked.ozen:5
  |   let pounded = simmer(wash(rice), heat: low, until: sticky)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-not-marked.ozen:5:17-5:61 args=["simmer(wash(rice), heat: low, until: sticky)", "wash(rice) |> simmer(heat: low, until: sticky)"]: simmer(wash(rice), heat: low, until: sticky) is written in call form; write wash(rice) |> simmer(heat: low, until: sticky)
+--> cue-not-marked.ozen:5
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-not-marked.ozen:5:24-5:34 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> cue-not-marked.ozen:5
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                        ^~~~~~~~~~
 error TYP023 untilTarget cue-not-marked.ozen:5:54-5:60 args=["simmer", "sticky"]: simmer cannot go on until sticky
 --> cue-not-marked.ozen:5
  |   let pounded = simmer(wash(rice), heat: low, until: sticky)
  |                                                      ^~~~~~
-result error errors=5 warnings=0 infos=1
+result error errors=5 warnings=0 infos=3
 exit 1

@@ -2,6 +2,10 @@ ir lunch
   %1 = buy Naan : Naan 2 pcs
   wave 1
   %2 = plate perPerson choice { %1: 1 } on FlatPlate [hands, Vessel; 18..60 s]
+info ASM013 callForm diner-without-picks.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> diner-without-picks.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked diner-without-picks.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> diner-without-picks.ozen:6
  |   let washed = wash(rice)
@@ -18,5 +22,5 @@ info ASM007 provisionalValue diner-without-picks.ozen:11:5-11:44 args=["plate"]:
 --> diner-without-picks.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1

@@ -5,12 +5,16 @@ info ASM002 noPlating pot-choice.ozen:13:8-13:17 args=["smallSoup"]: smallSoup h
 --> pot-choice.ozen:13
  | recipe smallSoup {
  |        ^~~~~~~~~
+info ASM013 callForm pot-choice.ozen:17:13-17:34 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> pot-choice.ozen:17
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pot-choice.ozen:17:13-17:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pot-choice.ozen:17
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0
 schedule largeSoup level=2 cooks=1
   0..600 (600) %2 simmer unattended [stove#1, large#1]
@@ -19,6 +23,10 @@ info ASM002 noPlating pot-choice.ozen:19:8-19:17 args=["largeSoup"]: largeSoup h
 --> pot-choice.ozen:19
  | recipe largeSoup {
  |        ^~~~~~~~~
+info ASM013 callForm pot-choice.ozen:23:13-23:34 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> pot-choice.ozen:23
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pot-choice.ozen:23:13-23:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pot-choice.ozen:23
  |   let hot = simmer(dashi, 10 min)
@@ -28,12 +36,16 @@ warning SCH013 equipmentOverflow pot-choice.ozen:23:13-23:34 args=["Pot", "5000 
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0
 info ASM002 noPlating pot-choice.ozen:19:8-19:17 args=["largeSoup"]: largeSoup has no plating, so it is scheduled only up to cooking
 --> pot-choice.ozen:19
  | recipe largeSoup {
  |        ^~~~~~~~~
+info ASM013 callForm pot-choice.ozen:23:13-23:34 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> pot-choice.ozen:23
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pot-choice.ozen:23:13-23:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pot-choice.ozen:23
  |   let hot = simmer(dashi, 10 min)
@@ -43,5 +55,5 @@ warning SCH013 equipmentOverflow pot-choice.ozen:23:13-23:34 args=["Pot", "5000 
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0

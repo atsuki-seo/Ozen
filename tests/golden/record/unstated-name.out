@@ -2,9 +2,17 @@ info SCH009 criticalPath unstated-name.ozen:1:8-1:17 args=["120 s"]: The critica
 --> unstated-name.ozen:1
  | recipe seasoning {
  |        ^~~~~~~~~
+info ASM013 callForm unstated-name.ozen:6:14-6:37 args=["mix([unstated, pepper])", "[unstated, pepper] |> mix"]: mix([unstated, pepper]) is written in call form; write [unstated, pepper] |> mix
+--> unstated-name.ozen:6
+ |   let both = mix([unstated, pepper])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unstated-name.ozen:8:8-8:14 args=["120 s"]: The critical path is 120 s
 --> unstated-name.ozen:8
  | recipe salted {
  |        ^~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm unstated-name.ozen:10:15-10:30 args=["mix((unstated))", "unstated |> mix"]: mix((unstated)) is written in call form; write unstated |> mix
+--> unstated-name.ozen:10
+ |   let mixed = mix((unstated))
+ |               ^~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

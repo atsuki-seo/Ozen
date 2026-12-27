@@ -2,13 +2,21 @@ info SCH009 criticalPath let-rebind.ozen:1:8-1:13 args=["1980 s"]: The critical 
 --> let-rebind.ozen:1
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm let-rebind.ozen:3:16-3:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> let-rebind.ozen:3
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error NAM003 rebind let-rebind.ozen:4:7-4:13 args=["washed"]: washed is already bound
 --> let-rebind.ozen:4
  |   let washed = soak(washed)
  |       ^~~~~~
+info ASM013 callForm let-rebind.ozen:4:16-4:28 args=["soak(washed)", "washed |> soak"]: soak(washed) is written in call form; write washed |> soak
+--> let-rebind.ozen:4
+ |   let washed = soak(washed)
+ |                ^~~~~~~~~~~~
 error SAF001 undercooked let-rebind.ozen:4:16-4:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> let-rebind.ozen:4
  |   let washed = soak(washed)
  |                ^~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=3
 exit 1

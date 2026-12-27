@@ -3,5 +3,17 @@ schedule vegetablePrep level=1 cooks=1
   120..240 (180) %5 peel by cook1
   240..270 (246) %3 discard by cook1
   total 270
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm tie-node-order.ozen:7:22-7:34 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> tie-node-order.ozen:7
+ |   let peeledCarrot = peel(carrot)
+ |                      ^~~~~~~~~~~~
+info ASM013 callForm tie-node-order.ozen:8:3-8:24 args=["discard(peeledCarrot)", "peeledCarrot |> discard"]: discard(peeledCarrot) is written in call form; write peeledCarrot |> discard
+--> tie-node-order.ozen:8
+ |   discard(peeledCarrot)
+ |   ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm tie-node-order.ozen:9:21-9:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> tie-node-order.ozen:9
+ |   let peeledOnion = peel(onion)
+ |                     ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

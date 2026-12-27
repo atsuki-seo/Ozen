@@ -34,10 +34,18 @@ info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: The criti
 --> joins-timed.ozen:59
  | recipe waitJoined {
  |        ^~~~~~~~~~
+info ASM013 callForm joins-timed.ozen:65:3-65:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:65
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:67
  | recipe waitAlone {
  |        ^~~~~~~~~
+info ASM013 callForm joins-timed.ozen:70:3-70:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:70
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:72
  | recipe waitSubject {
@@ -46,8 +54,12 @@ warning EST014 hazardWait joins-timed.ozen:77:17-77:48 args=["Pork", "10800 s", 
 --> joins-timed.ozen:77
  |   let steeped = pork |> steep(3 h, into: water)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm joins-timed.ozen:78:3-78:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:78
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,unsourced
-result ok errors=0 warnings=3 infos=9
+result ok errors=0 warnings=3 infos=12
 exit 0
 ir writtenJoined
   %1 = in taro : Taro 300 g
@@ -117,10 +129,18 @@ info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: The criti
 --> joins-timed.ozen:59
  | recipe waitJoined {
  |        ^~~~~~~~~~
+info ASM013 callForm joins-timed.ozen:65:3-65:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:65
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:67
  | recipe waitAlone {
  |        ^~~~~~~~~
+info ASM013 callForm joins-timed.ozen:70:3-70:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:70
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:72
  | recipe waitSubject {
@@ -129,8 +149,12 @@ warning EST014 hazardWait joins-timed.ozen:77:17-77:48 args=["Pork", "10800 s", 
 --> joins-timed.ozen:77
  |   let steeped = pork |> steep(3 h, into: water)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm joins-timed.ozen:78:3-78:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:78
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,unsourced
-result ok errors=0 warnings=3 infos=9
+result ok errors=0 warnings=3 infos=12
 exit 0
 schedule writtenJoined level=0
   0..180 (60) %2 cut
@@ -196,10 +220,18 @@ info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: The criti
 --> joins-timed.ozen:59
  | recipe waitJoined {
  |        ^~~~~~~~~~
+info ASM013 callForm joins-timed.ozen:65:3-65:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:65
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:67
  | recipe waitAlone {
  |        ^~~~~~~~~
+info ASM013 callForm joins-timed.ozen:70:3-70:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:70
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:72
  | recipe waitSubject {
@@ -208,8 +240,12 @@ warning EST014 hazardWait joins-timed.ozen:77:17-77:48 args=["Pork", "10800 s", 
 --> joins-timed.ozen:77
  |   let steeped = pork |> steep(3 h, into: water)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm joins-timed.ozen:78:3-78:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:78
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,unsourced
-result ok errors=0 warnings=3 infos=9
+result ok errors=0 warnings=3 infos=12
 exit 0
 info SCH009 criticalPath joins-timed.ozen:37:8-37:21 args=["300 s"]: The critical path is 300 s
 --> joins-timed.ozen:37
@@ -231,13 +267,25 @@ info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: The criti
 --> joins-timed.ozen:59
  | recipe waitJoined {
  |        ^~~~~~~~~~
+info ASM013 callForm joins-timed.ozen:65:3-65:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:65
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:67
  | recipe waitAlone {
  |        ^~~~~~~~~
+info ASM013 callForm joins-timed.ozen:70:3-70:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:70
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:72
  | recipe waitSubject {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=2 infos=5
+info ASM013 callForm joins-timed.ozen:78:3-78:19 args=["discard(steeped)", "steeped |> discard"]: discard(steeped) is written in call form; write steeped |> discard
+--> joins-timed.ozen:78
+ |   discard(steeped)
+ |   ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=2 infos=8
 exit 0

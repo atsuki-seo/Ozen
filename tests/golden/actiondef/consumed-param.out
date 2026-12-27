@@ -7,11 +7,19 @@ info SCH009 criticalPath consumed-param.ozen:7:8-7:16 args=["330 s"]: The critic
 --> consumed-param.ozen:7
  | recipe seasoned {
  |        ^~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm consumed-param.ozen:13:16-13:43 args=["sprinkle(fried, with: salt)", "fried |> sprinkle(with: salt)"]: sprinkle(fried, with: salt) is written in call form; write fried |> sprinkle(with: salt)
+--> consumed-param.ozen:13
+ |   let salted = sprinkle(fried, with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0
 info SCH009 criticalPath consumed-param.ozen:7:8-7:16 args=["330 s"]: The critical path is 330 s
 --> consumed-param.ozen:7
  | recipe seasoned {
  |        ^~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm consumed-param.ozen:13:16-13:43 args=["sprinkle(fried, with: salt)", "fried |> sprinkle(with: salt)"]: sprinkle(fried, with: salt) is written in call form; write fried |> sprinkle(with: salt)
+--> consumed-param.ozen:13
+ |   let salted = sprinkle(fried, with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

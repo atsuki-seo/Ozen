@@ -10,5 +10,13 @@ info SCH009 criticalPath list-param.ozen:14:8-14:13 args=["180 s"]: The critical
 --> list-param.ozen:14
  | recipe salad {
  |        ^~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm list-param.ozen:21:16-21:52 args=["spread([tomato |> cut(dice)], onion)", "[tomato |> cut(dice)] |> spread(onion)"]: spread([tomato |> cut(dice)], onion) is written in call form; write [tomato |> cut(dice)] |> spread(onion)
+--> list-param.ozen:21
+ |   let topped = spread([tomato |> cut(dice)], onion)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-param.ozen:22:14-22:38 args=["gather([leaves, topped])", "[leaves, topped] |> gather"]: gather([leaves, topped]) is written in call form; write [leaves, topped] |> gather
+--> list-param.ozen:22
+ |   let bowl = gather([leaves, topped])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=3
 exit 1

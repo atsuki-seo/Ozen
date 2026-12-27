@@ -5,9 +5,21 @@ recipe friedEgg
   %2 = combine([%1, oil]) : Mixture<contains Egg<shell: open>, contains Oil> with Allergen<egg>, Hazard
   %3 = mix(%2) : Mixture<contains Egg<shell: open>, contains Oil> with Allergen<egg>, Hazard
   %4 = fry(%3, [unstated], heat: [unstated]) : Mixture<contains Egg<doneness: done, shell: open>, contains Oil> with Allergen<egg>, Hazard
+info ASM013 callForm unstated-steps-text.ozen:7:15-7:72 args=["fry(mix([crack(egg), oil]), [unstated], heat: [unstated])", "mix([crack(egg), oil]) |> fry([unstated], heat: [unstated])"]: fry(mix([crack(egg), oil]), [unstated], heat: [unstated]) is written in call form; write mix([crack(egg), oil]) |> fry([unstated], heat: [unstated])
+--> unstated-steps-text.ozen:7
+ |   let fried = fry(mix([crack(egg), oil]), [unstated], heat: [unstated])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown unstated-steps-text.ozen:7:15-7:72 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> unstated-steps-text.ozen:7
  |   let fried = fry(mix([crack(egg), oil]), [unstated], heat: [unstated])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=0
+info ASM013 callForm unstated-steps-text.ozen:7:19-7:41 args=["mix([crack(egg), oil])", "[crack(egg), oil] |> mix"]: mix([crack(egg), oil]) is written in call form; write [crack(egg), oil] |> mix
+--> unstated-steps-text.ozen:7
+ |   let fried = fry(mix([crack(egg), oil]), [unstated], heat: [unstated])
+ |                   ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-steps-text.ozen:7:24-7:34 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> unstated-steps-text.ozen:7
+ |   let fried = fry(mix([crack(egg), oil]), [unstated], heat: [unstated])
+ |                        ^~~~~~~~~~
+result ok errors=0 warnings=1 infos=3
 exit 0

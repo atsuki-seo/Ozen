@@ -2,9 +2,13 @@ info SCH009 criticalPath exclusive-upper-over.ozen:5:8-5:17 args=["660 s"]: The 
 --> exclusive-upper-over.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
+info ASM013 callForm exclusive-upper-over.ozen:9:17-9:36 args=["steam(tofu, 11 min)", "tofu |> steam(11 min)"]: steam(tofu, 11 min) is written in call form; write tofu |> steam(11 min)
+--> exclusive-upper-over.ozen:9
+ |   let steamed = steam(tofu, 11 min)
+ |                 ^~~~~~~~~~~~~~~~~~~
 error TYP012 rangeViolation exclusive-upper-over.ozen:9:29-9:35 args=["time", "11 min", "0 s<..10 min"]: The value 11 min of time is outside 0 s<..10 min
 --> exclusive-upper-over.ozen:9
  |   let steamed = steam(tofu, 11 min)
  |                             ^~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

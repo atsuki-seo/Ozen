@@ -2,19 +2,27 @@ error TYP003 vagueAmount options-type-default.ozen:5:11-5:23 args=["salt"]: The 
 --> options-type-default.ozen:5
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
+info ASM013 callForm options-type-default.ozen:8:14-8:32 args=["mix([salt, water])", "[salt, water] |> mix"]: mix([salt, water]) is written in call form; write [salt, water] |> mix
+--> options-type-default.ozen:8
+ |   let soup = mix([salt, water])
+ |              ^~~~~~~~~~~~~~~~~~
 error NAM017 unknownDiagnostic options-type-default.ozen:12:30-12:34 args=["zork"]: There is no diagnostic named zork
 --> options-type-default.ozen:12
  |   allow: [DiagnosticName] = [zork]
  |                              ^~~~
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1
 warning TYP003 vagueAmount options-type-default.ozen:5:11-5:23 args=["salt"]: The amount of salt is vague
 --> options-type-default.ozen:5
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
+info ASM013 callForm options-type-default.ozen:8:14-8:32 args=["mix([salt, water])", "[salt, water] |> mix"]: mix([salt, water]) is written in call form; write [salt, water] |> mix
+--> options-type-default.ozen:8
+ |   let soup = mix([salt, water])
+ |              ^~~~~~~~~~~~~~~~~~
 error NAM017 unknownDiagnostic options-type-default.ozen:12:30-12:34 args=["zork"]: There is no diagnostic named zork
 --> options-type-default.ozen:12
  |   allow: [DiagnosticName] = [zork]
  |                              ^~~~
-result error errors=1 warnings=1 infos=0
+result error errors=1 warnings=1 infos=1
 exit 1

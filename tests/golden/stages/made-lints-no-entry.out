@@ -6,10 +6,22 @@ error TYP020 servingsUnknown made-lints-no-entry.ozen:4:16-4:33: The servings ar
 --> made-lints-no-entry.ozen:4
  |     rice: Rice 100 g per serving
  |                ^~~~~~~~~~~~~~~~~
+info ASM013 callForm made-lints-no-entry.ozen:7:16-7:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> made-lints-no-entry.ozen:7
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm made-lints-no-entry.ozen:8:16-8:28 args=["wash(washed)", "washed |> wash"]: wash(washed) is written in call form; write washed |> wash
+--> made-lints-no-entry.ozen:8
+ |   let rinsed = wash(washed)
+ |                ^~~~~~~~~~~~
 error LIN006 unended made-lints-no-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"]: extra (Egg<surface has wet>) never ends: serve it, give it to a step, store it or discard it
 --> made-lints-no-entry.ozen:9
  |   let extra = wash(egg)
  |       ^~~~~
+info ASM013 callForm made-lints-no-entry.ozen:9:15-9:24 args=["wash(egg)", "egg |> wash"]: wash(egg) is written in call form; write egg |> wash
+--> made-lints-no-entry.ozen:9
+ |   let extra = wash(egg)
+ |               ^~~~~~~~~
 error SAF001 undercooked made-lints-no-entry.ozen:10:13-10:19 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> made-lints-no-entry.ozen:10
  |   let out = rinsed
@@ -22,6 +34,10 @@ error LIN006 unended made-lints-no-entry.ozen:15:5-15:8 args=["egg", "Egg"]: egg
 --> made-lints-no-entry.ozen:15
  |     egg: 1 pcs
  |     ^~~
+info ASM013 callForm made-lints-no-entry.ozen:17:16-17:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> made-lints-no-entry.ozen:17
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked made-lints-no-entry.ozen:17:16-17:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> made-lints-no-entry.ozen:17
  |   let washed = wash(rice)
@@ -30,5 +46,5 @@ info SCH009 criticalPath made-lints-no-entry.ozen:19:6-19:12 args=["420 s"]: The
 --> made-lints-no-entry.ozen:19
  | menu dinner(people: 2) {
  |      ^~~~~~
-result error errors=5 warnings=0 infos=3
+result error errors=5 warnings=0 infos=7
 exit 1

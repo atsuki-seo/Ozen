@@ -10,10 +10,14 @@ error NAM022 unknownAnnotation annotation-info.ozen:4:25-4:39 args=["info"]: @in
 --> annotation-info.ozen:4
  |     dashi: Dashi 400 ml @info(unended)
  |                         ^~~~~~~~~~~~~~
+info ASM013 callForm annotation-info.ozen:6:16-6:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> annotation-info.ozen:6
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-info.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-info.ozen:6
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1

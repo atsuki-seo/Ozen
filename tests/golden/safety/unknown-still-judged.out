@@ -10,11 +10,15 @@ error SAF008 safetyUnknown unknown-still-judged.ozen:13:5-13:19 args=["Ham", "NA
 --> unknown-still-judged.ozen:13
  |     ham: Ham 100 g
  |     ^~~~~~~~~~~~~~
+info ASM013 callForm unknown-still-judged.ozen:15:16-15:38 args=["cut(ham, style: slice)", "ham |> cut(style: slice)"]: cut(ham, style: slice) is written in call form; write ham |> cut(style: slice)
+--> unknown-still-judged.ozen:15
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-still-judged.ozen:17:34-17:40 args=["Ham", "raw"]: Ham is undercooked (raw)
 --> unknown-still-judged.ozen:17
  |     plate perPerson on Platter { sliced }
  |                                  ^~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=2
 exit 1
 info SCH009 criticalPath unknown-still-judged.ozen:11:8-11:17 args=["240 s"]: The critical path is 240 s
 --> unknown-still-judged.ozen:11
@@ -24,9 +28,13 @@ error SAF008 safetyUnknown unknown-still-judged.ozen:13:5-13:19 args=["Ham", "NA
 --> unknown-still-judged.ozen:13
  |     ham: Ham 100 g
  |     ^~~~~~~~~~~~~~
+info ASM013 callForm unknown-still-judged.ozen:15:16-15:38 args=["cut(ham, style: slice)", "ham |> cut(style: slice)"]: cut(ham, style: slice) is written in call form; write ham |> cut(style: slice)
+--> unknown-still-judged.ozen:15
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-still-judged.ozen:17:34-17:40 args=["Ham", "raw"]: Ham is undercooked (raw)
 --> unknown-still-judged.ozen:17
  |     plate perPerson on Platter { sliced }
  |                                  ^~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

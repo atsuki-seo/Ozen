@@ -13,13 +13,21 @@ info SCH009 criticalPath food-param.ozen:5:8-5:15 args=["540 s"]: The critical p
 --> food-param.ozen:5
  | recipe steamed {
  |        ^~~~~~~
+info ASM013 callForm food-param.ozen:13:12-13:25 args=["steam(potato)", "potato |> steam"]: steam(potato) is written in call form; write potato |> steam
+--> food-param.ozen:13
+ |   let a3 = steam(potato)
+ |            ^~~~~~~~~~~~~
 error TYP006 stateRequired food-param.ozen:13:18-13:24 args=["steam", "x", "potato"]: potato is not in the state that steam needs for x
 --> food-param.ozen:13
  |   let a3 = steam(potato)
  |                  ^~~~~~
+info ASM013 callForm food-param.ozen:14:13-14:40 args=["simmer([a1, a2, a3], 5 min)", "[a1, a2, a3] |> simmer(5 min)"]: simmer([a1, a2, a3], 5 min) is written in call form; write [a1, a2, a3] |> simmer(5 min)
+--> food-param.ozen:14
+ |   let all = simmer([a1, a2, a3], 5 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed food-param.ozen:14:13-14:40 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> food-param.ozen:14
  |   let all = simmer([a1, a2, a3], 5 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=3
 exit 1

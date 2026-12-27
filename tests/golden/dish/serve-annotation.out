@@ -6,6 +6,10 @@ info SCH009 criticalPath serve-annotation.ozen:14:8-14:16 args=["60 s"]: The cri
 --> serve-annotation.ozen:14
  | recipe iceCream -> IceDessert {
  |        ^~~~~~~~
+info ASM013 callForm serve-annotation.ozen:18:17-18:33 args=["rest(ice, 1 min)", "ice |> rest(1 min)"]: rest(ice, 1 min) is written in call form; write ice |> rest(1 min)
+--> serve-annotation.ozen:18
+ |   let scooped = rest(ice, 1 min)
+ |                 ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-annotation.ozen:20:6-20:12 args=["2220 s"]: The critical path is 2220 s
 --> serve-annotation.ozen:20
  | menu dinner {
@@ -26,5 +30,5 @@ error TYP042 serveTemperature serve-annotation.ozen:34:49-34:57 args=["chilledIc
 --> serve-annotation.ozen:34
  |     plate perPerson on SmallBowl { chilledIce } @chilled
  |                                                 ^~~~~~~~
-result error errors=4 warnings=0 infos=3
+result error errors=4 warnings=0 infos=4
 exit 1

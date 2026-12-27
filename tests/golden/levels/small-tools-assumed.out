@@ -10,5 +10,9 @@ info ASM007 provisionalValue small-tools-assumed.ozen:6:16-6:28 args=["mix"]: Th
 --> small-tools-assumed.ozen:6
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+info ASM013 callForm small-tools-assumed.ozen:6:16-6:28 args=["mix(lettuce)", "lettuce |> mix"]: mix(lettuce) is written in call form; write lettuce |> mix
+--> small-tools-assumed.ozen:6
+ |   let tossed = mix(lettuce)
+ |                ^~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

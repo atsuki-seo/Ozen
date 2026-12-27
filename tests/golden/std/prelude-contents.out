@@ -21,9 +21,41 @@ info SCH009 criticalPath prelude-contents.ozen:2:8-2:14 args=["4200 s"]: The cri
 --> prelude-contents.ozen:2
  | recipe basics {
  |        ^~~~~~
+info ASM013 callForm prelude-contents.ozen:13:16-13:40 args=["soak(wash(rice), 30 min)", "wash(rice) |> soak(30 min)"]: soak(wash(rice), 30 min) is written in call form; write wash(rice) |> soak(30 min)
+--> prelude-contents.ozen:13
+ |   let soaked = soak(wash(rice), 30 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm prelude-contents.ozen:13:21-13:31 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> prelude-contents.ozen:13
+ |   let soaked = soak(wash(rice), 30 min)
+ |                     ^~~~~~~~~~
+info ASM013 callForm prelude-contents.ozen:14:16-14:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
+--> prelude-contents.ozen:14
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen prelude-contents.ozen:14:16-14:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> prelude-contents.ozen:14
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm prelude-contents.ozen:15:3-15:18 args=["discard(cooked)", "cooked |> discard"]: discard(cooked) is written in call form; write cooked |> discard
+--> prelude-contents.ozen:15
+ |   discard(cooked)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm prelude-contents.ozen:16:16-16:45 args=["cut(peel(onion), slice, 3 mm)", "peel(onion) |> cut(slice, 3 mm)"]: cut(peel(onion), slice, 3 mm) is written in call form; write peel(onion) |> cut(slice, 3 mm)
+--> prelude-contents.ozen:16
+ |   let sliced = cut(peel(onion), slice, 3 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm prelude-contents.ozen:16:20-16:31 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> prelude-contents.ozen:16
+ |   let sliced = cut(peel(onion), slice, 3 mm)
+ |                    ^~~~~~~~~~~
+info ASM013 callForm prelude-contents.ozen:17:15-17:41 args=["fry([pork, sliced], 5 min)", "[pork, sliced] |> fry(5 min)"]: fry([pork, sliced], 5 min) is written in call form; write [pork, sliced] |> fry(5 min)
+--> prelude-contents.ozen:17
+ |   let fried = fry([pork, sliced], 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm prelude-contents.ozen:18:14-18:59 args=["simmer([fried, water, salt, oil, sugar], 1 h)", "[fried, water, salt, oil, sugar] |> simmer(1 h)"]: simmer([fried, water, salt, oil, sugar], 1 h) is written in call form; write [fried, water, salt, oil, sugar] |> simmer(1 h)
+--> prelude-contents.ozen:18
+ |   let soup = simmer([fried, water, salt, oil, sugar], 1 h)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=10
 exit 0

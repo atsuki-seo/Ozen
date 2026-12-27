@@ -2,13 +2,25 @@ info SCH009 criticalPath condition-on-an-unknown-name.ozen:2:8-2:13 args=["180 s
 --> condition-on-an-unknown-name.ozen:2
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
+info ASM013 callForm condition-on-an-unknown-name.ozen:8:3-8:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> condition-on-an-unknown-name.ozen:8
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm condition-on-an-unknown-name.ozen:9:3-9:17 args=["discard(onion)", "onion |> discard"]: discard(onion) is written in call form; write onion |> discard
+--> condition-on-an-unknown-name.ozen:9
+ |   discard(onion)
+ |   ^~~~~~~~~~~~~~
 error NAM012 arity condition-on-an-unknown-name.ozen:10:24-10:25 args=["ceil"]: ceil is missing the argument { $arg2 }
 --> condition-on-an-unknown-name.ozen:10
  |   let number = ceil(1, 2)
  |                        ^
+info ASM013 callForm condition-on-an-unknown-name.ozen:27:16-27:26 args=["wash(pork)", "pork |> wash"]: wash(pork) is written in call form; write pork |> wash
+--> condition-on-an-unknown-name.ozen:27
+ |   let washed = wash(pork)
+ |                ^~~~~~~~~~
 error SAF001 undercooked condition-on-an-unknown-name.ozen:27:16-27:26 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> condition-on-an-unknown-name.ozen:27
  |   let washed = wash(pork)
  |                ^~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=4
 exit 1

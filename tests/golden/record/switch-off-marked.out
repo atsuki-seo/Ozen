@@ -6,10 +6,18 @@ error NAM022 unknownAnnotation switch-off-marked.ozen:5:101-5:107 args=["fancy"]
 --> switch-off-marked.ozen:5
  | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 2) @fancy {
  |                                                                                                     ^~~~~~
+info ASM013 callForm switch-off-marked.ozen:10:16-10:60 args=["simmer(mix([dashi, salt]), 5 min, heat: low)", "mix([dashi, salt]) |> simmer(5 min, heat: low)"]: simmer(mix([dashi, salt]), 5 min, heat: low) is written in call form; write mix([dashi, salt]) |> simmer(5 min, heat: low)
+--> switch-off-marked.ozen:10
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(nowhere, step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged switch-off-marked.ozen:10:16-10:60 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> switch-off-marked.ozen:10
  |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(nowhere, step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm switch-off-marked.ozen:10:23-10:41 args=["mix([dashi, salt])", "[dashi, salt] |> mix"]: mix([dashi, salt]) is written in call form; write [dashi, salt] |> mix
+--> switch-off-marked.ozen:10
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(nowhere, step: 1)
+ |                       ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=4
 exit 1

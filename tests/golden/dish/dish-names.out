@@ -36,9 +36,13 @@ error TYP041 concentrationMismatch dish-names.ozen:15:42-15:46 args=["pair", "Sa
 --> dish-names.ozen:15
  | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
  |                                          ^~~~
+info ASM013 callForm dish-names.ozen:16:24-16:35 args=["halve(fish)", "fish |> halve"]: halve(fish) is written in call form; write fish |> halve
+--> dish-names.ozen:16
+ |   let (back, collar) = halve(fish)
+ |                        ^~~~~~~~~~~
 info SCH009 criticalPath dish-names.ozen:18:6-18:12 args=["0 s"]: The critical path is 0 s
 --> dish-names.ozen:18
  | menu dinner {
  |      ^~~~~~
-result error errors=6 warnings=1 infos=3
+result error errors=6 warnings=1 infos=4
 exit 1

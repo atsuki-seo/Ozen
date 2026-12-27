@@ -2,5 +2,17 @@ schedule dicedOnion level=1 cooks=1
   0..120 (60) %2 peel by cook1
   120..300 (180) %3 cut by cook1
   total 300
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm composite-schedule.ozen:4:18-4:25 args=["peel(x)", "x |> peel"]: peel(x) is written in call form; write x |> peel
+--> composite-schedule.ozen:4
+ |     let peeled = peel(x)
+ |                  ^~~~~~~
+info ASM013 callForm composite-schedule.ozen:5:17-5:41 args=["cut(peeled, style: dice)", "peeled |> cut(style: dice)"]: cut(peeled, style: dice) is written in call form; write peeled |> cut(style: dice)
+--> composite-schedule.ozen:5
+ |     let cubed = cut(peeled, style: dice)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm composite-schedule.ozen:10:15-10:31 args=["prepOnion(onion)", "onion |> prepOnion"]: prepOnion(onion) is written in call form; write onion |> prepOnion
+--> composite-schedule.ozen:10
+ |   let diced = prepOnion(onion)
+ |               ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

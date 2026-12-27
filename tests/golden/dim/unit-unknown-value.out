@@ -14,5 +14,9 @@ info SCH009 criticalPath unit-unknown-value.ozen:5:8-5:11 args=["60 s"]: The cri
 --> unit-unknown-value.ozen:5
  | recipe tea {
  |        ^~~
-result error errors=3 warnings=0 infos=1
+info ASM013 callForm unit-unknown-value.ozen:9:16-9:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> unit-unknown-value.ozen:9
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
+result error errors=3 warnings=0 infos=2
 exit 1

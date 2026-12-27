@@ -7,5 +7,9 @@ info SCH009 criticalPath count-unit-weight.ozen:2:8-2:19 args=["120 s"]: The cri
 --> count-unit-weight.ozen:2
  | recipe glazedOnion {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm count-unit-weight.ozen:7:16-7:35 args=["mix([onion, sugar])", "[onion, sugar] |> mix"]: mix([onion, sugar]) is written in call form; write [onion, sugar] |> mix
+--> count-unit-weight.ozen:7
+ |   let glazed = mix([onion, sugar])
+ |                ^~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

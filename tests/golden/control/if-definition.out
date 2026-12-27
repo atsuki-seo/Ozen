@@ -2,9 +2,13 @@ info SCH009 criticalPath if-definition.ozen:2:8-2:13 args=["30 s"]: The critical
 --> if-definition.ozen:2
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm if-definition.ozen:6:3-6:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> if-definition.ozen:6
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
 error TYP015 type if-definition.ozen:7:6-7:10 args=["Bool", "Definition"]: The types differ (Bool and Definition)
 --> if-definition.ozen:7
  |   if wash {
  |      ^~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

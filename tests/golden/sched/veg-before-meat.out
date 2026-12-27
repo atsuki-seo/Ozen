@@ -6,5 +6,13 @@ error LIN006 unended veg-before-meat.ozen:17:7-17:18 args=["trimmedPork", "Pork"
 --> veg-before-meat.ozen:17
  |   let trimmedPork = trim(pork)
  |       ^~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+info ASM013 callForm veg-before-meat.ozen:17:21-17:31 args=["trim(pork)", "pork |> trim"]: trim(pork) is written in call form; write pork |> trim
+--> veg-before-meat.ozen:17
+ |   let trimmedPork = trim(pork)
+ |                     ^~~~~~~~~~
+info ASM013 callForm veg-before-meat.ozen:18:24-18:37 args=["trim(cabbage)", "cabbage |> trim"]: trim(cabbage) is written in call form; write cabbage |> trim
+--> veg-before-meat.ozen:18
+ |   let trimmedCabbage = trim(cabbage)
+ |                        ^~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

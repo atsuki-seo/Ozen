@@ -2,6 +2,10 @@ info SCH009 criticalPath liquid-equal.ozen:2:8-2:13 args=["360 s"]: The critical
 --> liquid-equal.ozen:2
  | recipe syrup {
  |        ^~~~~
+info ASM013 callForm liquid-equal.ozen:7:15-7:44 args=["simmer([dashi, sugar], 5 min)", "[dashi, sugar] |> simmer(5 min)"]: simmer([dashi, sugar], 5 min) is written in call form; write [dashi, sugar] |> simmer(5 min)
+--> liquid-equal.ozen:7
+ |   let syrup = simmer([dashi, sugar], 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged liquid-equal.ozen:7:15-7:44 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> liquid-equal.ozen:7
  |   let syrup = simmer([dashi, sugar], 5 min)
@@ -11,5 +15,5 @@ warning EST002 liquidOnDryVessel liquid-equal.ozen:9:36-9:41 args=["syrup", "Fla
  |     plate perPerson on FlatPlate { syrup }
  |                                    ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0

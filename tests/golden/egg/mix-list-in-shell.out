@@ -2,6 +2,10 @@ info SCH009 criticalPath mix-list-in-shell.ozen:1:8-1:15 args=["120 s"]: The cri
 --> mix-list-in-shell.ozen:1
  | recipe custard {
  |        ^~~~~~~
+info ASM013 callForm mix-list-in-shell.ozen:6:15-6:31 args=["mix([egg, milk])", "[egg, milk] |> mix"]: mix([egg, milk]) is written in call form; write [egg, milk] |> mix
+--> mix-list-in-shell.ozen:6
+ |   let mixed = mix([egg, milk])
+ |               ^~~~~~~~~~~~~~~~
 error SAF001 undercooked mix-list-in-shell.ozen:6:15-6:31 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> mix-list-in-shell.ozen:6
  |   let mixed = mix([egg, milk])
@@ -10,5 +14,5 @@ error TYP006 stateRequired mix-list-in-shell.ozen:6:20-6:23 args=["mix", "x", "e
 --> mix-list-in-shell.ozen:6
  |   let mixed = mix([egg, milk])
  |                    ^~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

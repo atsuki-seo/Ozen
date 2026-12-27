@@ -2,10 +2,14 @@ info SCH009 criticalPath annotation-defined.ozen:6:8-6:13 args=["300 s"]: The cr
 --> annotation-defined.ozen:6
  | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) @keptHot {
  |        ^~~~~
+info ASM013 callForm annotation-defined.ozen:8:16-8:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> annotation-defined.ozen:8
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-defined.ozen:8:16-8:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-defined.ozen:8
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

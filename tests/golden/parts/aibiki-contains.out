@@ -7,6 +7,10 @@ info SCH009 criticalPath aibiki-contains.ozen:27:8-27:20 args=["300 s"]: The cri
 --> aibiki-contains.ozen:27
  | recipe hamburgSteak {
  |        ^~~~~~~~~~~~
+info ASM013 callForm aibiki-contains.ozen:32:15-32:45 args=["fry([mince, leanMince], 5 min)", "[mince, leanMince] |> fry(5 min)"]: fry([mince, leanMince], 5 min) is written in call form; write [mince, leanMince] |> fry(5 min)
+--> aibiki-contains.ozen:32
+ |   let fried = fry([mince, leanMince], 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged aibiki-contains.ozen:32:15-32:45 args=["fry", "Aibiki", "done"]: fry is not checked against the estimates for Aibiki at done, for which they have no heating data; check that it is cooked through
 --> aibiki-contains.ozen:32
  |   let fried = fry([mince, leanMince], 5 min)
@@ -16,12 +20,16 @@ info EST016 heatingNotJudged aibiki-contains.ozen:32:15-32:45 args=["fry", "Aibi
  |   let fried = fry([mince, leanMince], 5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0
 info SCH009 criticalPath aibiki-contains.ozen:27:8-27:20 args=["300 s"]: The critical path is 300 s
 --> aibiki-contains.ozen:27
  | recipe hamburgSteak {
  |        ^~~~~~~~~~~~
+info ASM013 callForm aibiki-contains.ozen:32:15-32:45 args=["fry([mince, leanMince], 5 min)", "[mince, leanMince] |> fry(5 min)"]: fry([mince, leanMince], 5 min) is written in call form; write [mince, leanMince] |> fry(5 min)
+--> aibiki-contains.ozen:32
+ |   let fried = fry([mince, leanMince], 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged aibiki-contains.ozen:32:15-32:45 args=["fry", "Aibiki", "done"]: fry is not checked against the estimates for Aibiki at done, for which they have no heating data; check that it is cooked through
 --> aibiki-contains.ozen:32
  |   let fried = fry([mince, leanMince], 5 min)
@@ -31,5 +39,5 @@ info EST016 heatingNotJudged aibiki-contains.ozen:32:15-32:45 args=["fry", "Aibi
  |   let fried = fry([mince, leanMince], 5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

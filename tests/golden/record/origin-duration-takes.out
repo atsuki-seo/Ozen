@@ -11,5 +11,9 @@ info SCH009 criticalPath origin-duration-takes.ozen:6:8-6:11 args=["120 s"]: The
 --> origin-duration-takes.ozen:6
  | recipe tea(servings: 1) {
  |        ^~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm origin-duration-takes.ozen:8:17-8:32 args=["steep(dashi, 2)", "dashi |> steep(2)"]: steep(dashi, 2) is written in call form; write dashi |> steep(2)
+--> origin-duration-takes.ozen:8
+ |   let steeped = steep(dashi, 2)
+ |                 ^~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

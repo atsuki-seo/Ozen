@@ -7,9 +7,17 @@ info SCH009 criticalPath exact-amount.ozen:2:8-2:13 args=["180 s"]: The critical
 --> exact-amount.ozen:2
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm exact-amount.ozen:5:3-5:16 args=["discard(rest)", "rest |> discard"]: discard(rest) is written in call form; write rest |> discard
+--> exact-amount.ozen:5
+ |   discard(rest)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm exact-amount.ozen:6:16-6:29 args=["wash(portion)", "portion |> wash"]: wash(portion) is written in call form; write portion |> wash
+--> exact-amount.ozen:6
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
 error SAF001 undercooked exact-amount.ozen:6:16-6:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> exact-amount.ozen:6
  |   let washed = wash(portion)
  |                ^~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

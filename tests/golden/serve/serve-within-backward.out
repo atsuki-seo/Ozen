@@ -5,6 +5,14 @@ schedule dinner level=1 cooks=1
   3540..3600 (3558) %5 plate perPerson by cook1
   serve main at 3600
   total 3600
+info ASM013 callForm serve-within-backward.ozen:9:16-9:27 args=["stewB(pork)", "pork |> stewB"]: stewB(pork) is written in call form; write pork |> stewB
+--> serve-within-backward.ozen:9
+ |   let cooked = stewB(pork)
+ |                ^~~~~~~~~~~
+info ASM013 callForm serve-within-backward.ozen:15:16-15:35 args=["rest(dashi, 10 min)", "dashi |> rest(10 min)"]: rest(dashi, 10 min) is written in call form; write dashi |> rest(10 min)
+--> serve-within-backward.ozen:15
+ |   let cooked = rest(dashi, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment serve-within-backward.ozen:17:6-17:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> serve-within-backward.ozen:17
  | menu dinner {
@@ -13,5 +21,5 @@ info ASM007 provisionalValue serve-within-backward.ozen:22:5-22:46 args=["plate"
 --> serve-within-backward.ozen:22
  |     plate perPerson on DeepPlate { stewBowl }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=4
 exit 0

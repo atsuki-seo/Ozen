@@ -35,10 +35,38 @@ info SCH009 criticalPath traits.ozen:7:8-7:16 args=["360 s"]: The critical path 
 --> traits.ozen:7
  | recipe twoMeats {
  |        ^~~~~~~~
+info ASM013 callForm traits.ozen:12:15-12:60 args=["combine([fry(pork, 5 min), fry(beef, 5 min)])", "[fry(pork, 5 min), fry(beef, 5 min)] |> combine"]: combine([fry(pork, 5 min), fry(beef, 5 min)]) is written in call form; write [fry(pork, 5 min), fry(beef, 5 min)] |> combine
+--> traits.ozen:12
+ |   let mixed = combine([fry(pork, 5 min), fry(beef, 5 min)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm traits.ozen:12:24-12:40 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> traits.ozen:12
+ |   let mixed = combine([fry(pork, 5 min), fry(beef, 5 min)])
+ |                        ^~~~~~~~~~~~~~~~
+info ASM013 callForm traits.ozen:12:42-12:58 args=["fry(beef, 5 min)", "beef |> fry(5 min)"]: fry(beef, 5 min) is written in call form; write beef |> fry(5 min)
+--> traits.ozen:12
+ |   let mixed = combine([fry(pork, 5 min), fry(beef, 5 min)])
+ |                                          ^~~~~~~~~~~~~~~~
+info ASM013 callForm traits.ozen:13:3-13:19 args=["tenderize(mixed)", "mixed |> tenderize"]: tenderize(mixed) is written in call form; write mixed |> tenderize
+--> traits.ozen:13
+ |   tenderize(mixed)
+ |   ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath traits.ozen:15:8-15:20 args=["360 s"]: The critical path is 360 s
 --> traits.ozen:15
  | recipe meatAndOnion {
  |        ^~~~~~~~~~~~
+info ASM013 callForm traits.ozen:20:15-20:49 args=["combine([fry(pork, 5 min), onion])", "[fry(pork, 5 min), onion] |> combine"]: combine([fry(pork, 5 min), onion]) is written in call form; write [fry(pork, 5 min), onion] |> combine
+--> traits.ozen:20
+ |   let mixed = combine([fry(pork, 5 min), onion])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm traits.ozen:20:24-20:40 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> traits.ozen:20
+ |   let mixed = combine([fry(pork, 5 min), onion])
+ |                        ^~~~~~~~~~~~~~~~
+info ASM013 callForm traits.ozen:21:3-21:19 args=["tenderize(mixed)", "mixed |> tenderize"]: tenderize(mixed) is written in call form; write mixed |> tenderize
+--> traits.ozen:21
+ |   tenderize(mixed)
+ |   ^~~~~~~~~~~~~~~~
 error TYP006 stateRequired traits.ozen:21:13-21:18 args=["tenderize", "x", "mixed"]: mixed is not in the state that tenderize needs for x
 --> traits.ozen:21
  |   tenderize(mixed)
@@ -47,6 +75,10 @@ info SCH009 criticalPath traits.ozen:23:8-23:18 args=["360 s"]: The critical pat
 --> traits.ozen:23
  | recipe sweetCream {
  |        ^~~~~~~~~~
+info ASM013 callForm traits.ozen:28:3-28:23 args=["whip([cream, sugar])", "[cream, sugar] |> whip"]: whip([cream, sugar]) is written in call form; write [cream, sugar] |> whip
+--> traits.ozen:28
+ |   whip([cream, sugar])
+ |   ^~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired traits.ozen:28:16-28:21 args=["whip", "x", "sugar"]: sugar is not in the state that whip needs for x
 --> traits.ozen:28
  |   whip([cream, sugar])
@@ -55,6 +87,10 @@ info SCH009 criticalPath traits.ozen:30:8-30:18 args=["60 s"]: The critical path
 --> traits.ozen:30
  | recipe porkInMilk {
  |        ^~~~~~~~~~
+info ASM013 callForm traits.ozen:36:15-36:45 args=["combine([pork, milk, cabbage])", "[pork, milk, cabbage] |> combine"]: combine([pork, milk, cabbage]) is written in call form; write [pork, milk, cabbage] |> combine
+--> traits.ozen:36
+ |   let mixed = combine([pork, milk, cabbage])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked traits.ozen:38:36-38:41 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> traits.ozen:38
  |     plate perPerson on FlatPlate { mixed }
@@ -63,9 +99,17 @@ info SCH009 criticalPath traits.ozen:41:8-41:16 args=["0 s"]: The critical path 
 --> traits.ozen:41
  | recipe rawSalad {
  |        ^~~~~~~~
+info ASM013 callForm traits.ozen:46:3-46:29 args=["combine([lettuce, tomato])", "[lettuce, tomato] |> combine"]: combine([lettuce, tomato]) is written in call form; write [lettuce, tomato] |> combine
+--> traits.ozen:46
+ |   combine([lettuce, tomato])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath traits.ozen:48:8-48:18 args=["0 s"]: The critical path is 0 s
 --> traits.ozen:48
  | recipe onionSalad {
  |        ^~~~~~~~~~
-result error errors=3 warnings=0 infos=6
+info ASM013 callForm traits.ozen:53:3-53:28 args=["combine([lettuce, onion])", "[lettuce, onion] |> combine"]: combine([lettuce, onion]) is written in call form; write [lettuce, onion] |> combine
+--> traits.ozen:53
+ |   combine([lettuce, onion])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=3 warnings=0 infos=17
 exit 1

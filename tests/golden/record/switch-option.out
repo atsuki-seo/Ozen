@@ -18,5 +18,9 @@ error REC004 positionMissing switch-option.ozen:6:3-6:27 args=["warm"]: warm has
 --> switch-option.ozen:6
  |   let warmed = warm(water)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=0 infos=1
+info ASM013 callForm switch-option.ozen:6:16-6:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> switch-option.ozen:6
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
+result error errors=4 warnings=0 infos=2
 exit 1

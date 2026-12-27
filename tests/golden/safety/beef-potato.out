@@ -2,6 +2,10 @@ info SCH009 criticalPath beef-potato.ozen:5:8-5:14 args=["120 s"]: The critical 
 --> beef-potato.ozen:5
  | recipe tataki {
  |        ^~~~~~
+info ASM013 callForm beef-potato.ozen:9:16-9:33 args=["sear(beef, 1 min)", "beef |> sear(1 min)"]: sear(beef, 1 min) is written in call form; write beef |> sear(1 min)
+--> beef-potato.ozen:9
+ |   let seared = sear(beef, 1 min)
+ |                ^~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged beef-potato.ozen:9:16-9:33 args=["sear", "Beef", "surface"]: sear is not checked against the estimates for Beef at surface, for which they have no heating data; check that it is cooked through
 --> beef-potato.ozen:9
  |   let seared = sear(beef, 1 min)
@@ -30,6 +34,10 @@ warning SAF006 lightlyCooked beef-potato.ozen:27:18-27:95 args=["Potato"]: The P
 --> beef-potato.ozen:27
  |   let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(boilWater(boilingWater), 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm beef-potato.ozen:27:64-27:87 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> beef-potato.ozen:27
+ |   let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(boilWater(boilingWater), 3 min)
+ |                                                                ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath beef-potato.ozen:29:8-29:17 args=["300 s"]: The critical path is 300 s
 --> beef-potato.ozen:29
  | recipe potatoRaw {
@@ -39,5 +47,5 @@ error SAF001 undercooked beef-potato.ozen:33:15-33:49 args=["Potato", "raw"]: Po
  |   let diced = potato |> peel |> cut(dice, 10 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=2 infos=6
+result error errors=2 warnings=2 infos=8
 exit 1

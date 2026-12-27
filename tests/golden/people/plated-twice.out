@@ -2,6 +2,10 @@ info ASM007 provisionalValue plated-twice.ozen:6:16-6:26 args=["wash"]: The time
 --> plated-twice.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm plated-twice.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> plated-twice.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked plated-twice.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> plated-twice.ozen:6
  |   let washed = wash(rice)
@@ -26,5 +30,5 @@ error LIN001 doubleUse plated-twice.ozen:12:36-12:42 args=["staple"] firstUse pl
 --> plated-twice.ozen:12
  |     plate perPerson on FlatPlate { staple }
  |                                    ^~~~~~
-result error errors=2 warnings=0 infos=5
+result error errors=2 warnings=0 infos=6
 exit 1

@@ -11,9 +11,13 @@ info SCH009 criticalPath lacks-effect.ozen:6:8-6:13 args=["2040 s"]: The critica
 --> lacks-effect.ozen:6
  | recipe salad(servings: 1) {
  |        ^~~~~
+info ASM013 callForm lacks-effect.ozen:12:3-12:17 args=["discard(dried)", "dried |> discard"]: discard(dried) is written in call form; write dried |> discard
+--> lacks-effect.ozen:12
+ |   discard(dried)
+ |   ^~~~~~~~~~~~~~
 error SAF001 undercooked lacks-effect.ozen:13:19-13:54 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> lacks-effect.ozen:13
  |   let soakedDry = rice |> wash |> soak(30 min) |> dry
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

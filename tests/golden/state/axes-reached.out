@@ -19,13 +19,29 @@ info SCH009 criticalPath axes-reached.ozen:18:8-18:16 args=["90 s"]: The critica
 --> axes-reached.ozen:18
  | recipe dressing {
  |        ^~~~~~~~
+info ASM013 callForm axes-reached.ozen:23:16-23:43 args=["coat(oil, with: pepper / 2)", "oil |> coat(with: pepper / 2)"]: coat(oil, with: pepper / 2) is written in call form; write oil |> coat(with: pepper / 2)
+--> axes-reached.ozen:23
+ |   let coated = coat(oil, with: pepper / 2)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm axes-reached.ozen:24:18-24:50 args=["season(coated, with: pepper / 2)", "coated |> season(with: pepper / 2)"]: season(coated, with: pepper / 2) is written in call form; write coated |> season(with: pepper / 2)
+--> axes-reached.ozen:24
+ |   let seasoned = season(coated, with: pepper / 2)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath axes-reached.ozen:26:8-26:15 args=["360 s"]: The critical path is 360 s
 --> axes-reached.ozen:26
  | recipe topping {
  |        ^~~~~~~
+info ASM013 callForm axes-reached.ozen:29:3-29:18 args=["discard(foamed)", "foamed |> discard"]: discard(foamed) is written in call form; write foamed |> discard
+--> axes-reached.ozen:29
+ |   discard(foamed)
+ |   ^~~~~~~~~~~~~~~
 info SCH009 criticalPath axes-reached.ozen:32:8-32:12 args=["180 s"]: The critical path is 180 s
 --> axes-reached.ozen:32
  | recipe soup {
  |        ^~~~
-result ok errors=0 warnings=0 infos=3
+info ASM013 callForm axes-reached.ozen:38:3-38:18 args=["discard(melted)", "melted |> discard"]: discard(melted) is written in call form; write melted |> discard
+--> axes-reached.ozen:38
+ |   discard(melted)
+ |   ^~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=7
 exit 0

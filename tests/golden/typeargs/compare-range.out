@@ -2,14 +2,30 @@ info SCH009 criticalPath compare-range.ozen:6:8-6:14 args=["2730 s"]: The critic
 --> compare-range.ozen:6
  | recipe soaked {
  |        ^~~~~~
+info ASM013 callForm compare-range.ozen:15:3-15:17 args=["discard(lower)", "lower |> discard"]: discard(lower) is written in call form; write lower |> discard
+--> compare-range.ozen:15
+ |   discard(lower)
+ |   ^~~~~~~~~~~~~~
 error TYP006 stateRequired compare-range.ozen:16:15-16:43 args=["atMost", "x", "b |> soak(45 min) |> atLeast"]: b |> soak(45 min) |> atLeast is not in the state that atMost needs for x
 --> compare-range.ozen:16
  |   let upper = b |> soak(45 min) |> atLeast |> atMost
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm compare-range.ozen:17:3-17:17 args=["discard(upper)", "upper |> discard"]: discard(upper) is written in call form; write upper |> discard
+--> compare-range.ozen:17
+ |   discard(upper)
+ |   ^~~~~~~~~~~~~~
 error TYP006 stateRequired compare-range.ozen:18:14-18:31 args=["over", "x", "c |> soak(30 min)"]: c |> soak(30 min) is not in the state that over needs for x
 --> compare-range.ozen:18
  |   let edge = c |> soak(30 min) |> over
  |              ^~~~~~~~~~~~~~~~~
+info ASM013 callForm compare-range.ozen:19:3-19:16 args=["discard(edge)", "edge |> discard"]: discard(edge) is written in call form; write edge |> discard
+--> compare-range.ozen:19
+ |   discard(edge)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm compare-range.ozen:21:3-21:16 args=["discard(past)", "past |> discard"]: discard(past) is written in call form; write past |> discard
+--> compare-range.ozen:21
+ |   discard(past)
+ |   ^~~~~~~~~~~~~
 error SAF001 undercooked compare-range.ozen:22:15-22:41 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> compare-range.ozen:22
  |   let below = e |> soak(30 min) |> under
@@ -26,5 +42,5 @@ info TYP006 stateRequired compare-range.ozen:28:16-28:31 args=["fine", "x", "let
 --> compare-range.ozen:28
  |   let leaves = lettuce |> tear |> fine
  |                ^~~~~~~~~~~~~~~
-result error errors=4 warnings=0 infos=3
+result error errors=4 warnings=0 infos=7
 exit 1

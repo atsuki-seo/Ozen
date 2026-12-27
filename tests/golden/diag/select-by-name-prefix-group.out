@@ -6,9 +6,21 @@ error TYP003 vagueAmount select-by-name-prefix-group.ozen:5:11-5:23 args=["salt"
 --> select-by-name-prefix-group.ozen:5
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
+info ASM013 callForm select-by-name-prefix-group.ozen:7:3-7:16 args=["discard(salt)", "salt |> discard"]: discard(salt) is written in call form; write salt |> discard
+--> select-by-name-prefix-group.ozen:7
+ |   discard(salt)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm select-by-name-prefix-group.ozen:9:3-9:16 args=["discard(rest)", "rest |> discard"]: discard(rest) is written in call form; write rest |> discard
+--> select-by-name-prefix-group.ozen:9
+ |   discard(rest)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm select-by-name-prefix-group.ozen:10:16-10:29 args=["wash(portion)", "portion |> wash"]: wash(portion) is written in call form; write portion |> wash
+--> select-by-name-prefix-group.ozen:10
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
 error SAF001 undercooked select-by-name-prefix-group.ozen:10:16-10:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> select-by-name-prefix-group.ozen:10
  |   let washed = wash(portion)
  |                ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=4
 exit 1

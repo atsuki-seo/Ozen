@@ -22,10 +22,22 @@ error REC004 positionMissing default-ranged.ozen:10:3-10:36 args=["peel"]: peel 
 --> default-ranged.ozen:10
  |   let cut = cut(peel(onion), slice)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-ranged.ozen:10:13-10:36 args=["cut(peel(onion), slice)", "peel(onion) |> cut(slice)"]: cut(peel(onion), slice) is written in call form; write peel(onion) |> cut(slice)
+--> default-ranged.ozen:10
+ |   let cut = cut(peel(onion), slice)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument default-ranged.ozen:10:13-10:36 args=["cut", "size", "3 mm"]: cut takes size from its definition (3 mm); write the value, [any amount] or [unstated]
 --> default-ranged.ozen:10
  |   let cut = cut(peel(onion), slice)
  |             ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-ranged.ozen:10:17-10:28 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> default-ranged.ozen:10
+ |   let cut = cut(peel(onion), slice)
+ |                 ^~~~~~~~~~~
+info ASM013 callForm default-ranged.ozen:11:3-11:15 args=["discard(cut)", "cut |> discard"]: discard(cut) is written in call form; write cut |> discard
+--> default-ranged.ozen:11
+ |   discard(cut)
+ |   ^~~~~~~~~~~~
 error REC004 positionMissing default-ranged.ozen:11:3-11:15 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> default-ranged.ozen:11
  |   discard(cut)
@@ -34,9 +46,13 @@ error REC004 positionMissing default-ranged.ozen:12:3-12:29 args=["warmMaybe"]: 
 --> default-ranged.ozen:12
  |   let warm = warmMaybe(milk)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-ranged.ozen:12:14-12:29 args=["warmMaybe(milk)", "milk |> warmMaybe"]: warmMaybe(milk) is written in call form; write milk |> warmMaybe
+--> default-ranged.ozen:12
+ |   let warm = warmMaybe(milk)
+ |              ^~~~~~~~~~~~~~~
 error REC002 defaultArgument default-ranged.ozen:12:14-12:29 args=["warmMaybe", "time", "1 min"]: warmMaybe takes time from its definition (1 min); write the value, [any amount] or [unstated]
 --> default-ranged.ozen:12
  |   let warm = warmMaybe(milk)
  |              ^~~~~~~~~~~~~~~
-result error errors=9 warnings=0 infos=1
+result error errors=9 warnings=0 infos=5
 exit 1

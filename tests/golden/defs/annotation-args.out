@@ -6,10 +6,18 @@ info SCH009 criticalPath annotation-args.ozen:7:8-7:12 args=["360 s"]: The criti
 --> annotation-args.ozen:7
  | recipe soup(servings: Count = 2) {
  |        ^~~~
+info ASM013 callForm annotation-args.ozen:12:17-12:29 args=["fluff(cream)", "cream |> fluff"]: fluff(cream) is written in call form; write cream |> fluff
+--> annotation-args.ozen:12
+ |   let whipped = fluff(cream) @useWithin(10 g)
+ |                 ^~~~~~~~~~~~
 error TYP001 dimension annotation-args.ozen:12:41-12:45 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> annotation-args.ozen:12
  |   let whipped = fluff(cream) @useWithin(10 g)
  |                                         ^~~~
+info ASM013 callForm annotation-args.ozen:13:16-13:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> annotation-args.ozen:13
+ |   let boiled = simmer(dashi, 5 min) @useWithin
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-args.ozen:13:16-13:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-args.ozen:13
  |   let boiled = simmer(dashi, 5 min) @useWithin
@@ -18,6 +26,10 @@ error NAM012 arity annotation-args.ozen:13:37-13:47 args=["useWithin", "time"]: 
 --> annotation-args.ozen:13
  |   let boiled = simmer(dashi, 5 min) @useWithin
  |                                     ^~~~~~~~~~
+info ASM013 callForm annotation-args.ozen:14:14-14:40 args=["combine([boiled, whipped])", "[boiled, whipped] |> combine"]: combine([boiled, whipped]) is written in call form; write [boiled, whipped] |> combine
+--> annotation-args.ozen:14
+ |   let both = combine([boiled, whipped])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH010 serveWithinMissed annotation-args.ozen:16:35-16:75 args=["both @keepWarm(on: Stove, until: 30 min)", "60 s", "5 s"]: both @keepWarm(on: Stove, until: 30 min) waits 60 s before serving, over its limit of 5 s
 --> annotation-args.ozen:16
  |     plate perPerson on SoupBowl { both @keepWarm(on: Stove, until: 30 min) } @serveWithin(5 ml)
@@ -34,6 +46,10 @@ info SCH009 criticalPath annotation-args.ozen:19:8-19:12 args=["360 s"]: The cri
 --> annotation-args.ozen:19
  | recipe stew(servings: Count = 2) {
  |        ^~~~
+info ASM013 callForm annotation-args.ozen:23:16-23:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> annotation-args.ozen:23
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-args.ozen:23:16-23:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-args.ozen:23
  |   let boiled = simmer(dashi, 5 min)
@@ -46,6 +62,10 @@ info SCH009 criticalPath annotation-args.ozen:28:8-28:13 args=["360 s"]: The cri
 --> annotation-args.ozen:28
  | recipe broth(servings: Count = 2) {
  |        ^~~~~
+info ASM013 callForm annotation-args.ozen:32:16-32:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> annotation-args.ozen:32
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-args.ozen:32:16-32:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-args.ozen:32
  |   let boiled = simmer(dashi, 5 min)
@@ -59,5 +79,5 @@ error TYP001 dimension annotation-args.ozen:34:70-34:74 args=["Mass", "Time"]: T
  |     plate perPerson on SoupBowl { boiled } @keepWarm(on: Stove, max: 30 g)
  |                                                                      ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=7 warnings=2 infos=6
+result error errors=7 warnings=2 infos=11
 exit 1

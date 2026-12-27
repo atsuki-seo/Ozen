@@ -16,6 +16,10 @@ error TYP041 concentrationMismatch read-first-concentration.ozen:11:22-11:32 arg
 --> read-first-concentration.ozen:11
  | recipe saltyBroth -> SaltyBroth {
  |                      ^~~~~~~~~~
+info ASM013 callForm read-first-concentration.ozen:16:16-16:38 args=["combine([water, salt])", "[water, salt] |> combine"]: combine([water, salt]) is written in call form; write [water, salt] |> combine
+--> read-first-concentration.ozen:16
+ |   let cooked = combine([water, salt])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath read-first-concentration.ozen:18:8-18:18 args=["0 s"]: The critical path is 0 s
 --> read-first-concentration.ozen:18
  | recipe plainBroth -> PlainBroth {
@@ -26,5 +30,9 @@ error TYP041 concentrationMismatch read-first-concentration.ozen:18:22-18:32 arg
 --> read-first-concentration.ozen:18
  | recipe plainBroth -> PlainBroth {
  |                      ^~~~~~~~~~
-result error errors=4 warnings=0 infos=2
+info ASM013 callForm read-first-concentration.ozen:23:16-23:38 args=["combine([water, salt])", "[water, salt] |> combine"]: combine([water, salt]) is written in call form; write [water, salt] |> combine
+--> read-first-concentration.ozen:23
+ |   let cooked = combine([water, salt])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=4 warnings=0 infos=4
 exit 1

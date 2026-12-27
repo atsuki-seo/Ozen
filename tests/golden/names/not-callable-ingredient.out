@@ -2,9 +2,13 @@ info SCH009 criticalPath not-callable-ingredient.ozen:1:8-1:13 args=["30 s"]: Th
 --> not-callable-ingredient.ozen:1
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm not-callable-ingredient.ozen:3:3-3:17 args=["discard(onion)", "onion |> discard"]: discard(onion) is written in call form; write onion |> discard
+--> not-callable-ingredient.ozen:3
+ |   discard(onion)
+ |   ^~~~~~~~~~~~~~
 error NAM020 notCallable not-callable-ingredient.ozen:4:16-4:21 args=["Onion", "ingredient"]: Onion is a ingredient: only an action can be called, and only a recipe can be made with make
 --> not-callable-ingredient.ozen:4
  |   let sliced = Onion(onion)
  |                ^~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

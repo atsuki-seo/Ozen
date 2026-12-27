@@ -15,9 +15,13 @@ info SCH009 criticalPath position-plate-coverage.ozen:5:8-5:13 args=["180 s"]: T
 --> position-plate-coverage.ozen:5
  | recipe salad(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 2) {
  |        ^~~~~
+info ASM013 callForm position-plate-coverage.ozen:7:14-7:27 args=["tear(lettuce)", "lettuce |> tear"]: tear(lettuce) is written in call form; write lettuce |> tear
+--> position-plate-coverage.ozen:7
+ |   let torn = tear(lettuce) @source(step: 1)
+ |              ^~~~~~~~~~~~~
 error KIT005 vesselMissing position-plate-coverage.ozen:9:5-9:46: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 --> position-plate-coverage.ozen:9
  |     plate perPerson { torn } @source(step: 2)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

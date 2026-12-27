@@ -150,10 +150,22 @@ info EST016 heatingNotJudged internal-allergens-twice.ozen:17:14-17:57 args=["bo
 --> internal-allergens-twice.ozen:17
  |   let done = odd |> boil(boilWater(boilingWater), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm internal-allergens-twice.ozen:17:26-17:49 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> internal-allergens-twice.ozen:17
+ |   let done = odd |> boil(boilWater(boilingWater), 3 min)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm internal-allergens-twice.ozen:18:3-18:16 args=["discard(done)", "done |> discard"]: discard(done) is written in call form; write done |> discard
+--> internal-allergens-twice.ozen:18
+ |   discard(done)
+ |   ^~~~~~~~~~~~~
 info EST016 heatingNotJudged internal-allergens-twice.ozen:19:14-19:60 args=["boil", "Odder", "done"]: boil is not checked against the estimates for Odder at done, for which they have no heating data; check that it is cooked through
 --> internal-allergens-twice.ozen:19
  |   let also = odder |> boil(boilWater(boilingWater2), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm internal-allergens-twice.ozen:19:28-19:52 args=["boilWater(boilingWater2)", "boilingWater2 |> boilWater"]: boilWater(boilingWater2) is written in call form; write boilingWater2 |> boilWater
+--> internal-allergens-twice.ozen:19
+ |   let also = odder |> boil(boilWater(boilingWater2), 3 min)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=36 warnings=0 infos=3
+result error errors=36 warnings=0 infos=6
 exit 1

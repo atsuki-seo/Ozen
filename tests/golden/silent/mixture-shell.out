@@ -2,9 +2,17 @@ info SCH009 criticalPath mixture-shell.ozen:2:8-2:16 args=["180 s"]: The critica
 --> mixture-shell.ozen:2
  | recipe friedEgg {
  |        ^~~~~~~~
+info ASM013 callForm mixture-shell.ozen:7:3-7:34 args=["fry(combine([egg, oil]), 3 min)", "combine([egg, oil]) |> fry(3 min)"]: fry(combine([egg, oil]), 3 min) is written in call form; write combine([egg, oil]) |> fry(3 min)
+--> mixture-shell.ozen:7
+ |   fry(combine([egg, oil]), 3 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm mixture-shell.ozen:7:7-7:26 args=["combine([egg, oil])", "[egg, oil] |> combine"]: combine([egg, oil]) is written in call form; write [egg, oil] |> combine
+--> mixture-shell.ozen:7
+ |   fry(combine([egg, oil]), 3 min)
+ |       ^~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired mixture-shell.ozen:7:7-7:26 args=["fry", "x", "combine([egg, oil])"]: combine([egg, oil]) is not in the state that fry needs for x
 --> mixture-shell.ozen:7
  |   fry(combine([egg, oil]), 3 min)
  |       ^~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

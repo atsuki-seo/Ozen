@@ -17,5 +17,9 @@ info ASM007 provisionalValue single-recipe-wrap.ozen:2:14-2:43 args=["plate"]: T
 --> single-recipe-wrap.ozen:2
  | recipe curry @vessel(DeepPlate or Donburi) {
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+info ASM013 callForm single-recipe-wrap.ozen:7:18-7:46 args=["simmer([pork, roux], 20 min)", "[pork, roux] |> simmer(20 min)"]: simmer([pork, roux], 20 min) is written in call form; write [pork, roux] |> simmer(20 min)
+--> single-recipe-wrap.ozen:7
+ |   let simmered = simmer([pork, roux], 20 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

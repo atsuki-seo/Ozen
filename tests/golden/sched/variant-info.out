@@ -2,9 +2,17 @@ schedule gohan level=2 cooks=1
   0..1800 (1800) %2 soak unattended [pot#1]
   1800..3900 (3300) %4 cookRice/pot by cook1 [stove#1, pot#1]
   total 3900
+info ASM013 callForm variant-info.ozen:12:16-12:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> variant-info.ozen:12
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm variant-info.ozen:13:16-13:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
+--> variant-info.ozen:13
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen variant-info.ozen:13:16-13:43 args=["cookRice", "pot", "cooker", "unavailable"]: cookRice uses pot ({ $reason })
 --> variant-info.ozen:13
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=3
 exit 0

@@ -1,8 +1,16 @@
+info ASM013 callForm make-inner.ozen:3:14-3:25 args=["peel(onion)", "onion |> peel"] via make-inner.ozen:10:15-10:45: peel(onion) is written in call form; write onion |> peel
+--> make-inner.ozen:3
+ |   let bare = peel(onion)
+ |              ^~~~~~~~~~~
 error TYP006 stateRequired make-inner.ozen:3:19-3:24 args=["peel", "x", "onion"] via make-inner.ozen:10:15-10:45: onion is not in the state that peel needs for x
 --> make-inner.ozen:3
  |   let bare = peel(onion)
  |                   ^~~~~
 info ASM007 provisionalValue make-inner.ozen:4:16-4:38 args=["cut"]: The time to cut is a provisional value
+--> make-inner.ozen:4
+ |   let sliced = cut(bare, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-inner.ozen:4:16-4:38 args=["cut(bare, slice, 2 mm)", "bare |> cut(slice, 2 mm)"] via make-inner.ozen:10:15-10:45: cut(bare, slice, 2 mm) is written in call form; write bare |> cut(slice, 2 mm)
 --> make-inner.ozen:4
  |   let sliced = cut(bare, slice, 2 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~
@@ -18,9 +26,13 @@ info ASM007 provisionalValue make-inner.ozen:9:16-9:27 args=["peel"]: The time t
 --> make-inner.ozen:9
  |   let peeled = peel(onion)
  |                ^~~~~~~~~~~
+info ASM013 callForm make-inner.ozen:9:16-9:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> make-inner.ozen:9
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
 info ASM007 provisionalValue make-inner.ozen:12:5-12:43 args=["plate"]: The time to plate is a provisional value
 --> make-inner.ozen:12
  |     plate perPerson on SmallBowl { salad }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=8
 exit 1

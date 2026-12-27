@@ -1,3 +1,7 @@
+info ASM013 callForm repeat-kitchen-typo.ozen:14:3-14:16 args=["discard(pork)", "pork |> discard"]: discard(pork) is written in call form; write pork |> discard
+--> repeat-kitchen-typo.ozen:14
+ |   discard(pork)
+ |   ^~~~~~~~~~~~~
 error NAM021 valueField repeat-kitchen-typo.ozen:15:22-15:41 args=["kitchen.pan", "capcity"]: kitchen.pan has no field capcity
 --> repeat-kitchen-typo.ozen:15
  |   repeat ceil(pork / kitchen.pan.capcity) {
@@ -6,5 +10,5 @@ info SCH002 kitchenDependent repeat-kitchen-typo.ozen:15:22-15:41 args=["kitchen
 --> repeat-kitchen-typo.ozen:15
  |   repeat ceil(pork / kitchen.pan.capcity) {
  |                      ^~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

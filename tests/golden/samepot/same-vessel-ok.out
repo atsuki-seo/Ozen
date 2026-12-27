@@ -2,5 +2,9 @@ info SCH009 criticalPath same-vessel-ok.ozen:1:8-1:16 args=["900 s"]: The critic
 --> same-vessel-ok.ozen:1
  | recipe porkSoup {
  |        ^~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm same-vessel-ok.ozen:7:14-7:43 args=["simmer([stock, water], 5 min)", "[stock, water] |> simmer(5 min)"]: simmer([stock, water], 5 min) is written in call form; write [stock, water] |> simmer(5 min)
+--> same-vessel-ok.ozen:7
+ |   let soup = simmer([stock, water], 5 min) @sameVessel
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

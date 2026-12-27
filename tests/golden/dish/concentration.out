@@ -6,6 +6,10 @@ info TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right", "S
 --> concentration.ozen:6
  | recipe right -> OnionSoup {
  |                 ^~~~~~~~~
+info ASM013 callForm concentration.ozen:12:14-12:79 args=["simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)", "[onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)
+--> concentration.ozen:12
+ |   let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: The critical path is 900 s
 --> concentration.ozen:14
  | recipe salty -> OnionSoup {
@@ -16,11 +20,15 @@ error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty",
 --> concentration.ozen:14
  | recipe salty -> OnionSoup {
  |                 ^~~~~~~~~
+info ASM013 callForm concentration.ozen:20:14-20:79 args=["simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)", "[onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)
+--> concentration.ozen:20
+ |   let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: The critical path is 960 s
 --> concentration.ozen:22
  | menu dinner {
  |      ^~~~~~
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=6
 exit 1
 info SCH009 criticalPath concentration.ozen:6:8-6:13 args=["900 s"]: The critical path is 900 s
 --> concentration.ozen:6
@@ -30,6 +38,10 @@ warning TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right",
 --> concentration.ozen:6
  | recipe right -> OnionSoup {
  |                 ^~~~~~~~~
+info ASM013 callForm concentration.ozen:12:14-12:79 args=["simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)", "[onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)
+--> concentration.ozen:12
+ |   let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: The critical path is 900 s
 --> concentration.ozen:14
  | recipe salty -> OnionSoup {
@@ -40,9 +52,13 @@ error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty",
 --> concentration.ozen:14
  | recipe salty -> OnionSoup {
  |                 ^~~~~~~~~
+info ASM013 callForm concentration.ozen:20:14-20:79 args=["simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)", "[onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), water, salt], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), water, salt] |> simmer(10 min)
+--> concentration.ozen:20
+ |   let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: The critical path is 960 s
 --> concentration.ozen:22
  | menu dinner {
  |      ^~~~~~
-result error errors=1 warnings=1 infos=3
+result error errors=1 warnings=1 infos=5
 exit 1

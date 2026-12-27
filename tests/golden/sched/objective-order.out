@@ -9,6 +9,26 @@ schedule dinner level=1 cooks=2
   2100..2160 (2118) %10 plate perPerson by cook2
   serve main at 2160
   total 2160
+info ASM013 callForm objective-order.ozen:9:12-9:20 args=["h1(pork)", "pork |> h1"]: h1(pork) is written in call form; write pork |> h1
+--> objective-order.ozen:9
+ |   let s0 = h1(pork)
+ |            ^~~~~~~~
+info ASM013 callForm objective-order.ozen:15:12-15:31 args=["rest(dashi, 10 min)", "dashi |> rest(10 min)"]: rest(dashi, 10 min) is written in call form; write dashi |> rest(10 min)
+--> objective-order.ozen:15
+ |   let s0 = rest(dashi, 10 min)
+ |            ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm objective-order.ozen:16:12-16:18 args=["h1(s0)", "s0 |> h1"]: h1(s0) is written in call form; write s0 |> h1
+--> objective-order.ozen:16
+ |   let s1 = h1(s0)
+ |            ^~~~~~
+info ASM013 callForm objective-order.ozen:22:12-22:32 args=["rest(carrot, 30 min)", "carrot |> rest(30 min)"]: rest(carrot, 30 min) is written in call form; write carrot |> rest(30 min)
+--> objective-order.ozen:22
+ |   let s0 = rest(carrot, 30 min)
+ |            ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm objective-order.ozen:23:12-23:18 args=["h1(s0)", "s0 |> h1"]: h1(s0) is written in call form; write s0 |> h1
+--> objective-order.ozen:23
+ |   let s1 = h1(s0)
+ |            ^~~~~~
 error SAF007 soilServed objective-order.ozen:23:12-23:18 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> objective-order.ozen:23
  |   let s1 = h1(s0)
@@ -21,5 +41,5 @@ info ASM007 provisionalValue objective-order.ozen:32:5-32:40 args=["plate"]: The
 --> objective-order.ozen:32
  |     plate perPerson on DeepPlate { c1 }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=7
 exit 1

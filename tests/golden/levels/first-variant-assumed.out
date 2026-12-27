@@ -10,6 +10,10 @@ info ASM007 provisionalValue first-variant-assumed.ozen:2:13-2:30 args=["plate"]
 --> first-variant-assumed.ozen:2
  | recipe rice @vessel(RiceBowl) {
  |             ^~~~~~~~~~~~~~~~~
+info ASM013 callForm first-variant-assumed.ozen:4:16-4:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> first-variant-assumed.ozen:4
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
 info ASM006 firstVariant first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "cooker", "pot, microwave"]: cookRice used the first candidate cooker (others: pot, microwave)
 --> first-variant-assumed.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
@@ -18,9 +22,13 @@ info ASM007 provisionalValue first-variant-assumed.ozen:5:16-5:43 args=["cookRic
 --> first-variant-assumed.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm first-variant-assumed.ozen:5:16-5:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
+--> first-variant-assumed.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> first-variant-assumed.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=6
+result ok errors=0 warnings=0 infos=8
 exit 0

@@ -2,6 +2,10 @@ info SCH009 criticalPath broth.ozen:1:8-1:13 args=["60 s"]: The critical path is
 --> broth.ozen:1
  | recipe broth {
  |        ^~~~~
+info ASM013 callForm broth.ozen:5:16-5:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> broth.ozen:5
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
 error TYP025 recordMark package.ozen:3:11-3:14 args=["record", "value"]: { $arg2 ->
     [kind] The kind of @record is missing or unknown
     [reason] @record needs a reason
@@ -16,5 +20,5 @@ error TYP025 recordMark package.ozen:3:11-3:14 args=["record", "value"]: { $arg2
 --> package.ozen:3
  |   record: yes
  |           ^~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -2,6 +2,10 @@ info SCH009 criticalPath liquid-order.ozen:6:8-6:19 args=["780 s"]: The critical
 --> liquid-order.ozen:6
  | recipe cabbageSoup -> CabbageSoup {
  |        ^~~~~~~~~~~
+info ASM013 callForm liquid-order.ozen:11:14-11:71 args=["simmer([cabbage |> cut(style: roughChop), water], 10 min)", "[cabbage |> cut(style: roughChop), water] |> simmer(10 min)"]: simmer([cabbage |> cut(style: roughChop), water], 10 min) is written in call form; write [cabbage |> cut(style: roughChop), water] |> simmer(10 min)
+--> liquid-order.ozen:11
+ |   let soup = simmer([cabbage |> cut(style: roughChop), water], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath liquid-order.ozen:13:6-13:12 args=["840 s"]: The critical path is 840 s
 --> liquid-order.ozen:13
  | menu dinner {
@@ -10,12 +14,16 @@ error TYP014 vesselLiquid liquid-order.ozen:16:36-16:40 args=["soup", "smallBowl
 --> liquid-order.ozen:16
  |     plate perPerson on smallBowl { soup }
  |                                    ^~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1
 info SCH009 criticalPath liquid-order.ozen:6:8-6:19 args=["780 s"]: The critical path is 780 s
 --> liquid-order.ozen:6
  | recipe cabbageSoup -> CabbageSoup {
  |        ^~~~~~~~~~~
+info ASM013 callForm liquid-order.ozen:11:14-11:71 args=["simmer([cabbage |> cut(style: roughChop), water], 10 min)", "[cabbage |> cut(style: roughChop), water] |> simmer(10 min)"]: simmer([cabbage |> cut(style: roughChop), water], 10 min) is written in call form; write [cabbage |> cut(style: roughChop), water] |> simmer(10 min)
+--> liquid-order.ozen:11
+ |   let soup = simmer([cabbage |> cut(style: roughChop), water], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath liquid-order.ozen:13:6-13:12 args=["840 s"]: The critical path is 840 s
 --> liquid-order.ozen:13
  | menu dinner {
@@ -24,5 +32,5 @@ error TYP014 vesselLiquid liquid-order.ozen:16:36-16:40 args=["soup", "smallBowl
 --> liquid-order.ozen:16
  |     plate perPerson on smallBowl { soup }
  |                                    ^~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

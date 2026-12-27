@@ -6,12 +6,20 @@ info SCH009 criticalPath recipes/karaage.ozen:3:8-3:15 args=["5880 s"]: The crit
 --> recipes/karaage.ozen:3
  | recipe karaage {
  |        ^~~~~~~
+info ASM013 callForm recipes/karaage.ozen:8:15-8:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> recipes/karaage.ozen:8
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm recipes/karaage.ozen:9:16-9:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> recipes/karaage.ozen:9
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait recipes/karaage.ozen:9:16-9:34 args=["Chicken", "5400 s", "3600 s"]: Chicken waits 5400 s in a row, longer than the 3600 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> recipes/karaage.ozen:9
  |   let cooled = rest(fried, 1.5 h)
  |                ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=4
 exit 0
 bundle {
   std: "{{STD_VERSION}}"

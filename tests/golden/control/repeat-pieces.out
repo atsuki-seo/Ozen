@@ -7,6 +7,14 @@ info SCH009 criticalPath repeat-pieces.ozen:2:8-2:13 args=["30 s"]: The critical
 --> repeat-pieces.ozen:2
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm repeat-pieces.ozen:7:3-7:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> repeat-pieces.ozen:7
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm repeat-pieces.ozen:8:13-8:29 args=["fry(pork, 5 foo)", "pork |> fry(5 foo)"]: fry(pork, 5 foo) is written in call form; write pork |> fry(5 foo)
+--> repeat-pieces.ozen:8
+ |   let bad = fry(pork, 5 foo)
+ |             ^~~~~~~~~~~~~~~~
 error NAM011 unknownUnit repeat-pieces.ozen:8:23-8:28 args=["foo"]: The unit foo is not defined
 --> repeat-pieces.ozen:8
  |   let bad = fry(pork, 5 foo)
@@ -55,5 +63,5 @@ error TYP015 type repeat-pieces.ozen:20:10-20:16 args=["Count", "Range"]: The ty
 --> repeat-pieces.ozen:20
  |   repeat 100001 { let apple = 1 }
  |          ^~~~~~
-result error errors=12 warnings=0 infos=1
+result error errors=12 warnings=0 infos=3
 exit 1

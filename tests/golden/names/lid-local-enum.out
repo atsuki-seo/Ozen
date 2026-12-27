@@ -6,13 +6,37 @@ info SCH009 criticalPath lid-local-enum.ozen:3:8-3:12 args=["900 s"]: The critic
 --> lid-local-enum.ozen:3
  | recipe soup {
  |        ^~~~
+info ASM013 callForm lid-local-enum.ozen:8:17-8:85 args=["simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: covered)", "[cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: covered)"]: simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: covered) is written in call form; write [cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: covered)
+--> lid-local-enum.ozen:8
+ |   let covered = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: covered)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-local-enum.ozen:8:25-8:54 args=["cut(peel(onion), slice, 3 mm)", "peel(onion) |> cut(slice, 3 mm)"]: cut(peel(onion), slice, 3 mm) is written in call form; write peel(onion) |> cut(slice, 3 mm)
+--> lid-local-enum.ozen:8
+ |   let covered = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: covered)
+ |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-local-enum.ozen:8:29-8:40 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> lid-local-enum.ozen:8
+ |   let covered = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: covered)
+ |                             ^~~~~~~~~~~
 info SCH009 criticalPath lid-local-enum.ozen:10:8-10:18 args=["900 s"]: The critical path is 900 s
 --> lid-local-enum.ozen:10
  | recipe localValue {
  |        ^~~~~~~~~~
+info ASM013 callForm lid-local-enum.ozen:15:14-15:79 args=["simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: shut)", "[cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: shut)"]: simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: shut) is written in call form; write [cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: shut)
+--> lid-local-enum.ozen:15
+ |   let shut = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: shut)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-local-enum.ozen:15:22-15:51 args=["cut(peel(onion), slice, 3 mm)", "peel(onion) |> cut(slice, 3 mm)"]: cut(peel(onion), slice, 3 mm) is written in call form; write peel(onion) |> cut(slice, 3 mm)
+--> lid-local-enum.ozen:15
+ |   let shut = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: shut)
+ |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-local-enum.ozen:15:26-15:37 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> lid-local-enum.ozen:15
+ |   let shut = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: shut)
+ |                          ^~~~~~~~~~~
 error TYP013 axisValue lid-local-enum.ozen:15:74-15:78 args=["Lid", "shut"]: Lid has no value shut
 --> lid-local-enum.ozen:15
  |   let shut = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: shut)
  |                                                                          ^~~~
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=9
 exit 1

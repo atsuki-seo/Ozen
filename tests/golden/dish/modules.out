@@ -6,6 +6,10 @@ warning OZN901 big modules.ozen:11:31-11:35: big
 --> modules.ozen:11
  |   recipe soup(servings: 2) -> Soup {
  |                               ^~~~
+info ASM013 callForm modules.ozen:16:20-16:79 args=["simmer([onion |> peel |> cut(style: slice), dashi], 10 min)", "[onion |> peel |> cut(style: slice), dashi] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), dashi], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), dashi] |> simmer(10 min)
+--> modules.ozen:16
+ |     let simmered = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+ |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged modules.ozen:16:20-16:79 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> modules.ozen:16
  |     let simmered = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
@@ -27,5 +31,5 @@ error TYP014 vesselLiquid modules.ozen:25:38-25:42 args=["bowl", "FlatPlate"]: b
  |       plate perPerson on FlatPlate { bowl }
  |                                      ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=1 infos=4
+result error errors=2 warnings=1 infos=5
 exit 1

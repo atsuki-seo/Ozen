@@ -7,9 +7,17 @@ info SCH009 criticalPath range-units-steps.ozen:2:8-2:18 args=["330 s"]: The cri
 --> range-units-steps.ozen:2
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
+info ASM013 callForm range-units-steps.ozen:6:15-6:46 args=["fry(egg |> crack, 3 min..5 min)", "egg |> crack |> fry(3 min..5 min)"]: fry(egg |> crack, 3 min..5 min) is written in call form; write egg |> crack |> fry(3 min..5 min)
+--> range-units-steps.ozen:6
+ |   let fried = fry(egg |> crack, 3 min..5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm range-units-steps.ozen:7:15-7:39 args=["fry(fried, 5 min..3 min)", "fried |> fry(5 min..3 min)"]: fry(fried, 5 min..3 min) is written in call form; write fried |> fry(5 min..3 min)
+--> range-units-steps.ozen:7
+ |   let again = fry(fried, 5 min..3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 error TYP033 reversedRange range-units-steps.ozen:7:26-7:38 args=["5 min..3 min"]: The range 5 min..3 min runs from high to low; write the smaller end first
 --> range-units-steps.ozen:7
  |   let again = fry(fried, 5 min..3 min)
  |                          ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

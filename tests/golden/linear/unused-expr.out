@@ -2,9 +2,21 @@ info SCH009 criticalPath unused-expr.ozen:1:8-1:16 args=["780 s"]: The critical 
 --> unused-expr.ozen:1
  | recipe misoSoup {
  |        ^~~~~~~~
+info ASM013 callForm unused-expr.ozen:7:3-7:25 args=["cut(tofu, dice, 15 mm)", "tofu |> cut(dice, 15 mm)"]: cut(tofu, dice, 15 mm) is written in call form; write tofu |> cut(dice, 15 mm)
+--> unused-expr.ozen:7
+ |   cut(tofu, dice, 15 mm)
+ |   ^~~~~~~~~~~~~~~~~~~~~~
 error LIN006 unended unused-expr.ozen:7:3-7:25 args=["cut(tofu, dice, 15 mm)", "Tofu<form: pieces(dice, 15 mm)>"]: cut(tofu, dice, 15 mm) (Tofu<form: pieces(dice, 15 mm)>) never ends: serve it, give it to a step, store it or discard it
 --> unused-expr.ozen:7
  |   cut(tofu, dice, 15 mm)
  |   ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm unused-expr.ozen:8:16-8:32 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> unused-expr.ozen:8
+ |   let boiled = boilWater(water)
+ |                ^~~~~~~~~~~~~~~~
+info ASM013 callForm unused-expr.ozen:9:3-9:31 args=["dissolve(miso, into: boiled)", "miso |> dissolve(into: boiled)"]: dissolve(miso, into: boiled) is written in call form; write miso |> dissolve(into: boiled)
+--> unused-expr.ozen:9
+ |   dissolve(miso, into: boiled)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=4
 exit 1

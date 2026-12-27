@@ -2,10 +2,14 @@ info SCH009 criticalPath liquid-maybe-deny.ozen:2:8-2:16 args=["960 s"]: The cri
 --> liquid-maybe-deny.ozen:2
  | recipe thinSoup {
  |        ^~~~~~~~
+info ASM013 callForm liquid-maybe-deny.ozen:8:14-8:45 args=["simmer([water, onions], 10 min)", "[water, onions] |> simmer(10 min)"]: simmer([water, onions], 10 min) is written in call form; write [water, onions] |> simmer(10 min)
+--> liquid-maybe-deny.ozen:8
+ |   let soup = simmer([water, onions], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST002 liquidOnDryVessel liquid-maybe-deny.ozen:10:36-10:40 args=["soup", "FlatPlate"]: soup holds much liquid and may spill from FlatPlate
 --> liquid-maybe-deny.ozen:10
  |     plate perPerson on FlatPlate { soup } @deny(liquidOnDryVessel)
  |                                    ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

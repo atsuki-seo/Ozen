@@ -2,6 +2,10 @@ info SCH009 criticalPath enum-other-enum.ozen:2:8-2:20 args=["180 s"]: The criti
 --> enum-other-enum.ozen:2
  | recipe slicedCarrot {
  |        ^~~~~~~~~~~~
+info ASM013 callForm enum-other-enum.ozen:6:3-6:25 args=["cut(carrot, low, 3 mm)", "carrot |> cut(low, 3 mm)"]: cut(carrot, low, 3 mm) is written in call form; write carrot |> cut(low, 3 mm)
+--> enum-other-enum.ozen:6
+ |   cut(carrot, low, 3 mm)
+ |   ^~~~~~~~~~~~~~~~~~~~~~
 error TYP013 axisValue enum-other-enum.ozen:6:15-6:18 args=["CutStyle", "low"]: CutStyle has no value low
 --> enum-other-enum.ozen:6
  |   cut(carrot, low, 3 mm)
@@ -10,6 +14,10 @@ info SCH009 criticalPath enum-other-enum.ozen:8:8-8:17 args=["180 s"]: The criti
 --> enum-other-enum.ozen:8
  | recipe friedPork {
  |        ^~~~~~~~~
+info ASM013 callForm enum-other-enum.ozen:12:3-12:31 args=["fry(pork, 3 min, heat: hard)", "pork |> fry(3 min, heat: hard)"]: fry(pork, 3 min, heat: hard) is written in call form; write pork |> fry(3 min, heat: hard)
+--> enum-other-enum.ozen:12
+ |   fry(pork, 3 min, heat: hard)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM001 undefined enum-other-enum.ozen:12:26-12:30 args=["hard"]: hard is not defined
 --> enum-other-enum.ozen:12
  |   fry(pork, 3 min, heat: hard)
@@ -18,5 +26,9 @@ info SCH009 criticalPath enum-other-enum.ozen:14:8-14:20 args=["180 s"]: The cri
 --> enum-other-enum.ozen:14
  | recipe friedCabbage {
  |        ^~~~~~~~~~~~
-result error errors=2 warnings=0 infos=3
+info ASM013 callForm enum-other-enum.ozen:18:3-18:36 args=["fry(cabbage, 3 min, heat: medium)", "cabbage |> fry(3 min, heat: medium)"]: fry(cabbage, 3 min, heat: medium) is written in call form; write cabbage |> fry(3 min, heat: medium)
+--> enum-other-enum.ozen:18
+ |   fry(cabbage, 3 min, heat: medium)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=6
 exit 1

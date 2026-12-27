@@ -5,5 +5,9 @@ info SCH009 criticalPath range-units-ingredient.ozen:2:8-2:11 args=["120 s"]: Th
 --> range-units-ingredient.ozen:2
  | recipe tea {
  |        ^~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm range-units-ingredient.ozen:6:15-6:25 args=["mix(sugar)", "sugar |> mix"]: mix(sugar) is written in call form; write sugar |> mix
+--> range-units-ingredient.ozen:6
+ |   let sweet = mix(sugar)
+ |               ^~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

@@ -2,18 +2,34 @@ info SCH009 criticalPath serve-leaves.ozen:8:8-8:17 args=["2160 s"]: The critica
 --> serve-leaves.ozen:8
  | recipe withJelly -> ColdSalad {
  |        ^~~~~~~~~
+info ASM013 callForm serve-leaves.ozen:13:15-13:84 args=["combine([tomato |> wash |> cut(style: slice) |> chill(30 min), agar])", "[tomato |> wash |> cut(style: slice) |> chill(30 min), agar] |> combine"]: combine([tomato |> wash |> cut(style: slice) |> chill(30 min), agar]) is written in call form; write [tomato |> wash |> cut(style: slice) |> chill(30 min), agar] |> combine
+--> serve-leaves.ozen:13
+ |   let salad = combine([tomato |> wash |> cut(style: slice) |> chill(30 min), agar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-leaves.ozen:15:8-15:14 args=["2160 s"]: The critical path is 2160 s
 --> serve-leaves.ozen:15
  | recipe salted -> ColdSalad {
  |        ^~~~~~
+info ASM013 callForm serve-leaves.ozen:21:15-21:94 args=["combine([tomato |> wash |> cut(style: slice) |> chill(30 min), salt, dressing])", "[tomato |> wash |> cut(style: slice) |> chill(30 min), salt, dressing] |> combine"]: combine([tomato |> wash |> cut(style: slice) |> chill(30 min), salt, dressing]) is written in call form; write [tomato |> wash |> cut(style: slice) |> chill(30 min), salt, dressing] |> combine
+--> serve-leaves.ozen:21
+ |   let salad = combine([tomato |> wash |> cut(style: slice) |> chill(30 min), salt, dressing])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-leaves.ozen:23:8-23:15 args=["2160 s"]: The critical path is 2160 s
 --> serve-leaves.ozen:23
  | recipe crunchy -> ColdSalad {
  |        ^~~~~~~
+info ASM013 callForm serve-leaves.ozen:28:15-28:90 args=["combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cornflakes])", "[tomato |> wash |> cut(style: slice) |> chill(30 min), cornflakes] |> combine"]: combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cornflakes]) is written in call form; write [tomato |> wash |> cut(style: slice) |> chill(30 min), cornflakes] |> combine
+--> serve-leaves.ozen:28
+ |   let salad = combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cornflakes])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-leaves.ozen:30:8-30:14 args=["2160 s"]: The critical path is 2160 s
 --> serve-leaves.ozen:30
  | recipe brothy -> ColdSalad {
  |        ^~~~~~
+info ASM013 callForm serve-leaves.ozen:36:15-36:90 args=["combine([tomato |> wash |> cut(style: slice) |> chill(30 min), dashi, oil])", "[tomato |> wash |> cut(style: slice) |> chill(30 min), dashi, oil] |> combine"]: combine([tomato |> wash |> cut(style: slice) |> chill(30 min), dashi, oil]) is written in call form; write [tomato |> wash |> cut(style: slice) |> chill(30 min), dashi, oil] |> combine
+--> serve-leaves.ozen:36
+ |   let salad = combine([tomato |> wash |> cut(style: slice) |> chill(30 min), dashi, oil])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-leaves.ozen:38:6-38:11 args=["2220 s"]: The critical path is 2220 s
 --> serve-leaves.ozen:38
  | menu lunch {
@@ -24,5 +40,5 @@ error TYP042 serveTemperature serve-leaves.ozen:46:36-46:42 args=["topped", "chi
 --> serve-leaves.ozen:46
  |     plate perPerson on FlatPlate { topped }
  |                                    ^~~~~~
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=9
 exit 1

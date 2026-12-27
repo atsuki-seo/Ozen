@@ -18,6 +18,10 @@ info EST016 heatingNotJudged internal-typeDepth-over.ozen:43:13-43:57 args=["boi
 --> internal-typeDepth-over.ozen:43
  |   let tip = leaf |> boil(boilWater(boilingWater), 3 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm internal-typeDepth-over.ozen:43:26-43:49 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> internal-typeDepth-over.ozen:43
+ |   let tip = leaf |> boil(boilWater(boilingWater), 3 min)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=2
+result error errors=3 warnings=0 infos=3
 exit 1

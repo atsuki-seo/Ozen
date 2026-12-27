@@ -2,5 +2,9 @@ info SCH009 criticalPath main.ozen:2:8-2:11 args=["30 s"]: The critical path is 
 --> main.ozen:2
  | recipe tea {
  |        ^~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm main.ozen:4:3-4:16 args=["discard(milk)", "milk |> discard"]: discard(milk) is written in call form; write milk |> discard
+--> main.ozen:4
+ |   discard(milk)
+ |   ^~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

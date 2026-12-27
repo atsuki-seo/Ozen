@@ -14,5 +14,9 @@ info SCH009 criticalPath concentration-field.ozen:12:8-12:12 args=["0 s"]: The c
 --> concentration-field.ozen:12
  | recipe soup -> Soup {
  |        ^~~~
-result error errors=3 warnings=0 infos=1
+info ASM013 callForm concentration-field.ozen:17:15-17:37 args=["combine([water, salt])", "[water, salt] |> combine"]: combine([water, salt]) is written in call form; write [water, salt] |> combine
+--> concentration-field.ozen:17
+ |   let mixed = combine([water, salt])
+ |               ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=3 warnings=0 infos=2
 exit 1

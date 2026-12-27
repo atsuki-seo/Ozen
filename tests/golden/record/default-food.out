@@ -22,9 +22,17 @@ error REC004 positionMissing default-food.ozen:7:3-7:38 args=["tear"]: tear has 
 --> default-food.ozen:7
  |   let plated = plateUp(tear(lettuce))
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-food.ozen:7:16-7:38 args=["plateUp(tear(lettuce))", "tear(lettuce) |> plateUp"]: plateUp(tear(lettuce)) is written in call form; write tear(lettuce) |> plateUp
+--> default-food.ozen:7
+ |   let plated = plateUp(tear(lettuce))
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument default-food.ozen:7:16-7:38 args=["plateUp", "time", "1 min"]: plateUp takes time from its definition (1 min); write the value, [any amount] or [unstated]
 --> default-food.ozen:7
  |   let plated = plateUp(tear(lettuce))
  |                ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=6 warnings=0 infos=1
+info ASM013 callForm default-food.ozen:7:24-7:37 args=["tear(lettuce)", "lettuce |> tear"]: tear(lettuce) is written in call form; write lettuce |> tear
+--> default-food.ozen:7
+ |   let plated = plateUp(tear(lettuce))
+ |                        ^~~~~~~~~~~~~
+result error errors=6 warnings=0 infos=3
 exit 1

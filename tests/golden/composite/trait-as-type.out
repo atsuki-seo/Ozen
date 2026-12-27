@@ -2,10 +2,18 @@ info SCH009 criticalPath trait-as-type.ozen:13:8-13:12 args=["600 s"]: The criti
 --> trait-as-type.ozen:13
  | recipe stew(base: Meat) {
  |        ^~~~
+info ASM013 callForm trait-as-type.ozen:14:16-14:36 args=["simmer(base, 10 min)", "base |> simmer(10 min)"]: simmer(base, 10 min) is written in call form; write base |> simmer(10 min)
+--> trait-as-type.ozen:14
+ |   let stewed = simmer(base, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath trait-as-type.ozen:16:8-16:13 args=["0 s"]: The critical path is 0 s
 --> trait-as-type.ozen:16
  | recipe mixed {
  |        ^~~~~
+info ASM013 callForm trait-as-type.ozen:21:16-21:38 args=["combine([pork, onion])", "[pork, onion] |> combine"]: combine([pork, onion]) is written in call form; write [pork, onion] |> combine
+--> trait-as-type.ozen:21
+ |   let mixedX = combine([pork, onion])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked trait-as-type.ozen:21:16-21:38 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> trait-as-type.ozen:21
  |   let mixedX = combine([pork, onion])
@@ -14,6 +22,10 @@ info SCH009 criticalPath trait-as-type.ozen:23:8-23:13 args=["0 s"]: The critica
 --> trait-as-type.ozen:23
  | recipe meats -> Meat {
  |        ^~~~~
+info ASM013 callForm trait-as-type.ozen:28:16-28:37 args=["combine([pork, beef])", "[pork, beef] |> combine"]: combine([pork, beef]) is written in call form; write [pork, beef] |> combine
+--> trait-as-type.ozen:28
+ |   let mixedX = combine([pork, beef])
+ |                ^~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked trait-as-type.ozen:28:16-28:37 args=["Beef", "raw"]: Beef is undercooked (raw)
 --> trait-as-type.ozen:28
  |   let mixedX = combine([pork, beef])
@@ -26,14 +38,30 @@ info SCH009 criticalPath trait-as-type.ozen:30:8-30:14 args=["120 s"]: The criti
 --> trait-as-type.ozen:30
  | recipe direct {
  |        ^~~~~~
+info ASM013 callForm trait-as-type.ozen:38:15-38:36 args=["proteinOnly([p1, o1])", "[p1, o1] |> proteinOnly"]: proteinOnly([p1, o1]) is written in call form; write [p1, o1] |> proteinOnly
+--> trait-as-type.ozen:38
+ |   let first = proteinOnly([p1, o1])
+ |               ^~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired trait-as-type.ozen:38:32-38:34 args=["proteinOnly", "x", "o1"]: o1 is not in the state that proteinOnly needs for x
 --> trait-as-type.ozen:38
  |   let first = proteinOnly([p1, o1])
  |                                ^~
+info ASM013 callForm trait-as-type.ozen:39:16-39:33 args=["combine([p2, o2])", "[p2, o2] |> combine"]: combine([p2, o2]) is written in call form; write [p2, o2] |> combine
+--> trait-as-type.ozen:39
+ |   let mixedX = combine([p2, o2])
+ |                ^~~~~~~~~~~~~~~~~
+info ASM013 callForm trait-as-type.ozen:40:16-40:35 args=["proteinOnly(mixedX)", "mixedX |> proteinOnly"]: proteinOnly(mixedX) is written in call form; write mixedX |> proteinOnly
+--> trait-as-type.ozen:40
+ |   let second = proteinOnly(mixedX)
+ |                ^~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired trait-as-type.ozen:40:28-40:34 args=["proteinOnly", "x", "mixedX"]: mixedX is not in the state that proteinOnly needs for x
 --> trait-as-type.ozen:40
  |   let second = proteinOnly(mixedX)
  |                            ^~~~~~
+info ASM013 callForm trait-as-type.ozen:41:15-41:44 args=["meatIn([beef, first, second])", "[beef, first, second] |> meatIn"]: meatIn([beef, first, second]) is written in call form; write [beef, first, second] |> meatIn
+--> trait-as-type.ozen:41
+ |   let third = meatIn([beef, first, second])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked trait-as-type.ozen:41:15-41:44 args=["Beef", "raw"]: Beef is undercooked (raw)
 --> trait-as-type.ozen:41
  |   let third = meatIn([beef, first, second])
@@ -50,5 +78,9 @@ error TYP006 stateRequired trait-as-type.ozen:45:32-45:37 args=["stew", "base", 
 --> trait-as-type.ozen:45
  |   let second = make stew(base: first)
  |                                ^~~~~
-result error errors=8 warnings=0 infos=5
+info ASM013 callForm trait-as-type.ozen:46:3-46:18 args=["discard(second)", "second |> discard"]: discard(second) is written in call form; write second |> discard
+--> trait-as-type.ozen:46
+ |   discard(second)
+ |   ^~~~~~~~~~~~~~~
+result error errors=8 warnings=0 infos=13
 exit 1

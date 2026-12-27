@@ -1,6 +1,10 @@
+info ASM013 callForm count-short.ozen:9:16-9:27 args=["stewB(pork)", "pork |> stewB"]: stewB(pork) is written in call form; write pork |> stewB
+--> count-short.ozen:9
+ |   let stewed = stewB(pork)
+ |                ^~~~~~~~~~~
 error KIT003 vesselShortage count-short.ozen:14:5-14:44 args=["Donburi", "4", "3"]: Not enough Donburi (needs 4, has 3)
 --> count-short.ozen:14
  |     plate perPerson on Donburi { stewBowl }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

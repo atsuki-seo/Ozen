@@ -11,17 +11,33 @@ info SCH009 criticalPath ingredient-param.ozen:8:8-8:12 args=["120 s"]: The crit
 --> ingredient-param.ozen:8
  | recipe bowl @allow(unended) {
  |        ^~~~
+info ASM013 callForm ingredient-param.ozen:15:12-15:22 args=["sear(beef)", "beef |> sear"]: sear(beef) is written in call form; write beef |> sear
+--> ingredient-param.ozen:15
+ |   let b1 = sear(beef)
+ |            ^~~~~~~~~~
+info ASM013 callForm ingredient-param.ozen:16:12-16:22 args=["sear(pork)", "pork |> sear"]: sear(pork) is written in call form; write pork |> sear
+--> ingredient-param.ozen:16
+ |   let b2 = sear(pork)
+ |            ^~~~~~~~~~
 error TYP006 stateRequired ingredient-param.ozen:16:17-16:21 args=["sear", "x", "pork"]: pork is not in the state that sear needs for x
 --> ingredient-param.ozen:16
  |   let b2 = sear(pork)
  |                 ^~~~
+info ASM013 callForm ingredient-param.ozen:17:12-17:25 args=["polish(onion)", "onion |> polish"]: polish(onion) is written in call form; write onion |> polish
+--> ingredient-param.ozen:17
+ |   let r2 = polish(onion)
+ |            ^~~~~~~~~~~~~
 error TYP006 stateRequired ingredient-param.ozen:17:19-17:24 args=["polish", "x", "onion"]: onion is not in the state that polish needs for x
 --> ingredient-param.ozen:17
  |   let r2 = polish(onion)
  |                   ^~~~~
+info ASM013 callForm ingredient-param.ozen:18:12-18:24 args=["polish(rice)", "rice |> polish"]: polish(rice) is written in call form; write rice |> polish
+--> ingredient-param.ozen:18
+ |   let r1 = polish(rice)
+ |            ^~~~~~~~~~~~
 error SAF001 undercooked ingredient-param.ozen:18:12-18:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> ingredient-param.ozen:18
  |   let r1 = polish(rice)
  |            ^~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=5
 exit 1

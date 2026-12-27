@@ -18,5 +18,9 @@ info ASM007 provisionalValue assumptions-as-info.ozen:4:3-4:16 args=["discard"]:
 --> assumptions-as-info.ozen:4
  |   discard(salt)
  |   ^~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=4
+info ASM013 callForm assumptions-as-info.ozen:4:3-4:16 args=["discard(salt)", "salt |> discard"]: discard(salt) is written in call form; write salt |> discard
+--> assumptions-as-info.ozen:4
+ |   discard(salt)
+ |   ^~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=5
 exit 0

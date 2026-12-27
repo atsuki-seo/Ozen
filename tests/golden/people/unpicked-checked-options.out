@@ -1,3 +1,7 @@
+info ASM013 callForm unpicked-checked-options.ozen:9:16-9:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> unpicked-checked-options.ozen:9
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked unpicked-checked-options.ozen:9:16-9:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> unpicked-checked-options.ozen:9
  |   let washed = wash(rice)
@@ -10,6 +14,10 @@ error SAF008 safetyUnknown unpicked-checked-options.ozen:13:5-13:17 args=["Flour
 --> unpicked-checked-options.ozen:13
  |     flour: 100 g
  |     ^~~~~~~~~~~~
+info ASM013 callForm unpicked-checked-options.ozen:16:15-16:34 args=["mix([flour, water])", "[flour, water] |> mix"]: mix([flour, water]) is written in call form; write [flour, water] |> mix
+--> unpicked-checked-options.ozen:16
+ |   let mixed = mix([flour, water])
+ |               ^~~~~~~~~~~~~~~~~~~
 error LIN006 unended unpicked-checked-options.ozen:19:7-19:11 args=["base", "Mixture<contains Flour, contains Water>"]: base (Mixture<contains Flour, contains Water>) never ends: serve it, give it to a step, store it or discard it
 --> unpicked-checked-options.ozen:19
  |   let base = make dough
@@ -58,5 +66,5 @@ error NAM001 undefined unpicked-checked-options.ozen:23:24-23:29 args=["Plate", 
 --> unpicked-checked-options.ozen:23
  |     plate perPerson on Plate { bread }
  |                        ^~~~~
-result error errors=15 warnings=0 infos=0
+result error errors=15 warnings=0 infos=2
 exit 1

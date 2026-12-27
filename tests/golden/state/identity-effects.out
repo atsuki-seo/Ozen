@@ -37,6 +37,10 @@ info SCH009 criticalPath identity-effects.ozen:17:8-17:17 args=["1800 s"]: The c
 --> identity-effects.ozen:17
  | recipe leftovers {
  |        ^~~~~~~~~
+info ASM013 callForm identity-effects.ozen:20:3-20:18 args=["discard(warmed)", "warmed |> discard"]: discard(warmed) is written in call form; write warmed |> discard
+--> identity-effects.ozen:20
+ |   discard(warmed)
+ |   ^~~~~~~~~~~~~~~
 error SAF007 soilServed identity-effects.ozen:21:17-21:44 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> identity-effects.ozen:21
  |   let chilled = carrot / 2 |> chill(30 min)
@@ -45,5 +49,9 @@ info SCH009 criticalPath identity-effects.ozen:23:8-23:13 args=["930 s"]: The cr
 --> identity-effects.ozen:23
  | recipe salad {
  |        ^~~~~
-result error errors=1 warnings=0 infos=5
+info ASM013 callForm identity-effects.ozen:28:18-28:45 args=["season(cabbage, with: salt)", "cabbage |> season(with: salt)"]: season(cabbage, with: salt) is written in call form; write cabbage |> season(with: salt)
+--> identity-effects.ozen:28
+ |   let seasoned = season(cabbage, with: salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=7
 exit 1

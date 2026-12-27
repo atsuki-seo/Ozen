@@ -6,11 +6,19 @@ error SAF008 safetyUnknown unknown-redeclared.ozen:13:5-13:21 args=["Roll", "NAM
 --> unknown-redeclared.ozen:13
  |     roll: Roll 1 pcs
  |     ^~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=0
+info ASM013 callForm unknown-redeclared.ozen:15:16-15:39 args=["cut(roll, style: slice)", "roll |> cut(style: slice)"]: cut(roll, style: slice) is written in call form; write roll |> cut(style: slice)
+--> unknown-redeclared.ozen:15
+ |   let sliced = cut(roll, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=1
 exit 1
 error SAF008 safetyUnknown unknown-redeclared.ozen:13:5-13:21 args=["Roll", "NAM004"]: The safety of Roll cannot be checked because of the error NAM004; fix that error
 --> unknown-redeclared.ozen:13
  |     roll: Roll 1 pcs
  |     ^~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+info ASM013 callForm unknown-redeclared.ozen:15:16-15:39 args=["cut(roll, style: slice)", "roll |> cut(style: slice)"]: cut(roll, style: slice) is written in call form; write roll |> cut(style: slice)
+--> unknown-redeclared.ozen:15
+ |   let sliced = cut(roll, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=1
 exit 1

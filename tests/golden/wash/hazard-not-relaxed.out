@@ -7,9 +7,17 @@ error SAF003 unwashedHazard hazard-not-relaxed.ozen:10:12-10:18 args=["Hazard"]:
 --> hazard-not-relaxed.ozen:10
  | rule after Hazard: none
  |            ^~~~~~
+info ASM013 callForm hazard-not-relaxed.ozen:21:16-21:26 args=["mark(pork)", "pork |> mark"]: mark(pork) is written in call form; write pork |> mark
+--> hazard-not-relaxed.ozen:21
+ |   let marked = mark(pork)
+ |                ^~~~~~~~~~
+info ASM013 callForm hazard-not-relaxed.ozen:22:17-22:34 args=["touch(c1, marked)", "c1 |> touch(marked)"]: touch(c1, marked) is written in call form; write c1 |> touch(marked)
+--> hazard-not-relaxed.ozen:22
+ |   let touched = touch(c1, marked)
+ |                 ^~~~~~~~~~~~~~~~~
 info SCH006 washInserted hazard-not-relaxed.ozen:22:17-22:34 args=["board#1", "rawMeat"]: A wash of board#1 was inserted (dirt: rawMeat)
 --> hazard-not-relaxed.ozen:22
  |   let touched = touch(c1, marked)
  |                 ^~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

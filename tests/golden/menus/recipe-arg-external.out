@@ -14,5 +14,9 @@ info ASM003 externalIngredient recipe-arg-external.ozen:2:21-2:25 args=["pork", 
 --> recipe-arg-external.ozen:2
  | recipe ramenTopping(pork: Pork<form: pieces>) {
  |                     ^~~~
-result ok errors=0 warnings=0 infos=4
+info ASM013 callForm recipe-arg-external.ozen:3:15-3:31 args=["fry(pork, 3 min)", "pork |> fry(3 min)"]: fry(pork, 3 min) is written in call form; write pork |> fry(3 min)
+--> recipe-arg-external.ozen:3
+ |   let fried = fry(pork, 3 min)
+ |               ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0

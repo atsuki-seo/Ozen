@@ -6,6 +6,18 @@ info SCH009 criticalPath wait-sum.ozen:3:8-3:16 args=["9480 s"]: The critical pa
 --> wait-sum.ozen:3
  | recipe twoRests {
  |        ^~~~~~~~
+info ASM013 callForm wait-sum.ozen:5:15-5:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-sum.ozen:5
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:6:15-6:31 args=["rest(fried, 1 h)", "fried |> rest(1 h)"]: rest(fried, 1 h) is written in call form; write fried |> rest(1 h)
+--> wait-sum.ozen:6
+ |   let first = rest(fried, 1 h)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:7:16-7:34 args=["rest(first, 1.5 h)", "first |> rest(1.5 h)"]: rest(first, 1.5 h) is written in call form; write first |> rest(1.5 h)
+--> wait-sum.ozen:7
+ |   let second = rest(first, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-sum.ozen:7:16-7:34 args=["Chicken", "9000 s", "7200 s"]: Chicken waits 9000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:7
  |   let second = rest(first, 1.5 h)
@@ -14,6 +26,22 @@ info SCH009 criticalPath wait-sum.ozen:9:8-9:18 args=["9480 s"]: The critical pa
 --> wait-sum.ozen:9
  | recipe threeRests {
  |        ^~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:11:15-11:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-sum.ozen:11
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:12:15-12:31 args=["rest(fried, 1 h)", "fried |> rest(1 h)"]: rest(fried, 1 h) is written in call form; write fried |> rest(1 h)
+--> wait-sum.ozen:12
+ |   let first = rest(fried, 1 h)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:13:16-13:32 args=["rest(first, 1 h)", "first |> rest(1 h)"]: rest(first, 1 h) is written in call form; write first |> rest(1 h)
+--> wait-sum.ozen:13
+ |   let second = rest(first, 1 h)
+ |                ^~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:14:15-14:35 args=["rest(second, 30 min)", "second |> rest(30 min)"]: rest(second, 30 min) is written in call form; write second |> rest(30 min)
+--> wait-sum.ozen:14
+ |   let third = rest(second, 30 min)
+ |               ^~~~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-sum.ozen:14:15-14:35 args=["Chicken", "9000 s", "7200 s"]: Chicken waits 9000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:14
  |   let third = rest(second, 30 min)
@@ -22,6 +50,18 @@ info SCH009 criticalPath wait-sum.ozen:16:8-16:14 args=["18480 s"]: The critical
 --> wait-sum.ozen:16
  | recipe ranged {
  |        ^~~~~~
+info ASM013 callForm wait-sum.ozen:18:15-18:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-sum.ozen:18
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:19:15-19:34 args=["rest(fried, 1..2 h)", "fried |> rest(1..2 h)"]: rest(fried, 1..2 h) is written in call form; write fried |> rest(1..2 h)
+--> wait-sum.ozen:19
+ |   let first = rest(fried, 1..2 h)
+ |               ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:20:16-20:37 args=["rest(first, 1.5..3 h)", "first |> rest(1.5..3 h)"]: rest(first, 1.5..3 h) is written in call form; write first |> rest(1.5..3 h)
+--> wait-sum.ozen:20
+ |   let second = rest(first, 1.5..3 h)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-sum.ozen:20:16-20:37 args=["Chicken", "9000..18000 s", "7200 s"]: Chicken waits 9000..18000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:20
  |   let second = rest(first, 1.5..3 h)
@@ -30,6 +70,18 @@ info SCH009 criticalPath wait-sum.ozen:22:8-22:16 args=["14880 s"]: The critical
 --> wait-sum.ozen:22
  | recipe bothOver {
  |        ^~~~~~~~
+info ASM013 callForm wait-sum.ozen:24:15-24:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-sum.ozen:24
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:25:15-25:31 args=["rest(fried, 3 h)", "fried |> rest(3 h)"]: rest(fried, 3 h) is written in call form; write fried |> rest(3 h)
+--> wait-sum.ozen:25
+ |   let first = rest(fried, 3 h)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:26:16-26:32 args=["rest(first, 1 h)", "first |> rest(1 h)"]: rest(first, 1 h) is written in call form; write first |> rest(1 h)
+--> wait-sum.ozen:26
+ |   let second = rest(first, 1 h)
+ |                ^~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-sum.ozen:26:16-26:32 args=["Chicken", "14400 s", "7200 s"]: Chicken waits 14400 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:26
  |   let second = rest(first, 1 h)
@@ -38,10 +90,26 @@ info SCH009 criticalPath wait-sum.ozen:28:8-28:15 args=["22680 s"]: The critical
 --> wait-sum.ozen:28
  | recipe twoRuns {
  |        ^~~~~~~
+info ASM013 callForm wait-sum.ozen:30:15-30:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-sum.ozen:30
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:31:15-31:31 args=["rest(fried, 3 h)", "fried |> rest(3 h)"]: rest(fried, 3 h) is written in call form; write fried |> rest(3 h)
+--> wait-sum.ozen:31
+ |   let first = rest(fried, 3 h)
+ |               ^~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-sum.ozen:31:15-31:31 args=["Chicken", "10800 s", "7200 s"]: Chicken waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:31
  |   let first = rest(fried, 3 h)
  |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:32:14-32:34 args=["chill(first, 10 min)", "first |> chill(10 min)"]: chill(first, 10 min) is written in call form; write first |> chill(10 min)
+--> wait-sum.ozen:32
+ |   let cold = chill(first, 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:33:16-33:31 args=["rest(cold, 3 h)", "cold |> rest(3 h)"]: rest(cold, 3 h) is written in call form; write cold |> rest(3 h)
+--> wait-sum.ozen:33
+ |   let second = rest(cold, 3 h)
+ |                ^~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-sum.ozen:33:16-33:31 args=["Chicken", "10800 s", "7200 s"]: Chicken waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:33
  |   let second = rest(cold, 3 h)
@@ -50,10 +118,14 @@ info SCH009 criticalPath wait-sum.ozen:35:8-35:18 args=["11430 s"]: The critical
 --> wait-sum.ozen:35
  | recipe twoHazards {
  |        ^~~~~~~~~~
+info ASM013 callForm wait-sum.ozen:37:15-37:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-sum.ozen:37
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-sum.ozen:39:14-39:42 args=["Egg", "10800 s", "7200 s"]: Egg waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:39
  |   let both = [boiled, fried] |> rest(3 h)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=7 infos=7
+result ok errors=0 warnings=7 infos=25
 exit 0

@@ -7,6 +7,10 @@ info SCH009 criticalPath meta-ignored.ozen:54:8-54:19 args=["960 s"]: The critic
 --> meta-ignored.ozen:54
  | recipe steamedTaro(servings: Count = 2) {
  |        ^~~~~~~~~~~
+info ASM013 callForm meta-ignored.ozen:56:17-56:36 args=["steam(taro, 15 min)", "taro |> steam(15 min)"]: steam(taro, 15 min) is written in call form; write taro |> steam(15 min)
+--> meta-ignored.ozen:56
+ |   let steamed = steam(taro, 15 min)
+ |                 ^~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged meta-ignored.ozen:56:17-56:36 args=["steam", "Taro", "done"]: steam is not checked against the estimates for Taro at done, for which they have no heating data; check that it is cooked through
 --> meta-ignored.ozen:56
  |   let steamed = steam(taro, 15 min)
@@ -16,5 +20,5 @@ error SAF007 soilServed meta-ignored.ozen:58:33-58:40 args=["Taro"]: The Taro st
  |     plate perPerson on Basket { steamed }
  |                                 ^~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

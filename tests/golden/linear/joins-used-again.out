@@ -2,19 +2,27 @@ info SCH009 criticalPath joins-used-again.ozen:3:8-3:12 args=["780 s"]: The crit
 --> joins-used-again.ozen:3
  | recipe soup {
  |        ^~~~
+info ASM013 callForm joins-used-again.ozen:10:3-10:18 args=["discard(boiled)", "boiled |> discard"]: discard(boiled) is written in call form; write boiled |> discard
+--> joins-used-again.ozen:10
+ |   discard(boiled)
+ |   ^~~~~~~~~~~~~~~
 error LIN001 doubleUse joins-used-again.ozen:10:11-10:17 args=["boiled"] firstUse joins-used-again.ozen:9:37-9:43: boiled is used twice
 --> joins-used-again.ozen:10
  |   discard(boiled)
  |           ^~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1
 info SCH009 criticalPath joins-used-again.ozen:3:8-3:12 args=["780 s"]: The critical path is 780 s
 --> joins-used-again.ozen:3
  | recipe soup {
  |        ^~~~
+info ASM013 callForm joins-used-again.ozen:10:3-10:18 args=["discard(boiled)", "boiled |> discard"]: discard(boiled) is written in call form; write boiled |> discard
+--> joins-used-again.ozen:10
+ |   discard(boiled)
+ |   ^~~~~~~~~~~~~~~
 error LIN001 doubleUse joins-used-again.ozen:10:11-10:17 args=["boiled"] firstUse joins-used-again.ozen:9:37-9:43: boiled is used twice
 --> joins-used-again.ozen:10
  |   discard(boiled)
  |           ^~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

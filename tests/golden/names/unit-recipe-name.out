@@ -18,6 +18,10 @@ error SAF007 soilServed unit-recipe-name.ozen:4:16-4:62 args=["Carrot"]: The Car
 --> unit-recipe-name.ozen:4
  |   let boiled = carrot |> boil(boilWater(boilingWater), 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unit-recipe-name.ozen:4:31-4:54 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> unit-recipe-name.ozen:4
+ |   let boiled = carrot |> boil(boilWater(boilingWater), 5 min)
+ |                               ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unit-recipe-name.ozen:6:8-6:10 args=["120 s"]: The critical path is 120 s
 --> unit-recipe-name.ozen:6
  | recipe kg(servings: 1) {
@@ -27,5 +31,5 @@ warning EST013 shortHeating unit-recipe-name.ozen:8:15-8:34 args=["fry", "Onion"
  |   let fried = onion |> fry(2 min)
  |               ^~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
-result error errors=1 warnings=1 infos=3
+result error errors=1 warnings=1 infos=4
 exit 1

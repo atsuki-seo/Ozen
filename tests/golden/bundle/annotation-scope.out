@@ -6,6 +6,14 @@ info ASM007 provisionalValue annotation-scope.ozen:14:16-14:28 args=["wash"]: Th
 --> annotation-scope.ozen:14
  |   let boiled = wash(sliced)
  |                ^~~~~~~~~~~~
+info ASM013 callForm annotation-scope.ozen:14:16-14:28 args=["wash(sliced)", "sliced |> wash"]: wash(sliced) is written in call form; write sliced |> wash
+--> annotation-scope.ozen:14
+ |   let boiled = wash(sliced)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm annotation-scope.ozen:15:18-15:38 args=["simmer(dashi, 3 min)", "dashi |> simmer(3 min)"]: simmer(dashi, 3 min) is written in call form; write dashi |> simmer(3 min)
+--> annotation-scope.ozen:15
+ |   let simmered = simmer(dashi, 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-scope.ozen:15:18-15:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-scope.ozen:15
  |   let simmered = simmer(dashi, 3 min)
@@ -14,6 +22,10 @@ warning PKG012 deprecated annotation-scope.ozen:22:12-22:18 args=["cc"]: cc is d
 --> annotation-scope.ozen:22
  |     dashi: 200 cc
  |            ^~~~~~
+info ASM013 callForm annotation-scope.ozen:24:18-24:38 args=["simmer(dashi, 3 min)", "dashi |> simmer(3 min)"]: simmer(dashi, 3 min) is written in call form; write dashi |> simmer(3 min)
+--> annotation-scope.ozen:24
+ |   let simmered = simmer(dashi, 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-scope.ozen:24:18-24:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-scope.ozen:24
  |   let simmered = simmer(dashi, 3 min)
@@ -31,5 +43,5 @@ info ASM007 provisionalValue annotation-scope.ozen:36:5-36:46 args=["plate"]: Th
  |     plate perPerson on SoupBowl { firstBowl }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=1 infos=6
+result error errors=1 warnings=1 infos=9
 exit 1

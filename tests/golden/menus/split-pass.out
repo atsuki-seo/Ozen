@@ -17,21 +17,41 @@ info SCH009 criticalPath split-pass.ozen:2:8-2:14 args=["3600 s"]: The critical 
 --> split-pass.ozen:2
  | recipe chashu -> Pork {
  |        ^~~~~~
+info ASM013 callForm split-pass.ozen:4:16-4:36 args=["simmer(pork, 60 min)", "pork |> simmer(60 min)"]: simmer(pork, 60 min) is written in call form; write pork |> simmer(60 min)
+--> split-pass.ozen:4
+ |   let cooked = simmer(pork, 60 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath split-pass.ozen:6:8-6:13 args=["180 s"]: The critical path is 180 s
 --> split-pass.ozen:6
  | recipe ramen(topping: Pork<doneness: done>) {
  |        ^~~~~
+info ASM013 callForm split-pass.ozen:7:16-7:42 args=["cut(topping, style: slice)", "topping |> cut(style: slice)"]: cut(topping, style: slice) is written in call form; write topping |> cut(style: slice)
+--> split-pass.ozen:7
+ |   let cooked = cut(topping, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath split-pass.ozen:9:8-9:17 args=["180 s"]: The critical path is 180 s
 --> split-pass.ozen:9
  | recipe friedRice(topping: Pork<doneness: done>) {
  |        ^~~~~~~~~
+info ASM013 callForm split-pass.ozen:10:16-10:41 args=["cut(topping, style: dice)", "topping |> cut(style: dice)"]: cut(topping, style: dice) is written in call form; write topping |> cut(style: dice)
+--> split-pass.ozen:10
+ |   let cooked = cut(topping, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath split-pass.ozen:12:6-12:11 args=["3810 s"]: The critical path is 3810 s
 --> split-pass.ozen:12
  | menu lunch {
  |      ^~~~~
+info ASM013 callForm split-pass.ozen:16:3-16:21 args=["discard(ramenBowl)", "ramenBowl |> discard"]: discard(ramenBowl) is written in call form; write ramenBowl |> discard
+--> split-pass.ozen:16
+ |   discard(ramenBowl)
+ |   ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm split-pass.ozen:18:3-18:26 args=["discard(friedRicePlate)", "friedRicePlate |> discard"]: discard(friedRicePlate) is written in call form; write friedRicePlate |> discard
+--> split-pass.ozen:18
+ |   discard(friedRicePlate)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~
 error LIN001 doubleUse split-pass.ozen:19:35-19:46 args=["chashuBlock"] firstUse split-pass.ozen:14:39-14:50: chashuBlock is used twice
 --> split-pass.ozen:19
  |   let again = make ramen(topping: chashuBlock)
  |                                   ^~~~~~~~~~~
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=9
 exit 1

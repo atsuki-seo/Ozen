@@ -6,9 +6,17 @@ info ASM002 noPlating internal-cooks-exact.ozen:15:8-15:13 args=["salad"]: salad
 --> internal-cooks-exact.ozen:15
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm internal-cooks-exact.ozen:19:17-19:30 args=["trim(lettuce)", "lettuce |> trim"]: trim(lettuce) is written in call form; write lettuce |> trim
+--> internal-cooks-exact.ozen:19
+ |   let trimmed = trim(lettuce)
+ |                 ^~~~~~~~~~~~~
 info ASM007 provisionalValue internal-cooks-exact.ozen:20:3-20:19 args=["discard"]: The time to discard is a provisional value
 --> internal-cooks-exact.ozen:20
  |   discard(trimmed)
  |   ^~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm internal-cooks-exact.ozen:20:3-20:19 args=["discard(trimmed)", "trimmed |> discard"]: discard(trimmed) is written in call form; write trimmed |> discard
+--> internal-cooks-exact.ozen:20
+ |   discard(trimmed)
+ |   ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

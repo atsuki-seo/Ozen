@@ -38,7 +38,11 @@ info ASM007 provisionalValue unknown-alias.ozen:13:15-13:40 args=["cut"]: The ti
 --> unknown-alias.ozen:13
  |   let diced = cut(protein, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=6 warnings=0 infos=4
+info ASM013 callForm unknown-alias.ozen:13:15-13:40 args=["cut(protein, style: dice)", "protein |> cut(style: dice)"]: cut(protein, style: dice) is written in call form; write protein |> cut(style: dice)
+--> unknown-alias.ozen:13
+ |   let diced = cut(protein, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=6 warnings=0 infos=5
 exit 1
 info ASM002 noPlating unknown-alias.ozen:11:8-11:15 args=["stirFry"]: stirFry has no plating, so it is scheduled only up to cooking
 --> unknown-alias.ozen:11
@@ -60,7 +64,11 @@ info ASM007 provisionalValue unknown-alias.ozen:13:15-13:40 args=["cut"]: The ti
 --> unknown-alias.ozen:13
  |   let diced = cut(protein, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=4
+info ASM013 callForm unknown-alias.ozen:13:15-13:40 args=["cut(protein, style: dice)", "protein |> cut(style: dice)"]: cut(protein, style: dice) is written in call form; write protein |> cut(style: dice)
+--> unknown-alias.ozen:13
+ |   let diced = cut(protein, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=5
 exit 1
 info ASM002 noPlating unknown-alias.ozen:15:8-15:20 args=["bothMisspelt"]: bothMisspelt has no plating, so it is scheduled only up to cooking
 --> unknown-alias.ozen:15
@@ -82,7 +90,11 @@ info ASM007 provisionalValue unknown-alias.ozen:17:15-17:40 args=["cut"]: The ti
 --> unknown-alias.ozen:17
  |   let diced = cut(protein, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=4
+info ASM013 callForm unknown-alias.ozen:17:15-17:40 args=["cut(protein, style: dice)", "protein |> cut(style: dice)"]: cut(protein, style: dice) is written in call form; write protein |> cut(style: dice)
+--> unknown-alias.ozen:17
+ |   let diced = cut(protein, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=5
 exit 1
 info ASM002 noPlating unknown-alias.ozen:19:8-19:18 args=["nestedStir"]: nestedStir has no plating, so it is scheduled only up to cooking
 --> unknown-alias.ozen:19
@@ -104,7 +116,11 @@ info ASM007 provisionalValue unknown-alias.ozen:21:15-21:40 args=["cut"]: The ti
 --> unknown-alias.ozen:21
  |   let diced = cut(protein, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=4
+info ASM013 callForm unknown-alias.ozen:21:15-21:40 args=["cut(protein, style: dice)", "protein |> cut(style: dice)"]: cut(protein, style: dice) is written in call form; write protein |> cut(style: dice)
+--> unknown-alias.ozen:21
+ |   let diced = cut(protein, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=5
 exit 1
 info ASM004 unlimitedEquipment unknown-alias.ozen:23:6-23:16: Without a kitchen, equipment and cooks were treated as unlimited
 --> unknown-alias.ozen:23

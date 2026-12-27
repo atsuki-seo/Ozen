@@ -26,6 +26,14 @@ info SCH002 kitchenDependent kitchen-unwritten-field.ozen:19:6-19:26 args=["kitc
 --> kitchen-unwritten-field.ozen:19
  |   if kitchen.pan.capacity > 3 g { let bean = wash(rice)
  |      ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm kitchen-unwritten-field.ozen:19:46-19:56 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> kitchen-unwritten-field.ozen:19
+ |   if kitchen.pan.capacity > 3 g { let bean = wash(rice)
+ |                                              ^~~~~~~~~~
+info ASM013 callForm kitchen-unwritten-field.ozen:20:5-20:18 args=["discard(bean)", "bean |> discard"]: discard(bean) is written in call form; write bean |> discard
+--> kitchen-unwritten-field.ozen:20
+ |     discard(bean)
+ |     ^~~~~~~~~~~~~
 error NAM012 arity kitchen-unwritten-field.ozen:21:23-21:44 args=["fry", "time"]: fry is missing the argument time
 --> kitchen-unwritten-field.ozen:21
  |   } else { let corn = fry(kitchen.wok.size) }
@@ -34,6 +42,10 @@ info SCH002 kitchenDependent kitchen-unwritten-field.ozen:24:10-24:27 args=["kit
 --> kitchen-unwritten-field.ozen:24
  |   repeat kitchen.pot.count { let third = 1 }
  |          ^~~~~~~~~~~~~~~~~
+info ASM013 callForm kitchen-unwritten-field.ozen:25:16-25:46 args=["fry(pork, kitchen.stove.speed)", "pork |> fry(kitchen.stove.speed)"]: fry(pork, kitchen.stove.speed) is written in call form; write pork |> fry(kitchen.stove.speed)
+--> kitchen-unwritten-field.ozen:25
+ |   let quince = fry(pork, kitchen.stove.speed)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH013 equipmentOverflow kitchen-unwritten-field.ozen:25:16-25:46 args=["FryingPan", "600 g", "250 g"]: The food does not fit in the FryingPan (600 g for 250 g); use a larger one or cook it in batches
 --> kitchen-unwritten-field.ozen:25
  |   let quince = fry(pork, kitchen.stove.speed)
@@ -46,5 +58,5 @@ info SCH002 kitchenDependent kitchen-unwritten-field.ozen:25:26-25:45 args=["kit
 --> kitchen-unwritten-field.ozen:25
  |   let quince = fry(pork, kitchen.stove.speed)
  |                          ^~~~~~~~~~~~~~~~~~~
-result error errors=5 warnings=1 infos=6
+result error errors=5 warnings=1 infos=9
 exit 1

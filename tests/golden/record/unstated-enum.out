@@ -2,5 +2,17 @@ info SCH009 criticalPath unstated-enum.ozen:5:8-5:16 args=["150 s"]: The critica
 --> unstated-enum.ozen:5
  | recipe friedEgg {
  |        ^~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm unstated-enum.ozen:7:15-7:55 args=["fry(crack(egg), 2 min, heat: [unstated])", "crack(egg) |> fry(2 min, heat: [unstated])"]: fry(crack(egg), 2 min, heat: [unstated]) is written in call form; write crack(egg) |> fry(2 min, heat: [unstated])
+--> unstated-enum.ozen:7
+ |   let fried = fry(crack(egg), 2 min, heat: [unstated])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-enum.ozen:7:19-7:29 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> unstated-enum.ozen:7
+ |   let fried = fry(crack(egg), 2 min, heat: [unstated])
+ |                   ^~~~~~~~~~
+info ASM013 callForm unstated-enum.ozen:8:17-8:40 args=["stir(fried, [unstated])", "fried |> stir([unstated])"]: stir(fried, [unstated]) is written in call form; write fried |> stir([unstated])
+--> unstated-enum.ozen:8
+ |   let stirred = stir(fried, [unstated])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -18,5 +18,9 @@ error TYP033 reversedRange range-reversed-takes.ozen:11:23-11:27 args=["3..1"]: 
 --> range-reversed-takes.ozen:11
  | recipe soup(servings: 3..1) {
  |                       ^~~~
-result error errors=4 warnings=0 infos=1
+info ASM013 callForm range-reversed-takes.ozen:13:16-13:28 args=["rest2(water)", "water |> rest2"]: rest2(water) is written in call form; write water |> rest2
+--> range-reversed-takes.ozen:13
+ |   let rested = rest2(water)
+ |                ^~~~~~~~~~~~
+result error errors=4 warnings=0 infos=2
 exit 1

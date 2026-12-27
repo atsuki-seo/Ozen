@@ -2,6 +2,34 @@ info SCH009 criticalPath coated-twice.ozen:5:8-5:13 args=["150 s"]: The critical
 --> coated-twice.ozen:5
  | recipe twice {
  |        ^~~~~
+info ASM013 callForm coated-twice.ozen:20:14-20:35 args=["season(a, with: salt)", "a |> season(with: salt)"]: season(a, with: salt) is written in call form; write a |> season(with: salt)
+--> coated-twice.ozen:20
+ |   let both = season(a, with: salt) |> season(with: pepper) |> salted |> peppered
+ |              ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-twice.ozen:21:15-21:37 args=["season(b, with: salt2)", "b |> season(with: salt2)"]: season(b, with: salt2) is written in call form; write b |> season(with: salt2)
+--> coated-twice.ozen:21
+ |   let again = season(b, with: salt2) |> season(with: salt3)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-twice.ozen:22:3-22:17 args=["discard(again)", "again |> discard"]: discard(again) is written in call form; write again |> discard
+--> coated-twice.ozen:22
+ |   discard(again)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm coated-twice.ozen:23:16-23:38 args=["season(c, with: salt4)", "c |> season(with: salt4)"]: season(c, with: salt4) is written in call form; write c |> season(with: salt4)
+--> coated-twice.ozen:23
+ |   let partly = season(c, with: salt4) |> season(with: pepper2) |> rinseSalt |> peppered
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-twice.ozen:24:14-24:36 args=["season(d, with: salt5)", "d |> season(with: salt5)"]: season(d, with: salt5) is written in call form; write d |> season(with: salt5)
+--> coated-twice.ozen:24
+ |   let gone = season(d, with: salt5) |> season(with: pepper3) |> rinseAll
+ |              ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-twice.ozen:25:3-25:16 args=["discard(gone)", "gone |> discard"]: discard(gone) is written in call form; write gone |> discard
+--> coated-twice.ozen:25
+ |   discard(gone)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm coated-twice.ozen:27:3-27:17 args=["discard(first)", "first |> discard"]: discard(first) is written in call form; write first |> discard
+--> coated-twice.ozen:27
+ |   discard(first)
+ |   ^~~~~~~~~~~~~~
 error SAF007 soilServed coated-twice.ozen:28:14-28:30 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> coated-twice.ozen:28
  |   let left = partly |> salted
@@ -10,5 +38,5 @@ error TYP006 stateRequired coated-twice.ozen:28:14-28:20 args=["salted", "x", "p
 --> coated-twice.ozen:28
  |   let left = partly |> salted
  |              ^~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=8
 exit 1

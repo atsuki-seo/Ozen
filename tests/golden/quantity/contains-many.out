@@ -11,5 +11,21 @@ info SCH009 criticalPath contains-many.ozen:112:8-112:13 args=["30 s"]: The crit
 --> contains-many.ozen:112
  | recipe salad {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm contains-many.ozen:119:15-119:41 args=["combine([sixteen, extraA])", "[sixteen, extraA] |> combine"]: combine([sixteen, extraA]) is written in call form; write [sixteen, extraA] |> combine
+--> contains-many.ozen:119
+ |   let first = combine([sixteen, extraA])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm contains-many.ozen:120:16-120:44 args=["combine([seventeen, extraB])", "[seventeen, extraB] |> combine"]: combine([seventeen, extraB]) is written in call form; write [seventeen, extraB] |> combine
+--> contains-many.ozen:120
+ |   let second = combine([seventeen, extraB])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm contains-many.ozen:121:3-121:17 args=["discard(first)", "first |> discard"]: discard(first) is written in call form; write first |> discard
+--> contains-many.ozen:121
+ |   discard(first)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm contains-many.ozen:122:3-122:18 args=["discard(second)", "second |> discard"]: discard(second) is written in call form; write second |> discard
+--> contains-many.ozen:122
+ |   discard(second)
+ |   ^~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0

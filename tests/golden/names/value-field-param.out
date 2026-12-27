@@ -6,5 +6,9 @@ error NAM021 valueField value-field-param.ozen:3:15-3:29 args=["servings", "coun
 --> value-field-param.ozen:3
  |   let count = servings.count
  |               ^~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm value-field-param.ozen:4:16-4:27 args=["wash(onion)", "onion |> wash"]: wash(onion) is written in call form; write onion |> wash
+--> value-field-param.ozen:4
+ |   let washed = wash(onion)
+ |                ^~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

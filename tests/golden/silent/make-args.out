@@ -2,6 +2,10 @@ info SCH009 criticalPath make-args.ozen:2:8-2:11 args=["180 s"]: The critical pa
 --> make-args.ozen:2
  | recipe sub(servings: Count = 2, minutes: Time = 3 min) {
  |        ^~~
+info ASM013 callForm make-args.ozen:6:16-6:38 args=["simmer(dashi, minutes)", "dashi |> simmer(minutes)"]: simmer(dashi, minutes) is written in call form; write dashi |> simmer(minutes)
+--> make-args.ozen:6
+ |   let boiled = simmer(dashi, minutes)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged make-args.ozen:6:16-6:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> make-args.ozen:6
  |   let boiled = simmer(dashi, minutes)
@@ -23,5 +27,5 @@ error NAM013 unknownArgument make-args.ozen:9:41-9:51 args=["sub", "servngs"]: s
  |   let stewed = make sub(1, 2 min, 3, 4, servngs: 4)
  |                                         ^~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=3
+result error errors=3 warnings=0 infos=4
 exit 1

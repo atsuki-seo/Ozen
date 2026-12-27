@@ -2,6 +2,10 @@ info SCH009 criticalPath boil-no-water.ozen:2:8-2:15 args=["0 s"]: The critical 
 --> boil-no-water.ozen:2
  | recipe noWater {
  |        ^~~~~~~
+info ASM013 callForm boil-no-water.ozen:6:16-6:33 args=["boil(egg, 10 min)", "egg |> boil(10 min)"]: boil(egg, 10 min) is written in call form; write egg |> boil(10 min)
+--> boil-no-water.ozen:6
+ |   let cooked = boil(egg, 10 min)
+ |                ^~~~~~~~~~~~~~~~~
 error NAM012 arity boil-no-water.ozen:6:16-6:33 args=["boil", "time"]: boil is missing the argument time
 --> boil-no-water.ozen:6
  |   let cooked = boil(egg, 10 min)
@@ -10,5 +14,5 @@ error TYP015 type boil-no-water.ozen:6:26-6:32 args=["Food", "Quantity"]: The ty
 --> boil-no-water.ozen:6
  |   let cooked = boil(egg, 10 min)
  |                          ^~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

@@ -2,5 +2,13 @@ info SCH009 criticalPath list-mixture-used.ozen:2:8-2:12 args=["900 s"]: The cri
 --> list-mixture-used.ozen:2
  | recipe stew(servings: 1) {
  |        ^~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm list-mixture-used.ozen:9:14-9:27 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-mixture-used.ozen:9
+ |   let stew = combine(both)
+ |              ^~~~~~~~~~~~~
+info ASM013 callForm list-mixture-used.ozen:10:14-10:34 args=["simmer(stew, 10 min)", "stew |> simmer(10 min)"]: simmer(stew, 10 min) is written in call form; write stew |> simmer(10 min)
+--> list-mixture-used.ozen:10
+ |   let done = simmer(stew, 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

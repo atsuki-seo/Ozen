@@ -9,11 +9,19 @@ info ASM007 provisionalValue choose-servings.ozen:6:16-6:26 args=["wash"]: The t
 --> choose-servings.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm choose-servings.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> choose-servings.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked choose-servings.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> choose-servings.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
 info ASM007 provisionalValue choose-servings.ozen:12:15-12:37 args=["cut"]: The time to cut is a provisional value
+--> choose-servings.ozen:12
+ |   let diced = cut(tofu, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm choose-servings.ozen:12:15-12:37 args=["cut(tofu, style: dice)", "tofu |> cut(style: dice)"]: cut(tofu, style: dice) is written in call form; write tofu |> cut(style: dice)
 --> choose-servings.ozen:12
  |   let diced = cut(tofu, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~
@@ -25,5 +33,5 @@ info ASM007 provisionalValue choose-servings.ozen:17:5-17:42 args=["plate"]: The
 --> choose-servings.ozen:17
  |     plate perPerson on Donburi { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=6
 exit 1

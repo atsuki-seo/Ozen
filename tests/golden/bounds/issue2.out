@@ -6,9 +6,13 @@ error TYP021 nonPositiveAmount issue2.ozen:3:12-3:19 args=["dashi", "-100 ml"]: 
 --> issue2.ozen:3
  |     dashi: -100 ml
  |            ^~~~~~~
+info ASM013 callForm issue2.ozen:5:11-5:32 args=["simmer(dashi, -300 s)", "dashi |> simmer(-300 s)"]: simmer(dashi, -300 s) is written in call form; write dashi |> simmer(-300 s)
+--> issue2.ozen:5
+ |   let x = simmer(dashi, -300 s)
+ |           ^~~~~~~~~~~~~~~~~~~~~
 error TYP012 rangeViolation issue2.ozen:5:25-5:31 args=["time", "-300 s", "0 s<.."]: The value -300 s of time is outside 0 s<..
 --> issue2.ozen:5
  |   let x = simmer(dashi, -300 s)
  |                         ^~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

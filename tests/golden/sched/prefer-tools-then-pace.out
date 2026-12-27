@@ -12,9 +12,53 @@ schedule teishoku level=2 cooks=1
   1050..1080 (1056) %8 discard by cook1
   1080..1110 (1086) %12 discard by cook1
   total 1110
+info ASM013 callForm prefer-tools-then-pace.ozen:25:15-25:25 args=["trim(pork)", "pork |> trim"]: trim(pork) is written in call form; write pork |> trim
+--> prefer-tools-then-pace.ozen:25
+ |   let pork0 = trim(pork)
+ |               ^~~~~~~~~~
+info ASM013 callForm prefer-tools-then-pace.ozen:26:15-26:26 args=["sear(pork0)", "pork0 |> sear"]: sear(pork0) is written in call form; write pork0 |> sear
+--> prefer-tools-then-pace.ozen:26
+ |   let pork1 = sear(pork0)
+ |               ^~~~~~~~~~~
+info ASM013 callForm prefer-tools-then-pace.ozen:27:3-27:17 args=["discard(pork1)", "pork1 |> discard"]: discard(pork1) is written in call form; write pork1 |> discard
+--> prefer-tools-then-pace.ozen:27
+ |   discard(pork1)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm prefer-tools-then-pace.ozen:28:17-28:29 args=["trim(carrot)", "carrot |> trim"]: trim(carrot) is written in call form; write carrot |> trim
+--> prefer-tools-then-pace.ozen:28
+ |   let carrot0 = trim(carrot)
+ |                 ^~~~~~~~~~~~
+info ASM013 callForm prefer-tools-then-pace.ozen:29:17-29:30 args=["stew(carrot0)", "carrot0 |> stew"]: stew(carrot0) is written in call form; write carrot0 |> stew
+--> prefer-tools-then-pace.ozen:29
+ |   let carrot1 = stew(carrot0)
+ |                 ^~~~~~~~~~~~~
+info ASM013 callForm prefer-tools-then-pace.ozen:30:3-30:19 args=["discard(carrot1)", "carrot1 |> discard"]: discard(carrot1) is written in call form; write carrot1 |> discard
+--> prefer-tools-then-pace.ozen:30
+ |   discard(carrot1)
+ |   ^~~~~~~~~~~~~~~~
+info ASM013 callForm prefer-tools-then-pace.ozen:31:15-31:25 args=["stew(tofu)", "tofu |> stew"]: stew(tofu) is written in call form; write tofu |> stew
+--> prefer-tools-then-pace.ozen:31
+ |   let tofu0 = stew(tofu)
+ |               ^~~~~~~~~~
+info ASM013 callForm prefer-tools-then-pace.ozen:32:15-32:26 args=["fold(tofu0)", "tofu0 |> fold"]: fold(tofu0) is written in call form; write tofu0 |> fold
+--> prefer-tools-then-pace.ozen:32
+ |   let tofu1 = fold(tofu0)
+ |               ^~~~~~~~~~~
+info ASM013 callForm prefer-tools-then-pace.ozen:33:3-33:17 args=["discard(tofu1)", "tofu1 |> discard"]: discard(tofu1) is written in call form; write tofu1 |> discard
+--> prefer-tools-then-pace.ozen:33
+ |   discard(tofu1)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm prefer-tools-then-pace.ozen:34:18-34:31 args=["trim(lettuce)", "lettuce |> trim"]: trim(lettuce) is written in call form; write lettuce |> trim
+--> prefer-tools-then-pace.ozen:34
+ |   let lettuce0 = trim(lettuce)
+ |                  ^~~~~~~~~~~~~
 info SCH006 washInserted prefer-tools-then-pace.ozen:34:18-34:31 args=["board#1", "rawMeat"]: A wash of board#1 was inserted (dirt: rawMeat)
 --> prefer-tools-then-pace.ozen:34
  |   let lettuce0 = trim(lettuce)
  |                  ^~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm prefer-tools-then-pace.ozen:35:18-35:32 args=["fold(lettuce0)", "lettuce0 |> fold"]: fold(lettuce0) is written in call form; write lettuce0 |> fold
+--> prefer-tools-then-pace.ozen:35
+ |   let lettuce1 = fold(lettuce0)
+ |                  ^~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=12
 exit 0

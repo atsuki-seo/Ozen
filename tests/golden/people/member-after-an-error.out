@@ -14,10 +14,18 @@ info ASM007 provisionalValue member-after-an-error.ozen:7:14-7:26 args=["mix"]: 
 --> member-after-an-error.ozen:7
  |   let torn = mix(lettuce)
  |              ^~~~~~~~~~~~
+info ASM013 callForm member-after-an-error.ozen:7:14-7:26 args=["mix(lettuce)", "lettuce |> mix"]: mix(lettuce) is written in call form; write lettuce |> mix
+--> member-after-an-error.ozen:7
+ |   let torn = mix(lettuce)
+ |              ^~~~~~~~~~~~
 info ASM001 evenChoice member-after-an-error.ozen:8:16-8:62 args=["perPerson", "1"]: No breakdown was given for the choice (perPerson), so 1 people were split evenly
 --> member-after-an-error.ozen:8
  |   let staple = choose perPerson from { torn, buy Naan 2 pcs }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm member-after-an-error.ozen:9:16-9:27 args=["mix(staple)", "staple |> mix"]: mix(staple) is written in call form; write staple |> mix
+--> member-after-an-error.ozen:9
+ |   let tossed = mix(staple)
+ |                ^~~~~~~~~~~
 error TYP015 type member-after-an-error.ozen:9:20-9:26 args=["Food", "Choice"]: The types differ (Food and Choice)
 --> member-after-an-error.ozen:9
  |   let tossed = mix(staple)
@@ -26,9 +34,13 @@ info ASM007 provisionalValue member-after-an-error.ozen:10:16-10:26 args=["wash"
 --> member-after-an-error.ozen:10
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm member-after-an-error.ozen:10:16-10:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> member-after-an-error.ozen:10
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked member-after-an-error.ozen:10:16-10:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> member-after-an-error.ozen:10
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-result error errors=2 warnings=0 infos=6
+result error errors=2 warnings=0 infos=9
 exit 1

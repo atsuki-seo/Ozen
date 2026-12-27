@@ -2,6 +2,14 @@ info SCH009 criticalPath blend-after-pureed.ozen:1:8-1:23 args=["270 s"]: The cr
 --> blend-after-pureed.ozen:1
  | recipe strawberrySauce {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm blend-after-pureed.ozen:3:15-3:32 args=["blend(strawberry)", "strawberry |> blend"]: blend(strawberry) is written in call form; write strawberry |> blend
+--> blend-after-pureed.ozen:3
+ |   let puree = blend(strawberry)
+ |               ^~~~~~~~~~~~~~~~~
+info ASM013 callForm blend-after-pureed.ozen:4:16-4:40 args=["cut(puree, style: slice)", "puree |> cut(style: slice)"]: cut(puree, style: slice) is written in call form; write puree |> cut(style: slice)
+--> blend-after-pureed.ozen:4
+ |   let sliced = cut(puree, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error TYP007 cutCoarser blend-after-pureed.ozen:4:16-4:40 args=["blended", "slice"]: Something cut into blended cannot be cut coarser into slice
 --> blend-after-pureed.ozen:4
  |   let sliced = cut(puree, style: slice)
@@ -10,5 +18,5 @@ error TYP006 stateRequired blend-after-pureed.ozen:4:20-4:25 args=["cut", "x", "
 --> blend-after-pureed.ozen:4
  |   let sliced = cut(puree, style: slice)
  |                    ^~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=3
 exit 1

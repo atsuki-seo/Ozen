@@ -7,9 +7,13 @@ info SCH009 criticalPath output-type-default.ozen:2:8-2:19 args=["180 s"]: The c
 --> output-type-default.ozen:2
  | recipe tomatoSalad {
  |        ^~~~~~~~~~~
+info ASM013 callForm output-type-default.ozen:4:15-4:39 args=["cut(tomato, style: dice)", "tomato |> cut(style: dice)"]: cut(tomato, style: dice) is written in call form; write tomato |> cut(style: dice)
+--> output-type-default.ozen:4
+ |   let diced = cut(tomato, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath output-type-default.ozen:6:6-6:12 args=["180 s"]: The critical path is 180 s
 --> output-type-default.ozen:6
  | menu dinner {
  |      ^~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

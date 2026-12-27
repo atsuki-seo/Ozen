@@ -6,9 +6,13 @@ error TYP017 annotationTarget unattended.ozen:4:45-4:56 args=["unattended"]: @un
 --> unattended.ozen:4
  |   let soaked = rice |> wash |> soak(30 min) @unattended
  |                                             ^~~~~~~~~~~
+info ASM013 callForm unattended.ozen:5:16-5:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
+--> unattended.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen unattended.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> unattended.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

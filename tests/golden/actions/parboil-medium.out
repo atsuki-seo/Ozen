@@ -8,21 +8,45 @@ info SCH009 criticalPath parboil-medium.ozen:3:8-3:17 args=["900 s"]: The critic
 --> parboil-medium.ozen:3
  | recipe parboiled {
  |        ^~~~~~~~~
+info ASM013 callForm parboil-medium.ozen:8:18-8:64 args=["parboil(peel(carrot), boilWater(water), 5 min)", "peel(carrot) |> parboil(boilWater(water), 5 min)"]: parboil(peel(carrot), boilWater(water), 5 min) is written in call form; write peel(carrot) |> parboil(boilWater(water), 5 min)
+--> parboil-medium.ozen:8
+ |   let blanched = parboil(peel(carrot), boilWater(water), 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged parboil-medium.ozen:8:18-8:64 args=["parboil", "Carrot", "par"]: parboil is not checked against the estimates for Carrot at par, for which they have no heating data; check that it is cooked through
 --> parboil-medium.ozen:8
  |   let blanched = parboil(peel(carrot), boilWater(water), 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm parboil-medium.ozen:8:26-8:38 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> parboil-medium.ozen:8
+ |   let blanched = parboil(peel(carrot), boilWater(water), 5 min)
+ |                          ^~~~~~~~~~~~
+info ASM013 callForm parboil-medium.ozen:8:40-8:56 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> parboil-medium.ozen:8
+ |   let blanched = parboil(peel(carrot), boilWater(water), 5 min)
+ |                                        ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=5
 exit 0
 info SCH009 criticalPath parboil-medium.ozen:3:8-3:17 args=["900 s"]: The critical path is 900 s
 --> parboil-medium.ozen:3
  | recipe parboiled {
  |        ^~~~~~~~~
+info ASM013 callForm parboil-medium.ozen:8:18-8:64 args=["parboil(peel(carrot), boilWater(water), 5 min)", "peel(carrot) |> parboil(boilWater(water), 5 min)"]: parboil(peel(carrot), boilWater(water), 5 min) is written in call form; write peel(carrot) |> parboil(boilWater(water), 5 min)
+--> parboil-medium.ozen:8
+ |   let blanched = parboil(peel(carrot), boilWater(water), 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged parboil-medium.ozen:8:18-8:64 args=["parboil", "Carrot", "par"]: parboil is not checked against the estimates for Carrot at par, for which they have no heating data; check that it is cooked through
 --> parboil-medium.ozen:8
  |   let blanched = parboil(peel(carrot), boilWater(water), 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm parboil-medium.ozen:8:26-8:38 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> parboil-medium.ozen:8
+ |   let blanched = parboil(peel(carrot), boilWater(water), 5 min)
+ |                          ^~~~~~~~~~~~
+info ASM013 callForm parboil-medium.ozen:8:40-8:56 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> parboil-medium.ozen:8
+ |   let blanched = parboil(peel(carrot), boilWater(water), 5 min)
+ |                                        ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=5
 exit 0

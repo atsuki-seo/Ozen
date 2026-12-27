@@ -7,9 +7,29 @@ schedule gratinAndNaan level=2 cooks=2
   3600..3600 (3600) %7 combine unattended
   3600..3660 (3660) %8 rest unattended
   total 3660
+info ASM013 callForm preheat-occupies.ozen:24:18-24:41 args=["prepare(potato, 30 min)", "potato |> prepare(30 min)"]: prepare(potato, 30 min) is written in call form; write potato |> prepare(30 min)
+--> preheat-occupies.ozen:24
+ |   let prepared = prepare(potato, 30 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm preheat-occupies.ozen:25:15-25:29 args=["bake(prepared)", "prepared |> bake"]: bake(prepared) is written in call form; write prepared |> bake
+--> preheat-occupies.ozen:25
+ |   let baked = bake(prepared)
+ |               ^~~~~~~~~~~~~~
+info ASM013 callForm preheat-occupies.ozen:26:17-26:37 args=["prepare(naan, 5 min)", "naan |> prepare(5 min)"]: prepare(naan, 5 min) is written in call form; write naan |> prepare(5 min)
+--> preheat-occupies.ozen:26
+ |   let brushed = prepare(naan, 5 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm preheat-occupies.ozen:27:17-27:31 args=["crisp(brushed)", "brushed |> crisp"]: crisp(brushed) is written in call form; write brushed |> crisp
+--> preheat-occupies.ozen:27
+ |   let crisped = crisp(brushed)
+ |                 ^~~~~~~~~~~~~~
+info ASM013 callForm preheat-occupies.ozen:28:16-28:45 args=["rest([baked, crisped], 1 min)", "[baked, crisped] |> rest(1 min)"]: rest([baked, crisped], 1 min) is written in call form; write [baked, crisped] |> rest(1 min)
+--> preheat-occupies.ozen:28
+ |   let rested = rest([baked, crisped], 1 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed preheat-occupies.ozen:28:16-28:45 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> preheat-occupies.ozen:28
  |   let rested = rest([baked, crisped], 1 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=5
 exit 1

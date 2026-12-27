@@ -8,5 +8,17 @@ info SCH009 criticalPath inherit-trait.ozen:4:8-4:17 args=["30 s"]: The critical
 --> inherit-trait.ozen:4
  | recipe porkRoast {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm inherit-trait.ozen:9:17-9:36 args=["roastLoin(roastCut)", "roastCut |> roastLoin"]: roastLoin(roastCut) is written in call form; write roastCut |> roastLoin
+--> inherit-trait.ozen:9
+ |   let roasted = roastLoin(roastCut)
+ |                 ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm inherit-trait.ozen:10:3-10:19 args=["discard(roasted)", "roasted |> discard"]: discard(roasted) is written in call form; write roasted |> discard
+--> inherit-trait.ozen:10
+ |   discard(roasted)
+ |   ^~~~~~~~~~~~~~~~
+info ASM013 callForm inherit-trait.ozen:11:17-11:34 args=["braise(braiseCut)", "braiseCut |> braise"]: braise(braiseCut) is written in call form; write braiseCut |> braise
+--> inherit-trait.ozen:11
+ |   let braised = braise(braiseCut)
+ |                 ^~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

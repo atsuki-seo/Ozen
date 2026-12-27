@@ -2,6 +2,10 @@ info ASM007 provisionalValue picks-undefined.ozen:6:16-6:26 args=["wash"]: The t
 --> picks-undefined.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm picks-undefined.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> picks-undefined.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked picks-undefined.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> picks-undefined.ozen:6
  |   let washed = wash(rice)
@@ -22,5 +26,5 @@ error NAM001 undefined picks-undefined.ozen:15:58-15:69 args=["Nonexistent"]: No
 --> picks-undefined.ozen:15
  |   diners: [Diner { picks: [plainRice] }, Diner { picks: [Nonexistent] }]
  |                                                          ^~~~~~~~~~~
-result error errors=3 warnings=0 infos=3
+result error errors=3 warnings=0 infos=4
 exit 1

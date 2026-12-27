@@ -2,6 +2,14 @@ info SCH009 criticalPath cut-coarser.ozen:1:8-1:15 args=["360 s"]: The critical 
 --> cut-coarser.ozen:1
  | recipe kinpira {
  |        ^~~~~~~
+info ASM013 callForm cut-coarser.ozen:3:15-3:39 args=["cut(carrot, style: dice)", "carrot |> cut(style: dice)"]: cut(carrot, style: dice) is written in call form; write carrot |> cut(style: dice)
+--> cut-coarser.ozen:3
+ |   let diced = cut(carrot, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cut-coarser.ozen:4:17-4:45 args=["cut(diced, style: roughChop)", "diced |> cut(style: roughChop)"]: cut(diced, style: roughChop) is written in call form; write diced |> cut(style: roughChop)
+--> cut-coarser.ozen:4
+ |   let chopped = cut(diced, style: roughChop)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed cut-coarser.ozen:4:17-4:45 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> cut-coarser.ozen:4
  |   let chopped = cut(diced, style: roughChop)
@@ -10,5 +18,5 @@ error TYP007 cutCoarser cut-coarser.ozen:4:17-4:45 args=["dice", "roughChop"]: S
 --> cut-coarser.ozen:4
  |   let chopped = cut(diced, style: roughChop)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=3
 exit 1

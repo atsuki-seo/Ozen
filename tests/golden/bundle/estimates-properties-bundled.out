@@ -14,14 +14,22 @@ info SCH009 criticalPath estimates-properties-bundled.ozen:12:8-12:15 args=["588
 --> estimates-properties-bundled.ozen:12
  | recipe karaage {
  |        ^~~~~~~
+info ASM013 callForm estimates-properties-bundled.ozen:17:15-17:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> estimates-properties-bundled.ozen:17
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue estimates-properties-bundled.ozen:17:23-17:47 args=["cut"]: The time to cut is a provisional value
 --> estimates-properties-bundled.ozen:17
  |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
  |                       ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm estimates-properties-bundled.ozen:18:16-18:34 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> estimates-properties-bundled.ozen:18
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait estimates-properties-bundled.ozen:18:16-18:34 args=["Chicken", "5400 s", "3600 s"]: Chicken waits 5400 s in a row, longer than the 3600 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> estimates-properties-bundled.ozen:18
  |   let cooled = rest(fried, 1.5 h)
  |                ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=1 infos=5
+result ok errors=0 warnings=1 infos=7
 exit 0

@@ -1,6 +1,10 @@
+info ASM013 callForm servings-flag-dimension.ozen:6:16-6:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> servings-flag-dimension.ozen:6
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
 error TYP001 dimension <options>:2:13-2:16 args=["Volume", "Count"]: The dimensions differ (Volume and Count)
 --> <options>:2
  |   servings: 3ml
  |             ^~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

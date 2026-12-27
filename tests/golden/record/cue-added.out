@@ -14,9 +14,17 @@ error REC004 positionMissing cue-added.ozen:5:3-5:61 args=["wash"]: wash has no 
 --> cue-added.ozen:5
  |   let pounded = simmer(wash(rice), heat: low, until: sticky)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-added.ozen:5:17-5:61 args=["simmer(wash(rice), heat: low, until: sticky)", "wash(rice) |> simmer(heat: low, until: sticky)"]: simmer(wash(rice), heat: low, until: sticky) is written in call form; write wash(rice) |> simmer(heat: low, until: sticky)
+--> cue-added.ozen:5
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-added.ozen:5:17-5:61 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> cue-added.ozen:5
  |   let pounded = simmer(wash(rice), heat: low, until: sticky)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=1 infos=0
+info ASM013 callForm cue-added.ozen:5:24-5:34 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> cue-added.ozen:5
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                        ^~~~~~~~~~
+result error errors=4 warnings=1 infos=2
 exit 1

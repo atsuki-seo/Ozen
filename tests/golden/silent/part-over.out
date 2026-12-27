@@ -2,6 +2,10 @@ info SCH009 criticalPath part-over.ozen:2:8-2:18 args=["0 s"]: The critical path
 --> part-over.ozen:2
  | recipe threeParts {
  |        ^~~~~~~~~~
+info ASM013 callForm part-over.ozen:6:3-6:42 args=["combine([rice / 2, rice / 3, rice / 4])", "[rice / 2, rice / 3, rice / 4] |> combine"]: combine([rice / 2, rice / 3, rice / 4]) is written in call form; write [rice / 2, rice / 3, rice / 4] |> combine
+--> part-over.ozen:6
+ |   combine([rice / 2, rice / 3, rice / 4])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked part-over.ozen:6:3-6:42 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-over.ozen:6
  |   combine([rice / 2, rice / 3, rice / 4])
@@ -14,6 +18,10 @@ info SCH009 criticalPath part-over.ozen:8:8-8:21 args=["60 s"]: The critical pat
 --> part-over.ozen:8
  | recipe partThenSplit {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm part-over.ozen:12:3-12:18 args=["store(rice / 2)", "rice / 2 |> store"]: store(rice / 2) is written in call form; write rice / 2 |> store
+--> part-over.ozen:12
+ |   store(rice / 2)
+ |   ^~~~~~~~~~~~~~~
 error LIN002 insufficient part-over.ozen:13:22-13:40 args=["rice", "700 g", "600 g"]: Not enough rice (needs 700 g, has 600 g)
 --> part-over.ozen:13
  |   let (most, rest) = split(rice, 700 g)
@@ -22,6 +30,14 @@ info SCH009 criticalPath part-over.ozen:15:8-15:21 args=["180 s"]: The critical 
 --> part-over.ozen:15
  | recipe partThenWhole {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm part-over.ozen:19:3-19:18 args=["store(rice / 2)", "rice / 2 |> store"]: store(rice / 2) is written in call form; write rice / 2 |> store
+--> part-over.ozen:19
+ |   store(rice / 2)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm part-over.ozen:20:3-20:13 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> part-over.ozen:20
+ |   wash(rice)
+ |   ^~~~~~~~~~
 error SAF001 undercooked part-over.ozen:20:3-20:13 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-over.ozen:20
  |   wash(rice)
@@ -30,5 +46,5 @@ error LIN002 insufficient part-over.ozen:20:8-20:12 args=["rice", "1200 g", "600
 --> part-over.ozen:20
  |   wash(rice)
  |        ^~~~
-result error errors=5 warnings=0 infos=3
+result error errors=5 warnings=0 infos=7
 exit 1

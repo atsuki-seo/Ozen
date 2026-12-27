@@ -3,6 +3,10 @@ schedule dinner level=1 cooks=1
   60..120 (78) %3 plate perPerson by cook1
   serve main at 120
   total 120
+info ASM013 callForm serve-within-missed.ozen:10:16-10:26 args=["topIt(ice)", "ice |> topIt"]: topIt(ice) is written in call form; write ice |> topIt
+--> serve-within-missed.ozen:10
+ |   let topped = topIt(ice)
+ |                ^~~~~~~~~~
 info ASM004 unlimitedEquipment serve-within-missed.ozen:12:6-12:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> serve-within-missed.ozen:12
  | menu dinner {
@@ -15,5 +19,5 @@ warning SCH010 serveWithinMissed serve-within-missed.ozen:15:32-15:38 args=["top
 --> serve-within-missed.ozen:15
  |     plate perPerson on Glass { topped } @serveWithin(30 s)
  |                                ^~~~~~
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0

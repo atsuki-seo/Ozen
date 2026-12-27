@@ -20,5 +20,9 @@ info SCH009 criticalPath options-string.ozen:7:8-7:11 args=["600 s"]: The critic
 --> options-string.ozen:7
  | recipe tea {
  |        ^~~
-result error errors=3 warnings=0 infos=1
+info ASM013 callForm options-string.ozen:11:13-11:29 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> options-string.ozen:11
+ |   let hot = boilWater(water)
+ |             ^~~~~~~~~~~~~~~~
+result error errors=3 warnings=0 infos=2
 exit 1

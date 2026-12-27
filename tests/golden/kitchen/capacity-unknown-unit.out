@@ -30,10 +30,14 @@ error NAM011 unknownUnit capacity-unknown-unit.ozen:12:59-12:63 args=["mn", "ml"
 --> capacity-unknown-unit.ozen:12
  |     bowl: SoupBowl { count: 4, capacity: 30 cl, washTime: 1 mn }
  |                                                           ^~~~
+info ASM013 callForm capacity-unknown-unit.ozen:18:13-18:34 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> capacity-unknown-unit.ozen:18
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged capacity-unknown-unit.ozen:18:13-18:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> capacity-unknown-unit.ozen:18
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=8 warnings=0 infos=1
+result error errors=8 warnings=0 infos=2
 exit 1

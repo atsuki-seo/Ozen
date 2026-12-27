@@ -2,6 +2,10 @@ info SCH009 criticalPath meat-short.ozen:3:8-3:19 args=["181 s"]: The critical p
 --> meat-short.ozen:3
  | recipe chickenSoup {
  |        ^~~~~~~~~~~
+info ASM013 callForm meat-short.ozen:5:14-5:67 args=["simmer([chicken |> cut(biteSize, 30 mm), water], 1 s)", "[chicken |> cut(biteSize, 30 mm), water] |> simmer(1 s)"]: simmer([chicken |> cut(biteSize, 30 mm), water], 1 s) is written in call form; write [chicken |> cut(biteSize, 30 mm), water] |> simmer(1 s)
+--> meat-short.ozen:5
+ |   let soup = simmer([chicken |> cut(biteSize, 30 mm), water], 1 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating meat-short.ozen:5:14-5:67 args=["simmer", "Chicken", "1 s", "600 s"]: simmer for 1 s is shorter than the 600 s that the Chicken needs by the estimates; heat it longer, or check that it is cooked through
 --> meat-short.ozen:5
  |   let soup = simmer([chicken |> cut(biteSize, 30 mm), water], 1 s)
@@ -34,17 +38,25 @@ info SCH009 criticalPath meat-short.ozen:19:8-19:20 args=["1 s"]: The critical p
 --> meat-short.ozen:19
  | recipe buriSimmered {
  |        ^~~~~~~~~~~~
+info ASM013 callForm meat-short.ozen:21:18-21:44 args=["simmer([buri, water], 1 s)", "[buri, water] |> simmer(1 s)"]: simmer([buri, water], 1 s) is written in call form; write [buri, water] |> simmer(1 s)
+--> meat-short.ozen:21
+ |   let simmered = simmer([buri, water], 1 s)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating meat-short.ozen:21:18-21:44 args=["simmer", "Buri", "1 s", "600..900 s"]: simmer for 1 s is shorter than the 600..900 s that the Buri needs by the estimates; heat it longer, or check that it is cooked through
 --> meat-short.ozen:21
  |   let simmered = simmer([buri, water], 1 s)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=msuBeefStirFry,osuSweetSourChicken,provisional,purduePorkNoodleBowl,tamaFuchuBuriTeriyaki
-result ok errors=0 warnings=5 infos=5
+result ok errors=0 warnings=5 infos=7
 exit 0
 info SCH009 criticalPath meat-short.ozen:3:8-3:19 args=["181 s"]: The critical path is 181 s
 --> meat-short.ozen:3
  | recipe chickenSoup {
  |        ^~~~~~~~~~~
+info ASM013 callForm meat-short.ozen:5:14-5:67 args=["simmer([chicken |> cut(biteSize, 30 mm), water], 1 s)", "[chicken |> cut(biteSize, 30 mm), water] |> simmer(1 s)"]: simmer([chicken |> cut(biteSize, 30 mm), water], 1 s) is written in call form; write [chicken |> cut(biteSize, 30 mm), water] |> simmer(1 s)
+--> meat-short.ozen:5
+ |   let soup = simmer([chicken |> cut(biteSize, 30 mm), water], 1 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath meat-short.ozen:7:8-7:17 args=["181 s"]: The critical path is 181 s
 --> meat-short.ozen:7
  | recipe porkFried {
@@ -61,5 +73,9 @@ info SCH009 criticalPath meat-short.ozen:19:8-19:20 args=["1 s"]: The critical p
 --> meat-short.ozen:19
  | recipe buriSimmered {
  |        ^~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=5
+info ASM013 callForm meat-short.ozen:21:18-21:44 args=["simmer([buri, water], 1 s)", "[buri, water] |> simmer(1 s)"]: simmer([buri, water], 1 s) is written in call form; write [buri, water] |> simmer(1 s)
+--> meat-short.ozen:21
+ |   let simmered = simmer([buri, water], 1 s)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=7
 exit 0

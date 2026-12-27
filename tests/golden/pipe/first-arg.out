@@ -7,5 +7,9 @@ info SCH009 criticalPath first-arg.ozen:2:8-2:21 args=["600 s"]: The critical pa
 --> first-arg.ozen:2
  | recipe tamanegiItame {
  |        ^~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm first-arg.ozen:4:16-4:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> first-arg.ozen:4
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

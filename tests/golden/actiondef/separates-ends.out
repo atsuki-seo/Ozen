@@ -11,6 +11,10 @@ info SCH009 criticalPath separates-ends.ozen:8:8-8:15 args=["600 s"]: The critic
 --> separates-ends.ozen:8
  | recipe poached {
  |        ^~~~~~~
+info ASM013 callForm separates-ends.ozen:13:16-13:42 args=["poach(pork, water, 10 min)", "pork |> poach(water, 10 min)"]: poach(pork, water, 10 min) is written in call form; write pork |> poach(water, 10 min)
+--> separates-ends.ozen:13
+ |   let cooked = poach(pork, water, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged separates-ends.ozen:13:16-13:42 args=["poach", "Pork", "done"]: poach is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> separates-ends.ozen:13
  |   let cooked = poach(pork, water, 10 min)
@@ -19,21 +23,33 @@ info SCH009 criticalPath separates-ends.ozen:15:8-15:20 args=["1200 s"]: The cri
 --> separates-ends.ozen:15
  | recipe poachedTwice {
  |        ^~~~~~~~~~~~
+info ASM013 callForm separates-ends.ozen:20:14-20:40 args=["poach(pork, water, 10 min)", "pork |> poach(water, 10 min)"]: poach(pork, water, 10 min) is written in call form; write pork |> poach(water, 10 min)
+--> separates-ends.ozen:20
+ |   let once = poach(pork, water, 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged separates-ends.ozen:20:14-20:40 args=["poach", "Pork", "done"]: poach is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> separates-ends.ozen:20
  |   let once = poach(pork, water, 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm separates-ends.ozen:21:15-21:41 args=["poach(once, water, 10 min)", "once |> poach(water, 10 min)"]: poach(once, water, 10 min) is written in call form; write once |> poach(water, 10 min)
+--> separates-ends.ozen:21
+ |   let twice = poach(once, water, 10 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error LIN001 doubleUse separates-ends.ozen:21:27-21:32 args=["water"] firstUse separates-ends.ozen:20:26-20:31: water is used twice
 --> separates-ends.ozen:21
  |   let twice = poach(once, water, 10 min)
  |                           ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=7
 exit 1
 info SCH009 criticalPath separates-ends.ozen:8:8-8:15 args=["600 s"]: The critical path is 600 s
 --> separates-ends.ozen:8
  | recipe poached {
  |        ^~~~~~~
+info ASM013 callForm separates-ends.ozen:13:16-13:42 args=["poach(pork, water, 10 min)", "pork |> poach(water, 10 min)"]: poach(pork, water, 10 min) is written in call form; write pork |> poach(water, 10 min)
+--> separates-ends.ozen:13
+ |   let cooked = poach(pork, water, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged separates-ends.ozen:13:16-13:42 args=["poach", "Pork", "done"]: poach is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> separates-ends.ozen:13
  |   let cooked = poach(pork, water, 10 min)
@@ -42,14 +58,22 @@ info SCH009 criticalPath separates-ends.ozen:15:8-15:20 args=["1200 s"]: The cri
 --> separates-ends.ozen:15
  | recipe poachedTwice {
  |        ^~~~~~~~~~~~
+info ASM013 callForm separates-ends.ozen:20:14-20:40 args=["poach(pork, water, 10 min)", "pork |> poach(water, 10 min)"]: poach(pork, water, 10 min) is written in call form; write pork |> poach(water, 10 min)
+--> separates-ends.ozen:20
+ |   let once = poach(pork, water, 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged separates-ends.ozen:20:14-20:40 args=["poach", "Pork", "done"]: poach is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> separates-ends.ozen:20
  |   let once = poach(pork, water, 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm separates-ends.ozen:21:15-21:41 args=["poach(once, water, 10 min)", "once |> poach(water, 10 min)"]: poach(once, water, 10 min) is written in call form; write once |> poach(water, 10 min)
+--> separates-ends.ozen:21
+ |   let twice = poach(once, water, 10 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error LIN001 doubleUse separates-ends.ozen:21:27-21:32 args=["water"] firstUse separates-ends.ozen:20:26-20:31: water is used twice
 --> separates-ends.ozen:21
  |   let twice = poach(once, water, 10 min)
  |                           ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=7
 exit 1

@@ -10,6 +10,10 @@ error SAF008 safetyUnknown main.ozen:3:17-3:31 args=["Bar", "TYP013"]: The safet
 --> main.ozen:3
  |   ingredients { bar: Bar 1 pcs }
  |                 ^~~~~~~~~~~~~~
+info ASM013 callForm main.ozen:4:16-4:38 args=["cut(bar, style: slice)", "bar |> cut(style: slice)"]: cut(bar, style: slice) is written in call form; write bar |> cut(style: slice)
+--> main.ozen:4
+ |   let sliced = cut(bar, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath main.ozen:6:8-6:12 args=["180 s"]: The critical path is 180 s
 --> main.ozen:6
  | recipe more(servings: 1) {
@@ -18,7 +22,11 @@ error SAF008 safetyUnknown main.ozen:7:17-7:31 args=["Bar", "TYP013"]: The safet
 --> main.ozen:7
  |   ingredients { bar: Bar 2 pcs }
  |                 ^~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=2
+info ASM013 callForm main.ozen:8:16-8:38 args=["cut(bar, style: slice)", "bar |> cut(style: slice)"]: cut(bar, style: slice) is written in call form; write bar |> cut(style: slice)
+--> main.ozen:8
+ |   let sliced = cut(bar, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=3 warnings=0 infos=4
 exit 1
 error TYP013 axisValue foods.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> foods.ozen:1
@@ -32,6 +40,10 @@ error SAF008 safetyUnknown main.ozen:3:17-3:31 args=["Bar", "TYP013"]: The safet
 --> main.ozen:3
  |   ingredients { bar: Bar 1 pcs }
  |                 ^~~~~~~~~~~~~~
+info ASM013 callForm main.ozen:4:16-4:38 args=["cut(bar, style: slice)", "bar |> cut(style: slice)"]: cut(bar, style: slice) is written in call form; write bar |> cut(style: slice)
+--> main.ozen:4
+ |   let sliced = cut(bar, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath main.ozen:6:8-6:12 args=["180 s"]: The critical path is 180 s
 --> main.ozen:6
  | recipe more(servings: 1) {
@@ -40,5 +52,9 @@ error SAF008 safetyUnknown main.ozen:7:17-7:31 args=["Bar", "TYP013"]: The safet
 --> main.ozen:7
  |   ingredients { bar: Bar 2 pcs }
  |                 ^~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=2
+info ASM013 callForm main.ozen:8:16-8:38 args=["cut(bar, style: slice)", "bar |> cut(style: slice)"]: cut(bar, style: slice) is written in call form; write bar |> cut(style: slice)
+--> main.ozen:8
+ |   let sliced = cut(bar, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=3 warnings=0 infos=4
 exit 1

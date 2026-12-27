@@ -2,6 +2,10 @@ info SCH009 criticalPath zero.ozen:2:8-2:12 args=["300 s"]: The critical path is
 --> zero.ozen:2
  | recipe soup {
  |        ^~~~
+info ASM013 callForm zero.ozen:4:16-4:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> zero.ozen:4
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged zero.ozen:4:16-4:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> zero.ozen:4
  |   let boiled = simmer(dashi, 5 min)
@@ -19,5 +23,5 @@ info SCH009 criticalPath zero.ozen:12:6-12:9 args=["360 s"]: The critical path i
  | menu one(people: 1) {
  |      ^~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=5
 exit 1

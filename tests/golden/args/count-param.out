@@ -2,9 +2,21 @@ info SCH009 criticalPath count-param.ozen:5:8-5:17 args=["0 s"]: The critical pa
 --> count-param.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
+info ASM013 callForm count-param.ozen:9:15-9:33 args=["stack(tofu, 2 pcs)", "tofu |> stack(2 pcs)"]: stack(tofu, 2 pcs) is written in call form; write tofu |> stack(2 pcs)
+--> count-param.ozen:9
+ |   let first = stack(tofu, 2 pcs)
+ |               ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm count-param.ozen:10:16-10:31 args=["stack(first, 2)", "first |> stack(2)"]: stack(first, 2) is written in call form; write first |> stack(2)
+--> count-param.ozen:10
+ |   let second = stack(first, 2)
+ |                ^~~~~~~~~~~~~~~
+info ASM013 callForm count-param.ozen:11:15-11:33 args=["stack(second, 2 g)", "second |> stack(2 g)"]: stack(second, 2 g) is written in call form; write second |> stack(2 g)
+--> count-param.ozen:11
+ |   let third = stack(second, 2 g)
+ |               ^~~~~~~~~~~~~~~~~~
 error TYP001 dimension count-param.ozen:11:29-11:32 args=["Mass", "Count"]: The dimensions differ (Mass and Count)
 --> count-param.ozen:11
  |   let third = stack(second, 2 g)
  |                             ^~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=4
 exit 1

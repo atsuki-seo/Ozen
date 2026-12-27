@@ -1,3 +1,7 @@
+info ASM013 callForm make-unfit.ozen:6:14-6:34 args=["simmer(dashi, 3 min)", "dashi |> simmer(3 min)"]: simmer(dashi, 3 min) is written in call form; write dashi |> simmer(3 min)
+--> make-unfit.ozen:6
+ |   let soup = simmer(dashi, 3 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged make-unfit.ozen:6:14-6:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> make-unfit.ozen:6
  |   let soup = simmer(dashi, 3 min)
@@ -19,5 +23,5 @@ info ASM007 provisionalValue make-unfit.ozen:11:5-11:41 args=["plate"]: The time
  |     plate perPerson on SoupBowl { soup }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=5
 exit 1

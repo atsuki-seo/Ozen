@@ -2,9 +2,25 @@ info SCH009 criticalPath make-no-result-value.ozen:2:8-2:12 args=["180 s"]: The 
 --> make-no-result-value.ozen:2
  | recipe main {
  |        ^~~~
+info ASM013 callForm make-no-result-value.ozen:7:3-7:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> make-no-result-value.ozen:7
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm make-no-result-value.ozen:8:16-8:28 args=["discard(egg)", "egg |> discard"]: discard(egg) is written in call form; write egg |> discard
+--> make-no-result-value.ozen:8
+ |   let result = discard(egg)
+ |                ^~~~~~~~~~~~
 error TYP015 type make-no-result-value.ozen:8:16-8:28 args=["Value", "Nothing"]: The types differ (Value and Nothing)
 --> make-no-result-value.ozen:8
  |   let result = discard(egg)
  |                ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm make-no-result-value.ozen:9:16-9:35 args=["wash(rice / result)", "rice / result |> wash"]: wash(rice / result) is written in call form; write rice / result |> wash
+--> make-no-result-value.ozen:9
+ |   let second = wash(rice / result)
+ |                ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-no-result-value.ozen:10:15-10:27 args=["wash(result)", "result |> wash"]: wash(result) is written in call form; write result |> wash
+--> make-no-result-value.ozen:10
+ |   let third = wash(result)
+ |               ^~~~~~~~~~~~
+result error errors=1 warnings=0 infos=5
 exit 1

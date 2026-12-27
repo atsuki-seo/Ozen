@@ -6,6 +6,18 @@ schedule dinner level=1 cooks=2
   1800..1860 (1818) %6 plate perPerson by cook1
   serve main at 1860
   total 1860
+info ASM013 callForm just-before-serve.ozen:13:16-13:27 args=["stewB(pork)", "pork |> stewB"]: stewB(pork) is written in call form; write pork |> stewB
+--> just-before-serve.ozen:13
+ |   let stewed = stewB(pork)
+ |                ^~~~~~~~~~~
+info ASM013 callForm just-before-serve.ozen:19:16-19:33 args=["rest(ice, 10 min)", "ice |> rest(10 min)"]: rest(ice, 10 min) is written in call form; write ice |> rest(10 min)
+--> just-before-serve.ozen:19
+ |   let rested = rest(ice, 10 min)
+ |                ^~~~~~~~~~~~~~~~~
+info ASM013 callForm just-before-serve.ozen:20:16-20:29 args=["topIt(rested)", "rested |> topIt"]: topIt(rested) is written in call form; write rested |> topIt
+--> just-before-serve.ozen:20
+ |   let topped = topIt(rested)
+ |                ^~~~~~~~~~~~~
 info ASM004 unlimitedEquipment just-before-serve.ozen:22:6-22:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> just-before-serve.ozen:22
  | menu dinner {
@@ -14,5 +26,5 @@ info ASM007 provisionalValue just-before-serve.ozen:27:5-27:57 args=["plate"]: T
 --> just-before-serve.ozen:27
  |     plate perPerson on Glass { topped } @justBeforeServe
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=5
 exit 0

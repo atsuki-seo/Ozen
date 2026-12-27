@@ -9,9 +9,13 @@ info SCH009 criticalPath output-type-explicit.ozen:2:8-2:20 args=["120 s"]: The 
 --> output-type-explicit.ozen:2
  | recipe dressedSalad -> Mixture {
  |        ^~~~~~~~~~~~
+info ASM013 callForm output-type-explicit.ozen:7:16-7:40 args=["mix([lettuce, dressing])", "[lettuce, dressing] |> mix"]: mix([lettuce, dressing]) is written in call form; write [lettuce, dressing] |> mix
+--> output-type-explicit.ozen:7
+ |   let tossed = mix([lettuce, dressing])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath output-type-explicit.ozen:9:6-9:12 args=["120 s"]: The critical path is 120 s
 --> output-type-explicit.ozen:9
  | menu dinner {
  |      ^~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

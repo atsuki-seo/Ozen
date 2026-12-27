@@ -7,9 +7,17 @@ info SCH009 criticalPath store-discard-silent.ozen:2:8-2:13 args=["180 s"]: The 
 --> store-discard-silent.ozen:2
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm store-discard-silent.ozen:5:3-5:14 args=["store(rest)", "rest |> store"]: store(rest) is written in call form; write rest |> store
+--> store-discard-silent.ozen:5
+ |   store(rest)
+ |   ^~~~~~~~~~~
+info ASM013 callForm store-discard-silent.ozen:6:16-6:29 args=["wash(portion)", "portion |> wash"]: wash(portion) is written in call form; write portion |> wash
+--> store-discard-silent.ozen:6
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
 error SAF001 undercooked store-discard-silent.ozen:6:16-6:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> store-discard-silent.ozen:6
  |   let washed = wash(portion)
  |                ^~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

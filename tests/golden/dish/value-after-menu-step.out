@@ -2,6 +2,10 @@ info SCH009 criticalPath value-after-menu-step.ozen:8:8-8:19 args=["780 s"]: The
 --> value-after-menu-step.ozen:8
  | recipe cabbageSoup -> CabbageSoup {
  |        ^~~~~~~~~~~
+info ASM013 callForm value-after-menu-step.ozen:13:14-13:71 args=["simmer([cabbage |> cut(style: roughChop), water], 10 min)", "[cabbage |> cut(style: roughChop), water] |> simmer(10 min)"]: simmer([cabbage |> cut(style: roughChop), water], 10 min) is written in call form; write [cabbage |> cut(style: roughChop), water] |> simmer(10 min)
+--> value-after-menu-step.ozen:13
+ |   let soup = simmer([cabbage |> cut(style: roughChop), water], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath value-after-menu-step.ozen:15:8-15:19 args=["2160 s"]: The critical path is 2160 s
 --> value-after-menu-step.ozen:15
  | recipe tomatoSalad -> ColdSalad {
@@ -10,9 +14,13 @@ info SCH009 criticalPath value-after-menu-step.ozen:21:6-21:12 args=["2220 s"]: 
 --> value-after-menu-step.ozen:21
  | menu dinner {
  |      ^~~~~~
+info ASM013 callForm value-after-menu-step.ozen:24:16-24:51 args=["combine([make tomatoSalad, flakes])", "[make tomatoSalad, flakes] |> combine"]: combine([make tomatoSalad, flakes]) is written in call form; write [make tomatoSalad, flakes] |> combine
+--> value-after-menu-step.ozen:24
+ |   let topped = combine([make tomatoSalad, flakes])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP014 vesselLiquid value-after-menu-step.ozen:27:36-27:42 args=["rested", "FlatPlate"]: rested is a liquid and cannot be served on FlatPlate
 --> value-after-menu-step.ozen:27
  |     plate perPerson on FlatPlate { rested }
  |                                    ^~~~~~
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=5
 exit 1

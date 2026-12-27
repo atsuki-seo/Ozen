@@ -1,3 +1,7 @@
+info ASM013 callForm split-mixture.ozen:12:14-12:43 args=["simmer([dashi, tofu], 10 min)", "[dashi, tofu] |> simmer(10 min)"]: simmer([dashi, tofu], 10 min) is written in call form; write [dashi, tofu] |> simmer(10 min)
+--> split-mixture.ozen:12
+ |   let soup = simmer([dashi, tofu], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged split-mixture.ozen:12:14-12:43 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> split-mixture.ozen:12
  |   let soup = simmer([dashi, tofu], 10 min)
@@ -6,6 +10,10 @@ info EST016 heatingNotJudged split-mixture.ozen:12:14-12:43 args=["simmer", "Tof
 --> split-mixture.ozen:12
  |   let soup = simmer([dashi, tofu], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm split-mixture.ozen:14:3-14:16 args=["discard(rest)", "rest |> discard"]: discard(rest) is written in call form; write rest |> discard
+--> split-mixture.ozen:14
+ |   discard(rest)
+ |   ^~~~~~~~~~~~~
 info ASM011 volumeUnknown split-mixture.ozen:16:35-16:42 args=["Tofu", "SoupBowl"]: The volume of Tofu is not known, so the volume for the SoupBowl is judged without it: the fit in a vessel from the other foods only, and a check of a dish that reads the volume not at all
 --> split-mixture.ozen:16
  |     plate perPerson on SoupBowl { portion }
@@ -14,6 +22,10 @@ warning SCH001 vesselOverflow split-mixture.ozen:16:35-16:42 args=["SoupBowl", "
 --> split-mixture.ozen:16
  |     plate perPerson on SoupBowl { portion }
  |                                   ^~~~~~~
+info ASM013 callForm split-mixture.ozen:24:14-24:43 args=["simmer([dashi, tofu], 10 min)", "[dashi, tofu] |> simmer(10 min)"]: simmer([dashi, tofu], 10 min) is written in call form; write [dashi, tofu] |> simmer(10 min)
+--> split-mixture.ozen:24
+ |   let soup = simmer([dashi, tofu], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged split-mixture.ozen:24:14-24:43 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> split-mixture.ozen:24
  |   let soup = simmer([dashi, tofu], 10 min)
@@ -22,6 +34,10 @@ info EST016 heatingNotJudged split-mixture.ozen:24:14-24:43 args=["simmer", "Tof
 --> split-mixture.ozen:24
  |   let soup = simmer([dashi, tofu], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm split-mixture.ozen:26:3-26:16 args=["discard(rest)", "rest |> discard"]: discard(rest) is written in call form; write rest |> discard
+--> split-mixture.ozen:26
+ |   discard(rest)
+ |   ^~~~~~~~~~~~~
 info ASM011 volumeUnknown split-mixture.ozen:28:35-28:43 args=["Tofu", "SoupBowl"]: The volume of Tofu is not known, so the volume for the SoupBowl is judged without it: the fit in a vessel from the other foods only, and a check of a dish that reads the volume not at all
 --> split-mixture.ozen:28
  |     plate perPerson on SoupBowl { soup / 2 }
@@ -31,5 +47,5 @@ warning SCH001 vesselOverflow split-mixture.ozen:28:35-28:43 args=["SoupBowl", "
  |     plate perPerson on SoupBowl { soup / 2 }
  |                                   ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=2 infos=6
+result ok errors=0 warnings=2 infos=10
 exit 0

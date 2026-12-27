@@ -2,6 +2,10 @@ info ASM007 provisionalValue unknown-time-certain.ozen:5:16-5:29 args=["wash"]: 
 --> unknown-time-certain.ozen:5
  |   let washed = wash(lettuce)
  |                ^~~~~~~~~~~~~
+info ASM013 callForm unknown-time-certain.ozen:5:16-5:29 args=["wash(lettuce)", "lettuce |> wash"]: wash(lettuce) is written in call form; write lettuce |> wash
+--> unknown-time-certain.ozen:5
+ |   let washed = wash(lettuce)
+ |                ^~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-time-certain.ozen:9:14-9:27 args=["peel"]: The time to peel is a provisional value
 --> unknown-time-certain.ozen:9
  |   let soft = onion |> peel |> simmer(until: doneness >= done)
@@ -18,9 +22,13 @@ error SCH005 capacityShortage unknown-time-certain.ozen:15:5-15:51 args=["Fridge
 --> unknown-time-certain.ozen:15
  |     plate perPerson on SmallBowl { cold } @chilled
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=1 infos=3
+result error errors=1 warnings=1 infos=4
 exit 1
 info ASM007 provisionalValue unknown-time-certain.ozen:5:16-5:29 args=["wash"]: The time to wash is a provisional value
+--> unknown-time-certain.ozen:5
+ |   let washed = wash(lettuce)
+ |                ^~~~~~~~~~~~~
+info ASM013 callForm unknown-time-certain.ozen:5:16-5:29 args=["wash(lettuce)", "lettuce |> wash"]: wash(lettuce) is written in call form; write lettuce |> wash
 --> unknown-time-certain.ozen:5
  |   let washed = wash(lettuce)
  |                ^~~~~~~~~~~~~
@@ -45,5 +53,5 @@ info SCH008 longWait unknown-time-certain.ozen:16:36-16:39 args=["hot", "4290 s"
  |     plate perPerson on DeepPlate { hot }
  |                                    ^~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=6
 exit 1

@@ -30,10 +30,22 @@ info SCH009 criticalPath joins-not-marked.ozen:7:8-7:14 args=["1200 s"]: The cri
 --> joins-not-marked.ozen:7
  | recipe boiled {
  |        ^~~~~~
+info ASM013 callForm joins-not-marked.ozen:12:16-12:52 args=["boil(pork, boilWater(water), 10 min)", "pork |> boil(boilWater(water), 10 min)"]: boil(pork, boilWater(water), 10 min) is written in call form; write pork |> boil(boilWater(water), 10 min)
+--> joins-not-marked.ozen:12
+ |   let cooked = boil(pork, boilWater(water), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm joins-not-marked.ozen:12:27-12:43 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> joins-not-marked.ozen:12
+ |   let cooked = boil(pork, boilWater(water), 10 min)
+ |                           ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-marked.ozen:14:8-14:16 args=["30 s"]: The critical path is 30 s
 --> joins-not-marked.ozen:14
  | recipe seasoned {
  |        ^~~~~~~~
+info ASM013 callForm joins-not-marked.ozen:19:16-19:43 args=["season(cabbage, with: salt)", "cabbage |> season(with: salt)"]: season(cabbage, with: salt) is written in call form; write cabbage |> season(with: salt)
+--> joins-not-marked.ozen:19
+ |   let salted = season(cabbage, with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-marked.ozen:21:8-21:12 args=["3180 s"]: The critical path is 3180 s
 --> joins-not-marked.ozen:21
  | recipe rice {
@@ -46,20 +58,36 @@ info SCH009 criticalPath joins-not-marked.ozen:29:8-29:15 args=["240 s"]: The cr
 --> joins-not-marked.ozen:29
  | recipe dressed {
  |        ^~~~~~~
+info ASM013 callForm joins-not-marked.ozen:36:15-36:35 args=["dress(leaves, cubes)", "leaves |> dress(cubes)"]: dress(leaves, cubes) is written in call form; write leaves |> dress(cubes)
+--> joins-not-marked.ozen:36
+ |   let salad = dress(leaves, cubes)
+ |               ^~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-marked.ozen:38:8-38:13 args=["300 s"]: The critical path is 300 s
 --> joins-not-marked.ozen:38
  | recipe mixed {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=6
+result ok errors=0 warnings=0 infos=10
 exit 0
 info SCH009 criticalPath joins-not-marked.ozen:7:8-7:14 args=["1200 s"]: The critical path is 1200 s
 --> joins-not-marked.ozen:7
  | recipe boiled {
  |        ^~~~~~
+info ASM013 callForm joins-not-marked.ozen:12:16-12:52 args=["boil(pork, boilWater(water), 10 min)", "pork |> boil(boilWater(water), 10 min)"]: boil(pork, boilWater(water), 10 min) is written in call form; write pork |> boil(boilWater(water), 10 min)
+--> joins-not-marked.ozen:12
+ |   let cooked = boil(pork, boilWater(water), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm joins-not-marked.ozen:12:27-12:43 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> joins-not-marked.ozen:12
+ |   let cooked = boil(pork, boilWater(water), 10 min)
+ |                           ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-marked.ozen:14:8-14:16 args=["30 s"]: The critical path is 30 s
 --> joins-not-marked.ozen:14
  | recipe seasoned {
  |        ^~~~~~~~
+info ASM013 callForm joins-not-marked.ozen:19:16-19:43 args=["season(cabbage, with: salt)", "cabbage |> season(with: salt)"]: season(cabbage, with: salt) is written in call form; write cabbage |> season(with: salt)
+--> joins-not-marked.ozen:19
+ |   let salted = season(cabbage, with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-marked.ozen:21:8-21:12 args=["3180 s"]: The critical path is 3180 s
 --> joins-not-marked.ozen:21
  | recipe rice {
@@ -72,9 +100,13 @@ info SCH009 criticalPath joins-not-marked.ozen:29:8-29:15 args=["240 s"]: The cr
 --> joins-not-marked.ozen:29
  | recipe dressed {
  |        ^~~~~~~
+info ASM013 callForm joins-not-marked.ozen:36:15-36:35 args=["dress(leaves, cubes)", "leaves |> dress(cubes)"]: dress(leaves, cubes) is written in call form; write leaves |> dress(cubes)
+--> joins-not-marked.ozen:36
+ |   let salad = dress(leaves, cubes)
+ |               ^~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath joins-not-marked.ozen:38:8-38:13 args=["300 s"]: The critical path is 300 s
 --> joins-not-marked.ozen:38
  | recipe mixed {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=6
+result ok errors=0 warnings=0 infos=10
 exit 0

@@ -2,5 +2,13 @@ info SCH009 criticalPath unstated-named-argument.ozen:1:8-1:19 args=["300 s"]: T
 --> unstated-named-argument.ozen:1
  | recipe slicedOnion {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm unstated-named-argument.ozen:3:16-3:57 args=["cut(peel(onion), slice, size: [unstated])", "peel(onion) |> cut(slice, size: [unstated])"]: cut(peel(onion), slice, size: [unstated]) is written in call form; write peel(onion) |> cut(slice, size: [unstated])
+--> unstated-named-argument.ozen:3
+ |   let sliced = cut(peel(onion), slice, size: [unstated])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-named-argument.ozen:3:20-3:31 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unstated-named-argument.ozen:3
+ |   let sliced = cut(peel(onion), slice, size: [unstated])
+ |                    ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

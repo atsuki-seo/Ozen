@@ -10,5 +10,25 @@ info SCH009 criticalPath group-display-only.ozen:2:8-2:14 args=["330 s"]: The cr
 --> group-display-only.ozen:2
  | recipe nimono {
  |        ^~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm group-display-only.ozen:7:18-7:47 args=["cut(peel(onion), slice, 3 mm)", "peel(onion) |> cut(slice, 3 mm)"]: cut(peel(onion), slice, 3 mm) is written in call form; write peel(onion) |> cut(slice, 3 mm)
+--> group-display-only.ozen:7
+ |   let onionCut = cut(peel(onion), slice, 3 mm) @group(onionPrep)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm group-display-only.ozen:7:22-7:33 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> group-display-only.ozen:7
+ |   let onionCut = cut(peel(onion), slice, 3 mm) @group(onionPrep)
+ |                      ^~~~~~~~~~~
+info ASM013 callForm group-display-only.ozen:8:3-8:20 args=["discard(onionCut)", "onionCut |> discard"]: discard(onionCut) is written in call form; write onionCut |> discard
+--> group-display-only.ozen:8
+ |   discard(onionCut)
+ |   ^~~~~~~~~~~~~~~~~
+info ASM013 callForm group-display-only.ozen:9:19-9:52 args=["cut(peel(carrot), rollCut, 20 mm)", "peel(carrot) |> cut(rollCut, 20 mm)"]: cut(peel(carrot), rollCut, 20 mm) is written in call form; write peel(carrot) |> cut(rollCut, 20 mm)
+--> group-display-only.ozen:9
+ |   let carrotCut = cut(peel(carrot), rollCut, 20 mm) @group(carrotPrep)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm group-display-only.ozen:9:23-9:35 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> group-display-only.ozen:9
+ |   let carrotCut = cut(peel(carrot), rollCut, 20 mm) @group(carrotPrep)
+ |                       ^~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=6
 exit 0

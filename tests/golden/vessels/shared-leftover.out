@@ -2,6 +2,10 @@ info SCH009 criticalPath shared-leftover.ozen:5:8-5:12 args=["1800 s"]: The crit
 --> shared-leftover.ozen:5
  | recipe stew {
  |        ^~~~
+info ASM013 callForm shared-leftover.ozen:9:16-9:27 args=["stewB(pork)", "pork |> stewB"]: stewB(pork) is written in call form; write pork |> stewB
+--> shared-leftover.ozen:9
+ |   let stewed = stewB(pork)
+ |                ^~~~~~~~~~~
 info SCH009 criticalPath shared-leftover.ozen:11:6-11:12 args=["1860 s"]: The critical path is 1860 s
 --> shared-leftover.ozen:11
  | menu dinner(people: 4) {
@@ -10,5 +14,5 @@ error LIN006 unended shared-leftover.ozen:13:16-13:24 args=["leftover", "Pork<do
 --> shared-leftover.ozen:13
  |   let (served, leftover) = split(stewPot, 200 g)
  |                ^~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

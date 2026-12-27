@@ -2,5 +2,9 @@ info SCH009 criticalPath unknown-value.ozen:1:8-1:18 args=["30 s"]: The critical
 --> unknown-value.ozen:1
  | recipe tamagoyaki(t: Time) {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm unknown-value.ozen:5:15-5:43 args=["fry(egg |> crack, t + 1 min)", "egg |> crack |> fry(t + 1 min)"]: fry(egg |> crack, t + 1 min) is written in call form; write egg |> crack |> fry(t + 1 min)
+--> unknown-value.ozen:5
+ |   let fried = fry(egg |> crack, t + 1 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

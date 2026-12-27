@@ -2,6 +2,10 @@ info SCH009 criticalPath too-many.ozen:2:8-2:17 args=["180 s"]: The critical pat
 --> too-many.ozen:2
  | recipe friedPork {
  |        ^~~~~~~~~
+info ASM013 callForm too-many.ozen:6:3-6:31 args=["fry(pork, 3 min, high, 4, 5)", "pork |> fry(3 min, high, 4, 5)"]: fry(pork, 3 min, high, 4, 5) is written in call form; write pork |> fry(3 min, high, 4, 5)
+--> too-many.ozen:6
+ |   fry(pork, 3 min, high, 4, 5)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM012 arity too-many.ozen:6:26-6:27 args=["fry"]: fry is missing the argument { $arg2 }
 --> too-many.ozen:6
  |   fry(pork, 3 min, high, 4, 5)
@@ -14,6 +18,10 @@ info SCH009 criticalPath too-many.ozen:8:8-8:19 args=["120 s"]: The critical pat
 --> too-many.ozen:8
  | recipe peeledOnion {
  |        ^~~~~~~~~~~
+info ASM013 callForm too-many.ozen:12:3-12:17 args=["peel(onion, 6)", "onion |> peel(6)"]: peel(onion, 6) is written in call form; write onion |> peel(6)
+--> too-many.ozen:12
+ |   peel(onion, 6)
+ |   ^~~~~~~~~~~~~~
 error NAM012 arity too-many.ozen:12:15-12:16 args=["peel"]: peel is missing the argument { $arg2 }
 --> too-many.ozen:12
  |   peel(onion, 6)
@@ -30,6 +38,10 @@ error SAF007 soilServed too-many.ozen:19:3-19:52 args=["Carrot"]: The Carrot sti
 --> too-many.ozen:19
  |   carrot |> boil(boilWater(boilingWater), 3 min, 7)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm too-many.ozen:19:18-19:41 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> too-many.ozen:19
+ |   carrot |> boil(boilWater(boilingWater), 3 min, 7)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~
 error NAM012 arity too-many.ozen:19:50-19:51 args=["boil"]: boil is missing the argument { $arg2 }
 --> too-many.ozen:19
  |   carrot |> boil(boilWater(boilingWater), 3 min, 7)
@@ -38,6 +50,10 @@ info SCH009 criticalPath too-many.ozen:21:8-21:20 args=["180 s"]: The critical p
 --> too-many.ozen:21
  | recipe friedCabbage {
  |        ^~~~~~~~~~~~
+info ASM013 callForm too-many.ozen:25:3-25:28 args=["fry(cabbage, 3 min, high)", "cabbage |> fry(3 min, high)"]: fry(cabbage, 3 min, high) is written in call form; write cabbage |> fry(3 min, high)
+--> too-many.ozen:25
+ |   fry(cabbage, 3 min, high)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=5 warnings=0 infos=5
+result error errors=5 warnings=0 infos=9
 exit 1

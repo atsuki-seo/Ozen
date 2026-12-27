@@ -6,13 +6,21 @@ error NAM013 unknownArgument level-axis.ozen:18:28-18:46 args=["heatUp", "until"
 --> level-axis.ozen:18
  |   let warmed = a |> heatUp(until: heat >= hot)
  |                            ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm level-axis.ozen:19:3-19:18 args=["discard(warmed)", "warmed |> discard"]: discard(warmed) is written in call form; write warmed |> discard
+--> level-axis.ozen:19
+ |   discard(warmed)
+ |   ^~~~~~~~~~~~~~~
 error TYP023 untilTarget level-axis.ozen:20:36-20:47 args=["cookHot", "heat >= hot"]: cookHot cannot go on until heat >= hot
 --> level-axis.ozen:20
  |   let cooked = b |> cookHot(until: heat >= hot)
  |                                    ^~~~~~~~~~~
+info ASM013 callForm level-axis.ozen:21:3-21:18 args=["discard(cooked)", "cooked |> discard"]: discard(cooked) is written in call form; write cooked |> discard
+--> level-axis.ozen:21
+ |   discard(cooked)
+ |   ^~~~~~~~~~~~~~~
 warning SCH012 durationUnknown level-axis.ozen:22:18-22:45 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> level-axis.ozen:22
  |   let simmered = c |> simmer(until: boiling)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=1 infos=1
+result error errors=2 warnings=1 infos=3
 exit 1

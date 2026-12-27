@@ -2,14 +2,26 @@ info SCH009 criticalPath concentration-seasoned.ozen:6:8-6:12 args=["210 s"]: Th
 --> concentration-seasoned.ozen:6
  | recipe slaw(servings: 2) -> Slaw {
  |        ^~~~
+info ASM013 callForm concentration-seasoned.ozen:11:16-11:67 args=["season(cabbage |> cut(style: julienne), with: salt)", "cabbage |> cut(style: julienne) |> season(with: salt)"]: season(cabbage |> cut(style: julienne), with: salt) is written in call form; write cabbage |> cut(style: julienne) |> season(with: salt)
+--> concentration-seasoned.ozen:11
+ |   let salted = season(cabbage |> cut(style: julienne), with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration-seasoned.ozen:13:8-13:13 args=["420 s"]: The critical path is 420 s
 --> concentration-seasoned.ozen:13
  | recipe salad(servings: 2) -> Slaw {
  |        ^~~~~
+info ASM013 callForm concentration-seasoned.ozen:19:16-19:67 args=["season(cabbage |> cut(style: julienne), with: salt)", "cabbage |> cut(style: julienne) |> season(with: salt)"]: season(cabbage |> cut(style: julienne), with: salt) is written in call form; write cabbage |> cut(style: julienne) |> season(with: salt)
+--> concentration-seasoned.ozen:19
+ |   let salted = season(cabbage |> cut(style: julienne), with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration-seasoned.ozen:22:8-22:15 args=["450 s"]: The critical path is 450 s
 --> concentration-seasoned.ozen:22
  | recipe dressed(servings: 2) -> Slaw {
  |        ^~~~~~~
+info ASM013 callForm concentration-seasoned.ozen:29:16-29:41 args=["season(mixed, with: salt)", "mixed |> season(with: salt)"]: season(mixed, with: salt) is written in call form; write mixed |> season(with: salt)
+--> concentration-seasoned.ozen:29
+ |   let salted = season(mixed, with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration-seasoned.ozen:31:8-31:14 args=["570 s"]: The critical path is 570 s
 --> concentration-seasoned.ozen:31
  | recipe topped(servings: 2) -> Slaw {
@@ -20,6 +32,10 @@ error TYP041 concentrationMismatch concentration-seasoned.ozen:31:31-31:35 args=
 --> concentration-seasoned.ozen:31
  | recipe topped(servings: 2) -> Slaw {
  |                               ^~~~
+info ASM013 callForm concentration-seasoned.ozen:39:16-39:41 args=["season(mixed, with: salt)", "mixed |> season(with: salt)"]: season(mixed, with: salt) is written in call form; write mixed |> season(with: salt)
+--> concentration-seasoned.ozen:39
+ |   let salted = season(mixed, with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration-seasoned.ozen:42:8-42:14 args=["240 s"]: The critical path is 240 s
 --> concentration-seasoned.ozen:42
  | recipe halved(servings: 2) -> Slaw {
@@ -30,6 +46,18 @@ error TYP041 concentrationMismatch concentration-seasoned.ozen:42:31-42:35 args=
 --> concentration-seasoned.ozen:42
  | recipe halved(servings: 2) -> Slaw {
  |                               ^~~~
+info ASM013 callForm concentration-seasoned.ozen:48:16-48:67 args=["season(cabbage |> cut(style: julienne), with: salt)", "cabbage |> cut(style: julienne) |> season(with: salt)"]: season(cabbage |> cut(style: julienne), with: salt) is written in call form; write cabbage |> cut(style: julienne) |> season(with: salt)
+--> concentration-seasoned.ozen:48
+ |   let salted = season(cabbage |> cut(style: julienne), with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm concentration-seasoned.ozen:50:3-50:16 args=["discard(rest)", "rest |> discard"]: discard(rest) is written in call form; write rest |> discard
+--> concentration-seasoned.ozen:50
+ |   discard(rest)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm concentration-seasoned.ozen:51:14-51:39 args=["season(half, with: pinch)", "half |> season(with: pinch)"]: season(half, with: pinch) is written in call form; write half |> season(with: pinch)
+--> concentration-seasoned.ozen:51
+ |   let both = season(half, with: pinch)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration-seasoned.ozen:53:8-53:13 args=["210 s"]: The critical path is 210 s
 --> concentration-seasoned.ozen:53
  | recipe scant(servings: 2) -> Slaw {
@@ -44,5 +72,9 @@ error TYP041 concentrationMismatch concentration-seasoned.ozen:53:30-53:34 args=
 --> concentration-seasoned.ozen:53
  | recipe scant(servings: 2) -> Slaw {
  |                              ^~~~
-result error errors=3 warnings=1 infos=6
+info ASM013 callForm concentration-seasoned.ozen:58:16-58:67 args=["season(cabbage |> cut(style: julienne), with: salt)", "cabbage |> cut(style: julienne) |> season(with: salt)"]: season(cabbage |> cut(style: julienne), with: salt) is written in call form; write cabbage |> cut(style: julienne) |> season(with: salt)
+--> concentration-seasoned.ozen:58
+ |   let salted = season(cabbage |> cut(style: julienne), with: salt)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=3 warnings=1 infos=14
 exit 1

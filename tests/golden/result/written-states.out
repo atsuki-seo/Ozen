@@ -22,6 +22,10 @@ error TYP013 axisValue written-states.ozen:10:52-10:58 args=["form", "nosuch"]: 
 --> written-states.ozen:10
  | recipe inContains -> Mixture<contains Carrot<form: nosuch>> {
  |                                                    ^~~~~~
+info ASM013 callForm written-states.ozen:13:14-13:52 args=["simmer([carrot |> wash, dashi], 5 min)", "[carrot |> wash, dashi] |> simmer(5 min)"]: simmer([carrot |> wash, dashi], 5 min) is written in call form; write [carrot |> wash, dashi] |> simmer(5 min)
+--> written-states.ozen:13
+ |   let soup = simmer([carrot |> wash, dashi], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating written-states.ozen:13:14-13:52 args=["simmer", "Carrot", "300 s", "1020..2160 s"]: simmer for 300 s is shorter than the 1020..2160 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> written-states.ozen:13
  |   let soup = simmer([carrot |> wash, dashi], 5 min)
@@ -39,5 +43,5 @@ error TYP019 outputMismatch written-states.ozen:15:25-15:45 args=["stillCompared
  | recipe stillCompared -> Carrot<form: pieces> {
  |                         ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=4 warnings=1 infos=5
+result error errors=4 warnings=1 infos=6
 exit 1

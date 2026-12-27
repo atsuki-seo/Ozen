@@ -2,6 +2,10 @@ info SCH009 criticalPath evaporation-menu.ozen:2:8-2:12 args=["300 s"]: The crit
 --> evaporation-menu.ozen:2
  | recipe prep {
  |        ^~~~
+info ASM013 callForm evaporation-menu.ozen:4:13-4:64 args=["combine([onion |> peel |> cut(slice, 3 mm), water])", "[onion |> peel |> cut(slice, 3 mm), water] |> combine"]: combine([onion |> peel |> cut(slice, 3 mm), water]) is written in call form; write [onion |> peel |> cut(slice, 3 mm), water] |> combine
+--> evaporation-menu.ozen:4
+ |   let pot = combine([onion |> peel |> cut(slice, 3 mm), water])
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath evaporation-menu.ozen:6:6-6:12 args=["15840 s"]: The critical path is 15840 s
 --> evaporation-menu.ozen:6
  | menu dinner {
@@ -11,5 +15,5 @@ warning EST015 liquidBoilsAway evaporation-menu.ozen:8:14-8:52 args=["simmer", "
  |   let soup = raw |> simmer(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0

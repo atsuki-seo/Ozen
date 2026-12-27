@@ -1,3 +1,11 @@
+info ASM013 callForm pan-capacity.ozen:19:15-19:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> pan-capacity.ozen:19
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm pan-capacity.ozen:25:15-25:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> pan-capacity.ozen:25
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
 warning SCH013 equipmentOverflow pan-capacity.ozen:25:15-25:31 args=["FryingPan", "600 g", "300 g"]: The food does not fit in the FryingPan (600 g for 300 g); use a larger one or cook it in batches
 --> pan-capacity.ozen:25
  |   let fried = fry(pork, 5 min)
@@ -6,10 +14,14 @@ info ASM011 volumeUnknown pan-capacity.ozen:31:15-31:34 args=["Mystery", "Frying
 --> pan-capacity.ozen:31
  |   let fried = fry(mystery, 5 min)
  |               ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm pan-capacity.ozen:31:15-31:34 args=["fry(mystery, 5 min)", "mystery |> fry(5 min)"]: fry(mystery, 5 min) is written in call form; write mystery |> fry(5 min)
+--> pan-capacity.ozen:31
+ |   let fried = fry(mystery, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pan-capacity.ozen:31:15-31:34 args=["fry", "Mystery", "done"]: fry is not checked against the estimates for Mystery at done, for which they have no heating data; check that it is cooked through
 --> pan-capacity.ozen:31
  |   let fried = fry(mystery, 5 min)
  |               ^~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=5
 exit 0

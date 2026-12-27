@@ -2,10 +2,14 @@ info SCH009 criticalPath annotation-record-off.ozen:4:8-4:12 args=["360 s"]: The
 --> annotation-record-off.ozen:4
  | recipe soup(servings: Count = 2) {
  |        ^~~~
+info ASM013 callForm annotation-record-off.ozen:8:16-8:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> annotation-record-off.ozen:8
+ |   let boiled = simmer(dashi, 5 min) @cue @source(step: 3) @notRecorded(note: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-record-off.ozen:8:16-8:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-record-off.ozen:8
  |   let boiled = simmer(dashi, 5 min) @cue @source(step: 3) @notRecorded(note: 1)
  |                ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

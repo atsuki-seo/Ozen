@@ -2,5 +2,13 @@ info SCH009 criticalPath exclusive-upper-inclusive.ozen:5:8-5:17 args=["900 s"]:
 --> exclusive-upper-inclusive.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm exclusive-upper-inclusive.ozen:9:15-9:34 args=["steam(tofu, 10 min)", "tofu |> steam(10 min)"]: steam(tofu, 10 min) is written in call form; write tofu |> steam(10 min)
+--> exclusive-upper-inclusive.ozen:9
+ |   let first = steam(tofu, 10 min)
+ |               ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm exclusive-upper-inclusive.ozen:10:16-10:35 args=["steam(first, 5 min)", "first |> steam(5 min)"]: steam(first, 5 min) is written in call form; write first |> steam(5 min)
+--> exclusive-upper-inclusive.ozen:10
+ |   let second = steam(first, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

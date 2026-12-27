@@ -6,5 +6,9 @@ error TYP001 dimension recipe-default-once.ozen:1:23-1:27 args=["Volume", "Time"
 --> recipe-default-once.ozen:1
  | recipe soup(t: Time = 3 ml) {
  |                       ^~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm recipe-default-once.ozen:5:16-5:32 args=["simmer(dashi, t)", "dashi |> simmer(t)"]: simmer(dashi, t) is written in call form; write dashi |> simmer(t)
+--> recipe-default-once.ozen:5
+ |   let boiled = simmer(dashi, t)
+ |                ^~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -4,9 +4,13 @@ schedule sweetEgg level=2 cooks=1
   90..90 (90) %5 combine unattended
   90..210 (120) %6 mix by cook1 [bowl#1]
   total 210
+info ASM013 callForm bowl-continue.ozen:20:15-20:35 args=["mix([beaten, sugar])", "[beaten, sugar] |> mix"]: mix([beaten, sugar]) is written in call form; write [beaten, sugar] |> mix
+--> bowl-continue.ozen:20
+ |   let sweet = mix([beaten, sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked bowl-continue.ozen:20:15-20:35 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> bowl-continue.ozen:20
  |   let sweet = mix([beaten, sugar])
  |               ^~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

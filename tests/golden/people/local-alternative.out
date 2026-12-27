@@ -8,6 +8,10 @@ info ASM007 provisionalValue local-alternative.ozen:6:15-6:37 args=["cut"]: The 
 --> local-alternative.ozen:6
  |   let diced = cut(tofu, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm local-alternative.ozen:6:15-6:37 args=["cut(tofu, style: dice)", "tofu |> cut(style: dice)"]: cut(tofu, style: dice) is written in call form; write tofu |> cut(style: dice)
+--> local-alternative.ozen:6
+ |   let diced = cut(tofu, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment local-alternative.ozen:8:6-8:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> local-alternative.ozen:8
  | menu lunch(people: 2) {
@@ -16,5 +20,5 @@ info ASM007 provisionalValue local-alternative.ozen:12:5-12:44 args=["plate"]: T
 --> local-alternative.ozen:12
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

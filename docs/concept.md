@@ -83,11 +83,15 @@ info SCH009 criticalPath soup.ozen:1:8-1:12 args=["310 s"]: The critical path is
 --> soup.ozen:1
  | recipe soup {
  |        ^~~~
+info ASM013 callForm soup.ozen:7:14-7:43 args=["simmer([sliced, water], 10 g)", "[sliced, water] |> simmer(10 g)"]: simmer([sliced, water], 10 g) is written in call form; write [sliced, water] |> simmer(10 g)
+--> soup.ozen:7
+ |   let soup = simmer([sliced, water], 10 g)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP001 dimension soup.ozen:7:38-7:42 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> soup.ozen:7
  |   let soup = simmer([sliced, water], 10 g)
  |                                      ^~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 ```
 
 **States.** A food's state is a set of independent axes: doneness, browning, form, skin, shell,
@@ -119,7 +123,11 @@ error TYP006 stateRequired soup.ozen:6:16-6:21 args=["cut", "x", "onion"]: onion
 --> soup.ozen:6
  |   let sliced = onion |> cut(slice, 3 mm)
  |                ^~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm soup.ozen:7:14-7:45 args=["simmer([sliced, water], 10 min)", "[sliced, water] |> simmer(10 min)"]: simmer([sliced, water], 10 min) is written in call form; write [sliced, water] |> simmer(10 min)
+--> soup.ozen:7
+ |   let soup = simmer([sliced, water], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 ```
 
 **Lines.** Every value ends exactly once: served, given to a step, stored or discarded. A food
@@ -146,11 +154,23 @@ info SCH009 criticalPath stew.ozen:1:8-1:12 args=["2220 s"]: The critical path i
 --> stew.ozen:1
  | recipe stew {
  |        ^~~~
+info ASM013 callForm stew.ozen:6:17-6:33 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> stew.ozen:6
+ |   let browned = fry(pork, 5 min)
+ |                 ^~~~~~~~~~~~~~~~
+info ASM013 callForm stew.ozen:7:14-7:46 args=["simmer([browned, water], 30 min)", "[browned, water] |> simmer(30 min)"]: simmer([browned, water], 30 min) is written in call form; write [browned, water] |> simmer(30 min)
+--> stew.ozen:7
+ |   let soup = simmer([browned, water], 30 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm stew.ozen:8:15-8:35 args=["mix([soup, browned])", "[soup, browned] |> mix"]: mix([soup, browned]) is written in call form; write [soup, browned] |> mix
+--> stew.ozen:8
+ |   let plate = mix([soup, browned])
+ |               ^~~~~~~~~~~~~~~~~~~~
 error LIN001 doubleUse stew.ozen:8:26-8:33 args=["browned"] firstUse stew.ozen:7:22-7:29: browned is used twice
 --> stew.ozen:8
  |   let plate = mix([soup, browned])
  |                          ^~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=4
 ```
 
 The kind of a food, onion or carrot, is a type; a category, such as peelable or root
@@ -265,6 +285,10 @@ info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "microwave", "
 --> dinner.ozen:8
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm dinner.ozen:9:14-9:63 args=["simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)", "[dashi, tofu |> cut(dice, 15 mm)] |> simmer(10 min)"]: simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min) is written in call form; write [dashi, tofu |> cut(dice, 15 mm)] |> simmer(10 min)
+--> dinner.ozen:9
+ |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> dinner.ozen:9
  |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
@@ -274,7 +298,7 @@ info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done
  |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=5
 ```
 
 <!-- run: ozen debug schedule -k home dinner.ozen -->
@@ -291,6 +315,10 @@ info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "pot", "cooker
 --> dinner.ozen:8
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm dinner.ozen:9:14-9:63 args=["simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)", "[dashi, tofu |> cut(dice, 15 mm)] |> simmer(10 min)"]: simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min) is written in call form; write [dashi, tofu |> cut(dice, 15 mm)] |> simmer(10 min)
+--> dinner.ozen:9
+ |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> dinner.ozen:9
  |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
@@ -300,7 +328,7 @@ info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done
  |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 ```
 
 ## Steps are a graph, and the core schedules them

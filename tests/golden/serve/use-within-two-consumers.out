@@ -8,9 +8,33 @@ schedule vegetableTempura level=1 cooks=2
   1620..1620 (1620) %11 combine unattended
   1620..2220 (2220) %12 fryBattered by cook1
   total 2220
+info ASM013 callForm use-within-two-consumers.ozen:19:16-19:42 args=["whisk([egg, water], 5 min)", "[egg, water] |> whisk(5 min)"]: whisk([egg, water], 5 min) is written in call form; write [egg, water] |> whisk(5 min)
+--> use-within-two-consumers.ozen:19
+ |   let batter = whisk([egg, water], 5 min) @useWithin(10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-two-consumers.ozen:20:23-20:43 args=["whisk(potato, 5 min)", "potato |> whisk(5 min)"]: whisk(potato, 5 min) is written in call form; write potato |> whisk(5 min)
+--> use-within-two-consumers.ozen:20
+ |   let trimmedPotato = whisk(potato, 5 min)
+ |                       ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-two-consumers.ozen:21:21-21:41 args=["whisk(onion, 25 min)", "onion |> whisk(25 min)"]: whisk(onion, 25 min) is written in call form; write onion |> whisk(25 min)
+--> use-within-two-consumers.ozen:21
+ |   let slicedOnion = whisk(onion, 25 min)
+ |                     ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-two-consumers.ozen:22:22-22:53 args=["coat(trimmedPotato, batter / 2)", "trimmedPotato |> coat(batter / 2)"]: coat(trimmedPotato, batter / 2) is written in call form; write trimmedPotato |> coat(batter / 2)
+--> use-within-two-consumers.ozen:22
+ |   let coatedPotato = coat(trimmedPotato, batter / 2)
+ |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-two-consumers.ozen:23:21-23:50 args=["coat(slicedOnion, batter / 2)", "slicedOnion |> coat(batter / 2)"]: coat(slicedOnion, batter / 2) is written in call form; write slicedOnion |> coat(batter / 2)
+--> use-within-two-consumers.ozen:23
+ |   let coatedOnion = coat(slicedOnion, batter / 2)
+ |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-two-consumers.ozen:24:15-24:55 args=["fryBattered([coatedPotato, coatedOnion])", "[coatedPotato, coatedOnion] |> fryBattered"]: fryBattered([coatedPotato, coatedOnion]) is written in call form; write [coatedPotato, coatedOnion] |> fryBattered
+--> use-within-two-consumers.ozen:24
+ |   let fried = fryBattered([coatedPotato, coatedOnion])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed use-within-two-consumers.ozen:24:15-24:55 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> use-within-two-consumers.ozen:24
  |   let fried = fryBattered([coatedPotato, coatedOnion])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=6
 exit 1

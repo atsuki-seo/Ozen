@@ -6,5 +6,9 @@ error TYP021 nonPositiveAmount amount-per-serving-zero.ozen:3:11-3:26 args=["sal
 --> amount-per-serving-zero.ozen:3
  |     salt: 0 g per serving
  |           ^~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm amount-per-serving-zero.ozen:6:15-6:37 args=["combine([salt, sugar])", "[salt, sugar] |> combine"]: combine([salt, sugar]) is written in call form; write [salt, sugar] |> combine
+--> amount-per-serving-zero.ozen:6
+ |   let mixed = combine([salt, sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

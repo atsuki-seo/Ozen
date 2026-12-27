@@ -28,14 +28,22 @@ error NAM014 duplicateArgument marks-off-record.ozen:11:42-11:72 args=["salt", "
 --> marks-off-record.ozen:11
  |     salt: Salt 1 g @supplied(ingredient) @supplied(amount, reason: "r")
  |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm marks-off-record.ozen:15:16-15:75 args=["simmer(mix([dashi, salt, pepper, sugar]), 5 min, heat: low)", "mix([dashi, salt, pepper, sugar]) |> simmer(5 min, heat: low)"]: simmer(mix([dashi, salt, pepper, sugar]), 5 min, heat: low) is written in call form; write mix([dashi, salt, pepper, sugar]) |> simmer(5 min, heat: low)
+--> marks-off-record.ozen:15
+ |   let warmed = simmer(mix([dashi, salt, pepper, sugar]), 5 min, heat: low) @source(step: 3..1) @lines(step: 1) @cue
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged marks-off-record.ozen:15:16-15:75 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> marks-off-record.ozen:15
  |   let warmed = simmer(mix([dashi, salt, pepper, sugar]), 5 min, heat: low) @source(step: 3..1) @lines(step: 1) @cue
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm marks-off-record.ozen:15:23-15:56 args=["mix([dashi, salt, pepper, sugar])", "[dashi, salt, pepper, sugar] |> mix"]: mix([dashi, salt, pepper, sugar]) is written in call form; write [dashi, salt, pepper, sugar] |> mix
+--> marks-off-record.ozen:15
+ |   let warmed = simmer(mix([dashi, salt, pepper, sugar]), 5 min, heat: low) @source(step: 3..1) @lines(step: 1) @cue
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath marks-off-record.ozen:18:6-18:12 args=["420 s"]: The critical path is 420 s
 --> marks-off-record.ozen:18
  | menu supper @supplied(other, reason: "r") {
  |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=5
 exit 1

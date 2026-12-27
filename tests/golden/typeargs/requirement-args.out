@@ -2,14 +2,30 @@ info SCH009 criticalPath requirement-args.ozen:4:8-4:17 args=["1830 s"]: The cri
 --> requirement-args.ozen:4
  | recipe garnishes {
  |        ^~~~~~~~~
+info ASM013 callForm requirement-args.ozen:13:3-13:18 args=["discard(shreds)", "shreds |> discard"]: discard(shreds) is written in call form; write shreds |> discard
+--> requirement-args.ozen:13
+ |   discard(shreds)
+ |   ^~~~~~~~~~~~~~~
 error TYP006 stateRequired requirement-args.ozen:14:15-14:41 args=["garnish", "x", "coarse |> cut(dice, 30 mm)"]: coarse |> cut(dice, 30 mm) is not in the state that garnish needs for x
 --> requirement-args.ozen:14
  |   let cubes = coarse |> cut(dice, 30 mm) |> garnish
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm requirement-args.ozen:15:3-15:17 args=["discard(cubes)", "cubes |> discard"]: discard(cubes) is written in call form; write cubes |> discard
+--> requirement-args.ozen:15
+ |   discard(cubes)
+ |   ^~~~~~~~~~~~~~
 error TYP006 stateRequired requirement-args.ozen:16:16-16:44 args=["garnish", "x", "thick |> cut(julienne, 5 mm)"]: thick |> cut(julienne, 5 mm) is not in the state that garnish needs for x
 --> requirement-args.ozen:16
  |   let sticks = thick |> cut(julienne, 5 mm) |> garnish |> anyJulienne
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm requirement-args.ozen:17:3-17:18 args=["discard(sticks)", "sticks |> discard"]: discard(sticks) is written in call form; write sticks |> discard
+--> requirement-args.ozen:17
+ |   discard(sticks)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm requirement-args.ozen:19:3-19:18 args=["discard(soaked)", "soaked |> discard"]: discard(soaked) is written in call form; write soaked |> discard
+--> requirement-args.ozen:19
+ |   discard(soaked)
+ |   ^~~~~~~~~~~~~~~
 error SAF001 undercooked requirement-args.ozen:20:16-20:52 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> requirement-args.ozen:20
  |   let rinsed = quick |> soak(3 s) |> soakedHalfHour
@@ -18,5 +34,5 @@ error TYP006 stateRequired requirement-args.ozen:20:16-20:34 args=["soakedHalfHo
 --> requirement-args.ozen:20
  |   let rinsed = quick |> soak(3 s) |> soakedHalfHour
  |                ^~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=0 infos=1
+result error errors=4 warnings=0 infos=5
 exit 1

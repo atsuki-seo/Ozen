@@ -6,10 +6,14 @@ info ASM010 estimatedDuration until-mixture-hull.ozen:9:14-9:64 args=["simmer", 
 --> until-mixture-hull.ozen:9
  |   let soup = simmer([onions, carrots], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-mixture-hull.ozen:9:14-9:64 args=["simmer([onions, carrots], until: doneness >= done)", "[onions, carrots] |> simmer(until: doneness >= done)"]: simmer([onions, carrots], until: doneness >= done) is written in call form; write [onions, carrots] |> simmer(until: doneness >= done)
+--> until-mixture-hull.ozen:9
+ |   let soup = simmer([onions, carrots], until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed until-mixture-hull.ozen:9:14-9:64 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> until-mixture-hull.ozen:9
  |   let soup = simmer([onions, carrots], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

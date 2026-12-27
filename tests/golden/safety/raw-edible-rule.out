@@ -7,10 +7,26 @@ schedule scallopRaw level=2 cooks=1
   0..60 (60) %2 mark by cook1 [board#1]
   60..120 (120) %4 garnish by cook1 [board#1]
   total 120
+info ASM013 callForm raw-edible-rule.ozen:39:16-39:28 args=["mark(turnip)", "turnip |> mark"]: mark(turnip) is written in call form; write turnip |> mark
+--> raw-edible-rule.ozen:39
+ |   let marked = mark(turnip)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm raw-edible-rule.ozen:40:16-40:37 args=["garnish(nori, marked)", "nori |> garnish(marked)"]: garnish(nori, marked) is written in call form; write nori |> garnish(marked)
+--> raw-edible-rule.ozen:40
+ |   let topped = garnish(nori, marked)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 info SCH006 washInserted raw-edible-rule.ozen:40:16-40:37 args=["board#1", "mud"]: A wash of board#1 was inserted (dirt: mud)
 --> raw-edible-rule.ozen:40
  |   let topped = garnish(nori, marked)
  |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm raw-edible-rule.ozen:47:16-47:28 args=["mark(turnip)", "turnip |> mark"]: mark(turnip) is written in call form; write turnip |> mark
+--> raw-edible-rule.ozen:47
+ |   let marked = mark(turnip)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm raw-edible-rule.ozen:48:16-48:40 args=["garnish(scallop, marked)", "scallop |> garnish(marked)"]: garnish(scallop, marked) is written in call form; write scallop |> garnish(marked)
+--> raw-edible-rule.ozen:48
+ |   let topped = garnish(scallop, marked)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked raw-edible-rule.ozen:48:16-48:40 args=["Scallop", "raw"]: Scallop is undercooked (raw)
 --> raw-edible-rule.ozen:48
  |   let topped = garnish(scallop, marked)
@@ -19,5 +35,5 @@ error TYP006 stateRequired raw-edible-rule.ozen:48:24-48:31 args=["garnish", "x"
 --> raw-edible-rule.ozen:48
  |   let topped = garnish(scallop, marked)
  |                        ^~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=5
 exit 1

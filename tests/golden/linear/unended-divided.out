@@ -34,5 +34,9 @@ info SCH009 criticalPath unended-divided.ozen:34:8-34:15 args=["720 s"]: The cri
 --> unended-divided.ozen:34
  | recipe allUsed {
  |        ^~~~~~~
-result error errors=4 warnings=0 infos=5
+info ASM013 callForm unended-divided.ozen:40:14-40:61 args=["mix([half |> fry(10 min), rest |> fry(10 min)])", "[half |> fry(10 min), rest |> fry(10 min)] |> mix"]: mix([half |> fry(10 min), rest |> fry(10 min)]) is written in call form; write [half |> fry(10 min), rest |> fry(10 min)] |> mix
+--> unended-divided.ozen:40
+ |   let both = mix([half |> fry(10 min), rest |> fry(10 min)])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=4 warnings=0 infos=6
 exit 1

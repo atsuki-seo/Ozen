@@ -6,10 +6,14 @@ info SCH009 criticalPath default-enum.ozen:6:8-6:15 args=["180 s"]: The critical
 --> default-enum.ozen:6
  | recipe stirFry {
  |        ^~~~~~~
+info ASM013 callForm default-enum.ozen:10:16-10:45 args=["sear(pork, 3 min, heat: high)", "pork |> sear(3 min, heat: high)"]: sear(pork, 3 min, heat: high) is written in call form; write pork |> sear(3 min, heat: high)
+--> default-enum.ozen:10
+ |   let seared = sear(pork, 3 min, heat: high)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged default-enum.ozen:10:16-10:45 args=["sear", "Pork", "done"]: sear is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> default-enum.ozen:10
  |   let seared = sear(pork, 3 min, heat: high)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

@@ -14,6 +14,10 @@ info SCH009 criticalPath shell.ozen:2:8-2:16 args=["210 s"]: The critical path i
 --> shell.ozen:2
  | recipe omelette {
  |        ^~~~~~~~
+info ASM013 callForm shell.ozen:5:16-5:34 args=["fry(beaten, 2 min)", "beaten |> fry(2 min)"]: fry(beaten, 2 min) is written in call form; write beaten |> fry(2 min)
+--> shell.ozen:5
+ |   let cooked = fry(beaten, 2 min)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath shell.ozen:7:8-7:15 args=["180 s"]: The critical path is 180 s
 --> shell.ozen:7
  | recipe inShell {
@@ -38,5 +42,5 @@ error TYP006 stateRequired shell.ozen:13:15-13:27 args=["crack", "x", "egg |> cr
 --> shell.ozen:13
  |   let again = egg |> crack |> crack
  |               ^~~~~~~~~~~~
-result error errors=4 warnings=0 infos=3
+result error errors=4 warnings=0 infos=4
 exit 1

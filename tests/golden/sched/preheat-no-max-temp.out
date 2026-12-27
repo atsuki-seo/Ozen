@@ -1,6 +1,10 @@
+info ASM013 callForm preheat-no-max-temp.ozen:14:17-14:30 args=["roast(potato)", "potato |> roast"]: roast(potato) is written in call form; write potato |> roast
+--> preheat-no-max-temp.ozen:14
+ |   let roasted = roast(potato)
+ |                 ^~~~~~~~~~~~~
 error SAF007 soilServed preheat-no-max-temp.ozen:14:17-14:30 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> preheat-no-max-temp.ozen:14
  |   let roasted = roast(potato)
  |                 ^~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

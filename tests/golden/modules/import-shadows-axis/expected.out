@@ -14,6 +14,10 @@ info SCH009 criticalPath main.ozen:2:8-2:13 args=["1980 s"]: The critical path i
 --> main.ozen:2
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm main.ozen:4:3-4:13 args=["temp(rice)", "rice |> temp"]: temp(rice) is written in call form; write rice |> temp
+--> main.ozen:4
+ |   temp(rice)
+ |   ^~~~~~~~~~
 error SAF001 undercooked main.ozen:4:3-4:13 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> main.ozen:4
  |   temp(rice)
@@ -26,5 +30,5 @@ info ASM007 provisionalValue pantry/house.ozen:2:24-2:33 args=["wash"]: The time
 --> pantry/house.ozen:2
  |   steps { let soaked = x |> wash |> soak(30 min) }
  |                        ^~~~~~~~~
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=6
 exit 1

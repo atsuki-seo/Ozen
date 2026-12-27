@@ -10,5 +10,17 @@ error SAF008 safetyUnknown ingredient-type-omitted.ozen:5:5-5:18 args=["MyRoot",
 --> ingredient-type-omitted.ozen:5
  |     myRoot: 1 pcs
  |     ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm ingredient-type-omitted.ozen:7:3-7:18 args=["discard(potato)", "potato |> discard"]: discard(potato) is written in call form; write potato |> discard
+--> ingredient-type-omitted.ozen:7
+ |   discard(potato)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm ingredient-type-omitted.ozen:8:3-8:17 args=["discard(onion)", "onion |> discard"]: discard(onion) is written in call form; write onion |> discard
+--> ingredient-type-omitted.ozen:8
+ |   discard(onion)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm ingredient-type-omitted.ozen:9:3-9:18 args=["discard(myRoot)", "myRoot |> discard"]: discard(myRoot) is written in call form; write myRoot |> discard
+--> ingredient-type-omitted.ozen:9
+ |   discard(myRoot)
+ |   ^~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=4
 exit 1

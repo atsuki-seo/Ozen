@@ -1,4 +1,4 @@
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["dissolve-step.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":3},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":4,"column":8},"end":{"line":4,"column":16}},"args":["960 s"],"related":[],"fixes":[]},{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":14,"column":18},"end":{"line":14,"column":65}},"args":["simmer","Dashi","done"],"related":[],"fixes":[]},{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":14,"column":18},"end":{"line":14,"column":65}},"args":["simmer","Tofu","done"],"related":[],"fixes":[]}],"schedules":[{"name":"misoSoup","schedule":{"schemaVersion":1,"cooks":0,"cleanup":"none","rules":[],"waves":[],"dishes":[],"resources":[],"tasks":[{"id":2,"kind":"op","op":"cut","deps":[],"start":{"num":0,"den":1},"endHi":{"num":180,"den":1},"endLo":{"num":60,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Tofu/raw","targets":[],"unattended":false,"wave":null},{"id":4,"kind":"op","op":"boilWater","deps":[],"start":{"num":0,"den":1},"endHi":{"num":600,"den":1},"endLo":{"num":300,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Water/-","targets":[],"unattended":true,"wave":null},{"id":7,"kind":"op","op":"combine","deps":[4,2],"start":{"num":600,"den":1},"endHi":{"num":600,"den":1},"endLo":{"num":600,"den":1},"cook":null,"uses":[],"leaves":[],"food":null,"targets":[],"unattended":true,"wave":null},{"id":8,"kind":"op","op":"simmer","deps":[7],"start":{"num":600,"den":1},"endHi":{"num":780,"den":1},"endLo":{"num":780,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Mixture/raw","targets":[],"unattended":true,"wave":null},{"id":10,"kind":"op","op":"dissolve","deps":[8],"start":{"num":780,"den":1},"endHi":{"num":960,"den":1},"endLo":{"num":840,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Miso/-","targets":[],"unattended":false,"wave":null}],"holds":[]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["dissolve-step.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":4},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":4,"column":8},"end":{"line":4,"column":16}},"args":["960 s"],"related":[],"fixes":[]},{"code":"ASM013","name":"callForm","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":14,"column":18},"end":{"line":14,"column":65}},"args":["simmer([boiled, dashi, tofuCut, wakame], 3 min)","[boiled, dashi, tofuCut, wakame] |> simmer(3 min)"],"related":[],"fixes":[]},{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":14,"column":18},"end":{"line":14,"column":65}},"args":["simmer","Dashi","done"],"related":[],"fixes":[]},{"code":"EST016","name":"heatingNotJudged","category":"EST","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":14,"column":18},"end":{"line":14,"column":65}},"args":["simmer","Tofu","done"],"related":[],"fixes":[]}],"schedules":[{"name":"misoSoup","schedule":{"schemaVersion":1,"cooks":0,"cleanup":"none","rules":[],"waves":[],"dishes":[],"resources":[],"tasks":[{"id":2,"kind":"op","op":"cut","deps":[],"start":{"num":0,"den":1},"endHi":{"num":180,"den":1},"endLo":{"num":60,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Tofu/raw","targets":[],"unattended":false,"wave":null},{"id":4,"kind":"op","op":"boilWater","deps":[],"start":{"num":0,"den":1},"endHi":{"num":600,"den":1},"endLo":{"num":300,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Water/-","targets":[],"unattended":true,"wave":null},{"id":7,"kind":"op","op":"combine","deps":[4,2],"start":{"num":600,"den":1},"endHi":{"num":600,"den":1},"endLo":{"num":600,"den":1},"cook":null,"uses":[],"leaves":[],"food":null,"targets":[],"unattended":true,"wave":null},{"id":8,"kind":"op","op":"simmer","deps":[7],"start":{"num":600,"den":1},"endHi":{"num":780,"den":1},"endLo":{"num":780,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Mixture/raw","targets":[],"unattended":true,"wave":null},{"id":10,"kind":"op","op":"dissolve","deps":[8],"start":{"num":780,"den":1},"endHi":{"num":960,"den":1},"endLo":{"num":840,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Miso/-","targets":[],"unattended":false,"wave":null}],"holds":[]}
 }]}
 exit 0
 schedule misoSoup level=0
@@ -12,6 +12,10 @@ info SCH009 criticalPath dissolve-step.ozen:4:8-4:16 args=["960 s"]: The critica
 --> dissolve-step.ozen:4
  | recipe misoSoup(servings: 4) {
  |        ^~~~~~~~
+info ASM013 callForm dissolve-step.ozen:14:18-14:65 args=["simmer([boiled, dashi, tofuCut, wakame], 3 min)", "[boiled, dashi, tofuCut, wakame] |> simmer(3 min)"]: simmer([boiled, dashi, tofuCut, wakame], 3 min) is written in call form; write [boiled, dashi, tofuCut, wakame] |> simmer(3 min)
+--> dissolve-step.ozen:14
+ |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dissolve-step.ozen:14:18-14:65 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> dissolve-step.ozen:14
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
@@ -21,7 +25,7 @@ info EST016 heatingNotJudged dissolve-step.ozen:14:18-14:65 args=["simmer", "Tof
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0
 ir misoSoup
   %1 = in tofu : Tofu 150 g
@@ -38,6 +42,10 @@ info SCH009 criticalPath dissolve-step.ozen:4:8-4:16 args=["960 s"]: The critica
 --> dissolve-step.ozen:4
  | recipe misoSoup(servings: 4) {
  |        ^~~~~~~~
+info ASM013 callForm dissolve-step.ozen:14:18-14:65 args=["simmer([boiled, dashi, tofuCut, wakame], 3 min)", "[boiled, dashi, tofuCut, wakame] |> simmer(3 min)"]: simmer([boiled, dashi, tofuCut, wakame], 3 min) is written in call form; write [boiled, dashi, tofuCut, wakame] |> simmer(3 min)
+--> dissolve-step.ozen:14
+ |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dissolve-step.ozen:14:18-14:65 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> dissolve-step.ozen:14
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
@@ -47,5 +55,5 @@ info EST016 heatingNotJudged dissolve-step.ozen:14:18-14:65 args=["simmer", "Tof
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

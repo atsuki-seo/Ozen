@@ -2,9 +2,17 @@ info SCH009 criticalPath exclusive-from.ozen:5:8-5:17 args=["1 s"]: The critical
 --> exclusive-from.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
+info ASM013 callForm exclusive-from.ozen:9:15-9:31 args=["steam(tofu, 0 s)", "tofu |> steam(0 s)"]: steam(tofu, 0 s) is written in call form; write tofu |> steam(0 s)
+--> exclusive-from.ozen:9
+ |   let first = steam(tofu, 0 s)
+ |               ^~~~~~~~~~~~~~~~
 error TYP012 rangeViolation exclusive-from.ozen:9:27-9:30 args=["time", "0 s", "0 s<.."]: The value 0 s of time is outside 0 s<..
 --> exclusive-from.ozen:9
  |   let first = steam(tofu, 0 s)
  |                           ^~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm exclusive-from.ozen:10:16-10:33 args=["steam(first, 1 s)", "first |> steam(1 s)"]: steam(first, 1 s) is written in call form; write first |> steam(1 s)
+--> exclusive-from.ozen:10
+ |   let second = steam(first, 1 s)
+ |                ^~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=3
 exit 1

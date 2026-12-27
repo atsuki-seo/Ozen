@@ -10,9 +10,13 @@ info SCH009 criticalPath check-no-code.ozen:7:8-7:13 args=["180 s"]: The critica
 --> check-no-code.ozen:7
  | recipe gohan(servings: 1) {
  |        ^~~~~
+info ASM013 callForm check-no-code.ozen:9:16-9:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> check-no-code.ozen:9
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked check-no-code.ozen:9:16-9:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> check-no-code.ozen:9
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=2
 exit 1

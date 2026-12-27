@@ -2,10 +2,46 @@ info SCH009 criticalPath coated-food.ozen:5:8-5:16 args=["120 s"]: The critical 
 --> coated-food.ozen:5
  | recipe seasoned {
  |        ^~~~~~~~
+info ASM013 callForm coated-food.ozen:18:16-18:37 args=["season(a, with: salt)", "a |> season(with: salt)"]: season(a, with: salt) is written in call form; write a |> season(with: salt)
+--> coated-food.ozen:18
+ |   let bySalt = season(a, with: salt) |> salted
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-food.ozen:19:16-19:37 args=["season(b, with: shio)", "b |> season(with: shio)"]: season(b, with: shio) is written in call form; write b |> season(with: shio)
+--> coated-food.ozen:19
+ |   let byName = season(b, with: shio) |> salted
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-food.ozen:20:3-20:18 args=["discard(byName)", "byName |> discard"]: discard(byName) is written in call form; write byName |> discard
+--> coated-food.ozen:20
+ |   discard(byName)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm coated-food.ozen:21:18-21:41 args=["season(c, with: pepper)", "c |> season(with: pepper)"]: season(c, with: pepper) is written in call form; write c |> season(with: pepper)
+--> coated-food.ozen:21
+ |   let byPepper = season(c, with: pepper) |> salted
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired coated-food.ozen:21:18-21:41 args=["salted", "x", "season(c, with: pepper)"]: season(c, with: pepper) is not in the state that salted needs for x
 --> coated-food.ozen:21
  |   let byPepper = season(c, with: pepper) |> salted
  |                  ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-food.ozen:22:3-22:20 args=["discard(byPepper)", "byPepper |> discard"]: discard(byPepper) is written in call form; write byPepper |> discard
+--> coated-food.ozen:22
+ |   discard(byPepper)
+ |   ^~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-food.ozen:23:17-23:39 args=["season(d, with: kosho)", "d |> season(with: kosho)"]: season(d, with: kosho) is written in call form; write d |> season(with: kosho)
+--> coated-food.ozen:23
+ |   let notSalt = season(d, with: kosho) |> unsalted |> peppered
+ |                 ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-food.ozen:24:3-24:19 args=["discard(notSalt)", "notSalt |> discard"]: discard(notSalt) is written in call form; write notSalt |> discard
+--> coated-food.ozen:24
+ |   discard(notSalt)
+ |   ^~~~~~~~~~~~~~~~
+info ASM013 callForm coated-food.ozen:25:16-25:40 args=["season(e, with: pepper2)", "e |> season(with: pepper2)"]: season(e, with: pepper2) is written in call form; write e |> season(with: pepper2)
+--> coated-food.ozen:25
+ |   let rinsed = season(e, with: pepper2) |> rinseSalt |> peppered |> unsalted
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coated-food.ozen:26:3-26:18 args=["discard(rinsed)", "rinsed |> discard"]: discard(rinsed) is written in call form; write rinsed |> discard
+--> coated-food.ozen:26
+ |   discard(rinsed)
+ |   ^~~~~~~~~~~~~~~
 error SAF007 soilServed coated-food.ozen:27:14-27:32 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> coated-food.ozen:27
  |   let last = bySalt |> unsalted
@@ -14,5 +50,5 @@ error TYP006 stateRequired coated-food.ozen:27:14-27:20 args=["unsalted", "x", "
 --> coated-food.ozen:27
  |   let last = bySalt |> unsalted
  |              ^~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=10
 exit 1

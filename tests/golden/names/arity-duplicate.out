@@ -2,6 +2,10 @@ info SCH009 criticalPath arity-duplicate.ozen:1:8-1:21 args=["300 s"]: The criti
 --> arity-duplicate.ozen:1
  | recipe tamanegiItame {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm arity-duplicate.ozen:3:15-3:55 args=["fry(onion, 5 min, heat: low, heat: high)", "onion |> fry(5 min, heat: low, heat: high)"]: fry(onion, 5 min, heat: low, heat: high) is written in call form; write onion |> fry(5 min, heat: low, heat: high)
+--> arity-duplicate.ozen:3
+ |   let fried = fry(onion, 5 min, heat: low, heat: high)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating arity-duplicate.ozen:3:15-3:55 args=["fry", "Onion", "300 s", "340..7532 s"]: fry for 300 s is shorter than the 340..7532 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> arity-duplicate.ozen:3
  |   let fried = fry(onion, 5 min, heat: low, heat: high)
@@ -11,5 +15,5 @@ error NAM014 duplicateArgument arity-duplicate.ozen:3:44-3:54 args=["fry", "heat
  |   let fried = fry(onion, 5 min, heat: low, heat: high)
  |                                            ^~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
-result error errors=1 warnings=1 infos=1
+result error errors=1 warnings=1 infos=2
 exit 1

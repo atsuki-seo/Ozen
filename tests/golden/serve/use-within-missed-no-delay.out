@@ -9,6 +9,10 @@ schedule bananaCream level=1 cooks=2
   1620..1620 (1620) %11 combine unattended
   1620..1680 (1680) %12 rest unattended
   total 1680
+info ASM013 callForm use-within-missed-no-delay.ozen:15:17-15:45 args=["whisk([cream, sugar], 5 min)", "[cream, sugar] |> whisk(5 min)"]: whisk([cream, sugar], 5 min) is written in call form; write [cream, sugar] |> whisk(5 min)
+--> use-within-missed-no-delay.ozen:15
+ |   let whipped = whisk([cream, sugar], 5 min) @useWithin(10 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:15:46-15:64 args=["whipped", "1200 s", "600 s"]: whipped waits 1200 s before it is used, over its limit of 600 s
 --> use-within-missed-no-delay.ozen:15
  |   let whipped = whisk([cream, sugar], 5 min) @useWithin(10 min)
@@ -17,5 +21,25 @@ warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:15:46-15:64 args=
 --> use-within-missed-no-delay.ozen:15
  |   let whipped = whisk([cream, sugar], 5 min) @useWithin(10 min)
  |                                              ^~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=2 infos=0
+info ASM013 callForm use-within-missed-no-delay.ozen:16:16-16:41 args=["rest(whipped / 3, 20 min)", "whipped / 3 |> rest(20 min)"]: rest(whipped / 3, 20 min) is written in call form; write whipped / 3 |> rest(20 min)
+--> use-within-missed-no-delay.ozen:16
+ |   let rested = rest(whipped / 3, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-missed-no-delay.ozen:17:17-17:52 args=["whisk([rested, whipped / 3], 2 min)", "[rested, whipped / 3] |> whisk(2 min)"]: whisk([rested, whipped / 3], 2 min) is written in call form; write [rested, whipped / 3] |> whisk(2 min)
+--> use-within-missed-no-delay.ozen:17
+ |   let layered = whisk([rested, whipped / 3], 2 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-missed-no-delay.ozen:18:16-18:37 args=["whisk(banana, 20 min)", "banana |> whisk(20 min)"]: whisk(banana, 20 min) is written in call form; write banana |> whisk(20 min)
+--> use-within-missed-no-delay.ozen:18
+ |   let sliced = whisk(banana, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-missed-no-delay.ozen:19:16-19:40 args=["top(sliced, whipped / 3)", "sliced |> top(whipped / 3)"]: top(sliced, whipped / 3) is written in call form; write sliced |> top(whipped / 3)
+--> use-within-missed-no-delay.ozen:19
+ |   let topped = top(sliced, whipped / 3)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-missed-no-delay.ozen:20:16-20:46 args=["rest([layered, topped], 1 min)", "[layered, topped] |> rest(1 min)"]: rest([layered, topped], 1 min) is written in call form; write [layered, topped] |> rest(1 min)
+--> use-within-missed-no-delay.ozen:20
+ |   let served = rest([layered, topped], 1 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=2 infos=6
 exit 0

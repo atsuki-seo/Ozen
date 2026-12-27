@@ -29,9 +29,17 @@ error REC004 positionMissing until-vague-record.ozen:4:3-4:84 args=["cut"]: cut 
 --> until-vague-record.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-vague-record.ozen:4:16-4:84 args=["simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])", "cut(pork, slice, size: 3 mm) |> simmer(heat: low, until: [any amount])"]: simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount]) is written in call form; write cut(pork, slice, size: 3 mm) |> simmer(heat: low, until: [any amount])
+--> until-vague-record.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-vague-record.ozen:4:16-4:84 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> until-vague-record.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=1 infos=0
+info ASM013 callForm until-vague-record.ozen:4:23-4:51 args=["cut(pork, slice, size: 3 mm)", "pork |> cut(slice, size: 3 mm)"]: cut(pork, slice, size: 3 mm) is written in call form; write pork |> cut(slice, size: 3 mm)
+--> until-vague-record.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=4 warnings=1 infos=2
 exit 1

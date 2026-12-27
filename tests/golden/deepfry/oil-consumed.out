@@ -2,10 +2,22 @@ info SCH009 criticalPath oil-consumed.ozen:1:8-1:19 args=["210 s"]: The critical
 --> oil-consumed.ozen:1
  | recipe friedPotato {
  |        ^~~~~~~~~~~
+info ASM013 callForm oil-consumed.ozen:6:15-6:46 args=["deepFry(potato / 2, oil, 3 min)", "potato / 2 |> deepFry(oil, 3 min)"]: deepFry(potato / 2, oil, 3 min) is written in call form; write potato / 2 |> deepFry(oil, 3 min)
+--> oil-consumed.ozen:6
+ |   let first = deepFry(potato / 2, oil, 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged oil-consumed.ozen:6:15-6:46 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> oil-consumed.ozen:6
  |   let first = deepFry(potato / 2, oil, 3 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm oil-consumed.ozen:7:3-7:17 args=["discard(first)", "first |> discard"]: discard(first) is written in call form; write first |> discard
+--> oil-consumed.ozen:7
+ |   discard(first)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm oil-consumed.ozen:8:16-8:47 args=["deepFry(potato / 2, oil, 3 min)", "potato / 2 |> deepFry(oil, 3 min)"]: deepFry(potato / 2, oil, 3 min) is written in call form; write potato / 2 |> deepFry(oil, 3 min)
+--> oil-consumed.ozen:8
+ |   let second = deepFry(potato / 2, oil, 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged oil-consumed.ozen:8:16-8:47 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> oil-consumed.ozen:8
  |   let second = deepFry(potato / 2, oil, 3 min)
@@ -19,5 +31,5 @@ error LIN001 doubleUse oil-consumed.ozen:8:36-8:39 args=["oil"] firstUse oil-con
  |   let second = deepFry(potato / 2, oil, 3 min)
  |                                    ^~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=6
 exit 1

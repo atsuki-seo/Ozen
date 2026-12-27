@@ -2,13 +2,25 @@ info SCH009 criticalPath unused-in-make-only.ozen:1:8-1:18 args=["2100 s"]: The 
 --> unused-in-make-only.ozen:1
  | recipe cookedRice(withOnion: Count = 1) {
  |        ^~~~~~~~~~
+info ASM013 callForm unused-in-make-only.ozen:6:16-6:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unused-in-make-only.ozen:6
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
+info ASM013 callForm unused-in-make-only.ozen:9:17-9:38 args=["mix([soaked, peeled])", "[soaked, peeled] |> mix"]: mix([soaked, peeled]) is written in call form; write [soaked, peeled] |> mix
+--> unused-in-make-only.ozen:9
+ |     let mixed = mix([soaked, peeled])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unused-in-make-only.ozen:9:17-9:38 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> unused-in-make-only.ozen:9
  |     let mixed = mix([soaked, peeled])
  |                 ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unused-in-make-only.ozen:11:18-11:37 args=["rest(soaked, 5 min)", "soaked |> rest(5 min)"] via unused-in-make-only.ozen:15:14-15:43: rest(soaked, 5 min) is written in call form; write soaked |> rest(5 min)
+--> unused-in-make-only.ozen:11
+ |     let rested = rest(soaked, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unused-in-make-only.ozen:14:6-14:12 args=["2340 s"]: The critical path is 2340 s
 --> unused-in-make-only.ozen:14
  | menu dinner(people: 2) {
  |      ^~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=5
 exit 1

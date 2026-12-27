@@ -6,5 +6,9 @@ info SCH009 criticalPath temperature-negative.ozen:5:8-5:17 args=["0 s"]: The cr
 --> temperature-negative.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm temperature-negative.ozen:9:16-9:38 args=["freeze(tofu, -18 degC)", "tofu |> freeze(-18 degC)"]: freeze(tofu, -18 degC) is written in call form; write tofu |> freeze(-18 degC)
+--> temperature-negative.ozen:9
+ |   let frozen = freeze(tofu, -18 degC)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

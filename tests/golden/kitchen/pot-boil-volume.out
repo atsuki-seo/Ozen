@@ -1,3 +1,7 @@
+info ASM013 callForm pot-boil-volume.ozen:16:16-16:59 args=["boil(peel(onion), boilWater(water), 20 min)", "peel(onion) |> boil(boilWater(water), 20 min)"]: boil(peel(onion), boilWater(water), 20 min) is written in call form; write peel(onion) |> boil(boilWater(water), 20 min)
+--> pot-boil-volume.ozen:16
+ |   let cooked = boil(peel(onion), boilWater(water), 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pot-boil-volume.ozen:16:16-16:59 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> pot-boil-volume.ozen:16
  |   let cooked = boil(peel(onion), boilWater(water), 20 min)
@@ -6,14 +10,26 @@ warning SCH013 equipmentOverflow pot-boil-volume.ozen:16:16-16:59 args=["Pot", "
 --> pot-boil-volume.ozen:16
  |   let cooked = boil(peel(onion), boilWater(water), 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm pot-boil-volume.ozen:16:21-16:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> pot-boil-volume.ozen:16
+ |   let cooked = boil(peel(onion), boilWater(water), 20 min)
+ |                     ^~~~~~~~~~~
+info ASM013 callForm pot-boil-volume.ozen:16:34-16:50 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> pot-boil-volume.ozen:16
+ |   let cooked = boil(peel(onion), boilWater(water), 20 min)
+ |                                  ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=4
 exit 0
 schedule boiledOnions level=2 cooks=1
   0..120 (60) %2 peel by cook1 [counter#1]
   0..600 (300) %4 boilWater unattended [stove#1, pot#1]
   600..1800 (1800) %5 boil unattended [stove#1, pot#1]
   total 1800
+info ASM013 callForm pot-boil-volume.ozen:16:16-16:59 args=["boil(peel(onion), boilWater(water), 20 min)", "peel(onion) |> boil(boilWater(water), 20 min)"]: boil(peel(onion), boilWater(water), 20 min) is written in call form; write peel(onion) |> boil(boilWater(water), 20 min)
+--> pot-boil-volume.ozen:16
+ |   let cooked = boil(peel(onion), boilWater(water), 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pot-boil-volume.ozen:16:16-16:59 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> pot-boil-volume.ozen:16
  |   let cooked = boil(peel(onion), boilWater(water), 20 min)
@@ -22,6 +38,14 @@ warning SCH013 equipmentOverflow pot-boil-volume.ozen:16:16-16:59 args=["Pot", "
 --> pot-boil-volume.ozen:16
  |   let cooked = boil(peel(onion), boilWater(water), 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm pot-boil-volume.ozen:16:21-16:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> pot-boil-volume.ozen:16
+ |   let cooked = boil(peel(onion), boilWater(water), 20 min)
+ |                     ^~~~~~~~~~~
+info ASM013 callForm pot-boil-volume.ozen:16:34-16:50 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> pot-boil-volume.ozen:16
+ |   let cooked = boil(peel(onion), boilWater(water), 20 min)
+ |                                  ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=4
 exit 0

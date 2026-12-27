@@ -10,5 +10,9 @@ error TYP021 nonPositiveAmount servings-invalid-amounts.ozen:5:11-5:26 args=["sa
 --> servings-invalid-amounts.ozen:5
  |     salt: 0 g per serving
  |           ^~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm servings-invalid-amounts.ozen:7:15-7:44 args=["combine([sugar, water, salt])", "[sugar, water, salt] |> combine"]: combine([sugar, water, salt]) is written in call form; write [sugar, water, salt] |> combine
+--> servings-invalid-amounts.ozen:7
+ |   let mixed = combine([sugar, water, salt])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 exit 1

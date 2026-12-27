@@ -1,6 +1,14 @@
+info ASM013 callForm capacity-from-amount.ozen:15:16-15:27 args=["stew(dashi)", "dashi |> stew"]: stew(dashi) is written in call form; write dashi |> stew
+--> capacity-from-amount.ozen:15
+ |   let stewed = stew(dashi)
+ |                ^~~~~~~~~~~
+info ASM013 callForm capacity-from-amount.ozen:19:16-19:27 args=["stew(dashi)", "dashi |> stew"]: stew(dashi) is written in call form; write dashi |> stew
+--> capacity-from-amount.ozen:19
+ |   let stewed = stew(dashi)
+ |                ^~~~~~~~~~~
 error KIT002 requiresUnmet capacity-from-amount.ozen:19:16-19:27 args=["Container<capacity >= volume(x) * 1.2>"]: The kitchen has no Container<capacity >= volume(x) * 1.2>
 --> capacity-from-amount.ozen:19
  |   let stewed = stew(dashi)
  |                ^~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=2
 exit 1

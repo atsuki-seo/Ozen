@@ -70,10 +70,14 @@ info SCH009 criticalPath internal-makeDepth-exact.ozen:53:8-53:11 args=["60 s"]:
 --> internal-makeDepth-exact.ozen:53
  | recipe r17(servings: 1) {
  |        ^~~
+info ASM013 callForm internal-makeDepth-exact.ozen:55:14-55:34 args=["simmer(dashi, 1 min)", "dashi |> simmer(1 min)"]: simmer(dashi, 1 min) is written in call form; write dashi |> simmer(1 min)
+--> internal-makeDepth-exact.ozen:55
+ |   let done = simmer(dashi, 1 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged internal-makeDepth-exact.ozen:55:14-55:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> internal-makeDepth-exact.ozen:55
  |   let done = simmer(dashi, 1 min)
  |              ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=19
+result ok errors=0 warnings=0 infos=20
 exit 0

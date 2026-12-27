@@ -1,3 +1,7 @@
+info ASM013 callForm kitchen-no-entry.ozen:14:3-14:16 args=["discard(pork)", "pork |> discard"]: discard(pork) is written in call form; write pork |> discard
+--> kitchen-no-entry.ozen:14
+ |   discard(pork)
+ |   ^~~~~~~~~~~~~
 error NAM021 valueField kitchen-no-entry.ozen:15:22-15:33 args=["kitchen", "wok"]: kitchen has no field wok
 --> kitchen-no-entry.ozen:15
  |   repeat ceil(pork / kitchen.wok.capacity) {
@@ -6,5 +10,5 @@ info SCH002 kitchenDependent kitchen-no-entry.ozen:15:22-15:42 args=["kitchen.wo
 --> kitchen-no-entry.ozen:15
  |   repeat ceil(pork / kitchen.wok.capacity) {
  |                      ^~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

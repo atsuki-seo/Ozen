@@ -2,6 +2,10 @@ info SCH009 criticalPath annotation-dim.ozen:2:8-2:12 args=["360 s"]: The critic
 --> annotation-dim.ozen:2
  | recipe soup(servings: Count = 2) {
  |        ^~~~
+info ASM013 callForm annotation-dim.ozen:6:16-6:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> annotation-dim.ozen:6
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-dim.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-dim.ozen:6
  |   let boiled = simmer(dashi, 5 min)
@@ -11,5 +15,5 @@ error TYP001 dimension annotation-dim.ozen:8:57-8:61 args=["Mass", "Time"]: The 
  |     plate perPerson on SoupBowl { boiled } @serveWithin(60 g)
  |                                                         ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

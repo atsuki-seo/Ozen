@@ -6,6 +6,14 @@ error LIN006 unended list-by-name.ozen:9:7-9:12 args=["fried", "Pork<doneness: d
 --> list-by-name.ozen:9
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
+info ASM013 callForm list-by-name.ozen:9:15-9:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> list-by-name.ozen:9
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm list-by-name.ozen:10:14-10:23 args=["mix(both)", "both |> mix"]: mix(both) is written in call form; write both |> mix
+--> list-by-name.ozen:10
+ |   let stew = mix(both)
+ |              ^~~~~~~~~
 error SAF001 undercooked list-by-name.ozen:10:14-10:23 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-by-name.ozen:10
  |   let stew = mix(both)
@@ -22,6 +30,14 @@ error LIN006 unended list-by-name.ozen:19:7-19:12 args=["fried", "Pork<doneness:
 --> list-by-name.ozen:19
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
+info ASM013 callForm list-by-name.ozen:19:15-19:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> list-by-name.ozen:19
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm list-by-name.ozen:20:14-20:34 args=["simmer(both, 10 min)", "both |> simmer(10 min)"]: simmer(both, 10 min) is written in call form; write both |> simmer(10 min)
+--> list-by-name.ozen:20
+ |   let stew = simmer(both, 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
 error LIN001 doubleUse list-by-name.ozen:20:21-20:25 args=["pork"] firstUse list-by-name.ozen:19:19-19:23: pork is used twice
 --> list-by-name.ozen:20
  |   let stew = simmer(both, 10 min)
@@ -34,6 +50,10 @@ error LIN006 unended list-by-name.ozen:29:7-29:12 args=["fried", "Pork<doneness:
 --> list-by-name.ozen:29
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
+info ASM013 callForm list-by-name.ozen:29:15-29:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> list-by-name.ozen:29
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
 error LIN001 doubleUse list-by-name.ozen:30:14-30:18 args=["pork"] firstUse list-by-name.ozen:29:19-29:23: pork is used twice
 --> list-by-name.ozen:30
  |   let stew = both |> combine
@@ -46,6 +66,14 @@ info SCH009 criticalPath list-by-name.ozen:32:8-32:14 args=["330 s"]: The critic
 --> list-by-name.ozen:32
  | recipe thrown(servings: 1) {
  |        ^~~~~~
+info ASM013 callForm list-by-name.ozen:39:15-39:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> list-by-name.ozen:39
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm list-by-name.ozen:40:3-40:16 args=["discard(both)", "both |> discard"]: discard(both) is written in call form; write both |> discard
+--> list-by-name.ozen:40
+ |   discard(both)
+ |   ^~~~~~~~~~~~~
 error LIN001 doubleUse list-by-name.ozen:40:11-40:15 args=["pork"] firstUse list-by-name.ozen:39:19-39:23: pork is used twice
 --> list-by-name.ozen:40
  |   discard(both)
@@ -54,6 +82,14 @@ info SCH009 criticalPath list-by-name.ozen:42:8-42:14 args=["360 s"]: The critic
 --> list-by-name.ozen:42
  | recipe stored(servings: 1) {
  |        ^~~~~~
+info ASM013 callForm list-by-name.ozen:49:15-49:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> list-by-name.ozen:49
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm list-by-name.ozen:50:3-50:14 args=["store(both)", "both |> store"]: store(both) is written in call form; write both |> store
+--> list-by-name.ozen:50
+ |   store(both)
+ |   ^~~~~~~~~~~
 error LIN001 doubleUse list-by-name.ozen:50:9-50:13 args=["pork"] firstUse list-by-name.ozen:49:19-49:23: pork is used twice
 --> list-by-name.ozen:50
  |   store(both)
@@ -66,6 +102,14 @@ error LIN006 unended list-by-name.ozen:59:7-59:12 args=["fried", "Pork<doneness:
 --> list-by-name.ozen:59
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
+info ASM013 callForm list-by-name.ozen:59:15-59:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> list-by-name.ozen:59
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm list-by-name.ozen:60:14-60:24 args=["heap(both)", "both |> heap"]: heap(both) is written in call form; write both |> heap
+--> list-by-name.ozen:60
+ |   let stew = heap(both)
+ |              ^~~~~~~~~~
 error SAF001 undercooked list-by-name.ozen:60:14-60:24 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-by-name.ozen:60
  |   let stew = heap(both)
@@ -74,5 +118,5 @@ error LIN001 doubleUse list-by-name.ozen:60:19-60:23 args=["pork"] firstUse list
 --> list-by-name.ozen:60
  |   let stew = heap(both)
  |                   ^~~~
-result error errors=13 warnings=0 infos=6
+result error errors=13 warnings=0 infos=17
 exit 1

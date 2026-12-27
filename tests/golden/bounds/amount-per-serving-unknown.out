@@ -10,5 +10,9 @@ error TYP021 nonPositiveAmount amount-per-serving-unknown.ozen:3:11-3:26 args=["
 --> amount-per-serving-unknown.ozen:3
  |     salt: 0 g per serving
  |           ^~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm amount-per-serving-unknown.ozen:5:15-5:24 args=["mix(salt)", "salt |> mix"]: mix(salt) is written in call form; write salt |> mix
+--> amount-per-serving-unknown.ozen:5
+ |   let mixed = mix(salt)
+ |               ^~~~~~~~~
+result error errors=2 warnings=0 infos=2
 exit 1

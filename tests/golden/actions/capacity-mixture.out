@@ -1,3 +1,7 @@
+info ASM013 callForm capacity-mixture.ozen:19:16-19:36 args=["stew([dashi, onion])", "[dashi, onion] |> stew"]: stew([dashi, onion]) is written in call form; write [dashi, onion] |> stew
+--> capacity-mixture.ozen:19
+ |   let stewed = stew([dashi, onion])
+ |                ^~~~~~~~~~~~~~~~~~~~
 error KIT002 requiresUnmet capacity-mixture.ozen:19:16-19:36 args=["Container<capacity >= volume(x) * 1.2>"]: The kitchen has no Container<capacity >= volume(x) * 1.2>
 --> capacity-mixture.ozen:19
  |   let stewed = stew([dashi, onion])
@@ -11,6 +15,10 @@ info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Co
  |   let stewed = stew([dashi, cabbage])
  |                ^~~~~~~~~~~~~~~~~~~~~~
 info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Pot"]: The volume of Cabbage is not known, so the volume for the Pot is judged without it: the fit in a vessel from the other foods only, and a check of a dish that reads the volume not at all
+--> capacity-mixture.ozen:26
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm capacity-mixture.ozen:26:16-26:38 args=["stew([dashi, cabbage])", "[dashi, cabbage] |> stew"]: stew([dashi, cabbage]) is written in call form; write [dashi, cabbage] |> stew
 --> capacity-mixture.ozen:26
  |   let stewed = stew([dashi, cabbage])
  |                ^~~~~~~~~~~~~~~~~~~~~~
@@ -22,12 +30,20 @@ info ASM011 volumeUnknown capacity-mixture.ozen:33:16-33:38 args=["Cabbage", "Po
 --> capacity-mixture.ozen:33
  |   let stewed = stew([dashi, cabbage])
  |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm capacity-mixture.ozen:33:16-33:38 args=["stew([dashi, cabbage])", "[dashi, cabbage] |> stew"]: stew([dashi, cabbage]) is written in call form; write [dashi, cabbage] |> stew
+--> capacity-mixture.ozen:33
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error KIT002 requiresUnmet capacity-mixture.ozen:33:16-33:38 args=["Container<capacity >= volume(x) * 1.2>"]: The kitchen has no Container<capacity >= volume(x) * 1.2>
 --> capacity-mixture.ozen:33
  |   let stewed = stew([dashi, cabbage])
  |                ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=1 infos=4
+result error errors=2 warnings=1 infos=7
 exit 1
+info ASM013 callForm capacity-mixture.ozen:19:16-19:36 args=["stew([dashi, onion])", "[dashi, onion] |> stew"]: stew([dashi, onion]) is written in call form; write [dashi, onion] |> stew
+--> capacity-mixture.ozen:19
+ |   let stewed = stew([dashi, onion])
+ |                ^~~~~~~~~~~~~~~~~~~~
 error KIT002 requiresUnmet capacity-mixture.ozen:19:16-19:36 args=["Container<capacity >= volume(x) * 1.2>"]: The kitchen has no Container<capacity >= volume(x) * 1.2>
 --> capacity-mixture.ozen:19
  |   let stewed = stew([dashi, onion])
@@ -44,6 +60,10 @@ info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Po
 --> capacity-mixture.ozen:26
  |   let stewed = stew([dashi, cabbage])
  |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm capacity-mixture.ozen:26:16-26:38 args=["stew([dashi, cabbage])", "[dashi, cabbage] |> stew"]: stew([dashi, cabbage]) is written in call form; write [dashi, cabbage] |> stew
+--> capacity-mixture.ozen:26
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 warning KIT002 requiresUnmet capacity-mixture.ozen:26:16-26:38 args=["Container<capacity >= volume(x) * 1.2>"]: The kitchen has no Container<capacity >= volume(x) * 1.2>
 --> capacity-mixture.ozen:26
  |   let stewed = stew([dashi, cabbage])
@@ -52,9 +72,13 @@ info ASM011 volumeUnknown capacity-mixture.ozen:33:16-33:38 args=["Cabbage", "Po
 --> capacity-mixture.ozen:33
  |   let stewed = stew([dashi, cabbage])
  |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm capacity-mixture.ozen:33:16-33:38 args=["stew([dashi, cabbage])", "[dashi, cabbage] |> stew"]: stew([dashi, cabbage]) is written in call form; write [dashi, cabbage] |> stew
+--> capacity-mixture.ozen:33
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error KIT002 requiresUnmet capacity-mixture.ozen:33:16-33:38 args=["Container<capacity >= volume(x) * 1.2>"]: The kitchen has no Container<capacity >= volume(x) * 1.2>
 --> capacity-mixture.ozen:33
  |   let stewed = stew([dashi, cabbage])
  |                ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=2 infos=3
+result error errors=2 warnings=2 infos=6
 exit 1

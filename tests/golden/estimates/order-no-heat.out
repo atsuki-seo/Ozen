@@ -2,9 +2,17 @@ info SCH009 criticalPath order-no-heat.ozen:2:8-2:12 args=["600 s"]: The critica
 --> order-no-heat.ozen:2
  | recipe slaw {
  |        ^~~~
+info ASM013 callForm order-no-heat.ozen:9:23-9:44 args=["simmer(leaves, 5 min)", "leaves |> simmer(5 min)"]: simmer(leaves, 5 min) is written in call form; write leaves |> simmer(5 min)
+--> order-no-heat.ozen:9
+ |   let cookedCabbage = simmer(leaves, 5 min)
+ |                       ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm order-no-heat.ozen:10:15-10:44 args=["mix([cookedCabbage, carrots])", "[cookedCabbage, carrots] |> mix"]: mix([cookedCabbage, carrots]) is written in call form; write [cookedCabbage, carrots] |> mix
+--> order-no-heat.ozen:10
+ |   let mixed = mix([cookedCabbage, carrots])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed order-no-heat.ozen:10:15-10:44 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-no-heat.ozen:10
  |   let mixed = mix([cookedCabbage, carrots])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

@@ -29,9 +29,17 @@ error REC004 positionMissing until-no-time-record.ozen:4:3-4:88 args=["cut"]: cu
 --> until-no-time-record.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-no-time-record.ozen:4:16-4:88 args=["simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)", "cut(pork, slice, size: 3 mm) |> simmer(heat: low, until: doneness >= done)"]: simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done) is written in call form; write cut(pork, slice, size: 3 mm) |> simmer(heat: low, until: doneness >= done)
+--> until-no-time-record.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-no-time-record.ozen:4:16-4:88 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> until-no-time-record.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=1 infos=0
+info ASM013 callForm until-no-time-record.ozen:4:23-4:51 args=["cut(pork, slice, size: 3 mm)", "pork |> cut(slice, size: 3 mm)"]: cut(pork, slice, size: 3 mm) is written in call form; write pork |> cut(slice, size: 3 mm)
+--> until-no-time-record.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=4 warnings=1 infos=2
 exit 1

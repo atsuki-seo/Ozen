@@ -6,6 +6,14 @@ error LIN006 unended list-used-twice.ozen:9:7-9:11 args=["stew", "Mixture<contai
 --> list-used-twice.ozen:9
  |   let stew = combine(both)
  |       ^~~~
+info ASM013 callForm list-used-twice.ozen:9:14-9:27 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-used-twice.ozen:9
+ |   let stew = combine(both)
+ |              ^~~~~~~~~~~~~
+info ASM013 callForm list-used-twice.ozen:10:15-10:28 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-used-twice.ozen:10
+ |   let again = combine(both)
+ |               ^~~~~~~~~~~~~
 error SAF001 undercooked list-used-twice.ozen:10:15-10:28 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-used-twice.ozen:10
  |   let again = combine(both)
@@ -14,5 +22,5 @@ error LIN001 doubleUse list-used-twice.ozen:10:23-10:27 args=["diced"] firstUse 
 --> list-used-twice.ozen:10
  |   let again = combine(both)
  |                       ^~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=3
 exit 1

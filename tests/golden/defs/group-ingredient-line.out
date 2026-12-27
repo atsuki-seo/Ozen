@@ -6,5 +6,29 @@ error TYP017 annotationTarget group-ingredient-line.ozen:3:18-3:30 args=["group"
 --> group-ingredient-line.ozen:3
  |     onion: 1 pcs @group(prep)
  |                  ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm group-ingredient-line.ozen:6:18-6:47 args=["cut(peel(onion), slice, 3 mm)", "peel(onion) |> cut(slice, 3 mm)"]: cut(peel(onion), slice, 3 mm) is written in call form; write peel(onion) |> cut(slice, 3 mm)
+--> group-ingredient-line.ozen:6
+ |   let onionCut = cut(peel(onion), slice, 3 mm) @group(prep)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm group-ingredient-line.ozen:6:22-6:33 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> group-ingredient-line.ozen:6
+ |   let onionCut = cut(peel(onion), slice, 3 mm) @group(prep)
+ |                      ^~~~~~~~~~~
+info ASM013 callForm group-ingredient-line.ozen:7:19-7:52 args=["cut(peel(carrot), rollCut, 20 mm)", "peel(carrot) |> cut(rollCut, 20 mm)"]: cut(peel(carrot), rollCut, 20 mm) is written in call form; write peel(carrot) |> cut(rollCut, 20 mm)
+--> group-ingredient-line.ozen:7
+ |   let carrotCut = cut(peel(carrot), rollCut, 20 mm)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm group-ingredient-line.ozen:7:23-7:35 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> group-ingredient-line.ozen:7
+ |   let carrotCut = cut(peel(carrot), rollCut, 20 mm)
+ |                       ^~~~~~~~~~~~
+info ASM013 callForm group-ingredient-line.ozen:8:3-8:42 args=["discard(combine([onionCut, carrotCut]))", "combine([onionCut, carrotCut]) |> discard"]: discard(combine([onionCut, carrotCut])) is written in call form; write combine([onionCut, carrotCut]) |> discard
+--> group-ingredient-line.ozen:8
+ |   discard(combine([onionCut, carrotCut]))
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm group-ingredient-line.ozen:8:11-8:41 args=["combine([onionCut, carrotCut])", "[onionCut, carrotCut] |> combine"]: combine([onionCut, carrotCut]) is written in call form; write [onionCut, carrotCut] |> combine
+--> group-ingredient-line.ozen:8
+ |   discard(combine([onionCut, carrotCut]))
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=7
 exit 1

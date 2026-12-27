@@ -42,6 +42,10 @@ error SAF008 safetyUnknown annotation-forms.ozen:24:5-24:34 args=["Taro", "TYP01
 --> annotation-forms.ozen:24
  |     taro: Taro 300 g @allow(mine)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm annotation-forms.ozen:27:16-27:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> annotation-forms.ozen:27
+ |   let boiled = simmer(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-forms.ozen:27:16-27:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-forms.ozen:27
  |   let boiled = simmer(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
@@ -58,10 +62,18 @@ error NAM012 arity annotation-forms.ozen:27:74-27:79 args=["useWithin"]: useWith
 --> annotation-forms.ozen:27
  |   let boiled = simmer(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
  |                                                                          ^~~~~
+info ASM013 callForm annotation-forms.ozen:28:28-28:70 args=["boil(taro, boilWater(boilingWater), 5 min)", "taro |> boil(boilWater(boilingWater), 5 min)"]: boil(taro, boilWater(boilingWater), 5 min) is written in call form; write taro |> boil(boilWater(boilingWater), 5 min)
+--> annotation-forms.ozen:28
+ |   let (half, rest) = split(boil(taro, boilWater(boilingWater), 5 min), 2) @group(prep)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-forms.ozen:28:28-28:70 args=["boil", "Taro", "done"]: boil is not checked against the estimates for Taro at done, for which they have no heating data; check that it is cooked through
 --> annotation-forms.ozen:28
  |   let (half, rest) = split(boil(taro, boilWater(boilingWater), 5 min), 2) @group(prep)
  |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm annotation-forms.ozen:28:39-28:62 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> annotation-forms.ozen:28
+ |   let (half, rest) = split(boil(taro, boilWater(boilingWater), 5 min), 2) @group(prep)
+ |                                       ^~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type annotation-forms.ozen:30:58-30:71 args=["Name", "Value"]: The types differ (Name and Value)
 --> annotation-forms.ozen:30
  |     plate perPerson on SoupBowl { boiled } @keepWarm(on: Stove or Oven)
@@ -87,5 +99,5 @@ info SCH009 criticalPath annotation-forms.ozen:43:8-43:11 args=["60 s"]: The cri
  | recipe ice(servings: Count = 2) @frozen {
  |        ^~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=17 warnings=0 infos=5
+result error errors=17 warnings=0 infos=8
 exit 1

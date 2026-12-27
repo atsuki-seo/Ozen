@@ -2,10 +2,18 @@ info ASM002 noPlating long-field.ozen:21:8-21:12 args=["main"]: main has no plat
 --> long-field.ozen:21
  | recipe main {
  |        ^~~~
+info ASM013 callForm long-field.ozen:25:16-25:28 args=["spread(leaf)", "leaf |> spread"]: spread(leaf) is written in call form; write leaf |> spread
+--> long-field.ozen:25
+ |   let wetted = spread(leaf)
+ |                ^~~~~~~~~~~~
 error KIT002 requiresUnmet long-field.ozen:25:16-25:28 args=["Tray<holdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa >= 100 g>"]: The kitchen has no Tray<holdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa >= 100 g>
 --> long-field.ozen:25
  |   let wetted = spread(leaf)
  |                ^~~~~~~~~~~~
+info ASM013 callForm long-field.ozen:26:17-26:30 args=["press(wetted)", "wetted |> press"]: press(wetted) is written in call form; write wetted |> press
+--> long-field.ozen:26
+ |   let pressed = press(wetted)
+ |                 ^~~~~~~~~~~~~
 error KIT002 requiresUnmet long-field.ozen:26:17-26:30 args=["Tray<holdbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb >= 100 g>"]: The kitchen has no Tray<holdbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb >= 100 g>
 --> long-field.ozen:26
  |   let pressed = press(wetted)
@@ -26,5 +34,5 @@ error TYP001 dimension long-field.ozen:30:6-30:91 args=["Mass", "Time"]: The dim
 --> long-field.ozen:30
  |   if kitchen.tray.holdbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb > 3 min {
  |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=0 infos=3
+result error errors=4 warnings=0 infos=5
 exit 1

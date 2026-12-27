@@ -1,3 +1,7 @@
+info ASM013 callForm pot-overflow.ozen:15:13-15:34 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> pot-overflow.ozen:15
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pot-overflow.ozen:15:13-15:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pot-overflow.ozen:15
  |   let hot = simmer(dashi, 10 min)
@@ -7,11 +11,15 @@ warning SCH013 equipmentOverflow pot-overflow.ozen:15:13-15:34 args=["Pot", "200
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0
 schedule soup level=2 cooks=1
   0..600 (600) %2 simmer unattended [stove#1, pot#1]
   total 600
+info ASM013 callForm pot-overflow.ozen:15:13-15:34 args=["simmer(dashi, 10 min)", "dashi |> simmer(10 min)"]: simmer(dashi, 10 min) is written in call form; write dashi |> simmer(10 min)
+--> pot-overflow.ozen:15
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pot-overflow.ozen:15:13-15:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pot-overflow.ozen:15
  |   let hot = simmer(dashi, 10 min)
@@ -21,5 +29,5 @@ warning SCH013 equipmentOverflow pot-overflow.ozen:15:13-15:34 args=["Pot", "200
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

@@ -22,7 +22,11 @@ info ASM007 provisionalValue allergen-kind.ozen:33:16-33:38 args=["cut"]: The ti
 --> allergen-kind.ozen:33
  |   let sliced = cut(bar, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=4
+info ASM013 callForm allergen-kind.ozen:33:16-33:38 args=["cut(bar, style: slice)", "bar |> cut(style: slice)"]: cut(bar, style: slice) is written in call form; write bar |> cut(style: slice)
+--> allergen-kind.ozen:33
+ |   let sliced = cut(bar, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=5
 exit 1
 error TYP013 axisValue allergen-kind.ozen:11:34-11:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> allergen-kind.ozen:11
@@ -48,5 +52,9 @@ info ASM007 provisionalValue allergen-kind.ozen:33:16-33:38 args=["cut"]: The ti
 --> allergen-kind.ozen:33
  |   let sliced = cut(bar, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=4
+info ASM013 callForm allergen-kind.ozen:33:16-33:38 args=["cut(bar, style: slice)", "bar |> cut(style: slice)"]: cut(bar, style: slice) is written in call form; write bar |> cut(style: slice)
+--> allergen-kind.ozen:33
+ |   let sliced = cut(bar, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=5
 exit 1

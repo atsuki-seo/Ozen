@@ -16,10 +16,18 @@ error TYP025 recordMark supplied-amount-range.ozen:9:54-9:90 args=["supplied", "
 --> supplied-amount-range.ozen:9
  |     pepper: Pepper [unstated] @source(ingredient: 2) @supplied(split, reason: "the rest")
  |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-amount-range.ozen:11:16-11:68 args=["simmer(mix([dashi, salt, pepper]), 5 min, heat: low)", "mix([dashi, salt, pepper]) |> simmer(5 min, heat: low)"]: simmer(mix([dashi, salt, pepper]), 5 min, heat: low) is written in call form; write mix([dashi, salt, pepper]) |> simmer(5 min, heat: low)
+--> supplied-amount-range.ozen:11
+ |   let warmed = simmer(mix([dashi, salt, pepper]), 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged supplied-amount-range.ozen:11:16-11:68 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> supplied-amount-range.ozen:11
  |   let warmed = simmer(mix([dashi, salt, pepper]), 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-amount-range.ozen:11:23-11:49 args=["mix([dashi, salt, pepper])", "[dashi, salt, pepper] |> mix"]: mix([dashi, salt, pepper]) is written in call form; write [dashi, salt, pepper] |> mix
+--> supplied-amount-range.ozen:11
+ |   let warmed = simmer(mix([dashi, salt, pepper]), 5 min, heat: low) @source(step: 1)
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=4
 exit 1

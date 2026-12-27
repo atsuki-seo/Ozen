@@ -8,9 +8,17 @@ info SCH009 criticalPath bare-name.ozen:2:8-2:13 args=["3180 s"]: The critical p
 --> bare-name.ozen:2
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm bare-name.ozen:5:16-5:28 args=["soak(washed)", "washed |> soak"]: soak(washed) is written in call form; write washed |> soak
+--> bare-name.ozen:5
+ |   let soaked = soak(washed)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm bare-name.ozen:6:16-6:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
+--> bare-name.ozen:6
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen bare-name.ozen:6:16-6:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> bare-name.ozen:6
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=4
 exit 0

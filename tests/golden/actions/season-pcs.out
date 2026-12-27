@@ -23,10 +23,18 @@ info SCH009 criticalPath season-pcs.ozen:3:8-3:14 args=["390 s"]: The critical p
 --> season-pcs.ozen:3
  | recipe tomato {
  |        ^~~~~~
+info ASM013 callForm season-pcs.ozen:8:18-8:72 args=["season(tomato |> wash |> cut(style: dice), with: salt)", "tomato |> wash |> cut(style: dice) |> season(with: salt)"]: season(tomato |> wash |> cut(style: dice), with: salt) is written in call form; write tomato |> wash |> cut(style: dice) |> season(with: salt)
+--> season-pcs.ozen:8
+ |   let seasoned = season(tomato |> wash |> cut(style: dice), with: salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath season-pcs.ozen:10:8-10:14 args=["210 s"]: The critical path is 210 s
 --> season-pcs.ozen:10
  | recipe wakame {
  |        ^~~~~~
+info ASM013 callForm season-pcs.ozen:15:18-15:52 args=["season(wakame |> wash, with: salt)", "wakame |> wash |> season(with: salt)"]: season(wakame |> wash, with: salt) is written in call form; write wakame |> wash |> season(with: salt)
+--> season-pcs.ozen:15
+ |   let seasoned = season(wakame |> wash, with: salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP002 densityMissing season-pcs.ozen:15:47-15:51 args=["Wakame"]: Wakame has no density, so weight and volume cannot be converted
 --> season-pcs.ozen:15
  |   let seasoned = season(wakame |> wash, with: salt)
@@ -35,6 +43,10 @@ info SCH009 criticalPath season-pcs.ozen:17:8-17:13 args=["210 s"]: The critical
 --> season-pcs.ozen:17
  | recipe spoon {
  |        ^~~~~
+info ASM013 callForm season-pcs.ozen:22:18-22:69 args=["season(cabbage |> cut(style: julienne), with: salt)", "cabbage |> cut(style: julienne) |> season(with: salt)"]: season(cabbage |> cut(style: julienne), with: salt) is written in call form; write cabbage |> cut(style: julienne) |> season(with: salt)
+--> season-pcs.ozen:22
+ |   let seasoned = season(cabbage |> cut(style: julienne), with: salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP002 densityMissing season-pcs.ozen:22:64-22:68 args=["Salt"]: Salt has no density, so weight and volume cannot be converted
 --> season-pcs.ozen:22
  |   let seasoned = season(cabbage |> cut(style: julienne), with: salt)
@@ -43,20 +55,32 @@ info SCH009 criticalPath season-pcs.ozen:24:8-24:20 args=["210 s"]: The critical
 --> season-pcs.ozen:24
  | recipe misoByVolume {
  |        ^~~~~~~~~~~~
+info ASM013 callForm season-pcs.ozen:29:18-29:69 args=["season(cabbage |> cut(style: julienne), with: miso)", "cabbage |> cut(style: julienne) |> season(with: miso)"]: season(cabbage |> cut(style: julienne), with: miso) is written in call form; write cabbage |> cut(style: julienne) |> season(with: miso)
+--> season-pcs.ozen:29
+ |   let seasoned = season(cabbage |> cut(style: julienne), with: miso)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP002 densityMissing season-pcs.ozen:29:64-29:68 args=["Miso"]: Miso has no density, so weight and volume cannot be converted
 --> season-pcs.ozen:29
  |   let seasoned = season(cabbage |> cut(style: julienne), with: miso)
  |                                                                ^~~~
-result error errors=3 warnings=0 infos=4
+result error errors=3 warnings=0 infos=8
 exit 1
 info SCH009 criticalPath season-pcs.ozen:3:8-3:14 args=["390 s"]: The critical path is 390 s
 --> season-pcs.ozen:3
  | recipe tomato {
  |        ^~~~~~
+info ASM013 callForm season-pcs.ozen:8:18-8:72 args=["season(tomato |> wash |> cut(style: dice), with: salt)", "tomato |> wash |> cut(style: dice) |> season(with: salt)"]: season(tomato |> wash |> cut(style: dice), with: salt) is written in call form; write tomato |> wash |> cut(style: dice) |> season(with: salt)
+--> season-pcs.ozen:8
+ |   let seasoned = season(tomato |> wash |> cut(style: dice), with: salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath season-pcs.ozen:10:8-10:14 args=["210 s"]: The critical path is 210 s
 --> season-pcs.ozen:10
  | recipe wakame {
  |        ^~~~~~
+info ASM013 callForm season-pcs.ozen:15:18-15:52 args=["season(wakame |> wash, with: salt)", "wakame |> wash |> season(with: salt)"]: season(wakame |> wash, with: salt) is written in call form; write wakame |> wash |> season(with: salt)
+--> season-pcs.ozen:15
+ |   let seasoned = season(wakame |> wash, with: salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP002 densityMissing season-pcs.ozen:15:47-15:51 args=["Wakame"]: Wakame has no density, so weight and volume cannot be converted
 --> season-pcs.ozen:15
  |   let seasoned = season(wakame |> wash, with: salt)
@@ -65,6 +89,10 @@ info SCH009 criticalPath season-pcs.ozen:17:8-17:13 args=["210 s"]: The critical
 --> season-pcs.ozen:17
  | recipe spoon {
  |        ^~~~~
+info ASM013 callForm season-pcs.ozen:22:18-22:69 args=["season(cabbage |> cut(style: julienne), with: salt)", "cabbage |> cut(style: julienne) |> season(with: salt)"]: season(cabbage |> cut(style: julienne), with: salt) is written in call form; write cabbage |> cut(style: julienne) |> season(with: salt)
+--> season-pcs.ozen:22
+ |   let seasoned = season(cabbage |> cut(style: julienne), with: salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP002 densityMissing season-pcs.ozen:22:64-22:68 args=["Salt"]: Salt has no density, so weight and volume cannot be converted
 --> season-pcs.ozen:22
  |   let seasoned = season(cabbage |> cut(style: julienne), with: salt)
@@ -73,9 +101,13 @@ info SCH009 criticalPath season-pcs.ozen:24:8-24:20 args=["210 s"]: The critical
 --> season-pcs.ozen:24
  | recipe misoByVolume {
  |        ^~~~~~~~~~~~
+info ASM013 callForm season-pcs.ozen:29:18-29:69 args=["season(cabbage |> cut(style: julienne), with: miso)", "cabbage |> cut(style: julienne) |> season(with: miso)"]: season(cabbage |> cut(style: julienne), with: miso) is written in call form; write cabbage |> cut(style: julienne) |> season(with: miso)
+--> season-pcs.ozen:29
+ |   let seasoned = season(cabbage |> cut(style: julienne), with: miso)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP002 densityMissing season-pcs.ozen:29:64-29:68 args=["Miso"]: Miso has no density, so weight and volume cannot be converted
 --> season-pcs.ozen:29
  |   let seasoned = season(cabbage |> cut(style: julienne), with: miso)
  |                                                                ^~~~
-result error errors=3 warnings=0 infos=4
+result error errors=3 warnings=0 infos=8
 exit 1

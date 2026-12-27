@@ -2,5 +2,9 @@ error MAC005 internalLimit internal-diners-over.ozen:1:1-1:1 args=["diners", "64
 --> internal-diners-over.ozen:1
  | // args: check --options today
  | ^
-result error errors=1 warnings=0 infos=0
+info ASM013 callForm internal-diners-over.ozen:7:17-7:38 args=["blend([banana, milk])", "[banana, milk] |> blend"]: blend([banana, milk]) is written in call form; write [banana, milk] |> blend
+--> internal-diners-over.ozen:7
+ |   let blended = blend([banana, milk])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=1
 exit 1

@@ -76,30 +76,70 @@ error REC004 positionMissing origin-duration.ozen:9:3-9:72 args=["peel"]: peel h
 --> origin-duration.ozen:9
  |   let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:9:13-9:72 args=["fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)", "cut(peel(first), slice, size: 3 mm) |> fry(2 min, heat: high)"]: fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high) is written in call form; write cut(peel(first), slice, size: 3 mm) |> fry(2 min, heat: high)
+--> origin-duration.ozen:9
+ |   let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating origin-duration.ozen:9:13-9:72 args=["fry", "Onion", "120 s", "300..430 s"]: fry for 120 s is shorter than the 300..430 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> origin-duration.ozen:9
  |   let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:9:17-9:52 args=["cut(peel(first), slice, size: 3 mm)", "peel(first) |> cut(slice, size: 3 mm)"]: cut(peel(first), slice, size: 3 mm) is written in call form; write peel(first) |> cut(slice, size: 3 mm)
+--> origin-duration.ozen:9
+ |   let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:9:21-9:32 args=["peel(first)", "first |> peel"]: peel(first) is written in call form; write first |> peel
+--> origin-duration.ozen:9
+ |   let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
+ |                     ^~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:10:3-10:91 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:10
  |   let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:10:13-10:91 args=["fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)", "cut(peel(second), slice, size: 3 mm) |> fry(heat: high, until: doneness >= done)"]: fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done) is written in call form; write cut(peel(second), slice, size: 3 mm) |> fry(heat: high, until: doneness >= done)
+--> origin-duration.ozen:10
+ |   let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown origin-duration.ozen:10:13-10:91 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> origin-duration.ozen:10
  |   let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:10:17-10:53 args=["cut(peel(second), slice, size: 3 mm)", "peel(second) |> cut(slice, size: 3 mm)"]: cut(peel(second), slice, size: 3 mm) is written in call form; write peel(second) |> cut(slice, size: 3 mm)
+--> origin-duration.ozen:10
+ |   let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:10:21-10:33 args=["peel(second)", "second |> peel"]: peel(second) is written in call form; write second |> peel
+--> origin-duration.ozen:10
+ |   let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
+ |                     ^~~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:11:3-11:79 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:11
  |   let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:11:15-11:79 args=["fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)", "cut(peel(third), slice, size: 3 mm) |> fry([unstated], heat: high)"]: fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high) is written in call form; write cut(peel(third), slice, size: 3 mm) |> fry([unstated], heat: high)
+--> origin-duration.ozen:11
+ |   let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown origin-duration.ozen:11:15-11:79 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> origin-duration.ozen:11
  |   let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:11:19-11:54 args=["cut(peel(third), slice, size: 3 mm)", "peel(third) |> cut(slice, size: 3 mm)"]: cut(peel(third), slice, size: 3 mm) is written in call form; write peel(third) |> cut(slice, size: 3 mm)
+--> origin-duration.ozen:11
+ |   let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:11:23-11:34 args=["peel(third)", "third |> peel"]: peel(third) is written in call form; write third |> peel
+--> origin-duration.ozen:11
+ |   let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
+ |                       ^~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:12:3-12:62 args=["simmer"]: simmer has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:12
  |   let four = simmer(pork, heat: low, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:12:14-12:62 args=["simmer(pork, heat: low, until: doneness >= done)", "pork |> simmer(heat: low, until: doneness >= done)"]: simmer(pork, heat: low, until: doneness >= done) is written in call form; write pork |> simmer(heat: low, until: doneness >= done)
+--> origin-duration.ozen:12
+ |   let four = simmer(pork, heat: low, until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown origin-duration.ozen:12:14-12:62 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> origin-duration.ozen:12
  |   let four = simmer(pork, heat: low, until: doneness >= done)
@@ -108,6 +148,10 @@ error REC004 positionMissing origin-duration.ozen:13:3-13:41 args=["mix"]: mix h
 --> origin-duration.ozen:13
  |   let all = mix([one, two, three, four])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-duration.ozen:13:13-13:41 args=["mix([one, two, three, four])", "[one, two, three, four] |> mix"]: mix([one, two, three, four]) is written in call form; write [one, two, three, four] |> mix
+--> origin-duration.ozen:13
+ |   let all = mix([one, two, three, four])
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
-result error errors=11 warnings=4 infos=0
+result error errors=11 warnings=4 infos=11
 exit 1

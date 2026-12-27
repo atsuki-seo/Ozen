@@ -12,7 +12,15 @@ info SCH009 criticalPath nested-list.ozen:2:8-2:15 args=["12238084830/20450651 s
 --> nested-list.ozen:2
  | recipe custard {
  |        ^~~~~~~
+info ASM013 callForm nested-list.ozen:9:17-9:36 args=["mix([beaten, milk])", "[beaten, milk] |> mix"]: mix([beaten, milk]) is written in call form; write [beaten, milk] |> mix
+--> nested-list.ozen:9
+ |   let custard = mix([beaten, milk])
+ |                 ^~~~~~~~~~~~~~~~~~~
 info ASM010 estimatedDuration nested-list.ozen:10:16-10:64 args=["simmer", "202..389 s", "heating"]: The time of simmer is estimated as 202..389 s by heating
+--> nested-list.ozen:10
+ |   let cooked = simmer([custard, water], until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm nested-list.ozen:10:16-10:64 args=["simmer([custard, water], until: doneness >= par)", "[custard, water] |> simmer(until: doneness >= par)"]: simmer([custard, water], until: doneness >= par) is written in call form; write [custard, water] |> simmer(until: doneness >= par)
 --> nested-list.ozen:10
  |   let cooked = simmer([custard, water], until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -21,5 +29,5 @@ warning SAF006 lightlyCooked nested-list.ozen:10:16-10:64 args=["Egg"]: The Egg 
  |   let cooked = simmer([custard, water], until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=4
 exit 0

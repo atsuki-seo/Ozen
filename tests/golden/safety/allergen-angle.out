@@ -2,10 +2,14 @@ info EST016 heatingNotJudged allergen-angle.ozen:9:16-9:63 args=["boil", "UdonB"
 --> allergen-angle.ozen:9
  |   let boiled = noodles |> boil(boilWater(boilingWater), 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm allergen-angle.ozen:9:32-9:55 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> allergen-angle.ozen:9
+ |   let boiled = noodles |> boil(boilWater(boilingWater), 3 min)
+ |                                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen allergen-angle.ozen:13:16-13:48 args=["wheat", "bowl"]: wheat may get mixed in
 --> allergen-angle.ozen:13
  |   serve main { plate perPerson on Bowl { bowl } }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

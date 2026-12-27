@@ -7,5 +7,9 @@ info SCH002 kitchenDependent capacity-compile-time.ozen:12:29-12:49 args=["kitch
 --> capacity-compile-time.ozen:12
  |   let batches = ceil(pork / kitchen.pan.capacity)
  |                             ^~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm capacity-compile-time.ozen:14:17-14:43 args=["fry(pork / batches, 8 min)", "pork / batches |> fry(8 min)"]: fry(pork / batches, 8 min) is written in call form; write pork / batches |> fry(8 min)
+--> capacity-compile-time.ozen:14
+ |     let fried = fry(pork / batches, 8 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

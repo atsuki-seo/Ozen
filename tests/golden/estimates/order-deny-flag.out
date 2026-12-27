@@ -2,6 +2,14 @@ info SCH009 criticalPath order-deny-flag.ozen:2:8-2:14 args=["1080 s"]: The crit
 --> order-deny-flag.ozen:2
  | recipe nimono {
  |        ^~~~~~
+info ASM013 callForm order-deny-flag.ozen:9:15-9:36 args=["simmer(leaves, 5 min)", "leaves |> simmer(5 min)"]: simmer(leaves, 5 min) is written in call form; write leaves |> simmer(5 min)
+--> order-deny-flag.ozen:9
+ |   let first = simmer(leaves, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm order-deny-flag.ozen:10:16-10:48 args=["simmer([first, carrots], 10 min)", "[first, carrots] |> simmer(10 min)"]: simmer([first, carrots], 10 min) is written in call form; write [first, carrots] |> simmer(10 min)
+--> order-deny-flag.ozen:10
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error EST001 unevenAddition order-deny-flag.ozen:10:16-10:48 args=["Cabbage", "Carrot"]: Carrot is added raw after Cabbage is heated, so they cook unevenly
 --> order-deny-flag.ozen:10
  |   let second = simmer([first, carrots], 10 min)
@@ -15,5 +23,5 @@ error SAF007 soilServed order-deny-flag.ozen:10:16-10:48 args=["Carrot"]: The Ca
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=2 warnings=1 infos=1
+result error errors=2 warnings=1 infos=3
 exit 1

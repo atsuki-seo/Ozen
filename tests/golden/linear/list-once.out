@@ -2,5 +2,9 @@ info SCH009 criticalPath list-once.ozen:2:8-2:13 args=["300 s"]: The critical pa
 --> list-once.ozen:2
  | recipe salad(servings: 1) {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm list-once.ozen:9:15-9:28 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-once.ozen:9
+ |   let salad = combine(both)
+ |               ^~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

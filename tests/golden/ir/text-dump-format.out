@@ -10,5 +10,25 @@ info SCH009 criticalPath text-dump-format.ozen:2:8-2:21 args=["1830 s"]: The cri
 --> text-dump-format.ozen:2
  | recipe tamanegiItame {
  |        ^~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm text-dump-format.ozen:7:16-7:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> text-dump-format.ozen:7
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
+info ASM013 callForm text-dump-format.ozen:8:15-8:39 args=["cut(peeled, style: dice)", "peeled |> cut(style: dice)"]: cut(peeled, style: dice) is written in call form; write peeled |> cut(style: dice)
+--> text-dump-format.ozen:8
+ |   let diced = cut(peeled, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm text-dump-format.ozen:9:16-9:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> text-dump-format.ozen:9
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm text-dump-format.ozen:10:3-10:18 args=["discard(soaked)", "soaked |> discard"]: discard(soaked) is written in call form; write soaked |> discard
+--> text-dump-format.ozen:10
+ |   discard(soaked)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm text-dump-format.ozen:11:15-11:32 args=["fry(diced, 5 min)", "diced |> fry(5 min)"]: fry(diced, 5 min) is written in call form; write diced |> fry(5 min)
+--> text-dump-format.ozen:11
+ |   let fried = fry(diced, 5 min)
+ |               ^~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=6
 exit 0

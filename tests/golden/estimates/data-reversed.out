@@ -6,10 +6,14 @@ warning EST011 reversedData data-reversed.ozen:23:17-23:25 args=["soften", "2..1
 --> data-reversed.ozen:23
  |         soften: 2..1 min
  |                 ^~~~~~~~
+info ASM013 callForm data-reversed.ozen:33:14-33:58 args=["simmer([taro, yam], until: doneness >= done)", "[taro, yam] |> simmer(until: doneness >= done)"]: simmer([taro, yam], until: doneness >= done) is written in call form; write [taro, yam] |> simmer(until: doneness >= done)
+--> data-reversed.ozen:33
+ |   let soft = simmer([taro, yam], until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown data-reversed.ozen:33:14-33:58 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> data-reversed.ozen:33
  |   let soft = simmer([taro, yam], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=3 infos=0
+result ok errors=0 warnings=3 infos=1
 exit 0

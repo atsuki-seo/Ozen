@@ -13,10 +13,30 @@ info SCH009 criticalPath builtins-other.ozen:7:8-7:16 args=["1380 s"]: The criti
 --> builtins-other.ozen:7
  | recipe measured {
  |        ^~~~~~~~
+info ASM013 callForm builtins-other.ozen:14:13-14:34 args=["combine([most, rest])", "[most, rest] |> combine"]: combine([most, rest]) is written in call form; write [most, rest] |> combine
+--> builtins-other.ozen:14
+ |   let pot = combine([most, rest])
+ |             ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm builtins-other.ozen:16:3-16:18 args=["discard(peeled)", "peeled |> discard"]: discard(peeled) is written in call form; write peeled |> discard
+--> builtins-other.ozen:16
+ |   discard(peeled)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm builtins-other.ozen:17:16-17:45 args=["steep(pot, ceil(2.5) * 1 min)", "pot |> steep(ceil(2.5) * 1 min)"]: steep(pot, ceil(2.5) * 1 min) is written in call form; write pot |> steep(ceil(2.5) * 1 min)
+--> builtins-other.ozen:17
+ |   let soaked = steep(pot, ceil(2.5) * 1 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm builtins-other.ozen:18:16-18:98 args=["boil(soaked, boilWater(boilingWater), floor(12.5) * 1 min + len([peeled]) * 1 min)", "soaked |> boil(boilWater(boilingWater), floor(12.5) * 1 min + len([peeled]) * 1 min)"]: boil(soaked, boilWater(boilingWater), floor(12.5) * 1 min + len([peeled]) * 1 min) is written in call form; write soaked |> boil(boilWater(boilingWater), floor(12.5) * 1 min + len([peeled]) * 1 min)
+--> builtins-other.ozen:18
+ |   let cooked = boil(soaked, boilWater(boilingWater), floor(12.5) * 1 min + len([peeled]) * 1 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged builtins-other.ozen:18:16-18:98 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> builtins-other.ozen:18
  |   let cooked = boil(soaked, boilWater(boilingWater), floor(12.5) * 1 min + len([peeled]) * 1 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm builtins-other.ozen:18:29-18:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> builtins-other.ozen:18
+ |   let cooked = boil(soaked, boilWater(boilingWater), floor(12.5) * 1 min + len([peeled]) * 1 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=7
 exit 0

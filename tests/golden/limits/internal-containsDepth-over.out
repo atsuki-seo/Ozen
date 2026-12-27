@@ -10,6 +10,10 @@ info EST016 heatingNotJudged internal-containsDepth-over.ozen:53:14-53:59 args=[
 --> internal-containsDepth-over.ozen:53
  |   let done = chain |> boil(boilWater(boilingWater), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm internal-containsDepth-over.ozen:53:28-53:51 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> internal-containsDepth-over.ozen:53
+ |   let done = chain |> boil(boilWater(boilingWater), 3 min)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

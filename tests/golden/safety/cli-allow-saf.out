@@ -6,11 +6,15 @@ info SCH009 criticalPath cli-allow-saf.ozen:3:8-3:17 args=["180 s"]: The critica
 --> cli-allow-saf.ozen:3
  | recipe porkShabu {
  |        ^~~~~~~~~
+info ASM013 callForm cli-allow-saf.ozen:5:16-5:39 args=["cut(pork, style: slice)", "pork |> cut(style: slice)"]: cut(pork, style: slice) is written in call form; write pork |> cut(style: slice)
+--> cli-allow-saf.ozen:5
+ |   let sliced = cut(pork, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked cli-allow-saf.ozen:5:16-5:39 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> cli-allow-saf.ozen:5
  |   let sliced = cut(pork, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1
 info SAF002 fixedSeverity cli-allow-saf.ozen:1:1-1:1 args=["SAF"]: The severity of SAF cannot be changed
 --> cli-allow-saf.ozen:1
@@ -20,9 +24,13 @@ info SCH009 criticalPath cli-allow-saf.ozen:3:8-3:17 args=["180 s"]: The critica
 --> cli-allow-saf.ozen:3
  | recipe porkShabu {
  |        ^~~~~~~~~
+info ASM013 callForm cli-allow-saf.ozen:5:16-5:39 args=["cut(pork, style: slice)", "pork |> cut(style: slice)"]: cut(pork, style: slice) is written in call form; write pork |> cut(style: slice)
+--> cli-allow-saf.ozen:5
+ |   let sliced = cut(pork, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked cli-allow-saf.ozen:5:16-5:39 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> cli-allow-saf.ozen:5
  |   let sliced = cut(pork, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

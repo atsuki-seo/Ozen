@@ -2,6 +2,10 @@ info SCH009 criticalPath make-not-recipe.ozen:2:8-2:11 args=["180 s"]: The criti
 --> make-not-recipe.ozen:2
  | recipe sub {
  |        ^~~
+info ASM013 callForm make-not-recipe.ozen:6:16-6:36 args=["simmer(dashi, 3 min)", "dashi |> simmer(3 min)"]: simmer(dashi, 3 min) is written in call form; write dashi |> simmer(3 min)
+--> make-not-recipe.ozen:6
+ |   let boiled = simmer(dashi, 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged make-not-recipe.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> make-not-recipe.ozen:6
  |   let boiled = simmer(dashi, 3 min)
@@ -23,5 +27,5 @@ error NAM020 notCallable make-not-recipe.ozen:13:19-13:28 args=["otherMenu", "me
  |   let used = make otherMenu
  |                   ^~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=4
+result error errors=2 warnings=0 infos=5
 exit 1

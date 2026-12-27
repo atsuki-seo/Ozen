@@ -10,10 +10,22 @@ info SCH009 criticalPath convert-allergens-each.ozen:10:8-10:15 args=["330 s"]: 
 --> convert-allergens-each.ozen:10
  | recipe pancake {
  |        ^~~~~~~
+info ASM013 callForm convert-allergens-each.ozen:16:16-16:52 args=["mixBatter(crack(egg), [milk, sugar])", "crack(egg) |> mixBatter([milk, sugar])"]: mixBatter(crack(egg), [milk, sugar]) is written in call form; write crack(egg) |> mixBatter([milk, sugar])
+--> convert-allergens-each.ozen:16
+ |   let batter = mixBatter(crack(egg), [milk, sugar])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm convert-allergens-each.ozen:16:26-16:36 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> convert-allergens-each.ozen:16
+ |   let batter = mixBatter(crack(egg), [milk, sugar])
+ |                          ^~~~~~~~~~
+info ASM013 callForm convert-allergens-each.ozen:17:16-17:34 args=["fry(batter, 3 min)", "batter |> fry(3 min)"]: fry(batter, 3 min) is written in call form; write batter |> fry(3 min)
+--> convert-allergens-each.ozen:17
+ |   let cooked = fry(batter, 3 min)
+ |                ^~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged convert-allergens-each.ozen:17:16-17:34 args=["fry", "Batter", "done"]: fry is not checked against the estimates for Batter at done, for which they have no heating data; check that it is cooked through
 --> convert-allergens-each.ozen:17
  |   let cooked = fry(batter, 3 min)
  |                ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=5
 exit 0

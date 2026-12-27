@@ -6,5 +6,9 @@ error TYP021 nonPositiveAmount amount-range-units.ozen:3:12-3:24 args=["sugar", 
 --> amount-range-units.ozen:3
  |     sugar: -5 ml..-1 ml
  |            ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm amount-range-units.ozen:5:15-5:25 args=["mix(sugar)", "sugar |> mix"]: mix(sugar) is written in call form; write sugar |> mix
+--> amount-range-units.ozen:5
+ |   let mixed = mix(sugar)
+ |               ^~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -18,9 +18,13 @@ error NAM017 unknownDiagnostic levels-unknown.ozen:4:25-4:28 args=["QQQ"]: There
 --> levels-unknown.ozen:4
  |     rice: 300 g @expect(QQQ)
  |                         ^~~
+info ASM013 callForm levels-unknown.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> levels-unknown.ozen:6
+ |   let washed = wash(rice) @deny(LIN, unended, strict)
+ |                ^~~~~~~~~~
 error SAF001 undercooked levels-unknown.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> levels-unknown.ozen:6
  |   let washed = wash(rice) @deny(LIN, unended, strict)
  |                ^~~~~~~~~~
-result error errors=5 warnings=0 infos=1
+result error errors=5 warnings=0 infos=2
 exit 1

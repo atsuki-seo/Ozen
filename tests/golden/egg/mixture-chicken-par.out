@@ -2,6 +2,10 @@ info SCH009 criticalPath mixture-chicken-par.ozen:4:8-4:25 args=["300 s"]: The c
 --> mixture-chicken-par.ozen:4
  | recipe rawChickenTopping {
  |        ^~~~~~~~~~~~~~~~~
+info ASM013 callForm mixture-chicken-par.ozen:11:17-11:41 args=["coddle([sliced, beaten])", "[sliced, beaten] |> coddle"]: coddle([sliced, beaten]) is written in call form; write [sliced, beaten] |> coddle
+--> mixture-chicken-par.ozen:11
+ |   let topping = coddle([sliced, beaten])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked mixture-chicken-par.ozen:11:17-11:41 args=["Chicken", "par"]: Chicken is undercooked (par)
 --> mixture-chicken-par.ozen:11
  |   let topping = coddle([sliced, beaten])
@@ -10,5 +14,5 @@ warning SAF006 lightlyCooked mixture-chicken-par.ozen:11:17-11:41 args=["Egg"]: 
 --> mixture-chicken-par.ozen:11
  |   let topping = coddle([sliced, beaten])
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=1 infos=1
+result error errors=1 warnings=1 infos=2
 exit 1

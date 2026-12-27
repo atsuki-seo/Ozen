@@ -26,6 +26,10 @@ info SCH009 criticalPath omit-parens.ozen:2:8-2:23 args=["480 s"]: The critical 
 --> omit-parens.ozen:2
  | recipe misoSoupWritten() {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm omit-parens.ozen:8:14-8:43 args=["simmer([dashi, cubed], 5 min)", "[dashi, cubed] |> simmer(5 min)"]: simmer([dashi, cubed], 5 min) is written in call form; write [dashi, cubed] |> simmer(5 min)
+--> omit-parens.ozen:8
+ |   let soup = simmer([dashi, cubed], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged omit-parens.ozen:8:14-8:43 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> omit-parens.ozen:8
  |   let soup = simmer([dashi, cubed], 5 min)
@@ -38,6 +42,10 @@ info SCH009 criticalPath omit-parens.ozen:10:8-10:23 args=["480 s"]: The critica
 --> omit-parens.ozen:10
  | recipe misoSoupOmitted {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm omit-parens.ozen:16:14-16:43 args=["simmer([dashi, cubed], 5 min)", "[dashi, cubed] |> simmer(5 min)"]: simmer([dashi, cubed], 5 min) is written in call form; write [dashi, cubed] |> simmer(5 min)
+--> omit-parens.ozen:16
+ |   let soup = simmer([dashi, cubed], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged omit-parens.ozen:16:14-16:43 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> omit-parens.ozen:16
  |   let soup = simmer([dashi, cubed], 5 min)
@@ -55,5 +63,5 @@ info SCH009 criticalPath omit-parens.ozen:21:6-21:18 args=["480 s"]: The critica
  | menu lunchOmitted {
  |      ^~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=8
+result ok errors=0 warnings=0 infos=10
 exit 0

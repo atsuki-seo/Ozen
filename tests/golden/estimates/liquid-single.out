@@ -2,19 +2,27 @@ info SCH009 criticalPath liquid-single.ozen:3:8-3:16 args=["660 s"]: The critica
 --> liquid-single.ozen:3
  | recipe hotWater {
  |        ^~~~~~~~
+info ASM013 callForm liquid-single.ozen:5:16-5:32 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> liquid-single.ozen:5
+ |   let boiled = boilWater(water)
+ |                ^~~~~~~~~~~~~~~~
 error TYP014 vesselLiquid liquid-single.ozen:7:36-7:42 args=["boiled", "FlatPlate"]: boiled is a liquid and cannot be served on FlatPlate
 --> liquid-single.ozen:7
  |     plate perPerson on FlatPlate { boiled }
  |                                    ^~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1
 info SCH009 criticalPath liquid-single.ozen:3:8-3:16 args=["660 s"]: The critical path is 660 s
 --> liquid-single.ozen:3
  | recipe hotWater {
  |        ^~~~~~~~
+info ASM013 callForm liquid-single.ozen:5:16-5:32 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> liquid-single.ozen:5
+ |   let boiled = boilWater(water)
+ |                ^~~~~~~~~~~~~~~~
 error TYP014 vesselLiquid liquid-single.ozen:7:36-7:42 args=["boiled", "FlatPlate"]: boiled is a liquid and cannot be served on FlatPlate
 --> liquid-single.ozen:7
  |     plate perPerson on FlatPlate { boiled }
  |                                    ^~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

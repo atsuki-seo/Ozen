@@ -7,9 +7,37 @@ schedule teishoku level=2 cooks=2
   480..840 (840) %9 fold by cook1
   600..720 (720) %11 trim by cook2 [board#2]
   total 840
+info ASM013 callForm prefer-fewer-tools.ozen:25:18-25:31 args=["fold(cabbage)", "cabbage |> fold"]: fold(cabbage) is written in call form; write cabbage |> fold
+--> prefer-fewer-tools.ozen:25
+ |   let cabbage0 = fold(cabbage)
+ |                  ^~~~~~~~~~~~~
+info ASM013 callForm prefer-fewer-tools.ozen:26:18-26:32 args=["trim(cabbage0)", "cabbage0 |> trim"]: trim(cabbage0) is written in call form; write cabbage0 |> trim
+--> prefer-fewer-tools.ozen:26
+ |   let cabbage1 = trim(cabbage0)
+ |                  ^~~~~~~~~~~~~~
+info ASM013 callForm prefer-fewer-tools.ozen:27:17-27:29 args=["fold(carrot)", "carrot |> fold"]: fold(carrot) is written in call form; write carrot |> fold
+--> prefer-fewer-tools.ozen:27
+ |   let carrot0 = fold(carrot)
+ |                 ^~~~~~~~~~~~
+info ASM013 callForm prefer-fewer-tools.ozen:28:17-28:30 args=["trim(carrot0)", "carrot0 |> trim"]: trim(carrot0) is written in call form; write carrot0 |> trim
+--> prefer-fewer-tools.ozen:28
+ |   let carrot1 = trim(carrot0)
+ |                 ^~~~~~~~~~~~~
+info ASM013 callForm prefer-fewer-tools.ozen:29:15-29:25 args=["trim(tofu)", "tofu |> trim"]: trim(tofu) is written in call form; write tofu |> trim
+--> prefer-fewer-tools.ozen:29
+ |   let tofu0 = trim(tofu)
+ |               ^~~~~~~~~~
+info ASM013 callForm prefer-fewer-tools.ozen:30:15-30:26 args=["fold(tofu0)", "tofu0 |> fold"]: fold(tofu0) is written in call form; write tofu0 |> fold
+--> prefer-fewer-tools.ozen:30
+ |   let tofu1 = fold(tofu0)
+ |               ^~~~~~~~~~~
+info ASM013 callForm prefer-fewer-tools.ozen:31:16-31:27 args=["trim(onion)", "onion |> trim"]: trim(onion) is written in call form; write onion |> trim
+--> prefer-fewer-tools.ozen:31
+ |   let onion0 = trim(onion)
+ |                ^~~~~~~~~~~
 error SAF007 soilServed prefer-fewer-tools.ozen:32:13-32:47 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> prefer-fewer-tools.ozen:32
  |   let all = [cabbage1, carrot1, tofu1, onion0]
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=7
 exit 1

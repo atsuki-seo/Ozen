@@ -1,19 +1,35 @@
+info ASM013 callForm composite.ozen:3:17-3:30 args=["fry(x, 1 min)", "x |> fry(1 min)"]: fry(x, 1 min) is written in call form; write x |> fry(1 min)
+--> composite.ozen:3
+ |     let fried = fry(x, 1 min)
+ |                 ^~~~~~~~~~~~~
 warning EST013 shortHeating composite.ozen:3:17-3:30 args=["fry", "Egg", "60 s", "120..240 s"]: fry for 60 s is shorter than the 120..240 s that the Egg needs by the estimates; heat it longer, or check that it is cooked through
 --> composite.ozen:3
  |     let fried = fry(x, 1 min)
  |                 ^~~~~~~~~~~~~
+info ASM013 callForm composite.ozen:8:17-8:26 args=["fry(x, t)", "x |> fry(t)"]: fry(x, t) is written in call form; write x |> fry(t)
+--> composite.ozen:8
+ |     let fried = fry(x, t)
+ |                 ^~~~~~~~~
 info SCH009 criticalPath composite.ozen:11:8-11:18 args=["95 s"]: The critical path is 95 s
 --> composite.ozen:11
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
+info ASM013 callForm composite.ozen:15:15-15:41 args=["quickA(egg |> crack, 3 ml)", "egg |> crack |> quickA(3 ml)"]: quickA(egg |> crack, 3 ml) is written in call form; write egg |> crack |> quickA(3 ml)
+--> composite.ozen:15
+ |   let first = quickA(egg |> crack, 3 ml)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP001 dimension composite.ozen:15:36-15:40 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> composite.ozen:15
  |   let first = quickA(egg |> crack, 3 ml)
  |                                    ^~~~
+info ASM013 callForm composite.ozen:16:16-16:34 args=["quickB(first, 5 g)", "first |> quickB(5 g)"]: quickB(first, 5 g) is written in call form; write first |> quickB(5 g)
+--> composite.ozen:16
+ |   let second = quickB(first, 5 g)
+ |                ^~~~~~~~~~~~~~~~~~
 error TYP001 dimension composite.ozen:16:30-16:33 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> composite.ozen:16
  |   let second = quickB(first, 5 g)
  |                              ^~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=2 warnings=1 infos=1
+result error errors=2 warnings=1 infos=5
 exit 1

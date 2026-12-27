@@ -22,10 +22,18 @@ info SCH009 criticalPath position-several.ozen:2:8-2:13 args=["420 s"]: The crit
 --> position-several.ozen:2
  | recipe broth(servings: 1) @lines(ingredient: 2, step: 3, note: 1) {
  |        ^~~~~
+info ASM013 callForm position-several.ozen:7:16-7:60 args=["simmer(mix([dashi, salt]), 5 min, heat: low)", "mix([dashi, salt]) |> simmer(5 min, heat: low)"]: simmer(mix([dashi, salt]), 5 min, heat: low) is written in call form; write mix([dashi, salt]) |> simmer(5 min, heat: low)
+--> position-several.ozen:7
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 1) @source(step: 3, note: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged position-several.ozen:7:16-7:60 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> position-several.ozen:7
  |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 1) @source(step: 3, note: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm position-several.ozen:7:23-7:41 args=["mix([dashi, salt])", "[dashi, salt] |> mix"]: mix([dashi, salt]) is written in call form; write [dashi, salt] |> mix
+--> position-several.ozen:7
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 1) @source(step: 3, note: 1)
+ |                       ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=4
 exit 0

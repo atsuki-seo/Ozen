@@ -1,3 +1,11 @@
+info ASM013 callForm unused-composite.ozen:3:18-3:34 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> unused-composite.ozen:3
+ |     let boiled = boilWater(water)
+ |                  ^~~~~~~~~~~~~~~~
+info ASM013 callForm unused-composite.ozen:4:5-4:21 args=["simmer(x, 1 min)", "x |> simmer(1 min)"]: simmer(x, 1 min) is written in call form; write x |> simmer(1 min)
+--> unused-composite.ozen:4
+ |     simmer(x, 1 min)
+ |     ^~~~~~~~~~~~~~~~
 warning EST013 shortHeating unused-composite.ozen:4:5-4:21 args=["simmer", "Cabbage", "60 s", "180..360 s"]: simmer for 60 s is shorter than the 180..360 s that the Cabbage needs by the estimates; heat it longer, or check that it is cooked through
 --> unused-composite.ozen:4
  |     simmer(x, 1 min)
@@ -6,6 +14,14 @@ info SCH009 criticalPath unused-composite.ozen:7:8-7:21 args=["600 s"]: The crit
 --> unused-composite.ozen:7
  | recipe boiledCabbage {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm unused-composite.ozen:12:16-12:29 args=["wash(cabbage)", "cabbage |> wash"]: wash(cabbage) is written in call form; write cabbage |> wash
+--> unused-composite.ozen:12
+ |   let washed = wash(cabbage)
+ |                ^~~~~~~~~~~~~
+info ASM013 callForm unused-composite.ozen:13:18-13:39 args=["blanch(washed, water)", "washed |> blanch(water)"]: blanch(washed, water) is written in call form; write washed |> blanch(water)
+--> unused-composite.ozen:13
+ |   let blanched = blanch(washed, water)
+ |                  ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=5
 exit 0

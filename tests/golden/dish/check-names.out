@@ -22,9 +22,17 @@ info OZN905 forMany check-names.ozen:17:29-17:40: for many
 --> check-names.ozen:17
  | recipe soup(servings: 2) -> CabbageSoup {
  |                             ^~~~~~~~~~~
+info ASM013 callForm check-names.ozen:24:18-24:55 args=["simmer([leaves, water, salt], 10 min)", "[leaves, water, salt] |> simmer(10 min)"]: simmer([leaves, water, salt], 10 min) is written in call form; write [leaves, water, salt] |> simmer(10 min)
+--> check-names.ozen:24
+ |   let simmered = simmer([leaves, water, salt], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath check-names.ozen:26:8-26:13 args=["0 s"]: The critical path is 0 s
 --> check-names.ozen:26
  | recipe broth(servings: 2) -> Broth {
  |        ^~~~~
-result error errors=4 warnings=0 infos=3
+info ASM013 callForm check-names.ozen:31:15-31:38 args=["combine([water, dashi])", "[water, dashi] |> combine"]: combine([water, dashi]) is written in call form; write [water, dashi] |> combine
+--> check-names.ozen:31
+ |   let mixed = combine([water, dashi])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=4 warnings=0 infos=5
 exit 1

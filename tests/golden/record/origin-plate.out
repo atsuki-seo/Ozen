@@ -27,6 +27,10 @@ error REC004 positionMissing origin-plate.ozen:4:3-4:27 args=["tear"]: tear has 
 --> origin-plate.ozen:4
  |   let torn = tear(lettuce)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-plate.ozen:4:14-4:27 args=["tear(lettuce)", "lettuce |> tear"]: tear(lettuce) is written in call form; write lettuce |> tear
+--> origin-plate.ozen:4
+ |   let torn = tear(lettuce)
+ |              ^~~~~~~~~~~~~
 error KIT005 vesselMissing origin-plate.ozen:6:5-6:29: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 --> origin-plate.ozen:6
  |     plate perPerson { torn }
@@ -35,5 +39,5 @@ error REC004 positionMissing origin-plate.ozen:6:5-6:29 args=["plate"]: plate ha
 --> origin-plate.ozen:6
  |     plate perPerson { torn }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=6 warnings=0 infos=1
+result error errors=6 warnings=0 infos=2
 exit 1

@@ -7,6 +7,18 @@ schedule dinner level=1 cooks=1
   2520..2580 (2538) %9 plate perPerson by cook1
   serve main at 2580
   total 2580
+info ASM013 callForm long-wait-info.ozen:9:16-9:35 args=["rest(dashi, 10 min)", "dashi |> rest(10 min)"]: rest(dashi, 10 min) is written in call form; write dashi |> rest(10 min)
+--> long-wait-info.ozen:9
+ |   let rested = rest(dashi, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm long-wait-info.ozen:15:16-15:27 args=["stewY(pork)", "pork |> stewY"]: stewY(pork) is written in call form; write pork |> stewY
+--> long-wait-info.ozen:15
+ |   let stewed = stewY(pork)
+ |                ^~~~~~~~~~~
+info ASM013 callForm long-wait-info.ozen:21:16-21:35 args=["rest(water, 13 min)", "water |> rest(13 min)"]: rest(water, 13 min) is written in call form; write water |> rest(13 min)
+--> long-wait-info.ozen:21
+ |   let rested = rest(water, 13 min)
+ |                ^~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment long-wait-info.ozen:23:6-23:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> long-wait-info.ozen:23
  | menu dinner {
@@ -19,5 +31,5 @@ info SCH008 longWait long-wait-info.ozen:28:35-28:43 args=["soupBowl", "1980 s"]
 --> long-wait-info.ozen:28
  |     plate perPerson on SoupBowl { soupBowl }
  |                                   ^~~~~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=6
 exit 0

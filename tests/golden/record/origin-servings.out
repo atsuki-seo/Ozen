@@ -52,6 +52,10 @@ info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: The criti
 --> origin-servings.ozen:3
  | recipe one(servings: 2) {
  |        ^~~
+info ASM013 callForm origin-servings.ozen:5:16-5:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:5
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:5:16-5:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:5
  |   let warmed = simmer(dashi, 5 min, heat: low)
@@ -60,6 +64,10 @@ info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: The criti
 --> origin-servings.ozen:7
  | recipe two(servings: 2..4) {
  |        ^~~
+info ASM013 callForm origin-servings.ozen:9:16-9:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:9
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:9
  |   let warmed = simmer(dashi, 5 min, heat: low)
@@ -68,6 +76,10 @@ info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: The cri
 --> origin-servings.ozen:11
  | recipe three(servings: 2) @supplied(servings, reason: "the source does not say") {
  |        ^~~~~
+info ASM013 callForm origin-servings.ozen:13:16-13:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:13
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:13:16-13:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:13
  |   let warmed = simmer(dashi, 5 min, heat: low)
@@ -76,6 +88,10 @@ info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: The cri
 --> origin-servings.ozen:15
  | recipe four(servings: [unstated]) {
  |        ^~~~
+info ASM013 callForm origin-servings.ozen:17:16-17:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:17
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:17:16-17:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:17
  |   let warmed = simmer(dashi, 5 min, heat: low)
@@ -84,12 +100,16 @@ info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: The cri
 --> origin-servings.ozen:19
  | recipe five {
  |        ^~~~
+info ASM013 callForm origin-servings.ozen:21:16-21:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:21
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:21:16-21:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:21
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=10
+result ok errors=0 warnings=0 infos=15
 exit 0
 recipe one
   requires HeatSource<stovetop>, Pot
@@ -105,6 +125,10 @@ info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: The criti
 --> origin-servings.ozen:3
  | recipe one(servings: 2) {
  |        ^~~
+info ASM013 callForm origin-servings.ozen:5:16-5:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:5
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:5:16-5:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:5
  |   let warmed = simmer(dashi, 5 min, heat: low)
@@ -113,6 +137,10 @@ info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: The criti
 --> origin-servings.ozen:7
  | recipe two(servings: 2..4) {
  |        ^~~
+info ASM013 callForm origin-servings.ozen:9:16-9:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:9
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:9
  |   let warmed = simmer(dashi, 5 min, heat: low)
@@ -121,6 +149,10 @@ info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: The cri
 --> origin-servings.ozen:11
  | recipe three(servings: 2) @supplied(servings, reason: "the source does not say") {
  |        ^~~~~
+info ASM013 callForm origin-servings.ozen:13:16-13:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:13
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:13:16-13:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:13
  |   let warmed = simmer(dashi, 5 min, heat: low)
@@ -129,6 +161,10 @@ info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: The cri
 --> origin-servings.ozen:15
  | recipe four(servings: [unstated]) {
  |        ^~~~
+info ASM013 callForm origin-servings.ozen:17:16-17:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:17
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:17:16-17:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:17
  |   let warmed = simmer(dashi, 5 min, heat: low)
@@ -137,10 +173,14 @@ info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: The cri
 --> origin-servings.ozen:19
  | recipe five {
  |        ^~~~
+info ASM013 callForm origin-servings.ozen:21:16-21:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> origin-servings.ozen:21
+ |   let warmed = simmer(dashi, 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-servings.ozen:21:16-21:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:21
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=10
+result ok errors=0 warnings=0 infos=15
 exit 0

@@ -2,10 +2,14 @@ info SCH009 criticalPath range-equal.ozen:2:8-2:12 args=["600 s"]: The critical 
 --> range-equal.ozen:2
  | recipe soup {
  |        ^~~~
+info ASM013 callForm range-equal.ozen:6:16-6:45 args=["simmer(onion, 10 min..10 min)", "onion |> simmer(10 min..10 min)"]: simmer(onion, 10 min..10 min) is written in call form; write onion |> simmer(10 min..10 min)
+--> range-equal.ozen:6
+ |   let cooked = simmer(onion, 10 min..10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating range-equal.ozen:6:16-6:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> range-equal.ozen:6
  |   let cooked = simmer(onion, 10 min..10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

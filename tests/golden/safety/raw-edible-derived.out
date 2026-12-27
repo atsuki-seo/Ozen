@@ -9,18 +9,38 @@ schedule riceAfterSoil level=2 cooks=1
   180..240 (240) %4 touch by cook1 [board#1]
   240..1440 (1440) %5 simmer unattended [stove#1, pot#1]
   total 1440
+info ASM013 callForm raw-edible-derived.ozen:24:16-24:28 args=["mark(carrot)", "carrot |> mark"]: mark(carrot) is written in call form; write carrot |> mark
+--> raw-edible-derived.ozen:24
+ |   let marked = mark(carrot)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm raw-edible-derived.ozen:25:17-25:37 args=["touch(onion, marked)", "onion |> touch(marked)"]: touch(onion, marked) is written in call form; write onion |> touch(marked)
+--> raw-edible-derived.ozen:25
+ |   let touched = touch(onion, marked)
+ |                 ^~~~~~~~~~~~~~~~~~~~
 info SCH006 washInserted raw-edible-derived.ozen:25:17-25:37 args=["board#1", "soil"]: A wash of board#1 was inserted (dirt: soil)
 --> raw-edible-derived.ozen:25
  |   let touched = touch(onion, marked)
  |                 ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm raw-edible-derived.ozen:32:16-32:28 args=["mark(carrot)", "carrot |> mark"]: mark(carrot) is written in call form; write carrot |> mark
+--> raw-edible-derived.ozen:32
+ |   let marked = mark(carrot)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm raw-edible-derived.ozen:33:17-33:36 args=["touch(rice, marked)", "rice |> touch(marked)"]: touch(rice, marked) is written in call form; write rice |> touch(marked)
+--> raw-edible-derived.ozen:33
+ |   let touched = touch(rice, marked)
+ |                 ^~~~~~~~~~~~~~~~~~~
 info SCH006 washInserted raw-edible-derived.ozen:33:17-33:36 args=["board#1", "soil"]: A wash of board#1 was inserted (dirt: soil)
 --> raw-edible-derived.ozen:33
  |   let touched = touch(rice, marked)
  |                 ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm raw-edible-derived.ozen:34:16-34:39 args=["simmer(touched, 20 min)", "touched |> simmer(20 min)"]: simmer(touched, 20 min) is written in call form; write touched |> simmer(20 min)
+--> raw-edible-derived.ozen:34
+ |   let cooked = simmer(touched, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged raw-edible-derived.ozen:34:16-34:39 args=["simmer", "Rice", "done"]: simmer is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> raw-edible-derived.ozen:34
  |   let cooked = simmer(touched, 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=8
 exit 0

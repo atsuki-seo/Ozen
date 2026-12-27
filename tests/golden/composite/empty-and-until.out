@@ -2,10 +2,26 @@ info SCH009 criticalPath empty-and-until.ozen:2:8-2:15 args=["360 s"]: The criti
 --> empty-and-until.ozen:2
  | recipe coarser {
  |        ^~~~~~~
+info ASM013 callForm empty-and-until.ozen:7:15-7:32 args=["cut(onion, mince)", "onion |> cut(mince)"]: cut(onion, mince) is written in call form; write onion |> cut(mince)
+--> empty-and-until.ozen:7
+ |   let first = cut(onion, mince)
+ |               ^~~~~~~~~~~~~~~~~
 error TYP006 stateRequired empty-and-until.ozen:7:19-7:24 args=["cut", "x", "onion"]: onion is not in the state that cut needs for x
 --> empty-and-until.ozen:7
  |   let first = cut(onion, mince)
  |                   ^~~~~
+info ASM013 callForm empty-and-until.ozen:8:16-8:34 args=["cut(carrot, mince)", "carrot |> cut(mince)"]: cut(carrot, mince) is written in call form; write carrot |> cut(mince)
+--> empty-and-until.ozen:8
+ |   let second = cut(carrot, mince)
+ |                ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:9:15-9:39 args=["combine([first, second])", "[first, second] |> combine"]: combine([first, second]) is written in call form; write [first, second] |> combine
+--> empty-and-until.ozen:9
+ |   let mixed = combine([first, second])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:10:3-10:20 args=["cut(mixed, slice)", "mixed |> cut(slice)"]: cut(mixed, slice) is written in call form; write mixed |> cut(slice)
+--> empty-and-until.ozen:10
+ |   cut(mixed, slice)
+ |   ^~~~~~~~~~~~~~~~~
 error SAF007 soilServed empty-and-until.ozen:10:3-10:20 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> empty-and-until.ozen:10
  |   cut(mixed, slice)
@@ -18,10 +34,22 @@ info SCH009 criticalPath empty-and-until.ozen:12:8-12:19 args=["360 s"]: The cri
 --> empty-and-until.ozen:12
  | recipe coarserList {
  |        ^~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:17:15-17:32 args=["cut(onion, mince)", "onion |> cut(mince)"]: cut(onion, mince) is written in call form; write onion |> cut(mince)
+--> empty-and-until.ozen:17
+ |   let first = cut(onion, mince)
+ |               ^~~~~~~~~~~~~~~~~
 error TYP006 stateRequired empty-and-until.ozen:17:19-17:24 args=["cut", "x", "onion"]: onion is not in the state that cut needs for x
 --> empty-and-until.ozen:17
  |   let first = cut(onion, mince)
  |                   ^~~~~
+info ASM013 callForm empty-and-until.ozen:18:16-18:34 args=["cut(carrot, mince)", "carrot |> cut(mince)"]: cut(carrot, mince) is written in call form; write carrot |> cut(mince)
+--> empty-and-until.ozen:18
+ |   let second = cut(carrot, mince)
+ |                ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:19:3-19:30 args=["cut([first, second], slice)", "[first, second] |> cut(slice)"]: cut([first, second], slice) is written in call form; write [first, second] |> cut(slice)
+--> empty-and-until.ozen:19
+ |   cut([first, second], slice)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed empty-and-until.ozen:19:3-19:30 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> empty-and-until.ozen:19
  |   cut([first, second], slice)
@@ -34,6 +62,18 @@ info SCH009 criticalPath empty-and-until.ozen:21:8-21:14 args=["300 s"]: The cri
 --> empty-and-until.ozen:21
  | recipe nested {
  |        ^~~~~~
+info ASM013 callForm empty-and-until.ozen:27:15-27:39 args=["combine([onion, carrot])", "[onion, carrot] |> combine"]: combine([onion, carrot]) is written in call form; write [onion, carrot] |> combine
+--> empty-and-until.ozen:27
+ |   let inner = combine([onion, carrot])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:28:15-28:38 args=["combine([inner, water])", "[inner, water] |> combine"]: combine([inner, water]) is written in call form; write [inner, water] |> combine
+--> empty-and-until.ozen:28
+ |   let outer = combine([inner, water])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:29:3-29:23 args=["simmer(outer, 5 min)", "outer |> simmer(5 min)"]: simmer(outer, 5 min) is written in call form; write outer |> simmer(5 min)
+--> empty-and-until.ozen:29
+ |   simmer(outer, 5 min)
+ |   ^~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating empty-and-until.ozen:29:3-29:23 args=["simmer", "Onion", "300 s", "2580..6570 s"]: simmer for 300 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> empty-and-until.ozen:29
  |   simmer(outer, 5 min)
@@ -46,14 +86,30 @@ info SCH009 criticalPath empty-and-until.ozen:31:8-31:13 args=["300 s"]: The cri
 --> empty-and-until.ozen:31
  | recipe empty {
  |        ^~~~~
+info ASM013 callForm empty-and-until.ozen:35:15-35:26 args=["combine([])", "[] |> combine"]: combine([]) is written in call form; write [] |> combine
+--> empty-and-until.ozen:35
+ |   let fifth = combine([])
+ |               ^~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:36:3-36:23 args=["simmer(fifth, 5 min)", "fifth |> simmer(5 min)"]: simmer(fifth, 5 min) is written in call form; write fifth |> simmer(5 min)
+--> empty-and-until.ozen:36
+ |   simmer(fifth, 5 min)
+ |   ^~~~~~~~~~~~~~~~~~~~
 error TYP027 effectLost empty-and-until.ozen:36:10-36:15 args=["simmer", "Mixture"]: simmer changes nothing in Mixture: no ingredient in it has an axis that simmer changes
 --> empty-and-until.ozen:36
  |   simmer(fifth, 5 min)
  |          ^~~~~
+info ASM013 callForm empty-and-until.ozen:37:3-37:20 args=["simmer([], 5 min)", "[] |> simmer(5 min)"]: simmer([], 5 min) is written in call form; write [] |> simmer(5 min)
+--> empty-and-until.ozen:37
+ |   simmer([], 5 min)
+ |   ^~~~~~~~~~~~~~~~~
 error TYP027 effectLost empty-and-until.ozen:37:10-37:12 args=["simmer", "Mixture"]: simmer changes nothing in Mixture: no ingredient in it has an axis that simmer changes
 --> empty-and-until.ozen:37
  |   simmer([], 5 min)
  |          ^~
+info ASM013 callForm empty-and-until.ozen:38:3-38:23 args=["simmer(onion, 3 min)", "onion |> simmer(3 min)"]: simmer(onion, 3 min) is written in call form; write onion |> simmer(3 min)
+--> empty-and-until.ozen:38
+ |   simmer(onion, 3 min)
+ |   ^~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating empty-and-until.ozen:38:3-38:23 args=["simmer", "Onion", "180 s", "2580..6570 s"]: simmer for 180 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> empty-and-until.ozen:38
  |   simmer(onion, 3 min)
@@ -62,14 +118,30 @@ info SCH009 criticalPath empty-and-until.ozen:40:8-40:19 args=["1200 s"]: The cr
 --> empty-and-until.ozen:40
  | recipe untilNoAxis {
  |        ^~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:47:3-47:48 args=["simmer([sugar, salt], until: doneness >= par)", "[sugar, salt] |> simmer(until: doneness >= par)"]: simmer([sugar, salt], until: doneness >= par) is written in call form; write [sugar, salt] |> simmer(until: doneness >= par)
+--> empty-and-until.ozen:47
+ |   simmer([sugar, salt], until: doneness >= par)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP027 effectLost empty-and-until.ozen:47:10-47:23 args=["simmer", "Mixture<contains Sugar, contains Salt>"]: simmer changes nothing in Mixture<contains Sugar, contains Salt>: no ingredient in it has an axis that simmer changes
 --> empty-and-until.ozen:47
  |   simmer([sugar, salt], until: doneness >= par)
  |          ^~~~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:48:14-48:58 args=["boil(onion, boilWater(boilingWater), 10 min)", "onion |> boil(boilWater(boilingWater), 10 min)"]: boil(onion, boilWater(boilingWater), 10 min) is written in call form; write onion |> boil(boilWater(boilingWater), 10 min)
+--> empty-and-until.ozen:48
+ |   let done = boil(onion, boilWater(boilingWater), 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged empty-and-until.ozen:48:14-48:58 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> empty-and-until.ozen:48
  |   let done = boil(onion, boilWater(boilingWater), 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:48:26-48:49 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> empty-and-until.ozen:48
+ |   let done = boil(onion, boilWater(boilingWater), 10 min)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm empty-and-until.ozen:49:3-49:48 args=["simmer([done, sugar], until: doneness >= par)", "[done, sugar] |> simmer(until: doneness >= par)"]: simmer([done, sugar], until: doneness >= par) is written in call form; write [done, sugar] |> simmer(until: doneness >= par)
+--> empty-and-until.ozen:49
+ |   simmer([done, sugar], until: doneness >= par)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error LIN001 doubleUse empty-and-until.ozen:49:17-49:22 args=["sugar"] firstUse empty-and-until.ozen:47:11-47:16: sugar is used twice
 --> empty-and-until.ozen:49
  |   simmer([done, sugar], until: doneness >= par)
@@ -79,5 +151,5 @@ error TYP023 untilTarget empty-and-until.ozen:49:32-49:47 args=["simmer", "donen
  |   simmer([done, sugar], until: doneness >= par)
  |                                ^~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=12 warnings=2 infos=6
+result error errors=12 warnings=2 infos=24
 exit 1

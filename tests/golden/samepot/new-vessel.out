@@ -3,5 +3,9 @@ schedule porkSoup level=2 cooks=1
   600..600 (600) %4 combine unattended
   600..900 (900) %5 simmer unattended [stove#1, pot#2]
   total 900
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm new-vessel.ozen:21:14-21:43 args=["simmer([stock, water], 5 min)", "[stock, water] |> simmer(5 min)"]: simmer([stock, water], 5 min) is written in call form; write [stock, water] |> simmer(5 min)
+--> new-vessel.ozen:21
+ |   let soup = simmer([stock, water], 5 min) @newVessel
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=1
 exit 0

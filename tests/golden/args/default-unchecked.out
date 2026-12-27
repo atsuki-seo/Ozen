@@ -6,9 +6,25 @@ error TYP001 dimension default-unchecked.ozen:5:41-5:45 args=["Volume", "Time"]:
 --> default-unchecked.ozen:5
  | action quickChill(x: Food, time: Time = 3 ml) -> x {
  |                                         ^~~~
+info ASM013 callForm default-unchecked.ozen:7:19-7:33 args=["chill(x, time)", "x |> chill(time)"]: chill(x, time) is written in call form; write x |> chill(time)
+--> default-unchecked.ozen:7
+ |     let chilled = chill(x, time)
+ |                   ^~~~~~~~~~~~~~
 info SCH009 criticalPath default-unchecked.ozen:10:8-10:17 args=["9 s"]: The critical path is 9 s
 --> default-unchecked.ozen:10
  | recipe hiyayakko {
  |        ^~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm default-unchecked.ozen:14:17-14:32 args=["slowChill(tofu)", "tofu |> slowChill"]: slowChill(tofu) is written in call form; write tofu |> slowChill
+--> default-unchecked.ozen:14
+ |   let chilled = slowChill(tofu)
+ |                 ^~~~~~~~~~~~~~~
+info ASM013 callForm default-unchecked.ozen:15:15-15:34 args=["quickChill(chilled)", "chilled |> quickChill"]: quickChill(chilled) is written in call form; write chilled |> quickChill
+--> default-unchecked.ozen:15
+ |   let again = quickChill(chilled)
+ |               ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-unchecked.ozen:16:15-16:32 args=["quickChill(again)", "again |> quickChill"]: quickChill(again) is written in call form; write again |> quickChill
+--> default-unchecked.ozen:16
+ |   let twice = quickChill(again)
+ |               ^~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=5
 exit 1

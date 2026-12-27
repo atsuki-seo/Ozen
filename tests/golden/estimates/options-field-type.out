@@ -2,9 +2,13 @@ error TYP013 axisValue options-field-type.ozen:3:14-3:19 args=["EstimatesMode", 
 --> options-field-type.ozen:3
  |   estimates: maybe
  |              ^~~~~
+info ASM013 callForm options-field-type.ozen:9:16-9:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> options-field-type.ozen:9
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked options-field-type.ozen:9:16-9:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> options-field-type.ozen:9
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1

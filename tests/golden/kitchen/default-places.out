@@ -1,2 +1,10 @@
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm default-places.ozen:10:16-10:28 args=["wash(carrot)", "carrot |> wash"]: wash(carrot) is written in call form; write carrot |> wash
+--> default-places.ozen:10
+ |   let washed = wash(carrot)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm default-places.ozen:11:16-11:41 args=["cut(washed, style: slice)", "washed |> cut(style: slice)"]: cut(washed, style: slice) is written in call form; write washed |> cut(style: slice)
+--> default-places.ozen:11
+ |   let sliced = cut(washed, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

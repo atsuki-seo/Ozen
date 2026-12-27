@@ -2,6 +2,18 @@ info SCH009 criticalPath lid-values.ozen:2:8-2:15 args=["900 s"]: The critical p
 --> lid-values.ozen:2
  | recipe ajarPot {
  |        ^~~~~~~
+info ASM013 callForm lid-values.ozen:7:14-7:79 args=["simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: ajar)", "[cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: ajar)"]: simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: ajar) is written in call form; write [cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: ajar)
+--> lid-values.ozen:7
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: ajar)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-values.ozen:7:22-7:51 args=["cut(peel(onion), slice, 3 mm)", "peel(onion) |> cut(slice, 3 mm)"]: cut(peel(onion), slice, 3 mm) is written in call form; write peel(onion) |> cut(slice, 3 mm)
+--> lid-values.ozen:7
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: ajar)
+ |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-values.ozen:7:26-7:37 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> lid-values.ozen:7
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: ajar)
+ |                          ^~~~~~~~~~~
 error NAM001 undefined lid-values.ozen:7:74-7:78 args=["ajar"]: ajar is not defined
 --> lid-values.ozen:7
  |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: ajar)
@@ -10,6 +22,18 @@ info SCH009 criticalPath lid-values.ozen:9:8-9:14 args=["900 s"]: The critical p
 --> lid-values.ozen:9
  | recipe lowPot {
  |        ^~~~~~
+info ASM013 callForm lid-values.ozen:14:14-14:78 args=["simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: low)", "[cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: low)"]: simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: low) is written in call form; write [cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: low)
+--> lid-values.ozen:14
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: low)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-values.ozen:14:22-14:51 args=["cut(peel(onion), slice, 3 mm)", "peel(onion) |> cut(slice, 3 mm)"]: cut(peel(onion), slice, 3 mm) is written in call form; write peel(onion) |> cut(slice, 3 mm)
+--> lid-values.ozen:14
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: low)
+ |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-values.ozen:14:26-14:37 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> lid-values.ozen:14
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: low)
+ |                          ^~~~~~~~~~~
 error TYP013 axisValue lid-values.ozen:14:74-14:77 args=["Lid", "low"]: Lid has no value low
 --> lid-values.ozen:14
  |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: low)
@@ -18,9 +42,21 @@ info SCH009 criticalPath lid-values.ozen:16:8-16:15 args=["900 s"]: The critical
 --> lid-values.ozen:16
  | recipe textPot {
  |        ^~~~~~~
+info ASM013 callForm lid-values.ozen:21:14-21:84 args=["simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: \"covered\")", "[cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: \"covered\")"]: simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: \"covered\") is written in call form; write [cut(peel(onion), slice, 3 mm), water] |> simmer(10 min, lid: \"covered\")
+--> lid-values.ozen:21
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: "covered")
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-values.ozen:21:22-21:51 args=["cut(peel(onion), slice, 3 mm)", "peel(onion) |> cut(slice, 3 mm)"]: cut(peel(onion), slice, 3 mm) is written in call form; write peel(onion) |> cut(slice, 3 mm)
+--> lid-values.ozen:21
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: "covered")
+ |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm lid-values.ozen:21:26-21:37 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> lid-values.ozen:21
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: "covered")
+ |                          ^~~~~~~~~~~
 error TYP015 type lid-values.ozen:21:74-21:83 args=["Lid", "String"]: The types differ (Lid and String)
 --> lid-values.ozen:21
  |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: "covered")
  |                                                                          ^~~~~~~~~
-result error errors=3 warnings=0 infos=3
+result error errors=3 warnings=0 infos=12
 exit 1

@@ -2,13 +2,45 @@ info SCH009 criticalPath error-once.ozen:2:8-2:15 args=["900 s"]: The critical p
 --> error-once.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
+info ASM013 callForm error-once.ozen:8:15-8:33 args=["fry(nosuch, 3 min)", "nosuch |> fry(3 min)"]: fry(nosuch, 3 min) is written in call form; write nosuch |> fry(3 min)
+--> error-once.ozen:8
+ |   let first = fry(nosuch, 3 min)
+ |               ^~~~~~~~~~~~~~~~~~
 error NAM001 undefined error-once.ozen:8:19-8:25 args=["nosuch"]: nosuch is not defined
 --> error-once.ozen:8
  |   let first = fry(nosuch, 3 min)
  |                   ^~~~~~
+info ASM013 callForm error-once.ozen:9:16-9:59 args=["boil(first, boilWater(boilingWater), 5 min)", "first |> boil(boilWater(boilingWater), 5 min)"]: boil(first, boilWater(boilingWater), 5 min) is written in call form; write first |> boil(boilWater(boilingWater), 5 min)
+--> error-once.ozen:9
+ |   let second = boil(first, boilWater(boilingWater), 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm error-once.ozen:9:28-9:51 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> error-once.ozen:9
+ |   let second = boil(first, boilWater(boilingWater), 5 min)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm error-once.ozen:10:15-10:33 args=["cut(second, slice)", "second |> cut(slice)"]: cut(second, slice) is written in call form; write second |> cut(slice)
+--> error-once.ozen:10
+ |   let third = cut(second, slice)
+ |               ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm error-once.ozen:11:16-11:66 args=["boil(peel(5 min), boilWater(boilingWater2), 5 min)", "peel(5 min) |> boil(boilWater(boilingWater2), 5 min)"]: boil(peel(5 min), boilWater(boilingWater2), 5 min) is written in call form; write peel(5 min) |> boil(boilWater(boilingWater2), 5 min)
+--> error-once.ozen:11
+ |   let fourth = boil(peel(5 min), boilWater(boilingWater2), 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm error-once.ozen:11:21-11:32 args=["peel(5 min)", "5 min |> peel"]: peel(5 min) is written in call form; write 5 min |> peel
+--> error-once.ozen:11
+ |   let fourth = boil(peel(5 min), boilWater(boilingWater2), 5 min)
+ |                     ^~~~~~~~~~~
 error TYP015 type error-once.ozen:11:26-11:31 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> error-once.ozen:11
  |   let fourth = boil(peel(5 min), boilWater(boilingWater2), 5 min)
  |                          ^~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm error-once.ozen:11:34-11:58 args=["boilWater(boilingWater2)", "boilingWater2 |> boilWater"]: boilWater(boilingWater2) is written in call form; write boilingWater2 |> boilWater
+--> error-once.ozen:11
+ |   let fourth = boil(peel(5 min), boilWater(boilingWater2), 5 min)
+ |                                  ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm error-once.ozen:12:15-12:34 args=["fry(cabbage, 3 min)", "cabbage |> fry(3 min)"]: fry(cabbage, 3 min) is written in call form; write cabbage |> fry(3 min)
+--> error-once.ozen:12
+ |   let fried = fry(cabbage, 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=9
 exit 1

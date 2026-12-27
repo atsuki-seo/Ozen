@@ -42,5 +42,17 @@ error REC004 positionMissing amount-missing.ozen:10:3-10:104 args=["cut"]: cut h
 --> amount-missing.ozen:10
  |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]), 3 min, heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=10 warnings=0 infos=1
+info ASM013 callForm amount-missing.ozen:10:16-10:104 args=["fry(mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]), 3 min, heat: high)", "mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]) |> fry(3 min, heat: high)"]: fry(mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]), 3 min, heat: high) is written in call form; write mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]) |> fry(3 min, heat: high)
+--> amount-missing.ozen:10
+ |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]), 3 min, heat: high)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm amount-missing.ozen:10:20-10:84 args=["mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar])", "[cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar] |> mix"]: mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]) is written in call form; write [cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar] |> mix
+--> amount-missing.ozen:10
+ |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]), 3 min, heat: high)
+ |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm amount-missing.ozen:10:25-10:56 args=["cut(cabbage, slice, size: 1 cm)", "cabbage |> cut(slice, size: 1 cm)"]: cut(cabbage, slice, size: 1 cm) is written in call form; write cabbage |> cut(slice, size: 1 cm)
+--> amount-missing.ozen:10
+ |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]), 3 min, heat: high)
+ |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=10 warnings=0 infos=4
 exit 1

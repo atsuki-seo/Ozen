@@ -6,9 +6,13 @@ error TYP034 undeterminedValue undetermined-size.ozen:8:48-8:54 args=["1/0 mm"]:
 --> undetermined-size.ozen:8
  |   let pieces = onion |> peel |> cut(roughChop, 1/0 mm)
  |                                                ^~~~~~
+info ASM013 callForm undetermined-size.ozen:9:3-9:18 args=["discard(pieces)", "pieces |> discard"]: discard(pieces) is written in call form; write pieces |> discard
+--> undetermined-size.ozen:9
+ |   discard(pieces)
+ |   ^~~~~~~~~~~~~~~
 error TYP034 undeterminedValue undetermined-size.ozen:10:49-10:54 args=["1 neg"]: The value of 1 neg cannot be determined (a division by zero, or a unit whose size is not above 0)
 --> undetermined-size.ozen:10
  |   let sticks = carrot |> peel |> cut(roughChop, 1 neg)
  |                                                 ^~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

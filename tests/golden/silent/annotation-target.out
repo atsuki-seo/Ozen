@@ -2,6 +2,10 @@ info SCH009 criticalPath annotation-target.ozen:2:8-2:12 args=["360 s"]: The cri
 --> annotation-target.ozen:2
  | recipe soup(servings: Count = 2) {
  |        ^~~~
+info ASM013 callForm annotation-target.ozen:6:16-6:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> annotation-target.ozen:6
+ |   let boiled = simmer(dashi, 5 min) @vessel(Bowl)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-target.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-target.ozen:6
  |   let boiled = simmer(dashi, 5 min) @vessel(Bowl)
@@ -10,10 +14,14 @@ error TYP017 annotationTarget annotation-target.ozen:6:37-6:50 args=["vessel"]: 
 --> annotation-target.ozen:6
  |   let boiled = simmer(dashi, 5 min) @vessel(Bowl)
  |                                     ^~~~~~~~~~~~~
+info ASM013 callForm annotation-target.ozen:7:15-7:36 args=["simmer(boiled, 1 min)", "boiled |> simmer(1 min)"]: simmer(boiled, 1 min) is written in call form; write boiled |> simmer(1 min)
+--> annotation-target.ozen:7
+ |   let again = simmer(boiled, 1 min) @unattended
+ |               ^~~~~~~~~~~~~~~~~~~~~
 error TYP017 annotationTarget annotation-target.ozen:7:37-7:48 args=["unattended"]: @unattended cannot be attached here
 --> annotation-target.ozen:7
  |   let again = simmer(boiled, 1 min) @unattended
  |                                     ^~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=4
 exit 1

@@ -4,10 +4,22 @@ schedule friedPotato level=2 cooks=1
   780..960 (960) %5 deepFry by cook1 [stove#1, pot#1]
   960..990 (966) %4 discard by cook1
   total 990
+info ASM013 callForm same-temp.ozen:15:15-15:50 args=["deepFry(potato / 2, oil / 2, 3 min)", "potato / 2 |> deepFry(oil / 2, 3 min)"]: deepFry(potato / 2, oil / 2, 3 min) is written in call form; write potato / 2 |> deepFry(oil / 2, 3 min)
+--> same-temp.ozen:15
+ |   let first = deepFry(potato / 2, oil / 2, 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged same-temp.ozen:15:15-15:50 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> same-temp.ozen:15
  |   let first = deepFry(potato / 2, oil / 2, 3 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm same-temp.ozen:16:3-16:17 args=["discard(first)", "first |> discard"]: discard(first) is written in call form; write first |> discard
+--> same-temp.ozen:16
+ |   discard(first)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm same-temp.ozen:17:16-17:51 args=["deepFry(potato / 2, oil / 2, 3 min)", "potato / 2 |> deepFry(oil / 2, 3 min)"]: deepFry(potato / 2, oil / 2, 3 min) is written in call form; write potato / 2 |> deepFry(oil / 2, 3 min)
+--> same-temp.ozen:17
+ |   let second = deepFry(potato / 2, oil / 2, 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged same-temp.ozen:17:16-17:51 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> same-temp.ozen:17
  |   let second = deepFry(potato / 2, oil / 2, 3 min)
@@ -17,5 +29,5 @@ error SAF007 soilServed same-temp.ozen:17:16-17:51 args=["Potato"]: The Potato s
  |   let second = deepFry(potato / 2, oil / 2, 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=5
 exit 1

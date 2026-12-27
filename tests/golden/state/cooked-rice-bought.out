@@ -7,5 +7,9 @@ info SCH009 criticalPath cooked-rice-bought.ozen:2:8-2:15 args=["120 s"]: The cr
 --> cooked-rice-bought.ozen:2
  | recipe onigiri {
  |        ^~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm cooked-rice-bought.ozen:7:16-7:33 args=["mix([rice, salt])", "[rice, salt] |> mix"]: mix([rice, salt]) is written in call form; write [rice, salt] |> mix
+--> cooked-rice-bought.ozen:7
+ |   let shaped = mix([rice, salt])
+ |                ^~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

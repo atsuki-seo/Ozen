@@ -7,9 +7,13 @@ info SCH009 criticalPath rational-quarter.ozen:2:8-2:16 args=["120 s"]: The crit
 --> rational-quarter.ozen:2
  | recipe soupBase {
  |        ^~~~~~~~
+info ASM013 callForm rational-quarter.ozen:7:20-7:40 args=["mix([onion, carrot])", "[onion, carrot] |> mix"]: mix([onion, carrot]) is written in call form; write [onion, carrot] |> mix
+--> rational-quarter.ozen:7
+ |   let vegetables = mix([onion, carrot])
+ |                    ^~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed rational-quarter.ozen:7:20-7:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> rational-quarter.ozen:7
  |   let vegetables = mix([onion, carrot])
  |                    ^~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

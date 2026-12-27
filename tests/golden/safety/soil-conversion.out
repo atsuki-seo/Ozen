@@ -2,6 +2,10 @@ info SCH009 criticalPath soil-conversion.ozen:11:8-11:19 args=["60 s"]: The crit
 --> soil-conversion.ozen:11
  | recipe pasteCarrot {
  |        ^~~~~~~~~~~
+info ASM013 callForm soil-conversion.ozen:16:14-16:33 args=["grind(carrot, salt)", "carrot |> grind(salt)"]: grind(carrot, salt) is written in call form; write carrot |> grind(salt)
+--> soil-conversion.ozen:16
+ |   let dish = grind(carrot, salt)
+ |              ^~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed soil-conversion.ozen:16:14-16:33 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> soil-conversion.ozen:16
  |   let dish = grind(carrot, salt)
@@ -10,13 +14,21 @@ info SCH009 criticalPath soil-conversion.ozen:18:8-18:19 args=["240 s"]: The cri
 --> soil-conversion.ozen:18
  | recipe pasteWashed {
  |        ^~~~~~~~~~~
+info ASM013 callForm soil-conversion.ozen:23:14-23:41 args=["grind(carrot |> wash, salt)", "carrot |> wash |> grind(salt)"]: grind(carrot |> wash, salt) is written in call form; write carrot |> wash |> grind(salt)
+--> soil-conversion.ozen:23
+ |   let dish = grind(carrot |> wash, salt)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-conversion.ozen:25:8-25:24 args=["240 s"]: The critical path is 240 s
 --> soil-conversion.ozen:25
  | recipe pasteWashedAfter {
  |        ^~~~~~~~~~~~~~~~
+info ASM013 callForm soil-conversion.ozen:30:14-30:33 args=["grind(carrot, salt)", "carrot |> grind(salt)"]: grind(carrot, salt) is written in call form; write carrot |> grind(salt)
+--> soil-conversion.ozen:30
+ |   let dish = grind(carrot, salt) |> wash
+ |              ^~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed soil-conversion.ozen:30:14-30:41 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> soil-conversion.ozen:30
  |   let dish = grind(carrot, salt) |> wash
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=6
 exit 1

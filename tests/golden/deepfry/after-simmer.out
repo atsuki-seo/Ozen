@@ -11,10 +11,18 @@ schedule friedAndBoiled level=2 cooks=1
   3780..4380 (4080) preheat pot#1 to 170 degC unattended [pot#1, stove#1]
   4380..4560 (4560) %10 deepFry by cook1 [stove#1, pot#1]
   total 4560
+info ASM013 callForm after-simmer.ozen:16:15-16:50 args=["deepFry(potato / 2, oil / 2, 3 min)", "potato / 2 |> deepFry(oil / 2, 3 min)"]: deepFry(potato / 2, oil / 2, 3 min) is written in call form; write potato / 2 |> deepFry(oil / 2, 3 min)
+--> after-simmer.ozen:16
+ |   let first = deepFry(potato / 2, oil / 2, 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged after-simmer.ozen:16:15-16:50 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> after-simmer.ozen:16
  |   let first = deepFry(potato / 2, oil / 2, 3 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm after-simmer.ozen:17:3-17:17 args=["discard(first)", "first |> discard"]: discard(first) is written in call form; write first |> discard
+--> after-simmer.ozen:17
+ |   discard(first)
+ |   ^~~~~~~~~~~~~~
 warning EST013 shortHeating after-simmer.ozen:18:16-18:56 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: simmer for 600 s is shorter than the 1020..2160 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> after-simmer.ozen:18
  |   let stewed = carrot |> rest(40 min) |> simmer(10 min)
@@ -23,6 +31,14 @@ info SCH006 washInserted after-simmer.ozen:18:16-18:56 args=["pot#1", "oil"]: A 
 --> after-simmer.ozen:18
  |   let stewed = carrot |> rest(40 min) |> simmer(10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm after-simmer.ozen:19:3-19:18 args=["discard(stewed)", "stewed |> discard"]: discard(stewed) is written in call form; write stewed |> discard
+--> after-simmer.ozen:19
+ |   discard(stewed)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm after-simmer.ozen:21:16-21:46 args=["deepFry(later, oil / 2, 3 min)", "later |> deepFry(oil / 2, 3 min)"]: deepFry(later, oil / 2, 3 min) is written in call form; write later |> deepFry(oil / 2, 3 min)
+--> after-simmer.ozen:21
+ |   let second = deepFry(later, oil / 2, 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged after-simmer.ozen:21:16-21:46 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> after-simmer.ozen:21
  |   let second = deepFry(later, oil / 2, 3 min)
@@ -36,5 +52,5 @@ info SCH006 washInserted after-simmer.ozen:21:16-21:46 args=["pot#1", "soil"]: A
  |   let second = deepFry(later, oil / 2, 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=1 infos=4
+result error errors=1 warnings=1 infos=8
 exit 1

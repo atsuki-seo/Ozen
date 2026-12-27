@@ -30,6 +30,18 @@ info SCH009 criticalPath temp-initial.ozen:22:8-22:15 args=["90 s"]: The critica
 --> temp-initial.ozen:22
  | recipe storage {
  |        ^~~~~~~
+info ASM013 callForm temp-initial.ozen:30:3-30:19 args=["discard(coldEgg)", "coldEgg |> discard"]: discard(coldEgg) is written in call form; write coldEgg |> discard
+--> temp-initial.ozen:30
+ |   discard(coldEgg)
+ |   ^~~~~~~~~~~~~~~~
+info ASM013 callForm temp-initial.ozen:32:3-32:21 args=["discard(frozenIce)", "frozenIce |> discard"]: discard(frozenIce) is written in call form; write frozenIce |> discard
+--> temp-initial.ozen:32
+ |   discard(frozenIce)
+ |   ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm temp-initial.ozen:34:3-34:21 args=["discard(roomOnion)", "roomOnion |> discard"]: discard(roomOnion) is written in call form; write roomOnion |> discard
+--> temp-initial.ozen:34
+ |   discard(roomOnion)
+ |   ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath temp-initial.ozen:37:8-37:17 args=["90 s"]: The critical path is 90 s
 --> temp-initial.ozen:37
  | recipe wrongTemp {
@@ -38,6 +50,10 @@ error TYP006 stateRequired temp-initial.ozen:42:17-42:20 args=["keepRoom", "x", 
 --> temp-initial.ozen:42
  |   let roomEgg = egg |> keepRoom
  |                 ^~~
+info ASM013 callForm temp-initial.ozen:43:3-43:19 args=["discard(roomEgg)", "roomEgg |> discard"]: discard(roomEgg) is written in call form; write roomEgg |> discard
+--> temp-initial.ozen:43
+ |   discard(roomEgg)
+ |   ^~~~~~~~~~~~~~~~
 error TYP006 stateRequired temp-initial.ozen:44:19-44:24 args=["keepCold", "x", "onion"]: onion is not in the state that keepCold needs for x
 --> temp-initial.ozen:44
  |   let coldOnion = onion |> keepCold
@@ -58,5 +74,5 @@ info SCH009 criticalPath temp-initial.ozen:57:8-57:17 args=["60 s"]: The critica
 --> temp-initial.ozen:57
  | recipe unwritten {
  |        ^~~~~~~~~
-result error errors=3 warnings=0 infos=5
+result error errors=3 warnings=0 infos=9
 exit 1

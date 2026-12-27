@@ -13,6 +13,10 @@ info ASM010 estimatedDuration list-time.ozen:19:16-19:63 args=["simmer", "60..24
 --> list-time.ozen:19
  |   let cooked = simmer([beaten, quail], until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-time.ozen:19:16-19:63 args=["simmer([beaten, quail], until: doneness >= par)", "[beaten, quail] |> simmer(until: doneness >= par)"]: simmer([beaten, quail], until: doneness >= par) is written in call form; write [beaten, quail] |> simmer(until: doneness >= par)
+--> list-time.ozen:19
+ |   let cooked = simmer([beaten, quail], until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked list-time.ozen:19:16-19:63 args=["QuailEgg", "par"]: QuailEgg is undercooked (par)
 --> list-time.ozen:19
  |   let cooked = simmer([beaten, quail], until: doneness >= par)
@@ -22,5 +26,5 @@ warning SAF006 lightlyCooked list-time.ozen:19:16-19:63 args=["Egg"]: The Egg is
  |   let cooked = simmer([beaten, quail], until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=1 infos=2
+result error errors=1 warnings=1 infos=3
 exit 1

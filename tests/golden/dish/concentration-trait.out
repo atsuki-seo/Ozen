@@ -8,5 +8,9 @@ error TYP041 concentrationMismatch concentration-trait.ozen:8:16-8:24 args=["sou
 --> concentration-trait.ozen:8
  | recipe soup -> MisoSoup {
  |                ^~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm concentration-trait.ozen:14:16-14:44 args=["combine([water, miso, salt])", "[water, miso, salt] |> combine"]: combine([water, miso, salt]) is written in call form; write [water, miso, salt] |> combine
+--> concentration-trait.ozen:14
+ |   let cooked = combine([water, miso, salt])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

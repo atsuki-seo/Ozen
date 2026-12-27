@@ -2,5 +2,9 @@ info SCH009 criticalPath liquid-off.ozen:2:8-2:17 args=["960 s"]: The critical p
 --> liquid-off.ozen:2
  | recipe onionSoup {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm liquid-off.ozen:8:14-8:45 args=["simmer([dashi, onions], 10 min)", "[dashi, onions] |> simmer(10 min)"]: simmer([dashi, onions], 10 min) is written in call form; write [dashi, onions] |> simmer(10 min)
+--> liquid-off.ozen:8
+ |   let soup = simmer([dashi, onions], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

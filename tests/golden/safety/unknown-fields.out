@@ -30,6 +30,10 @@ error SAF008 safetyUnknown unknown-fields.ozen:59:5-59:19 args=["Ham", "NAM023"]
 --> unknown-fields.ozen:59
  |     ham: Ham 100 g
  |     ^~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:61:16-61:38 args=["cut(ham, style: slice)", "ham |> cut(style: slice)"]: cut(ham, style: slice) is written in call form; write ham |> cut(style: slice)
+--> unknown-fields.ozen:61
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:61:16-61:38 args=["Ham", "raw"]: Ham is undercooked (raw)
 --> unknown-fields.ozen:61
  |   let sliced = cut(ham, style: slice)
@@ -42,6 +46,10 @@ error SAF008 safetyUnknown unknown-fields.ozen:65:5-65:23 args=["Bacon", "TYP013
 --> unknown-fields.ozen:65
  |     bacon: Bacon 100 g
  |     ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:67:16-67:40 args=["cut(bacon, style: slice)", "bacon |> cut(style: slice)"]: cut(bacon, style: slice) is written in call form; write bacon |> cut(style: slice)
+--> unknown-fields.ozen:67
+ |   let sliced = cut(bacon, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:67:16-67:40 args=["Bacon", "raw"]: Bacon is undercooked (raw)
 --> unknown-fields.ozen:67
  |   let sliced = cut(bacon, style: slice)
@@ -54,6 +62,10 @@ error SAF008 safetyUnknown unknown-fields.ozen:71:5-71:27 args=["Brisket", "NAM0
 --> unknown-fields.ozen:71
  |     brisket: Brisket 100 g
  |     ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:73:16-73:42 args=["cut(brisket, style: slice)", "brisket |> cut(style: slice)"]: cut(brisket, style: slice) is written in call form; write brisket |> cut(style: slice)
+--> unknown-fields.ozen:73
+ |   let sliced = cut(brisket, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:73:16-73:42 args=["Brisket", "raw"]: Brisket is undercooked (raw)
 --> unknown-fields.ozen:73
  |   let sliced = cut(brisket, style: slice)
@@ -66,6 +78,10 @@ error SAF008 safetyUnknown unknown-fields.ozen:77:5-77:21 args=["Loin", "NAM001"
 --> unknown-fields.ozen:77
  |     loin: Loin 100 g
  |     ^~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:79:16-79:39 args=["cut(loin, style: slice)", "loin |> cut(style: slice)"]: cut(loin, style: slice) is written in call form; write loin |> cut(style: slice)
+--> unknown-fields.ozen:79
+ |   let sliced = cut(loin, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:79:16-79:39 args=["Loin", "raw"]: Loin is undercooked (raw)
 --> unknown-fields.ozen:79
  |   let sliced = cut(loin, style: slice)
@@ -78,6 +94,10 @@ error SAF008 safetyUnknown unknown-fields.ozen:83:5-83:23 args=["Shank", "TYP029
 --> unknown-fields.ozen:83
  |     shank: Shank 100 g
  |     ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:85:16-85:40 args=["cut(shank, style: slice)", "shank |> cut(style: slice)"]: cut(shank, style: slice) is written in call form; write shank |> cut(style: slice)
+--> unknown-fields.ozen:85
+ |   let sliced = cut(shank, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:85:16-85:40 args=["Shank", "raw"]: Shank is undercooked (raw)
 --> unknown-fields.ozen:85
  |   let sliced = cut(shank, style: slice)
@@ -90,11 +110,15 @@ error SAF008 safetyUnknown unknown-fields.ozen:89:5-89:23 args=["Cheek", "NAM014
 --> unknown-fields.ozen:89
  |     cheek: Cheek 100 g
  |     ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:91:16-91:40 args=["cut(cheek, style: slice)", "cheek |> cut(style: slice)"]: cut(cheek, style: slice) is written in call form; write cheek |> cut(style: slice)
+--> unknown-fields.ozen:91
+ |   let sliced = cut(cheek, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:91:16-91:40 args=["Cheek", "raw"]: Cheek is undercooked (raw)
 --> unknown-fields.ozen:91
  |   let sliced = cut(cheek, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=18 warnings=0 infos=6
+result error errors=18 warnings=0 infos=12
 exit 1
 error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: doneness has no value dne
 --> unknown-fields.ozen:21
@@ -132,11 +156,15 @@ info ASM007 provisionalValue unknown-fields.ozen:61:16-61:38 args=["cut"]: The t
 --> unknown-fields.ozen:61
  |   let sliced = cut(ham, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:61:16-61:38 args=["cut(ham, style: slice)", "ham |> cut(style: slice)"]: cut(ham, style: slice) is written in call form; write ham |> cut(style: slice)
+--> unknown-fields.ozen:61
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:61:16-61:38 args=["Ham", "raw"]: Ham is undercooked (raw)
 --> unknown-fields.ozen:61
  |   let sliced = cut(ham, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=6 warnings=0 infos=4
+result error errors=6 warnings=0 infos=5
 exit 1
 error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: minDonenes is not a field or a section of ingredient.props
 --> unknown-fields.ozen:13
@@ -178,11 +206,15 @@ info ASM007 provisionalValue unknown-fields.ozen:67:16-67:40 args=["cut"]: The t
 --> unknown-fields.ozen:67
  |   let sliced = cut(bacon, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:67:16-67:40 args=["cut(bacon, style: slice)", "bacon |> cut(style: slice)"]: cut(bacon, style: slice) is written in call form; write bacon |> cut(style: slice)
+--> unknown-fields.ozen:67
+ |   let sliced = cut(bacon, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:67:16-67:40 args=["Bacon", "raw"]: Bacon is undercooked (raw)
 --> unknown-fields.ozen:67
  |   let sliced = cut(bacon, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=7 warnings=0 infos=4
+result error errors=7 warnings=0 infos=5
 exit 1
 error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: doneness has no value dne
 --> unknown-fields.ozen:21
@@ -220,11 +252,15 @@ info ASM007 provisionalValue unknown-fields.ozen:73:16-73:42 args=["cut"]: The t
 --> unknown-fields.ozen:73
  |   let sliced = cut(brisket, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:73:16-73:42 args=["cut(brisket, style: slice)", "brisket |> cut(style: slice)"]: cut(brisket, style: slice) is written in call form; write brisket |> cut(style: slice)
+--> unknown-fields.ozen:73
+ |   let sliced = cut(brisket, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:73:16-73:42 args=["Brisket", "raw"]: Brisket is undercooked (raw)
 --> unknown-fields.ozen:73
  |   let sliced = cut(brisket, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=6 warnings=0 infos=4
+result error errors=6 warnings=0 infos=5
 exit 1
 error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: minDonenes is not a field or a section of ingredient.props
 --> unknown-fields.ozen:13
@@ -266,11 +302,15 @@ info ASM007 provisionalValue unknown-fields.ozen:79:16-79:39 args=["cut"]: The t
 --> unknown-fields.ozen:79
  |   let sliced = cut(loin, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:79:16-79:39 args=["cut(loin, style: slice)", "loin |> cut(style: slice)"]: cut(loin, style: slice) is written in call form; write loin |> cut(style: slice)
+--> unknown-fields.ozen:79
+ |   let sliced = cut(loin, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:79:16-79:39 args=["Loin", "raw"]: Loin is undercooked (raw)
 --> unknown-fields.ozen:79
  |   let sliced = cut(loin, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-result error errors=7 warnings=0 infos=4
+result error errors=7 warnings=0 infos=5
 exit 1
 error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: minDonenes is not a field or a section of ingredient.props
 --> unknown-fields.ozen:13
@@ -312,11 +352,15 @@ info ASM007 provisionalValue unknown-fields.ozen:85:16-85:40 args=["cut"]: The t
 --> unknown-fields.ozen:85
  |   let sliced = cut(shank, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:85:16-85:40 args=["cut(shank, style: slice)", "shank |> cut(style: slice)"]: cut(shank, style: slice) is written in call form; write shank |> cut(style: slice)
+--> unknown-fields.ozen:85
+ |   let sliced = cut(shank, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:85:16-85:40 args=["Shank", "raw"]: Shank is undercooked (raw)
 --> unknown-fields.ozen:85
  |   let sliced = cut(shank, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=7 warnings=0 infos=4
+result error errors=7 warnings=0 infos=5
 exit 1
 info SAF002 fixedSeverity unknown-fields.ozen:1:1-1:1 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> unknown-fields.ozen:1
@@ -366,9 +410,13 @@ info ASM007 provisionalValue unknown-fields.ozen:91:16-91:40 args=["cut"]: The t
 --> unknown-fields.ozen:91
  |   let sliced = cut(cheek, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-fields.ozen:91:16-91:40 args=["cut(cheek, style: slice)", "cheek |> cut(style: slice)"]: cut(cheek, style: slice) is written in call form; write cheek |> cut(style: slice)
+--> unknown-fields.ozen:91
+ |   let sliced = cut(cheek, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:91:16-91:40 args=["Cheek", "raw"]: Cheek is undercooked (raw)
 --> unknown-fields.ozen:91
  |   let sliced = cut(cheek, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=8 warnings=0 infos=5
+result error errors=8 warnings=0 infos=6
 exit 1

@@ -2,13 +2,29 @@ info SCH009 criticalPath unended-ends.ozen:1:8-1:13 args=["300 s"]: The critical
 --> unended-ends.ozen:1
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm unended-ends.ozen:6:16-6:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unended-ends.ozen:6
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
+info ASM013 callForm unended-ends.ozen:7:16-7:40 args=["cut(peeled, slice, 2 mm)", "peeled |> cut(slice, 2 mm)"]: cut(peeled, slice, 2 mm) is written in call form; write peeled |> cut(slice, 2 mm)
+--> unended-ends.ozen:7
+ |   let sliced = cut(peeled, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unended-ends.ozen:8:16-8:29 args=["wash(cabbage)", "cabbage |> wash"]: wash(cabbage) is written in call form; write cabbage |> wash
+--> unended-ends.ozen:8
+ |   let washed = wash(cabbage)
+ |                ^~~~~~~~~~~~~
 info SCH009 criticalPath unended-ends.ozen:11:8-11:17 args=["180 s"]: The critical path is 180 s
 --> unended-ends.ozen:11
  | recipe tofuBlock {
  |        ^~~~~~~~~
+info ASM013 callForm unended-ends.ozen:15:16-15:26 args=["wash(tofu)", "tofu |> wash"]: wash(tofu) is written in call form; write tofu |> wash
+--> unended-ends.ozen:15
+ |   let washed = wash(tofu)
+ |                ^~~~~~~~~~
 info SCH009 criticalPath unended-ends.ozen:17:6-17:12 args=["240 s"]: The critical path is 240 s
 --> unended-ends.ozen:17
  | menu dinner(people: 2) {
  |      ^~~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=7
 exit 0

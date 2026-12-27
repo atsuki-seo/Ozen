@@ -1,9 +1,13 @@
 ir onigiri
   %1 = in rice : Rice 200 g
   %2 = op wash %1 : Rice -> Rice<surface has wet> 200 g [hands, Washing; 60..180 s]
+info ASM013 callForm options-recipe-people.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> options-recipe-people.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked options-recipe-people.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> options-recipe-people.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

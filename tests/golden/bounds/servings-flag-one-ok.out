@@ -1,2 +1,6 @@
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm servings-flag-one-ok.ozen:6:16-6:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> servings-flag-one-ok.ozen:6
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=1
 exit 0

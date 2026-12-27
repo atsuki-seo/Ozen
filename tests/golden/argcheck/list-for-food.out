@@ -2,10 +2,18 @@ info SCH009 criticalPath list-for-food.ozen:2:8-2:15 args=["180 s"]: The critica
 --> list-for-food.ozen:2
  | recipe stirFry -> Mixture {
  |        ^~~~~~~
+info ASM013 callForm list-for-food.ozen:8:3-8:16 args=["combine(pork)", "pork |> combine"]: combine(pork) is written in call form; write pork |> combine
+--> list-for-food.ozen:8
+ |   combine(pork)
+ |   ^~~~~~~~~~~~~
 error TYP015 type list-for-food.ozen:8:11-8:15 args=["List", "Food"]: The types differ (List and Food)
 --> list-for-food.ozen:8
  |   combine(pork)
  |           ^~~~
+info ASM013 callForm list-for-food.ozen:9:15-9:44 args=["fry([cabbage, carrot], 3 min)", "[cabbage, carrot] |> fry(3 min)"]: fry([cabbage, carrot], 3 min) is written in call form; write [cabbage, carrot] |> fry(3 min)
+--> list-for-food.ozen:9
+ |   let fried = fry([cabbage, carrot], 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged list-for-food.ozen:9:15-9:44 args=["fry", "Carrot", "done"]: fry is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> list-for-food.ozen:9
  |   let fried = fry([cabbage, carrot], 3 min)
@@ -15,5 +23,5 @@ error SAF007 soilServed list-for-food.ozen:9:15-9:44 args=["Carrot"]: The Carrot
  |   let fried = fry([cabbage, carrot], 3 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=4
 exit 1

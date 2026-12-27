@@ -2,6 +2,10 @@ info SCH009 criticalPath internal-recipeParams-exact.ozen:2:8-2:12 args=["180 s"
 --> internal-recipeParams-exact.ozen:2
  | recipe side(servings: Count = 1, p1: Count = 1, p2: Count = 1, p3: Count = 1, p4: Count = 1, p5: Count = 1, p6: Count = 1, p7: Count = 1, p8: Count = 1, p9: Count = 1, p10: Count = 1, p11: Count = 1, p12: Count = 1, p13: Count = 1, p14: Count = 1, p15: Count = 1, p16: Count = 1, p17: Count = 1, p18: Count = 1, p19: Count = 1, p20: Count = 1, p21: Count = 1, p22: Count = 1, p23: Count = 1, p24: Count = 1, p25: Count = 1, p26: Count = 1, p27: Count = 1, p28: Count = 1, p29: Count = 1, p30: Count = 1, p31: Count = 1) {
  |        ^~~~
+info ASM013 callForm internal-recipeParams-exact.ozen:4:14-4:24 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> internal-recipeParams-exact.ozen:4
+ |   let done = wash(rice)
+ |              ^~~~~~~~~~
 error SAF001 undercooked internal-recipeParams-exact.ozen:4:14-4:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> internal-recipeParams-exact.ozen:4
  |   let done = wash(rice)
@@ -14,5 +18,5 @@ error SAF001 undercooked internal-recipeParams-exact.ozen:7:14-7:23 args=["Rice"
 --> internal-recipeParams-exact.ozen:7
  |   let done = make side
  |              ^~~~~~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1

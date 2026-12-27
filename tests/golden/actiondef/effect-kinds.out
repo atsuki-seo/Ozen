@@ -2,5 +2,13 @@ info SCH009 criticalPath effect-kinds.ozen:53:8-53:13 args=["540 s"]: The critic
 --> effect-kinds.ozen:53
  | recipe salad {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm effect-kinds.ozen:60:17-60:37 args=["dress(leaves, cubes)", "leaves |> dress(cubes)"]: dress(leaves, cubes) is written in call form; write leaves |> dress(cubes)
+--> effect-kinds.ozen:60
+ |   let dressed = dress(leaves, cubes)
+ |                 ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm effect-kinds.ozen:61:14-61:39 args=["gather([dressed |> fold])", "[dressed |> fold] |> gather"]: gather([dressed |> fold]) is written in call form; write [dressed |> fold] |> gather
+--> effect-kinds.ozen:61
+ |   let bowl = gather([dressed |> fold])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

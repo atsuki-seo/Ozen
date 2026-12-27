@@ -7,5 +7,13 @@ info SCH009 criticalPath named-only.ozen:2:8-2:21 args=["600 s"]: The critical p
 --> named-only.ozen:2
  | recipe tamanegiItame {
  |        ^~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm named-only.ozen:4:16-4:39 args=["cut(peel(onion), slice)", "peel(onion) |> cut(slice)"]: cut(peel(onion), slice) is written in call form; write peel(onion) |> cut(slice)
+--> named-only.ozen:4
+ |   let sliced = cut(peel(onion), slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm named-only.ozen:4:20-4:31 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> named-only.ozen:4
+ |   let sliced = cut(peel(onion), slice)
+ |                    ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

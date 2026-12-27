@@ -15,19 +15,51 @@ info SCH009 criticalPath absorbs-portion.ozen:8:8-8:17 args=["240 s"]: The criti
 --> absorbs-portion.ozen:8
  | recipe halfWater {
  |        ^~~~~~~~~
+info ASM013 callForm absorbs-portion.ozen:14:3-14:16 args=["discard(rest)", "rest |> discard"]: discard(rest) is written in call form; write rest |> discard
+--> absorbs-portion.ozen:14
+ |   discard(rest)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm absorbs-portion.ozen:15:16-15:46 args=["plump(rice |> wash, water / 2)", "rice |> wash |> plump(water / 2)"]: plump(rice |> wash, water / 2) is written in call form; write rice |> wash |> plump(water / 2)
+--> absorbs-portion.ozen:15
+ |   let cooked = plump(rice |> wash, water / 2)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath absorbs-portion.ozen:17:8-17:18 args=["240 s"]: The critical path is 240 s
 --> absorbs-portion.ozen:17
  | recipe splitWater {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm absorbs-portion.ozen:23:3-23:17 args=["discard(spare)", "spare |> discard"]: discard(spare) is written in call form; write spare |> discard
+--> absorbs-portion.ozen:23
+ |   discard(spare)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm absorbs-portion.ozen:24:16-24:41 args=["plump(rice |> wash, used)", "rice |> wash |> plump(used)"]: plump(rice |> wash, used) is written in call form; write rice |> wash |> plump(used)
+--> absorbs-portion.ozen:24
+ |   let cooked = plump(rice |> wash, used)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=6
 exit 0
 info SCH009 criticalPath absorbs-portion.ozen:8:8-8:17 args=["240 s"]: The critical path is 240 s
 --> absorbs-portion.ozen:8
  | recipe halfWater {
  |        ^~~~~~~~~
+info ASM013 callForm absorbs-portion.ozen:14:3-14:16 args=["discard(rest)", "rest |> discard"]: discard(rest) is written in call form; write rest |> discard
+--> absorbs-portion.ozen:14
+ |   discard(rest)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm absorbs-portion.ozen:15:16-15:46 args=["plump(rice |> wash, water / 2)", "rice |> wash |> plump(water / 2)"]: plump(rice |> wash, water / 2) is written in call form; write rice |> wash |> plump(water / 2)
+--> absorbs-portion.ozen:15
+ |   let cooked = plump(rice |> wash, water / 2)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath absorbs-portion.ozen:17:8-17:18 args=["240 s"]: The critical path is 240 s
 --> absorbs-portion.ozen:17
  | recipe splitWater {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm absorbs-portion.ozen:23:3-23:17 args=["discard(spare)", "spare |> discard"]: discard(spare) is written in call form; write spare |> discard
+--> absorbs-portion.ozen:23
+ |   discard(spare)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm absorbs-portion.ozen:24:16-24:41 args=["plump(rice |> wash, used)", "rice |> wash |> plump(used)"]: plump(rice |> wash, used) is written in call form; write rice |> wash |> plump(used)
+--> absorbs-portion.ozen:24
+ |   let cooked = plump(rice |> wash, used)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=6
 exit 0

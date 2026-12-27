@@ -6,6 +6,10 @@ info SCH009 criticalPath empty.ozen:7:8-7:12 args=["720 s"]: The critical path i
 --> empty.ozen:7
  | recipe soup -> Anything {
  |        ^~~~
+info ASM013 callForm empty.ozen:12:14-12:52 args=["simmer([onion |> peel, dashi], 10 min)", "[onion |> peel, dashi] |> simmer(10 min)"]: simmer([onion |> peel, dashi], 10 min) is written in call form; write [onion |> peel, dashi] |> simmer(10 min)
+--> empty.ozen:12
+ |   let made = simmer([onion |> peel, dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating empty.ozen:12:14-12:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> empty.ozen:12
  |   let made = simmer([onion |> peel, dashi], 10 min)
@@ -15,5 +19,5 @@ info EST016 heatingNotJudged empty.ozen:12:14-12:52 args=["simmer", "Dashi", "do
  |   let made = simmer([onion |> peel, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=3
+result ok errors=0 warnings=1 infos=4
 exit 0

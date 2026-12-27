@@ -6,10 +6,18 @@ info SCH009 criticalPath wait-menu.ozen:3:8-3:15 args=["480 s"]: The critical pa
 --> wait-menu.ozen:3
  | recipe karaage {
  |        ^~~~~~~
+info ASM013 callForm wait-menu.ozen:5:15-5:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-menu.ozen:5
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath wait-menu.ozen:7:6-7:12 args=["11340 s"]: The critical path is 11340 s
 --> wait-menu.ozen:7
  | menu rested {
  |      ^~~~~~
+info ASM013 callForm wait-menu.ozen:9:16-9:32 args=["rest(fried, 3 h)", "fried |> rest(3 h)"]: rest(fried, 3 h) is written in call form; write fried |> rest(3 h)
+--> wait-menu.ozen:9
+ |   let cooled = rest(fried, 3 h)
+ |                ^~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-menu.ozen:9:16-9:32 args=["Chicken", "10800 s", "7200 s"]: Chicken waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-menu.ozen:9
  |   let cooled = rest(fried, 3 h)
@@ -26,14 +34,42 @@ info SCH009 criticalPath wait-menu.ozen:24:8-24:18 args=["11280 s"]: The critica
 --> wait-menu.ozen:24
  | recipe viaCombine {
  |        ^~~~~~~~~~
+info ASM013 callForm wait-menu.ozen:26:15-26:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-menu.ozen:26
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-menu.ozen:27:15-27:33 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> wait-menu.ozen:27
+ |   let first = rest(fried, 1.5 h)
+ |               ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-menu.ozen:28:15-28:31 args=["combine([first])", "[first] |> combine"]: combine([first]) is written in call form; write [first] |> combine
+--> wait-menu.ozen:28
+ |   let mixed = combine([first])
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm wait-menu.ozen:29:16-29:34 args=["rest(mixed, 1.5 h)", "mixed |> rest(1.5 h)"]: rest(mixed, 1.5 h) is written in call form; write mixed |> rest(1.5 h)
+--> wait-menu.ozen:29
+ |   let second = rest(mixed, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath wait-menu.ozen:31:8-31:21 args=["5880 s"]: The critical path is 5880 s
 --> wait-menu.ozen:31
  | recipe restedKaraage -> Food {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm wait-menu.ozen:33:15-33:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> wait-menu.ozen:33
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm wait-menu.ozen:34:3-34:21 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> wait-menu.ozen:34
+ |   rest(fried, 1.5 h)
+ |   ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath wait-menu.ozen:36:6-36:13 args=["11340 s"]: The critical path is 11340 s
 --> wait-menu.ozen:36
  | menu viaMake {
  |      ^~~~~~~
+info ASM013 callForm wait-menu.ozen:38:16-38:34 args=["rest(first, 1.5 h)", "first |> rest(1.5 h)"]: rest(first, 1.5 h) is written in call form; write first |> rest(1.5 h)
+--> wait-menu.ozen:38
+ |   let second = rest(first, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=1 infos=8
+result ok errors=0 warnings=1 infos=17
 exit 0

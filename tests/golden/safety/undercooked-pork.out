@@ -2,9 +2,13 @@ info SCH009 criticalPath undercooked-pork.ozen:1:8-1:17 args=["180 s"]: The crit
 --> undercooked-pork.ozen:1
  | recipe porkShabu {
  |        ^~~~~~~~~
+info ASM013 callForm undercooked-pork.ozen:3:16-3:39 args=["cut(pork, style: slice)", "pork |> cut(style: slice)"]: cut(pork, style: slice) is written in call form; write pork |> cut(style: slice)
+--> undercooked-pork.ozen:3
+ |   let sliced = cut(pork, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked undercooked-pork.ozen:3:16-3:39 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> undercooked-pork.ozen:3
  |   let sliced = cut(pork, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

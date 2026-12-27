@@ -10,11 +10,15 @@ warning OZN902 filling check-report.ozen:7:29-7:40: filling
 --> check-report.ozen:7
  | recipe soup(servings: 2) -> CabbageSoup {
  |                             ^~~~~~~~~~~
+info ASM013 callForm check-report.ozen:14:18-14:55 args=["simmer([leaves, water, salt], 10 min)", "[leaves, water, salt] |> simmer(10 min)"]: simmer([leaves, water, salt], 10 min) is written in call form; write [leaves, water, salt] |> simmer(10 min)
+--> check-report.ozen:14
+ |   let simmered = simmer([leaves, water, salt], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath check-report.ozen:16:6-16:12 args=["1020 s"]: The critical path is 1020 s
 --> check-report.ozen:16
  | menu dinner {
  |      ^~~~~~
-result error errors=1 warnings=1 infos=2
+result error errors=1 warnings=1 infos=3
 exit 1
 error OZN901 hearty check-report.ozen:7:29-7:40: hearty
 --> check-report.ozen:7
@@ -32,6 +36,10 @@ info ASM007 provisionalValue check-report.ozen:13:16-13:31 args=["wash"]: The ti
 --> check-report.ozen:13
  |   let leaves = cabbage |> wash |> cut(style: slice)
  |                ^~~~~~~~~~~~~~~
+info ASM013 callForm check-report.ozen:14:18-14:55 args=["simmer([leaves, water, salt], 10 min)", "[leaves, water, salt] |> simmer(10 min)"]: simmer([leaves, water, salt], 10 min) is written in call form; write [leaves, water, salt] |> simmer(10 min)
+--> check-report.ozen:14
+ |   let simmered = simmer([leaves, water, salt], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment check-report.ozen:16:6-16:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> check-report.ozen:16
  | menu dinner {
@@ -44,5 +52,5 @@ info ASM007 provisionalValue check-report.ozen:20:5-20:42 args=["plate"]: The ti
 --> check-report.ozen:20
  |     plate perPerson on SoupBowl { small }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=1 infos=5
+result error errors=1 warnings=1 infos=6
 exit 1

@@ -25,9 +25,21 @@ info SCH009 criticalPath display.ozen:2:8-2:17 args=["900 s"]: The critical path
 --> display.ozen:2
  | recipe onionSoup {
  |        ^~~~~~~~~
+info ASM013 callForm display.ozen:8:14-8:45 args=["simmer([sliced, water], 10 min)", "[sliced, water] |> simmer(10 min)"]: simmer([sliced, water], 10 min) is written in call form; write [sliced, water] |> simmer(10 min)
+--> display.ozen:8
+ |   let soup = simmer([sliced, water], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath display.ozen:10:8-10:19 args=["1020 s"]: The critical path is 1020 s
 --> display.ozen:10
  | recipe threeOnions {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm display.ozen:21:14-21:45 args=["mix([sliced, slicedToo, water])", "[sliced, slicedToo, water] |> mix"]: mix([sliced, slicedToo, water]) is written in call form; write [sliced, slicedToo, water] |> mix
+--> display.ozen:21
+ |   let base = mix([sliced, slicedToo, water])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm display.ozen:22:14-22:50 args=["simmer([base, diced, sugar], 10 min)", "[base, diced, sugar] |> simmer(10 min)"]: simmer([base, diced, sugar], 10 min) is written in call form; write [base, diced, sugar] |> simmer(10 min)
+--> display.ozen:22
+ |   let soup = simmer([base, diced, sugar], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0

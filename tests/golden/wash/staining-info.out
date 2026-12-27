@@ -2,9 +2,17 @@ schedule prepBoard level=2 cooks=1
   0..60 (60) %2 mark by cook1 [board#1]
   60..120 (120) %4 touch by cook1 [board#1]
   total 120
+info ASM013 callForm staining-info.ozen:20:16-20:28 args=["mark(tomato)", "tomato |> mark"]: mark(tomato) is written in call form; write tomato |> mark
+--> staining-info.ozen:20
+ |   let marked = mark(tomato)
+ |                ^~~~~~~~~~~~
 info SCH007 stainLeft staining-info.ozen:20:16-20:28 args=["board#1", "stain"]: board#1 is left with stain
 --> staining-info.ozen:20
  |   let marked = mark(tomato)
  |                ^~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm staining-info.ozen:21:17-21:34 args=["touch(c1, marked)", "c1 |> touch(marked)"]: touch(c1, marked) is written in call form; write c1 |> touch(marked)
+--> staining-info.ozen:21
+ |   let touched = touch(c1, marked)
+ |                 ^~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

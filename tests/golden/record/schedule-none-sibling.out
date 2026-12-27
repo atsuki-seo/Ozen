@@ -21,10 +21,18 @@ error REC004 positionMissing schedule-none-sibling.ozen:4:3-4:56 args=["crack"]:
 --> schedule-none-sibling.ozen:4
  |   let fried = fry(crack(egg), [unstated], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none-sibling.ozen:4:15-4:56 args=["fry(crack(egg), [unstated], heat: medium)", "crack(egg) |> fry([unstated], heat: medium)"]: fry(crack(egg), [unstated], heat: medium) is written in call form; write crack(egg) |> fry([unstated], heat: medium)
+--> schedule-none-sibling.ozen:4
+ |   let fried = fry(crack(egg), [unstated], heat: medium)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none-sibling.ozen:4:15-4:56 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> schedule-none-sibling.ozen:4
  |   let fried = fry(crack(egg), [unstated], heat: medium)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none-sibling.ozen:4:19-4:29 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> schedule-none-sibling.ozen:4
+ |   let fried = fry(crack(egg), [unstated], heat: medium)
+ |                   ^~~~~~~~~~
 error REC004 positionMissing schedule-none-sibling.ozen:6:8-6:12 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-sibling.ozen:6
  | recipe soup(servings: 1) {
@@ -45,10 +53,14 @@ error REC004 positionMissing schedule-none-sibling.ozen:8:3-8:48 args=["simmer"]
 --> schedule-none-sibling.ozen:8
  |   let warmed = simmer(dashi, 10 min, heat: low)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm schedule-none-sibling.ozen:8:16-8:48 args=["simmer(dashi, 10 min, heat: low)", "dashi |> simmer(10 min, heat: low)"]: simmer(dashi, 10 min, heat: low) is written in call form; write dashi |> simmer(10 min, heat: low)
+--> schedule-none-sibling.ozen:8
+ |   let warmed = simmer(dashi, 10 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged schedule-none-sibling.ozen:8:16-8:48 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> schedule-none-sibling.ozen:8
  |   let warmed = simmer(dashi, 10 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=8 warnings=1 infos=2
+result error errors=8 warnings=1 infos=5
 exit 1

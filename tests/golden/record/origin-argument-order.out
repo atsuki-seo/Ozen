@@ -15,5 +15,13 @@ info SCH009 criticalPath origin-argument-order.ozen:2:8-2:16 args=["150 s"]: The
 --> origin-argument-order.ozen:2
  | recipe friedEgg(servings: 1) {
  |        ^~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm origin-argument-order.ozen:4:15-4:80 args=["fry(crack(egg), heat: high, until: doneness >= done, time: 2 min)", "crack(egg) |> fry(heat: high, until: doneness >= done, time: 2 min)"]: fry(crack(egg), heat: high, until: doneness >= done, time: 2 min) is written in call form; write crack(egg) |> fry(heat: high, until: doneness >= done, time: 2 min)
+--> origin-argument-order.ozen:4
+ |   let fried = fry(crack(egg), heat: high, until: doneness >= done, time: 2 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument-order.ozen:4:19-4:29 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> origin-argument-order.ozen:4
+ |   let fried = fry(crack(egg), heat: high, until: doneness >= done, time: 2 min)
+ |                   ^~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

@@ -18,6 +18,10 @@ info EST016 heatingNotJudged trait-angle-other.ozen:8:16-8:59 args=["boil", "Yam
 --> trait-angle-other.ozen:8
  |   let boiled = yam |> boil(boilWater(boilingWater), 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm trait-angle-other.ozen:8:28-8:51 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> trait-angle-other.ozen:8
+ |   let boiled = yam |> boil(boilWater(boilingWater), 3 min)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=2
+result error errors=3 warnings=0 infos=3
 exit 1

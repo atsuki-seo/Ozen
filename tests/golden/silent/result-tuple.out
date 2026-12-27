@@ -6,5 +6,9 @@ error TYP019 outputMismatch result-tuple.ozen:2:22-2:47 args=["buriSlices", "Bur
 --> result-tuple.ozen:2
  | recipe buriSlices -> (Buri<back>, Buri<belly>) {
  |                      ^~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm result-tuple.ozen:6:16-6:39 args=["cut(fish, style: slice)", "fish |> cut(style: slice)"]: cut(fish, style: slice) is written in call form; write fish |> cut(style: slice)
+--> result-tuple.ozen:6
+ |   let sliced = cut(fish, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -2,9 +2,17 @@ info SCH009 criticalPath mixture-same-type-other-doneness.ozen:1:8-1:15 args=["7
 --> mixture-same-type-other-doneness.ozen:1
  | recipe porkMix {
  |        ^~~~~~~
+info ASM013 callForm mixture-same-type-other-doneness.ozen:3:16-3:40 args=["simmer(pork / 2, 10 min)", "pork / 2 |> simmer(10 min)"]: simmer(pork / 2, 10 min) is written in call form; write pork / 2 |> simmer(10 min)
+--> mixture-same-type-other-doneness.ozen:3
+ |   let cooked = simmer(pork / 2, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm mixture-same-type-other-doneness.ozen:4:15-4:38 args=["mix([cooked, pork / 2])", "[cooked, pork / 2] |> mix"]: mix([cooked, pork / 2]) is written in call form; write [cooked, pork / 2] |> mix
+--> mixture-same-type-other-doneness.ozen:4
+ |   let mixed = mix([cooked, pork / 2])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked mixture-same-type-other-doneness.ozen:4:15-4:38 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> mixture-same-type-other-doneness.ozen:4
  |   let mixed = mix([cooked, pork / 2])
  |               ^~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

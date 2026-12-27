@@ -6,11 +6,15 @@ info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: The critical path i
 --> plain.ozen:9
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm plain.ozen:11:16-11:56 args=["cut(cucumber, style: slice, style: dice)", "cucumber |> cut(style: slice, style: dice)"]: cut(cucumber, style: slice, style: dice) is written in call form; write cucumber |> cut(style: slice, style: dice)
+--> plain.ozen:11
+ |   let sliced = cut(cucumber, style: slice, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1
 info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> plain.ozen:1
@@ -24,11 +28,15 @@ info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: The critical path i
 --> plain.ozen:9
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm plain.ozen:11:16-11:56 args=["cut(cucumber, style: slice, style: dice)", "cucumber |> cut(style: slice, style: dice)"]: cut(cucumber, style: slice, style: dice) is written in call form; write cucumber |> cut(style: slice, style: dice)
+--> plain.ozen:11
+ |   let sliced = cut(cucumber, style: slice, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1
 info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
 --> plain.ozen:1
@@ -42,11 +50,15 @@ info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: The critical path i
 --> plain.ozen:9
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm plain.ozen:11:16-11:56 args=["cut(cucumber, style: slice, style: dice)", "cucumber |> cut(style: slice, style: dice)"]: cut(cucumber, style: slice, style: dice) is written in call form; write cucumber |> cut(style: slice, style: dice)
+--> plain.ozen:11
+ |   let sliced = cut(cucumber, style: slice, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1
 info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> plain.ozen:1
@@ -60,11 +72,15 @@ info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: The critical path i
 --> plain.ozen:9
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm plain.ozen:11:16-11:56 args=["cut(cucumber, style: slice, style: dice)", "cucumber |> cut(style: slice, style: dice)"]: cut(cucumber, style: slice, style: dice) is written in call form; write cucumber |> cut(style: slice, style: dice)
+--> plain.ozen:11
+ |   let sliced = cut(cucumber, style: slice, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1
 info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> plain.ozen:1
@@ -74,11 +90,15 @@ error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"
 --> plain.ozen:6
  |     minDoneness: raw
  |     ^~~~~~~~~~~~~~~~
+info ASM013 callForm plain.ozen:11:16-11:56 args=["cut(cucumber, style: slice, style: dice)", "cucumber |> cut(style: slice, style: dice)"]: cut(cucumber, style: slice, style: dice) is written in call form; write cucumber |> cut(style: slice, style: dice)
+--> plain.ozen:11
+ |   let sliced = cut(cucumber, style: slice, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1
 info SAF002 fixedSeverity annotated.ozen:2:26-2:51 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> annotated.ozen:2
@@ -96,6 +116,10 @@ info SAF002 fixedSeverity annotated.ozen:10:14-10:40 args=["duplicateArgument"]:
 --> annotated.ozen:10
  | recipe salad @expect(duplicateArgument) {
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm annotated.ozen:12:16-12:56 args=["cut(cucumber, style: slice, style: dice)", "cucumber |> cut(style: slice, style: dice)"]: cut(cucumber, style: slice, style: dice) is written in call form; write cucumber |> cut(style: slice, style: dice)
+--> annotated.ozen:12
+ |   let sliced = cut(cucumber, style: slice, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotated.ozen:12:44-12:55 args=["cut", "style"]: style of cut is written twice
 --> annotated.ozen:12
  |   let sliced = cut(cucumber, style: slice, style: dice)
@@ -108,11 +132,15 @@ info SAF002 fixedSeverity annotated.ozen:14:13-14:26 args=["loose"]: The severit
 --> annotated.ozen:14
  | recipe slaw @allow(loose) {
  |             ^~~~~~~~~~~~~
+info ASM013 callForm annotated.ozen:16:18-16:57 args=["cut(cabbage, style: slice, style: dice)", "cabbage |> cut(style: slice, style: dice)"]: cut(cabbage, style: slice, style: dice) is written in call form; write cabbage |> cut(style: slice, style: dice)
+--> annotated.ozen:16
+ |   let shredded = cut(cabbage, style: slice, style: dice)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotated.ozen:16:45-16:56 args=["cut", "style"]: style of cut is written twice
 --> annotated.ozen:16
  |   let shredded = cut(cabbage, style: slice, style: dice)
  |                                             ^~~~~~~~~~~
-result error errors=3 warnings=0 infos=5
+result error errors=3 warnings=0 infos=7
 exit 1
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["plain.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":2},"diagnostics":[{"code":"SAF002","name":"fixedSeverity","category":"SAF","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":1},"end":{"line":1,"column":1}},"args":["duplicateArgument"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":6,"column":5},"end":{"line":6,"column":21}},"args":["Mussel","minDoneness"],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":9,"column":8},"end":{"line":9,"column":13}},"args":["180 s"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":11,"column":44},"end":{"line":11,"column":55}},"args":["cut","style"],"related":[],"fixes":[]}]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["plain.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":3},"diagnostics":[{"code":"SAF002","name":"fixedSeverity","category":"SAF","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":1},"end":{"line":1,"column":1}},"args":["duplicateArgument"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":6,"column":5},"end":{"line":6,"column":21}},"args":["Mussel","minDoneness"],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":9,"column":8},"end":{"line":9,"column":13}},"args":["180 s"],"related":[],"fixes":[]},{"code":"ASM013","name":"callForm","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":11,"column":16},"end":{"line":11,"column":56}},"args":["cut(cucumber, style: slice, style: dice)","cucumber |> cut(style: slice, style: dice)"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":11,"column":44},"end":{"line":11,"column":55}},"args":["cut","style"],"related":[],"fixes":[]}]}
 exit 1

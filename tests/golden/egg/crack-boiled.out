@@ -2,9 +2,13 @@ info SCH009 criticalPath crack-boiled.ozen:1:8-1:17 args=["1230 s"]: The critica
 --> crack-boiled.ozen:1
  | recipe boiledEgg {
  |        ^~~~~~~~~
+info ASM013 callForm crack-boiled.ozen:3:28-3:51 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> crack-boiled.ozen:3
+ |   let boiled = egg |> boil(boilWater(boilingWater), 10 min)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired crack-boiled.ozen:4:17-4:23 args=["crack", "x", "boiled"]: boiled is not in the state that crack needs for x
 --> crack-boiled.ozen:4
  |   let cracked = boiled |> crack
  |                 ^~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

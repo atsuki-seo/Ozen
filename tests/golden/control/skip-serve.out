@@ -18,6 +18,10 @@ info ASM007 provisionalValue skip-serve.ozen:15:16-15:29 args=["wash"]: The time
 --> skip-serve.ozen:15
  |   let washed = wash(lettuce)
  |                ^~~~~~~~~~~~~
+info ASM013 callForm skip-serve.ozen:15:16-15:29 args=["wash(lettuce)", "lettuce |> wash"]: wash(lettuce) is written in call form; write lettuce |> wash
+--> skip-serve.ozen:15
+ |   let washed = wash(lettuce)
+ |                ^~~~~~~~~~~~~
 info ASM004 unlimitedEquipment skip-serve.ozen:17:6-17:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> skip-serve.ozen:17
  | menu dinner {
@@ -26,5 +30,5 @@ info SCH009 criticalPath skip-serve.ozen:17:6-17:12 args=["180 s"]: The critical
 --> skip-serve.ozen:17
  | menu dinner {
  |      ^~~~~~
-result ok errors=0 warnings=0 infos=5
+result ok errors=0 warnings=0 infos=6
 exit 0

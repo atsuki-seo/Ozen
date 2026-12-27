@@ -7,6 +7,10 @@ info ASM010 estimatedDuration composite-until.ozen:4:18-4:51 args=["simmer", "60
 --> composite-until.ozen:4
  |     let cooked = simmer(x, until: doneness >= par)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm composite-until.ozen:4:18-4:51 args=["simmer(x, until: doneness >= par)", "x |> simmer(until: doneness >= par)"]: simmer(x, until: doneness >= par) is written in call form; write x |> simmer(until: doneness >= par)
+--> composite-until.ozen:4
+ |     let cooked = simmer(x, until: doneness >= par)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath composite-until.ozen:7:8-7:15 args=["210 s"]: The critical path is 210 s
 --> composite-until.ozen:7
  | recipe softEgg {
@@ -16,5 +20,5 @@ warning SAF006 lightlyCooked composite-until.ozen:9:14-9:46 args=["Egg"]: The Eg
  |   let soft = egg |> crack |> beat |> softCook
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0

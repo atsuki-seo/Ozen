@@ -6,6 +6,14 @@ error LIN006 unended list-alias.ozen:10:7-10:12 args=["fried", "Pork<doneness: d
 --> list-alias.ozen:10
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
+info ASM013 callForm list-alias.ozen:10:15-10:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> list-alias.ozen:10
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm list-alias.ozen:11:14-11:27 args=["combine(same)", "same |> combine"]: combine(same) is written in call form; write same |> combine
+--> list-alias.ozen:11
+ |   let stew = combine(same)
+ |              ^~~~~~~~~~~~~
 error SAF001 undercooked list-alias.ozen:11:14-11:27 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-alias.ozen:11
  |   let stew = combine(same)
@@ -14,5 +22,5 @@ error LIN001 doubleUse list-alias.ozen:11:22-11:26 args=["pork"] firstUse list-a
 --> list-alias.ozen:11
  |   let stew = combine(same)
  |                      ^~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=3
 exit 1

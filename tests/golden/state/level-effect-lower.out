@@ -14,5 +14,9 @@ info SCH009 criticalPath level-effect-lower.ozen:12:8-12:13 args=["150 s"]: The 
 --> level-effect-lower.ozen:12
  | recipe stock(servings: 1) {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm level-effect-lower.ozen:18:3-18:19 args=["discard(chilled)", "chilled |> discard"]: discard(chilled) is written in call form; write chilled |> discard
+--> level-effect-lower.ozen:18
+ |   discard(chilled)
+ |   ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

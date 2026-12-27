@@ -6,6 +6,32 @@ warning TYP003 vagueAmount options-unknown-name.ozen:4:23-4:35 args=["salt"]: Th
 --> options-unknown-name.ozen:4
  |   ingredients { salt: [any amount] }
  |                       ^~~~~~~~~~~~
+info ASM013 callForm options-unknown-name.ozen:5:18-5:29 args=["mix([salt])", "[salt] |> mix"]: mix([salt]) is written in call form; write [salt] |> mix
+--> options-unknown-name.ozen:5
+ |   let seasoned = mix([salt])
+ |                  ^~~~~~~~~~~
+error NAM017 unknownDiagnostic options-unknown-name.ozen:8:11-8:21 args=["vagueAmout"]: There is no diagnostic named vagueAmout
+--> options-unknown-name.ozen:8
+ |   allow: [vagueAmout]
+ |           ^~~~~~~~~~
+error NAM017 unknownDiagnostic options-unknown-name.ozen:9:23-9:33 args=["unusedValu"]: There is no diagnostic named unusedValu
+--> options-unknown-name.ozen:9
+ |   warn: [vagueAmount, unusedValu]
+ |                       ^~~~~~~~~~
+error NAM017 unknownDiagnostic options-unknown-name.ozen:12:10-12:20 args=["nosuchName"]: There is no diagnostic named nosuchName
+--> options-unknown-name.ozen:12
+ |   deny: [nosuchName]
+ |          ^~~~~~~~~~
+result error errors=3 warnings=1 infos=2
+exit 1
+warning TYP003 vagueAmount options-unknown-name.ozen:4:23-4:35 args=["salt"]: The amount of salt is vague
+--> options-unknown-name.ozen:4
+ |   ingredients { salt: [any amount] }
+ |                       ^~~~~~~~~~~~
+info ASM013 callForm options-unknown-name.ozen:5:18-5:29 args=["mix([salt])", "[salt] |> mix"]: mix([salt]) is written in call form; write [salt] |> mix
+--> options-unknown-name.ozen:5
+ |   let seasoned = mix([salt])
+ |                  ^~~~~~~~~~~
 error NAM017 unknownDiagnostic options-unknown-name.ozen:8:11-8:21 args=["vagueAmout"]: There is no diagnostic named vagueAmout
 --> options-unknown-name.ozen:8
  |   allow: [vagueAmout]
@@ -19,22 +45,4 @@ error NAM017 unknownDiagnostic options-unknown-name.ozen:12:10-12:20 args=["nosu
  |   deny: [nosuchName]
  |          ^~~~~~~~~~
 result error errors=3 warnings=1 infos=1
-exit 1
-warning TYP003 vagueAmount options-unknown-name.ozen:4:23-4:35 args=["salt"]: The amount of salt is vague
---> options-unknown-name.ozen:4
- |   ingredients { salt: [any amount] }
- |                       ^~~~~~~~~~~~
-error NAM017 unknownDiagnostic options-unknown-name.ozen:8:11-8:21 args=["vagueAmout"]: There is no diagnostic named vagueAmout
---> options-unknown-name.ozen:8
- |   allow: [vagueAmout]
- |           ^~~~~~~~~~
-error NAM017 unknownDiagnostic options-unknown-name.ozen:9:23-9:33 args=["unusedValu"]: There is no diagnostic named unusedValu
---> options-unknown-name.ozen:9
- |   warn: [vagueAmount, unusedValu]
- |                       ^~~~~~~~~~
-error NAM017 unknownDiagnostic options-unknown-name.ozen:12:10-12:20 args=["nosuchName"]: There is no diagnostic named nosuchName
---> options-unknown-name.ozen:12
- |   deny: [nosuchName]
- |          ^~~~~~~~~~
-result error errors=3 warnings=1 infos=0
 exit 1

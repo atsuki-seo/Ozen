@@ -2,6 +2,10 @@ info SCH009 criticalPath servings-make-own-range.ozen:1:8-1:12 args=["60 s"]: Th
 --> servings-make-own-range.ozen:1
  | recipe soup(servings: Count in 2..20 = 4) {
  |        ^~~~
+info ASM013 callForm servings-make-own-range.ozen:5:16-5:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> servings-make-own-range.ozen:5
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
 info SCH009 criticalPath servings-make-own-range.ozen:7:6-7:12 args=["60 s"]: The critical path is 60 s
 --> servings-make-own-range.ozen:7
  | menu dinner {
@@ -10,5 +14,5 @@ error TYP012 rangeViolation servings-make-own-range.ozen:8:34-8:35 args=["servin
 --> servings-make-own-range.ozen:8
  |   let dish = make soup(servings: 1)
  |                                  ^
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

@@ -6,10 +6,30 @@ error TYP006 stateRequired compare-time.ozen:13:18-13:36 args=["steamed", "x", "
 --> compare-time.ozen:13
  |   let tooShort = brief |> soak(3 s) |> steamed
  |                  ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm compare-time.ozen:14:3-14:20 args=["discard(tooShort)", "tooShort |> discard"]: discard(tooShort) is written in call form; write tooShort |> discard
+--> compare-time.ozen:14
+ |   discard(tooShort)
+ |   ^~~~~~~~~~~~~~~~~
+info ASM013 callForm compare-time.ozen:16:3-16:20 args=["discard(halfHour)", "halfHour |> discard"]: discard(halfHour) is written in call form; write halfHour |> discard
+--> compare-time.ozen:16
+ |   discard(halfHour)
+ |   ^~~~~~~~~~~~~~~~~
+info ASM013 callForm compare-time.ozen:18:3-18:16 args=["discard(hour)", "hour |> discard"]: discard(hour) is written in call form; write hour |> discard
+--> compare-time.ozen:18
+ |   discard(hour)
+ |   ^~~~~~~~~~~~~
 info TYP006 stateRequired compare-time.ozen:19:16-19:41 args=["steamed", "x", "vague |> soak(20..40 min)"]: vague |> soak(20..40 min) is not in the state that steamed needs for x
 --> compare-time.ozen:19
  |   let around = vague |> soak(20..40 min) |> steamed
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm compare-time.ozen:20:3-20:18 args=["discard(around)", "around |> discard"]: discard(around) is written in call form; write around |> discard
+--> compare-time.ozen:20
+ |   discard(around)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm compare-time.ozen:22:3-22:17 args=["discard(rinse)", "rinse |> discard"]: discard(rinse) is written in call form; write rinse |> discard
+--> compare-time.ozen:22
+ |   discard(rinse)
+ |   ^~~~~~~~~~~~~~
 error SAF001 undercooked compare-time.ozen:23:17-23:53 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> compare-time.ozen:23
  |   let tooLong = steeped |> soak(1 min) |> quickRinse
@@ -22,6 +42,10 @@ info SCH009 criticalPath compare-time.ozen:25:8-25:14 args=["210 s"]: The critic
 --> compare-time.ozen:25
  | recipe minced {
  |        ^~~~~~
+info ASM013 callForm compare-time.ozen:31:3-31:17 args=["discard(small)", "small |> discard"]: discard(small) is written in call form; write small |> discard
+--> compare-time.ozen:31
+ |   discard(small)
+ |   ^~~~~~~~~~~~~~
 error SAF007 soilServed compare-time.ozen:32:15-32:54 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> compare-time.ozen:32
  |   let large = coarse |> cut(mince, 8 mm) |> fineMince
@@ -30,5 +54,5 @@ error TYP006 stateRequired compare-time.ozen:32:15-32:41 args=["fineMince", "x",
 --> compare-time.ozen:32
  |   let large = coarse |> cut(mince, 8 mm) |> fineMince
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=5 warnings=0 infos=3
+result error errors=5 warnings=0 infos=9
 exit 1

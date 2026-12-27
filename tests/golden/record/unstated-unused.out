@@ -6,9 +6,17 @@ error LIN006 unended unstated-unused.ozen:4:5-4:9 args=["salt", "Salt"]: salt (S
 --> unstated-unused.ozen:4
  |     salt: [unstated]
  |     ^~~~
+info ASM013 callForm unstated-unused.ozen:7:15-7:34 args=["mix([water, sugar])", "[water, sugar] |> mix"]: mix([water, sugar]) is written in call form; write [water, sugar] |> mix
+--> unstated-unused.ozen:7
+ |   let sweet = mix([water, sugar])
+ |               ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-unused.ozen:8:15-8:34 args=["mix([sweet, sugar])", "[sweet, sugar] |> mix"]: mix([sweet, sugar]) is written in call form; write [sweet, sugar] |> mix
+--> unstated-unused.ozen:8
+ |   let again = mix([sweet, sugar])
+ |               ^~~~~~~~~~~~~~~~~~~
 error LIN001 doubleUse unstated-unused.ozen:8:27-8:32 args=["sugar"] firstUse unstated-unused.ozen:7:27-7:32: sugar is used twice
 --> unstated-unused.ozen:8
  |   let again = mix([sweet, sugar])
  |                           ^~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=3
 exit 1

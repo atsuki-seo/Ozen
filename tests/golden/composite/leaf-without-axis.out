@@ -2,18 +2,58 @@ info SCH009 criticalPath leaf-without-axis.ozen:12:8-12:16 args=["1320 s"]: The 
 --> leaf-without-axis.ozen:12
  | recipe notEqual {
  |        ^~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:18:15-18:84 args=["combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])", "[boil(wash(carrot), boilWater(boilingWater), 10 min), sugar] |> combine"]: combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar]) is written in call form; write [boil(wash(carrot), boilWater(boilingWater), 10 min), sugar] |> combine
+--> leaf-without-axis.ozen:18
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:18:24-18:75 args=["boil(wash(carrot), boilWater(boilingWater), 10 min)", "wash(carrot) |> boil(boilWater(boilingWater), 10 min)"]: boil(wash(carrot), boilWater(boilingWater), 10 min) is written in call form; write wash(carrot) |> boil(boilWater(boilingWater), 10 min)
+--> leaf-without-axis.ozen:18
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged leaf-without-axis.ozen:18:24-18:75 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis.ozen:18
  |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:18:29-18:41 args=["wash(carrot)", "carrot |> wash"]: wash(carrot) is written in call form; write carrot |> wash
+--> leaf-without-axis.ozen:18
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                             ^~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:18:43-18:66 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> leaf-without-axis.ozen:18
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                                           ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:19:3-19:13 args=["mix(mixed)", "mixed |> mix"]: mix(mixed) is written in call form; write mixed |> mix
+--> leaf-without-axis.ozen:19
+ |   mix(mixed)
+ |   ^~~~~~~~~~
 info SCH009 criticalPath leaf-without-axis.ozen:21:8-21:13 args=["1260 s"]: The critical path is 1260 s
 --> leaf-without-axis.ozen:21
  | recipe equal {
  |        ^~~~~
+info ASM013 callForm leaf-without-axis.ozen:27:15-27:84 args=["combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])", "[boil(wash(carrot), boilWater(boilingWater), 10 min), sugar] |> combine"]: combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar]) is written in call form; write [boil(wash(carrot), boilWater(boilingWater), 10 min), sugar] |> combine
+--> leaf-without-axis.ozen:27
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:27:24-27:75 args=["boil(wash(carrot), boilWater(boilingWater), 10 min)", "wash(carrot) |> boil(boilWater(boilingWater), 10 min)"]: boil(wash(carrot), boilWater(boilingWater), 10 min) is written in call form; write wash(carrot) |> boil(boilWater(boilingWater), 10 min)
+--> leaf-without-axis.ozen:27
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged leaf-without-axis.ozen:27:24-27:75 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis.ozen:27
  |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:27:29-27:41 args=["wash(carrot)", "carrot |> wash"]: wash(carrot) is written in call form; write carrot |> wash
+--> leaf-without-axis.ozen:27
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                             ^~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:27:43-27:66 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> leaf-without-axis.ozen:27
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                                           ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:28:3-28:17 args=["keepHot(mixed)", "mixed |> keepHot"]: keepHot(mixed) is written in call form; write mixed |> keepHot
+--> leaf-without-axis.ozen:28
+ |   keepHot(mixed)
+ |   ^~~~~~~~~~~~~~
 error TYP006 stateRequired leaf-without-axis.ozen:28:11-28:16 args=["keepHot", "x", "mixed"]: mixed is not in the state that keepHot needs for x
 --> leaf-without-axis.ozen:28
  |   keepHot(mixed)
@@ -22,10 +62,30 @@ info SCH009 criticalPath leaf-without-axis.ozen:30:8-30:15 args=["1260 s"]: The 
 --> leaf-without-axis.ozen:30
  | recipe ordered {
  |        ^~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:36:15-36:84 args=["combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])", "[boil(wash(carrot), boilWater(boilingWater), 10 min), sugar] |> combine"]: combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar]) is written in call form; write [boil(wash(carrot), boilWater(boilingWater), 10 min), sugar] |> combine
+--> leaf-without-axis.ozen:36
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:36:24-36:75 args=["boil(wash(carrot), boilWater(boilingWater), 10 min)", "wash(carrot) |> boil(boilWater(boilingWater), 10 min)"]: boil(wash(carrot), boilWater(boilingWater), 10 min) is written in call form; write wash(carrot) |> boil(boilWater(boilingWater), 10 min)
+--> leaf-without-axis.ozen:36
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged leaf-without-axis.ozen:36:24-36:75 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis.ozen:36
  |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:36:29-36:41 args=["wash(carrot)", "carrot |> wash"]: wash(carrot) is written in call form; write carrot |> wash
+--> leaf-without-axis.ozen:36
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                             ^~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:36:43-36:66 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> leaf-without-axis.ozen:36
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                                           ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:37:3-37:18 args=["holdWarm(mixed)", "mixed |> holdWarm"]: holdWarm(mixed) is written in call form; write mixed |> holdWarm
+--> leaf-without-axis.ozen:37
+ |   holdWarm(mixed)
+ |   ^~~~~~~~~~~~~~~
 error TYP006 stateRequired leaf-without-axis.ozen:37:12-37:17 args=["holdWarm", "x", "mixed"]: mixed is not in the state that holdWarm needs for x
 --> leaf-without-axis.ozen:37
  |   holdWarm(mixed)
@@ -34,14 +94,34 @@ info SCH009 criticalPath leaf-without-axis.ozen:39:8-39:11 args=["1260 s"]: The 
 --> leaf-without-axis.ozen:39
  | recipe has {
  |        ^~~
+info ASM013 callForm leaf-without-axis.ozen:45:15-45:84 args=["combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])", "[boil(wash(carrot), boilWater(boilingWater), 10 min), sugar] |> combine"]: combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar]) is written in call form; write [boil(wash(carrot), boilWater(boilingWater), 10 min), sugar] |> combine
+--> leaf-without-axis.ozen:45
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:45:24-45:75 args=["boil(wash(carrot), boilWater(boilingWater), 10 min)", "wash(carrot) |> boil(boilWater(boilingWater), 10 min)"]: boil(wash(carrot), boilWater(boilingWater), 10 min) is written in call form; write wash(carrot) |> boil(boilWater(boilingWater), 10 min)
+--> leaf-without-axis.ozen:45
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged leaf-without-axis.ozen:45:24-45:75 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis.ozen:45
  |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:45:29-45:41 args=["wash(carrot)", "carrot |> wash"]: wash(carrot) is written in call form; write carrot |> wash
+--> leaf-without-axis.ozen:45
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                             ^~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:45:43-45:66 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> leaf-without-axis.ozen:45
+ |   let mixed = combine([boil(wash(carrot), boilWater(boilingWater), 10 min), sugar])
+ |                                           ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis.ozen:46:3-46:15 args=["drain(mixed)", "mixed |> drain"]: drain(mixed) is written in call form; write mixed |> drain
+--> leaf-without-axis.ozen:46
+ |   drain(mixed)
+ |   ^~~~~~~~~~~~
 error TYP006 stateRequired leaf-without-axis.ozen:46:9-46:14 args=["drain", "x", "mixed"]: mixed is not in the state that drain needs for x
 --> leaf-without-axis.ozen:46
  |   drain(mixed)
  |         ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=8
+result error errors=3 warnings=0 infos=28
 exit 1

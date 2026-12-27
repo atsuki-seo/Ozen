@@ -2,9 +2,13 @@ info SCH009 criticalPath range-units-mixed.ozen:1:8-1:18 args=["30 s"]: The crit
 --> range-units-mixed.ozen:1
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
+info ASM013 callForm range-units-mixed.ozen:5:15-5:43 args=["fry(egg |> crack, 3 ml..5 g)", "egg |> crack |> fry(3 ml..5 g)"]: fry(egg |> crack, 3 ml..5 g) is written in call form; write egg |> crack |> fry(3 ml..5 g)
+--> range-units-mixed.ozen:5
+ |   let fried = fry(egg |> crack, 3 ml..5 g)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP001 dimension range-units-mixed.ozen:5:33-5:42 args=["Volume", "Mass"]: The dimensions differ (Volume and Mass)
 --> range-units-mixed.ozen:5
  |   let fried = fry(egg |> crack, 3 ml..5 g)
  |                                 ^~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

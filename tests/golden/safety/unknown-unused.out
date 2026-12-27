@@ -18,14 +18,26 @@ info SCH009 criticalPath unknown-unused.ozen:19:8-19:18 args=["180 s"]: The crit
 --> unknown-unused.ozen:19
  | recipe chopSlices {
  |        ^~~~~~~~~~
+info ASM013 callForm unknown-unused.ozen:24:16-24:39 args=["cut(chop, style: slice)", "chop |> cut(style: slice)"]: cut(chop, style: slice) is written in call form; write chop |> cut(style: slice)
+--> unknown-unused.ozen:24
+ |   let sliced = cut(chop, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-unused.ozen:24:16-24:39 args=["Chop", "raw"]: Chop is undercooked (raw)
 --> unknown-unused.ozen:24
  |   let sliced = cut(chop, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-unused.ozen:25:15-25:31 args=["cut(lard, 5 min)", "lard |> cut(5 min)"]: cut(lard, 5 min) is written in call form; write lard |> cut(5 min)
+--> unknown-unused.ozen:25
+ |   let fried = cut(lard, 5 min)
+ |               ^~~~~~~~~~~~~~~~
 error TYP015 type unknown-unused.ozen:25:25-25:30 args=["CutStyle", "Quantity"]: The types differ (CutStyle and Quantity)
 --> unknown-unused.ozen:25
  |   let fried = cut(lard, 5 min)
  |                         ^~~~~
+info ASM013 callForm unknown-unused.ozen:26:3-26:17 args=["discard(fried)", "fried |> discard"]: discard(fried) is written in call form; write fried |> discard
+--> unknown-unused.ozen:26
+ |   discard(fried)
+ |   ^~~~~~~~~~~~~~
 info SCH009 criticalPath unknown-unused.ozen:28:8-28:17 args=["0 s"]: The critical path is 0 s
 --> unknown-unused.ozen:28
  | recipe lardCubes {
@@ -34,5 +46,5 @@ error NAM001 undefined unknown-unused.ozen:32:15-32:19 args=["dise", "dice"]: di
 --> unknown-unused.ozen:32
  |   let cubed = dise(lard)
  |               ^~~~
-result error errors=5 warnings=1 infos=3
+result error errors=5 warnings=1 infos=6
 exit 1

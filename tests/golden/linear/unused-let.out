@@ -2,9 +2,21 @@ info SCH009 criticalPath unused-let.ozen:1:8-1:18 args=["300 s"]: The critical p
 --> unused-let.ozen:1
  | recipe onionSalad {
  |        ^~~~~~~~~~
+info ASM013 callForm unused-let.ozen:6:21-6:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unused-let.ozen:6
+ |   let onionPeeled = peel(onion)
+ |                     ^~~~~~~~~~~
 error LIN006 unended unused-let.ozen:7:7-7:19 args=["carrotPeeled", "Carrot<skin: removed>"]: carrotPeeled (Carrot<skin: removed>) never ends: serve it, give it to a step, store it or discard it
 --> unused-let.ozen:7
  |   let carrotPeeled = peel(carrot)
  |       ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm unused-let.ozen:7:22-7:34 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> unused-let.ozen:7
+ |   let carrotPeeled = peel(carrot)
+ |                      ^~~~~~~~~~~~
+info ASM013 callForm unused-let.ozen:8:16-8:45 args=["cut(onionPeeled, slice, 2 mm)", "onionPeeled |> cut(slice, 2 mm)"]: cut(onionPeeled, slice, 2 mm) is written in call form; write onionPeeled |> cut(slice, 2 mm)
+--> unused-let.ozen:8
+ |   let sliced = cut(onionPeeled, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=4
 exit 1

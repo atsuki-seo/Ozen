@@ -1,3 +1,7 @@
+info ASM013 callForm preheat-max-temp.ozen:14:17-14:30 args=["roast(potato)", "potato |> roast"]: roast(potato) is written in call form; write potato |> roast
+--> preheat-max-temp.ozen:14
+ |   let roasted = roast(potato)
+ |                 ^~~~~~~~~~~~~
 error KIT002 requiresUnmet preheat-max-temp.ozen:14:17-14:30 args=["HeatSource<oven, heated: 200 degC>"]: The kitchen has no HeatSource<oven, heated: 200 degC>
 --> preheat-max-temp.ozen:14
  |   let roasted = roast(potato)
@@ -6,5 +10,5 @@ error SAF007 soilServed preheat-max-temp.ozen:14:17-14:30 args=["Potato"]: The P
 --> preheat-max-temp.ozen:14
  |   let roasted = roast(potato)
  |                 ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1

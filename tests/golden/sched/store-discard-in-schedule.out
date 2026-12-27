@@ -6,9 +6,25 @@ schedule teishoku level=1 cooks=1
   240..270 (246) %5 discard by cook1
   270..300 (276) %8 discard by cook1
   total 300
+info ASM013 callForm store-discard-in-schedule.ozen:8:3-8:14 args=["store(rest)", "rest |> store"]: store(rest) is written in call form; write rest |> store
+--> store-discard-in-schedule.ozen:8
+ |   store(rest)
+ |   ^~~~~~~~~~~
+info ASM013 callForm store-discard-in-schedule.ozen:9:16-9:29 args=["wash(portion)", "portion |> wash"]: wash(portion) is written in call form; write portion |> wash
+--> store-discard-in-schedule.ozen:9
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
+info ASM013 callForm store-discard-in-schedule.ozen:10:3-10:18 args=["discard(washed)", "washed |> discard"]: discard(washed) is written in call form; write washed |> discard
+--> store-discard-in-schedule.ozen:10
+ |   discard(washed)
+ |   ^~~~~~~~~~~~~~~
 error SAF007 soilServed store-discard-in-schedule.ozen:11:37-11:57 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> store-discard-in-schedule.ozen:11
  |   let (carrotPortion, carrotRest) = split(carrot, 1 pcs)
  |                                     ^~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+info ASM013 callForm store-discard-in-schedule.ozen:12:3-12:22 args=["discard(carrotRest)", "carrotRest |> discard"]: discard(carrotRest) is written in call form; write carrotRest |> discard
+--> store-discard-in-schedule.ozen:12
+ |   discard(carrotRest)
+ |   ^~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=4
 exit 1

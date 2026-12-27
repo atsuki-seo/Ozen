@@ -10,10 +10,14 @@ info ASM007 provisionalValue relative-import.ozen:13:5-13:45 args=["plate"]: The
 --> relative-import.ozen:13
  |     plate perPerson on SoupBowl { simmered }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm relative-import.ozen:23:18-23:38 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> relative-import.ozen:23
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged relative-import.ozen:23:18-23:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> relative-import.ozen:23
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=5
 exit 0

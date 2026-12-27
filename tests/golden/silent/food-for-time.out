@@ -2,9 +2,13 @@ info SCH009 criticalPath food-for-time.ozen:2:8-2:15 args=["0 s"]: The critical 
 --> food-for-time.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
+info ASM013 callForm food-for-time.ozen:7:3-7:22 args=["fry(cabbage, onion)", "cabbage |> fry(onion)"]: fry(cabbage, onion) is written in call form; write cabbage |> fry(onion)
+--> food-for-time.ozen:7
+ |   fry(cabbage, onion)
+ |   ^~~~~~~~~~~~~~~~~~~
 error TYP015 type food-for-time.ozen:7:16-7:21 args=["Quantity", "Food"]: The types differ (Quantity and Food)
 --> food-for-time.ozen:7
  |   fry(cabbage, onion)
  |                ^~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

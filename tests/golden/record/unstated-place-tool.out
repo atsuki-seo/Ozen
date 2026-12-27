@@ -18,9 +18,13 @@ error REC004 positionMissing unstated-place-tool.ozen:7:3-7:48 args=["warmIn"]: 
 --> unstated-place-tool.ozen:7
  |   let warmed = warmIn(dashi, [unstated], 1 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-place-tool.ozen:7:16-7:48 args=["warmIn(dashi, [unstated], 1 min)", "dashi |> warmIn([unstated], 1 min)"]: warmIn(dashi, [unstated], 1 min) is written in call form; write dashi |> warmIn([unstated], 1 min)
+--> unstated-place-tool.ozen:7
+ |   let warmed = warmIn(dashi, [unstated], 1 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP024 unstatedPlace unstated-place-tool.ozen:7:30-7:40: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place-tool.ozen:7
  |   let warmed = warmIn(dashi, [unstated], 1 min)
  |                              ^~~~~~~~~~
-result error errors=5 warnings=0 infos=1
+result error errors=5 warnings=0 infos=2
 exit 1

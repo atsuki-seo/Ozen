@@ -8,5 +8,21 @@ info SCH009 criticalPath fillet-yield.ozen:23:8-23:16 args=["180 s"]: The critic
 --> fillet-yield.ozen:23
  | recipe simesaba {
  |        ^~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm fillet-yield.ozen:25:29-25:42 args=["fillet3(saba)", "saba |> fillet3"]: fillet3(saba) is written in call form; write saba |> fillet3
+--> fillet-yield.ozen:25
+ |   let (body, head, bones) = fillet3(saba)
+ |                             ^~~~~~~~~~~~~
+info ASM013 callForm fillet-yield.ozen:26:16-26:39 args=["cut(body, style: slice)", "body |> cut(style: slice)"]: cut(body, style: slice) is written in call form; write body |> cut(style: slice)
+--> fillet-yield.ozen:26
+ |   let sliced = cut(body, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm fillet-yield.ozen:27:3-27:14 args=["store(head)", "head |> store"]: store(head) is written in call form; write head |> store
+--> fillet-yield.ozen:27
+ |   store(head)
+ |   ^~~~~~~~~~~
+info ASM013 callForm fillet-yield.ozen:28:3-28:17 args=["discard(bones)", "bones |> discard"]: discard(bones) is written in call form; write bones |> discard
+--> fillet-yield.ozen:28
+ |   discard(bones)
+ |   ^~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0

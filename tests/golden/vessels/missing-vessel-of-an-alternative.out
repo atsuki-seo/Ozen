@@ -2,6 +2,10 @@ info ASM007 provisionalValue missing-vessel-of-an-alternative.ozen:6:16-6:26 arg
 --> missing-vessel-of-an-alternative.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm missing-vessel-of-an-alternative.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> missing-vessel-of-an-alternative.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked missing-vessel-of-an-alternative.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> missing-vessel-of-an-alternative.ozen:6
  |   let washed = wash(rice)
@@ -22,5 +26,5 @@ info ASM007 provisionalValue missing-vessel-of-an-alternative.ozen:11:5-11:31 ar
 --> missing-vessel-of-an-alternative.ozen:11
  |     plate perPerson { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=6
 exit 1

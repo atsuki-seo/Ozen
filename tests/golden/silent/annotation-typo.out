@@ -10,9 +10,13 @@ error NAM022 unknownAnnotation annotation-typo.ozen:7:34-7:50 args=["vesel"]: @v
 --> annotation-typo.ozen:7
  | recipe soup(servings: Count = 2) @vesel(SoupBowl) {
  |                                  ^~~~~~~~~~~~~~~~
+info ASM013 callForm annotation-typo.ozen:11:17-11:29 args=["fluff(cream)", "cream |> fluff"]: fluff(cream) is written in call form; write cream |> fluff
+--> annotation-typo.ozen:11
+ |   let whipped = fluff(cream) @useWithn(5 min)
+ |                 ^~~~~~~~~~~~
 error NAM022 unknownAnnotation annotation-typo.ozen:11:30-11:46 args=["useWithn"]: @useWithn is neither a built-in annotation nor a property that names one
 --> annotation-typo.ozen:11
  |   let whipped = fluff(cream) @useWithn(5 min)
  |                              ^~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=2
 exit 1

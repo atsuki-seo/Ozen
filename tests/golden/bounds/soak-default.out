@@ -2,9 +2,21 @@ info SCH009 criticalPath soak-default.ozen:1:8-1:13 args=["1800 s"]: The critica
 --> soak-default.ozen:1
  | recipe lunch {
  |        ^~~~~
+info ASM013 callForm soak-default.ozen:6:16-6:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> soak-default.ozen:6
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm soak-default.ozen:7:16-7:36 args=["cut(cucumber, slice)", "cucumber |> cut(slice)"]: cut(cucumber, slice) is written in call form; write cucumber |> cut(slice)
+--> soak-default.ozen:7
+ |   let sliced = cut(cucumber, slice)
+ |                ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm soak-default.ozen:8:14-8:39 args=["combine([soaked, sliced])", "[soaked, sliced] |> combine"]: combine([soaked, sliced]) is written in call form; write [soaked, sliced] |> combine
+--> soak-default.ozen:8
+ |   let dish = combine([soaked, sliced])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked soak-default.ozen:8:14-8:39 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> soak-default.ozen:8
  |   let dish = combine([soaked, sliced])
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=4
 exit 1

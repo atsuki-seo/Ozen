@@ -18,9 +18,13 @@ info SCH009 criticalPath servings-unknown-condition.ozen:23:8-23:13 args=["30 s"
 --> servings-unknown-condition.ozen:23
  | recipe plain {
  |        ^~~~~
+info ASM013 callForm servings-unknown-condition.ozen:27:3-27:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> servings-unknown-condition.ozen:27
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
 error NAM001 undefined servings-unknown-condition.ozen:28:10-28:18 args=["servings"]: servings is not defined
 --> servings-unknown-condition.ozen:28
  |   repeat servings { let apple = wash(rice) }
  |          ^~~~~~~~
-result error errors=4 warnings=0 infos=2
+result error errors=4 warnings=0 infos=3
 exit 1

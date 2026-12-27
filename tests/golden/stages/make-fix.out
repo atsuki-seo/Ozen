@@ -2,10 +2,18 @@ info ASM007 provisionalValue make-fix.ozen:3:13-3:35 args=["cut"]: The time to c
 --> make-fix.ozen:3
  |   let cut = cut(base, slice, 3 mm)
  |             ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-fix.ozen:3:13-3:35 args=["cut(base, slice, 3 mm)", "base |> cut(slice, 3 mm)"] via make-fix.ozen:13:15-13:52: cut(base, slice, 3 mm) is written in call form; write base |> cut(slice, 3 mm)
+--> make-fix.ozen:3
+ |   let cut = cut(base, slice, 3 mm)
+ |             ^~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired make-fix.ozen:3:17-3:21 args=["cut", "x", "base"] via make-fix.ozen:13:15-13:52: base is not in the state that cut needs for x
 --> make-fix.ozen:3
  |   let cut = cut(base, slice, 3 mm)
  |                 ^~~~
+info ASM013 callForm make-fix.ozen:9:13-9:36 args=["cut(onion, slice, 3 mm)", "onion |> cut(slice, 3 mm)"]: cut(onion, slice, 3 mm) is written in call form; write onion |> cut(slice, 3 mm)
+--> make-fix.ozen:9
+ |   let cut = cut(onion, slice, 3 mm)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired make-fix.ozen:9:17-9:22 args=["cut", "x", "onion"] fixes=["onion |> peel"]: onion is not in the state that cut needs for x
 --> make-fix.ozen:9
  |   let cut = cut(onion, slice, 3 mm)
@@ -22,5 +30,5 @@ info ASM007 provisionalValue make-fix.ozen:16:5-16:38 args=["plate"]: The time t
 --> make-fix.ozen:16
  |     plate perPerson on Bowl { apple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=4
+result error errors=2 warnings=0 infos=6
 exit 1

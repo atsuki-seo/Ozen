@@ -2,6 +2,10 @@ info SCH009 criticalPath not-judged-menu.ozen:2:8-2:12 args=["180 s"]: The criti
 --> not-judged-menu.ozen:2
  | recipe prep {
  |        ^~~~
+info ASM013 callForm not-judged-menu.ozen:4:13-4:55 args=["combine([tofu |> cut(dice, 15 mm), water])", "[tofu |> cut(dice, 15 mm), water] |> combine"]: combine([tofu |> cut(dice, 15 mm), water]) is written in call form; write [tofu |> cut(dice, 15 mm), water] |> combine
+--> not-judged-menu.ozen:4
+ |   let pot = combine([tofu |> cut(dice, 15 mm), water])
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath not-judged-menu.ozen:6:6-6:12 args=["540 s"]: The critical path is 540 s
 --> not-judged-menu.ozen:6
  | menu dinner {
@@ -11,5 +15,5 @@ info EST016 heatingNotJudged not-judged-menu.ozen:8:14-8:34 args=["simmer", "Tof
  |   let soup = raw |> simmer(5 min)
  |              ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

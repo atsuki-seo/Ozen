@@ -6,5 +6,13 @@ schedule porkSaute level=2 cooks=1
   360..480 (420) wipe stove#1 after use by cook1 [stove#1]
   480..660 (540) wash pan#1 after oil by cook1 [sink#1, pan#1]
   total 660
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm wipe-places.ozen:24:17-24:27 args=["trim(pork)", "pork |> trim"]: trim(pork) is written in call form; write pork |> trim
+--> wipe-places.ozen:24
+ |   let trimmed = trim(pork)
+ |                 ^~~~~~~~~~
+info ASM013 callForm wipe-places.ozen:25:16-25:29 args=["sear(trimmed)", "trimmed |> sear"]: sear(trimmed) is written in call form; write trimmed |> sear
+--> wipe-places.ozen:25
+ |   let seared = sear(trimmed)
+ |                ^~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

@@ -2,6 +2,10 @@ info SCH009 criticalPath list-fail.ozen:5:8-5:20 args=["180 s"]: The critical pa
 --> list-fail.ozen:5
  | recipe vegetableCup {
  |        ^~~~~~~~~~~~
+info ASM013 callForm list-fail.ozen:11:16-11:38 args=["fill([carrot, peeled])", "[carrot, peeled] |> fill"]: fill([carrot, peeled]) is written in call form; write [carrot, peeled] |> fill
+--> list-fail.ozen:11
+ |   let filled = fill([carrot, peeled])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed list-fail.ozen:11:16-11:38 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-fail.ozen:11
  |   let filled = fill([carrot, peeled])
@@ -10,5 +14,5 @@ error TYP006 stateRequired list-fail.ozen:11:30-11:36 args=["fill", "x", "peeled
 --> list-fail.ozen:11
  |   let filled = fill([carrot, peeled])
  |                              ^~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

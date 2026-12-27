@@ -10,9 +10,25 @@ info SCH009 criticalPath ten-outputs.ozen:23:8-23:12 args=["60 s"]: The critical
 --> ten-outputs.ozen:23
  | recipe nine {
  |        ^~~~
+info ASM013 callForm ten-outputs.ozen:25:46-25:56 args=["cut9(saba)", "saba |> cut9"]: cut9(saba) is written in call form; write saba |> cut9
+--> ten-outputs.ozen:25
+ |   let (a1, a2, a3, a4, a5, a6, a7, a8, a9) = cut9(saba)
+ |                                              ^~~~~~~~~~
+info ASM013 callForm ten-outputs.ozen:26:3-26:12 args=["store(a9)", "a9 |> store"]: store(a9) is written in call form; write a9 |> store
+--> ten-outputs.ozen:26
+ |   store(a9)
+ |   ^~~~~~~~~
 info SCH009 criticalPath ten-outputs.ozen:28:8-28:11 args=["60 s"]: The critical path is 60 s
 --> ten-outputs.ozen:28
  | recipe ten {
  |        ^~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm ten-outputs.ozen:30:51-30:62 args=["cut10(saba)", "saba |> cut10"]: cut10(saba) is written in call form; write saba |> cut10
+--> ten-outputs.ozen:30
+ |   let (b1, b2, b3, b4, b5, b6, b7, b8, b9, b10) = cut10(saba)
+ |                                                   ^~~~~~~~~~~
+info ASM013 callForm ten-outputs.ozen:31:3-31:13 args=["store(b10)", "b10 |> store"]: store(b10) is written in call form; write b10 |> store
+--> ten-outputs.ozen:31
+ |   store(b10)
+ |   ^~~~~~~~~~
+result ok errors=0 warnings=0 infos=6
 exit 0

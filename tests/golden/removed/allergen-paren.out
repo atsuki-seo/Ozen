@@ -22,10 +22,18 @@ error SAF008 safetyUnknown allergen-paren.ozen:14:5-14:15 args=["Fu", "SYN018"]:
 --> allergen-paren.ozen:14
  |     fu: Fu 5 g
  |     ^~~~~~~~~~
+info ASM013 callForm allergen-paren.ozen:17:16-17:58 args=["boil(udon, boilWater(boilingWater), 3 min)", "udon |> boil(boilWater(boilingWater), 3 min)"]: boil(udon, boilWater(boilingWater), 3 min) is written in call form; write udon |> boil(boilWater(boilingWater), 3 min)
+--> allergen-paren.ozen:17
+ |   let cooked = boil(udon, boilWater(boilingWater), 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged allergen-paren.ozen:17:16-17:58 args=["boil", "UdonC", "done"]: boil is not checked against the estimates for UdonC at done, for which they have no heating data; check that it is cooked through
 --> allergen-paren.ozen:17
  |   let cooked = boil(udon, boilWater(boilingWater), 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm allergen-paren.ozen:17:27-17:50 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> allergen-paren.ozen:17
+ |   let cooked = boil(udon, boilWater(boilingWater), 3 min)
+ |                           ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=4 warnings=0 infos=2
+result error errors=4 warnings=0 infos=4
 exit 1

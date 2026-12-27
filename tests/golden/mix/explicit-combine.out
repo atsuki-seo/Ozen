@@ -9,5 +9,21 @@ info SCH009 criticalPath explicit-combine.ozen:2:8-2:13 args=["180 s"]: The crit
 --> explicit-combine.ozen:2
  | recipe juice {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm explicit-combine.ozen:7:22-7:35 args=["blend(berry1)", "berry1 |> blend"]: blend(berry1) is written in call form; write berry1 |> blend
+--> explicit-combine.ozen:7
+ |   let blendedFirst = blend(berry1)
+ |                      ^~~~~~~~~~~~~
+info ASM013 callForm explicit-combine.ozen:8:23-8:36 args=["blend(berry2)", "berry2 |> blend"]: blend(berry2) is written in call form; write berry2 |> blend
+--> explicit-combine.ozen:8
+ |   let blendedSecond = blend(berry2)
+ |                       ^~~~~~~~~~~~~
+info ASM013 callForm explicit-combine.ozen:9:14-9:52 args=["combine([blendedFirst, blendedSecond])", "[blendedFirst, blendedSecond] |> combine"]: combine([blendedFirst, blendedSecond]) is written in call form; write [blendedFirst, blendedSecond] |> combine
+--> explicit-combine.ozen:9
+ |   let both = combine([blendedFirst, blendedSecond])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm explicit-combine.ozen:10:18-10:29 args=["blend(both)", "both |> blend"]: blend(both) is written in call form; write both |> blend
+--> explicit-combine.ozen:10
+ |   let smoothie = blend(both)
+ |                  ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0

@@ -7,9 +7,37 @@ schedule teishoku level=2 cooks=2
   480..720 (720) %3 trim by cook1 [board#2]
   1440..1620 (1620) %8 sear by cook1 [stove#1, pan#1]
   total 1620
+info ASM013 callForm prefer-fewer-washes.ozen:25:18-25:31 args=["fold(lettuce)", "lettuce |> fold"]: fold(lettuce) is written in call form; write lettuce |> fold
+--> prefer-fewer-washes.ozen:25
+ |   let lettuce0 = fold(lettuce)
+ |                  ^~~~~~~~~~~~~
+info ASM013 callForm prefer-fewer-washes.ozen:26:18-26:32 args=["trim(lettuce0)", "lettuce0 |> trim"]: trim(lettuce0) is written in call form; write lettuce0 |> trim
+--> prefer-fewer-washes.ozen:26
+ |   let lettuce1 = trim(lettuce0)
+ |                  ^~~~~~~~~~~~~~
+info ASM013 callForm prefer-fewer-washes.ozen:27:18-27:31 args=["trim(cabbage)", "cabbage |> trim"]: trim(cabbage) is written in call form; write cabbage |> trim
+--> prefer-fewer-washes.ozen:27
+ |   let cabbage0 = trim(cabbage)
+ |                  ^~~~~~~~~~~~~
+info ASM013 callForm prefer-fewer-washes.ozen:28:18-28:32 args=["fold(cabbage0)", "cabbage0 |> fold"]: fold(cabbage0) is written in call form; write cabbage0 |> fold
+--> prefer-fewer-washes.ozen:28
+ |   let cabbage1 = fold(cabbage0)
+ |                  ^~~~~~~~~~~~~~
+info ASM013 callForm prefer-fewer-washes.ozen:29:15-29:25 args=["sear(tofu)", "tofu |> sear"]: sear(tofu) is written in call form; write tofu |> sear
+--> prefer-fewer-washes.ozen:29
+ |   let tofu0 = sear(tofu)
+ |               ^~~~~~~~~~
+info ASM013 callForm prefer-fewer-washes.ozen:30:17-30:29 args=["trim(carrot)", "carrot |> trim"]: trim(carrot) is written in call form; write carrot |> trim
+--> prefer-fewer-washes.ozen:30
+ |   let carrot0 = trim(carrot)
+ |                 ^~~~~~~~~~~~
+info ASM013 callForm prefer-fewer-washes.ozen:31:17-31:30 args=["stew(carrot0)", "carrot0 |> stew"]: stew(carrot0) is written in call form; write carrot0 |> stew
+--> prefer-fewer-washes.ozen:31
+ |   let carrot1 = stew(carrot0)
+ |                 ^~~~~~~~~~~~~
 error SAF007 soilServed prefer-fewer-washes.ozen:32:13-32:49 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> prefer-fewer-washes.ozen:32
  |   let all = [lettuce1, cabbage1, tofu0, carrot1]
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=7
 exit 1

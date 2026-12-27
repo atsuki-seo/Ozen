@@ -9,6 +9,10 @@ info ASM007 provisionalValue choose-plate.ozen:6:16-6:26 args=["wash"]: The time
 --> choose-plate.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm choose-plate.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> choose-plate.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked choose-plate.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> choose-plate.ozen:6
  |   let washed = wash(rice)
@@ -21,5 +25,5 @@ info ASM007 provisionalValue choose-plate.ozen:12:5-12:52 args=["plate"]: The ti
 --> choose-plate.ozen:12
  |     plate perPerson on FlatPlate { staple, leaves }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=4
 exit 1

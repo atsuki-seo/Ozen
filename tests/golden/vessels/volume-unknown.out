@@ -1,3 +1,7 @@
+info ASM013 callForm volume-unknown.ozen:18:14-18:46 args=["simmer([dashi, cabbage], 10 min)", "[dashi, cabbage] |> simmer(10 min)"]: simmer([dashi, cabbage], 10 min) is written in call form; write [dashi, cabbage] |> simmer(10 min)
+--> volume-unknown.ozen:18
+ |   let soup = simmer([dashi, cabbage], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged volume-unknown.ozen:18:14-18:46 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> volume-unknown.ozen:18
  |   let soup = simmer([dashi, cabbage], 10 min)
@@ -11,5 +15,5 @@ info SCH001 vesselOverflow volume-unknown.ozen:20:35-20:39 args=["SoupBowl", "30
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

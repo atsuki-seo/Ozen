@@ -5,5 +5,9 @@ info SCH009 criticalPath alias-all-fatty.ozen:3:8-3:16 args=["0 s"]: The critica
 --> alias-all-fatty.ozen:3
  | recipe yakiniku {
  |        ^~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm alias-all-fatty.ozen:5:17-5:31 args=["braise(karubi)", "karubi |> braise"]: braise(karubi) is written in call form; write karubi |> braise
+--> alias-all-fatty.ozen:5
+ |   let braised = braise(karubi)
+ |                 ^~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

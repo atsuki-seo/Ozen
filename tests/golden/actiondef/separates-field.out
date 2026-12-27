@@ -22,6 +22,10 @@ info SCH009 criticalPath separates-field.ozen:37:8-37:15 args=["600 s"]: The cri
 --> separates-field.ozen:37
  | recipe poached {
  |        ^~~~~~~
+info ASM013 callForm separates-field.ozen:42:16-42:42 args=["poach(pork, water, 10 min)", "pork |> poach(water, 10 min)"]: poach(pork, water, 10 min) is written in call form; write pork |> poach(water, 10 min)
+--> separates-field.ozen:42
+ |   let cooked = poach(pork, water, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged separates-field.ozen:42:16-42:42 args=["poach", "Pork", "done"]: poach is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> separates-field.ozen:42
  |   let cooked = poach(pork, water, 10 min)
@@ -30,10 +34,14 @@ info SCH009 criticalPath separates-field.ozen:44:8-44:15 args=["300 s"]: The cri
 --> separates-field.ozen:44
  | recipe drained {
  |        ^~~~~~~
+info ASM013 callForm separates-field.ozen:50:16-50:50 args=["drainBoth(tofu, water, oil, 5 min)", "tofu |> drainBoth(water, oil, 5 min)"]: drainBoth(tofu, water, oil, 5 min) is written in call form; write tofu |> drainBoth(water, oil, 5 min)
+--> separates-field.ozen:50
+ |   let cooked = drainBoth(tofu, water, oil, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged separates-field.ozen:50:16-50:50 args=["drainBoth", "Tofu", "done"]: drainBoth is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> separates-field.ozen:50
  |   let cooked = drainBoth(tofu, water, oil, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=5 warnings=0 infos=4
+result error errors=5 warnings=0 infos=6
 exit 1

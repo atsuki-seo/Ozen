@@ -2,5 +2,9 @@ info SCH009 criticalPath amount-none.ozen:1:8-1:13 args=["120 s"]: The critical 
 --> amount-none.ozen:1
  | recipe salad {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm amount-none.ozen:5:15-5:26 args=["mix(wakame)", "wakame |> mix"]: mix(wakame) is written in call form; write wakame |> mix
+--> amount-none.ozen:5
+ |   let mixed = mix(wakame)
+ |               ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

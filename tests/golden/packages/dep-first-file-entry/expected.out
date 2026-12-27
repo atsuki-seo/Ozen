@@ -8,9 +8,17 @@ info SCH009 criticalPath soups.ozen:3:8-3:17 args=["30 s"]: The critical path is
 --> soups.ozen:3
  | recipe clearSoup {
  |        ^~~~~~~~~
+info ASM013 callForm soups.ozen:5:3-5:18 args=["discard(bonito)", "bonito |> discard"]: discard(bonito) is written in call form; write bonito |> discard
+--> soups.ozen:5
+ |   discard(bonito)
+ |   ^~~~~~~~~~~~~~~
 info SCH009 criticalPath soups.ozen:7:8-7:16 args=["30 s"]: The critical path is 30 s
 --> soups.ozen:7
  | recipe misoSoup {
  |        ^~~~~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm soups.ozen:9:3-9:16 args=["discard(miso)", "miso |> discard"]: discard(miso) is written in call form; write miso |> discard
+--> soups.ozen:9
+ |   discard(miso)
+ |   ^~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

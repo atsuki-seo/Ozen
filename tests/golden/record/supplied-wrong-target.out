@@ -16,6 +16,10 @@ error TYP025 recordMark supplied-wrong-target.ozen:5:99-5:133 args=["supplied", 
 --> supplied-wrong-target.ozen:5
  | recipe one(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) @supplied(ingredient, reason: "r") {
  |                                                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-wrong-target.ozen:7:16-7:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> supplied-wrong-target.ozen:7
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged supplied-wrong-target.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> supplied-wrong-target.ozen:7
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
@@ -38,6 +42,10 @@ error TYP025 recordMark supplied-wrong-target.ozen:9:99-9:129 args=["supplied", 
 --> supplied-wrong-target.ozen:9
  | recipe two(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) @supplied(amount, reason: "r") {
  |                                                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-wrong-target.ozen:11:16-11:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> supplied-wrong-target.ozen:11
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged supplied-wrong-target.ozen:11:16-11:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> supplied-wrong-target.ozen:11
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
@@ -60,6 +68,10 @@ error TYP025 recordMark supplied-wrong-target.ozen:13:101-13:130 args=["supplied
 --> supplied-wrong-target.ozen:13
  | recipe three(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) @supplied(split, reason: "r") {
  |                                                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-wrong-target.ozen:15:16-15:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> supplied-wrong-target.ozen:15
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged supplied-wrong-target.ozen:15:16-15:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> supplied-wrong-target.ozen:15
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
@@ -82,6 +94,10 @@ error TYP025 recordMark supplied-wrong-target.ozen:17:100-17:135 args=["supplied
 --> supplied-wrong-target.ozen:17
  | recipe four(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) @supplied(impliedStep, reason: "r") {
  |                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-wrong-target.ozen:19:16-19:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> supplied-wrong-target.ozen:19
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged supplied-wrong-target.ozen:19:16-19:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> supplied-wrong-target.ozen:19
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
@@ -118,6 +134,10 @@ error TYP025 recordMark supplied-wrong-target.ozen:24:43-24:78 args=["supplied",
 --> supplied-wrong-target.ozen:24
  |     salt: Salt 1 g @source(ingredient: 2) @supplied(impliedStep, reason: "r")
  |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-wrong-target.ozen:26:15-26:33 args=["mix([dashi, salt])", "[dashi, salt] |> mix"]: mix([dashi, salt]) is written in call form; write [dashi, salt] |> mix
+--> supplied-wrong-target.ozen:26
+ |   let mixed = mix([dashi, salt]) @source(step: 1) @supplied(ingredient, reason: "r")
+ |               ^~~~~~~~~~~~~~~~~~
 error TYP025 recordMark supplied-wrong-target.ozen:26:51-26:85 args=["supplied", "target"]: { $arg2 ->
     [kind] The kind of @supplied is missing or unknown
     [reason] @supplied needs a reason
@@ -132,6 +152,10 @@ error TYP025 recordMark supplied-wrong-target.ozen:26:51-26:85 args=["supplied",
 --> supplied-wrong-target.ozen:26
  |   let mixed = mix([dashi, salt]) @source(step: 1) @supplied(ingredient, reason: "r")
  |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-wrong-target.ozen:27:16-27:47 args=["simmer(mixed, 5 min, heat: low)", "mixed |> simmer(5 min, heat: low)"]: simmer(mixed, 5 min, heat: low) is written in call form; write mixed |> simmer(5 min, heat: low)
+--> supplied-wrong-target.ozen:27
+ |   let warmed = simmer(mixed, 5 min, heat: low) @source(step: 2) @supplied(amount, reason: "r")
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged supplied-wrong-target.ozen:27:16-27:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> supplied-wrong-target.ozen:27
  |   let warmed = simmer(mixed, 5 min, heat: low) @source(step: 2) @supplied(amount, reason: "r")
@@ -150,6 +174,10 @@ error TYP025 recordMark supplied-wrong-target.ozen:27:65-27:95 args=["supplied",
 --> supplied-wrong-target.ozen:27
  |   let warmed = simmer(mixed, 5 min, heat: low) @source(step: 2) @supplied(amount, reason: "r")
  |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-wrong-target.ozen:28:16-28:48 args=["simmer(warmed, 5 min, heat: low)", "warmed |> simmer(5 min, heat: low)"]: simmer(warmed, 5 min, heat: low) is written in call form; write warmed |> simmer(5 min, heat: low)
+--> supplied-wrong-target.ozen:28
+ |   let longer = simmer(warmed, 5 min, heat: low) @source(step: 3) @supplied(split, reason: "r")
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP025 recordMark supplied-wrong-target.ozen:28:66-28:95 args=["supplied", "target"]: { $arg2 ->
     [kind] The kind of @supplied is missing or unknown
     [reason] @supplied needs a reason
@@ -164,6 +192,10 @@ error TYP025 recordMark supplied-wrong-target.ozen:28:66-28:95 args=["supplied",
 --> supplied-wrong-target.ozen:28
  |   let longer = simmer(warmed, 5 min, heat: low) @source(step: 3) @supplied(split, reason: "r")
  |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm supplied-wrong-target.ozen:29:16-29:35 args=["rest(longer, 1 min)", "longer |> rest(1 min)"]: rest(longer, 1 min) is written in call form; write longer |> rest(1 min)
+--> supplied-wrong-target.ozen:29
+ |   let served = rest(longer, 1 min) @source(step: 4) @supplied(servings, reason: "r")
+ |                ^~~~~~~~~~~~~~~~~~~
 error TYP025 recordMark supplied-wrong-target.ozen:29:53-29:85 args=["supplied", "target"]: { $arg2 ->
     [kind] The kind of @supplied is missing or unknown
     [reason] @supplied needs a reason
@@ -193,5 +225,5 @@ error TYP025 recordMark supplied-wrong-target.ozen:30:20-30:55 args=["supplied",
  |   let wait = 3 min @supplied(impliedStep, reason: "r")
  |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=11 warnings=0 infos=10
+result error errors=11 warnings=0 infos=18
 exit 1

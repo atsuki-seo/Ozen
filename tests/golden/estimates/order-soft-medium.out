@@ -2,10 +2,18 @@ info SCH009 criticalPath order-soft-medium.ozen:2:8-2:19 args=["1080 s"]: The cr
 --> order-soft-medium.ozen:2
  | recipe cabbageStew {
  |        ^~~~~~~~~~~
+info ASM013 callForm order-soft-medium.ozen:9:16-9:37 args=["simmer(leaves, 5 min)", "leaves |> simmer(5 min)"]: simmer(leaves, 5 min) is written in call form; write leaves |> simmer(5 min)
+--> order-soft-medium.ozen:9
+ |   let cooked = simmer(leaves, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm order-soft-medium.ozen:10:14-10:46 args=["simmer([cooked, onions], 10 min)", "[cooked, onions] |> simmer(10 min)"]: simmer([cooked, onions], 10 min) is written in call form; write [cooked, onions] |> simmer(10 min)
+--> order-soft-medium.ozen:10
+ |   let stew = simmer([cooked, onions], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST001 unevenAddition order-soft-medium.ozen:10:14-10:46 args=["Cabbage", "Onion"]: Onion is added raw after Cabbage is heated, so they cook unevenly
 --> order-soft-medium.ozen:10
  |   let stew = simmer([cooked, onions], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=3
 exit 0

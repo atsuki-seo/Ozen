@@ -2,9 +2,13 @@ info SCH009 criticalPath main.ozen:3:8-3:13 args=["180 s"]: The critical path is
 --> main.ozen:3
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm main.ozen:5:16-5:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> main.ozen:5
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked main.ozen:5:16-5:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> main.ozen:5
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

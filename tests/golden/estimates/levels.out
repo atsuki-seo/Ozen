@@ -10,6 +10,14 @@ info SCH009 criticalPath levels.ozen:8:8-8:17 args=["18480 s"]: The critical pat
 --> levels.ozen:8
  | recipe shownWait {
  |        ^~~~~~~~~
+info ASM013 callForm levels.ozen:10:15-10:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> levels.ozen:10
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm levels.ozen:11:16-11:32 args=["rest(fried, 5 h)", "fried |> rest(5 h)"]: rest(fried, 5 h) is written in call form; write fried |> rest(5 h)
+--> levels.ozen:11
+ |   let cooled = rest(fried, 5 h)
+ |                ^~~~~~~~~~~~~~~~
 warning EST014 hazardWait levels.ozen:11:16-11:32 args=["Chicken", "18000 s", "7200 s"]: Chicken waits 18000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> levels.ozen:11
  |   let cooled = rest(fried, 5 h)
@@ -22,8 +30,16 @@ info SCH009 criticalPath levels.ozen:17:8-17:18 args=["18480 s"]: The critical p
 --> levels.ozen:17
  | recipe hiddenWait {
  |        ^~~~~~~~~~
+info ASM013 callForm levels.ozen:19:15-19:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> levels.ozen:19
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm levels.ozen:20:16-20:32 args=["rest(fried, 5 h)", "fried |> rest(5 h)"]: rest(fried, 5 h) is written in call form; write fried |> rest(5 h)
+--> levels.ozen:20
+ |   let cooled = rest(fried, 5 h) @allow(hazardWait)
+ |                ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,provisional
-result ok errors=0 warnings=2 infos=4
+result ok errors=0 warnings=2 infos=8
 exit 0
 info SCH009 criticalPath levels.ozen:4:8-4:20 args=["301 s"]: The critical path is 301 s
 --> levels.ozen:4
@@ -37,6 +53,14 @@ info SCH009 criticalPath levels.ozen:8:8-8:17 args=["18480 s"]: The critical pat
 --> levels.ozen:8
  | recipe shownWait {
  |        ^~~~~~~~~
+info ASM013 callForm levels.ozen:10:15-10:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> levels.ozen:10
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm levels.ozen:11:16-11:32 args=["rest(fried, 5 h)", "fried |> rest(5 h)"]: rest(fried, 5 h) is written in call form; write fried |> rest(5 h)
+--> levels.ozen:11
+ |   let cooled = rest(fried, 5 h)
+ |                ^~~~~~~~~~~~~~~~
 error EST014 hazardWait levels.ozen:11:16-11:32 args=["Chicken", "18000 s", "7200 s"]: Chicken waits 18000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> levels.ozen:11
  |   let cooled = rest(fried, 5 h)
@@ -49,8 +73,16 @@ info SCH009 criticalPath levels.ozen:17:8-17:18 args=["18480 s"]: The critical p
 --> levels.ozen:17
  | recipe hiddenWait {
  |        ^~~~~~~~~~
+info ASM013 callForm levels.ozen:19:15-19:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> levels.ozen:19
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm levels.ozen:20:16-20:32 args=["rest(fried, 5 h)", "fried |> rest(5 h)"]: rest(fried, 5 h) is written in call form; write fried |> rest(5 h)
+--> levels.ozen:20
+ |   let cooled = rest(fried, 5 h) @allow(hazardWait)
+ |                ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,provisional
-result error errors=2 warnings=0 infos=4
+result error errors=2 warnings=0 infos=8
 exit 1
 info SCH009 criticalPath levels.ozen:4:8-4:20 args=["301 s"]: The critical path is 301 s
 --> levels.ozen:4
@@ -60,6 +92,14 @@ info SCH009 criticalPath levels.ozen:8:8-8:17 args=["18480 s"]: The critical pat
 --> levels.ozen:8
  | recipe shownWait {
  |        ^~~~~~~~~
+info ASM013 callForm levels.ozen:10:15-10:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> levels.ozen:10
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm levels.ozen:11:16-11:32 args=["rest(fried, 5 h)", "fried |> rest(5 h)"]: rest(fried, 5 h) is written in call form; write fried |> rest(5 h)
+--> levels.ozen:11
+ |   let cooled = rest(fried, 5 h)
+ |                ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath levels.ozen:13:8-13:21 args=["301 s"]: The critical path is 301 s
 --> levels.ozen:13
  | recipe hiddenHeating {
@@ -68,5 +108,13 @@ info SCH009 criticalPath levels.ozen:17:8-17:18 args=["18480 s"]: The critical p
 --> levels.ozen:17
  | recipe hiddenWait {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=4
+info ASM013 callForm levels.ozen:19:15-19:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> levels.ozen:19
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm levels.ozen:20:16-20:32 args=["rest(fried, 5 h)", "fried |> rest(5 h)"]: rest(fried, 5 h) is written in call form; write fried |> rest(5 h)
+--> levels.ozen:20
+ |   let cooled = rest(fried, 5 h) @allow(hazardWait)
+ |                ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=8
 exit 0

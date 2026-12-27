@@ -10,10 +10,14 @@ info SCH009 criticalPath bundle-exact.ozen:9:8-9:12 args=["300 s"]: The critical
 --> bundle-exact.ozen:9
  | recipe soup {
  |        ^~~~
+info ASM013 callForm bundle-exact.ozen:13:18-13:38 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> bundle-exact.ozen:13
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged bundle-exact.ozen:13:18-13:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> bundle-exact.ozen:13
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=5
 exit 0

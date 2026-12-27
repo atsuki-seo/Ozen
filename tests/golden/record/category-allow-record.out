@@ -20,5 +20,17 @@ info SCH009 criticalPath category-allow-record.ozen:2:8-2:15 args=["480 s"]: The
 --> category-allow-record.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm category-allow-record.ozen:7:16-7:72 args=["fry(mix([cut(cabbage, slice, size: 1 cm), salt]), 3 min)", "mix([cut(cabbage, slice, size: 1 cm), salt]) |> fry(3 min)"]: fry(mix([cut(cabbage, slice, size: 1 cm), salt]), 3 min) is written in call form; write mix([cut(cabbage, slice, size: 1 cm), salt]) |> fry(3 min)
+--> category-allow-record.ozen:7
+ |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt]), 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm category-allow-record.ozen:7:20-7:64 args=["mix([cut(cabbage, slice, size: 1 cm), salt])", "[cut(cabbage, slice, size: 1 cm), salt] |> mix"]: mix([cut(cabbage, slice, size: 1 cm), salt]) is written in call form; write [cut(cabbage, slice, size: 1 cm), salt] |> mix
+--> category-allow-record.ozen:7
+ |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt]), 3 min)
+ |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm category-allow-record.ozen:7:25-7:56 args=["cut(cabbage, slice, size: 1 cm)", "cabbage |> cut(slice, size: 1 cm)"]: cut(cabbage, slice, size: 1 cm) is written in call form; write cabbage |> cut(slice, size: 1 cm)
+--> category-allow-record.ozen:7
+ |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt]), 3 min)
+ |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

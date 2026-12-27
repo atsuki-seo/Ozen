@@ -2,5 +2,9 @@ info SCH009 criticalPath closed-zero-ok.ozen:5:8-5:17 args=["0 s"]: The critical
 --> closed-zero-ok.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm closed-zero-ok.ozen:9:17-9:33 args=["steam(tofu, 0 s)", "tofu |> steam(0 s)"]: steam(tofu, 0 s) is written in call form; write tofu |> steam(0 s)
+--> closed-zero-ok.ozen:9
+ |   let steamed = steam(tofu, 0 s)
+ |                 ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

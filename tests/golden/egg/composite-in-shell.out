@@ -1,3 +1,7 @@
+info ASM013 callForm composite-in-shell.ozen:3:17-3:23 args=["mix(x)", "x |> mix"]: mix(x) is written in call form; write x |> mix
+--> composite-in-shell.ozen:3
+ |     let mixed = mix(x)
+ |                 ^~~~~~
 error TYP006 stateRequired composite-in-shell.ozen:3:21-3:22 args=["mix", "x", "x"]: x is not in the state that mix needs for x
 --> composite-in-shell.ozen:3
  |     let mixed = mix(x)
@@ -10,5 +14,5 @@ error SAF001 undercooked composite-in-shell.ozen:8:17-8:28 args=["Egg", "raw"]: 
 --> composite-in-shell.ozen:8
  |   let stirred = egg |> stir
  |                 ^~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

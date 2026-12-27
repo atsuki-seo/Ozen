@@ -2,6 +2,10 @@ info SCH009 criticalPath positional-swap.ozen:2:8-2:15 args=["0 s"]: The critica
 --> positional-swap.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
+info ASM013 callForm positional-swap.ozen:6:3-6:25 args=["fry(pork, high, 3 min)", "pork |> fry(high, 3 min)"]: fry(pork, high, 3 min) is written in call form; write pork |> fry(high, 3 min)
+--> positional-swap.ozen:6
+ |   fry(pork, high, 3 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type positional-swap.ozen:6:13-6:17 args=["Quantity", "Value"]: The types differ (Quantity and Value)
 --> positional-swap.ozen:6
  |   fry(pork, high, 3 min)
@@ -10,5 +14,5 @@ error TYP015 type positional-swap.ozen:6:19-6:24 args=["Heat", "Quantity"]: The 
 --> positional-swap.ozen:6
  |   fry(pork, high, 3 min)
  |                   ^~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

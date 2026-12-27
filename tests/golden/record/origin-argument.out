@@ -77,41 +77,85 @@ error REC004 positionMissing origin-argument.ozen:10:3-10:49 args=["crack"]: cra
 --> origin-argument.ozen:10
  |   let one = fry(crack(first), 2 min, heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:10:13-10:49 args=["fry(crack(first), 2 min, heat: high)", "crack(first) |> fry(2 min, heat: high)"]: fry(crack(first), 2 min, heat: high) is written in call form; write crack(first) |> fry(2 min, heat: high)
+--> origin-argument.ozen:10
+ |   let one = fry(crack(first), 2 min, heat: high)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:10:17-10:29 args=["crack(first)", "first |> crack"]: crack(first) is written in call form; write first |> crack
+--> origin-argument.ozen:10
+ |   let one = fry(crack(first), 2 min, heat: high)
+ |                 ^~~~~~~~~~~~
 error REC004 positionMissing origin-argument.ozen:11:3-11:57 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-argument.ozen:11
  |   let two = fry(crack(second), [any amount], heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:11:13-11:57 args=["fry(crack(second), [any amount], heat: high)", "crack(second) |> fry([any amount], heat: high)"]: fry(crack(second), [any amount], heat: high) is written in call form; write crack(second) |> fry([any amount], heat: high)
+--> origin-argument.ozen:11
+ |   let two = fry(crack(second), [any amount], heat: high)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown origin-argument.ozen:11:13-11:57 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> origin-argument.ozen:11
  |   let two = fry(crack(second), [any amount], heat: high)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:11:17-11:30 args=["crack(second)", "second |> crack"]: crack(second) is written in call form; write second |> crack
+--> origin-argument.ozen:11
+ |   let two = fry(crack(second), [any amount], heat: high)
+ |                 ^~~~~~~~~~~~~
 error REC004 positionMissing origin-argument.ozen:12:3-12:56 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-argument.ozen:12
  |   let three = fry(crack(third), [unstated], heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:12:15-12:56 args=["fry(crack(third), [unstated], heat: high)", "crack(third) |> fry([unstated], heat: high)"]: fry(crack(third), [unstated], heat: high) is written in call form; write crack(third) |> fry([unstated], heat: high)
+--> origin-argument.ozen:12
+ |   let three = fry(crack(third), [unstated], heat: high)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown origin-argument.ozen:12:15-12:56 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> origin-argument.ozen:12
  |   let three = fry(crack(third), [unstated], heat: high)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:12:19-12:31 args=["crack(third)", "third |> crack"]: crack(third) is written in call form; write third |> crack
+--> origin-argument.ozen:12
+ |   let three = fry(crack(third), [unstated], heat: high)
+ |                   ^~~~~~~~~~~~
 error REC004 positionMissing origin-argument.ozen:13:3-13:39 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-argument.ozen:13
  |   let four = fry(crack(fourth), 2 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:13:14-13:39 args=["fry(crack(fourth), 2 min)", "crack(fourth) |> fry(2 min)"]: fry(crack(fourth), 2 min) is written in call form; write crack(fourth) |> fry(2 min)
+--> origin-argument.ozen:13
+ |   let four = fry(crack(fourth), 2 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument origin-argument.ozen:13:14-13:39 args=["fry", "heat", "medium"]: fry takes heat from its definition (medium); write the value, [any amount] or [unstated]
 --> origin-argument.ozen:13
  |   let four = fry(crack(fourth), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:13:18-13:31 args=["crack(fourth)", "fourth |> crack"]: crack(fourth) is written in call form; write fourth |> crack
+--> origin-argument.ozen:13
+ |   let four = fry(crack(fourth), 2 min)
+ |                  ^~~~~~~~~~~~~
 error REC004 positionMissing origin-argument.ozen:14:3-14:70 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-argument.ozen:14
  |   let five = simmer(crack(fifth), heat: low, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:14:14-14:70 args=["simmer(crack(fifth), heat: low, until: doneness >= done)", "crack(fifth) |> simmer(heat: low, until: doneness >= done)"]: simmer(crack(fifth), heat: low, until: doneness >= done) is written in call form; write crack(fifth) |> simmer(heat: low, until: doneness >= done)
+--> origin-argument.ozen:14
+ |   let five = simmer(crack(fifth), heat: low, until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown origin-argument.ozen:14:14-14:70 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> origin-argument.ozen:14
  |   let five = simmer(crack(fifth), heat: low, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-argument.ozen:14:21-14:33 args=["crack(fifth)", "fifth |> crack"]: crack(fifth) is written in call form; write fifth |> crack
+--> origin-argument.ozen:14
+ |   let five = simmer(crack(fifth), heat: low, until: doneness >= done)
+ |                     ^~~~~~~~~~~~
 error REC004 positionMissing origin-argument.ozen:15:3-15:47 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-argument.ozen:15
  |   let all = mix([one, two, three, four, five])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=14 warnings=3 infos=0
+info ASM013 callForm origin-argument.ozen:15:13-15:47 args=["mix([one, two, three, four, five])", "[one, two, three, four, five] |> mix"]: mix([one, two, three, four, five]) is written in call form; write [one, two, three, four, five] |> mix
+--> origin-argument.ozen:15
+ |   let all = mix([one, two, three, four, five])
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=14 warnings=3 infos=11
 exit 1

@@ -2,9 +2,13 @@ info SCH009 criticalPath same-vessel-fail.ozen:1:8-1:16 args=["480 s"]: The crit
 --> same-vessel-fail.ozen:1
  | recipe porkSoup {
  |        ^~~~~~~~
+info ASM013 callForm same-vessel-fail.ozen:7:14-7:43 args=["simmer([fried, water], 5 min)", "[fried, water] |> simmer(5 min)"]: simmer([fried, water], 5 min) is written in call form; write [fried, water] |> simmer(5 min)
+--> same-vessel-fail.ozen:7
+ |   let soup = simmer([fried, water], 5 min) @sameVessel
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP017 annotationTarget same-vessel-fail.ozen:7:44-7:55 args=["sameVessel"]: @sameVessel cannot be attached here
 --> same-vessel-fail.ozen:7
  |   let soup = simmer([fried, water], 5 min) @sameVessel
  |                                            ^~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

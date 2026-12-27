@@ -7,5 +7,9 @@ info SCH009 criticalPath per-serving-param.ozen:2:8-2:18 args=["390 s"]: The cri
 --> per-serving-param.ozen:2
  | recipe tamagoyaki(servings: Count = 3) {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm per-serving-param.ozen:5:16-5:34 args=["fry(beaten, 4 min)", "beaten |> fry(4 min)"]: fry(beaten, 4 min) is written in call form; write beaten |> fry(4 min)
+--> per-serving-param.ozen:5
+ |   let rolled = fry(beaten, 4 min)
+ |                ^~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

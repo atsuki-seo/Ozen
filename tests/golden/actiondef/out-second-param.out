@@ -6,5 +6,9 @@ info SCH009 criticalPath out-second-param.ozen:5:8-5:14 args=["60 s"]: The criti
 --> out-second-param.ozen:5
  | recipe glazed {
  |        ^~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm out-second-param.ozen:10:15-10:33 args=["glaze(salt, onion)", "salt |> glaze(onion)"]: glaze(salt, onion) is written in call form; write salt |> glaze(onion)
+--> out-second-param.ozen:10
+ |   let shiny = glaze(salt, onion)
+ |               ^~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

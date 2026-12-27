@@ -1,3 +1,15 @@
+info ASM013 callForm steps-unknown-time.ozen:4:14-4:42 args=["cut(pork, dice, size: 20 mm)", "pork |> cut(dice, size: 20 mm)"]: cut(pork, dice, size: 20 mm) is written in call form; write pork |> cut(dice, size: 20 mm)
+--> steps-unknown-time.ozen:4
+ |   let meat = cut(pork, dice, size: 20 mm)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm steps-unknown-time.ozen:5:14-5:36 args=["simmer([meat], 30 min)", "[meat] |> simmer(30 min)"]: simmer([meat], 30 min) is written in call form; write [meat] |> simmer(30 min)
+--> steps-unknown-time.ozen:5
+ |   let soft = simmer([meat], 30 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm steps-unknown-time.ozen:10:14-10:55 args=["simmer([sliced], until: doneness >= done)", "[sliced] |> simmer(until: doneness >= done)"]: simmer([sliced], until: doneness >= done) is written in call form; write [sliced] |> simmer(until: doneness >= done)
+--> steps-unknown-time.ozen:10
+ |   let soft = simmer([sliced], until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown steps-unknown-time.ozen:10:14-10:55 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> steps-unknown-time.ozen:10
  |   let soft = simmer([sliced], until: doneness >= done)
@@ -6,5 +18,5 @@ error MAC001 fuelExhausted steps-unknown-time.ozen:12:6-12:12 args=["100"]: Eval
 --> steps-unknown-time.ozen:12
  | menu dinner {
  |      ^~~~~~
-result error errors=1 warnings=1 infos=0
+result error errors=1 warnings=1 infos=3
 exit 1

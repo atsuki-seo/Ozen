@@ -2,5 +2,9 @@ info SCH009 criticalPath unused-last-tuple.ozen:1:8-1:18 args=["1800 s"]: The cr
 --> unused-last-tuple.ozen:1
  | recipe buriFillet {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm unused-last-tuple.ozen:5:64-5:76 args=["fillet(buri)", "buri |> fillet"]: fillet(buri) is written in call form; write buri |> fillet
+--> unused-last-tuple.ozen:5
+ |   let (head, collar, back, belly, frame, skin, guts, scales) = fillet(buri)
+ |                                                                ^~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

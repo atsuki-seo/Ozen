@@ -26,9 +26,17 @@ info SCH009 criticalPath concentration-unitless.ozen:16:8-16:13 args=["0 s"]: Th
 --> concentration-unitless.ozen:16
  | recipe brine -> Brine {
  |        ^~~~~
+info ASM013 callForm concentration-unitless.ozen:21:15-21:37 args=["combine([water, salt])", "[water, salt] |> combine"]: combine([water, salt]) is written in call form; write [water, salt] |> combine
+--> concentration-unitless.ozen:21
+ |   let mixed = combine([water, salt])
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration-unitless.ozen:23:8-23:15 args=["0 s"]: The critical path is 0 s
 --> concentration-unitless.ozen:23
  | recipe weighed -> Weighed {
  |        ^~~~~~~
-result error errors=6 warnings=0 infos=2
+info ASM013 callForm concentration-unitless.ozen:28:15-28:37 args=["combine([water, salt])", "[water, salt] |> combine"]: combine([water, salt]) is written in call form; write [water, salt] |> combine
+--> concentration-unitless.ozen:28
+ |   let mixed = combine([water, salt])
+ |               ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=6 warnings=0 infos=4
 exit 1

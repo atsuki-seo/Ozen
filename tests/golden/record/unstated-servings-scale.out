@@ -6,10 +6,22 @@ recipe plainRice
   %2 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
   %3 = combine([%1, water]) : Mixture<contains Rice<surface has wet>, contains Water> 698.26..699.988 g
   %4 = boil(%3, %2, 1200 s) : Mixture<contains Rice<doneness: done, surface has wet>, contains Water> 698.26..699.988 g
+info ASM013 callForm unstated-servings-scale.ozen:8:16-8:74 args=["boil([wash(rice), water], boilWater(boilingWater), 20 min)", "[wash(rice), water] |> boil(boilWater(boilingWater), 20 min)"]: boil([wash(rice), water], boilWater(boilingWater), 20 min) is written in call form; write [wash(rice), water] |> boil(boilWater(boilingWater), 20 min)
+--> unstated-servings-scale.ozen:8
+ |   let cooked = boil([wash(rice), water], boilWater(boilingWater), 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged unstated-servings-scale.ozen:8:16-8:74 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> unstated-servings-scale.ozen:8
  |   let cooked = boil([wash(rice), water], boilWater(boilingWater), 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-servings-scale.ozen:8:22-8:32 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> unstated-servings-scale.ozen:8
+ |   let cooked = boil([wash(rice), water], boilWater(boilingWater), 20 min)
+ |                      ^~~~~~~~~~
+info ASM013 callForm unstated-servings-scale.ozen:8:42-8:65 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> unstated-servings-scale.ozen:8
+ |   let cooked = boil([wash(rice), water], boilWater(boilingWater), 20 min)
+ |                                          ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=4
 exit 0

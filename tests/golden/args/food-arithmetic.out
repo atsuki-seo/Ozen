@@ -2,6 +2,10 @@ info SCH009 criticalPath food-arithmetic.ozen:4:8-4:17 args=["120 s"]: The criti
 --> food-arithmetic.ozen:4
  | recipe plusFoods {
  |        ^~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:9:14-9:34 args=["mix(chicken + bread)", "chicken + bread |> mix"]: mix(chicken + bread) is written in call form; write chicken + bread |> mix
+--> food-arithmetic.ozen:9
+ |   let both = mix(chicken + bread)
+ |              ^~~~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:9:18-9:33 args=["+", "Food"]: + does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:9
  |   let both = mix(chicken + bread)
@@ -42,6 +46,10 @@ info SCH009 criticalPath food-arithmetic.ozen:36:8-36:18 args=["120 s"]: The cri
 --> food-arithmetic.ozen:36
  | recipe equalFoods {
  |        ^~~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:41:14-41:31 args=["mix(miso == pork)", "miso == pork |> mix"]: mix(miso == pork) is written in call form; write miso == pork |> mix
+--> food-arithmetic.ozen:41
+ |   let soup = mix(miso == pork)
+ |              ^~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:41:18-41:30 args=["==", "Food"]: == does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:41
  |   let soup = mix(miso == pork)
@@ -50,6 +58,10 @@ info SCH009 criticalPath food-arithmetic.ozen:43:8-43:17 args=["120 s"]: The cri
 --> food-arithmetic.ozen:43
  | recipe lessFoods {
  |        ^~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:48:14-48:30 args=["mix(miso < pork)", "miso < pork |> mix"]: mix(miso < pork) is written in call form; write miso < pork |> mix
+--> food-arithmetic.ozen:48
+ |   let soup = mix(miso < pork)
+ |              ^~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:48:18-48:29 args=["<", "Food"]: < does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:48
  |   let soup = mix(miso < pork)
@@ -58,6 +70,10 @@ info SCH009 criticalPath food-arithmetic.ozen:50:8-50:16 args=["120 s"]: The cri
 --> food-arithmetic.ozen:50
  | recipe andFoods {
  |        ^~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:55:14-55:32 args=["mix(miso and pork)", "miso and pork |> mix"]: mix(miso and pork) is written in call form; write miso and pork |> mix
+--> food-arithmetic.ozen:55
+ |   let soup = mix(miso and pork)
+ |              ^~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:55:18-55:31 args=["and", "Food"]: and does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:55
  |   let soup = mix(miso and pork)
@@ -74,10 +90,18 @@ info SCH009 criticalPath food-arithmetic.ozen:64:8-64:18 args=["120 s"]: The cri
 --> food-arithmetic.ozen:64
  | recipe greenSalad {
  |        ^~~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:68:16-68:28 args=["mix(lettuce)", "lettuce |> mix"]: mix(lettuce) is written in call form; write lettuce |> mix
+--> food-arithmetic.ozen:68
+ |   let tossed = mix(lettuce)
+ |                ^~~~~~~~~~~~
 info SCH009 criticalPath food-arithmetic.ozen:70:8-70:20 args=["120 s"]: The critical path is 120 s
 --> food-arithmetic.ozen:70
  | recipe cabbageSalad {
  |        ^~~~~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:74:16-74:28 args=["mix(cabbage)", "cabbage |> mix"]: mix(cabbage) is written in call form; write cabbage |> mix
+--> food-arithmetic.ozen:74
+ |   let tossed = mix(cabbage)
+ |                ^~~~~~~~~~~~
 info SCH009 criticalPath food-arithmetic.ozen:76:6-76:16 args=["120 s"]: The critical path is 120 s
 --> food-arithmetic.ozen:76
  | menu choicePlus(people: 2) {
@@ -86,7 +110,7 @@ error TYP043 foodArithmetic food-arithmetic.ozen:78:14-78:25 args=["+", "Choice"
 --> food-arithmetic.ozen:78
  |   let more = 10 g + side
  |              ^~~~~~~~~~~
-result error errors=10 warnings=0 infos=12
+result error errors=10 warnings=0 infos=18
 exit 1
 info SAF002 fixedSeverity food-arithmetic.ozen:1:1-1:1 args=["foodArithmetic"]: The severity of foodArithmetic cannot be changed
 --> food-arithmetic.ozen:1
@@ -96,6 +120,10 @@ info SCH009 criticalPath food-arithmetic.ozen:4:8-4:17 args=["120 s"]: The criti
 --> food-arithmetic.ozen:4
  | recipe plusFoods {
  |        ^~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:9:14-9:34 args=["mix(chicken + bread)", "chicken + bread |> mix"]: mix(chicken + bread) is written in call form; write chicken + bread |> mix
+--> food-arithmetic.ozen:9
+ |   let both = mix(chicken + bread)
+ |              ^~~~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:9:18-9:33 args=["+", "Food"]: + does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:9
  |   let both = mix(chicken + bread)
@@ -136,6 +164,10 @@ info SCH009 criticalPath food-arithmetic.ozen:36:8-36:18 args=["120 s"]: The cri
 --> food-arithmetic.ozen:36
  | recipe equalFoods {
  |        ^~~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:41:14-41:31 args=["mix(miso == pork)", "miso == pork |> mix"]: mix(miso == pork) is written in call form; write miso == pork |> mix
+--> food-arithmetic.ozen:41
+ |   let soup = mix(miso == pork)
+ |              ^~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:41:18-41:30 args=["==", "Food"]: == does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:41
  |   let soup = mix(miso == pork)
@@ -144,6 +176,10 @@ info SCH009 criticalPath food-arithmetic.ozen:43:8-43:17 args=["120 s"]: The cri
 --> food-arithmetic.ozen:43
  | recipe lessFoods {
  |        ^~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:48:14-48:30 args=["mix(miso < pork)", "miso < pork |> mix"]: mix(miso < pork) is written in call form; write miso < pork |> mix
+--> food-arithmetic.ozen:48
+ |   let soup = mix(miso < pork)
+ |              ^~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:48:18-48:29 args=["<", "Food"]: < does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:48
  |   let soup = mix(miso < pork)
@@ -152,6 +188,10 @@ info SCH009 criticalPath food-arithmetic.ozen:50:8-50:16 args=["120 s"]: The cri
 --> food-arithmetic.ozen:50
  | recipe andFoods {
  |        ^~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:55:14-55:32 args=["mix(miso and pork)", "miso and pork |> mix"]: mix(miso and pork) is written in call form; write miso and pork |> mix
+--> food-arithmetic.ozen:55
+ |   let soup = mix(miso and pork)
+ |              ^~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:55:18-55:31 args=["and", "Food"]: and does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:55
  |   let soup = mix(miso and pork)
@@ -168,10 +208,18 @@ info SCH009 criticalPath food-arithmetic.ozen:64:8-64:18 args=["120 s"]: The cri
 --> food-arithmetic.ozen:64
  | recipe greenSalad {
  |        ^~~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:68:16-68:28 args=["mix(lettuce)", "lettuce |> mix"]: mix(lettuce) is written in call form; write lettuce |> mix
+--> food-arithmetic.ozen:68
+ |   let tossed = mix(lettuce)
+ |                ^~~~~~~~~~~~
 info SCH009 criticalPath food-arithmetic.ozen:70:8-70:20 args=["120 s"]: The critical path is 120 s
 --> food-arithmetic.ozen:70
  | recipe cabbageSalad {
  |        ^~~~~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:74:16-74:28 args=["mix(cabbage)", "cabbage |> mix"]: mix(cabbage) is written in call form; write cabbage |> mix
+--> food-arithmetic.ozen:74
+ |   let tossed = mix(cabbage)
+ |                ^~~~~~~~~~~~
 info SCH009 criticalPath food-arithmetic.ozen:76:6-76:16 args=["120 s"]: The critical path is 120 s
 --> food-arithmetic.ozen:76
  | menu choicePlus(people: 2) {
@@ -180,7 +228,7 @@ error TYP043 foodArithmetic food-arithmetic.ozen:78:14-78:25 args=["+", "Choice"
 --> food-arithmetic.ozen:78
  |   let more = 10 g + side
  |              ^~~~~~~~~~~
-result error errors=10 warnings=0 infos=13
+result error errors=10 warnings=0 infos=19
 exit 1
 info SAF002 fixedSeverity food-arithmetic.ozen:1:1-1:1 args=["TYP"]: The severity of TYP cannot be changed
 --> food-arithmetic.ozen:1
@@ -190,6 +238,10 @@ info SCH009 criticalPath food-arithmetic.ozen:4:8-4:17 args=["120 s"]: The criti
 --> food-arithmetic.ozen:4
  | recipe plusFoods {
  |        ^~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:9:14-9:34 args=["mix(chicken + bread)", "chicken + bread |> mix"]: mix(chicken + bread) is written in call form; write chicken + bread |> mix
+--> food-arithmetic.ozen:9
+ |   let both = mix(chicken + bread)
+ |              ^~~~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:9:18-9:33 args=["+", "Food"]: + does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:9
  |   let both = mix(chicken + bread)
@@ -230,6 +282,10 @@ info SCH009 criticalPath food-arithmetic.ozen:36:8-36:18 args=["120 s"]: The cri
 --> food-arithmetic.ozen:36
  | recipe equalFoods {
  |        ^~~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:41:14-41:31 args=["mix(miso == pork)", "miso == pork |> mix"]: mix(miso == pork) is written in call form; write miso == pork |> mix
+--> food-arithmetic.ozen:41
+ |   let soup = mix(miso == pork)
+ |              ^~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:41:18-41:30 args=["==", "Food"]: == does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:41
  |   let soup = mix(miso == pork)
@@ -238,6 +294,10 @@ info SCH009 criticalPath food-arithmetic.ozen:43:8-43:17 args=["120 s"]: The cri
 --> food-arithmetic.ozen:43
  | recipe lessFoods {
  |        ^~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:48:14-48:30 args=["mix(miso < pork)", "miso < pork |> mix"]: mix(miso < pork) is written in call form; write miso < pork |> mix
+--> food-arithmetic.ozen:48
+ |   let soup = mix(miso < pork)
+ |              ^~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:48:18-48:29 args=["<", "Food"]: < does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:48
  |   let soup = mix(miso < pork)
@@ -246,6 +306,10 @@ info SCH009 criticalPath food-arithmetic.ozen:50:8-50:16 args=["120 s"]: The cri
 --> food-arithmetic.ozen:50
  | recipe andFoods {
  |        ^~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:55:14-55:32 args=["mix(miso and pork)", "miso and pork |> mix"]: mix(miso and pork) is written in call form; write miso and pork |> mix
+--> food-arithmetic.ozen:55
+ |   let soup = mix(miso and pork)
+ |              ^~~~~~~~~~~~~~~~~~
 error TYP043 foodArithmetic food-arithmetic.ozen:55:18-55:31 args=["and", "Food"]: and does not combine foods; use mix([a, b]) or another action
 --> food-arithmetic.ozen:55
  |   let soup = mix(miso and pork)
@@ -262,10 +326,18 @@ info SCH009 criticalPath food-arithmetic.ozen:64:8-64:18 args=["120 s"]: The cri
 --> food-arithmetic.ozen:64
  | recipe greenSalad {
  |        ^~~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:68:16-68:28 args=["mix(lettuce)", "lettuce |> mix"]: mix(lettuce) is written in call form; write lettuce |> mix
+--> food-arithmetic.ozen:68
+ |   let tossed = mix(lettuce)
+ |                ^~~~~~~~~~~~
 info SCH009 criticalPath food-arithmetic.ozen:70:8-70:20 args=["120 s"]: The critical path is 120 s
 --> food-arithmetic.ozen:70
  | recipe cabbageSalad {
  |        ^~~~~~~~~~~~
+info ASM013 callForm food-arithmetic.ozen:74:16-74:28 args=["mix(cabbage)", "cabbage |> mix"]: mix(cabbage) is written in call form; write cabbage |> mix
+--> food-arithmetic.ozen:74
+ |   let tossed = mix(cabbage)
+ |                ^~~~~~~~~~~~
 info SCH009 criticalPath food-arithmetic.ozen:76:6-76:16 args=["120 s"]: The critical path is 120 s
 --> food-arithmetic.ozen:76
  | menu choicePlus(people: 2) {
@@ -274,5 +346,5 @@ error TYP043 foodArithmetic food-arithmetic.ozen:78:14-78:25 args=["+", "Choice"
 --> food-arithmetic.ozen:78
  |   let more = 10 g + side
  |              ^~~~~~~~~~~
-result error errors=10 warnings=0 infos=13
+result error errors=10 warnings=0 infos=19
 exit 1

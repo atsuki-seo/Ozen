@@ -11,9 +11,13 @@ info SCH009 criticalPath assembly-order.ozen:2:8-2:15 args=["480 s"]: The critic
 --> assembly-order.ozen:2
  | recipe stacked {
  |        ^~~~~~~
+info ASM013 callForm assembly-order.ozen:9:14-9:34 args=["mix([onion, carrot])", "[onion, carrot] |> mix"]: mix([onion, carrot]) is written in call form; write [onion, carrot] |> mix
+--> assembly-order.ozen:9
+ |   let base = mix([onion, carrot])
+ |              ^~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed assembly-order.ozen:11:3-11:27 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> assembly-order.ozen:11
  |   assemble { rice, lower }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

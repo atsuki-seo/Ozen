@@ -6,10 +6,18 @@ info SCH009 criticalPath separates-not-duplicate.ozen:16:8-16:15 args=["900 s"]:
 --> separates-not-duplicate.ozen:16
  | recipe poached {
  |        ^~~~~~~
+info ASM013 callForm separates-not-duplicate.ozen:22:16-22:42 args=["poach(pork, water, 10 min)", "pork |> poach(water, 10 min)"]: poach(pork, water, 10 min) is written in call form; write pork |> poach(water, 10 min)
+--> separates-not-duplicate.ozen:22
+ |   let cooked = poach(pork, water, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged separates-not-duplicate.ozen:22:16-22:42 args=["poach", "Pork", "done"]: poach is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> separates-not-duplicate.ozen:22
  |   let cooked = poach(pork, water, 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm separates-not-duplicate.ozen:23:17-23:46 args=["steepIn(cooked, dashi, 5 min)", "cooked |> steepIn(dashi, 5 min)"]: steepIn(cooked, dashi, 5 min) is written in call form; write cooked |> steepIn(dashi, 5 min)
+--> separates-not-duplicate.ozen:23
+ |   let steeped = steepIn(cooked, dashi, 5 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=4
 exit 1

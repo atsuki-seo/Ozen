@@ -2,9 +2,17 @@ error TYP015 type default-once.ozen:2:35-2:38 args=["Heat", "Quantity"]: The typ
 --> default-once.ozen:2
  | action sear(x: Food, heat: Heat = 5 g) -> x<doneness: done> {
  |                                   ^~~
+info ASM013 callForm default-once.ozen:4:17-4:42 args=["fry(x, 3 min, heat: heat)", "x |> fry(3 min, heat: heat)"]: fry(x, 3 min, heat: heat) is written in call form; write x |> fry(3 min, heat: heat)
+--> default-once.ozen:4
+ |     let first = fry(x, 3 min, heat: heat)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath default-once.ozen:7:8-7:13 args=["180 s"]: The critical path is 180 s
 --> default-once.ozen:7
  | recipe steak {
  |        ^~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm default-once.ozen:11:15-11:25 args=["sear(pork)", "pork |> sear"]: sear(pork) is written in call form; write pork |> sear
+--> default-once.ozen:11
+ |   let piece = sear(pork)
+ |               ^~~~~~~~~~
+result error errors=1 warnings=0 infos=3
 exit 1

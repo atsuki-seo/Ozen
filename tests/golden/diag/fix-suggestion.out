@@ -2,6 +2,10 @@ info SCH009 criticalPath fix-suggestion.ozen:2:8-2:18 args=["180 s"]: The critic
 --> fix-suggestion.ozen:2
  | recipe onionSalad {
  |        ^~~~~~~~~~
+info ASM013 callForm fix-suggestion.ozen:4:16-4:40 args=["cut(onion, style: slice)", "onion |> cut(style: slice)"]: cut(onion, style: slice) is written in call form; write onion |> cut(style: slice)
+--> fix-suggestion.ozen:4
+ |   let sliced = cut(onion, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired fix-suggestion.ozen:4:20-4:25 args=["cut", "x", "onion"] fixes=["onion |> peel"]: onion is not in the state that cut needs for x
 --> fix-suggestion.ozen:4
  |   let sliced = cut(onion, style: slice)
@@ -10,9 +14,13 @@ info SCH009 criticalPath fix-suggestion.ozen:6:8-6:17 args=["600 s"]: The critic
 --> fix-suggestion.ozen:6
  | recipe boiledEgg {
  |        ^~~~~~~~~
+info ASM013 callForm fix-suggestion.ozen:11:16-11:40 args=["boil(egg, water, 10 min)", "egg |> boil(water, 10 min)"]: boil(egg, water, 10 min) is written in call form; write egg |> boil(water, 10 min)
+--> fix-suggestion.ozen:11
+ |   let cooked = boil(egg, water, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired fix-suggestion.ozen:11:26-11:31 args=["boil", "water", "water"] fixes=["water |> boilWater"]: water is not in the state that boil needs for water
 --> fix-suggestion.ozen:11
  |   let cooked = boil(egg, water, 10 min)
  |                          ^~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=4
 exit 1

@@ -6,5 +6,9 @@ error TYP017 annotationTarget use-within-on-alias.ozen:6:21-6:39 args=["useWithi
 --> use-within-on-alias.ozen:6
  |   let fresh = cream @useWithin(10 min)
  |                     ^~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm use-within-on-alias.ozen:7:17-7:38 args=["whisk([fresh, sugar])", "[fresh, sugar] |> whisk"]: whisk([fresh, sugar]) is written in call form; write [fresh, sugar] |> whisk
+--> use-within-on-alias.ozen:7
+ |   let whipped = whisk([fresh, sugar])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

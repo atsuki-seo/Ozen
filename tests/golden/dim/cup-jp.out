@@ -5,5 +5,9 @@ info SCH009 criticalPath cup-jp.ozen:3:8-3:15 args=["30 s"]: The critical path i
 --> cup-jp.ozen:3
  | recipe hotMilk {
  |        ^~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm cup-jp.ozen:5:3-5:16 args=["discard(milk)", "milk |> discard"]: discard(milk) is written in call form; write milk |> discard
+--> cup-jp.ozen:5
+ |   discard(milk)
+ |   ^~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

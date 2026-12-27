@@ -5,5 +5,9 @@ info SCH009 criticalPath rational-amounts.ozen:2:8-2:19 args=["120 s"]: The crit
 --> rational-amounts.ozen:2
  | recipe onionSlices {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm rational-amounts.ozen:4:16-4:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> rational-amounts.ozen:4
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

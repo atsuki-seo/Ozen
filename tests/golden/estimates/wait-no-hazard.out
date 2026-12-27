@@ -6,6 +6,10 @@ info SCH009 criticalPath wait-no-hazard.ozen:3:8-3:15 args=["19560 s"]: The crit
 --> wait-no-hazard.ozen:3
  | recipe carrots {
  |        ^~~~~~~
+info ASM013 callForm wait-no-hazard.ozen:6:16-6:33 args=["rest(boiled, 5 h)", "boiled |> rest(5 h)"]: rest(boiled, 5 h) is written in call form; write boiled |> rest(5 h)
+--> wait-no-hazard.ozen:6
+ |   let cooled = rest(boiled, 5 h)
+ |                ^~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

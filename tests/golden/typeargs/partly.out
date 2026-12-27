@@ -6,6 +6,10 @@ info TYP019 outputMismatch partly.ozen:4:19-4:56 args=["overlap", "Carrot<form: 
 --> partly.ozen:4
  | recipe overlap -> Carrot<form: pieces(dice, 30..40 mm)> {
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm partly.ozen:6:16-6:44 args=["cut(carrot, dice, 25..35 mm)", "carrot |> cut(dice, 25..35 mm)"]: cut(carrot, dice, 25..35 mm) is written in call form; write carrot |> cut(dice, 25..35 mm)
+--> partly.ozen:6
+ |   let pieces = cut(carrot, dice, 25..35 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed partly.ozen:6:16-6:44 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> partly.ozen:6
  |   let pieces = cut(carrot, dice, 25..35 mm)
@@ -14,10 +18,18 @@ info SCH009 criticalPath partly.ozen:8:8-8:16 args=["210 s"]: The critical path 
 --> partly.ozen:8
  | recipe required {
  |        ^~~~~~~~
+info ASM013 callForm partly.ozen:15:3-15:17 args=["discard(large)", "large |> discard"]: discard(large) is written in call form; write large |> discard
+--> partly.ozen:15
+ |   discard(large)
+ |   ^~~~~~~~~~~~~~
 info TYP006 stateRequired partly.ozen:16:15-16:45 args=["largeDice", "x", "partly |> cut(dice, 25..35 mm)"]: partly |> cut(dice, 25..35 mm) is not in the state that largeDice needs for x
 --> partly.ozen:16
  |   let mixed = partly |> cut(dice, 25..35 mm) |> largeDice
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm partly.ozen:17:3-17:17 args=["discard(mixed)", "mixed |> discard"]: discard(mixed) is written in call form; write mixed |> discard
+--> partly.ozen:17
+ |   discard(mixed)
+ |   ^~~~~~~~~~~~~~
 error SAF007 soilServed partly.ozen:18:15-18:57 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> partly.ozen:18
  |   let small = apart |> cut(dice, 10..20 mm) |> largeDice
@@ -26,7 +38,7 @@ error TYP006 stateRequired partly.ozen:18:15-18:44 args=["largeDice", "x", "apar
 --> partly.ozen:18
  |   let small = apart |> cut(dice, 10..20 mm) |> largeDice
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=4
+result error errors=3 warnings=0 infos=7
 exit 1
 info SCH009 criticalPath partly.ozen:4:8-4:15 args=["180 s"]: The critical path is 180 s
 --> partly.ozen:4
@@ -36,6 +48,10 @@ warning TYP019 outputMismatch partly.ozen:4:19-4:56 args=["overlap", "Carrot<for
 --> partly.ozen:4
  | recipe overlap -> Carrot<form: pieces(dice, 30..40 mm)> {
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm partly.ozen:6:16-6:44 args=["cut(carrot, dice, 25..35 mm)", "carrot |> cut(dice, 25..35 mm)"]: cut(carrot, dice, 25..35 mm) is written in call form; write carrot |> cut(dice, 25..35 mm)
+--> partly.ozen:6
+ |   let pieces = cut(carrot, dice, 25..35 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed partly.ozen:6:16-6:44 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> partly.ozen:6
  |   let pieces = cut(carrot, dice, 25..35 mm)
@@ -44,10 +60,18 @@ info SCH009 criticalPath partly.ozen:8:8-8:16 args=["210 s"]: The critical path 
 --> partly.ozen:8
  | recipe required {
  |        ^~~~~~~~
+info ASM013 callForm partly.ozen:15:3-15:17 args=["discard(large)", "large |> discard"]: discard(large) is written in call form; write large |> discard
+--> partly.ozen:15
+ |   discard(large)
+ |   ^~~~~~~~~~~~~~
 warning TYP006 stateRequired partly.ozen:16:15-16:45 args=["largeDice", "x", "partly |> cut(dice, 25..35 mm)"]: partly |> cut(dice, 25..35 mm) is not in the state that largeDice needs for x
 --> partly.ozen:16
  |   let mixed = partly |> cut(dice, 25..35 mm) |> largeDice
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm partly.ozen:17:3-17:17 args=["discard(mixed)", "mixed |> discard"]: discard(mixed) is written in call form; write mixed |> discard
+--> partly.ozen:17
+ |   discard(mixed)
+ |   ^~~~~~~~~~~~~~
 error SAF007 soilServed partly.ozen:18:15-18:57 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> partly.ozen:18
  |   let small = apart |> cut(dice, 10..20 mm) |> largeDice
@@ -56,5 +80,5 @@ error TYP006 stateRequired partly.ozen:18:15-18:44 args=["largeDice", "x", "apar
 --> partly.ozen:18
  |   let small = apart |> cut(dice, 10..20 mm) |> largeDice
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=2 infos=2
+result error errors=3 warnings=2 infos=5
 exit 1

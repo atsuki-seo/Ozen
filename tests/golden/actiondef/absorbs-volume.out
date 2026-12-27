@@ -1,5 +1,13 @@
+info ASM013 callForm absorbs-volume.ozen:23:17-23:43 args=["plump(rice, water, 20 min)", "rice |> plump(water, 20 min)"]: plump(rice, water, 20 min) is written in call form; write rice |> plump(water, 20 min)
+--> absorbs-volume.ozen:23
+ |   let plumped = plump(rice, water, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-volume.ozen:23:17-23:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-volume.ozen:23
+ |   let plumped = plump(rice, water, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm absorbs-volume.ozen:33:17-33:43 args=["plump(rice, water, 20 min)", "rice |> plump(water, 20 min)"]: plump(rice, water, 20 min) is written in call form; write rice |> plump(water, 20 min)
+--> absorbs-volume.ozen:33
  |   let plumped = plump(rice, water, 20 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-volume.ozen:33:17-33:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
@@ -11,5 +19,5 @@ warning SCH001 vesselOverflow absorbs-volume.ozen:35:35-35:42 args=["RiceBowl", 
  |     plate perPerson on RiceBowl { plumped }
  |                                   ^~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=4
 exit 0

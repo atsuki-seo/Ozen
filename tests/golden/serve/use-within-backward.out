@@ -5,9 +5,25 @@ schedule potatoTempura level=1 cooks=1
   2880..3000 (3000) %7 coat by cook1
   3000..3600 (3600) %8 fryBattered by cook1
   total 3600
+info ASM013 callForm use-within-backward.ozen:18:16-18:42 args=["whisk([egg, water], 5 min)", "[egg, water] |> whisk(5 min)"]: whisk([egg, water], 5 min) is written in call form; write [egg, water] |> whisk(5 min)
+--> use-within-backward.ozen:18
+ |   let batter = whisk([egg, water], 5 min) @useWithin(10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-backward.ozen:19:16-19:37 args=["whisk(potato, 20 min)", "potato |> whisk(20 min)"]: whisk(potato, 20 min) is written in call form; write potato |> whisk(20 min)
+--> use-within-backward.ozen:19
+ |   let sliced = whisk(potato, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-backward.ozen:20:16-20:36 args=["coat(sliced, batter)", "sliced |> coat(batter)"]: coat(sliced, batter) is written in call form; write sliced |> coat(batter)
+--> use-within-backward.ozen:20
+ |   let coated = coat(sliced, batter)
+ |                ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-backward.ozen:21:15-21:34 args=["fryBattered(coated)", "coated |> fryBattered"]: fryBattered(coated) is written in call form; write coated |> fryBattered
+--> use-within-backward.ozen:21
+ |   let fried = fryBattered(coated)
+ |               ^~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed use-within-backward.ozen:21:15-21:34 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> use-within-backward.ozen:21
  |   let fried = fryBattered(coated)
  |               ^~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=4
 exit 1

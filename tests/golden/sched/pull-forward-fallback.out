@@ -49,6 +49,10 @@ info ASM007 provisionalValue pull-forward-fallback.ozen:42:18-42:31 args=["peel"
 --> pull-forward-fallback.ozen:42
  |   let onionCut = onion |> peel |> cut(slice, 5 mm)
  |                  ^~~~~~~~~~~~~
+info ASM013 callForm pull-forward-fallback.ozen:43:18-43:77 args=["simmer([chickenCut, onionCut, water, dashi, sugar], 10 min)", "[chickenCut, onionCut, water, dashi, sugar] |> simmer(10 min)"]: simmer([chickenCut, onionCut, water, dashi, sugar], 10 min) is written in call form; write [chickenCut, onionCut, water, dashi, sugar] |> simmer(10 min)
+--> pull-forward-fallback.ozen:43
+ |   let simmered = simmer([chickenCut, onionCut, water, dashi, sugar], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pull-forward-fallback.ozen:43:18-43:77 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pull-forward-fallback.ozen:43
  |   let simmered = simmer([chickenCut, onionCut, water, dashi, sugar], 10 min)
@@ -61,6 +65,10 @@ info ASM007 provisionalValue pull-forward-fallback.ozen:44:16-44:28 args=["crack
 --> pull-forward-fallback.ozen:44
  |   let beaten = egg |> crack |> beat
  |                ^~~~~~~~~~~~
+info ASM013 callForm pull-forward-fallback.ozen:45:17-45:58 args=["simmerWatched([simmered, beaten], 18 min)", "[simmered, beaten] |> simmerWatched(18 min)"]: simmerWatched([simmered, beaten], 18 min) is written in call form; write [simmered, beaten] |> simmerWatched(18 min)
+--> pull-forward-fallback.ozen:45
+ |   let topping = simmerWatched([simmered, beaten], 18 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pull-forward-fallback.ozen:45:17-45:58 args=["simmerWatched", "Egg", "par"]: simmerWatched is not checked against the estimates for Egg at par, for which they have no heating data; check that it is cooked through
 --> pull-forward-fallback.ozen:45
  |   let topping = simmerWatched([simmered, beaten], 18 min)
@@ -73,10 +81,18 @@ info ASM007 provisionalValue pull-forward-fallback.ozen:57:15-57:41 args=["mix"]
 --> pull-forward-fallback.ozen:57
  |   let sauce = mix([water, dashi, sugar])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm pull-forward-fallback.ozen:57:15-57:41 args=["mix([water, dashi, sugar])", "[water, dashi, sugar] |> mix"]: mix([water, dashi, sugar]) is written in call form; write [water, dashi, sugar] |> mix
+--> pull-forward-fallback.ozen:57
+ |   let sauce = mix([water, dashi, sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH006 washInserted pull-forward-fallback.ozen:57:15-57:41 args=["bowl#1", "rawEgg"]: A wash of bowl#1 was inserted (dirt: rawEgg)
 --> pull-forward-fallback.ozen:57
  |   let sauce = mix([water, dashi, sugar])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm pull-forward-fallback.ozen:58:17-58:62 args=["simmer([chickenCut, onionCut, sauce], 10 min)", "[chickenCut, onionCut, sauce] |> simmer(10 min)"]: simmer([chickenCut, onionCut, sauce], 10 min) is written in call form; write [chickenCut, onionCut, sauce] |> simmer(10 min)
+--> pull-forward-fallback.ozen:58
+ |   let topping = simmer([chickenCut, onionCut, sauce], 10 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pull-forward-fallback.ozen:58:17-58:62 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pull-forward-fallback.ozen:58
  |   let topping = simmer([chickenCut, onionCut, sauce], 10 min)
@@ -93,6 +109,10 @@ info ASM007 provisionalValue pull-forward-fallback.ozen:69:16-69:34 args=["boilW
 --> pull-forward-fallback.ozen:69
  |   let boiled = water |> boilWater
  |                ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm pull-forward-fallback.ozen:70:18-70:65 args=["simmer([boiled, dashi, tofuCut, wakame], 3 min)", "[boiled, dashi, tofuCut, wakame] |> simmer(3 min)"]: simmer([boiled, dashi, tofuCut, wakame], 3 min) is written in call form; write [boiled, dashi, tofuCut, wakame] |> simmer(3 min)
+--> pull-forward-fallback.ozen:70
+ |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pull-forward-fallback.ozen:70:18-70:65 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pull-forward-fallback.ozen:70
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
@@ -118,5 +138,5 @@ info SCH008 longWait pull-forward-fallback.ozen:80:35-80:39 args=["soup", "2520 
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=21
+result ok errors=0 warnings=1 infos=26
 exit 0

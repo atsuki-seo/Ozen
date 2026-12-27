@@ -10,6 +10,10 @@ info ASM007 provisionalValue small-tools-names.ozen:7:16-7:28 args=["mix"]: The 
 --> small-tools-names.ozen:7
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~
+info ASM013 callForm small-tools-names.ozen:7:16-7:28 args=["mix(lettuce)", "lettuce |> mix"]: mix(lettuce) is written in call form; write lettuce |> mix
+--> small-tools-names.ozen:7
+ |   let tossed = mix(lettuce)
+ |                ^~~~~~~~~~~~
 error NAM001 undefined small-tools-names.ozen:19:16-19:22 args=["Nosuch"]: Nosuch is not defined
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
@@ -34,13 +38,17 @@ error TYP015 type small-tools-names.ozen:25:15-25:21 args=["[Tool]", "Value"]: T
 --> small-tools-names.ozen:25
  |   smallTools: Peeler, Whisk
  |               ^~~~~~
-result error errors=6 warnings=0 infos=3
+result error errors=6 warnings=0 infos=4
 exit 1
 info ASM002 noPlating small-tools-names.ozen:3:8-3:18 args=["greenSalad"]: greenSalad has no plating, so it is scheduled only up to cooking
 --> small-tools-names.ozen:3
  | recipe greenSalad {
  |        ^~~~~~~~~~
 info ASM007 provisionalValue small-tools-names.ozen:7:16-7:28 args=["mix"]: The time to mix is a provisional value
+--> small-tools-names.ozen:7
+ |   let tossed = mix(lettuce)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm small-tools-names.ozen:7:16-7:28 args=["mix(lettuce)", "lettuce |> mix"]: mix(lettuce) is written in call form; write lettuce |> mix
 --> small-tools-names.ozen:7
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~
@@ -72,5 +80,5 @@ error TYP015 type small-tools-names.ozen:25:15-25:21 args=["[Tool]", "Value"]: T
 --> small-tools-names.ozen:25
  |   smallTools: Peeler, Whisk
  |               ^~~~~~
-result error errors=7 warnings=0 infos=2
+result error errors=7 warnings=0 infos=3
 exit 1

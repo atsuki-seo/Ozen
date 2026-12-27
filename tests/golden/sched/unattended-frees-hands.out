@@ -3,5 +3,17 @@ schedule teishoku level=1 cooks=1
   0..120 (60) %5 peel by cook1
   1800..1830 (1806) %3 discard by cook1
   total 1830
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm unattended-frees-hands.ozen:7:16-7:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> unattended-frees-hands.ozen:7
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm unattended-frees-hands.ozen:8:3-8:18 args=["discard(soaked)", "soaked |> discard"]: discard(soaked) is written in call form; write soaked |> discard
+--> unattended-frees-hands.ozen:8
+ |   discard(soaked)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm unattended-frees-hands.ozen:9:16-9:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unattended-frees-hands.ozen:9
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

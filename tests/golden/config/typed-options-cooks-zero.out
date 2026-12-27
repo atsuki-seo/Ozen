@@ -34,6 +34,10 @@ info ASM007 provisionalValue typed-options-cooks-zero.ozen:19:16-19:26 args=["wa
 --> typed-options-cooks-zero.ozen:19
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm typed-options-cooks-zero.ozen:19:16-19:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> typed-options-cooks-zero.ozen:19
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked typed-options-cooks-zero.ozen:19:16-19:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> typed-options-cooks-zero.ozen:19
  |   let washed = wash(rice)
@@ -42,5 +46,5 @@ error TYP012 rangeViolation <options>:2:10-2:11 args=["cooks", "0", "1.."]: The 
 --> <options>:2
  |   cooks: 0
  |          ^
-result error errors=6 warnings=1 infos=4
+result error errors=6 warnings=1 infos=5
 exit 1

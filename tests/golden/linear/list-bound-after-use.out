@@ -6,13 +6,21 @@ error LIN006 unended list-bound-after-use.ozen:8:7-8:12 args=["fried", "Pork<don
 --> list-bound-after-use.ozen:8
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
+info ASM013 callForm list-bound-after-use.ozen:8:15-8:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> list-bound-after-use.ozen:8
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
 error LIN001 doubleUse list-bound-after-use.ozen:9:22-9:26 args=["pork"] firstUse list-bound-after-use.ozen:8:19-8:23: pork is used twice
 --> list-bound-after-use.ozen:9
  |   let both = [diced, pork]
  |                      ^~~~
+info ASM013 callForm list-bound-after-use.ozen:10:14-10:23 args=["mix(both)", "both |> mix"]: mix(both) is written in call form; write both |> mix
+--> list-bound-after-use.ozen:10
+ |   let stew = mix(both)
+ |              ^~~~~~~~~
 error SAF001 undercooked list-bound-after-use.ozen:10:14-10:23 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-bound-after-use.ozen:10
  |   let stew = mix(both)
  |              ^~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=3
 exit 1

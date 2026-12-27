@@ -6,6 +6,10 @@ error TYP026 containsMismatch food-contains.ozen:5:17-5:26 args=["uncut", "conta
 --> food-contains.ozen:5
  | recipe uncut -> OnionSoup {
  |                 ^~~~~~~~~
+info ASM013 callForm food-contains.ozen:10:14-10:52 args=["simmer([onion |> peel, dashi], 10 min)", "[onion |> peel, dashi] |> simmer(10 min)"]: simmer([onion |> peel, dashi], 10 min) is written in call form; write [onion |> peel, dashi] |> simmer(10 min)
+--> food-contains.ozen:10
+ |   let soup = simmer([onion |> peel, dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating food-contains.ozen:10:14-10:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> food-contains.ozen:10
  |   let soup = simmer([onion |> peel, dashi], 10 min)
@@ -22,6 +26,10 @@ error TYP026 containsMismatch food-contains.ozen:12:26-12:70 args=["inline", "co
 --> food-contains.ozen:12
  | recipe inline -> Mixture<contains Onion<form: pieces, doneness: done>> {
  |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm food-contains.ozen:17:14-17:52 args=["simmer([onion |> peel, dashi], 10 min)", "[onion |> peel, dashi] |> simmer(10 min)"]: simmer([onion |> peel, dashi], 10 min) is written in call form; write [onion |> peel, dashi] |> simmer(10 min)
+--> food-contains.ozen:17
+ |   let soup = simmer([onion |> peel, dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating food-contains.ozen:17:14-17:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> food-contains.ozen:17
  |   let soup = simmer([onion |> peel, dashi], 10 min)
@@ -34,10 +42,14 @@ info SCH009 criticalPath food-contains.ozen:19:8-19:14 args=["900 s"]: The criti
 --> food-contains.ozen:19
  | recipe sliced -> OnionSoup {
  |        ^~~~~~
+info ASM013 callForm food-contains.ozen:24:14-24:73 args=["simmer([onion |> peel |> cut(style: slice), dashi], 10 min)", "[onion |> peel |> cut(style: slice), dashi] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), dashi], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), dashi] |> simmer(10 min)
+--> food-contains.ozen:24
+ |   let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged food-contains.ozen:24:14-24:73 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> food-contains.ozen:24
  |   let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=2 warnings=2 infos=6
+result error errors=2 warnings=2 infos=9
 exit 1

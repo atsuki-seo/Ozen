@@ -2,6 +2,10 @@ info SCH009 criticalPath make-arg-dimension.ozen:1:8-1:12 args=["300 s"]: The cr
 --> make-arg-dimension.ozen:1
  | recipe soup(t: Time = 5 min) {
  |        ^~~~
+info ASM013 callForm make-arg-dimension.ozen:5:16-5:32 args=["simmer(dashi, t)", "dashi |> simmer(t)"]: simmer(dashi, t) is written in call form; write dashi |> simmer(t)
+--> make-arg-dimension.ozen:5
+ |   let boiled = simmer(dashi, t)
+ |                ^~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged make-arg-dimension.ozen:5:16-5:32 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> make-arg-dimension.ozen:5
  |   let boiled = simmer(dashi, t)
@@ -15,5 +19,5 @@ error TYP001 dimension make-arg-dimension.ozen:8:27-8:31 args=["Volume", "Time"]
  |   let dish = make soup(t: 3 ml)
  |                           ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=4
 exit 1

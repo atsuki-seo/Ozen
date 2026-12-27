@@ -32,6 +32,10 @@ warning TYP003 vagueAmount origin-amount.ozen:6:20-6:32 args=["pepper"]: The amo
 --> origin-amount.ozen:6
  |     pepper: Pepper [any amount]
  |                    ^~~~~~~~~~~~
+info ASM013 callForm origin-amount.ozen:13:16-13:97 args=["simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)", "mix([water, salt, pepper, miso, sugar, soy, oil, tofu]) |> simmer(5 min, heat: low)"]: simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low) is written in call form; write mix([water, salt, pepper, miso, sugar, soy, oil, tofu]) |> simmer(5 min, heat: low)
+--> origin-amount.ozen:13
+ |   let warmed = simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-amount.ozen:13
  |   let warmed = simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)
@@ -40,6 +44,10 @@ info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Tof
 --> origin-amount.ozen:13
  |   let warmed = simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-amount.ozen:13:23-13:78 args=["mix([water, salt, pepper, miso, sugar, soy, oil, tofu])", "[water, salt, pepper, miso, sugar, soy, oil, tofu] |> mix"]: mix([water, salt, pepper, miso, sugar, soy, oil, tofu]) is written in call form; write [water, salt, pepper, miso, sugar, soy, oil, tofu] |> mix
+--> origin-amount.ozen:13
+ |   let warmed = simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=3
+result ok errors=0 warnings=1 infos=5
 exit 0

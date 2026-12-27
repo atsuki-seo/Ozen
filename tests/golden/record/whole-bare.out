@@ -30,13 +30,25 @@ error REC004 positionMissing whole-bare.ozen:15:3-15:41 args=["mix"]: mix has no
 --> whole-bare.ozen:15
  |   let mixed = mix([beaten, sugar, salt])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm whole-bare.ozen:15:15-15:41 args=["mix([beaten, sugar, salt])", "[beaten, sugar, salt] |> mix"]: mix([beaten, sugar, salt]) is written in call form; write [beaten, sugar, salt] |> mix
+--> whole-bare.ozen:15
+ |   let mixed = mix([beaten, sugar, salt])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing whole-bare.ozen:16:3-16:101 args=["season"]: season has no position in the source; write @source, or @supplied when the source does not have it
 --> whole-bare.ozen:16
  |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm whole-bare.ozen:16:15-16:101 args=["fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)", "season(mixed, with: oil) |> fry([unstated], heat: [any amount], until: doneness >= done)"]: fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done) is written in call form; write season(mixed, with: oil) |> fry([unstated], heat: [any amount], until: doneness >= done)
+--> whole-bare.ozen:16
+ |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown whole-bare.ozen:16:15-16:101 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> whole-bare.ozen:16
  |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=9 warnings=1 infos=0
+info ASM013 callForm whole-bare.ozen:16:19-16:43 args=["season(mixed, with: oil)", "mixed |> season(with: oil)"]: season(mixed, with: oil) is written in call form; write mixed |> season(with: oil)
+--> whole-bare.ozen:16
+ |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=9 warnings=1 infos=3
 exit 1

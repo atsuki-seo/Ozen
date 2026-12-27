@@ -35,10 +35,22 @@ info SCH009 criticalPath header-annotation-order.ozen:5:8-5:13 args=["480 s"]: T
 --> header-annotation-order.ozen:5
  | recipe broth(servings: 1)
  |        ^~~~~
+info ASM013 callForm header-annotation-order.ozen:13:16-13:60 args=["simmer(mix([dashi, salt]), 5 min, heat: low)", "mix([dashi, salt]) |> simmer(5 min, heat: low)"]: simmer(mix([dashi, salt]), 5 min, heat: low) is written in call form; write mix([dashi, salt]) |> simmer(5 min, heat: low)
+--> header-annotation-order.ozen:13
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 3)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged header-annotation-order.ozen:13:16-13:60 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> header-annotation-order.ozen:13
  |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 3)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm header-annotation-order.ozen:13:23-13:41 args=["mix([dashi, salt])", "[dashi, salt] |> mix"]: mix([dashi, salt]) is written in call form; write [dashi, salt] |> mix
+--> header-annotation-order.ozen:13
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 3)
+ |                       ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm header-annotation-order.ozen:14:16-14:35 args=["rest(warmed, 1 min)", "warmed |> rest(1 min)"]: rest(warmed, 1 min) is written in call form; write warmed |> rest(1 min)
+--> header-annotation-order.ozen:14
+ |   let rested = rest(warmed, 1 min) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=5
 exit 1

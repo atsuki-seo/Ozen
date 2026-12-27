@@ -2,9 +2,13 @@ info SCH009 criticalPath qualified-call-state.ozen:2:8-2:12 args=["180 s"]: The 
 --> qualified-call-state.ozen:2
  | recipe soup {
  |        ^~~~
+info ASM013 callForm qualified-call-state.ozen:4:16-4:41 args=["p.cut(onion, slice, 3 mm)", "onion |> p.cut(slice, 3 mm)"]: p.cut(onion, slice, 3 mm) is written in call form; write onion |> p.cut(slice, 3 mm)
+--> qualified-call-state.ozen:4
+ |   let sliced = p.cut(onion, slice, 3 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired qualified-call-state.ozen:4:22-4:27 args=["cut", "x", "onion"]: onion is not in the state that cut needs for x
 --> qualified-call-state.ozen:4
  |   let sliced = p.cut(onion, slice, 3 mm)
  |                      ^~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

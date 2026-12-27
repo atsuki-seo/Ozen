@@ -7,10 +7,18 @@ info SCH009 criticalPath out-tuple.ozen:5:8-5:14 args=["480 s"]: The critical pa
 --> out-tuple.ozen:5
  | recipe halves {
  |        ^~~~~~
+info ASM013 callForm out-tuple.ozen:9:24-9:35 args=["halve(buri)", "buri |> halve"]: halve(buri) is written in call form; write buri |> halve
+--> out-tuple.ozen:9
+ |   let (head, collar) = halve(buri)
+ |                        ^~~~~~~~~~~
+info ASM013 callForm out-tuple.ozen:10:13-10:42 args=["simmer([head, collar], 5 min)", "[head, collar] |> simmer(5 min)"]: simmer([head, collar], 5 min) is written in call form; write [head, collar] |> simmer(5 min)
+--> out-tuple.ozen:10
+ |   let all = simmer([head, collar], 5 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating out-tuple.ozen:10:13-10:42 args=["simmer", "Buri", "300 s", "600..900 s"]: simmer for 300 s is shorter than the 600..900 s that the Buri needs by the estimates; heat it longer, or check that it is cooked through
 --> out-tuple.ozen:10
  |   let all = simmer([head, collar], 5 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=3
 exit 0

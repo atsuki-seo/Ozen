@@ -2,6 +2,10 @@ info EST007 estimatesOverride pin-wait-make.ozen:3:1-3:25 args=["waitLimit", "es
 --> pin-wait-make.ozen:3
  | property waitLimit = 2 h
  | ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm pin-wait-make.ozen:5:16-5:33 args=["rest(base, 1.5 h)", "base |> rest(1.5 h)"] via pin-wait-make.ozen:12:14-12:53: rest(base, 1.5 h) is written in call form; write base |> rest(1.5 h)
+--> pin-wait-make.ozen:5
+ |   let rested = rest(base, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment pin-wait-make.ozen:7:6-7:17: Without a kitchen, equipment and cooks were treated as unlimited
 --> pin-wait-make.ozen:7
  | menu throughMake(people: 2) {
@@ -10,21 +14,33 @@ info SCH009 criticalPath pin-wait-make.ozen:7:6-7:17 args=["11340 s"]: The criti
 --> pin-wait-make.ozen:7
  | menu throughMake(people: 2) {
  |      ^~~~~~~~~~~
+info ASM013 callForm pin-wait-make.ozen:10:15-10:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> pin-wait-make.ozen:10
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue pin-wait-make.ozen:10:23-10:47 args=["cut"]: The time to cut is a provisional value
 --> pin-wait-make.ozen:10
  |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
  |                       ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm pin-wait-make.ozen:11:15-11:33 args=["rest(fried, 1.5 h)", "fried |> rest(1.5 h)"]: rest(fried, 1.5 h) is written in call form; write fried |> rest(1.5 h)
+--> pin-wait-make.ozen:11
+ |   let first = rest(fried, 1.5 h)
+ |               ^~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue pin-wait-make.ozen:14:5-14:42 args=["plate"]: The time to plate is a provisional value
 --> pin-wait-make.ozen:14
  |     plate perPerson on FlatPlate { more }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=5
+result ok errors=0 warnings=0 infos=8
 exit 0
 info EST007 estimatesOverride pin-wait-make.ozen:3:1-3:25 args=["waitLimit", "estimates.prelude"]: The estimates of waitLimit here replace those of estimates.prelude
 --> pin-wait-make.ozen:3
  | property waitLimit = 2 h
  | ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm pin-wait-make.ozen:5:16-5:33 args=["rest(base, 1.5 h)", "base |> rest(1.5 h)"] via pin-wait-make.ozen:22:14-22:53: rest(base, 1.5 h) is written in call form; write base |> rest(1.5 h)
+--> pin-wait-make.ozen:5
+ |   let rested = rest(base, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment pin-wait-make.ozen:17:6-17:14: Without a kitchen, equipment and cooks were treated as unlimited
 --> pin-wait-make.ozen:17
  | menu longMake(people: 2) {
@@ -33,10 +49,18 @@ info SCH009 criticalPath pin-wait-make.ozen:17:6-17:14 args=["16740 s"]: The cri
 --> pin-wait-make.ozen:17
  | menu longMake(people: 2) {
  |      ^~~~~~~~
+info ASM013 callForm pin-wait-make.ozen:20:15-20:60 args=["deepFry(chicken |> cut(biteSize), oil, 5 min)", "chicken |> cut(biteSize) |> deepFry(oil, 5 min)"]: deepFry(chicken |> cut(biteSize), oil, 5 min) is written in call form; write chicken |> cut(biteSize) |> deepFry(oil, 5 min)
+--> pin-wait-make.ozen:20
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue pin-wait-make.ozen:20:23-20:47 args=["cut"]: The time to cut is a provisional value
 --> pin-wait-make.ozen:20
  |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
  |                       ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm pin-wait-make.ozen:21:15-21:31 args=["rest(fried, 3 h)", "fried |> rest(3 h)"]: rest(fried, 3 h) is written in call form; write fried |> rest(3 h)
+--> pin-wait-make.ozen:21
+ |   let first = rest(fried, 3 h)
+ |               ^~~~~~~~~~~~~~~~
 warning EST014 hazardWait pin-wait-make.ozen:21:15-21:31 args=["Chicken", "10800 s", "7200 s"]: Chicken waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> pin-wait-make.ozen:21
  |   let first = rest(fried, 3 h)
@@ -46,5 +70,5 @@ info ASM007 provisionalValue pin-wait-make.ozen:24:5-24:42 args=["plate"]: The t
  |     plate perPerson on FlatPlate { more }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=1 infos=5
+result ok errors=0 warnings=1 infos=8
 exit 0

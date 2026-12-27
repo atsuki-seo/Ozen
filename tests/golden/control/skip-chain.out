@@ -27,5 +27,9 @@ info ASM007 provisionalValue skip-chain.ozen:19:16-19:26 args=["wash"]: The time
 --> skip-chain.ozen:19
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=6
+info ASM013 callForm skip-chain.ozen:19:16-19:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> skip-chain.ozen:19
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
+result ok errors=0 warnings=0 infos=7
 exit 0

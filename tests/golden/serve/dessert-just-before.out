@@ -6,6 +6,10 @@ schedule dinner level=1 cooks=1
   serve main at 1860
   serve dessert at 4500
   total 4500
+info ASM013 callForm dessert-just-before.ozen:9:16-9:27 args=["stewB(pork)", "pork |> stewB"]: stewB(pork) is written in call form; write pork |> stewB
+--> dessert-just-before.ozen:9
+ |   let stewed = stewB(pork)
+ |                ^~~~~~~~~~~
 info ASM004 unlimitedEquipment dessert-just-before.ozen:11:6-11:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> dessert-just-before.ozen:11
  | menu dinner {
@@ -18,5 +22,5 @@ info ASM007 provisionalValue dessert-just-before.ozen:18:7-18:61 args=["assemble
 --> dessert-just-before.ozen:18
  |       assemble { buy Cornflakes 30 g, buy Strawberry 2 pcs }
  |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

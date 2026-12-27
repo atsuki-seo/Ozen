@@ -4,5 +4,9 @@ info SCH009 criticalPath extend-order.ozen:7:8-7:17 args=["60 s"]: The critical 
 --> extend-order.ozen:7
  | recipe naanPlate {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm extend-order.ozen:9:16-9:26 args=["warm(naan)", "naan |> warm"]: warm(naan) is written in call form; write naan |> warm
+--> extend-order.ozen:9
+ |   let warmed = warm(naan)
+ |                ^~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

@@ -2,6 +2,10 @@ info SCH009 criticalPath bound-list-ended.ozen:1:8-1:17 args=["30 s"]: The criti
 --> bound-list-ended.ozen:1
  | recipe discarded {
  |        ^~~~~~~~~
+info ASM013 callForm bound-list-ended.ozen:6:3-6:16 args=["discard(pork)", "pork |> discard"]: discard(pork) is written in call form; write pork |> discard
+--> bound-list-ended.ozen:6
+ |   discard(pork)
+ |   ^~~~~~~~~~~~~
 error LIN001 doubleUse bound-list-ended.ozen:7:22-7:26 args=["pork"] firstUse bound-list-ended.ozen:6:11-6:15: pork is used twice
 --> bound-list-ended.ozen:7
  |   let both = [onion, pork]
@@ -10,17 +14,29 @@ info SCH009 criticalPath bound-list-ended.ozen:9:8-9:14 args=["120 s"]: The crit
 --> bound-list-ended.ozen:9
  | recipe stored {
  |        ^~~~~~
+info ASM013 callForm bound-list-ended.ozen:14:3-14:14 args=["store(tofu)", "tofu |> store"]: store(tofu) is written in call form; write tofu |> store
+--> bound-list-ended.ozen:14
+ |   store(tofu)
+ |   ^~~~~~~~~~~
 error LIN001 doubleUse bound-list-ended.ozen:15:22-15:26 args=["tofu"] firstUse bound-list-ended.ozen:14:9-14:13: tofu is used twice
 --> bound-list-ended.ozen:15
  |   let both = [onion, tofu]
  |                      ^~~~
+info ASM013 callForm bound-list-ended.ozen:16:15-16:24 args=["mix(both)", "both |> mix"]: mix(both) is written in call form; write both |> mix
+--> bound-list-ended.ozen:16
+ |   let mixed = mix(both)
+ |               ^~~~~~~~~
 info SCH009 criticalPath bound-list-ended.ozen:18:8-18:13 args=["180 s"]: The critical path is 180 s
 --> bound-list-ended.ozen:18
  | recipe given {
  |        ^~~~~
+info ASM013 callForm bound-list-ended.ozen:22:16-22:26 args=["wash(tofu)", "tofu |> wash"]: wash(tofu) is written in call form; write tofu |> wash
+--> bound-list-ended.ozen:22
+ |   let washed = wash(tofu)
+ |                ^~~~~~~~~~
 error LIN001 doubleUse bound-list-ended.ozen:23:23-23:27 args=["tofu"] firstUse bound-list-ended.ozen:22:21-22:25: tofu is used twice
 --> bound-list-ended.ozen:23
  |   let both = [washed, tofu]
  |                       ^~~~
-result error errors=3 warnings=0 infos=3
+result error errors=3 warnings=0 infos=7
 exit 1

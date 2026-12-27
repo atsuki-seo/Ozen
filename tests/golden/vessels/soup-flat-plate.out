@@ -2,10 +2,18 @@ info SCH009 criticalPath soup-flat-plate.ozen:1:8-1:12 args=["960 s"]: The criti
 --> soup-flat-plate.ozen:1
  | recipe soup {
  |        ^~~~
+info ASM013 callForm soup-flat-plate.ozen:3:16-3:67 args=["boil([dashi, miso], boilWater(boilingWater), 5 min)", "[dashi, miso] |> boil(boilWater(boilingWater), 5 min)"]: boil([dashi, miso], boilWater(boilingWater), 5 min) is written in call form; write [dashi, miso] |> boil(boilWater(boilingWater), 5 min)
+--> soup-flat-plate.ozen:3
+ |   let boiled = boil([dashi, miso], boilWater(boilingWater), 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged soup-flat-plate.ozen:3:16-3:67 args=["boil", "Dashi", "done"]: boil is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> soup-flat-plate.ozen:3
  |   let boiled = boil([dashi, miso], boilWater(boilingWater), 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm soup-flat-plate.ozen:3:36-3:59 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> soup-flat-plate.ozen:3
+ |   let boiled = boil([dashi, miso], boilWater(boilingWater), 5 min)
+ |                                    ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=4
 exit 0

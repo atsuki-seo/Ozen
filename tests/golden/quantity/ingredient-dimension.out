@@ -6,9 +6,21 @@ error TYP001 dimension ingredient-dimension.ozen:4:11-4:16 args=["Time", "Mass"]
 --> ingredient-dimension.ozen:4
  |     rice: 3 min
  |           ^~~~~
+info ASM013 callForm ingredient-dimension.ozen:7:16-7:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> ingredient-dimension.ozen:7
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm ingredient-dimension.ozen:8:16-8:28 args=["soak(washed)", "washed |> soak"]: soak(washed) is written in call form; write washed |> soak
+--> ingredient-dimension.ozen:8
+ |   let soaked = soak(washed)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm ingredient-dimension.ozen:9:16-9:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
+--> ingredient-dimension.ozen:9
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen ingredient-dimension.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> ingredient-dimension.ozen:9
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=5
 exit 1

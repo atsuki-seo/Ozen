@@ -2,10 +2,18 @@ info SCH009 criticalPath list-as-whole.ozen:17:8-17:17 args=["360 s"]: The criti
 --> list-as-whole.ozen:17
  | recipe listTyped {
  |        ^~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:22:3-22:57 args=["pourBroth([onion |> peel |> cut(style: slice), dashi])", "[onion |> peel |> cut(style: slice), dashi] |> pourBroth"]: pourBroth([onion |> peel |> cut(style: slice), dashi]) is written in call form; write [onion |> peel |> cut(style: slice), dashi] |> pourBroth
+--> list-as-whole.ozen:22
+ |   pourBroth([onion |> peel |> cut(style: slice), dashi])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath list-as-whole.ozen:24:8-24:20 args=["180 s"]: The critical path is 180 s
 --> list-as-whole.ozen:24
  | recipe listTypedBad {
  |        ^~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:29:3-29:36 args=["pourBroth([onion |> peel, dashi])", "[onion |> peel, dashi] |> pourBroth"]: pourBroth([onion |> peel, dashi]) is written in call form; write [onion |> peel, dashi] |> pourBroth
+--> list-as-whole.ozen:29
+ |   pourBroth([onion |> peel, dashi])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired list-as-whole.ozen:29:14-29:27 args=["pourBroth", "soup", "onion |> peel"]: onion |> peel is not in the state that pourBroth needs for soup
 --> list-as-whole.ozen:29
  |   pourBroth([onion |> peel, dashi])
@@ -18,6 +26,14 @@ info SCH009 criticalPath list-as-whole.ozen:31:8-31:21 args=["180 s"]: The criti
 --> list-as-whole.ozen:31
  | recipe boundTypedBad {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:36:15-36:46 args=["combine([onion |> peel, dashi])", "[onion |> peel, dashi] |> combine"]: combine([onion |> peel, dashi]) is written in call form; write [onion |> peel, dashi] |> combine
+--> list-as-whole.ozen:36
+ |   let mixed = combine([onion |> peel, dashi])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:37:3-37:19 args=["pourBroth(mixed)", "mixed |> pourBroth"]: pourBroth(mixed) is written in call form; write mixed |> pourBroth
+--> list-as-whole.ozen:37
+ |   pourBroth(mixed)
+ |   ^~~~~~~~~~~~~~~~
 error TYP006 stateRequired list-as-whole.ozen:37:13-37:18 args=["pourBroth", "soup", "mixed"]: mixed is not in the state that pourBroth needs for soup
 --> list-as-whole.ozen:37
  |   pourBroth(mixed)
@@ -26,6 +42,10 @@ info SCH009 criticalPath list-as-whole.ozen:39:8-39:20 args=["180 s"]: The criti
 --> list-as-whole.ozen:39
  | recipe listContains {
  |        ^~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:45:3-45:40 args=["withOnion([peel(onion), egg, carrot])", "[peel(onion), egg, carrot] |> withOnion"]: withOnion([peel(onion), egg, carrot]) is written in call form; write [peel(onion), egg, carrot] |> withOnion
+--> list-as-whole.ozen:45
+ |   withOnion([peel(onion), egg, carrot])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked list-as-whole.ozen:45:3-45:40 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> list-as-whole.ozen:45
  |   withOnion([peel(onion), egg, carrot])
@@ -34,6 +54,10 @@ error SAF007 soilServed list-as-whole.ozen:45:3-45:40 args=["Carrot"]: The Carro
 --> list-as-whole.ozen:45
  |   withOnion([peel(onion), egg, carrot])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:45:14-45:25 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> list-as-whole.ozen:45
+ |   withOnion([peel(onion), egg, carrot])
+ |              ^~~~~~~~~~~
 error TYP006 stateRequired list-as-whole.ozen:45:27-45:30 args=["withOnion", "x", "egg"]: egg is not in the state that withOnion needs for x
 --> list-as-whole.ozen:45
  |   withOnion([peel(onion), egg, carrot])
@@ -42,6 +66,18 @@ info SCH009 criticalPath list-as-whole.ozen:47:8-47:21 args=["180 s"]: The criti
 --> list-as-whole.ozen:47
  | recipe boundContains {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:53:15-53:50 args=["combine([peel(onion), egg, carrot])", "[peel(onion), egg, carrot] |> combine"]: combine([peel(onion), egg, carrot]) is written in call form; write [peel(onion), egg, carrot] |> combine
+--> list-as-whole.ozen:53
+ |   let mixed = combine([peel(onion), egg, carrot])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:53:24-53:35 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> list-as-whole.ozen:53
+ |   let mixed = combine([peel(onion), egg, carrot])
+ |                        ^~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:54:3-54:19 args=["withOnion(mixed)", "mixed |> withOnion"]: withOnion(mixed) is written in call form; write mixed |> withOnion
+--> list-as-whole.ozen:54
+ |   withOnion(mixed)
+ |   ^~~~~~~~~~~~~~~~
 error SAF001 undercooked list-as-whole.ozen:54:3-54:19 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> list-as-whole.ozen:54
  |   withOnion(mixed)
@@ -58,6 +94,10 @@ info SCH009 criticalPath list-as-whole.ozen:56:8-56:19 args=["60 s"]: The critic
 --> list-as-whole.ozen:56
  | recipe noOnionList {
  |        ^~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:61:3-61:29 args=["withOnion([carrot, dashi])", "[carrot, dashi] |> withOnion"]: withOnion([carrot, dashi]) is written in call form; write [carrot, dashi] |> withOnion
+--> list-as-whole.ozen:61
+ |   withOnion([carrot, dashi])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed list-as-whole.ozen:61:3-61:29 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-as-whole.ozen:61
  |   withOnion([carrot, dashi])
@@ -74,6 +114,14 @@ info SCH009 criticalPath list-as-whole.ozen:63:8-63:20 args=["60 s"]: The critic
 --> list-as-whole.ozen:63
  | recipe noOnionBound {
  |        ^~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:68:15-68:39 args=["combine([carrot, dashi])", "[carrot, dashi] |> combine"]: combine([carrot, dashi]) is written in call form; write [carrot, dashi] |> combine
+--> list-as-whole.ozen:68
+ |   let mixed = combine([carrot, dashi])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:69:3-69:19 args=["withOnion(mixed)", "mixed |> withOnion"]: withOnion(mixed) is written in call form; write mixed |> withOnion
+--> list-as-whole.ozen:69
+ |   withOnion(mixed)
+ |   ^~~~~~~~~~~~~~~~
 error SAF007 soilServed list-as-whole.ozen:69:3-69:19 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-as-whole.ozen:69
  |   withOnion(mixed)
@@ -86,18 +134,46 @@ info SCH009 criticalPath list-as-whole.ozen:71:8-71:17 args=["60 s"]: The critic
 --> list-as-whole.ozen:71
  | recipe emptyList {
  |        ^~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:72:3-72:15 args=["doneOnly([])", "[] |> doneOnly"]: doneOnly([]) is written in call form; write [] |> doneOnly
+--> list-as-whole.ozen:72
+ |   doneOnly([])
+ |   ^~~~~~~~~~~~
 info SCH009 criticalPath list-as-whole.ozen:74:8-74:18 args=["60 s"]: The critical path is 60 s
 --> list-as-whole.ozen:74
  | recipe emptyBound {
  |        ^~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:75:15-75:26 args=["combine([])", "[] |> combine"]: combine([]) is written in call form; write [] |> combine
+--> list-as-whole.ozen:75
+ |   let mixed = combine([])
+ |               ^~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:76:3-76:18 args=["doneOnly(mixed)", "mixed |> doneOnly"]: doneOnly(mixed) is written in call form; write mixed |> doneOnly
+--> list-as-whole.ozen:76
+ |   doneOnly(mixed)
+ |   ^~~~~~~~~~~~~~~
 info SCH009 criticalPath list-as-whole.ozen:78:8-78:18 args=["960 s"]: The critical path is 960 s
 --> list-as-whole.ozen:78
  | recipe nestedItem {
  |        ^~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:85:15-85:77 args=["combine([boil(carrot, boilWater(boilingWater), 5 min), onion])", "[boil(carrot, boilWater(boilingWater), 5 min), onion] |> combine"]: combine([boil(carrot, boilWater(boilingWater), 5 min), onion]) is written in call form; write [boil(carrot, boilWater(boilingWater), 5 min), onion] |> combine
+--> list-as-whole.ozen:85
+ |   let inner = combine([boil(carrot, boilWater(boilingWater), 5 min), onion])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:85:24-85:68 args=["boil(carrot, boilWater(boilingWater), 5 min)", "carrot |> boil(boilWater(boilingWater), 5 min)"]: boil(carrot, boilWater(boilingWater), 5 min) is written in call form; write carrot |> boil(boilWater(boilingWater), 5 min)
+--> list-as-whole.ozen:85
+ |   let inner = combine([boil(carrot, boilWater(boilingWater), 5 min), onion])
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged list-as-whole.ozen:85:24-85:68 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> list-as-whole.ozen:85
  |   let inner = combine([boil(carrot, boilWater(boilingWater), 5 min), onion])
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:85:37-85:60 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> list-as-whole.ozen:85
+ |   let inner = combine([boil(carrot, boilWater(boilingWater), 5 min), onion])
+ |                                     ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm list-as-whole.ozen:86:3-86:42 args=["doneOnly([inner, simmer(dashi, 3 min)])", "[inner, simmer(dashi, 3 min)] |> doneOnly"]: doneOnly([inner, simmer(dashi, 3 min)]) is written in call form; write [inner, simmer(dashi, 3 min)] |> doneOnly
+--> list-as-whole.ozen:86
+ |   doneOnly([inner, simmer(dashi, 3 min)])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed list-as-whole.ozen:86:3-86:42 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-as-whole.ozen:86
  |   doneOnly([inner, simmer(dashi, 3 min)])
@@ -106,10 +182,14 @@ error TYP006 stateRequired list-as-whole.ozen:86:13-86:18 args=["doneOnly", "x",
 --> list-as-whole.ozen:86
  |   doneOnly([inner, simmer(dashi, 3 min)])
  |             ^~~~~
+info ASM013 callForm list-as-whole.ozen:86:20-86:40 args=["simmer(dashi, 3 min)", "dashi |> simmer(3 min)"]: simmer(dashi, 3 min) is written in call form; write dashi |> simmer(3 min)
+--> list-as-whole.ozen:86
+ |   doneOnly([inner, simmer(dashi, 3 min)])
+ |                    ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged list-as-whole.ozen:86:20-86:40 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> list-as-whole.ozen:86
  |   doneOnly([inner, simmer(dashi, 3 min)])
  |                    ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=16 warnings=0 infos=12
+result error errors=16 warnings=0 infos=32
 exit 1

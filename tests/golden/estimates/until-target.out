@@ -6,10 +6,14 @@ info EST016 heatingNotJudged until-target.ozen:7:14-7:67 args=["boil", "Onion", 
 --> until-target.ozen:7
  |   let soft = onion |> peel |> boil(boilWater(boilingWater), 5 min) |> simmer(until: doneness >= par)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-target.ozen:7:36-7:59 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> until-target.ozen:7
+ |   let soft = onion |> peel |> boil(boilWater(boilingWater), 5 min) |> simmer(until: doneness >= par)
+ |                                    ^~~~~~~~~~~~~~~~~~~~~~~
 error TYP023 untilTarget until-target.ozen:7:85-7:100 args=["simmer", "doneness >= par"]: simmer cannot go on until doneness >= par
 --> until-target.ozen:7
  |   let soft = onion |> peel |> boil(boilWater(boilingWater), 5 min) |> simmer(until: doneness >= par)
  |                                                                                     ^~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

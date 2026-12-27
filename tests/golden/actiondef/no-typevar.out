@@ -6,9 +6,17 @@ info SCH009 criticalPath no-typevar.ozen:12:8-12:12 args=["60 s"]: The critical 
 --> no-typevar.ozen:12
  | recipe dish @allow(unended) {
  |        ^~~~
+info ASM013 callForm no-typevar.ozen:17:12-17:25 args=["blanch(onion)", "onion |> blanch"]: blanch(onion) is written in call form; write onion |> blanch
+--> no-typevar.ozen:17
+ |   let b2 = blanch(onion)
+ |            ^~~~~~~~~~~~~
 error TYP006 stateRequired no-typevar.ozen:17:19-17:24 args=["blanch", "x", "onion"]: onion is not in the state that blanch needs for x
 --> no-typevar.ozen:17
  |   let b2 = blanch(onion)
  |                   ^~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm no-typevar.ozen:18:12-18:21 args=["blanch(u)", "u |> blanch"]: blanch(u) is written in call form; write u |> blanch
+--> no-typevar.ozen:18
+ |   let b1 = blanch(u)
+ |            ^~~~~~~~~
+result error errors=2 warnings=0 infos=3
 exit 1

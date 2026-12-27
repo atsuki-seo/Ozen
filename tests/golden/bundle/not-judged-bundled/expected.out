@@ -14,8 +14,12 @@ info EST016 heatingNotJudged recipes/dinner.ozen:17:14-17:36 args=["simmer", "Da
 --> recipes/dinner.ozen:17
  |   let soup = dashi |> simmer(5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm recipes/dinner.ozen:18:14-18:35 args=["combine([meat, soup])", "[meat, soup] |> combine"]: combine([meat, soup]) is written in call form; write [meat, soup] |> combine
+--> recipes/dinner.ozen:18
+ |   let both = combine([meat, soup])
+ |              ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=3
+result ok errors=0 warnings=1 infos=4
 exit 0
 bundle {
   std: "{{STD_VERSION}}"

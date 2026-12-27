@@ -3,9 +3,17 @@ schedule teishoku level=2 cooks=1
   60..180 (120) wash board#1 after rawMeat by cook1 [sink#1, board#1]
   180..240 (240) %4 trim by cook1 [counter#1, board#1]
   total 240
+info ASM013 callForm none.ozen:16:21-16:31 args=["trim(pork)", "pork |> trim"]: trim(pork) is written in call form; write pork |> trim
+--> none.ozen:16
+ |   let trimmedPork = trim(pork)
+ |                     ^~~~~~~~~~
+info ASM013 callForm none.ozen:17:24-17:50 args=["trim(lettuce, trimmedPork)", "lettuce |> trim(trimmedPork)"]: trim(lettuce, trimmedPork) is written in call form; write lettuce |> trim(trimmedPork)
+--> none.ozen:17
+ |   let trimmedLettuce = trim(lettuce, trimmedPork)
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH006 washInserted none.ozen:17:24-17:50 args=["board#1", "rawMeat"]: A wash of board#1 was inserted (dirt: rawMeat)
 --> none.ozen:17
  |   let trimmedLettuce = trim(lettuce, trimmedPork)
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=3
 exit 0

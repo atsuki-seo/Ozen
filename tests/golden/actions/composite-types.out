@@ -1,10 +1,18 @@
+info ASM013 callForm composite-types.ozen:3:18-3:25 args=["peel(x)", "x |> peel"]: peel(x) is written in call form; write x |> peel
+--> composite-types.ozen:3
+ |     let peeled = peel(x)
+ |                  ^~~~~~~
 info SCH009 criticalPath composite-types.ozen:6:8-6:17 args=["120 s"]: The critical path is 120 s
 --> composite-types.ozen:6
  | recipe onionPrep {
  |        ^~~~~~~~~
+info ASM013 callForm composite-types.ozen:8:17-8:32 args=["halfPrep(onion)", "onion |> halfPrep"]: halfPrep(onion) is written in call form; write onion |> halfPrep
+--> composite-types.ozen:8
+ |   let prepped = halfPrep(onion)
+ |                 ^~~~~~~~~~~~~~~
 error TYP019 outputMismatch composite-types.ozen:8:17-8:32 args=["halfPrep", "Onion<skin: removed>"]: The output type of halfPrep differs from its result (Onion<skin: removed>)
 --> composite-types.ozen:8
  |   let prepped = halfPrep(onion)
  |                 ^~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

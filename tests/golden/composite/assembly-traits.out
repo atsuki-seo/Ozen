@@ -2,10 +2,18 @@ info SCH009 criticalPath assembly-traits.ozen:2:8-2:13 args=["840 s"]: The criti
 --> assembly-traits.ozen:2
  | recipe curry {
  |        ^~~~~
+info ASM013 callForm assembly-traits.ozen:11:27-11:44 args=["fry(pork, 10 min)", "pork |> fry(10 min)"]: fry(pork, 10 min) is written in call form; write pork |> fry(10 min)
+--> assembly-traits.ozen:11
+ |   let second = assemble { fry(pork, 10 min), lettuce }
+ |                           ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath assembly-traits.ozen:18:8-18:14 args=["1020 s"]: The critical path is 1020 s
 --> assembly-traits.ozen:18
  | recipe nested {
  |        ^~~~~~
+info ASM013 callForm assembly-traits.ozen:26:15-26:33 args=["fry(outer, 10 min)", "outer |> fry(10 min)"]: fry(outer, 10 min) is written in call form; write outer |> fry(10 min)
+--> assembly-traits.ozen:26
+ |   let fried = fry(outer, 10 min)
+ |               ^~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired assembly-traits.ozen:26:19-26:24 args=["fry", "x", "outer"]: outer is not in the state that fry needs for x
 --> assembly-traits.ozen:26
  |   let fried = fry(outer, 10 min)
@@ -18,5 +26,5 @@ error SAF001 undercooked assembly-traits.ozen:37:36-37:60 args=["Pork", "raw"]: 
 --> assembly-traits.ozen:37
  |     plate perPerson on FlatPlate { assemble { pork, pork2 } }
  |                                    ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=5
 exit 1

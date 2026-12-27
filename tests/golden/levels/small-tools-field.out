@@ -6,11 +6,15 @@ info ASM007 provisionalValue small-tools-field.ozen:7:16-7:28 args=["mix"]: The 
 --> small-tools-field.ozen:7
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~
+info ASM013 callForm small-tools-field.ozen:7:16-7:28 args=["mix(lettuce)", "lettuce |> mix"]: mix(lettuce) is written in call form; write lettuce |> mix
+--> small-tools-field.ozen:7
+ |   let tossed = mix(lettuce)
+ |                ^~~~~~~~~~~~
 error KIT002 requiresUnmet small-tools-field.ozen:7:16-7:28 args=["MixingBowl"]: The kitchen has no MixingBowl
 --> small-tools-field.ozen:7
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1
 info ASM002 noPlating small-tools-field.ozen:3:8-3:18 args=["greenSalad"]: greenSalad has no plating, so it is scheduled only up to cooking
 --> small-tools-field.ozen:3
@@ -24,5 +28,9 @@ info ASM007 provisionalValue small-tools-field.ozen:7:16-7:28 args=["mix"]: The 
 --> small-tools-field.ozen:7
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+info ASM013 callForm small-tools-field.ozen:7:16-7:28 args=["mix(lettuce)", "lettuce |> mix"]: mix(lettuce) is written in call form; write lettuce |> mix
+--> small-tools-field.ozen:7
+ |   let tossed = mix(lettuce)
+ |                ^~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -6,5 +6,9 @@ info SCH009 criticalPath oil-reserved.ozen:6:8-6:15 args=["360 s"]: The critical
 --> oil-reserved.ozen:6
  | recipe karaage {
  |        ^~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm oil-reserved.ozen:8:15-8:67 args=["deepFry(chicken |> cut(biteSize, 30 mm), oil, 3 min)", "chicken |> cut(biteSize, 30 mm) |> deepFry(oil, 3 min)"]: deepFry(chicken |> cut(biteSize, 30 mm), oil, 3 min) is written in call form; write chicken |> cut(biteSize, 30 mm) |> deepFry(oil, 3 min)
+--> oil-reserved.ozen:8
+ |   let fried = deepFry(chicken |> cut(biteSize, 30 mm), oil, 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

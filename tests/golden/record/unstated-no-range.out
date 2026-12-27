@@ -1,10 +1,26 @@
+info ASM013 callForm unstated-no-range.ozen:6:16-6:51 args=["cut(peel(onion), slice, [unstated])", "peel(onion) |> cut(slice, [unstated])"]: cut(peel(onion), slice, [unstated]) is written in call form; write peel(onion) |> cut(slice, [unstated])
+--> unstated-no-range.ozen:6
+ |   let sliced = cut(peel(onion), slice, [unstated])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-no-range.ozen:6:20-6:31 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unstated-no-range.ozen:6
+ |   let sliced = cut(peel(onion), slice, [unstated])
+ |                    ^~~~~~~~~~~
+info ASM013 callForm unstated-no-range.ozen:7:15-7:38 args=["fry(sliced, [unstated])", "sliced |> fry([unstated])"]: fry(sliced, [unstated]) is written in call form; write sliced |> fry([unstated])
+--> unstated-no-range.ozen:7
+ |   let fried = fry(sliced, [unstated])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown unstated-no-range.ozen:7:15-7:38 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> unstated-no-range.ozen:7
  |   let fried = fry(sliced, [unstated])
  |               ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm unstated-no-range.ozen:8:16-8:45 args=["warmWithin(fried, [unstated])", "fried |> warmWithin([unstated])"]: warmWithin(fried, [unstated]) is written in call form; write fried |> warmWithin([unstated])
+--> unstated-no-range.ozen:8
+ |   let warmed = warmWithin(fried, [unstated])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown unstated-no-range.ozen:8:16-8:45 args=["warmWithin"]: the time of warmWithin is not known, so the schedule counts it as no time
 --> unstated-no-range.ozen:8
  |   let warmed = warmWithin(fried, [unstated])
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=2 infos=0
+result ok errors=0 warnings=2 infos=4
 exit 0

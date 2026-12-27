@@ -7,6 +7,10 @@ info SCH009 criticalPath servings-make-invalid.ozen:2:8-2:12 args=["60 s"]: The 
 --> servings-make-invalid.ozen:2
  | recipe soup(servings: Count = 2) {
  |        ^~~~
+info ASM013 callForm servings-make-invalid.ozen:6:16-6:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> servings-make-invalid.ozen:6
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
 info SCH009 criticalPath servings-make-invalid.ozen:8:6-8:12 args=["60 s"]: The critical path is 60 s
 --> servings-make-invalid.ozen:8
  | menu dinner {
@@ -15,5 +19,5 @@ error TYP012 rangeViolation servings-make-invalid.ozen:9:34-9:35 args=["servings
 --> servings-make-invalid.ozen:9
  |   let dish = make soup(servings: 0)
  |                                  ^
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

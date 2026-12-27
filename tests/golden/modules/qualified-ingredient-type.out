@@ -5,5 +5,9 @@ info SCH009 criticalPath qualified-ingredient-type.ozen:3:8-3:12 args=["300 s"]:
 --> qualified-ingredient-type.ozen:3
  | recipe tori {
  |        ^~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm qualified-ingredient-type.ozen:5:15-5:34 args=["fry(chicken, 5 min)", "chicken |> fry(5 min)"]: fry(chicken, 5 min) is written in call form; write chicken |> fry(5 min)
+--> qualified-ingredient-type.ozen:5
+ |   let fried = fry(chicken, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

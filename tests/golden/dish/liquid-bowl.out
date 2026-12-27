@@ -2,6 +2,10 @@ info SCH009 criticalPath liquid-bowl.ozen:6:8-6:17 args=["900 s"]: The critical 
 --> liquid-bowl.ozen:6
  | recipe onionSoup -> OnionSoup {
  |        ^~~~~~~~~
+info ASM013 callForm liquid-bowl.ozen:11:14-11:73 args=["simmer([onion |> peel |> cut(style: slice), dashi], 10 min)", "[onion |> peel |> cut(style: slice), dashi] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), dashi], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), dashi] |> simmer(10 min)
+--> liquid-bowl.ozen:11
+ |   let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged liquid-bowl.ozen:11:14-11:73 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> liquid-bowl.ozen:11
  |   let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
@@ -11,15 +15,19 @@ info SCH009 criticalPath liquid-bowl.ozen:13:6-13:12 args=["960 s"]: The critica
  | menu dinner {
  |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0
 info SCH009 criticalPath liquid-bowl.ozen:6:8-6:17 args=["900 s"]: The critical path is 900 s
 --> liquid-bowl.ozen:6
  | recipe onionSoup -> OnionSoup {
  |        ^~~~~~~~~
+info ASM013 callForm liquid-bowl.ozen:11:14-11:73 args=["simmer([onion |> peel |> cut(style: slice), dashi], 10 min)", "[onion |> peel |> cut(style: slice), dashi] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), dashi], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), dashi] |> simmer(10 min)
+--> liquid-bowl.ozen:11
+ |   let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath liquid-bowl.ozen:13:6-13:12 args=["960 s"]: The critical path is 960 s
 --> liquid-bowl.ozen:13
  | menu dinner {
  |      ^~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

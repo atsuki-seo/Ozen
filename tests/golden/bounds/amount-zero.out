@@ -6,5 +6,9 @@ error TYP021 nonPositiveAmount amount-zero.ozen:3:16-3:21 args=["tofu", "0 pcs"]
 --> amount-zero.ozen:3
  |     tofu: Tofu 0 pcs
  |                ^~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm amount-zero.ozen:5:17-5:36 args=["chill(tofu, 10 min)", "tofu |> chill(10 min)"]: chill(tofu, 10 min) is written in call form; write tofu |> chill(10 min)
+--> amount-zero.ozen:5
+ |   let chilled = chill(tofu, 10 min)
+ |                 ^~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

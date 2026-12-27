@@ -6,11 +6,15 @@ info SCH009 criticalPath saf-fixed-65.ozen:4:8-4:13 args=["180 s"]: The critical
 --> saf-fixed-65.ozen:4
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm saf-fixed-65.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> saf-fixed-65.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked saf-fixed-65.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> saf-fixed-65.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1
 info SAF002 fixedSeverity saf-fixed-65.ozen:1:1-1:1 args=["undercooked"]: The severity of undercooked cannot be changed
 --> saf-fixed-65.ozen:1
@@ -20,9 +24,13 @@ info SCH009 criticalPath saf-fixed-65.ozen:4:8-4:13 args=["180 s"]: The critical
 --> saf-fixed-65.ozen:4
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm saf-fixed-65.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> saf-fixed-65.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked saf-fixed-65.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> saf-fixed-65.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

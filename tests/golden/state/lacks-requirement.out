@@ -2,9 +2,21 @@ info SCH009 criticalPath lacks-requirement.ozen:10:8-10:13 args=["330 s"]: The c
 --> lacks-requirement.ozen:10
  | recipe salad(servings: 1) {
  |        ^~~~~
+info ASM013 callForm lacks-requirement.ozen:18:3-18:20 args=["discard(unwashed)", "unwashed |> discard"]: discard(unwashed) is written in call form; write unwashed |> discard
+--> lacks-requirement.ozen:18
+ |   discard(unwashed)
+ |   ^~~~~~~~~~~~~~~~~
 error TYP006 stateRequired lacks-requirement.ozen:19:13-19:22 args=["dust", "x", "b |> wash"]: b |> wash is not in the state that dust needs for x
 --> lacks-requirement.ozen:19
  |   let wet = b |> wash |> dust
  |             ^~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm lacks-requirement.ozen:20:3-20:15 args=["discard(wet)", "wet |> discard"]: discard(wet) is written in call form; write wet |> discard
+--> lacks-requirement.ozen:20
+ |   discard(wet)
+ |   ^~~~~~~~~~~~
+info ASM013 callForm lacks-requirement.ozen:22:3-22:17 args=["discard(dried)", "dried |> discard"]: discard(dried) is written in call form; write dried |> discard
+--> lacks-requirement.ozen:22
+ |   discard(dried)
+ |   ^~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=4
 exit 1

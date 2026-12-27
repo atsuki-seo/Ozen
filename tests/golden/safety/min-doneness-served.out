@@ -10,6 +10,10 @@ info SCH009 criticalPath min-doneness-served.ozen:16:8-16:13 args=["660 s"]: The
 --> min-doneness-served.ozen:16
  | recipe ended {
  |        ^~~~~
+info ASM013 callForm min-doneness-served.ozen:21:18-21:65 args=["parboil(sprout, boilWater(boilingWater), 1 min)", "sprout |> parboil(boilWater(boilingWater), 1 min)"]: parboil(sprout, boilWater(boilingWater), 1 min) is written in call form; write sprout |> parboil(boilWater(boilingWater), 1 min)
+--> min-doneness-served.ozen:21
+ |   let blanched = parboil(sprout, boilWater(boilingWater), 1 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged min-doneness-served.ozen:21:18-21:65 args=["parboil", "Sprout", "par"]: parboil is not checked against the estimates for Sprout at par, for which they have no heating data; check that it is cooked through
 --> min-doneness-served.ozen:21
  |   let blanched = parboil(sprout, boilWater(boilingWater), 1 min)
@@ -18,14 +22,26 @@ error SAF001 undercooked min-doneness-served.ozen:21:18-21:65 args=["Sprout", "p
 --> min-doneness-served.ozen:21
  |   let blanched = parboil(sprout, boilWater(boilingWater), 1 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm min-doneness-served.ozen:21:34-21:57 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> min-doneness-served.ozen:21
+ |   let blanched = parboil(sprout, boilWater(boilingWater), 1 min)
+ |                                  ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath min-doneness-served.ozen:23:8-23:13 args=["840 s"]: The critical path is 840 s
 --> min-doneness-served.ozen:23
  | recipe exact {
  |        ^~~~~
+info ASM013 callForm min-doneness-served.ozen:28:16-28:60 args=["boil(sprout, boilWater(boilingWater), 3 min)", "sprout |> boil(boilWater(boilingWater), 3 min)"]: boil(sprout, boilWater(boilingWater), 3 min) is written in call form; write sprout |> boil(boilWater(boilingWater), 3 min)
+--> min-doneness-served.ozen:28
+ |   let boiled = boil(sprout, boilWater(boilingWater), 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged min-doneness-served.ozen:28:16-28:60 args=["boil", "Sprout", "done"]: boil is not checked against the estimates for Sprout at done, for which they have no heating data; check that it is cooked through
 --> min-doneness-served.ozen:28
  |   let boiled = boil(sprout, boilWater(boilingWater), 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm min-doneness-served.ozen:28:29-28:52 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> min-doneness-served.ozen:28
+ |   let boiled = boil(sprout, boilWater(boilingWater), 3 min)
+ |                             ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=5
+result error errors=2 warnings=0 infos=9
 exit 1

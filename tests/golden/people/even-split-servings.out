@@ -8,6 +8,10 @@ info ASM007 provisionalValue even-split-servings.ozen:6:16-6:26 args=["wash"]: T
 --> even-split-servings.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm even-split-servings.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> even-split-servings.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked even-split-servings.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> even-split-servings.ozen:6
  |   let washed = wash(rice)
@@ -28,5 +32,5 @@ info ASM007 provisionalValue even-split-servings.ozen:11:5-11:44 args=["plate"]:
 --> even-split-servings.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=6
 exit 1

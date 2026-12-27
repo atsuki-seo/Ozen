@@ -2,6 +2,10 @@ info SCH009 criticalPath order-many.ozen:30:8-30:18 args=["3180 s"]: The critica
 --> order-many.ozen:30
  | recipe manyLeaves {
  |        ^~~~~~~~~~
+info ASM013 callForm order-many.ozen:99:14-104:5 args=["mix([\n    g01, g02, g03, g04, g05, g06, g07, g08, g09, g10, g11, g12, g13, g14, g15, g16,\n    g17, g18, g19, g20, g21, g22, g23, g24, g25, g26, g27, g28, g29, g30, g31, g32,\n    g33, g34, g35, g36, g37, g38, g39, g40, g41, g42, g43, g44, g45, g46, g47, g48,\n    g49, g50, g51, g52, g53, g54, g55, g56, g57, g58, g59, g60, g61, g62, g63, g64\n  ])", "[\n    g01, g02, g03, g04, g05, g06, g07, g08, g09, g10, g11, g12, g13, g14, g15, g16,\n    g17, g18, g19, g20, g21, g22, g23, g24, g25, g26, g27, g28, g29, g30, g31, g32,\n    g33, g34, g35, g36, g37, g38, g39, g40, g41, g42, g43, g44, g45, g46, g47, g48,\n    g49, g50, g51, g52, g53, g54, g55, g56, g57, g58, g59, g60, g61, g62, g63, g64\n  ] |> mix"]: mix([\n    g01, g02, g03, g04, g05, g06, g07, g08, g09, g10, g11, g12, g13, g14, g15, g16,\n    g17, g18, g19, g20, g21, g22, g23, g24, g25, g26, g27, g28, g29, g30, g31, g32,\n    g33, g34, g35, g36, g37, g38, g39, g40, g41, g42, g43, g44, g45, g46, g47, g48,\n    g49, g50, g51, g52, g53, g54, g55, g56, g57, g58, g59, g60, g61, g62, g63, g64\n  ]) is written in call form; write [\n    g01, g02, g03, g04, g05, g06, g07, g08, g09, g10, g11, g12, g13, g14, g15, g16,\n    g17, g18, g19, g20, g21, g22, g23, g24, g25, g26, g27, g28, g29, g30, g31, g32,\n    g33, g34, g35, g36, g37, g38, g39, g40, g41, g42, g43, g44, g45, g46, g47, g48,\n    g49, g50, g51, g52, g53, g54, g55, g56, g57, g58, g59, g60, g61, g62, g63, g64\n  ] |> mix
+--> order-many.ozen:99
+ |   let pile = mix([
+ |              ^~~~~
 warning EST001 unevenAddition order-many.ozen:106:13-106:49 args=["Taro", "Yam"]: Yam is added raw after Taro is heated, so they cook unevenly
 --> order-many.ozen:106
  |   let all = [pile, first, yam] |> simmer(30 min)
@@ -11,5 +15,5 @@ info EST016 heatingNotJudged order-many.ozen:106:13-106:49 args=["simmer", "Gour
  |   let all = [pile, first, yam] |> simmer(30 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=3
 exit 0

@@ -6,5 +6,9 @@ info SCH009 criticalPath allergen-not-relaxed.ozen:3:8-3:17 args=["60 s"]: The c
 --> allergen-not-relaxed.ozen:3
  | recipe naanPlate {
  |        ^~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm allergen-not-relaxed.ozen:7:16-7:26 args=["warm(naan)", "naan |> warm"]: warm(naan) is written in call form; write naan |> warm
+--> allergen-not-relaxed.ozen:7
+ |   let warmed = warm(naan)
+ |                ^~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -2,6 +2,10 @@ info SCH009 criticalPath reach-whip.ozen:2:8-2:15 args=["360 s"]: The critical p
 --> reach-whip.ozen:2
  | recipe dessert {
  |        ^~~~~~~
+info ASM013 callForm reach-whip.ozen:7:17-7:37 args=["whip([cream, sugar])", "[cream, sugar] |> whip"]: whip([cream, sugar]) is written in call form; write [cream, sugar] |> whip
+--> reach-whip.ozen:7
+ |   let whipped = whip([cream, sugar])
+ |                 ^~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired reach-whip.ozen:7:30-7:35 args=["whip", "x", "sugar"]: sugar is not in the state that whip needs for x
 --> reach-whip.ozen:7
  |   let whipped = whip([cream, sugar])
@@ -10,6 +14,10 @@ info SCH009 criticalPath reach-whip.ozen:9:8-9:13 args=["3180 s"]: The critical 
 --> reach-whip.ozen:9
  | recipe gohan {
  |        ^~~~~
+info ASM013 callForm reach-whip.ozen:16:16-16:51 args=["cookRice([soaked, salt], riceWater)", "[soaked, salt] |> cookRice(riceWater)"]: cookRice([soaked, salt], riceWater) is written in call form; write [soaked, salt] |> cookRice(riceWater)
+--> reach-whip.ozen:16
+ |   let cooked = cookRice([soaked, salt], riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen reach-whip.ozen:16:16-16:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> reach-whip.ozen:16
  |   let cooked = cookRice([soaked, salt], riceWater)
@@ -18,6 +26,14 @@ info SCH009 criticalPath reach-whip.ozen:18:8-18:18 args=["3300 s"]: The critica
 --> reach-whip.ozen:18
  | recipe mixedGohan {
  |        ^~~~~~~~~~
+info ASM013 callForm reach-whip.ozen:25:16-25:35 args=["mix([soaked, salt])", "[soaked, salt] |> mix"]: mix([soaked, salt]) is written in call form; write [soaked, salt] |> mix
+--> reach-whip.ozen:25
+ |   let salted = mix([soaked, salt])
+ |                ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm reach-whip.ozen:26:16-26:43 args=["cookRice(salted, riceWater)", "salted |> cookRice(riceWater)"]: cookRice(salted, riceWater) is written in call form; write salted |> cookRice(riceWater)
+--> reach-whip.ozen:26
+ |   let cooked = cookRice(salted, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen reach-whip.ozen:26:16-26:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> reach-whip.ozen:26
  |   let cooked = cookRice(salted, riceWater)
@@ -26,6 +42,10 @@ info SCH009 criticalPath reach-whip.ozen:28:8-28:14 args=["1200 s"]: The critica
 --> reach-whip.ozen:28
  | recipe noRice {
  |        ^~~~~~
+info ASM013 callForm reach-whip.ozen:34:16-34:50 args=["cookRice([salt, sugar], riceWater)", "[salt, sugar] |> cookRice(riceWater)"]: cookRice([salt, sugar], riceWater) is written in call form; write [salt, sugar] |> cookRice(riceWater)
+--> reach-whip.ozen:34
+ |   let cooked = cookRice([salt, sugar], riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen reach-whip.ozen:34:16-34:50 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> reach-whip.ozen:34
  |   let cooked = cookRice([salt, sugar], riceWater)
@@ -38,5 +58,5 @@ error TYP006 stateRequired reach-whip.ozen:34:32-34:37 args=["cookRice", "x", "s
 --> reach-whip.ozen:34
  |   let cooked = cookRice([salt, sugar], riceWater)
  |                                ^~~~~
-result error errors=3 warnings=0 infos=7
+result error errors=3 warnings=0 infos=12
 exit 1

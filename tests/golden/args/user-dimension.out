@@ -2,9 +2,13 @@ info SCH009 criticalPath user-dimension.ozen:7:8-7:17 args=["0 s"]: The critical
 --> user-dimension.ozen:7
  | recipe hiyayakko {
  |        ^~~~~~~~~
+info ASM013 callForm user-dimension.ozen:11:16-11:33 args=["tilt(tofu, 3 min)", "tofu |> tilt(3 min)"]: tilt(tofu, 3 min) is written in call form; write tofu |> tilt(3 min)
+--> user-dimension.ozen:11
+ |   let tilted = tilt(tofu, 3 min)
+ |                ^~~~~~~~~~~~~~~~~
 error TYP001 dimension user-dimension.ozen:11:27-11:32 args=["Time", "Angle"]: The dimensions differ (Time and Angle)
 --> user-dimension.ozen:11
  |   let tilted = tilt(tofu, 3 min)
  |                           ^~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -2,5 +2,9 @@ info SCH009 criticalPath list-trait.ozen:1:8-1:18 args=["360 s"]: The critical p
 --> list-trait.ozen:1
  | recipe sweetCream {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm list-trait.ozen:6:17-6:36 args=["whip([cream, milk])", "[cream, milk] |> whip"]: whip([cream, milk]) is written in call form; write [cream, milk] |> whip
+--> list-trait.ozen:6
+ |   let whipped = whip([cream, milk])
+ |                 ^~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

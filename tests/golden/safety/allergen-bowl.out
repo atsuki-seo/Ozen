@@ -8,6 +8,10 @@ info ASM007 provisionalValue allergen-bowl.ozen:11:15-11:23 args=["mix"]: The ti
 --> allergen-bowl.ozen:11
  |   let mixed = mix(egg)
  |               ^~~~~~~~
+info ASM013 callForm allergen-bowl.ozen:11:15-11:23 args=["mix(egg)", "egg |> mix"]: mix(egg) is written in call form; write egg |> mix
+--> allergen-bowl.ozen:11
+ |   let mixed = mix(egg)
+ |               ^~~~~~~~
 info SCH006 washInserted allergen-bowl.ozen:17:16-17:45 args=["bowl#1", "allergen(egg)"]: A wash of bowl#1 was inserted (dirt: allergen(egg))
 --> allergen-bowl.ozen:17
  |   let tossed = lettuce |> rest(5 min) |> mix
@@ -16,5 +20,5 @@ info ASM002 noPlating allergen-bowl.ozen:19:6-19:11 args=["lunch"]: lunch has no
 --> allergen-bowl.ozen:19
  | menu lunch(people: 2) {
  |      ^~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

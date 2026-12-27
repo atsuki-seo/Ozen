@@ -7,9 +7,21 @@ schedule dinner level=2 cooks=1
   1080..1140 (1098) %7 plate perPerson by cook1
   serve main at 1140
   total 1140
+info ASM013 callForm keep-warm-occupies.ozen:16:18-16:32 args=["simmerIt(pork)", "pork |> simmerIt"]: simmerIt(pork) is written in call form; write pork |> simmerIt
+--> keep-warm-occupies.ozen:16
+ |   let curryPot = simmerIt(pork)
+ |                  ^~~~~~~~~~~~~~
+info ASM013 callForm keep-warm-occupies.ozen:22:17-22:30 args=["prepIt(dashi)", "dashi |> prepIt"]: prepIt(dashi) is written in call form; write dashi |> prepIt
+--> keep-warm-occupies.ozen:22
+ |   let prepped = prepIt(dashi)
+ |                 ^~~~~~~~~~~~~
+info ASM013 callForm keep-warm-occupies.ozen:23:16-23:31 args=["boilIt(prepped)", "prepped |> boilIt"]: boilIt(prepped) is written in call form; write prepped |> boilIt
+--> keep-warm-occupies.ozen:23
+ |   let boiled = boilIt(prepped)
+ |                ^~~~~~~~~~~~~~~
 info ASM007 provisionalValue keep-warm-occupies.ozen:29:5-29:80 args=["plate"]: The time to plate is a provisional value
 --> keep-warm-occupies.ozen:29
  |     plate perPerson on DeepPlate { curryPot } @keepWarm(on: Stove, max: 60 min)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=4
 exit 0

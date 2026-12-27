@@ -138,11 +138,15 @@ error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: The sa
 --> cycle.ozen:8
  |   ingredients { spelt: Spelt 200 g }
  |                 ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm cycle.ozen:9:16-9:40 args=["cut(spelt, style: slice)", "spelt |> cut(style: slice)"]: cut(spelt, style: slice) is written in call form; write spelt |> cut(style: slice)
+--> cycle.ozen:9
+ |   let sliced = cut(spelt, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: Spelt is undercooked (raw)
 --> cycle.ozen:9
  |   let sliced = cut(spelt, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=2
 exit 1
 error TYP044 kindCycle cycle.ozen:1:1-1:19 args=["Husk", "Chaff", "Husk"]: The parents of Husk lead back to Husk; a trait, kind or type cannot descend from itself
 --> cycle.ozen:1
@@ -156,11 +160,15 @@ error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: The sa
 --> cycle.ozen:8
  |   ingredients { spelt: Spelt 200 g }
  |                 ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm cycle.ozen:9:16-9:40 args=["cut(spelt, style: slice)", "spelt |> cut(style: slice)"]: cut(spelt, style: slice) is written in call form; write spelt |> cut(style: slice)
+--> cycle.ozen:9
+ |   let sliced = cut(spelt, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: Spelt is undercooked (raw)
 --> cycle.ozen:9
  |   let sliced = cut(spelt, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=2
 exit 1
 error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: This input reaches the limit typeDepth of 32 inside the checker, so the result is not complete
 --> deep.ozen:1
@@ -174,11 +182,15 @@ info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: The critical path 
 --> deep.ozen:38
  | recipe speltSlices {
  |        ^~~~~~~~~~~
+info ASM013 callForm deep.ozen:40:16-40:40 args=["cut(spelt, style: slice)", "spelt |> cut(style: slice)"]: cut(spelt, style: slice) is written in call form; write spelt |> cut(style: slice)
+--> deep.ozen:40
+ |   let sliced = cut(spelt, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: Spelt is undercooked (raw)
 --> deep.ozen:40
  |   let sliced = cut(spelt, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1
 error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: This input reaches the limit typeDepth of 32 inside the checker, so the result is not complete
 --> deep.ozen:1
@@ -192,11 +204,15 @@ info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: The critical path 
 --> deep.ozen:38
  | recipe speltSlices {
  |        ^~~~~~~~~~~
+info ASM013 callForm deep.ozen:40:16-40:40 args=["cut(spelt, style: slice)", "spelt |> cut(style: slice)"]: cut(spelt, style: slice) is written in call form; write spelt |> cut(style: slice)
+--> deep.ozen:40
+ |   let sliced = cut(spelt, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: Spelt is undercooked (raw)
 --> deep.ozen:40
  |   let sliced = cut(spelt, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1
 info SAF002 fixedSeverity twice.ozen:1:1-1:1 args=["SYN"]: The severity of SYN cannot be changed
 --> twice.ozen:1

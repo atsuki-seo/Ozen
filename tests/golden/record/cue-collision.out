@@ -22,14 +22,26 @@ error REC004 positionMissing cue-collision.ozen:10:3-10:61 args=["wash"]: wash h
 --> cue-collision.ozen:10
  |   let pounded = simmer(wash(rice), heat: low, until: sticky)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-collision.ozen:10:17-10:61 args=["simmer(wash(rice), heat: low, until: sticky)", "wash(rice) |> simmer(heat: low, until: sticky)"]: simmer(wash(rice), heat: low, until: sticky) is written in call form; write wash(rice) |> simmer(heat: low, until: sticky)
+--> cue-collision.ozen:10
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-collision.ozen:10:17-10:61 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> cue-collision.ozen:10
  |   let pounded = simmer(wash(rice), heat: low, until: sticky)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-collision.ozen:10:24-10:34 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> cue-collision.ozen:10
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                        ^~~~~~~~~~
 error REC004 positionMissing cue-collision.ozen:11:3-11:57 args=["simmer"]: simmer has no position in the source; write @source, or @supplied when the source does not have it
 --> cue-collision.ozen:11
  |   let heated = simmer(dashi, heat: high, until: boiling)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-collision.ozen:11:16-11:57 args=["simmer(dashi, heat: high, until: boiling)", "dashi |> simmer(heat: high, until: boiling)"]: simmer(dashi, heat: high, until: boiling) is written in call form; write dashi |> simmer(heat: high, until: boiling)
+--> cue-collision.ozen:11
+ |   let heated = simmer(dashi, heat: high, until: boiling)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-collision.ozen:11:16-11:57 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> cue-collision.ozen:11
  |   let heated = simmer(dashi, heat: high, until: boiling)
@@ -38,6 +50,10 @@ error REC004 positionMissing cue-collision.ozen:12:3-12:54 args=["simmer"]: simm
 --> cue-collision.ozen:12
  |   let glazed = simmer(roux, heat: low, until: glossy)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-collision.ozen:12:16-12:54 args=["simmer(roux, heat: low, until: glossy)", "roux |> simmer(heat: low, until: glossy)"]: simmer(roux, heat: low, until: glossy) is written in call form; write roux |> simmer(heat: low, until: glossy)
+--> cue-collision.ozen:12
+ |   let glazed = simmer(roux, heat: low, until: glossy)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-collision.ozen:12:16-12:54 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> cue-collision.ozen:12
  |   let glazed = simmer(roux, heat: low, until: glossy)
@@ -46,6 +62,10 @@ error REC004 positionMissing cue-collision.ozen:13:3-13:53 args=["simmer"]: simm
 --> cue-collision.ozen:13
  |   let firm = simmer(pounded, heat: low, until: done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm cue-collision.ozen:13:14-13:53 args=["simmer(pounded, heat: low, until: done)", "pounded |> simmer(heat: low, until: done)"]: simmer(pounded, heat: low, until: done) is written in call form; write pounded |> simmer(heat: low, until: done)
+--> cue-collision.ozen:13
+ |   let firm = simmer(pounded, heat: low, until: done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-collision.ozen:13:14-13:53 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> cue-collision.ozen:13
  |   let firm = simmer(pounded, heat: low, until: done)
@@ -54,5 +74,9 @@ error REC004 positionMissing cue-collision.ozen:14:3-14:41 args=["mix"]: mix has
 --> cue-collision.ozen:14
  |   let dish = mix([firm, heated, glazed])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=10 warnings=4 infos=0
+info ASM013 callForm cue-collision.ozen:14:14-14:41 args=["mix([firm, heated, glazed])", "[firm, heated, glazed] |> mix"]: mix([firm, heated, glazed]) is written in call form; write [firm, heated, glazed] |> mix
+--> cue-collision.ozen:14
+ |   let dish = mix([firm, heated, glazed])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=10 warnings=4 infos=6
 exit 1

@@ -1,15 +1,67 @@
+info ASM013 callForm none-default-plain.ozen:24:14-24:32 args=["steep(milk, 5 min)", "milk |> steep(5 min)"]: steep(milk, 5 min) is written in call form; write milk |> steep(5 min)
+--> none-default-plain.ozen:24
+ |   let left = steep(milk, 5 min)
+ |              ^~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged none-default-plain.ozen:24:14-24:32 args=["steep", "Milk", "done"]: steep is not checked against the estimates for Milk at done, for which they have no heating data; check that it is cooked through
 --> none-default-plain.ozen:24
  |   let left = steep(milk, 5 min)
  |              ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:25:17-25:72 args=["steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)", "cut(pork, slice, size: 3 mm) |> steep(5 min, cover: none)"]: steep(cut(pork, slice, size: 3 mm), 5 min, cover: none) is written in call form; write cut(pork, slice, size: 3 mm) |> steep(5 min, cover: none)
+--> none-default-plain.ozen:25
+ |   let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged none-default-plain.ozen:25:17-25:72 args=["steep", "Pork", "done"]: steep is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> none-default-plain.ozen:25
  |   let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:25:23-25:51 args=["cut(pork, slice, size: 3 mm)", "pork |> cut(slice, size: 3 mm)"]: cut(pork, slice, size: 3 mm) is written in call form; write pork |> cut(slice, size: 3 mm)
+--> none-default-plain.ozen:25
+ |   let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:26:16-26:63 args=["warmMaybe(cut(peel(carrot), slice, size: 3 mm))", "cut(peel(carrot), slice, size: 3 mm) |> warmMaybe"]: warmMaybe(cut(peel(carrot), slice, size: 3 mm)) is written in call form; write cut(peel(carrot), slice, size: 3 mm) |> warmMaybe
+--> none-default-plain.ozen:26
+ |   let ranged = warmMaybe(cut(peel(carrot), slice, size: 3 mm))
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:26:26-26:62 args=["cut(peel(carrot), slice, size: 3 mm)", "peel(carrot) |> cut(slice, size: 3 mm)"]: cut(peel(carrot), slice, size: 3 mm) is written in call form; write peel(carrot) |> cut(slice, size: 3 mm)
+--> none-default-plain.ozen:26
+ |   let ranged = warmMaybe(cut(peel(carrot), slice, size: 3 mm))
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:26:30-26:42 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> none-default-plain.ozen:26
+ |   let ranged = warmMaybe(cut(peel(carrot), slice, size: 3 mm))
+ |                              ^~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:27:16-27:57 args=["tidy(cut(peel(onion), slice, size: 3 mm))", "cut(peel(onion), slice, size: 3 mm) |> tidy"]: tidy(cut(peel(onion), slice, size: 3 mm)) is written in call form; write cut(peel(onion), slice, size: 3 mm) |> tidy
+--> none-default-plain.ozen:27
+ |   let tidied = tidy(cut(peel(onion), slice, size: 3 mm))
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:27:21-27:56 args=["cut(peel(onion), slice, size: 3 mm)", "peel(onion) |> cut(slice, size: 3 mm)"]: cut(peel(onion), slice, size: 3 mm) is written in call form; write peel(onion) |> cut(slice, size: 3 mm)
+--> none-default-plain.ozen:27
+ |   let tidied = tidy(cut(peel(onion), slice, size: 3 mm))
+ |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:27:25-27:36 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> none-default-plain.ozen:27
+ |   let tidied = tidy(cut(peel(onion), slice, size: 3 mm))
+ |                         ^~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:28:15-28:91 args=["warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)", "cut(chicken, slice, size: 3 mm) |> warmFor(heat: low, until: doneness >= done)"]: warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done) is written in call form; write cut(chicken, slice, size: 3 mm) |> warmFor(heat: low, until: doneness >= done)
+--> none-default-plain.ozen:28
+ |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown none-default-plain.ozen:28:15-28:91 args=["warmFor"]: the time of warmFor is not known, so the schedule counts it as no time
 --> none-default-plain.ozen:28
  |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:28:23-28:54 args=["cut(chicken, slice, size: 3 mm)", "chicken |> cut(slice, size: 3 mm)"]: cut(chicken, slice, size: 3 mm) is written in call form; write chicken |> cut(slice, size: 3 mm)
+--> none-default-plain.ozen:28
+ |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:29:17-29:43 args=["warmFor(tidied, heat: low)", "tidied |> warmFor(heat: low)"]: warmFor(tidied, heat: low) is written in call form; write tidied |> warmFor(heat: low)
+--> none-default-plain.ozen:29
+ |   let untimed = warmFor(tidied, heat: low)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm none-default-plain.ozen:30:14-30:58 args=["mix([left, written, ranged, timed, untimed])", "[left, written, ranged, timed, untimed] |> mix"]: mix([left, written, ranged, timed, untimed]) is written in call form; write [left, written, ranged, timed, untimed] |> mix
+--> none-default-plain.ozen:30
+ |   let dish = mix([left, written, ranged, timed, untimed])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=15
 exit 0

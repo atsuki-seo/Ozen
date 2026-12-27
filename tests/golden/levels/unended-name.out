@@ -2,10 +2,22 @@ info SCH009 criticalPath unended-name.ozen:5:8-5:18 args=["300 s"]: The critical
 --> unended-name.ozen:5
  | recipe onionSalad {
  |        ^~~~~~~~~~
+info ASM013 callForm unended-name.ozen:10:21-10:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unended-name.ozen:10
+ |   let onionPeeled = peel(onion)
+ |                     ^~~~~~~~~~~
 error LIN006 unended unended-name.ozen:11:7-11:19 args=["carrotPeeled", "Carrot<skin: removed>"]: carrotPeeled (Carrot<skin: removed>) never ends: serve it, give it to a step, store it or discard it
 --> unended-name.ozen:11
  |   let carrotPeeled = peel(carrot)
  |       ^~~~~~~~~~~~
+info ASM013 callForm unended-name.ozen:11:22-11:34 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> unended-name.ozen:11
+ |   let carrotPeeled = peel(carrot)
+ |                      ^~~~~~~~~~~~
+info ASM013 callForm unended-name.ozen:12:16-12:45 args=["cut(onionPeeled, slice, 2 mm)", "onionPeeled |> cut(slice, 2 mm)"]: cut(onionPeeled, slice, 2 mm) is written in call form; write onionPeeled |> cut(slice, 2 mm)
+--> unended-name.ozen:12
+ |   let sliced = cut(onionPeeled, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:14:8-14:17 args=["180 s"]: The critical path is 180 s
 --> unended-name.ozen:14
  | recipe tofuSalad @warn(unended) {
@@ -14,20 +26,40 @@ warning LIN006 unended unended-name.ozen:17:5-17:11 args=["wakame", "Wakame"]: w
 --> unended-name.ozen:17
  |     wakame: 10 g
  |     ^~~~~~
+info ASM013 callForm unended-name.ozen:19:16-19:26 args=["wash(tofu)", "tofu |> wash"]: wash(tofu) is written in call form; write tofu |> wash
+--> unended-name.ozen:19
+ |   let washed = wash(tofu)
+ |                ^~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:21:8-21:20 args=["180 s"]: The critical path is 180 s
 --> unended-name.ozen:21
  | recipe cabbageSalad {
  |        ^~~~~~~~~~~~
-result error errors=1 warnings=1 infos=3
+info ASM013 callForm unended-name.ozen:26:16-26:29 args=["wash(cabbage)", "cabbage |> wash"]: wash(cabbage) is written in call form; write cabbage |> wash
+--> unended-name.ozen:26
+ |   let washed = wash(cabbage)
+ |                ^~~~~~~~~~~~~
+result error errors=1 warnings=1 infos=8
 exit 1
 info SCH009 criticalPath unended-name.ozen:5:8-5:18 args=["300 s"]: The critical path is 300 s
 --> unended-name.ozen:5
  | recipe onionSalad {
  |        ^~~~~~~~~~
+info ASM013 callForm unended-name.ozen:10:21-10:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unended-name.ozen:10
+ |   let onionPeeled = peel(onion)
+ |                     ^~~~~~~~~~~
 error LIN006 unended unended-name.ozen:11:7-11:19 args=["carrotPeeled", "Carrot<skin: removed>"]: carrotPeeled (Carrot<skin: removed>) never ends: serve it, give it to a step, store it or discard it
 --> unended-name.ozen:11
  |   let carrotPeeled = peel(carrot)
  |       ^~~~~~~~~~~~
+info ASM013 callForm unended-name.ozen:11:22-11:34 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> unended-name.ozen:11
+ |   let carrotPeeled = peel(carrot)
+ |                      ^~~~~~~~~~~~
+info ASM013 callForm unended-name.ozen:12:16-12:45 args=["cut(onionPeeled, slice, 2 mm)", "onionPeeled |> cut(slice, 2 mm)"]: cut(onionPeeled, slice, 2 mm) is written in call form; write onionPeeled |> cut(slice, 2 mm)
+--> unended-name.ozen:12
+ |   let sliced = cut(onionPeeled, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:14:8-14:17 args=["180 s"]: The critical path is 180 s
 --> unended-name.ozen:14
  | recipe tofuSalad @warn(unended) {
@@ -36,16 +68,36 @@ warning LIN006 unended unended-name.ozen:17:5-17:11 args=["wakame", "Wakame"]: w
 --> unended-name.ozen:17
  |     wakame: 10 g
  |     ^~~~~~
+info ASM013 callForm unended-name.ozen:19:16-19:26 args=["wash(tofu)", "tofu |> wash"]: wash(tofu) is written in call form; write tofu |> wash
+--> unended-name.ozen:19
+ |   let washed = wash(tofu)
+ |                ^~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:21:8-21:20 args=["180 s"]: The critical path is 180 s
 --> unended-name.ozen:21
  | recipe cabbageSalad {
  |        ^~~~~~~~~~~~
-result error errors=1 warnings=1 infos=3
+info ASM013 callForm unended-name.ozen:26:16-26:29 args=["wash(cabbage)", "cabbage |> wash"]: wash(cabbage) is written in call form; write cabbage |> wash
+--> unended-name.ozen:26
+ |   let washed = wash(cabbage)
+ |                ^~~~~~~~~~~~~
+result error errors=1 warnings=1 infos=8
 exit 1
 info SCH009 criticalPath unended-name.ozen:5:8-5:18 args=["300 s"]: The critical path is 300 s
 --> unended-name.ozen:5
  | recipe onionSalad {
  |        ^~~~~~~~~~
+info ASM013 callForm unended-name.ozen:10:21-10:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unended-name.ozen:10
+ |   let onionPeeled = peel(onion)
+ |                     ^~~~~~~~~~~
+info ASM013 callForm unended-name.ozen:11:22-11:34 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> unended-name.ozen:11
+ |   let carrotPeeled = peel(carrot)
+ |                      ^~~~~~~~~~~~
+info ASM013 callForm unended-name.ozen:12:16-12:45 args=["cut(onionPeeled, slice, 2 mm)", "onionPeeled |> cut(slice, 2 mm)"]: cut(onionPeeled, slice, 2 mm) is written in call form; write onionPeeled |> cut(slice, 2 mm)
+--> unended-name.ozen:12
+ |   let sliced = cut(onionPeeled, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:14:8-14:17 args=["180 s"]: The critical path is 180 s
 --> unended-name.ozen:14
  | recipe tofuSalad @warn(unended) {
@@ -54,20 +106,40 @@ warning LIN006 unended unended-name.ozen:17:5-17:11 args=["wakame", "Wakame"]: w
 --> unended-name.ozen:17
  |     wakame: 10 g
  |     ^~~~~~
+info ASM013 callForm unended-name.ozen:19:16-19:26 args=["wash(tofu)", "tofu |> wash"]: wash(tofu) is written in call form; write tofu |> wash
+--> unended-name.ozen:19
+ |   let washed = wash(tofu)
+ |                ^~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:21:8-21:20 args=["180 s"]: The critical path is 180 s
 --> unended-name.ozen:21
  | recipe cabbageSalad {
  |        ^~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=3
+info ASM013 callForm unended-name.ozen:26:16-26:29 args=["wash(cabbage)", "cabbage |> wash"]: wash(cabbage) is written in call form; write cabbage |> wash
+--> unended-name.ozen:26
+ |   let washed = wash(cabbage)
+ |                ^~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=8
 exit 0
 info SCH009 criticalPath unended-name.ozen:5:8-5:18 args=["300 s"]: The critical path is 300 s
 --> unended-name.ozen:5
  | recipe onionSalad {
  |        ^~~~~~~~~~
+info ASM013 callForm unended-name.ozen:10:21-10:32 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> unended-name.ozen:10
+ |   let onionPeeled = peel(onion)
+ |                     ^~~~~~~~~~~
 warning LIN006 unended unended-name.ozen:11:7-11:19 args=["carrotPeeled", "Carrot<skin: removed>"]: carrotPeeled (Carrot<skin: removed>) never ends: serve it, give it to a step, store it or discard it
 --> unended-name.ozen:11
  |   let carrotPeeled = peel(carrot)
  |       ^~~~~~~~~~~~
+info ASM013 callForm unended-name.ozen:11:22-11:34 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> unended-name.ozen:11
+ |   let carrotPeeled = peel(carrot)
+ |                      ^~~~~~~~~~~~
+info ASM013 callForm unended-name.ozen:12:16-12:45 args=["cut(onionPeeled, slice, 2 mm)", "onionPeeled |> cut(slice, 2 mm)"]: cut(onionPeeled, slice, 2 mm) is written in call form; write onionPeeled |> cut(slice, 2 mm)
+--> unended-name.ozen:12
+ |   let sliced = cut(onionPeeled, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:14:8-14:17 args=["180 s"]: The critical path is 180 s
 --> unended-name.ozen:14
  | recipe tofuSalad @warn(unended) {
@@ -76,9 +148,17 @@ warning LIN006 unended unended-name.ozen:17:5-17:11 args=["wakame", "Wakame"]: w
 --> unended-name.ozen:17
  |     wakame: 10 g
  |     ^~~~~~
+info ASM013 callForm unended-name.ozen:19:16-19:26 args=["wash(tofu)", "tofu |> wash"]: wash(tofu) is written in call form; write tofu |> wash
+--> unended-name.ozen:19
+ |   let washed = wash(tofu)
+ |                ^~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:21:8-21:20 args=["180 s"]: The critical path is 180 s
 --> unended-name.ozen:21
  | recipe cabbageSalad {
  |        ^~~~~~~~~~~~
-result ok errors=0 warnings=2 infos=3
+info ASM013 callForm unended-name.ozen:26:16-26:29 args=["wash(cabbage)", "cabbage |> wash"]: wash(cabbage) is written in call form; write cabbage |> wash
+--> unended-name.ozen:26
+ |   let washed = wash(cabbage)
+ |                ^~~~~~~~~~~~~
+result ok errors=0 warnings=2 infos=8
 exit 0

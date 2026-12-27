@@ -6,6 +6,10 @@ error TYP003 vagueAmount deny-strict-annotation.ozen:2:23-2:35 args=["salt"]: Th
 --> deny-strict-annotation.ozen:2
  |   ingredients { salt: [any amount] }
  |                       ^~~~~~~~~~~~
+info ASM013 callForm deny-strict-annotation.ozen:3:3-3:16 args=["discard(salt)", "salt |> discard"]: discard(salt) is written in call form; write salt |> discard
+--> deny-strict-annotation.ozen:3
+ |   discard(salt)
+ |   ^~~~~~~~~~~~~
 info SCH009 criticalPath deny-strict-annotation.ozen:5:8-5:18 args=["30 s"]: The critical path is 30 s
 --> deny-strict-annotation.ozen:5
  | recipe greenSalad {
@@ -14,5 +18,9 @@ warning TYP003 vagueAmount deny-strict-annotation.ozen:6:25-6:37 args=["pepper"]
 --> deny-strict-annotation.ozen:6
  |   ingredients { pepper: [any amount] }
  |                         ^~~~~~~~~~~~
-result error errors=1 warnings=1 infos=2
+info ASM013 callForm deny-strict-annotation.ozen:7:3-7:18 args=["discard(pepper)", "pepper |> discard"]: discard(pepper) is written in call form; write pepper |> discard
+--> deny-strict-annotation.ozen:7
+ |   discard(pepper)
+ |   ^~~~~~~~~~~~~~~
+result error errors=1 warnings=1 infos=4
 exit 1

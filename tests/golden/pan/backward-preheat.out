@@ -4,5 +4,9 @@ schedule porkAndSoup level=2 cooks=1
   2970..3570 (3270) %2 boilWater unattended [stove#1, pot#1]
   3570..3600 (3576) %3 discard by cook1
   total 3600
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm backward-preheat.ozen:17:3-17:18 args=["discard(boiled)", "boiled |> discard"]: discard(boiled) is written in call form; write boiled |> discard
+--> backward-preheat.ozen:17
+ |   discard(boiled)
+ |   ^~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=1
 exit 0

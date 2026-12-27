@@ -2,6 +2,30 @@ info SCH009 criticalPath coarser-once.ozen:2:8-2:19 args=["480 s"]: The critical
 --> coarser-once.ozen:2
  | recipe coarserOnce {
  |        ^~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:7:15-7:75 args=["combine([cut(peel(onion), mince), cut(peel(carrot), mince)])", "[cut(peel(onion), mince), cut(peel(carrot), mince)] |> combine"]: combine([cut(peel(onion), mince), cut(peel(carrot), mince)]) is written in call form; write [cut(peel(onion), mince), cut(peel(carrot), mince)] |> combine
+--> coarser-once.ozen:7
+ |   let mixed = combine([cut(peel(onion), mince), cut(peel(carrot), mince)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:7:24-7:47 args=["cut(peel(onion), mince)", "peel(onion) |> cut(mince)"]: cut(peel(onion), mince) is written in call form; write peel(onion) |> cut(mince)
+--> coarser-once.ozen:7
+ |   let mixed = combine([cut(peel(onion), mince), cut(peel(carrot), mince)])
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:7:28-7:39 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> coarser-once.ozen:7
+ |   let mixed = combine([cut(peel(onion), mince), cut(peel(carrot), mince)])
+ |                            ^~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:7:49-7:73 args=["cut(peel(carrot), mince)", "peel(carrot) |> cut(mince)"]: cut(peel(carrot), mince) is written in call form; write peel(carrot) |> cut(mince)
+--> coarser-once.ozen:7
+ |   let mixed = combine([cut(peel(onion), mince), cut(peel(carrot), mince)])
+ |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:7:53-7:65 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> coarser-once.ozen:7
+ |   let mixed = combine([cut(peel(onion), mince), cut(peel(carrot), mince)])
+ |                                                     ^~~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:8:3-8:20 args=["cut(mixed, slice)", "mixed |> cut(slice)"]: cut(mixed, slice) is written in call form; write mixed |> cut(slice)
+--> coarser-once.ozen:8
+ |   cut(mixed, slice)
+ |   ^~~~~~~~~~~~~~~~~
 error TYP007 cutCoarser coarser-once.ozen:8:3-8:20 args=["mince", "slice"]: Something cut into mince cannot be cut coarser into slice
 --> coarser-once.ozen:8
  |   cut(mixed, slice)
@@ -10,22 +34,42 @@ info SCH009 criticalPath coarser-once.ozen:10:8-10:18 args=["900 s"]: The critic
 --> coarser-once.ozen:10
  | recipe allReached {
  |        ^~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:17:3-17:127 args=["simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)", "[boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)] |> simmer(until: doneness >= par)"]: simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par) is written in call form; write [boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)] |> simmer(until: doneness >= par)
+--> coarser-once.ozen:17
+ |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed coarser-once.ozen:17:3-17:127 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> coarser-once.ozen:17
  |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:17:11-17:54 args=["boil(onion, boilWater(boilingWater), 5 min)", "onion |> boil(boilWater(boilingWater), 5 min)"]: boil(onion, boilWater(boilingWater), 5 min) is written in call form; write onion |> boil(boilWater(boilingWater), 5 min)
+--> coarser-once.ozen:17
+ |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged coarser-once.ozen:17:11-17:54 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> coarser-once.ozen:17
  |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
  |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:17:23-17:46 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> coarser-once.ozen:17
+ |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:17:56-17:101 args=["boil(carrot, boilWater(boilingWater2), 5 min)", "carrot |> boil(boilWater(boilingWater2), 5 min)"]: boil(carrot, boilWater(boilingWater2), 5 min) is written in call form; write carrot |> boil(boilWater(boilingWater2), 5 min)
+--> coarser-once.ozen:17
+ |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
+ |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged coarser-once.ozen:17:56-17:101 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> coarser-once.ozen:17
  |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
  |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm coarser-once.ozen:17:69-17:93 args=["boilWater(boilingWater2)", "boilingWater2 |> boilWater"]: boilWater(boilingWater2) is written in call form; write boilingWater2 |> boilWater
+--> coarser-once.ozen:17
+ |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
+ |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~
 error TYP023 untilTarget coarser-once.ozen:17:111-17:126 args=["simmer", "doneness >= par"]: simmer cannot go on until doneness >= par
 --> coarser-once.ozen:17
  |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
  |                                                                                                               ^~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=4
+result error errors=3 warnings=0 infos=15
 exit 1

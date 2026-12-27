@@ -10,9 +10,17 @@ info SCH009 criticalPath convert-several.ozen:17:8-17:15 args=["120 s"]: The cri
 --> convert-several.ozen:17
  | recipe pancake {
  |        ^~~~~~~
+info ASM013 callForm convert-several.ozen:24:16-24:46 args=["mixBatter(rice, [sugar, milk])", "rice |> mixBatter([sugar, milk])"]: mixBatter(rice, [sugar, milk]) is written in call form; write rice |> mixBatter([sugar, milk])
+--> convert-several.ozen:24
+ |   let batter = mixBatter(rice, [sugar, milk])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm convert-several.ozen:25:14-25:36 args=["gather([batter, salt])", "[batter, salt] |> gather"]: gather([batter, salt]) is written in call form; write [batter, salt] |> gather
+--> convert-several.ozen:25
+ |   let bowl = gather([batter, salt])
+ |              ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked convert-several.ozen:25:14-25:36 args=["Batter", "raw"]: Batter is undercooked (raw)
 --> convert-several.ozen:25
  |   let bowl = gather([batter, salt])
  |              ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

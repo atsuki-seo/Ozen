@@ -6,6 +6,14 @@ error LIN006 unended list-literal-used.ozen:8:7-8:12 args=["fried", "Pork<donene
 --> list-literal-used.ozen:8
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
+info ASM013 callForm list-literal-used.ozen:8:15-8:31 args=["fry(pork, 5 min)", "pork |> fry(5 min)"]: fry(pork, 5 min) is written in call form; write pork |> fry(5 min)
+--> list-literal-used.ozen:8
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
+info ASM013 callForm list-literal-used.ozen:9:14-9:36 args=["combine([diced, pork])", "[diced, pork] |> combine"]: combine([diced, pork]) is written in call form; write [diced, pork] |> combine
+--> list-literal-used.ozen:9
+ |   let stew = combine([diced, pork])
+ |              ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked list-literal-used.ozen:9:14-9:36 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-literal-used.ozen:9
  |   let stew = combine([diced, pork])
@@ -14,5 +22,5 @@ error LIN001 doubleUse list-literal-used.ozen:9:30-9:34 args=["pork"] firstUse l
 --> list-literal-used.ozen:9
  |   let stew = combine([diced, pork])
  |                              ^~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=3
 exit 1

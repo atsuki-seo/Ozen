@@ -9,6 +9,10 @@ info ASM007 provisionalValue make-people-over.ozen:6:16-6:43 args=["cut"]: The t
 --> make-people-over.ozen:6
  |   let sliced = cut(cucumber, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-people-over.ozen:6:16-6:43 args=["cut(cucumber, style: slice)", "cucumber |> cut(style: slice)"]: cut(cucumber, style: slice) is written in call form; write cucumber |> cut(style: slice)
+--> make-people-over.ozen:6
+ |   let sliced = cut(cucumber, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating make-people-over.ozen:8:6-8:12 args=["dinner"]: dinner has no plating, so it is scheduled only up to cooking
 --> make-people-over.ozen:8
  | menu dinner(people: 10000) {
@@ -21,5 +25,5 @@ info SCH009 criticalPath make-people-over.ozen:8:6-8:12 args=["180 s"]: The crit
 --> make-people-over.ozen:8
  | menu dinner(people: 10000) {
  |      ^~~~~~
-result error errors=1 warnings=0 infos=4
+result error errors=1 warnings=0 infos=5
 exit 1

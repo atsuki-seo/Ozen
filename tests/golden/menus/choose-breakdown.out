@@ -7,7 +7,15 @@ menu dinner
   %1 = make steamedRice() : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 1, %2: 3 }
+info ASM013 callForm choose-breakdown.ozen:4:16-4:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> choose-breakdown.ozen:4
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
 info ASM007 provisionalValue choose-breakdown.ozen:5:16-5:43 args=["cookRice"]: The time to cookRice is a provisional value
+--> choose-breakdown.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm choose-breakdown.ozen:5:16-5:43 args=["cookRice(soaked, riceWater)", "soaked |> cookRice(riceWater)"]: cookRice(soaked, riceWater) is written in call form; write soaked |> cookRice(riceWater)
 --> choose-breakdown.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -23,5 +31,5 @@ info ASM004 unlimitedEquipment choose-breakdown.ozen:7:6-7:12: Without a kitchen
 --> choose-breakdown.ozen:7
  | menu dinner(people: 4) {
  |      ^~~~~~
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=6
 exit 0

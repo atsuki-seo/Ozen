@@ -26,9 +26,13 @@ error TYP001 dimension value-arg-dimension.ozen:7:45-7:48 args=["Mass", "Length"
 --> value-arg-dimension.ozen:7
  | recipe weighed -> Carrot<form: pieces(size: 3 g)> {
  |                                             ^~~
+info ASM013 callForm value-arg-dimension.ozen:9:16-9:40 args=["cut(carrot, style: dice)", "carrot |> cut(style: dice)"]: cut(carrot, style: dice) is written in call form; write carrot |> cut(style: dice)
+--> value-arg-dimension.ozen:9
+ |   let pieces = cut(carrot, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed value-arg-dimension.ozen:9:16-9:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> value-arg-dimension.ozen:9
  |   let pieces = cut(carrot, style: dice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=7 warnings=0 infos=1
+result error errors=7 warnings=0 infos=2
 exit 1

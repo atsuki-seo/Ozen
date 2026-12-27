@@ -10,10 +10,18 @@ error TYP001 dimension kind-follow-unit.ozen:6:18-6:25 args=["Time", "Mass"]: Th
 --> kind-follow-unit.ozen:6
  |     sugar: Sugar 2 scoop
  |                  ^~~~~~~
+info ASM013 callForm kind-follow-unit.ozen:8:16-8:38 args=["simmer(dashi, 2 scoop)", "dashi |> simmer(2 scoop)"]: simmer(dashi, 2 scoop) is written in call form; write dashi |> simmer(2 scoop)
+--> kind-follow-unit.ozen:8
+ |   let boiled = simmer(dashi, 2 scoop)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged kind-follow-unit.ozen:8:16-8:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> kind-follow-unit.ozen:8
  |   let boiled = simmer(dashi, 2 scoop)
  |                ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm kind-follow-unit.ozen:9:15-9:39 args=["combine([boiled, sugar])", "[boiled, sugar] |> combine"]: combine([boiled, sugar]) is written in call form; write [boiled, sugar] |> combine
+--> kind-follow-unit.ozen:9
+ |   let sweet = combine([boiled, sugar])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=4
 exit 1

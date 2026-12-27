@@ -10,5 +10,13 @@ error SAF008 safetyUnknown soil-no-surface.ozen:14:5-14:21 args=["Clay", "TYP013
 --> soil-no-surface.ozen:14
  |     clay: Clay 1 pcs
  |     ^~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm soil-no-surface.ozen:17:3-17:14 args=["store(clay)", "clay |> store"]: store(clay) is written in call form; write clay |> store
+--> soil-no-surface.ozen:17
+ |   store(clay)
+ |   ^~~~~~~~~~~
+info ASM013 callForm soil-no-surface.ozen:18:3-18:16 args=["store(turnip)", "turnip |> store"]: store(turnip) is written in call form; write turnip |> store
+--> soil-no-surface.ozen:18
+ |   store(turnip)
+ |   ^~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=3
 exit 1

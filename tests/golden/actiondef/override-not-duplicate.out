@@ -6,5 +6,9 @@ info SCH009 criticalPath override-not-duplicate.ozen:8:8-8:13 args=["240 s"]: Th
 --> override-not-duplicate.ozen:8
  | recipe salad {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=2
+info ASM013 callForm override-not-duplicate.ozen:13:14-13:57 args=["mix([lettuce |> tear, tomato |> cut(dice)])", "[lettuce |> tear, tomato |> cut(dice)] |> mix"]: mix([lettuce |> tear, tomato |> cut(dice)]) is written in call form; write [lettuce |> tear, tomato |> cut(dice)] |> mix
+--> override-not-duplicate.ozen:13
+ |   let bowl = mix([lettuce |> tear, tomato |> cut(dice)])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

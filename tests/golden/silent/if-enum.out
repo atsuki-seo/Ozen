@@ -2,6 +2,14 @@ info SCH009 criticalPath if-enum.ozen:2:8-2:17 args=["30 s"]: The critical path 
 --> if-enum.ozen:2
  | recipe friedRice {
  |        ^~~~~~~~~
+info ASM013 callForm if-enum.ozen:7:3-7:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> if-enum.ozen:7
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm if-enum.ozen:8:3-8:16 args=["discard(pork)", "pork |> discard"]: discard(pork) is written in call form; write pork |> discard
+--> if-enum.ozen:8
+ |   discard(pork)
+ |   ^~~~~~~~~~~~~
 error TYP015 type if-enum.ozen:9:6-9:10 args=["Bool", "Value"]: The types differ (Bool and Value)
 --> if-enum.ozen:9
  |   if done {
@@ -10,5 +18,5 @@ error TYP015 type if-enum.ozen:12:6-12:17 args=["Bool", "Value"]: The types diff
 --> if-enum.ozen:12
  |   if high == low {
  |      ^~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=3
 exit 1

@@ -6,7 +6,15 @@ info ASM007 provisionalValue made-lints-every-make.ozen:7:15-7:44 args=["cut"]: 
 --> made-lints-every-make.ozen:7
  |   let extra = cut(peel(onion), slice, size)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:7:15-7:44 args=["cut(peel(onion), slice, size)", "peel(onion) |> cut(slice, size)"]: cut(peel(onion), slice, size) is written in call form; write peel(onion) |> cut(slice, size)
+--> made-lints-every-make.ozen:7
+ |   let extra = cut(peel(onion), slice, size)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue made-lints-every-make.ozen:7:19-7:30 args=["peel"]: The time to peel is a provisional value
+--> made-lints-every-make.ozen:7
+ |   let extra = cut(peel(onion), slice, size)
+ |                   ^~~~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:7:19-7:30 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
 --> made-lints-every-make.ozen:7
  |   let extra = cut(peel(onion), slice, size)
  |                   ^~~~~~~~~~~
@@ -15,6 +23,10 @@ info ASM007 provisionalValue made-lints-every-make.ozen:8:13-8:22 args=["fillet"
  |   let out = wash(egg)
  |             ^~~~~~~~~
 info ASM007 provisionalValue made-lints-every-make.ozen:8:13-8:22 args=["wash"]: The time to wash is a provisional value
+--> made-lints-every-make.ozen:8
+ |   let out = wash(egg)
+ |             ^~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:8:13-8:22 args=["wash(egg)", "egg |> wash"]: wash(egg) is written in call form; write egg |> wash
 --> made-lints-every-make.ozen:8
  |   let out = wash(egg)
  |             ^~~~~~~~~
@@ -58,6 +70,38 @@ error LIN006 unended made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<
 --> made-lints-every-make.ozen:18
  |   let spare = wash(tofu)
  |       ^~~~~
+info ASM013 callForm made-lints-every-make.ozen:18:15-18:25 args=["wash(tofu)", "tofu |> wash"] via made-lints-every-make.ozen:47:14-47:47: wash(tofu) is written in call form; write tofu |> wash
+--> made-lints-every-make.ozen:18
+ |   let spare = wash(tofu)
+ |               ^~~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:18:15-18:25 args=["wash(tofu)", "tofu |> wash"] via made-lints-every-make.ozen:48:14-48:47: wash(tofu) is written in call form; write tofu |> wash
+--> made-lints-every-make.ozen:18
+ |   let spare = wash(tofu)
+ |               ^~~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:18:15-18:25 args=["wash(tofu)", "tofu |> wash"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:49:18-49:51: wash(tofu) is written in call form; write tofu |> wash
+--> made-lints-every-make.ozen:18
+ |   let spare = wash(tofu)
+ |               ^~~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:18:15-18:25 args=["wash(tofu)", "tofu |> wash"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:50:13-50:46: wash(tofu) is written in call form; write tofu |> wash
+--> made-lints-every-make.ozen:18
+ |   let spare = wash(tofu)
+ |               ^~~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:19:13-19:23 args=["wash(base)", "base |> wash"] via made-lints-every-make.ozen:47:14-47:47: wash(base) is written in call form; write base |> wash
+--> made-lints-every-make.ozen:19
+ |   let out = wash(base)
+ |             ^~~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:19:13-19:23 args=["wash(base)", "base |> wash"] via made-lints-every-make.ozen:48:14-48:47: wash(base) is written in call form; write base |> wash
+--> made-lints-every-make.ozen:19
+ |   let out = wash(base)
+ |             ^~~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:19:13-19:23 args=["wash(base)", "base |> wash"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:49:18-49:51: wash(base) is written in call form; write base |> wash
+--> made-lints-every-make.ozen:19
+ |   let out = wash(base)
+ |             ^~~~~~~~~~
+info ASM013 callForm made-lints-every-make.ozen:19:13-19:23 args=["wash(base)", "base |> wash"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:50:13-50:46: wash(base) is written in call form; write base |> wash
+--> made-lints-every-make.ozen:19
+ |   let out = wash(base)
+ |             ^~~~~~~~~~
 info ASM004 unlimitedEquipment made-lints-every-make.ozen:39:6-39:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> made-lints-every-make.ozen:39
  | menu dinner(people: 2) {
@@ -98,5 +142,5 @@ info SCH008 longWait made-lints-every-make.ozen:59:31-59:36 args=["grape", "1860
 --> made-lints-every-make.ozen:59
  |     plate perPerson on Bowl { grape }
  |                               ^~~~~
-result error errors=12 warnings=0 infos=13
+result error errors=12 warnings=0 infos=24
 exit 1

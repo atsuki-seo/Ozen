@@ -2,17 +2,61 @@ info SCH009 criticalPath requirement-leaves.ozen:2:8-2:17 args=["360 s"]: The cr
 --> requirement-leaves.ozen:2
  | recipe allWashed {
  |        ^~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:7:16-7:50 args=["mix([wash(lettuce), wash(tomato)])", "[wash(lettuce), wash(tomato)] |> mix"]: mix([wash(lettuce), wash(tomato)]) is written in call form; write [wash(lettuce), wash(tomato)] |> mix
+--> requirement-leaves.ozen:7
+ |   let tossed = mix([wash(lettuce), wash(tomato)])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:7:21-7:34 args=["wash(lettuce)", "lettuce |> wash"]: wash(lettuce) is written in call form; write lettuce |> wash
+--> requirement-leaves.ozen:7
+ |   let tossed = mix([wash(lettuce), wash(tomato)])
+ |                     ^~~~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:7:36-7:48 args=["wash(tomato)", "tomato |> wash"]: wash(tomato) is written in call form; write tomato |> wash
+--> requirement-leaves.ozen:7
+ |   let tossed = mix([wash(lettuce), wash(tomato)])
+ |                                    ^~~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:8:3-8:16 args=["drain(tossed)", "tossed |> drain"]: drain(tossed) is written in call form; write tossed |> drain
+--> requirement-leaves.ozen:8
+ |   drain(tossed)
+ |   ^~~~~~~~~~~~~
 info SCH009 criticalPath requirement-leaves.ozen:10:8-10:23 args=["780 s"]: The critical path is 780 s
 --> requirement-leaves.ozen:10
  | recipe washedAndSoaked {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:15:16-15:59 args=["mix([wash(cucumber), soak(wakame, 10 min)])", "[wash(cucumber), soak(wakame, 10 min)] |> mix"]: mix([wash(cucumber), soak(wakame, 10 min)]) is written in call form; write [wash(cucumber), soak(wakame, 10 min)] |> mix
+--> requirement-leaves.ozen:15
+ |   let tossed = mix([wash(cucumber), soak(wakame, 10 min)])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:15:21-15:35 args=["wash(cucumber)", "cucumber |> wash"]: wash(cucumber) is written in call form; write cucumber |> wash
+--> requirement-leaves.ozen:15
+ |   let tossed = mix([wash(cucumber), soak(wakame, 10 min)])
+ |                     ^~~~~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:15:37-15:57 args=["soak(wakame, 10 min)", "wakame |> soak(10 min)"]: soak(wakame, 10 min) is written in call form; write wakame |> soak(10 min)
+--> requirement-leaves.ozen:15
+ |   let tossed = mix([wash(cucumber), soak(wakame, 10 min)])
+ |                                     ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:16:3-16:16 args=["drain(tossed)", "tossed |> drain"]: drain(tossed) is written in call form; write tossed |> drain
+--> requirement-leaves.ozen:16
+ |   drain(tossed)
+ |   ^~~~~~~~~~~~~
 info SCH009 criticalPath requirement-leaves.ozen:18:8-18:19 args=["360 s"]: The critical path is 360 s
 --> requirement-leaves.ozen:18
  | recipe oneUnwashed {
  |        ^~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:23:16-23:44 args=["mix([wash(lettuce), tomato])", "[wash(lettuce), tomato] |> mix"]: mix([wash(lettuce), tomato]) is written in call form; write [wash(lettuce), tomato] |> mix
+--> requirement-leaves.ozen:23
+ |   let tossed = mix([wash(lettuce), tomato])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:23:21-23:34 args=["wash(lettuce)", "lettuce |> wash"]: wash(lettuce) is written in call form; write lettuce |> wash
+--> requirement-leaves.ozen:23
+ |   let tossed = mix([wash(lettuce), tomato])
+ |                     ^~~~~~~~~~~~~
+info ASM013 callForm requirement-leaves.ozen:24:3-24:16 args=["drain(tossed)", "tossed |> drain"]: drain(tossed) is written in call form; write tossed |> drain
+--> requirement-leaves.ozen:24
+ |   drain(tossed)
+ |   ^~~~~~~~~~~~~
 error TYP006 stateRequired requirement-leaves.ozen:24:9-24:15 args=["drain", "x", "tossed"]: tossed is not in the state that drain needs for x
 --> requirement-leaves.ozen:24
  |   drain(tossed)
  |         ^~~~~~
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=14
 exit 1

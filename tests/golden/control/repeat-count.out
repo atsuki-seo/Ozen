@@ -15,6 +15,26 @@ info SCH009 criticalPath repeat-count.ozen:2:8-2:18 args=["180 s"]: The critical
 --> repeat-count.ozen:2
  | recipe vegetables {
  |        ^~~~~~~~~~
+info ASM013 callForm repeat-count.ozen:10:3-10:17 args=["discard(onion)", "onion |> discard"]: discard(onion) is written in call form; write onion |> discard
+--> repeat-count.ozen:10
+ |   discard(onion)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm repeat-count.ozen:11:3-11:18 args=["discard(potato)", "potato |> discard"]: discard(potato) is written in call form; write potato |> discard
+--> repeat-count.ozen:11
+ |   discard(potato)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm repeat-count.ozen:12:3-12:19 args=["discard(cabbage)", "cabbage |> discard"]: discard(cabbage) is written in call form; write cabbage |> discard
+--> repeat-count.ozen:12
+ |   discard(cabbage)
+ |   ^~~~~~~~~~~~~~~~
+info ASM013 callForm repeat-count.ozen:13:3-13:18 args=["discard(tomato)", "tomato |> discard"]: discard(tomato) is written in call form; write tomato |> discard
+--> repeat-count.ozen:13
+ |   discard(tomato)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm repeat-count.ozen:18:16-18:32 args=["wash(carrot / 3)", "carrot / 3 |> wash"]: wash(carrot / 3) is written in call form; write carrot / 3 |> wash
+--> repeat-count.ozen:18
+ |     let each = wash(carrot / 3)
+ |                ^~~~~~~~~~~~~~~~
 error TYP015 type repeat-count.ozen:20:10-20:13 args=["Count", "Range"]: The types differ (Count and Range)
 --> repeat-count.ozen:20
  |   repeat 2.5 {
@@ -27,5 +47,5 @@ error TYP015 type repeat-count.ozen:26:10-26:15 args=["Count", "Range"]: The typ
 --> repeat-count.ozen:26
  |   repeat 5 min {
  |          ^~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=6
 exit 1

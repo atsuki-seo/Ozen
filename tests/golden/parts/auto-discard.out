@@ -6,5 +6,13 @@ info SCH009 criticalPath auto-discard.ozen:3:8-3:19 args=["180 s"]: The critical
 --> auto-discard.ozen:3
  | recipe buriSashimi {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm auto-discard.ozen:5:30-5:39 args=["gut(buri)", "buri |> gut"]: gut(buri) is written in call form; write buri |> gut
+--> auto-discard.ozen:5
+ |   let (back, guts, scales) = gut(buri)
+ |                              ^~~~~~~~~
+info ASM013 callForm auto-discard.ozen:6:17-6:40 args=["cut(back, style: slice)", "back |> cut(style: slice)"]: cut(back, style: slice) is written in call form; write back |> cut(style: slice)
+--> auto-discard.ozen:6
+ |   let sashimi = cut(back, style: slice)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=3
 exit 0

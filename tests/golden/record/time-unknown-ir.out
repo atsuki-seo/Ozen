@@ -18,9 +18,17 @@ error REC004 positionMissing time-unknown-ir.ozen:4:3-4:56 args=["crack"]: crack
 --> time-unknown-ir.ozen:4
  |   let fried = fry(crack(egg), [unstated], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm time-unknown-ir.ozen:4:15-4:56 args=["fry(crack(egg), [unstated], heat: medium)", "crack(egg) |> fry([unstated], heat: medium)"]: fry(crack(egg), [unstated], heat: medium) is written in call form; write crack(egg) |> fry([unstated], heat: medium)
+--> time-unknown-ir.ozen:4
+ |   let fried = fry(crack(egg), [unstated], heat: medium)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown time-unknown-ir.ozen:4:15-4:56 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> time-unknown-ir.ozen:4
  |   let fried = fry(crack(egg), [unstated], heat: medium)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=1 infos=0
+info ASM013 callForm time-unknown-ir.ozen:4:19-4:29 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> time-unknown-ir.ozen:4
+ |   let fried = fry(crack(egg), [unstated], heat: medium)
+ |                   ^~~~~~~~~~
+result error errors=4 warnings=1 infos=2
 exit 1

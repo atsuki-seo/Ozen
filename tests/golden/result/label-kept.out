@@ -29,10 +29,22 @@ info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: The time to
 --> label-kept.ozen:7
  |   let diced = cut(tomato, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:7:15-7:39 args=["cut(tomato, style: dice)", "tomato |> cut(style: dice)"]: cut(tomato, style: dice) is written in call form; write tomato |> cut(style: dice)
+--> label-kept.ozen:7
+ |   let diced = cut(tomato, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:13:16-13:41 args=["cut(carrot, style: slice)", "carrot |> cut(style: slice)"]: cut(carrot, style: slice) is written in call form; write carrot |> cut(style: slice)
+--> label-kept.ozen:13
+ |   let sliced = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed label-kept.ozen:13:16-13:41 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> label-kept.ozen:13
  |   let sliced = cut(carrot, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:19:16-19:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> label-kept.ozen:19
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked label-kept.ozen:19:16-19:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> label-kept.ozen:19
  |   let soaked = soak(rice)
@@ -49,10 +61,22 @@ info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: The time 
 --> label-kept.ozen:22
  |   let tossed = mix(make tomatoSalad)
  |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:22:16-22:37 args=["mix(make tomatoSalad)", "make tomatoSalad |> mix"]: mix(make tomatoSalad) is written in call form; write make tomatoSalad |> mix
+--> label-kept.ozen:22
+ |   let tossed = mix(make tomatoSalad)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: The time to wash is a provisional value
 --> label-kept.ozen:23
  |   let washed = wash(make slicedCarrot)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:23:16-23:39 args=["wash(make slicedCarrot)", "make slicedCarrot |> wash"]: wash(make slicedCarrot) is written in call form; write make slicedCarrot |> wash
+--> label-kept.ozen:23
+ |   let washed = wash(make slicedCarrot)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:24:14-24:60 args=["combine([make tomatoSalad, make slicedCarrot])", "[make tomatoSalad, make slicedCarrot] |> combine"]: combine([make tomatoSalad, make slicedCarrot]) is written in call form; write [make tomatoSalad, make slicedCarrot] |> combine
+--> label-kept.ozen:24
+ |   let both = combine([make tomatoSalad, make slicedCarrot])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: The time to assemble is a provisional value
 --> label-kept.ozen:25
  |   let stacked = assemble { make tomatoSalad, make slicedCarrot }
@@ -62,6 +86,10 @@ info ASM006 firstVariant label-kept.ozen:26:16-26:59 args=["cookRice", "cooker",
  |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:26:16-26:59 args=["cookRice"]: The time to cookRice is a provisional value
+--> label-kept.ozen:26
+ |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:26:16-26:59 args=["cookRice(make soakedRice, buy Water 400 ml)", "make soakedRice |> cookRice(buy Water 400 ml)"]: cookRice(make soakedRice, buy Water 400 ml) is written in call form; write make soakedRice |> cookRice(buy Water 400 ml)
 --> label-kept.ozen:26
  |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -97,7 +125,7 @@ info SCH008 longWait label-kept.ozen:31:31-31:38 args=["stacked", "2820 s"]: sta
 --> label-kept.ozen:31
  |     plate perPerson on Bowl { stacked }
  |                               ^~~~~~~
-result error errors=4 warnings=0 infos=14
+result error errors=4 warnings=0 infos=21
 exit 1
 recipe tomatoSalad
   requires CuttingSurface, Knife, WorkSurface
@@ -112,10 +140,22 @@ info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: The time to
 --> label-kept.ozen:7
  |   let diced = cut(tomato, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:7:15-7:39 args=["cut(tomato, style: dice)", "tomato |> cut(style: dice)"]: cut(tomato, style: dice) is written in call form; write tomato |> cut(style: dice)
+--> label-kept.ozen:7
+ |   let diced = cut(tomato, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:13:16-13:41 args=["cut(carrot, style: slice)", "carrot |> cut(style: slice)"]: cut(carrot, style: slice) is written in call form; write carrot |> cut(style: slice)
+--> label-kept.ozen:13
+ |   let sliced = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed label-kept.ozen:13:16-13:41 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> label-kept.ozen:13
  |   let sliced = cut(carrot, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:19:16-19:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak
+--> label-kept.ozen:19
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked label-kept.ozen:19:16-19:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> label-kept.ozen:19
  |   let soaked = soak(rice)
@@ -132,10 +172,22 @@ info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: The time 
 --> label-kept.ozen:22
  |   let tossed = mix(make tomatoSalad)
  |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:22:16-22:37 args=["mix(make tomatoSalad)", "make tomatoSalad |> mix"]: mix(make tomatoSalad) is written in call form; write make tomatoSalad |> mix
+--> label-kept.ozen:22
+ |   let tossed = mix(make tomatoSalad)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: The time to wash is a provisional value
 --> label-kept.ozen:23
  |   let washed = wash(make slicedCarrot)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:23:16-23:39 args=["wash(make slicedCarrot)", "make slicedCarrot |> wash"]: wash(make slicedCarrot) is written in call form; write make slicedCarrot |> wash
+--> label-kept.ozen:23
+ |   let washed = wash(make slicedCarrot)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:24:14-24:60 args=["combine([make tomatoSalad, make slicedCarrot])", "[make tomatoSalad, make slicedCarrot] |> combine"]: combine([make tomatoSalad, make slicedCarrot]) is written in call form; write [make tomatoSalad, make slicedCarrot] |> combine
+--> label-kept.ozen:24
+ |   let both = combine([make tomatoSalad, make slicedCarrot])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: The time to assemble is a provisional value
 --> label-kept.ozen:25
  |   let stacked = assemble { make tomatoSalad, make slicedCarrot }
@@ -145,6 +197,10 @@ info ASM006 firstVariant label-kept.ozen:26:16-26:59 args=["cookRice", "cooker",
  |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:26:16-26:59 args=["cookRice"]: The time to cookRice is a provisional value
+--> label-kept.ozen:26
+ |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm label-kept.ozen:26:16-26:59 args=["cookRice(make soakedRice, buy Water 400 ml)", "make soakedRice |> cookRice(buy Water 400 ml)"]: cookRice(make soakedRice, buy Water 400 ml) is written in call form; write make soakedRice |> cookRice(buy Water 400 ml)
 --> label-kept.ozen:26
  |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -180,5 +236,5 @@ info SCH008 longWait label-kept.ozen:31:31-31:38 args=["stacked", "2820 s"]: sta
 --> label-kept.ozen:31
  |     plate perPerson on Bowl { stacked }
  |                               ^~~~~~~
-result error errors=4 warnings=0 infos=14
+result error errors=4 warnings=0 infos=21
 exit 1

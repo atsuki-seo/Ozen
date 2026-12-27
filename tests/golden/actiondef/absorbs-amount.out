@@ -15,6 +15,10 @@ info SCH009 criticalPath absorbs-amount.ozen:12:8-12:14 args=["1380 s"]: The cri
 --> absorbs-amount.ozen:12
  | recipe byMass {
  |        ^~~~~~
+info ASM013 callForm absorbs-amount.ozen:17:17-17:51 args=["plump(rice |> wash, water, 20 min)", "rice |> wash |> plump(water, 20 min)"]: plump(rice |> wash, water, 20 min) is written in call form; write rice |> wash |> plump(water, 20 min)
+--> absorbs-amount.ozen:17
+ |   let plumped = plump(rice |> wash, water, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-amount.ozen:17:17-17:51 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-amount.ozen:17
  |   let plumped = plump(rice |> wash, water, 20 min)
@@ -23,6 +27,10 @@ info SCH009 criticalPath absorbs-amount.ozen:19:8-19:16 args=["1200 s"]: The cri
 --> absorbs-amount.ozen:19
  | recipe byVolume {
  |        ^~~~~~~~
+info ASM013 callForm absorbs-amount.ozen:24:17-24:43 args=["plump(rice, water, 20 min)", "rice |> plump(water, 20 min)"]: plump(rice, water, 20 min) is written in call form; write rice |> plump(water, 20 min)
+--> absorbs-amount.ozen:24
+ |   let plumped = plump(rice, water, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-amount.ozen:24:17-24:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-amount.ozen:24
  |   let plumped = plump(rice, water, 20 min)
@@ -31,6 +39,10 @@ info SCH009 criticalPath absorbs-amount.ozen:26:8-26:16 args=["1200 s"]: The cri
 --> absorbs-amount.ozen:26
  | recipe noWeight {
  |        ^~~~~~~~
+info ASM013 callForm absorbs-amount.ozen:31:17-31:46 args=["plump(rice, croutons, 20 min)", "rice |> plump(croutons, 20 min)"]: plump(rice, croutons, 20 min) is written in call form; write rice |> plump(croutons, 20 min)
+--> absorbs-amount.ozen:31
+ |   let plumped = plump(rice, croutons, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-amount.ozen:31:17-31:46 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-amount.ozen:31
  |   let plumped = plump(rice, croutons, 20 min)
@@ -40,12 +52,16 @@ error TYP002 densityMissing absorbs-amount.ozen:31:29-31:37 args=["Crouton"]: Cr
  |   let plumped = plump(rice, croutons, 20 min)
  |                             ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=6
+result error errors=1 warnings=0 infos=9
 exit 1
 info SCH009 criticalPath absorbs-amount.ozen:12:8-12:14 args=["1380 s"]: The critical path is 1380 s
 --> absorbs-amount.ozen:12
  | recipe byMass {
  |        ^~~~~~
+info ASM013 callForm absorbs-amount.ozen:17:17-17:51 args=["plump(rice |> wash, water, 20 min)", "rice |> wash |> plump(water, 20 min)"]: plump(rice |> wash, water, 20 min) is written in call form; write rice |> wash |> plump(water, 20 min)
+--> absorbs-amount.ozen:17
+ |   let plumped = plump(rice |> wash, water, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-amount.ozen:17:17-17:51 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-amount.ozen:17
  |   let plumped = plump(rice |> wash, water, 20 min)
@@ -54,6 +70,10 @@ info SCH009 criticalPath absorbs-amount.ozen:19:8-19:16 args=["1200 s"]: The cri
 --> absorbs-amount.ozen:19
  | recipe byVolume {
  |        ^~~~~~~~
+info ASM013 callForm absorbs-amount.ozen:24:17-24:43 args=["plump(rice, water, 20 min)", "rice |> plump(water, 20 min)"]: plump(rice, water, 20 min) is written in call form; write rice |> plump(water, 20 min)
+--> absorbs-amount.ozen:24
+ |   let plumped = plump(rice, water, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-amount.ozen:24:17-24:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-amount.ozen:24
  |   let plumped = plump(rice, water, 20 min)
@@ -62,6 +82,10 @@ info SCH009 criticalPath absorbs-amount.ozen:26:8-26:16 args=["1200 s"]: The cri
 --> absorbs-amount.ozen:26
  | recipe noWeight {
  |        ^~~~~~~~
+info ASM013 callForm absorbs-amount.ozen:31:17-31:46 args=["plump(rice, croutons, 20 min)", "rice |> plump(croutons, 20 min)"]: plump(rice, croutons, 20 min) is written in call form; write rice |> plump(croutons, 20 min)
+--> absorbs-amount.ozen:31
+ |   let plumped = plump(rice, croutons, 20 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-amount.ozen:31:17-31:46 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-amount.ozen:31
  |   let plumped = plump(rice, croutons, 20 min)
@@ -71,5 +95,5 @@ error TYP002 densityMissing absorbs-amount.ozen:31:29-31:37 args=["Crouton"]: Cr
  |   let plumped = plump(rice, croutons, 20 min)
  |                             ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=6
+result error errors=1 warnings=0 infos=9
 exit 1

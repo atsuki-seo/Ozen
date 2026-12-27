@@ -6,6 +6,10 @@ info ASM007 provisionalValue make-servings-not-whole.ozen:9:17-9:38 args=["mix"]
 --> make-servings-not-whole.ozen:9
  |   let dressed = mix([cucumber, salt])
  |                 ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-servings-not-whole.ozen:9:17-9:38 args=["mix([cucumber, salt])", "[cucumber, salt] |> mix"]: mix([cucumber, salt]) is written in call form; write [cucumber, salt] |> mix
+--> make-servings-not-whole.ozen:9
+ |   let dressed = mix([cucumber, salt])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue make-servings-not-whole.ozen:11:5-11:45 args=["plate"]: The time to plate is a provisional value
 --> make-servings-not-whole.ozen:11
  |     plate perPerson on FlatPlate { dressed }
@@ -22,13 +26,17 @@ error TYP045 wholeCount make-servings-not-whole.ozen:15:35-15:38 args=["servings
 --> make-servings-not-whole.ozen:15
  |   let side = make salad(servings: 2.5)
  |                                   ^~~
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=6
 exit 1
 info ASM008 smallToolsAssumed make-servings-not-whole.ozen:4:8-4:13 args=["MixingBowl"]: MixingBowl is a small tool and is assumed to be in the kitchen
 --> make-servings-not-whole.ozen:4
  | recipe salad(servings: Count = 2) {
  |        ^~~~~
 info ASM007 provisionalValue make-servings-not-whole.ozen:9:17-9:38 args=["mix"]: The time to mix is a provisional value
+--> make-servings-not-whole.ozen:9
+ |   let dressed = mix([cucumber, salt])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-servings-not-whole.ozen:9:17-9:38 args=["mix([cucumber, salt])", "[cucumber, salt] |> mix"]: mix([cucumber, salt]) is written in call form; write [cucumber, salt] |> mix
 --> make-servings-not-whole.ozen:9
  |   let dressed = mix([cucumber, salt])
  |                 ^~~~~~~~~~~~~~~~~~~~~
@@ -48,13 +56,17 @@ error TYP045 wholeCount make-servings-not-whole.ozen:18:25-18:28 args=["servings
 --> make-servings-not-whole.ozen:18
  |   let side = make salad(1.5)
  |                         ^~~
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=6
 exit 1
 info ASM008 smallToolsAssumed make-servings-not-whole.ozen:4:8-4:13 args=["MixingBowl"]: MixingBowl is a small tool and is assumed to be in the kitchen
 --> make-servings-not-whole.ozen:4
  | recipe salad(servings: Count = 2) {
  |        ^~~~~
 info ASM007 provisionalValue make-servings-not-whole.ozen:9:17-9:38 args=["mix"]: The time to mix is a provisional value
+--> make-servings-not-whole.ozen:9
+ |   let dressed = mix([cucumber, salt])
+ |                 ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm make-servings-not-whole.ozen:9:17-9:38 args=["mix([cucumber, salt])", "[cucumber, salt] |> mix"]: mix([cucumber, salt]) is written in call form; write [cucumber, salt] |> mix
 --> make-servings-not-whole.ozen:9
  |   let dressed = mix([cucumber, salt])
  |                 ^~~~~~~~~~~~~~~~~~~~~
@@ -74,5 +86,5 @@ info ASM008 smallToolsAssumed make-servings-not-whole.ozen:20:6-20:12 args=["Mix
 --> make-servings-not-whole.ozen:20
  | menu supper {
  |      ^~~~~~
-result error errors=1 warnings=0 infos=5
+result error errors=1 warnings=0 infos=6
 exit 1

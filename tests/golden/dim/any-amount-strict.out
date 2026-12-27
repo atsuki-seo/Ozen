@@ -6,5 +6,9 @@ error TYP003 vagueAmount any-amount-strict.ozen:4:11-4:23 args=["salt"]: The amo
 --> any-amount-strict.ozen:4
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm any-amount-strict.ozen:6:3-6:16 args=["discard(salt)", "salt |> discard"]: discard(salt) is written in call form; write salt |> discard
+--> any-amount-strict.ozen:6
+ |   discard(salt)
+ |   ^~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

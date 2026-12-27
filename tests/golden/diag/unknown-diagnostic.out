@@ -6,5 +6,9 @@ error NAM017 unknownDiagnostic unknown-diagnostic.ozen:1:21-1:32 args=["nosuchTh
 --> unknown-diagnostic.ozen:1
  | recipe gohan @allow(nosuchThing) {
  |                     ^~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm unknown-diagnostic.ozen:3:3-3:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> unknown-diagnostic.ozen:3
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

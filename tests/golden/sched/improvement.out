@@ -9,9 +9,41 @@ schedule teishoku level=2 cooks=2
   840..1140 (1140) %11 sear by cook1 [stove#1, pan#1]
   870..900 (876) %4 discard by cook2
   total 1140
+info ASM013 callForm improvement.ozen:24:18-24:31 args=["trim(cabbage)", "cabbage |> trim"]: trim(cabbage) is written in call form; write cabbage |> trim
+--> improvement.ozen:24
+ |   let cabbage0 = trim(cabbage)
+ |                  ^~~~~~~~~~~~~
+info ASM013 callForm improvement.ozen:25:18-25:32 args=["stew(cabbage0)", "cabbage0 |> stew"]: stew(cabbage0) is written in call form; write cabbage0 |> stew
+--> improvement.ozen:25
+ |   let cabbage1 = stew(cabbage0)
+ |                  ^~~~~~~~~~~~~~
+info ASM013 callForm improvement.ozen:26:3-26:20 args=["discard(cabbage1)", "cabbage1 |> discard"]: discard(cabbage1) is written in call form; write cabbage1 |> discard
+--> improvement.ozen:26
+ |   discard(cabbage1)
+ |   ^~~~~~~~~~~~~~~~~
+info ASM013 callForm improvement.ozen:27:16-27:27 args=["trim(onion)", "onion |> trim"]: trim(onion) is written in call form; write onion |> trim
+--> improvement.ozen:27
+ |   let onion0 = trim(onion)
+ |                ^~~~~~~~~~~
+info ASM013 callForm improvement.ozen:28:16-28:28 args=["fold(onion0)", "onion0 |> fold"]: fold(onion0) is written in call form; write onion0 |> fold
+--> improvement.ozen:28
+ |   let onion1 = fold(onion0)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm improvement.ozen:29:3-29:18 args=["discard(onion1)", "onion1 |> discard"]: discard(onion1) is written in call form; write onion1 |> discard
+--> improvement.ozen:29
+ |   discard(onion1)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm improvement.ozen:30:15-30:25 args=["trim(tofu)", "tofu |> trim"]: trim(tofu) is written in call form; write tofu |> trim
+--> improvement.ozen:30
+ |   let tofu0 = trim(tofu)
+ |               ^~~~~~~~~~
 info SCH006 washInserted improvement.ozen:30:15-30:25 args=["board#1", "odor"]: A wash of board#1 was inserted (dirt: odor)
 --> improvement.ozen:30
  |   let tofu0 = trim(tofu)
  |               ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm improvement.ozen:31:15-31:26 args=["sear(tofu0)", "tofu0 |> sear"]: sear(tofu0) is written in call form; write tofu0 |> sear
+--> improvement.ozen:31
+ |   let tofu1 = sear(tofu0)
+ |               ^~~~~~~~~~~
+result ok errors=0 warnings=0 infos=9
 exit 0

@@ -5,9 +5,21 @@ schedule layeredCream level=1 cooks=1
   1500..1500 (1500) %6 combine unattended
   1500..1620 (1620) %7 whisk by cook1
   total 1620
+info ASM013 callForm use-within-missed.ozen:11:17-11:45 args=["whisk([cream, sugar], 5 min)", "[cream, sugar] |> whisk(5 min)"]: whisk([cream, sugar], 5 min) is written in call form; write [cream, sugar] |> whisk(5 min)
+--> use-within-missed.ozen:11
+ |   let whipped = whisk([cream, sugar], 5 min) @useWithin(10 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH011 useWithinMissed use-within-missed.ozen:11:46-11:64 args=["whipped", "1200 s", "600 s"]: whipped waits 1200 s before it is used, over its limit of 600 s
 --> use-within-missed.ozen:11
  |   let whipped = whisk([cream, sugar], 5 min) @useWithin(10 min)
  |                                              ^~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=0
+info ASM013 callForm use-within-missed.ozen:12:16-12:41 args=["rest(whipped / 2, 20 min)", "whipped / 2 |> rest(20 min)"]: rest(whipped / 2, 20 min) is written in call form; write whipped / 2 |> rest(20 min)
+--> use-within-missed.ozen:12
+ |   let rested = rest(whipped / 2, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-missed.ozen:13:17-13:52 args=["whisk([rested, whipped / 2], 2 min)", "[rested, whipped / 2] |> whisk(2 min)"]: whisk([rested, whipped / 2], 2 min) is written in call form; write [rested, whipped / 2] |> whisk(2 min)
+--> use-within-missed.ozen:13
+ |   let layered = whisk([rested, whipped / 2], 2 min)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=3
 exit 0

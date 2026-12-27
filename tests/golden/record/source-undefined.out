@@ -10,6 +10,10 @@ error NAM001 undefined source-undefined.ozen:8:39-8:51 args=["otherMissing"]: ot
 --> source-undefined.ozen:8
  |   ingredients { dashi: 200 ml @source(otherMissing, ingredient: 1) @source(ingredient: 1) }
  |                                       ^~~~~~~~~~~~
+info ASM013 callForm source-undefined.ozen:9:16-9:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> source-undefined.ozen:9
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(lostNotes, step: 1) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged source-undefined.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> source-undefined.ozen:9
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(lostNotes, step: 1) @source(step: 1)
@@ -19,5 +23,5 @@ error NAM001 undefined source-undefined.ozen:9:56-9:65 args=["lostNotes"]: lostN
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(lostNotes, step: 1) @source(step: 1)
  |                                                        ^~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=2
+result error errors=3 warnings=0 infos=3
 exit 1

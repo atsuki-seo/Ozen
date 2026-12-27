@@ -2,6 +2,10 @@ info SCH009 criticalPath contains-leaves.ozen:7:8-7:15 args=["420 s"]: The criti
 --> contains-leaves.ozen:7
  | recipe bothCut -> Mixture<contains Onion<form: pieces>> {
  |        ^~~~~~~
+info ASM013 callForm contains-leaves.ozen:15:14-15:41 args=["mix([sliced, diced, water])", "[sliced, diced, water] |> mix"]: mix([sliced, diced, water]) is written in call form; write [sliced, diced, water] |> mix
+--> contains-leaves.ozen:15
+ |   let soup = mix([sliced, diced, water])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath contains-leaves.ozen:17:8-17:15 args=["420 s"]: The critical path is 420 s
 --> contains-leaves.ozen:17
  | recipe halfCut -> Mixture<contains Onion<form: pieces>> {
@@ -10,17 +14,37 @@ error TYP026 containsMismatch contains-leaves.ozen:17:27-17:55 args=["halfCut", 
 --> contains-leaves.ozen:17
  | recipe halfCut -> Mixture<contains Onion<form: pieces>> {
  |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm contains-leaves.ozen:25:14-25:42 args=["mix([sliced, peeled, water])", "[sliced, peeled, water] |> mix"]: mix([sliced, peeled, water]) is written in call form; write [sliced, peeled, water] |> mix
+--> contains-leaves.ozen:25
+ |   let soup = mix([sliced, peeled, water])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath contains-leaves.ozen:27:8-27:21 args=["480 s"]: The critical path is 480 s
 --> contains-leaves.ozen:27
  | recipe pouredBothCut {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm contains-leaves.ozen:35:14-35:41 args=["mix([sliced, diced, water])", "[sliced, diced, water] |> mix"]: mix([sliced, diced, water]) is written in call form; write [sliced, diced, water] |> mix
+--> contains-leaves.ozen:35
+ |   let soup = mix([sliced, diced, water])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm contains-leaves.ozen:36:3-36:18 args=["pourBroth(soup)", "soup |> pourBroth"]: pourBroth(soup) is written in call form; write soup |> pourBroth
+--> contains-leaves.ozen:36
+ |   pourBroth(soup)
+ |   ^~~~~~~~~~~~~~~
 info SCH009 criticalPath contains-leaves.ozen:38:8-38:21 args=["480 s"]: The critical path is 480 s
 --> contains-leaves.ozen:38
  | recipe pouredHalfCut {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm contains-leaves.ozen:46:14-46:42 args=["mix([sliced, peeled, water])", "[sliced, peeled, water] |> mix"]: mix([sliced, peeled, water]) is written in call form; write [sliced, peeled, water] |> mix
+--> contains-leaves.ozen:46
+ |   let soup = mix([sliced, peeled, water])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm contains-leaves.ozen:47:3-47:18 args=["pourBroth(soup)", "soup |> pourBroth"]: pourBroth(soup) is written in call form; write soup |> pourBroth
+--> contains-leaves.ozen:47
+ |   pourBroth(soup)
+ |   ^~~~~~~~~~~~~~~
 error TYP006 stateRequired contains-leaves.ozen:47:13-47:17 args=["pourBroth", "soup", "soup"]: soup is not in the state that pourBroth needs for soup
 --> contains-leaves.ozen:47
  |   pourBroth(soup)
  |             ^~~~
-result error errors=2 warnings=0 infos=4
+result error errors=2 warnings=0 infos=10
 exit 1

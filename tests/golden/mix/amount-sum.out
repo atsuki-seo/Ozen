@@ -7,9 +7,13 @@ info SCH009 criticalPath amount-sum.ozen:2:8-2:18 args=["120 s"]: The critical p
 --> amount-sum.ozen:2
  | recipe riceForPot {
  |        ^~~~~~~~~~
+info ASM013 callForm amount-sum.ozen:7:15-7:33 args=["mix([rice, water])", "[rice, water] |> mix"]: mix([rice, water]) is written in call form; write [rice, water] |> mix
+--> amount-sum.ozen:7
+ |   let inPot = mix([rice, water])
+ |               ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked amount-sum.ozen:7:15-7:33 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> amount-sum.ozen:7
  |   let inPot = mix([rice, water])
  |               ^~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

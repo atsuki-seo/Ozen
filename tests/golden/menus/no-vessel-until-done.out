@@ -10,5 +10,9 @@ info SCH009 criticalPath no-vessel-until-done.ozen:2:8-2:15 args=["180 s"]: The 
 --> no-vessel-until-done.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-result ok errors=0 warnings=0 infos=3
+info ASM013 callForm no-vessel-until-done.ozen:4:15-4:34 args=["fry(cabbage, 3 min)", "cabbage |> fry(3 min)"]: fry(cabbage, 3 min) is written in call form; write cabbage |> fry(3 min)
+--> no-vessel-until-done.ozen:4
+ |   let fried = fry(cabbage, 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

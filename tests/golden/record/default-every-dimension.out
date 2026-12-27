@@ -18,6 +18,10 @@ error REC004 positionMissing default-every-dimension.ozen:12:3-12:29 args=["prep
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-every-dimension.ozen:12:14-12:29 args=["prepare(carrot)", "carrot |> prepare"]: prepare(carrot) is written in call form; write carrot |> prepare
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "count", "2"]: prepare takes count from its definition (2); write the value, [any amount] or [unstated]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
@@ -54,5 +58,5 @@ error SAF007 soilServed default-every-dimension.ozen:12:14-12:29 args=["Carrot"]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~
-result error errors=13 warnings=0 infos=1
+result error errors=13 warnings=0 infos=2
 exit 1

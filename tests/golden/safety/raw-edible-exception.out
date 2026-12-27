@@ -2,5 +2,9 @@ info SCH009 criticalPath raw-edible-exception.ozen:1:8-1:19 args=["180 s"]: The 
 --> raw-edible-exception.ozen:1
  | recipe buriSashimi {
  |        ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm raw-edible-exception.ozen:3:16-3:39 args=["cut(buri, style: slice)", "buri |> cut(style: slice)"]: cut(buri, style: slice) is written in call form; write buri |> cut(style: slice)
+--> raw-edible-exception.ozen:3
+ |   let sliced = cut(buri, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

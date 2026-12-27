@@ -8,9 +8,21 @@ error TYP041 concentrationMismatch concentration-alias.ozen:9:16-9:26 args=["bow
 --> concentration-alias.ozen:9
  | recipe bowl -> MeatOnRice {
  |                ^~~~~~~~~~
+info ASM013 callForm concentration-alias.ozen:16:14-16:72 args=["combine([cooked, raw, fry(pork, 3 min), fry(beef, 3 min)])", "[cooked, raw, fry(pork, 3 min), fry(beef, 3 min)] |> combine"]: combine([cooked, raw, fry(pork, 3 min), fry(beef, 3 min)]) is written in call form; write [cooked, raw, fry(pork, 3 min), fry(beef, 3 min)] |> combine
+--> concentration-alias.ozen:16
+ |   let both = combine([cooked, raw, fry(pork, 3 min), fry(beef, 3 min)])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked concentration-alias.ozen:16:14-16:72 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> concentration-alias.ozen:16
  |   let both = combine([cooked, raw, fry(pork, 3 min), fry(beef, 3 min)])
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm concentration-alias.ozen:16:36-16:52 args=["fry(pork, 3 min)", "pork |> fry(3 min)"]: fry(pork, 3 min) is written in call form; write pork |> fry(3 min)
+--> concentration-alias.ozen:16
+ |   let both = combine([cooked, raw, fry(pork, 3 min), fry(beef, 3 min)])
+ |                                    ^~~~~~~~~~~~~~~~
+info ASM013 callForm concentration-alias.ozen:16:54-16:70 args=["fry(beef, 3 min)", "beef |> fry(3 min)"]: fry(beef, 3 min) is written in call form; write beef |> fry(3 min)
+--> concentration-alias.ozen:16
+ |   let both = combine([cooked, raw, fry(pork, 3 min), fry(beef, 3 min)])
+ |                                                      ^~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=4
 exit 1

@@ -6,6 +6,10 @@ error OZN901 hearty check-levels.ozen:9:29-9:40: hearty
 --> check-levels.ozen:9
  | recipe soup(servings: 2) -> CabbageSoup @allow(filling) {
  |                             ^~~~~~~~~~~
+info ASM013 callForm check-levels.ozen:16:18-16:55 args=["simmer([leaves, water, salt], 10 min)", "[leaves, water, salt] |> simmer(10 min)"]: simmer([leaves, water, salt], 10 min) is written in call form; write [leaves, water, salt] |> simmer(10 min)
+--> check-levels.ozen:16
+ |   let simmered = simmer([leaves, water, salt], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath check-levels.ozen:18:8-18:13 args=["960 s"]: The critical path is 960 s
 --> check-levels.ozen:18
  | recipe plain(servings: 2) -> CabbageSoup {
@@ -18,12 +22,20 @@ warning OZN902 filling check-levels.ozen:18:30-18:41: filling
 --> check-levels.ozen:18
  | recipe plain(servings: 2) -> CabbageSoup {
  |                              ^~~~~~~~~~~
-result error errors=2 warnings=1 infos=2
+info ASM013 callForm check-levels.ozen:24:18-24:49 args=["simmer([leaves, water], 10 min)", "[leaves, water] |> simmer(10 min)"]: simmer([leaves, water], 10 min) is written in call form; write [leaves, water] |> simmer(10 min)
+--> check-levels.ozen:24
+ |   let simmered = simmer([leaves, water], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=1 infos=4
 exit 1
 info SCH009 criticalPath check-levels.ozen:9:8-9:12 args=["960 s"]: The critical path is 960 s
 --> check-levels.ozen:9
  | recipe soup(servings: 2) -> CabbageSoup @allow(filling) {
  |        ^~~~
+info ASM013 callForm check-levels.ozen:16:18-16:55 args=["simmer([leaves, water, salt], 10 min)", "[leaves, water, salt] |> simmer(10 min)"]: simmer([leaves, water, salt], 10 min) is written in call form; write [leaves, water, salt] |> simmer(10 min)
+--> check-levels.ozen:16
+ |   let simmered = simmer([leaves, water, salt], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath check-levels.ozen:18:8-18:13 args=["960 s"]: The critical path is 960 s
 --> check-levels.ozen:18
  | recipe plain(servings: 2) -> CabbageSoup {
@@ -32,7 +44,11 @@ warning OZN902 filling check-levels.ozen:18:30-18:41: filling
 --> check-levels.ozen:18
  | recipe plain(servings: 2) -> CabbageSoup {
  |                              ^~~~~~~~~~~
-result ok errors=0 warnings=1 infos=2
+info ASM013 callForm check-levels.ozen:24:18-24:49 args=["simmer([leaves, water], 10 min)", "[leaves, water] |> simmer(10 min)"]: simmer([leaves, water], 10 min) is written in call form; write [leaves, water] |> simmer(10 min)
+--> check-levels.ozen:24
+ |   let simmered = simmer([leaves, water], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=4
 exit 0
 info SCH009 criticalPath check-levels.ozen:9:8-9:12 args=["960 s"]: The critical path is 960 s
 --> check-levels.ozen:9
@@ -42,6 +58,10 @@ error OZN901 hearty check-levels.ozen:9:29-9:40: hearty
 --> check-levels.ozen:9
  | recipe soup(servings: 2) -> CabbageSoup @allow(filling) {
  |                             ^~~~~~~~~~~
+info ASM013 callForm check-levels.ozen:16:18-16:55 args=["simmer([leaves, water, salt], 10 min)", "[leaves, water, salt] |> simmer(10 min)"]: simmer([leaves, water, salt], 10 min) is written in call form; write [leaves, water, salt] |> simmer(10 min)
+--> check-levels.ozen:16
+ |   let simmered = simmer([leaves, water, salt], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath check-levels.ozen:18:8-18:13 args=["960 s"]: The critical path is 960 s
 --> check-levels.ozen:18
  | recipe plain(servings: 2) -> CabbageSoup {
@@ -54,7 +74,11 @@ error OZN902 filling check-levels.ozen:18:30-18:41: filling
 --> check-levels.ozen:18
  | recipe plain(servings: 2) -> CabbageSoup {
  |                              ^~~~~~~~~~~
-result error errors=3 warnings=0 infos=2
+info ASM013 callForm check-levels.ozen:24:18-24:49 args=["simmer([leaves, water], 10 min)", "[leaves, water] |> simmer(10 min)"]: simmer([leaves, water], 10 min) is written in call form; write [leaves, water] |> simmer(10 min)
+--> check-levels.ozen:24
+ |   let simmered = simmer([leaves, water], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=3 warnings=0 infos=4
 exit 1
 info SCH009 criticalPath check-levels.ozen:9:8-9:12 args=["960 s"]: The critical path is 960 s
 --> check-levels.ozen:9
@@ -64,6 +88,10 @@ warning OZN901 hearty check-levels.ozen:9:29-9:40: hearty
 --> check-levels.ozen:9
  | recipe soup(servings: 2) -> CabbageSoup @allow(filling) {
  |                             ^~~~~~~~~~~
+info ASM013 callForm check-levels.ozen:16:18-16:55 args=["simmer([leaves, water, salt], 10 min)", "[leaves, water, salt] |> simmer(10 min)"]: simmer([leaves, water, salt], 10 min) is written in call form; write [leaves, water, salt] |> simmer(10 min)
+--> check-levels.ozen:16
+ |   let simmered = simmer([leaves, water, salt], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath check-levels.ozen:18:8-18:13 args=["960 s"]: The critical path is 960 s
 --> check-levels.ozen:18
  | recipe plain(servings: 2) -> CabbageSoup {
@@ -76,5 +104,9 @@ warning OZN902 filling check-levels.ozen:18:30-18:41: filling
 --> check-levels.ozen:18
  | recipe plain(servings: 2) -> CabbageSoup {
  |                              ^~~~~~~~~~~
-result ok errors=0 warnings=3 infos=2
+info ASM013 callForm check-levels.ozen:24:18-24:49 args=["simmer([leaves, water], 10 min)", "[leaves, water] |> simmer(10 min)"]: simmer([leaves, water], 10 min) is written in call form; write [leaves, water] |> simmer(10 min)
+--> check-levels.ozen:24
+ |   let simmered = simmer([leaves, water], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=3 infos=4
 exit 0

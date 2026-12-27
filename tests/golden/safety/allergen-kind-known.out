@@ -1,3 +1,7 @@
+info ASM013 callForm allergen-kind-known.ozen:19:15-19:48 args=["combine([flour, butter, custard])", "[flour, butter, custard] |> combine"]: combine([flour, butter, custard]) is written in call form; write [flour, butter, custard] |> combine
+--> allergen-kind-known.ozen:19
+ |   let mixed = combine([flour, butter, custard])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["egg", "plated"]: egg may get mixed in
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
@@ -10,8 +14,12 @@ error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=0
+result error errors=3 warnings=0 infos=1
 exit 1
+info ASM013 callForm allergen-kind-known.ozen:19:15-19:48 args=["combine([flour, butter, custard])", "[flour, butter, custard] |> combine"]: combine([flour, butter, custard]) is written in call form; write [flour, butter, custard] |> combine
+--> allergen-kind-known.ozen:19
+ |   let mixed = combine([flour, butter, custard])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["egg", "plated"]: egg may get mixed in
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
@@ -24,7 +32,7 @@ error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=0
+result error errors=3 warnings=0 infos=1
 exit 1
 ir dough
   %1 = in flour : Flour 100 g
@@ -42,9 +50,13 @@ info SCH009 criticalPath allergen-kind-known.ozen:17:8-17:13 args=["0 s"]: The c
 --> allergen-kind-known.ozen:17
  | recipe dough(servings: 1) {
  |        ^~~~~
+info ASM013 callForm allergen-kind-known.ozen:19:15-19:48 args=["combine([flour, butter, custard])", "[flour, butter, custard] |> combine"]: combine([flour, butter, custard]) is written in call form; write [flour, butter, custard] |> combine
+--> allergen-kind-known.ozen:19
+ |   let mixed = combine([flour, butter, custard])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath allergen-kind-known.ozen:21:6-21:11 args=["60 s"]: The critical path is 60 s
 --> allergen-kind-known.ozen:21
  | menu lunch(people: 1) {
  |      ^~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

@@ -2,6 +2,10 @@ warning TYP003 vagueAmount make-once.ozen:5:11-5:23 args=["miso"]: The amount of
 --> make-once.ozen:5
  |     miso: [any amount]
  |           ^~~~~~~~~~~~
+info ASM013 callForm make-once.ozen:7:14-7:41 args=["simmer([tofu, miso], 5 min)", "[tofu, miso] |> simmer(5 min)"]: simmer([tofu, miso], 5 min) is written in call form; write [tofu, miso] |> simmer(5 min)
+--> make-once.ozen:7
+ |   let soup = simmer([tofu, miso], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged make-once.ozen:7:14-7:41 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> make-once.ozen:7
  |   let soup = simmer([tofu, miso], 5 min)
@@ -19,5 +23,5 @@ info ASM007 provisionalValue make-once.ozen:14:5-14:42 args=["plate"]: The time 
  |     plate perPerson on SoupBowl { first }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=4
+result ok errors=0 warnings=1 infos=5
 exit 0

@@ -1,3 +1,11 @@
+info ASM013 callForm order-deny-options.ozen:12:15-12:36 args=["simmer(leaves, 5 min)", "leaves |> simmer(5 min)"]: simmer(leaves, 5 min) is written in call form; write leaves |> simmer(5 min)
+--> order-deny-options.ozen:12
+ |   let first = simmer(leaves, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm order-deny-options.ozen:13:16-13:48 args=["simmer([first, carrots], 10 min)", "[first, carrots] |> simmer(10 min)"]: simmer([first, carrots], 10 min) is written in call form; write [first, carrots] |> simmer(10 min)
+--> order-deny-options.ozen:13
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error EST001 unevenAddition order-deny-options.ozen:13:16-13:48 args=["Cabbage", "Carrot"]: Carrot is added raw after Cabbage is heated, so they cook unevenly
 --> order-deny-options.ozen:13
  |   let second = simmer([first, carrots], 10 min)
@@ -11,5 +19,5 @@ error SAF007 soilServed order-deny-options.ozen:13:16-13:48 args=["Carrot"]: The
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=2 warnings=1 infos=0
+result error errors=2 warnings=1 infos=2
 exit 1

@@ -2,5 +2,13 @@ schedule prepBoard level=2 cooks=1
   0..60 (60) %2 mark by cook1 [board#1]
   60..120 (120) %4 touch by cook1 [board#1]
   total 120
-result ok errors=0 warnings=0 infos=0
+info ASM013 callForm rule-override.ozen:21:16-21:28 args=["mark(carrot)", "carrot |> mark"]: mark(carrot) is written in call form; write carrot |> mark
+--> rule-override.ozen:21
+ |   let marked = mark(carrot)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm rule-override.ozen:22:17-22:34 args=["touch(c1, marked)", "c1 |> touch(marked)"]: touch(c1, marked) is written in call form; write c1 |> touch(marked)
+--> rule-override.ozen:22
+ |   let touched = touch(c1, marked)
+ |                 ^~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

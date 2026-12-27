@@ -6,9 +6,13 @@ error TYP015 type untaken-sort.ozen:7:23-7:28 args=["Food", "Quantity"]: The typ
 --> untaken-sort.ozen:7
  |     let rinsed = wash(5 min)
  |                       ^~~~~
+info ASM013 callForm untaken-sort.ozen:9:18-9:28 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> untaken-sort.ozen:9
+ |     let washed = wash(rice)
+ |                  ^~~~~~~~~~
 error SAF001 undercooked untaken-sort.ozen:9:18-9:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> untaken-sort.ozen:9
  |     let washed = wash(rice)
  |                  ^~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

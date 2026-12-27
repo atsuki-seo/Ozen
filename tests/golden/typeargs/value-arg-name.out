@@ -26,6 +26,10 @@ error NAM001 undefined value-arg-name.ozen:7:38-7:46 args=["nonsense"]: nonsense
 --> value-arg-name.ozen:7
  | recipe sliced -> Carrot<form: pieces(nonsense)> {
  |                                      ^~~~~~~~
+info ASM013 callForm value-arg-name.ozen:9:16-9:41 args=["cut(carrot, style: slice)", "carrot |> cut(style: slice)"]: cut(carrot, style: slice) is written in call form; write carrot |> cut(style: slice)
+--> value-arg-name.ozen:9
+ |   let pieces = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed value-arg-name.ozen:9:16-9:41 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> value-arg-name.ozen:9
  |   let pieces = cut(carrot, style: slice)
@@ -38,9 +42,13 @@ error NAM001 undefined value-arg-name.ozen:11:37-11:41 args=["kind"]: kind is no
 --> value-arg-name.ozen:11
  | recipe named -> Carrot<form: pieces(kind: slice)> {
  |                                     ^~~~
+info ASM013 callForm value-arg-name.ozen:13:16-13:41 args=["cut(carrot, style: slice)", "carrot |> cut(style: slice)"]: cut(carrot, style: slice) is written in call form; write carrot |> cut(style: slice)
+--> value-arg-name.ozen:13
+ |   let pieces = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed value-arg-name.ozen:13:16-13:41 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> value-arg-name.ozen:13
  |   let pieces = cut(carrot, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=9 warnings=0 infos=2
+result error errors=9 warnings=0 infos=4
 exit 1

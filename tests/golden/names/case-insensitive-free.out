@@ -2,5 +2,9 @@ info SCH009 criticalPath case-insensitive-free.ozen:3:8-3:13 args=["0 s"]: The c
 --> case-insensitive-free.ozen:3
  | recipe saute {
  |        ^~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm case-insensitive-free.ozen:5:17-5:30 args=["Chop(shallot)", "shallot |> Chop"]: Chop(shallot) is written in call form; write shallot |> Chop
+--> case-insensitive-free.ozen:5
+ |   let chopped = Chop(shallot)
+ |                 ^~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

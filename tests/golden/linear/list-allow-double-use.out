@@ -2,6 +2,14 @@ error LIN006 unended list-allow-double-use.ozen:11:7-11:11 args=["stew", "Mixtur
 --> list-allow-double-use.ozen:11
  |   let stew = combine(both)
  |       ^~~~
+info ASM013 callForm list-allow-double-use.ozen:11:14-11:27 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-allow-double-use.ozen:11
+ |   let stew = combine(both)
+ |              ^~~~~~~~~~~~~
+info ASM013 callForm list-allow-double-use.ozen:12:15-12:28 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-allow-double-use.ozen:12
+ |   let again = combine(both)
+ |               ^~~~~~~~~~~~~
 error SAF001 undercooked list-allow-double-use.ozen:12:15-12:28 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-allow-double-use.ozen:12
  |   let again = combine(both)
@@ -10,25 +18,41 @@ error LIN001 doubleUse list-allow-double-use.ozen:12:23-12:27 args=["diced"] fir
 --> list-allow-double-use.ozen:12
  |   let again = combine(both)
  |                       ^~~~
-result error errors=3 warnings=0 infos=0
+result error errors=3 warnings=0 infos=2
 exit 1
 error LIN006 unended list-allow-double-use.ozen:11:7-11:11 args=["stew", "Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>"]: stew (Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>) never ends: serve it, give it to a step, store it or discard it
 --> list-allow-double-use.ozen:11
  |   let stew = combine(both)
  |       ^~~~
+info ASM013 callForm list-allow-double-use.ozen:11:14-11:27 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-allow-double-use.ozen:11
+ |   let stew = combine(both)
+ |              ^~~~~~~~~~~~~
+info ASM013 callForm list-allow-double-use.ozen:12:15-12:28 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-allow-double-use.ozen:12
+ |   let again = combine(both)
+ |               ^~~~~~~~~~~~~
 error SAF001 undercooked list-allow-double-use.ozen:12:15-12:28 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-allow-double-use.ozen:12
  |   let again = combine(both)
  |               ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=2
 exit 1
 error LIN006 unended list-allow-double-use.ozen:11:7-11:11 args=["stew", "Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>"]: stew (Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>) never ends: serve it, give it to a step, store it or discard it
 --> list-allow-double-use.ozen:11
  |   let stew = combine(both)
  |       ^~~~
+info ASM013 callForm list-allow-double-use.ozen:11:14-11:27 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-allow-double-use.ozen:11
+ |   let stew = combine(both)
+ |              ^~~~~~~~~~~~~
+info ASM013 callForm list-allow-double-use.ozen:12:15-12:28 args=["combine(both)", "both |> combine"]: combine(both) is written in call form; write both |> combine
+--> list-allow-double-use.ozen:12
+ |   let again = combine(both)
+ |               ^~~~~~~~~~~~~
 error SAF001 undercooked list-allow-double-use.ozen:12:15-12:28 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-allow-double-use.ozen:12
  |   let again = combine(both)
  |               ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=2
 exit 1

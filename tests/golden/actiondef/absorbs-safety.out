@@ -2,6 +2,10 @@ info SCH009 criticalPath absorbs-safety.ozen:21:8-21:22 args=["60 s"]: The criti
 --> absorbs-safety.ozen:21
  | recipe steepedChicken {
  |        ^~~~~~~~~~~~~~
+info ASM013 callForm absorbs-safety.ozen:26:14-26:34 args=["steep(tofu, chicken)", "tofu |> steep(chicken)"]: steep(tofu, chicken) is written in call form; write tofu |> steep(chicken)
+--> absorbs-safety.ozen:26
+ |   let dish = steep(tofu, chicken)
+ |              ^~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked absorbs-safety.ozen:26:14-26:34 args=["Chicken", "raw"]: Chicken is undercooked (raw)
 --> absorbs-safety.ozen:26
  |   let dish = steep(tofu, chicken)
@@ -10,6 +14,10 @@ info SCH009 criticalPath absorbs-safety.ozen:28:8-28:24 args=["360 s"]: The crit
 --> absorbs-safety.ozen:28
  | recipe steepedThenFried {
  |        ^~~~~~~~~~~~~~~~
+info ASM013 callForm absorbs-safety.ozen:33:14-33:34 args=["steep(tofu, chicken)", "tofu |> steep(chicken)"]: steep(tofu, chicken) is written in call form; write tofu |> steep(chicken)
+--> absorbs-safety.ozen:33
+ |   let dish = steep(tofu, chicken) |> fry(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-safety.ozen:33:14-33:48 args=["fry", "Tofu", "done"]: fry is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> absorbs-safety.ozen:33
  |   let dish = steep(tofu, chicken) |> fry(5 min)
@@ -18,6 +26,10 @@ info SCH009 criticalPath absorbs-safety.ozen:35:8-35:21 args=["360 s"]: The crit
 --> absorbs-safety.ozen:35
  | recipe steepedCarrot {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm absorbs-safety.ozen:40:14-40:33 args=["steep(tofu, carrot)", "tofu |> steep(carrot)"]: steep(tofu, carrot) is written in call form; write tofu |> steep(carrot)
+--> absorbs-safety.ozen:40
+ |   let dish = steep(tofu, carrot) |> fry(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-safety.ozen:40:14-40:47 args=["fry", "Tofu", "done"]: fry is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> absorbs-safety.ozen:40
  |   let dish = steep(tofu, carrot) |> fry(5 min)
@@ -30,10 +42,18 @@ info SCH009 criticalPath absorbs-safety.ozen:42:8-42:27 args=["240 s"]: The crit
 --> absorbs-safety.ozen:42
  | recipe steepedWashedCarrot {
  |        ^~~~~~~~~~~~~~~~~~~
+info ASM013 callForm absorbs-safety.ozen:47:14-47:41 args=["steep(tofu, carrot |> wash)", "tofu |> steep(carrot |> wash)"]: steep(tofu, carrot |> wash) is written in call form; write tofu |> steep(carrot |> wash)
+--> absorbs-safety.ozen:47
+ |   let dish = steep(tofu, carrot |> wash)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath absorbs-safety.ozen:49:8-49:19 args=["60 s"]: The critical path is 60 s
 --> absorbs-safety.ozen:49
  | recipe stuffedTofu {
  |        ^~~~~~~~~~~
+info ASM013 callForm absorbs-safety.ozen:54:14-54:34 args=["stuff(tofu, chicken)", "tofu |> stuff(chicken)"]: stuff(tofu, chicken) is written in call form; write tofu |> stuff(chicken)
+--> absorbs-safety.ozen:54
+ |   let dish = stuff(tofu, chicken)
+ |              ^~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked absorbs-safety.ozen:54:14-54:34 args=["Chicken", "raw"]: Chicken is undercooked (raw)
 --> absorbs-safety.ozen:54
  |   let dish = stuff(tofu, chicken)
@@ -42,6 +62,10 @@ info SCH009 criticalPath absorbs-safety.ozen:56:8-56:20 args=["360 s"]: The crit
 --> absorbs-safety.ozen:56
  | recipe stuffedFried {
  |        ^~~~~~~~~~~~
+info ASM013 callForm absorbs-safety.ozen:61:14-61:34 args=["stuff(tofu, chicken)", "tofu |> stuff(chicken)"]: stuff(tofu, chicken) is written in call form; write tofu |> stuff(chicken)
+--> absorbs-safety.ozen:61
+ |   let dish = stuff(tofu, chicken) |> fry(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-safety.ozen:61:14-61:48 args=["fry", "Tofu", "done"]: fry is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> absorbs-safety.ozen:61
  |   let dish = stuff(tofu, chicken) |> fry(5 min)
@@ -50,6 +74,10 @@ info SCH009 criticalPath absorbs-safety.ozen:63:8-63:21 args=["360 s"]: The crit
 --> absorbs-safety.ozen:63
  | recipe stuffedCarrot {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm absorbs-safety.ozen:68:14-68:33 args=["stuff(tofu, carrot)", "tofu |> stuff(carrot)"]: stuff(tofu, carrot) is written in call form; write tofu |> stuff(carrot)
+--> absorbs-safety.ozen:68
+ |   let dish = stuff(tofu, carrot) |> fry(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged absorbs-safety.ozen:68:14-68:47 args=["fry", "Tofu", "done"]: fry is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> absorbs-safety.ozen:68
  |   let dish = stuff(tofu, carrot) |> fry(5 min)
@@ -62,6 +90,10 @@ info SCH009 criticalPath absorbs-safety.ozen:70:8-70:23 args=["1440 s"]: The cri
 --> absorbs-safety.ozen:70
  | recipe absorbedChicken {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm absorbs-safety.ozen:75:14-75:63 args=["soakRice(rice |> wash |> simmer(20 min), chicken)", "rice |> wash |> simmer(20 min) |> soakRice(chicken)"]: soakRice(rice |> wash |> simmer(20 min), chicken) is written in call form; write rice |> wash |> simmer(20 min) |> soakRice(chicken)
+--> absorbs-safety.ozen:75
+ |   let dish = soakRice(rice |> wash |> simmer(20 min), chicken)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked absorbs-safety.ozen:75:14-75:63 args=["Chicken", "raw"]: Chicken is undercooked (raw)
 --> absorbs-safety.ozen:75
  |   let dish = soakRice(rice |> wash |> simmer(20 min), chicken)
@@ -74,6 +106,10 @@ info SCH009 criticalPath absorbs-safety.ozen:77:8-77:22 args=["1380 s"]: The cri
 --> absorbs-safety.ozen:77
  | recipe cookedTogether {
  |        ^~~~~~~~~~~~~~
+info ASM013 callForm absorbs-safety.ozen:82:14-82:49 args=["cookTogether(rice |> wash, chicken)", "rice |> wash |> cookTogether(chicken)"]: cookTogether(rice |> wash, chicken) is written in call form; write rice |> wash |> cookTogether(chicken)
+--> absorbs-safety.ozen:82
+ |   let dish = cookTogether(rice |> wash, chicken)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=5 warnings=0 infos=14
+result error errors=5 warnings=0 infos=23
 exit 1

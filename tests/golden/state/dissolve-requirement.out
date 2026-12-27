@@ -2,6 +2,10 @@ info SCH009 criticalPath dissolve-requirement.ozen:4:8-4:15 args=["210 s"]: The 
 --> dissolve-requirement.ozen:4
  | recipe eggInto {
  |        ^~~~~~~
+info ASM013 callForm dissolve-requirement.ozen:10:3-10:17 args=["discard(mixed)", "mixed |> discard"]: discard(mixed) is written in call form; write mixed |> discard
+--> dissolve-requirement.ozen:10
+ |   discard(mixed)
+ |   ^~~~~~~~~~~~~~
 info SCH009 criticalPath dissolve-requirement.ozen:12:8-12:18 args=["210 s"]: The critical path is 210 s
 --> dissolve-requirement.ozen:12
  | recipe eggSubject {
@@ -10,10 +14,18 @@ error TYP006 stateRequired dissolve-requirement.ozen:17:15-17:18 args=["dissolve
 --> dissolve-requirement.ozen:17
  |   let mixed = egg |> dissolve(into: water)
  |               ^~~
+info ASM013 callForm dissolve-requirement.ozen:18:3-18:17 args=["discard(mixed)", "mixed |> discard"]: discard(mixed) is written in call form; write mixed |> discard
+--> dissolve-requirement.ozen:18
+ |   discard(mixed)
+ |   ^~~~~~~~~~~~~~
 info SCH009 criticalPath dissolve-requirement.ozen:20:8-20:16 args=["960 s"]: The critical path is 960 s
 --> dissolve-requirement.ozen:20
  | recipe reversed {
  |        ^~~~~~~~
+info ASM013 callForm dissolve-requirement.ozen:28:18-28:50 args=["simmer([boiled, tofuCut], 3 min)", "[boiled, tofuCut] |> simmer(3 min)"]: simmer([boiled, tofuCut], 3 min) is written in call form; write [boiled, tofuCut] |> simmer(3 min)
+--> dissolve-requirement.ozen:28
+ |   let simmered = simmer([boiled, tofuCut], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dissolve-requirement.ozen:28:18-28:50 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> dissolve-requirement.ozen:28
  |   let simmered = simmer([boiled, tofuCut], 3 min)
@@ -26,17 +38,25 @@ info SCH009 criticalPath dissolve-requirement.ozen:31:8-31:21 args=["960 s"]: Th
 --> dissolve-requirement.ozen:31
  | recipe reversedWhole {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm dissolve-requirement.ozen:38:18-38:47 args=["simmer([boiled, tofu], 3 min)", "[boiled, tofu] |> simmer(3 min)"]: simmer([boiled, tofu], 3 min) is written in call form; write [boiled, tofu] |> simmer(3 min)
+--> dissolve-requirement.ozen:38
+ |   let simmered = simmer([boiled, tofu], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dissolve-requirement.ozen:38:18-38:47 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> dissolve-requirement.ozen:38
  |   let simmered = simmer([boiled, tofu], 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=6
+result error errors=2 warnings=0 infos=10
 exit 1
 info SCH009 criticalPath dissolve-requirement.ozen:4:8-4:15 args=["210 s"]: The critical path is 210 s
 --> dissolve-requirement.ozen:4
  | recipe eggInto {
  |        ^~~~~~~
+info ASM013 callForm dissolve-requirement.ozen:10:3-10:17 args=["discard(mixed)", "mixed |> discard"]: discard(mixed) is written in call form; write mixed |> discard
+--> dissolve-requirement.ozen:10
+ |   discard(mixed)
+ |   ^~~~~~~~~~~~~~
 info SCH009 criticalPath dissolve-requirement.ozen:12:8-12:18 args=["210 s"]: The critical path is 210 s
 --> dissolve-requirement.ozen:12
  | recipe eggSubject {
@@ -45,10 +65,18 @@ error TYP006 stateRequired dissolve-requirement.ozen:17:15-17:18 args=["dissolve
 --> dissolve-requirement.ozen:17
  |   let mixed = egg |> dissolve(into: water)
  |               ^~~
+info ASM013 callForm dissolve-requirement.ozen:18:3-18:17 args=["discard(mixed)", "mixed |> discard"]: discard(mixed) is written in call form; write mixed |> discard
+--> dissolve-requirement.ozen:18
+ |   discard(mixed)
+ |   ^~~~~~~~~~~~~~
 info SCH009 criticalPath dissolve-requirement.ozen:20:8-20:16 args=["960 s"]: The critical path is 960 s
 --> dissolve-requirement.ozen:20
  | recipe reversed {
  |        ^~~~~~~~
+info ASM013 callForm dissolve-requirement.ozen:28:18-28:50 args=["simmer([boiled, tofuCut], 3 min)", "[boiled, tofuCut] |> simmer(3 min)"]: simmer([boiled, tofuCut], 3 min) is written in call form; write [boiled, tofuCut] |> simmer(3 min)
+--> dissolve-requirement.ozen:28
+ |   let simmered = simmer([boiled, tofuCut], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired dissolve-requirement.ozen:29:14-29:22 args=["dissolve", "x", "simmered"]: simmered is not in the state that dissolve needs for x
 --> dissolve-requirement.ozen:29
  |   let soup = simmered |> dissolve(into: miso)
@@ -57,7 +85,11 @@ info SCH009 criticalPath dissolve-requirement.ozen:31:8-31:21 args=["960 s"]: Th
 --> dissolve-requirement.ozen:31
  | recipe reversedWhole {
  |        ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=4
+info ASM013 callForm dissolve-requirement.ozen:38:18-38:47 args=["simmer([boiled, tofu], 3 min)", "[boiled, tofu] |> simmer(3 min)"]: simmer([boiled, tofu], 3 min) is written in call form; write [boiled, tofu] |> simmer(3 min)
+--> dissolve-requirement.ozen:38
+ |   let simmered = simmer([boiled, tofu], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=8
 exit 1
 ir reversedWhole
   %1 = in water : Water 600 ml
@@ -83,6 +115,10 @@ info ASM007 provisionalValue dissolve-requirement.ozen:37:16-37:34 args=["boilWa
 --> dissolve-requirement.ozen:37
  |   let boiled = water |> boilWater
  |                ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm dissolve-requirement.ozen:38:18-38:47 args=["simmer([boiled, tofu], 3 min)", "[boiled, tofu] |> simmer(3 min)"]: simmer([boiled, tofu], 3 min) is written in call form; write [boiled, tofu] |> simmer(3 min)
+--> dissolve-requirement.ozen:38
+ |   let simmered = simmer([boiled, tofu], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dissolve-requirement.ozen:38:18-38:47 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> dissolve-requirement.ozen:38
  |   let simmered = simmer([boiled, tofu], 3 min)
@@ -92,5 +128,5 @@ info ASM007 provisionalValue dissolve-requirement.ozen:39:14-39:46 args=["dissol
  |   let soup = simmered |> dissolve(into: miso)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=6
+result ok errors=0 warnings=0 infos=7
 exit 0

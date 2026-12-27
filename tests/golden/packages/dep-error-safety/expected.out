@@ -10,161 +10,15 @@ info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut 
 --> meals.ozen:7
  |   let sliced = cut(loaf, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:24
- | menu bakeryLunch(people: 1) {
- |      ^~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:28
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=3
-exit 1
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
---> meals.ozen:6
- |   ingredients { loaf: Loaf 1 pcs }
- |                 ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
+info ASM013 callForm meals.ozen:7:16-7:39 args=["cut(loaf, style: slice)", "loaf |> cut(style: slice)"]: cut(loaf, style: slice) is written in call form; write loaf |> cut(style: slice)
 --> meals.ozen:7
  |   let sliced = cut(loaf, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:24
- | menu bakeryLunch(people: 1) {
- |      ^~~~~~~~~~~
-info SCH009 criticalPath meals.ozen:24:6-24:17 args=["240 s"]: The critical path is 240 s
---> meals.ozen:24
- | menu bakeryLunch(people: 1) {
- |      ^~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:28
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=4
-exit 1
-schedule bakeryLunch level=2 cooks=1
-  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
-  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
-  360..420 (378) %5 plate perPerson by cook1
-  serve main at 420
-  total 420
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
---> meals.ozen:6
- |   ingredients { loaf: Loaf 1 pcs }
- |                 ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:7
- |   let sliced = cut(loaf, style: slice)
- |                ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:28
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=2
-exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
---> deps/bakery/bread.ozen:1
- | ingredient Loaf : Grain, Alergen<wheat> {
- | ^
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
---> meals.ozen:6
- |   ingredients { loaf: Loaf 1 pcs }
- |                 ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:7
- |   let sliced = cut(loaf, style: slice)
- |                ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:24
- | menu bakeryLunch(people: 1) {
- |      ^~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:28
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=4
-exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
---> deps/bakery/bread.ozen:1
- | ingredient Loaf : Grain, Alergen<wheat> {
- | ^
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
---> meals.ozen:6
- |   ingredients { loaf: Loaf 1 pcs }
- |                 ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:7
- |   let sliced = cut(loaf, style: slice)
- |                ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:24
- | menu bakeryLunch(people: 1) {
- |      ^~~~~~~~~~~
-info SCH009 criticalPath meals.ozen:24:6-24:17 args=["240 s"]: The critical path is 240 s
 --> meals.ozen:24
  | menu bakeryLunch(people: 1) {
  |      ^~~~~~~~~~~
@@ -186,16 +40,6 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
  |     ^~~~~~~~~~~
 result error errors=5 warnings=0 infos=5
 exit 1
-schedule bakeryLunch level=2 cooks=1
-  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
-  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
-  360..420 (378) %5 plate perPerson by cook1
-  serve main at 420
-  total 420
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
---> deps/bakery/bread.ozen:1
- | ingredient Loaf : Grain, Alergen<wheat> {
- | ^
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
@@ -208,70 +52,14 @@ info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut 
 --> meals.ozen:7
  |   let sliced = cut(loaf, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:28
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=3
-exit 1
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
---> meals.ozen:6
- |   ingredients { loaf: Loaf 1 pcs }
- |                 ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
+info ASM013 callForm meals.ozen:7:16-7:39 args=["cut(loaf, style: slice)", "loaf |> cut(style: slice)"]: cut(loaf, style: slice) is written in call form; write loaf |> cut(style: slice)
 --> meals.ozen:7
  |   let sliced = cut(loaf, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:24
- | menu bakeryLunch(people: 1) {
- |      ^~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:28
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=3
-exit 1
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
---> meals.ozen:6
- |   ingredients { loaf: Loaf 1 pcs }
- |                 ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:7
- |   let sliced = cut(loaf, style: slice)
- |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
 --> meals.ozen:24
  | menu bakeryLunch(people: 1) {
@@ -296,7 +84,7 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=4
+result error errors=5 warnings=0 infos=6
 exit 1
 schedule bakeryLunch level=2 cooks=1
   0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
@@ -316,6 +104,14 @@ info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut 
 --> meals.ozen:7
  |   let sliced = cut(loaf, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:7:16-7:39 args=["cut(loaf, style: slice)", "loaf |> cut(style: slice)"]: cut(loaf, style: slice) is written in call form; write loaf |> cut(style: slice)
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
 --> meals.ozen:28
  |     plate perPerson on Platter { main, side }
@@ -332,30 +128,38 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=2
+result error errors=5 warnings=0 infos=4
 exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> deps/bakery/bread.ozen:1
+ | ingredient Loaf : Grain, Alergen<wheat> {
+ | ^
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
---> meals.ozen:11
- |     ham: Ham 100 g
- |     ^~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
---> meals.ozen:12
- |     pork: Pork 100 g
- |     ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:6
+ |   ingredients { loaf: Loaf 1 pcs }
+ |                 ^~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:7:16-7:39 args=["cut(loaf, style: slice)", "loaf |> cut(style: slice)"]: cut(loaf, style: slice) is written in call form; write loaf |> cut(style: slice)
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
 --> meals.ozen:22
  |   let shredded = cut(cabbage, style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:31
- | menu butcherLunch(people: 1) {
- |      ^~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:35
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:24
+ | menu bakeryLunch(people: 1) {
+ |      ^~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:28
  |     plate perPerson on Platter { main, side }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
@@ -370,34 +174,132 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=6 warnings=0 infos=3
+result error errors=5 warnings=0 infos=6
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> deps/bakery/bread.ozen:1
+ | ingredient Loaf : Grain, Alergen<wheat> {
+ | ^
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:6
+ |   ingredients { loaf: Loaf 1 pcs }
+ |                 ^~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:7:16-7:39 args=["cut(loaf, style: slice)", "loaf |> cut(style: slice)"]: cut(loaf, style: slice) is written in call form; write loaf |> cut(style: slice)
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:24
+ | menu bakeryLunch(people: 1) {
+ |      ^~~~~~~~~~~
+info SCH009 criticalPath meals.ozen:24:6-24:17 args=["240 s"]: The critical path is 240 s
+--> meals.ozen:24
+ | menu bakeryLunch(people: 1) {
+ |      ^~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:28
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=5 warnings=0 infos=7
+exit 1
+schedule bakeryLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %5 plate perPerson by cook1
+  serve main at 420
+  total 420
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> deps/bakery/bread.ozen:1
+ | ingredient Loaf : Grain, Alergen<wheat> {
+ | ^
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:6
+ |   ingredients { loaf: Loaf 1 pcs }
+ |                 ^~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:7:16-7:39 args=["cut(loaf, style: slice)", "loaf |> cut(style: slice)"]: cut(loaf, style: slice) is written in call form; write loaf |> cut(style: slice)
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:28
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=5 warnings=0 infos=5
 exit 1
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
---> meals.ozen:11
- |     ham: Ham 100 g
- |     ^~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
---> meals.ozen:12
- |     pork: Pork 100 g
- |     ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:14:16-14:46 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:14
- |   let sliced = cut([ham, pork], style: slice)
- |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:31
- | menu butcherLunch(people: 1) {
- |      ^~~~~~~~~~~~
-info SCH009 criticalPath meals.ozen:31:6-31:18 args=["240 s"]: The critical path is 240 s
---> meals.ozen:31
- | menu butcherLunch(people: 1) {
- |      ^~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:35
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:6
+ |   ingredients { loaf: Loaf 1 pcs }
+ |                 ^~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:7:16-7:39 args=["cut(loaf, style: slice)", "loaf |> cut(style: slice)"]: cut(loaf, style: slice) is written in call form; write loaf |> cut(style: slice)
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:24
+ | menu bakeryLunch(people: 1) {
+ |      ^~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:28
  |     plate perPerson on Platter { main, side }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
@@ -412,33 +314,82 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=6 warnings=0 infos=4
+result error errors=5 warnings=0 infos=5
 exit 1
-schedule butcherLunch level=2 cooks=1
-  0..0 (0) %3 combine unattended
-  0..180 (60) %6 cut by cook1 [counter#1, board#1, knife#1]
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:6
+ |   ingredients { loaf: Loaf 1 pcs }
+ |                 ^~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:7:16-7:39 args=["cut(loaf, style: slice)", "loaf |> cut(style: slice)"]: cut(loaf, style: slice) is written in call form; write loaf |> cut(style: slice)
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:24
+ | menu bakeryLunch(people: 1) {
+ |      ^~~~~~~~~~~
+info SCH009 criticalPath meals.ozen:24:6-24:17 args=["240 s"]: The critical path is 240 s
+--> meals.ozen:24
+ | menu bakeryLunch(people: 1) {
+ |      ^~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:28
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=5 warnings=0 infos=6
+exit 1
+schedule bakeryLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
   180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
-  360..420 (378) %7 plate perPerson by cook1
+  360..420 (378) %5 plate perPerson by cook1
   serve main at 420
   total 420
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
---> meals.ozen:11
- |     ham: Ham 100 g
- |     ^~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
---> meals.ozen:12
- |     pork: Pork 100 g
- |     ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: The safety of Loaf cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:6
+ |   ingredients { loaf: Loaf 1 pcs }
+ |                 ^~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:7:16-7:39 args=["cut(loaf, style: slice)", "loaf |> cut(style: slice)"]: cut(loaf, style: slice) is written in call form; write loaf |> cut(style: slice)
+--> meals.ozen:7
+ |   let sliced = cut(loaf, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
 --> meals.ozen:22
  |   let shredded = cut(cabbage, style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:35
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:28
  |     plate perPerson on Platter { main, side }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
@@ -453,12 +404,8 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=6 warnings=0 infos=2
+result error errors=5 warnings=0 infos=4
 exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
---> deps/bakery/bread.ozen:1
- | ingredient Loaf : Grain, Alergen<wheat> {
- | ^
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
@@ -471,57 +418,19 @@ error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The sa
 --> meals.ozen:12
  |     pork: Pork 100 g
  |     ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:22
- |   let shredded = cut(cabbage, style: roughChop)
- |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:31
- | menu butcherLunch(people: 1) {
- |      ^~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:35
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=6 warnings=0 infos=4
-exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
---> deps/bakery/bread.ozen:1
- | ingredient Loaf : Grain, Alergen<wheat> {
- | ^
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
---> meals.ozen:11
- |     ham: Ham 100 g
- |     ^~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
---> meals.ozen:12
- |     pork: Pork 100 g
- |     ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:14:16-14:46 args=["cut"]: The time to cut is a provisional value
+info ASM013 callForm meals.ozen:14:16-14:46 args=["cut([ham, pork], style: slice)", "[ham, pork] |> cut(style: slice)"]: cut([ham, pork], style: slice) is written in call form; write [ham, pork] |> cut(style: slice)
 --> meals.ozen:14
  |   let sliced = cut([ham, pork], style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:31
- | menu butcherLunch(people: 1) {
- |      ^~~~~~~~~~~~
-info SCH009 criticalPath meals.ozen:31:6-31:18 args=["240 s"]: The critical path is 240 s
 --> meals.ozen:31
  | menu butcherLunch(people: 1) {
  |      ^~~~~~~~~~~~
@@ -543,89 +452,6 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
  |     ^~~~~~~~~~~
 result error errors=6 warnings=0 infos=5
 exit 1
-schedule butcherLunch level=2 cooks=1
-  0..0 (0) %3 combine unattended
-  0..180 (60) %6 cut by cook1 [counter#1, board#1, knife#1]
-  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
-  360..420 (378) %7 plate perPerson by cook1
-  serve main at 420
-  total 420
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
---> deps/bakery/bread.ozen:1
- | ingredient Loaf : Grain, Alergen<wheat> {
- | ^
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
---> meals.ozen:11
- |     ham: Ham 100 g
- |     ^~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
---> meals.ozen:12
- |     pork: Pork 100 g
- |     ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:22
- |   let shredded = cut(cabbage, style: roughChop)
- |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:35
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=6 warnings=0 infos=3
-exit 1
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
---> meals.ozen:11
- |     ham: Ham 100 g
- |     ^~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
---> meals.ozen:12
- |     pork: Pork 100 g
- |     ^~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:22
- |   let shredded = cut(cabbage, style: roughChop)
- |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:31
- | menu butcherLunch(people: 1) {
- |      ^~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:35
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=6 warnings=0 infos=3
-exit 1
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
@@ -642,6 +468,14 @@ info ASM007 provisionalValue meals.ozen:14:16-14:46 args=["cut"]: The time to cu
 --> meals.ozen:14
  |   let sliced = cut([ham, pork], style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:14:16-14:46 args=["cut([ham, pork], style: slice)", "[ham, pork] |> cut(style: slice)"]: cut([ham, pork], style: slice) is written in call form; write [ham, pork] |> cut(style: slice)
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
 --> meals.ozen:31
  | menu butcherLunch(people: 1) {
@@ -666,7 +500,7 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=6 warnings=0 infos=4
+result error errors=6 warnings=0 infos=6
 exit 1
 schedule butcherLunch level=2 cooks=1
   0..0 (0) %3 combine unattended
@@ -687,7 +521,15 @@ error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The sa
 --> meals.ozen:12
  |     pork: Pork 100 g
  |     ^~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:14:16-14:46 args=["cut([ham, pork], style: slice)", "[ham, pork] |> cut(style: slice)"]: cut([ham, pork], style: slice) is written in call form; write [ham, pork] |> cut(style: slice)
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
 --> meals.ozen:22
  |   let shredded = cut(cabbage, style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -707,26 +549,42 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=6 warnings=0 infos=2
+result error errors=6 warnings=0 infos=4
 exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> deps/bakery/bread.ozen:1
+ | ingredient Loaf : Grain, Alergen<wheat> {
+ | ^
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
---> meals.ozen:17
- |   ingredients { burdock: Burdock 100 g }
- |                 ^~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:18
- |   let sticks = cut(burdock, style: julienne)
- |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:38
- | menu farmLunch(people: 1) {
- |      ^~~~~~~~~
-info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:42
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:11
+ |     ham: Ham 100 g
+ |     ^~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
+--> meals.ozen:12
+ |     pork: Pork 100 g
+ |     ^~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:14:16-14:46 args=["cut([ham, pork], style: slice)", "[ham, pork] |> cut(style: slice)"]: cut([ham, pork], style: slice) is written in call form; write [ham, pork] |> cut(style: slice)
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:31
+ | menu butcherLunch(people: 1) {
+ |      ^~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:35
  |     plate perPerson on Platter { main, side }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
@@ -741,30 +599,46 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=3
+result error errors=6 warnings=0 infos=6
 exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> deps/bakery/bread.ozen:1
+ | ingredient Loaf : Grain, Alergen<wheat> {
+ | ^
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
---> meals.ozen:17
- |   ingredients { burdock: Burdock 100 g }
- |                 ^~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:18
- |   let sticks = cut(burdock, style: julienne)
- |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:38
- | menu farmLunch(people: 1) {
- |      ^~~~~~~~~
-info SCH009 criticalPath meals.ozen:38:6-38:15 args=["240 s"]: The critical path is 240 s
---> meals.ozen:38
- | menu farmLunch(people: 1) {
- |      ^~~~~~~~~
-info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:42
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:11
+ |     ham: Ham 100 g
+ |     ^~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
+--> meals.ozen:12
+ |     pork: Pork 100 g
+ |     ^~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:14:16-14:46 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:14:16-14:46 args=["cut([ham, pork], style: slice)", "[ham, pork] |> cut(style: slice)"]: cut([ham, pork], style: slice) is written in call form; write [ham, pork] |> cut(style: slice)
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:31
+ | menu butcherLunch(people: 1) {
+ |      ^~~~~~~~~~~~
+info SCH009 criticalPath meals.ozen:31:6-31:18 args=["240 s"]: The critical path is 240 s
+--> meals.ozen:31
+ | menu butcherLunch(people: 1) {
+ |      ^~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:35
  |     plate perPerson on Platter { main, side }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
@@ -779,28 +653,190 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=4
+result error errors=6 warnings=0 infos=7
 exit 1
-schedule farmLunch level=2 cooks=1
-  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+schedule butcherLunch level=2 cooks=1
+  0..0 (0) %3 combine unattended
+  0..180 (60) %6 cut by cook1 [counter#1, board#1, knife#1]
   180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
-  360..420 (378) %5 plate perPerson by cook1
+  360..420 (378) %7 plate perPerson by cook1
+  serve main at 420
+  total 420
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> deps/bakery/bread.ozen:1
+ | ingredient Loaf : Grain, Alergen<wheat> {
+ | ^
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:11
+ |     ham: Ham 100 g
+ |     ^~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
+--> meals.ozen:12
+ |     pork: Pork 100 g
+ |     ^~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:14:16-14:46 args=["cut([ham, pork], style: slice)", "[ham, pork] |> cut(style: slice)"]: cut([ham, pork], style: slice) is written in call form; write [ham, pork] |> cut(style: slice)
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:35
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=6 warnings=0 infos=5
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:11
+ |     ham: Ham 100 g
+ |     ^~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
+--> meals.ozen:12
+ |     pork: Pork 100 g
+ |     ^~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:14:16-14:46 args=["cut([ham, pork], style: slice)", "[ham, pork] |> cut(style: slice)"]: cut([ham, pork], style: slice) is written in call form; write [ham, pork] |> cut(style: slice)
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:31
+ | menu butcherLunch(people: 1) {
+ |      ^~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:35
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=6 warnings=0 infos=5
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:11
+ |     ham: Ham 100 g
+ |     ^~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
+--> meals.ozen:12
+ |     pork: Pork 100 g
+ |     ^~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:14:16-14:46 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:14:16-14:46 args=["cut([ham, pork], style: slice)", "[ham, pork] |> cut(style: slice)"]: cut([ham, pork], style: slice) is written in call form; write [ham, pork] |> cut(style: slice)
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:31
+ | menu butcherLunch(people: 1) {
+ |      ^~~~~~~~~~~~
+info SCH009 criticalPath meals.ozen:31:6-31:18 args=["240 s"]: The critical path is 240 s
+--> meals.ozen:31
+ | menu butcherLunch(people: 1) {
+ |      ^~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:35
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=6 warnings=0 infos=6
+exit 1
+schedule butcherLunch level=2 cooks=1
+  0..0 (0) %3 combine unattended
+  0..180 (60) %6 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %7 plate perPerson by cook1
   serve main at 420
   total 420
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
---> meals.ozen:17
- |   ingredients { burdock: Burdock 100 g }
- |                 ^~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:18
- |   let sticks = cut(burdock, style: julienne)
- |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:42
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
+--> meals.ozen:11
+ |     ham: Ham 100 g
+ |     ^~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
+--> meals.ozen:12
+ |     pork: Pork 100 g
+ |     ^~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:14:16-14:46 args=["cut([ham, pork], style: slice)", "[ham, pork] |> cut(style: slice)"]: cut([ham, pork], style: slice) is written in call form; write [ham, pork] |> cut(style: slice)
+--> meals.ozen:14
+ |   let sliced = cut([ham, pork], style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:35
  |     plate perPerson on Platter { main, side }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
@@ -815,12 +851,8 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=2
+result error errors=6 warnings=0 infos=4
 exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
---> deps/bakery/bread.ozen:1
- | ingredient Loaf : Grain, Alergen<wheat> {
- | ^
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
@@ -833,49 +865,15 @@ info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cu
 --> meals.ozen:18
  |   let sticks = cut(burdock, style: julienne)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:38
- | menu farmLunch(people: 1) {
- |      ^~~~~~~~~
-info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:42
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=4
-exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
---> deps/bakery/bread.ozen:1
- | ingredient Loaf : Grain, Alergen<wheat> {
- | ^
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
---> meals.ozen:17
- |   ingredients { burdock: Burdock 100 g }
- |                 ^~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
+info ASM013 callForm meals.ozen:18:16-18:45 args=["cut(burdock, style: julienne)", "burdock |> cut(style: julienne)"]: cut(burdock, style: julienne) is written in call form; write burdock |> cut(style: julienne)
 --> meals.ozen:18
  |   let sticks = cut(burdock, style: julienne)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:38
- | menu farmLunch(people: 1) {
- |      ^~~~~~~~~
-info SCH009 criticalPath meals.ozen:38:6-38:15 args=["240 s"]: The critical path is 240 s
 --> meals.ozen:38
  | menu farmLunch(people: 1) {
  |      ^~~~~~~~~
@@ -897,16 +895,6 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
  |     ^~~~~~~~~~~
 result error errors=5 warnings=0 infos=5
 exit 1
-schedule farmLunch level=2 cooks=1
-  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
-  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
-  360..420 (378) %5 plate perPerson by cook1
-  serve main at 420
-  total 420
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
---> deps/bakery/bread.ozen:1
- | ingredient Loaf : Grain, Alergen<wheat> {
- | ^
 error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:6
  | ingredient Pork : Meat {
@@ -919,70 +907,14 @@ info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cu
 --> meals.ozen:18
  |   let sticks = cut(burdock, style: julienne)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:42
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=3
-exit 1
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
---> meals.ozen:17
- |   ingredients { burdock: Burdock 100 g }
- |                 ^~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
+info ASM013 callForm meals.ozen:18:16-18:45 args=["cut(burdock, style: julienne)", "burdock |> cut(style: julienne)"]: cut(burdock, style: julienne) is written in call form; write burdock |> cut(style: julienne)
 --> meals.ozen:18
  |   let sticks = cut(burdock, style: julienne)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
---> meals.ozen:38
- | menu farmLunch(people: 1) {
- |      ^~~~~~~~~
-info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
---> meals.ozen:42
- |     plate perPerson on Platter { main, side }
- |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:5
- |     bakery: "1.0"
- |     ^~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
---> package.ozen:6
- |     butcher: "1.0"
- |     ^~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
---> package.ozen:7
- |     farm: "1.0"
- |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=3
-exit 1
-error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
---> deps/butcher/meat.ozen:6
- | ingredient Pork : Meat {
- | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
---> meals.ozen:17
- |   ingredients { burdock: Burdock 100 g }
- |                 ^~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
---> meals.ozen:18
- |   let sticks = cut(burdock, style: julienne)
- |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
 --> meals.ozen:38
  | menu farmLunch(people: 1) {
@@ -1007,7 +939,7 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=4
+result error errors=5 warnings=0 infos=6
 exit 1
 schedule farmLunch level=2 cooks=1
   0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
@@ -1027,6 +959,14 @@ info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cu
 --> meals.ozen:18
  |   let sticks = cut(burdock, style: julienne)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:18:16-18:45 args=["cut(burdock, style: julienne)", "burdock |> cut(style: julienne)"]: cut(burdock, style: julienne) is written in call form; write burdock |> cut(style: julienne)
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
 --> meals.ozen:42
  |     plate perPerson on Platter { main, side }
@@ -1043,5 +983,281 @@ error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The pack
 --> package.ozen:7
  |     farm: "1.0"
  |     ^~~~~~~~~~~
-result error errors=5 warnings=0 infos=2
+result error errors=5 warnings=0 infos=4
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> deps/bakery/bread.ozen:1
+ | ingredient Loaf : Grain, Alergen<wheat> {
+ | ^
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
+--> meals.ozen:17
+ |   ingredients { burdock: Burdock 100 g }
+ |                 ^~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:18:16-18:45 args=["cut(burdock, style: julienne)", "burdock |> cut(style: julienne)"]: cut(burdock, style: julienne) is written in call form; write burdock |> cut(style: julienne)
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:38
+ | menu farmLunch(people: 1) {
+ |      ^~~~~~~~~
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:42
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=5 warnings=0 infos=6
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> deps/bakery/bread.ozen:1
+ | ingredient Loaf : Grain, Alergen<wheat> {
+ | ^
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
+--> meals.ozen:17
+ |   ingredients { burdock: Burdock 100 g }
+ |                 ^~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:18:16-18:45 args=["cut(burdock, style: julienne)", "burdock |> cut(style: julienne)"]: cut(burdock, style: julienne) is written in call form; write burdock |> cut(style: julienne)
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:38
+ | menu farmLunch(people: 1) {
+ |      ^~~~~~~~~
+info SCH009 criticalPath meals.ozen:38:6-38:15 args=["240 s"]: The critical path is 240 s
+--> meals.ozen:38
+ | menu farmLunch(people: 1) {
+ |      ^~~~~~~~~
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:42
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=5 warnings=0 infos=7
+exit 1
+schedule farmLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %5 plate perPerson by cook1
+  serve main at 420
+  total 420
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> deps/bakery/bread.ozen:1
+ | ingredient Loaf : Grain, Alergen<wheat> {
+ | ^
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
+--> meals.ozen:17
+ |   ingredients { burdock: Burdock 100 g }
+ |                 ^~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:18:16-18:45 args=["cut(burdock, style: julienne)", "burdock |> cut(style: julienne)"]: cut(burdock, style: julienne) is written in call form; write burdock |> cut(style: julienne)
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:42
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=5 warnings=0 infos=5
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
+--> meals.ozen:17
+ |   ingredients { burdock: Burdock 100 g }
+ |                 ^~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:18:16-18:45 args=["cut(burdock, style: julienne)", "burdock |> cut(style: julienne)"]: cut(burdock, style: julienne) is written in call form; write burdock |> cut(style: julienne)
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:38
+ | menu farmLunch(people: 1) {
+ |      ^~~~~~~~~
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:42
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=5 warnings=0 infos=5
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
+--> meals.ozen:17
+ |   ingredients { burdock: Burdock 100 g }
+ |                 ^~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:18:16-18:45 args=["cut(burdock, style: julienne)", "burdock |> cut(style: julienne)"]: cut(burdock, style: julienne) is written in call form; write burdock |> cut(style: julienne)
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: Without a kitchen, equipment and cooks were treated as unlimited
+--> meals.ozen:38
+ | menu farmLunch(people: 1) {
+ |      ^~~~~~~~~
+info SCH009 criticalPath meals.ozen:38:6-38:15 args=["240 s"]: The critical path is 240 s
+--> meals.ozen:38
+ | menu farmLunch(people: 1) {
+ |      ^~~~~~~~~
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:42
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=5 warnings=0 infos=6
+exit 1
+schedule farmLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %5 plate perPerson by cook1
+  serve main at 420
+  total 420
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> deps/butcher/meat.ozen:6
+ | ingredient Pork : Meat {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: The safety of Burdock cannot be checked because of the error NAM023; fix that error
+--> meals.ozen:17
+ |   ingredients { burdock: Burdock 100 g }
+ |                 ^~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: The time to cut is a provisional value
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:18:16-18:45 args=["cut(burdock, style: julienne)", "burdock |> cut(style: julienne)"]: cut(burdock, style: julienne) is written in call form; write burdock |> cut(style: julienne)
+--> meals.ozen:18
+ |   let sticks = cut(burdock, style: julienne)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm meals.ozen:22:18-22:48 args=["cut(cabbage, style: roughChop)", "cabbage |> cut(style: roughChop)"]: cut(cabbage, style: roughChop) is written in call form; write cabbage |> cut(style: roughChop)
+--> meals.ozen:22
+ |   let shredded = cut(cabbage, style: roughChop)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: The time to plate is a provisional value
+--> meals.ozen:42
+ |     plate perPerson on Platter { main, side }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: The package bakery has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:5
+ |     bakery: "1.0"
+ |     ^~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
+--> package.ozen:6
+ |     butcher: "1.0"
+ |     ^~~~~~~~~~~~~~
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: The package farm has 1 errors; check it on its own (ozen check in its folder)
+--> package.ozen:7
+ |     farm: "1.0"
+ |     ^~~~~~~~~~~
+result error errors=5 warnings=0 infos=4
 exit 1

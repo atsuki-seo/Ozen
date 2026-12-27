@@ -10,9 +10,13 @@ info SCH009 criticalPath internal-actionParams-over.ozen:7:8-7:12 args=["60 s"]:
 --> internal-actionParams-over.ozen:7
  | recipe dish(servings: 1) {
  |        ^~~~
+info ASM013 callForm internal-actionParams-over.ozen:9:14-9:25 args=["blend(rice)", "rice |> blend"]: blend(rice) is written in call form; write rice |> blend
+--> internal-actionParams-over.ozen:9
+ |   let done = blend(rice)
+ |              ^~~~~~~~~~~
 error SAF001 undercooked internal-actionParams-over.ozen:9:14-9:25 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> internal-actionParams-over.ozen:9
  |   let done = blend(rice)
  |              ^~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1

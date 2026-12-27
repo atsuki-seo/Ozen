@@ -27,10 +27,18 @@ record salad checks=on
   step %12 fryTwice stated
   argument %12 time stated
   duration %12 definition
+info ASM013 callForm origin-step.ozen:4:16-4:42 args=["fry(x, time, heat: medium)", "x |> fry(time, heat: medium)"]: fry(x, time, heat: medium) is written in call form; write x |> fry(time, heat: medium)
+--> origin-step.ozen:4
+ |     let once = fry(x, time, heat: medium)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-step.ozen:4:16-4:42 args=["fry", "Potato", "done"]: fry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> origin-step.ozen:4
  |     let once = fry(x, time, heat: medium)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-step.ozen:5:17-5:46 args=["fry(once, time, heat: medium)", "once |> fry(time, heat: medium)"]: fry(once, time, heat: medium) is written in call form; write once |> fry(time, heat: medium)
+--> origin-step.ozen:5
+ |     let twice = fry(once, time, heat: medium)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-step.ozen:8:8-8:13 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-step.ozen:8
  | recipe salad(servings: 1) {
@@ -59,6 +67,22 @@ error REC004 positionMissing origin-step.ozen:14:3-14:67 args=["tear"]: tear has
 --> origin-step.ozen:14
  |   let mixed = mix([tear(lettuce), cut(tomato, slice, size: 5 mm)])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-step.ozen:14:15-14:67 args=["mix([tear(lettuce), cut(tomato, slice, size: 5 mm)])", "[tear(lettuce), cut(tomato, slice, size: 5 mm)] |> mix"]: mix([tear(lettuce), cut(tomato, slice, size: 5 mm)]) is written in call form; write [tear(lettuce), cut(tomato, slice, size: 5 mm)] |> mix
+--> origin-step.ozen:14
+ |   let mixed = mix([tear(lettuce), cut(tomato, slice, size: 5 mm)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-step.ozen:14:20-14:33 args=["tear(lettuce)", "lettuce |> tear"]: tear(lettuce) is written in call form; write lettuce |> tear
+--> origin-step.ozen:14
+ |   let mixed = mix([tear(lettuce), cut(tomato, slice, size: 5 mm)])
+ |                    ^~~~~~~~~~~~~
+info ASM013 callForm origin-step.ozen:14:35-14:65 args=["cut(tomato, slice, size: 5 mm)", "tomato |> cut(slice, size: 5 mm)"]: cut(tomato, slice, size: 5 mm) is written in call form; write tomato |> cut(slice, size: 5 mm)
+--> origin-step.ozen:14
+ |   let mixed = mix([tear(lettuce), cut(tomato, slice, size: 5 mm)])
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-step.ozen:15:3-15:17 args=["discard(mixed)", "mixed |> discard"]: discard(mixed) is written in call form; write mixed |> discard
+--> origin-step.ozen:15
+ |   discard(mixed)
+ |   ^~~~~~~~~~~~~~
 error REC004 positionMissing origin-step.ozen:15:3-15:17 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-step.ozen:15
  |   discard(mixed)
@@ -67,6 +91,18 @@ error REC004 positionMissing origin-step.ozen:16:3-16:68 args=["peel"]: peel has
 --> origin-step.ozen:16
  |   let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), 2 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-step.ozen:16:15-16:68 args=["fryTwice(cut(peel(potato), slice, size: 5 mm), 2 min)", "cut(peel(potato), slice, size: 5 mm) |> fryTwice(2 min)"]: fryTwice(cut(peel(potato), slice, size: 5 mm), 2 min) is written in call form; write cut(peel(potato), slice, size: 5 mm) |> fryTwice(2 min)
+--> origin-step.ozen:16
+ |   let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), 2 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-step.ozen:16:24-16:60 args=["cut(peel(potato), slice, size: 5 mm)", "peel(potato) |> cut(slice, size: 5 mm)"]: cut(peel(potato), slice, size: 5 mm) is written in call form; write peel(potato) |> cut(slice, size: 5 mm)
+--> origin-step.ozen:16
+ |   let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), 2 min)
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-step.ozen:16:28-16:40 args=["peel(potato)", "potato |> peel"]: peel(potato) is written in call form; write potato |> peel
+--> origin-step.ozen:16
+ |   let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), 2 min)
+ |                            ^~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=8 warnings=0 infos=2
+result error errors=8 warnings=0 infos=11
 exit 1

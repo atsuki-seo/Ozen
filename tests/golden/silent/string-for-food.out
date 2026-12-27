@@ -2,9 +2,17 @@ info SCH009 criticalPath string-for-food.ozen:2:8-2:15 args=["180 s"]: The criti
 --> string-for-food.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
+info ASM013 callForm string-for-food.ozen:6:3-6:18 args=["fry(\"x\", 3 min)", "\"x\" |> fry(3 min)"]: fry(\"x\", 3 min) is written in call form; write \"x\" |> fry(3 min)
+--> string-for-food.ozen:6
+ |   fry("x", 3 min)
+ |   ^~~~~~~~~~~~~~~
 error TYP015 type string-for-food.ozen:6:7-6:10 args=["Food", "String"]: The types differ (Food and String)
 --> string-for-food.ozen:6
  |   fry("x", 3 min)
  |       ^~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm string-for-food.ozen:7:15-7:31 args=["fry(pork, 3 min)", "pork |> fry(3 min)"]: fry(pork, 3 min) is written in call form; write pork |> fry(3 min)
+--> string-for-food.ozen:7
+ |   let fried = fry(pork, 3 min)
+ |               ^~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=3
 exit 1

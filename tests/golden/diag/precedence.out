@@ -14,9 +14,17 @@ error LIN006 unended precedence.ozen:9:7-9:17 args=["washedRice", "Rice<surface 
 --> precedence.ozen:9
  |   let washedRice = wash(bowlRice)
  |       ^~~~~~~~~~
+info ASM013 callForm precedence.ozen:9:20-9:34 args=["wash(bowlRice)", "bowlRice |> wash"]: wash(bowlRice) is written in call form; write bowlRice |> wash
+--> precedence.ozen:9
+ |   let washedRice = wash(bowlRice)
+ |                    ^~~~~~~~~~~~~~
+info ASM013 callForm precedence.ozen:10:23-10:40 args=["wash(bowlSprouts)", "bowlSprouts |> wash"]: wash(bowlSprouts) is written in call form; write bowlSprouts |> wash
+--> precedence.ozen:10
+ |   let washedSprouts = wash(bowlSprouts)
+ |                       ^~~~~~~~~~~~~~~~~
 error SAF001 undercooked precedence.ozen:10:23-10:40 args=["BeanSprouts", "raw"]: BeanSprouts is undercooked (raw)
 --> precedence.ozen:10
  |   let washedSprouts = wash(bowlSprouts)
  |                       ^~~~~~~~~~~~~~~~~
-result error errors=3 warnings=1 infos=1
+result error errors=3 warnings=1 infos=3
 exit 1

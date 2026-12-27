@@ -2,9 +2,13 @@ info SCH009 criticalPath method-call.ozen:1:8-1:19 args=["30 s"]: The critical p
 --> method-call.ozen:1
  | recipe negiTopping {
  |        ^~~~~~~~~~~
+info ASM013 callForm method-call.ozen:3:3-3:16 args=["discard(negi)", "negi |> discard"]: discard(negi) is written in call form; write negi |> discard
+--> method-call.ozen:3
+ |   discard(negi)
+ |   ^~~~~~~~~~~~~
 error NAM019 methodCall method-call.ozen:4:16-4:24 args=["negi", "cut"]: negi.cut is not allowed; chain actions with |> as in negi |> cut
 --> method-call.ozen:4
  |   let sliced = negi.cut(slice, 2 mm)
  |                ^~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

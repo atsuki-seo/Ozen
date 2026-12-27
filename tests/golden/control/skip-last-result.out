@@ -18,6 +18,10 @@ info ASM007 provisionalValue skip-last-result.ozen:7:12-7:22 args=["wash"]: The 
 --> skip-last-result.ozen:7
  |   let v1 = wash(pork)
  |            ^~~~~~~~~~
+info ASM013 callForm skip-last-result.ozen:7:12-7:22 args=["wash(pork)", "pork |> wash"]: wash(pork) is written in call form; write pork |> wash
+--> skip-last-result.ozen:7
+ |   let v1 = wash(pork)
+ |            ^~~~~~~~~~
 info ASM009 notEvaluated skip-last-result.ozen:8:3-8:46 args=["kitchen.stove.burners"]: Without a kitchen, kitchen.stove.burners has no value, so this statement was not evaluated
 --> skip-last-result.ozen:8
  |   let v3 = wash(rice / kitchen.stove.burners)
@@ -26,5 +30,5 @@ info SCH002 kitchenDependent skip-last-result.ozen:8:24-8:45 args=["kitchen.stov
 --> skip-last-result.ozen:8
  |   let v3 = wash(rice / kitchen.stove.burners)
  |                        ^~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=6
+result ok errors=0 warnings=0 infos=7
 exit 0

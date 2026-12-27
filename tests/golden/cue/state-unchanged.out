@@ -15,6 +15,10 @@ error SAF007 soilServed state-unchanged.ozen:4:19-4:84 args=["Carrot"]: The Carr
 --> state-unchanged.ozen:4
  |   let parboiled = carrot |> parboil(boilWater(boilingWater), 3 min, until: boiling)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm state-unchanged.ozen:4:37-4:60 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> state-unchanged.ozen:4
+ |   let parboiled = carrot |> parboil(boilWater(boilingWater), 3 min, until: boiling)
+ |                                     ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

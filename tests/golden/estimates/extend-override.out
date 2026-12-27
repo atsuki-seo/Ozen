@@ -13,6 +13,10 @@ info ASM010 estimatedDuration extend-override.ozen:17:16-17:54 args=["simmer", "
 --> extend-override.ozen:17
  |   let cooked = simmer(onion, until: doneness >= done)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm extend-override.ozen:17:16-17:54 args=["simmer(onion, until: doneness >= done)", "onion |> simmer(until: doneness >= done)"]: simmer(onion, until: doneness >= done) is written in call form; write onion |> simmer(until: doneness >= done)
+--> extend-override.ozen:17
+ |   let cooked = simmer(onion, until: doneness >= done)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

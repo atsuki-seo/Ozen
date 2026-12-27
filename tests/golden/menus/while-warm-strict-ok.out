@@ -2,6 +2,10 @@ info SCH009 criticalPath while-warm-strict-ok.ozen:2:8-2:12 args=["300 s"]: The 
 --> while-warm-strict-ok.ozen:2
  | recipe soup {
  |        ^~~~
+info ASM013 callForm while-warm-strict-ok.ozen:4:18-4:38 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> while-warm-strict-ok.ozen:4
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged while-warm-strict-ok.ozen:4:18-4:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> while-warm-strict-ok.ozen:4
  |   let simmered = simmer(dashi, 5 min)
@@ -11,5 +15,5 @@ info SCH009 criticalPath while-warm-strict-ok.ozen:6:6-6:12 args=["360 s"]: The 
  | menu dinner {
  |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

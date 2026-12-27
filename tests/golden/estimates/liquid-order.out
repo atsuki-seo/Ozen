@@ -2,6 +2,10 @@ info SCH009 criticalPath liquid-order.ozen:2:8-2:14 args=["960 s"]: The critical
 --> liquid-order.ozen:2
  | recipe onFlat {
  |        ^~~~~~
+info ASM013 callForm liquid-order.ozen:8:14-8:45 args=["simmer([dashi, onions], 10 min)", "[dashi, onions] |> simmer(10 min)"]: simmer([dashi, onions], 10 min) is written in call form; write [dashi, onions] |> simmer(10 min)
+--> liquid-order.ozen:8
+ |   let soup = simmer([dashi, onions], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged liquid-order.ozen:8:14-8:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> liquid-order.ozen:8
  |   let soup = simmer([dashi, onions], 10 min)
@@ -18,6 +22,10 @@ info SCH009 criticalPath liquid-order.ozen:13:8-13:19 args=["960 s"]: The critic
 --> liquid-order.ozen:13
  | recipe inSmallBowl {
  |        ^~~~~~~~~~~
+info ASM013 callForm liquid-order.ozen:19:14-19:45 args=["simmer([dashi, onions], 10 min)", "[dashi, onions] |> simmer(10 min)"]: simmer([dashi, onions], 10 min) is written in call form; write [dashi, onions] |> simmer(10 min)
+--> liquid-order.ozen:19
+ |   let soup = simmer([dashi, onions], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged liquid-order.ozen:19:14-19:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> liquid-order.ozen:19
  |   let soup = simmer([dashi, onions], 10 min)
@@ -27,5 +35,5 @@ warning EST002 liquidOnDryVessel liquid-order.ozen:21:36-21:40 args=["soup", "sm
  |     plate perPerson on smallBowl { soup }
  |                                    ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=3 infos=4
+result ok errors=0 warnings=3 infos=6
 exit 0

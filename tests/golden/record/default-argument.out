@@ -18,9 +18,17 @@ error REC004 positionMissing default-argument.ozen:4:3-4:37 args=["crack"]: crac
 --> default-argument.ozen:4
  |   let fried = fry(crack(egg), 3 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm default-argument.ozen:4:15-4:37 args=["fry(crack(egg), 3 min)", "crack(egg) |> fry(3 min)"]: fry(crack(egg), 3 min) is written in call form; write crack(egg) |> fry(3 min)
+--> default-argument.ozen:4
+ |   let fried = fry(crack(egg), 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument default-argument.ozen:4:15-4:37 args=["fry", "heat", "medium"]: fry takes heat from its definition (medium); write the value, [any amount] or [unstated]
 --> default-argument.ozen:4
  |   let fried = fry(crack(egg), 3 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~
-result error errors=5 warnings=0 infos=1
+info ASM013 callForm default-argument.ozen:4:19-4:29 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> default-argument.ozen:4
+ |   let fried = fry(crack(egg), 3 min)
+ |                   ^~~~~~~~~~
+result error errors=5 warnings=0 infos=3
 exit 1

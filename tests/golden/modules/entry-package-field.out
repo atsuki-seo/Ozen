@@ -16,10 +16,14 @@ info SCH009 criticalPath entry-package-field.ozen:10:8-10:12 args=["300 s"]: The
 --> entry-package-field.ozen:10
  | recipe soup {
  |        ^~~~
+info ASM013 callForm entry-package-field.ozen:14:18-14:38 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> entry-package-field.ozen:14
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged entry-package-field.ozen:14:18-14:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> entry-package-field.ozen:14
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=5
 exit 0

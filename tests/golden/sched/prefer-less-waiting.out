@@ -7,9 +7,37 @@ schedule teishoku level=2 cooks=2
   420..540 (540) %3 fold by cook1
   600..720 (720) %8 fold by cook1
   total 720
+info ASM013 callForm prefer-less-waiting.ozen:25:17-25:29 args=["trim(carrot)", "carrot |> trim"]: trim(carrot) is written in call form; write carrot |> trim
+--> prefer-less-waiting.ozen:25
+ |   let carrot0 = trim(carrot)
+ |                 ^~~~~~~~~~~~
+info ASM013 callForm prefer-less-waiting.ozen:26:17-26:30 args=["fold(carrot0)", "carrot0 |> fold"]: fold(carrot0) is written in call form; write carrot0 |> fold
+--> prefer-less-waiting.ozen:26
+ |   let carrot1 = fold(carrot0)
+ |                 ^~~~~~~~~~~~~
+info ASM013 callForm prefer-less-waiting.ozen:27:15-27:25 args=["sear(pork)", "pork |> sear"]: sear(pork) is written in call form; write pork |> sear
+--> prefer-less-waiting.ozen:27
+ |   let pork0 = sear(pork)
+ |               ^~~~~~~~~~
+info ASM013 callForm prefer-less-waiting.ozen:28:16-28:27 args=["stew(onion)", "onion |> stew"]: stew(onion) is written in call form; write onion |> stew
+--> prefer-less-waiting.ozen:28
+ |   let onion0 = stew(onion)
+ |                ^~~~~~~~~~~
+info ASM013 callForm prefer-less-waiting.ozen:29:16-29:28 args=["fold(onion0)", "onion0 |> fold"]: fold(onion0) is written in call form; write onion0 |> fold
+--> prefer-less-waiting.ozen:29
+ |   let onion1 = fold(onion0)
+ |                ^~~~~~~~~~~~
+info ASM013 callForm prefer-less-waiting.ozen:30:18-30:31 args=["fold(cabbage)", "cabbage |> fold"]: fold(cabbage) is written in call form; write cabbage |> fold
+--> prefer-less-waiting.ozen:30
+ |   let cabbage0 = fold(cabbage)
+ |                  ^~~~~~~~~~~~~
+info ASM013 callForm prefer-less-waiting.ozen:31:18-31:32 args=["trim(cabbage0)", "cabbage0 |> trim"]: trim(cabbage0) is written in call form; write cabbage0 |> trim
+--> prefer-less-waiting.ozen:31
+ |   let cabbage1 = trim(cabbage0)
+ |                  ^~~~~~~~~~~~~~
 error SAF007 soilServed prefer-less-waiting.ozen:32:13-32:47 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> prefer-less-waiting.ozen:32
  |   let all = [carrot1, pork0, onion1, cabbage1]
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=7
 exit 1

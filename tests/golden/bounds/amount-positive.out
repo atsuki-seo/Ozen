@@ -2,5 +2,9 @@ info SCH009 criticalPath amount-positive.ozen:1:8-1:17 args=["0 s"]: The critica
 --> amount-positive.ozen:1
  | recipe hiyayakko {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm amount-positive.ozen:7:14-7:43 args=["combine([salt, tofu, pepper])", "[salt, tofu, pepper] |> combine"]: combine([salt, tofu, pepper]) is written in call form; write [salt, tofu, pepper] |> combine
+--> amount-positive.ozen:7
+ |   let dish = combine([salt, tofu, pepper])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

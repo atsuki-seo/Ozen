@@ -11,9 +11,25 @@ info SCH009 criticalPath use-within-ir.ozen:12:8-12:21 args=["1920 s"]: The crit
 --> use-within-ir.ozen:12
  | recipe potatoTempura {
  |        ^~~~~~~~~~~~~
+info ASM013 callForm use-within-ir.ozen:18:16-18:42 args=["whisk([egg, water], 5 min)", "[egg, water] |> whisk(5 min)"]: whisk([egg, water], 5 min) is written in call form; write [egg, water] |> whisk(5 min)
+--> use-within-ir.ozen:18
+ |   let batter = whisk([egg, water], 5 min) @useWithin(10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-ir.ozen:19:16-19:37 args=["whisk(potato, 20 min)", "potato |> whisk(20 min)"]: whisk(potato, 20 min) is written in call form; write potato |> whisk(20 min)
+--> use-within-ir.ozen:19
+ |   let sliced = whisk(potato, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-ir.ozen:20:16-20:36 args=["coat(sliced, batter)", "sliced |> coat(batter)"]: coat(sliced, batter) is written in call form; write sliced |> coat(batter)
+--> use-within-ir.ozen:20
+ |   let coated = coat(sliced, batter)
+ |                ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm use-within-ir.ozen:21:15-21:34 args=["fryBattered(coated)", "coated |> fryBattered"]: fryBattered(coated) is written in call form; write coated |> fryBattered
+--> use-within-ir.ozen:21
+ |   let fried = fryBattered(coated)
+ |               ^~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed use-within-ir.ozen:21:15-21:34 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> use-within-ir.ozen:21
  |   let fried = fryBattered(coated)
  |               ^~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=5
 exit 1

@@ -6,9 +6,29 @@ error LIN006 unended unended-part.ozen:6:42-6:46 args=["skin", "Buri<skin>"]: sk
 --> unended-part.ozen:6
  |   let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
  |                                          ^~~~
+info ASM013 callForm unended-part.ozen:7:3-7:16 args=["discard(head)", "head |> discard"]: discard(head) is written in call form; write head |> discard
+--> unended-part.ozen:7
+ |   discard(head)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm unended-part.ozen:8:3-8:16 args=["store(collar)", "collar |> store"]: store(collar) is written in call form; write collar |> store
+--> unended-part.ozen:8
+ |   store(collar)
+ |   ^~~~~~~~~~~~~
+info ASM013 callForm unended-part.ozen:9:3-9:17 args=["discard(belly)", "belly |> discard"]: discard(belly) is written in call form; write belly |> discard
+--> unended-part.ozen:9
+ |   discard(belly)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm unended-part.ozen:10:3-10:17 args=["discard(frame)", "frame |> discard"]: discard(frame) is written in call form; write frame |> discard
+--> unended-part.ozen:10
+ |   discard(frame)
+ |   ^~~~~~~~~~~~~~
 error LIN006 unended unended-part.ozen:11:17-11:21 args=["rest", "Tofu"]: rest (Tofu) never ends: serve it, give it to a step, store it or discard it
 --> unended-part.ozen:11
  |   let (portion, rest) = split(tofu, 100 g)
  |                 ^~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm unended-part.ozen:13:16-13:29 args=["wash(portion)", "portion |> wash"]: wash(portion) is written in call form; write portion |> wash
+--> unended-part.ozen:13
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=6
 exit 1

@@ -15,10 +15,18 @@ info SCH009 criticalPath waves.ozen:2:8-2:13 args=["120 s"]: The critical path i
 --> waves.ozen:2
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm waves.ozen:4:14-4:27 args=["tear(lettuce)", "lettuce |> tear"]: tear(lettuce) is written in call form; write lettuce |> tear
+--> waves.ozen:4
+ |   let torn = tear(lettuce)
+ |              ^~~~~~~~~~~~~
 info SCH009 criticalPath waves.ozen:6:8-6:15 args=["180 s"]: The critical path is 180 s
 --> waves.ozen:6
  | recipe dessert {
  |        ^~~~~~~
+info ASM013 callForm waves.ozen:8:16-8:26 args=["layer(ice)", "ice |> layer"]: layer(ice) is written in call form; write ice |> layer
+--> waves.ozen:8
+ |   let served = layer(ice)
+ |                ^~~~~~~~~~
 info SCH009 criticalPath waves.ozen:10:6-10:12 args=["240 s"]: The critical path is 240 s
 --> waves.ozen:10
  | menu dinner {
@@ -27,5 +35,5 @@ info SCH008 longWait waves.ozen:17:32-17:44 args=["dessertPlate", "2520 s"]: des
 --> waves.ozen:17
  |     plate perPerson on Glass { dessertPlate }
  |                                ^~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=6
 exit 0

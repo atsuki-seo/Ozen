@@ -6,18 +6,42 @@ info SCH009 criticalPath leaf-without-axis-outputs.ozen:21:8-21:17 args=["180 s"
 --> leaf-without-axis-outputs.ozen:21
  | recipe traitType {
  |        ^~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:27:15-27:45 args=["meatOnly([pork / 2, beef / 2])", "[pork / 2, beef / 2] |> meatOnly"]: meatOnly([pork / 2, beef / 2]) is written in call form; write [pork / 2, beef / 2] |> meatOnly
+--> leaf-without-axis-outputs.ozen:27
+ |   let first = meatOnly([pork / 2, beef / 2])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type leaf-without-axis-outputs.ozen:27:24-27:44 args=["Equipment", "List"]: The types differ (Equipment and List)
 --> leaf-without-axis-outputs.ozen:27
  |   let first = meatOnly([pork / 2, beef / 2])
  |                        ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:28:16-28:46 args=["meatArg([pork / 2, onion / 2])", "[pork / 2, onion / 2] |> meatArg"]: meatArg([pork / 2, onion / 2]) is written in call form; write [pork / 2, onion / 2] |> meatArg
+--> leaf-without-axis-outputs.ozen:28
+ |   let second = meatArg([pork / 2, onion / 2])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:28:35-28:44 args=["meatArg", "x", "onion / 2"]: onion / 2 is not in the state that meatArg needs for x
 --> leaf-without-axis-outputs.ozen:28
  |   let second = meatArg([pork / 2, onion / 2])
  |                                   ^~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:29:15-29:45 args=["combine([beef / 2, onion / 2])", "[beef / 2, onion / 2] |> combine"]: combine([beef / 2, onion / 2]) is written in call form; write [beef / 2, onion / 2] |> combine
+--> leaf-without-axis-outputs.ozen:29
+ |   let mixed = combine([beef / 2, onion / 2])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:30:3-30:18 args=["meatOnly(mixed)", "mixed |> meatOnly"]: meatOnly(mixed) is written in call form; write mixed |> meatOnly
+--> leaf-without-axis-outputs.ozen:30
+ |   meatOnly(mixed)
+ |   ^~~~~~~~~~~~~~~
 error TYP015 type leaf-without-axis-outputs.ozen:30:12-30:17 args=["Equipment", "Food"]: The types differ (Equipment and Food)
 --> leaf-without-axis-outputs.ozen:30
  |   meatOnly(mixed)
  |            ^~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:31:3-31:17 args=["meatArg(first)", "first |> meatArg"]: meatArg(first) is written in call form; write first |> meatArg
+--> leaf-without-axis-outputs.ozen:31
+ |   meatArg(first)
+ |   ^~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:32:3-32:14 args=["mix(second)", "second |> mix"]: mix(second) is written in call form; write second |> mix
+--> leaf-without-axis-outputs.ozen:32
+ |   mix(second)
+ |   ^~~~~~~~~~~
 error SAF001 undercooked leaf-without-axis-outputs.ozen:32:3-32:14 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> leaf-without-axis-outputs.ozen:32
  |   mix(second)
@@ -26,6 +50,22 @@ info SCH009 criticalPath leaf-without-axis-outputs.ozen:34:8-34:19 args=["540 s"
 --> leaf-without-axis-outputs.ozen:34
  | recipe containsReq {
  |        ^~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:40:15-40:26 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> leaf-without-axis-outputs.ozen:40
+ |   let piece = peel(onion)
+ |               ^~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:41:15-41:39 args=["combine([piece, carrot])", "[piece, carrot] |> combine"]: combine([piece, carrot]) is written in call form; write [piece, carrot] |> combine
+--> leaf-without-axis-outputs.ozen:41
+ |   let mixed = combine([piece, carrot])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:42:18-42:33 args=["hasOnion(mixed)", "mixed |> hasOnion"]: hasOnion(mixed) is written in call form; write mixed |> hasOnion
+--> leaf-without-axis-outputs.ozen:42
+ |   let halfPart = hasOnion(mixed)
+ |                  ^~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:43:16-43:48 args=["simmer([halfPart, dashi], 5 min)", "[halfPart, dashi] |> simmer(5 min)"]: simmer([halfPart, dashi], 5 min) is written in call form; write [halfPart, dashi] |> simmer(5 min)
+--> leaf-without-axis-outputs.ozen:43
+ |   let stewed = simmer([halfPart, dashi], 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating leaf-without-axis-outputs.ozen:43:16-43:48 args=["simmer", "Onion", "300 s", "2580..6570 s"]: simmer for 300 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> leaf-without-axis-outputs.ozen:43
  |   let stewed = simmer([halfPart, dashi], 5 min)
@@ -34,6 +74,10 @@ info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:43:16-43:48 args=["s
 --> leaf-without-axis-outputs.ozen:43
  |   let stewed = simmer([halfPart, dashi], 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:44:3-44:19 args=["hasOnion(stewed)", "stewed |> hasOnion"]: hasOnion(stewed) is written in call form; write stewed |> hasOnion
+--> leaf-without-axis-outputs.ozen:44
+ |   hasOnion(stewed)
+ |   ^~~~~~~~~~~~~~~~
 error SAF007 soilServed leaf-without-axis-outputs.ozen:44:3-44:19 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> leaf-without-axis-outputs.ozen:44
  |   hasOnion(stewed)
@@ -46,14 +90,42 @@ info SCH009 criticalPath leaf-without-axis-outputs.ozen:46:8-46:14 args=["420 s"
 --> leaf-without-axis-outputs.ozen:46
  | recipe halves {
  |        ^~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:51:15-51:51 args=["combine([peel(onion), peel(carrot)])", "[peel(onion), peel(carrot)] |> combine"]: combine([peel(onion), peel(carrot)]) is written in call form; write [peel(onion), peel(carrot)] |> combine
+--> leaf-without-axis-outputs.ozen:51
+ |   let mixed = combine([peel(onion), peel(carrot)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:51:24-51:35 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> leaf-without-axis-outputs.ozen:51
+ |   let mixed = combine([peel(onion), peel(carrot)])
+ |                        ^~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:51:37-51:49 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> leaf-without-axis-outputs.ozen:51
+ |   let mixed = combine([peel(onion), peel(carrot)])
+ |                                     ^~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:52:15-52:39 args=["simmer(mixed / 2, 5 min)", "mixed / 2 |> simmer(5 min)"]: simmer(mixed / 2, 5 min) is written in call form; write mixed / 2 |> simmer(5 min)
+--> leaf-without-axis-outputs.ozen:52
+ |   let first = simmer(mixed / 2, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating leaf-without-axis-outputs.ozen:52:15-52:39 args=["simmer", "Onion", "300 s", "2580..6570 s"]: simmer for 300 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> leaf-without-axis-outputs.ozen:52
  |   let first = simmer(mixed / 2, 5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:53:16-53:37 args=["cut(mixed / 2, slice)", "mixed / 2 |> cut(slice)"]: cut(mixed / 2, slice) is written in call form; write mixed / 2 |> cut(slice)
+--> leaf-without-axis-outputs.ozen:53
+ |   let second = cut(mixed / 2, slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:54:3-54:27 args=["combine([first, second])", "[first, second] |> combine"]: combine([first, second]) is written in call form; write [first, second] |> combine
+--> leaf-without-axis-outputs.ozen:54
+ |   combine([first, second])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:56:8-56:15 args=["960 s"]: The critical path is 960 s
 --> leaf-without-axis-outputs.ozen:56
  | recipe convert {
  |        ^~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:62:15-62:68 args=["boil([onion, carrot], boilWater(boilingWater), 5 min)", "[onion, carrot] |> boil(boilWater(boilingWater), 5 min)"]: boil([onion, carrot], boilWater(boilingWater), 5 min) is written in call form; write [onion, carrot] |> boil(boilWater(boilingWater), 5 min)
+--> leaf-without-axis-outputs.ozen:62
+ |   let mixed = boil([onion, carrot], boilWater(boilingWater), 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:62:15-62:68 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis-outputs.ozen:62
  |   let mixed = boil([onion, carrot], boilWater(boilingWater), 5 min)
@@ -62,6 +134,14 @@ info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:62:15-62:68 args=["b
 --> leaf-without-axis-outputs.ozen:62
  |   let mixed = boil([onion, carrot], boilWater(boilingWater), 5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:62:37-62:60 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> leaf-without-axis-outputs.ozen:62
+ |   let mixed = boil([onion, carrot], boilWater(boilingWater), 5 min)
+ |                                     ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:63:3-63:16 args=["toRice(mixed)", "mixed |> toRice"]: toRice(mixed) is written in call form; write mixed |> toRice
+--> leaf-without-axis-outputs.ozen:63
+ |   toRice(mixed)
+ |   ^~~~~~~~~~~~~
 error SAF007 soilServed leaf-without-axis-outputs.ozen:63:3-63:16 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> leaf-without-axis-outputs.ozen:63
  |   toRice(mixed)
@@ -70,6 +150,10 @@ info SCH009 criticalPath leaf-without-axis-outputs.ozen:65:8-65:13 args=["300 s"
 --> leaf-without-axis-outputs.ozen:65
  | recipe stock {
  |        ^~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:70:12-70:41 args=["simmer([onion, dashi], 5 min)", "[onion, dashi] |> simmer(5 min)"]: simmer([onion, dashi], 5 min) is written in call form; write [onion, dashi] |> simmer(5 min)
+--> leaf-without-axis-outputs.ozen:70
+ |   let ok = simmer([onion, dashi], 5 min)
+ |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating leaf-without-axis-outputs.ozen:70:12-70:41 args=["simmer", "Onion", "300 s", "2580..6570 s"]: simmer for 300 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> leaf-without-axis-outputs.ozen:70
  |   let ok = simmer([onion, dashi], 5 min)
@@ -82,14 +166,30 @@ info SCH009 criticalPath leaf-without-axis-outputs.ozen:72:8-72:13 args=["900 s"
 --> leaf-without-axis-outputs.ozen:72
  | recipe sweet {
  |        ^~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:78:14-78:57 args=["boil(onion, boilWater(boilingWater), 5 min)", "onion |> boil(boilWater(boilingWater), 5 min)"]: boil(onion, boilWater(boilingWater), 5 min) is written in call form; write onion |> boil(boilWater(boilingWater), 5 min)
+--> leaf-without-axis-outputs.ozen:78
+ |   let done = boil(onion, boilWater(boilingWater), 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:78:14-78:57 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis-outputs.ozen:78
  |   let done = boil(onion, boilWater(boilingWater), 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:78:26-78:49 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> leaf-without-axis-outputs.ozen:78
+ |   let done = boil(onion, boilWater(boilingWater), 5 min)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:79:13-79:35 args=["combine([done, sugar])", "[done, sugar] |> combine"]: combine([done, sugar]) is written in call form; write [done, sugar] |> combine
+--> leaf-without-axis-outputs.ozen:79
+ |   let bad = combine([done, sugar])
+ |             ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:81:8-81:12 args=["30 s"]: The critical path is 30 s
 --> leaf-without-axis-outputs.ozen:81
  | recipe soup(base: Food<doneness: done>) -> Food<doneness: done> {
  |        ^~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:85:3-85:21 args=["season(base, salt)", "base |> season(salt)"]: season(base, salt) is written in call form; write base |> season(salt)
+--> leaf-without-axis-outputs.ozen:85
+ |   season(base, salt)
+ |   ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:87:8-87:16 args=["900 s"]: The critical path is 900 s
 --> leaf-without-axis-outputs.ozen:87
  | recipe sweetOut -> Food<doneness: done> {
@@ -98,18 +198,38 @@ error TYP019 outputMismatch leaf-without-axis-outputs.ozen:87:20-87:40 args=["sw
 --> leaf-without-axis-outputs.ozen:87
  | recipe sweetOut -> Food<doneness: done> {
  |                    ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:93:14-93:57 args=["boil(onion, boilWater(boilingWater), 5 min)", "onion |> boil(boilWater(boilingWater), 5 min)"]: boil(onion, boilWater(boilingWater), 5 min) is written in call form; write onion |> boil(boilWater(boilingWater), 5 min)
+--> leaf-without-axis-outputs.ozen:93
+ |   let done = boil(onion, boilWater(boilingWater), 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:93:14-93:57 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis-outputs.ozen:93
  |   let done = boil(onion, boilWater(boilingWater), 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:93:26-93:49 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> leaf-without-axis-outputs.ozen:93
+ |   let done = boil(onion, boilWater(boilingWater), 5 min)
+ |                          ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:94:13-94:35 args=["combine([done, sugar])", "[done, sugar] |> combine"]: combine([done, sugar]) is written in call form; write [done, sugar] |> combine
+--> leaf-without-axis-outputs.ozen:94
+ |   let bad = combine([done, sugar])
+ |             ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:96:6-96:11 args=["960 s"]: The critical path is 960 s
 --> leaf-without-axis-outputs.ozen:96
  | menu lunch {
  |      ^~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:99:3-99:14 args=["discard(s1)", "s1 |> discard"]: discard(s1) is written in call form; write s1 |> discard
+--> leaf-without-axis-outputs.ozen:99
+ |   discard(s1)
+ |   ^~~~~~~~~~~
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:101:28-101:34 args=["soup", "base", "second"]: second is not in the state that soup needs for base
 --> leaf-without-axis-outputs.ozen:101
  |   let s2 = make soup(base: second)
  |                            ^~~~~~
+info ASM013 callForm leaf-without-axis-outputs.ozen:102:3-102:14 args=["discard(s2)", "s2 |> discard"]: discard(s2) is written in call form; write s2 |> discard
+--> leaf-without-axis-outputs.ozen:102
+ |   discard(s2)
+ |   ^~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=10 warnings=3 infos=15
+result error errors=10 warnings=3 infos=45
 exit 1

@@ -2,6 +2,10 @@ info SCH009 criticalPath choice-use.ozen:2:8-2:17 args=["180 s"]: The critical p
 --> choice-use.ozen:2
  | recipe plainRice {
  |        ^~~~~~~~~
+info ASM013 callForm choice-use.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> choice-use.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked choice-use.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> choice-use.ozen:6
  |   let washed = wash(rice)
@@ -10,6 +14,10 @@ info SCH009 criticalPath choice-use.ozen:8:6-8:16 args=["180 s"]: The critical p
 --> choice-use.ozen:8
  | menu intoAction(people: 2) {
  |      ^~~~~~~~~~
+info ASM013 callForm choice-use.ozen:10:16-10:27 args=["mix(staple)", "staple |> mix"]: mix(staple) is written in call form; write staple |> mix
+--> choice-use.ozen:10
+ |   let tossed = mix(staple)
+ |                ^~~~~~~~~~~
 error TYP015 type choice-use.ozen:10:20-10:26 args=["Food", "Choice"]: The types differ (Food and Choice)
 --> choice-use.ozen:10
  |   let tossed = mix(staple)
@@ -30,5 +38,5 @@ error TYP015 type choice-use.ozen:20:31-20:37 args=["Food", "Choice"]: The types
 --> choice-use.ozen:20
  |     plate shared on Platter { staple }
  |                               ^~~~~~
-result error errors=4 warnings=0 infos=4
+result error errors=4 warnings=0 infos=6
 exit 1

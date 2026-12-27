@@ -2,10 +2,22 @@ info SCH009 criticalPath concentration-media.ozen:8:8-8:14 args=["900 s"]: The c
 --> concentration-media.ozen:8
  | recipe boiled -> SaltedCarrot {
  |        ^~~~~~
+info ASM013 callForm concentration-media.ozen:14:13-14:29 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> concentration-media.ozen:14
+ |   let hot = boilWater(water)
+ |             ^~~~~~~~~~~~~~~~
+info ASM013 callForm concentration-media.ozen:15:16-15:68 args=["boil(carrot |> wash |> cut(style: dice), hot, 5 min)", "carrot |> wash |> cut(style: dice) |> boil(hot, 5 min)"]: boil(carrot |> wash |> cut(style: dice), hot, 5 min) is written in call form; write carrot |> wash |> cut(style: dice) |> boil(hot, 5 min)
+--> concentration-media.ozen:15
+ |   let cooked = boil(carrot |> wash |> cut(style: dice), hot, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged concentration-media.ozen:15:16-15:68 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> concentration-media.ozen:15
  |   let cooked = boil(carrot |> wash |> cut(style: dice), hot, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm concentration-media.ozen:16:17-16:40 args=["combine([cooked, salt])", "[cooked, salt] |> combine"]: combine([cooked, salt]) is written in call form; write [cooked, salt] |> combine
+--> concentration-media.ozen:16
+ |   let dressed = combine([cooked, salt])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath concentration-media.ozen:18:8-18:16 args=["660 s"]: The critical path is 660 s
 --> concentration-media.ozen:18
  | recipe simmered -> SaltedCarrot {
@@ -16,6 +28,10 @@ error TYP041 concentrationMismatch concentration-media.ozen:18:20-18:32 args=["s
 --> concentration-media.ozen:18
  | recipe simmered -> SaltedCarrot {
  |                    ^~~~~~~~~~~~
+info ASM013 callForm concentration-media.ozen:24:16-24:80 args=["simmer([carrot |> wash |> cut(style: dice), water, salt], 5 min)", "[carrot |> wash |> cut(style: dice), water, salt] |> simmer(5 min)"]: simmer([carrot |> wash |> cut(style: dice), water, salt], 5 min) is written in call form; write [carrot |> wash |> cut(style: dice), water, salt] |> simmer(5 min)
+--> concentration-media.ozen:24
+ |   let cooked = simmer([carrot |> wash |> cut(style: dice), water, salt], 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating concentration-media.ozen:24:16-24:80 args=["simmer", "Carrot", "300 s", "485..729 s"]: simmer for 300 s is shorter than the 485..729 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> concentration-media.ozen:24
  |   let cooked = simmer([carrot |> wash |> cut(style: dice), water, salt], 5 min)
@@ -24,10 +40,26 @@ info SCH009 criticalPath concentration-media.ozen:26:8-26:12 args=["3180 s"]: Th
 --> concentration-media.ozen:26
  | recipe rice -> SaltedRice {
  |        ^~~~
+info ASM013 callForm concentration-media.ozen:32:16-32:49 args=["cookRice(soak(wash(rice)), water)", "soak(wash(rice)) |> cookRice(water)"]: cookRice(soak(wash(rice)), water) is written in call form; write soak(wash(rice)) |> cookRice(water)
+--> concentration-media.ozen:32
+ |   let cooked = cookRice(soak(wash(rice)), water)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen concentration-media.ozen:32:16-32:49 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> concentration-media.ozen:32
  |   let cooked = cookRice(soak(wash(rice)), water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm concentration-media.ozen:32:25-32:41 args=["soak(wash(rice))", "wash(rice) |> soak"]: soak(wash(rice)) is written in call form; write wash(rice) |> soak
+--> concentration-media.ozen:32
+ |   let cooked = cookRice(soak(wash(rice)), water)
+ |                         ^~~~~~~~~~~~~~~~
+info ASM013 callForm concentration-media.ozen:32:30-32:40 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> concentration-media.ozen:32
+ |   let cooked = cookRice(soak(wash(rice)), water)
+ |                              ^~~~~~~~~~
+info ASM013 callForm concentration-media.ozen:33:17-33:40 args=["combine([cooked, salt])", "[cooked, salt] |> combine"]: combine([cooked, salt]) is written in call form; write [cooked, salt] |> combine
+--> concentration-media.ozen:33
+ |   let dressed = combine([cooked, salt])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=1 infos=5
+result error errors=1 warnings=1 infos=13
 exit 1

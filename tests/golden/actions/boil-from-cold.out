@@ -13,10 +13,18 @@ info SCH009 criticalPath boil-from-cold.ozen:3:8-3:17 args=["1320 s"]: The criti
 --> boil-from-cold.ozen:3
  | recipe coldStart {
  |        ^~~~~~~~~
+info ASM013 callForm boil-from-cold.ozen:8:16-8:57 args=["boilFromCold(peel(potato), water, 20 min)", "peel(potato) |> boilFromCold(water, 20 min)"]: boilFromCold(peel(potato), water, 20 min) is written in call form; write peel(potato) |> boilFromCold(water, 20 min)
+--> boil-from-cold.ozen:8
+ |   let cooked = boilFromCold(peel(potato), water, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged boil-from-cold.ozen:8:16-8:57 args=["boilFromCold", "Potato", "done"]: boilFromCold is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> boil-from-cold.ozen:8
  |   let cooked = boilFromCold(peel(potato), water, 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm boil-from-cold.ozen:8:29-8:41 args=["peel(potato)", "potato |> peel"]: peel(potato) is written in call form; write potato |> peel
+--> boil-from-cold.ozen:8
+ |   let cooked = boilFromCold(peel(potato), water, 20 min)
+ |                             ^~~~~~~~~~~~
 info SCH009 criticalPath boil-from-cold.ozen:10:8-10:16 args=["1500 s"]: The critical path is 1500 s
 --> boil-from-cold.ozen:10
  | recipe hotStart {
@@ -25,17 +33,29 @@ info EST016 heatingNotJudged boil-from-cold.ozen:15:16-15:85 args=["boilFromCold
 --> boil-from-cold.ozen:15
  |   let cooked = potato |> peel |> boilFromCold(water: boilWater(water), time: 15 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm boil-from-cold.ozen:15:54-15:70 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> boil-from-cold.ozen:15
+ |   let cooked = potato |> peel |> boilFromCold(water: boilWater(water), time: 15 min)
+ |                                                      ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=7
 exit 0
 info SCH009 criticalPath boil-from-cold.ozen:3:8-3:17 args=["1320 s"]: The critical path is 1320 s
 --> boil-from-cold.ozen:3
  | recipe coldStart {
  |        ^~~~~~~~~
+info ASM013 callForm boil-from-cold.ozen:8:16-8:57 args=["boilFromCold(peel(potato), water, 20 min)", "peel(potato) |> boilFromCold(water, 20 min)"]: boilFromCold(peel(potato), water, 20 min) is written in call form; write peel(potato) |> boilFromCold(water, 20 min)
+--> boil-from-cold.ozen:8
+ |   let cooked = boilFromCold(peel(potato), water, 20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged boil-from-cold.ozen:8:16-8:57 args=["boilFromCold", "Potato", "done"]: boilFromCold is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> boil-from-cold.ozen:8
  |   let cooked = boilFromCold(peel(potato), water, 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm boil-from-cold.ozen:8:29-8:41 args=["peel(potato)", "potato |> peel"]: peel(potato) is written in call form; write potato |> peel
+--> boil-from-cold.ozen:8
+ |   let cooked = boilFromCold(peel(potato), water, 20 min)
+ |                             ^~~~~~~~~~~~
 info SCH009 criticalPath boil-from-cold.ozen:10:8-10:16 args=["1500 s"]: The critical path is 1500 s
 --> boil-from-cold.ozen:10
  | recipe hotStart {
@@ -44,6 +64,10 @@ info EST016 heatingNotJudged boil-from-cold.ozen:15:16-15:85 args=["boilFromCold
 --> boil-from-cold.ozen:15
  |   let cooked = potato |> peel |> boilFromCold(water: boilWater(water), time: 15 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm boil-from-cold.ozen:15:54-15:70 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> boil-from-cold.ozen:15
+ |   let cooked = potato |> peel |> boilFromCold(water: boilWater(water), time: 15 min)
+ |                                                      ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=4
+result ok errors=0 warnings=0 infos=7
 exit 0

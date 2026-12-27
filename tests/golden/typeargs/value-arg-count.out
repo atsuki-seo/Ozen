@@ -42,5 +42,9 @@ info SCH009 criticalPath value-arg-count.ozen:14:8-14:15 args=["90 s"]: The crit
 --> value-arg-count.ozen:14
  | recipe trimmed {
  |        ^~~~~~~
-result error errors=9 warnings=0 infos=2
+info ASM013 callForm value-arg-count.ozen:20:3-20:16 args=["discard(many)", "many |> discard"]: discard(many) is written in call form; write many |> discard
+--> value-arg-count.ozen:20
+ |   discard(many)
+ |   ^~~~~~~~~~~~~
+result error errors=9 warnings=0 infos=3
 exit 1

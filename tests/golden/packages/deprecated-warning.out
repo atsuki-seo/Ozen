@@ -6,5 +6,9 @@ warning PKG012 deprecated deprecated-warning.ozen:2:24-2:30 args=["cc"]: cc is d
 --> deprecated-warning.ozen:2
  |   ingredients { water: 200 cc }
  |                        ^~~~~~
-result ok errors=0 warnings=1 infos=1
+info ASM013 callForm deprecated-warning.ozen:3:3-3:17 args=["discard(water)", "water |> discard"]: discard(water) is written in call form; write water |> discard
+--> deprecated-warning.ozen:3
+ |   discard(water)
+ |   ^~~~~~~~~~~~~~
+result ok errors=0 warnings=1 infos=2
 exit 0

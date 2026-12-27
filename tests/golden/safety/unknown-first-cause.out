@@ -14,11 +14,15 @@ error SAF008 safetyUnknown unknown-first-cause.ozen:13:5-13:23 args=["Squid", "N
 --> unknown-first-cause.ozen:13
  |     squid: Squid 100 g
  |     ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-first-cause.ozen:15:16-15:40 args=["cut(squid, style: slice)", "squid |> cut(style: slice)"]: cut(squid, style: slice) is written in call form; write squid |> cut(style: slice)
+--> unknown-first-cause.ozen:15
+ |   let sliced = cut(squid, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-first-cause.ozen:15:16-15:40 args=["Squid", "raw"]: Squid is undercooked (raw)
 --> unknown-first-cause.ozen:15
  |   let sliced = cut(squid, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=4 warnings=0 infos=1
+result error errors=4 warnings=0 infos=2
 exit 1
 info SCH009 criticalPath unknown-first-cause.ozen:11:8-11:19 args=["180 s"]: The critical path is 180 s
 --> unknown-first-cause.ozen:11
@@ -28,9 +32,13 @@ error SAF008 safetyUnknown unknown-first-cause.ozen:13:5-13:23 args=["Squid", "N
 --> unknown-first-cause.ozen:13
  |     squid: Squid 100 g
  |     ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm unknown-first-cause.ozen:15:16-15:40 args=["cut(squid, style: slice)", "squid |> cut(style: slice)"]: cut(squid, style: slice) is written in call form; write squid |> cut(style: slice)
+--> unknown-first-cause.ozen:15
+ |   let sliced = cut(squid, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-first-cause.ozen:15:16-15:40 args=["Squid", "raw"]: Squid is undercooked (raw)
 --> unknown-first-cause.ozen:15
  |   let sliced = cut(squid, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

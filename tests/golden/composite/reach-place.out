@@ -2,13 +2,29 @@ info SCH009 criticalPath reach-place.ozen:2:8-2:13 args=["1380 s"]: The critical
 --> reach-place.ozen:2
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm reach-place.ozen:8:17-8:87 args=["layer([egg |> boil(boilWater(boilingWater), 10 min), lettuce |> tear])", "[egg |> boil(boilWater(boilingWater), 10 min), lettuce |> tear] |> layer"]: layer([egg |> boil(boilWater(boilingWater), 10 min), lettuce |> tear]) is written in call form; write [egg |> boil(boilWater(boilingWater), 10 min), lettuce |> tear] |> layer
+--> reach-place.ozen:8
+ |   let layered = layer([egg |> boil(boilWater(boilingWater), 10 min), lettuce |> tear])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired reach-place.ozen:8:24-8:68 args=["layer", "x", "egg |> boil(boilWater(boilingWater), 10 min)"]: egg |> boil(boilWater(boilingWater), 10 min) is not in the state that layer needs for x
 --> reach-place.ozen:8
  |   let layered = layer([egg |> boil(boilWater(boilingWater), 10 min), lettuce |> tear])
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm reach-place.ozen:8:36-8:59 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> reach-place.ozen:8
+ |   let layered = layer([egg |> boil(boilWater(boilingWater), 10 min), lettuce |> tear])
+ |                                    ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath reach-place.ozen:10:8-10:19 args=["1500 s"]: The critical path is 1500 s
 --> reach-place.ozen:10
  | recipe peeledSalad {
  |        ^~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+info ASM013 callForm reach-place.ozen:16:17-16:95 args=["layer([egg |> boil(boilWater(boilingWater), 10 min) |> peel, lettuce |> tear])", "[egg |> boil(boilWater(boilingWater), 10 min) |> peel, lettuce |> tear] |> layer"]: layer([egg |> boil(boilWater(boilingWater), 10 min) |> peel, lettuce |> tear]) is written in call form; write [egg |> boil(boilWater(boilingWater), 10 min) |> peel, lettuce |> tear] |> layer
+--> reach-place.ozen:16
+ |   let layered = layer([egg |> boil(boilWater(boilingWater), 10 min) |> peel, lettuce |> tear])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm reach-place.ozen:16:36-16:59 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> reach-place.ozen:16
+ |   let layered = layer([egg |> boil(boilWater(boilingWater), 10 min) |> peel, lettuce |> tear])
+ |                                    ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=6
 exit 1

@@ -26,6 +26,10 @@ info SCH009 criticalPath raw-rice-potato.ozen:23:8-23:13 args=["480 s"]: The cri
 --> raw-rice-potato.ozen:23
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm raw-rice-potato.ozen:32:14-32:57 args=["mix([potatoSticks, carrotSticks, shredded])", "[potatoSticks, carrotSticks, shredded] |> mix"]: mix([potatoSticks, carrotSticks, shredded]) is written in call form; write [potatoSticks, carrotSticks, shredded] |> mix
+--> raw-rice-potato.ozen:32
+ |   let dish = mix([potatoSticks, carrotSticks, shredded])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked raw-rice-potato.ozen:32:14-32:57 args=["Potato", "raw"]: Potato is undercooked (raw)
 --> raw-rice-potato.ozen:32
  |   let dish = mix([potatoSticks, carrotSticks, shredded])
@@ -34,5 +38,5 @@ info SCH009 criticalPath raw-rice-potato.ozen:34:8-34:14 args=["420 s"]: The cri
 --> raw-rice-potato.ozen:34
  | recipe greens {
  |        ^~~~~~
-result error errors=4 warnings=0 infos=5
+result error errors=4 warnings=0 infos=6
 exit 1

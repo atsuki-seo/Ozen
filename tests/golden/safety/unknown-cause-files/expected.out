@@ -18,7 +18,11 @@ error SAF008 safetyUnknown main.ozen:4:5-4:21 args=["Roll", "NAM001"]: The safet
 --> main.ozen:4
  |     roll: Roll 1 pcs
  |     ^~~~~~~~~~~~~~~~
-result error errors=4 warnings=0 infos=1
+info ASM013 callForm main.ozen:6:16-6:39 args=["cut(roll, style: slice)", "roll |> cut(style: slice)"]: cut(roll, style: slice) is written in call form; write roll |> cut(style: slice)
+--> main.ozen:6
+ |   let sliced = cut(roll, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=4 warnings=0 infos=2
 exit 1
 info SCH009 criticalPath main.ozen:2:8-2:18 args=["180 s"]: The critical path is 180 s
 --> main.ozen:2
@@ -28,5 +32,9 @@ error SAF008 safetyUnknown main.ozen:4:5-4:21 args=["Roll", "NAM001"]: The safet
 --> main.ozen:4
  |     roll: Roll 1 pcs
  |     ^~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm main.ozen:6:16-6:39 args=["cut(roll, style: slice)", "roll |> cut(style: slice)"]: cut(roll, style: slice) is written in call form; write roll |> cut(style: slice)
+--> main.ozen:6
+ |   let sliced = cut(roll, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

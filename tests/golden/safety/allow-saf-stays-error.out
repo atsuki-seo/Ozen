@@ -2,6 +2,10 @@ info SCH009 criticalPath allow-saf-stays-error.ozen:1:8-1:17 args=["180 s"]: The
 --> allow-saf-stays-error.ozen:1
  | recipe porkShabu {
  |        ^~~~~~~~~
+info ASM013 callForm allow-saf-stays-error.ozen:3:16-3:39 args=["cut(pork, style: slice)", "pork |> cut(style: slice)"]: cut(pork, style: slice) is written in call form; write pork |> cut(style: slice)
+--> allow-saf-stays-error.ozen:3
+ |   let sliced = cut(pork, style: slice) @allow(undercooked)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked allow-saf-stays-error.ozen:3:16-3:39 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> allow-saf-stays-error.ozen:3
  |   let sliced = cut(pork, style: slice) @allow(undercooked)
@@ -10,5 +14,5 @@ info SAF002 fixedSeverity allow-saf-stays-error.ozen:3:40-3:59 args=["undercooke
 --> allow-saf-stays-error.ozen:3
  |   let sliced = cut(pork, style: slice) @allow(undercooked)
  |                                        ^~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

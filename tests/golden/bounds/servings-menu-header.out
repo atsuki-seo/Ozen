@@ -2,6 +2,10 @@ info SCH009 criticalPath servings-menu-header.ozen:1:8-1:12 args=["60 s"]: The c
 --> servings-menu-header.ozen:1
  | recipe soup(servings: Count = 2) {
  |        ^~~~
+info ASM013 callForm servings-menu-header.ozen:5:16-5:27 args=["warm(water)", "water |> warm"]: warm(water) is written in call form; write water |> warm
+--> servings-menu-header.ozen:5
+ |   let warmed = warm(water)
+ |                ^~~~~~~~~~~
 info SCH009 criticalPath servings-menu-header.ozen:7:6-7:12 args=["60 s"]: The critical path is 60 s
 --> servings-menu-header.ozen:7
  | menu dinner(servings: 0) {
@@ -10,5 +14,5 @@ error TYP012 rangeViolation servings-menu-header.ozen:7:23-7:24 args=["servings"
 --> servings-menu-header.ozen:7
  | menu dinner(servings: 0) {
  |                       ^
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

@@ -8,5 +8,13 @@ error NAM014 duplicateArgument read-first-options.ozen:4:3-4:11 args=["Options",
 --> read-first-options.ozen:4
  |   cooks: 2
  |   ^~~~~~~~
-result error errors=1 warnings=0 infos=0
+info ASM013 callForm read-first-options.ozen:13:3-13:18 args=["discard(boiled)", "boiled |> discard"]: discard(boiled) is written in call form; write boiled |> discard
+--> read-first-options.ozen:13
+ |   discard(boiled)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm read-first-options.ozen:14:3-14:18 args=["discard(heated)", "heated |> discard"]: discard(heated) is written in call form; write heated |> discard
+--> read-first-options.ozen:14
+ |   discard(heated)
+ |   ^~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

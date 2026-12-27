@@ -2,10 +2,18 @@ info SCH009 criticalPath small-positive.ozen:1:8-1:13 args=["180 s"]: The critic
 --> small-positive.ozen:1
  | recipe lunch {
  |        ^~~~~
+info ASM013 callForm small-positive.ozen:6:15-6:37 args=["fry(egg |> crack, 1 s)", "egg |> crack |> fry(1 s)"]: fry(egg |> crack, 1 s) is written in call form; write egg |> crack |> fry(1 s)
+--> small-positive.ozen:6
+ |   let fried = fry(egg |> crack, 1 s)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating small-positive.ozen:6:15-6:37 args=["fry", "Egg", "1 s", "120..240 s"]: fry for 1 s is shorter than the 120..240 s that the Egg needs by the estimates; heat it longer, or check that it is cooked through
 --> small-positive.ozen:6
  |   let fried = fry(egg |> crack, 1 s)
  |               ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm small-positive.ozen:8:14-8:38 args=["combine([fried, sliced])", "[fried, sliced] |> combine"]: combine([fried, sliced]) is written in call form; write [fried, sliced] |> combine
+--> small-positive.ozen:8
+ |   let dish = combine([fried, sliced])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=3
 exit 0

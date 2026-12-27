@@ -7,5 +7,9 @@ info SCH009 criticalPath boil-in-shell.ozen:2:8-2:17 args=["1200 s"]: The critic
 --> boil-in-shell.ozen:2
  | recipe boiledEgg {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm boil-in-shell.ozen:4:28-4:51 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> boil-in-shell.ozen:4
+ |   let boiled = egg |> boil(boilWater(boilingWater), 10 min)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

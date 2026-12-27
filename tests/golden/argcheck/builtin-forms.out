@@ -46,9 +46,13 @@ info SCH009 criticalPath builtin-forms.ozen:24:8-24:12 args=["0 s"]: The critica
 --> builtin-forms.ozen:24
  | recipe fine {
  |        ^~~~
+info ASM013 callForm builtin-forms.ozen:29:3-29:24 args=["combine([most, rest])", "[most, rest] |> combine"]: combine([most, rest]) is written in call form; write [most, rest] |> combine
+--> builtin-forms.ozen:29
+ |   combine([most, rest])
+ |   ^~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked builtin-forms.ozen:29:3-29:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> builtin-forms.ozen:29
  |   combine([most, rest])
  |   ^~~~~~~~~~~~~~~~~~~~~
-result error errors=9 warnings=0 infos=4
+result error errors=9 warnings=0 infos=5
 exit 1

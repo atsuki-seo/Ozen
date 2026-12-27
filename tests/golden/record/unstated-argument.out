@@ -1,6 +1,14 @@
+info ASM013 callForm unstated-argument.ozen:3:15-3:54 args=["fry(crack(egg), [unstated], heat: high)", "crack(egg) |> fry([unstated], heat: high)"]: fry(crack(egg), [unstated], heat: high) is written in call form; write crack(egg) |> fry([unstated], heat: high)
+--> unstated-argument.ozen:3
+ |   let fried = fry(crack(egg), [unstated], heat: high)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown unstated-argument.ozen:3:15-3:54 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> unstated-argument.ozen:3
  |   let fried = fry(crack(egg), [unstated], heat: high)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=1 infos=0
+info ASM013 callForm unstated-argument.ozen:3:19-3:29 args=["crack(egg)", "egg |> crack"]: crack(egg) is written in call form; write egg |> crack
+--> unstated-argument.ozen:3
+ |   let fried = fry(crack(egg), [unstated], heat: high)
+ |                   ^~~~~~~~~~
+result ok errors=0 warnings=1 infos=2
 exit 0

@@ -4,9 +4,25 @@ schedule teishoku level=1 cooks=1
   180..1980 (1980) %6 soak unattended
   300..330 (306) %3 discard by cook1
   total 1980
+info ASM013 callForm priority-longest-path.ozen:7:16-7:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> priority-longest-path.ozen:7
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
+info ASM013 callForm priority-longest-path.ozen:8:3-8:18 args=["discard(peeled)", "peeled |> discard"]: discard(peeled) is written in call form; write peeled |> discard
+--> priority-longest-path.ozen:8
+ |   discard(peeled)
+ |   ^~~~~~~~~~~~~~~
+info ASM013 callForm priority-longest-path.ozen:9:16-9:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> priority-longest-path.ozen:9
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm priority-longest-path.ozen:10:16-10:28 args=["soak(washed)", "washed |> soak"]: soak(washed) is written in call form; write washed |> soak
+--> priority-longest-path.ozen:10
+ |   let soaked = soak(washed)
+ |                ^~~~~~~~~~~~
 error SAF001 undercooked priority-longest-path.ozen:10:16-10:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> priority-longest-path.ozen:10
  |   let soaked = soak(washed)
  |                ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=4
 exit 1

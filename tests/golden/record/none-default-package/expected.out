@@ -26,6 +26,10 @@ error REC004 positionMissing recipes/mine.ozen:8:3-8:35 args=["steep"]: steep ha
 --> recipes/mine.ozen:8
  |   let steeped = steep(milk, 5 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm recipes/mine.ozen:8:17-8:35 args=["steep(milk, 5 min)", "milk |> steep(5 min)"]: steep(milk, 5 min) is written in call form; write milk |> steep(5 min)
+--> recipes/mine.ozen:8
+ |   let steeped = steep(milk, 5 min)
+ |                 ^~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged recipes/mine.ozen:8:17-8:35 args=["steep", "Milk", "done"]: steep is not checked against the estimates for Milk at done, for which they have no heating data; check that it is cooked through
 --> recipes/mine.ozen:8
  |   let steeped = steep(milk, 5 min)
@@ -34,6 +38,10 @@ error REC004 positionMissing recipes/mine.ozen:9:3-9:34 args=["tint"]: tint has 
 --> recipes/mine.ozen:9
  |   let tinted = tint(dashi, 5 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm recipes/mine.ozen:9:16-9:34 args=["tint(dashi, 5 min)", "dashi |> tint(5 min)"]: tint(dashi, 5 min) is written in call form; write dashi |> tint(5 min)
+--> recipes/mine.ozen:9
+ |   let tinted = tint(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged recipes/mine.ozen:9:16-9:34 args=["tint", "Dashi", "done"]: tint is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> recipes/mine.ozen:9
  |   let tinted = tint(dashi, 5 min)
@@ -46,6 +54,10 @@ error REC004 positionMissing recipes/mine.ozen:10:3-10:36 args=["mix"]: mix has 
 --> recipes/mine.ozen:10
  |   let dish = mix([steeped, tinted])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm recipes/mine.ozen:10:14-10:36 args=["mix([steeped, tinted])", "[steeped, tinted] |> mix"]: mix([steeped, tinted]) is written in call form; write [steeped, tinted] |> mix
+--> recipes/mine.ozen:10
+ |   let dish = mix([steeped, tinted])
+ |              ^~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=9 warnings=0 infos=3
+result error errors=9 warnings=0 infos=6
 exit 1

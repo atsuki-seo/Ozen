@@ -2,5 +2,17 @@ info SCH009 criticalPath switch-off-bare.ozen:1:8-1:17 args=["1200 s"]: The crit
 --> switch-off-bare.ozen:1
  | recipe onionSoup {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm switch-off-bare.ozen:7:16-7:39 args=["cut(peel(onion), slice)", "peel(onion) |> cut(slice)"]: cut(peel(onion), slice) is written in call form; write peel(onion) |> cut(slice)
+--> switch-off-bare.ozen:7
+ |   let sliced = cut(peel(onion), slice) @source(nowhere, step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm switch-off-bare.ozen:7:20-7:31 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> switch-off-bare.ozen:7
+ |   let sliced = cut(peel(onion), slice) @source(nowhere, step: 1)
+ |                    ^~~~~~~~~~~
+info ASM013 callForm switch-off-bare.ozen:8:14-8:67 args=["simmer([water, sliced, salt, buy Pepper 1 g], 15 min)", "[water, sliced, salt, buy Pepper 1 g] |> simmer(15 min)"]: simmer([water, sliced, salt, buy Pepper 1 g], 15 min) is written in call form; write [water, sliced, salt, buy Pepper 1 g] |> simmer(15 min)
+--> switch-off-bare.ozen:8
+ |   let soup = simmer([water, sliced, salt, buy Pepper 1 g], 15 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

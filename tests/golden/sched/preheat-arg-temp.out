@@ -2,9 +2,13 @@ schedule roastPotato level=2 cooks=1
   0..1200 (600) preheat oven#1 to 220 degC unattended [oven#1]
   1200..3000 (3000) %2 roast unattended [oven#1]
   total 3000
+info ASM013 callForm preheat-arg-temp.ozen:14:17-14:40 args=["roast(potato, 220 degC)", "potato |> roast(220 degC)"]: roast(potato, 220 degC) is written in call form; write potato |> roast(220 degC)
+--> preheat-arg-temp.ozen:14
+ |   let roasted = roast(potato, 220 degC)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed preheat-arg-temp.ozen:14:17-14:40 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> preheat-arg-temp.ozen:14
  |   let roasted = roast(potato, 220 degC)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

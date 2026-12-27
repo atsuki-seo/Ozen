@@ -2,14 +2,62 @@ info SCH009 criticalPath types-by-leaf.ozen:13:8-13:17 args=["960 s"]: The criti
 --> types-by-leaf.ozen:13
  | recipe typedList {
  |        ^~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:20:3-20:102 args=["porkOnly([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])", "[boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)] |> porkOnly"]: porkOnly([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)]) is written in call form; write [boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)] |> porkOnly
+--> types-by-leaf.ozen:20
+ |   porkOnly([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:20:13-20:55 args=["boil(pork, boilWater(boilingWater), 5 min)", "pork |> boil(boilWater(boilingWater), 5 min)"]: boil(pork, boilWater(boilingWater), 5 min) is written in call form; write pork |> boil(boilWater(boilingWater), 5 min)
+--> types-by-leaf.ozen:20
+ |   porkOnly([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:20:24-20:47 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> types-by-leaf.ozen:20
+ |   porkOnly([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:20:57-20:100 args=["boil(more, boilWater(boilingWater2), 5 min)", "more |> boil(boilWater(boilingWater2), 5 min)"]: boil(more, boilWater(boilingWater2), 5 min) is written in call form; write more |> boil(boilWater(boilingWater2), 5 min)
+--> types-by-leaf.ozen:20
+ |   porkOnly([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:20:68-20:92 args=["boilWater(boilingWater2)", "boilingWater2 |> boilWater"]: boilWater(boilingWater2) is written in call form; write boilingWater2 |> boilWater
+--> types-by-leaf.ozen:20
+ |   porkOnly([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath types-by-leaf.ozen:22:8-22:18 args=["960 s"]: The critical path is 960 s
 --> types-by-leaf.ozen:22
  | recipe typedBound {
  |        ^~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:29:15-29:113 args=["combine([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])", "[boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)] |> combine"]: combine([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)]) is written in call form; write [boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)] |> combine
+--> types-by-leaf.ozen:29
+ |   let mixed = combine([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:29:24-29:66 args=["boil(pork, boilWater(boilingWater), 5 min)", "pork |> boil(boilWater(boilingWater), 5 min)"]: boil(pork, boilWater(boilingWater), 5 min) is written in call form; write pork |> boil(boilWater(boilingWater), 5 min)
+--> types-by-leaf.ozen:29
+ |   let mixed = combine([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:29:35-29:58 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> types-by-leaf.ozen:29
+ |   let mixed = combine([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |                                   ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:29:68-29:111 args=["boil(more, boilWater(boilingWater2), 5 min)", "more |> boil(boilWater(boilingWater2), 5 min)"]: boil(more, boilWater(boilingWater2), 5 min) is written in call form; write more |> boil(boilWater(boilingWater2), 5 min)
+--> types-by-leaf.ozen:29
+ |   let mixed = combine([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:29:79-29:103 args=["boilWater(boilingWater2)", "boilingWater2 |> boilWater"]: boilWater(boilingWater2) is written in call form; write boilingWater2 |> boilWater
+--> types-by-leaf.ozen:29
+ |   let mixed = combine([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
+ |                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:30:3-30:18 args=["porkOnly(mixed)", "mixed |> porkOnly"]: porkOnly(mixed) is written in call form; write mixed |> porkOnly
+--> types-by-leaf.ozen:30
+ |   porkOnly(mixed)
+ |   ^~~~~~~~~~~~~~~
 info SCH009 criticalPath types-by-leaf.ozen:32:8-32:17 args=["60 s"]: The critical path is 60 s
 --> types-by-leaf.ozen:32
  | recipe aliasList {
  |        ^~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:37:3-37:27 args=["aibikiOnly([pork, beef])", "[pork, beef] |> aibikiOnly"]: aibikiOnly([pork, beef]) is written in call form; write [pork, beef] |> aibikiOnly
+--> types-by-leaf.ozen:37
+ |   aibikiOnly([pork, beef])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked types-by-leaf.ozen:37:3-37:27 args=["Beef", "raw"]: Beef is undercooked (raw)
 --> types-by-leaf.ozen:37
  |   aibikiOnly([pork, beef])
@@ -22,6 +70,14 @@ info SCH009 criticalPath types-by-leaf.ozen:39:8-39:18 args=["60 s"]: The critic
 --> types-by-leaf.ozen:39
  | recipe aliasBound {
  |        ^~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:44:15-44:36 args=["combine([pork, beef])", "[pork, beef] |> combine"]: combine([pork, beef]) is written in call form; write [pork, beef] |> combine
+--> types-by-leaf.ozen:44
+ |   let mixed = combine([pork, beef])
+ |               ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:45:3-45:20 args=["aibikiOnly(mixed)", "mixed |> aibikiOnly"]: aibikiOnly(mixed) is written in call form; write mixed |> aibikiOnly
+--> types-by-leaf.ozen:45
+ |   aibikiOnly(mixed)
+ |   ^~~~~~~~~~~~~~~~~
 error SAF001 undercooked types-by-leaf.ozen:45:3-45:20 args=["Beef", "raw"]: Beef is undercooked (raw)
 --> types-by-leaf.ozen:45
  |   aibikiOnly(mixed)
@@ -34,9 +90,21 @@ info SCH009 criticalPath types-by-leaf.ozen:47:8-47:17 args=["600 s"]: The criti
 --> types-by-leaf.ozen:47
  | recipe waterList {
  |        ^~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:52:3-52:27 args=["boilWater([water, more])", "[water, more] |> boilWater"]: boilWater([water, more]) is written in call form; write [water, more] |> boilWater
+--> types-by-leaf.ozen:52
+ |   boilWater([water, more])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath types-by-leaf.ozen:54:8-54:18 args=["600 s"]: The critical path is 600 s
 --> types-by-leaf.ozen:54
  | recipe waterBound {
  |        ^~~~~~~~~~
-result error errors=4 warnings=0 infos=6
+info ASM013 callForm types-by-leaf.ozen:59:15-59:37 args=["combine([water, more])", "[water, more] |> combine"]: combine([water, more]) is written in call form; write [water, more] |> combine
+--> types-by-leaf.ozen:59
+ |   let mixed = combine([water, more])
+ |               ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm types-by-leaf.ozen:60:3-60:19 args=["boilWater(mixed)", "mixed |> boilWater"]: boilWater(mixed) is written in call form; write mixed |> boilWater
+--> types-by-leaf.ozen:60
+ |   boilWater(mixed)
+ |   ^~~~~~~~~~~~~~~~
+result error errors=4 warnings=0 infos=23
 exit 1

@@ -6,5 +6,9 @@ info SCH009 criticalPath internal-aliasDepth-over.ozen:12:8-12:12 args=["180 s"]
 --> internal-aliasDepth-over.ozen:12
  | recipe dish(servings: 1) {
  |        ^~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm internal-aliasDepth-over.ozen:14:14-14:24 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> internal-aliasDepth-over.ozen:14
+ |   let done = wash(rice)
+ |              ^~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

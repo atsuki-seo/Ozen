@@ -14,6 +14,10 @@ warning OZN903 forMany check-unknown.ozen:7:36-7:40: for many
 --> check-unknown.ozen:7
  | recipe cabbageSoup(servings: 2) -> Soup {
  |                                    ^~~~
+info ASM013 callForm check-unknown.ozen:13:18-13:49 args=["simmer([leaves, water], 10 min)", "[leaves, water] |> simmer(10 min)"]: simmer([leaves, water], 10 min) is written in call form; write [leaves, water] |> simmer(10 min)
+--> check-unknown.ozen:13
+ |   let simmered = simmer([leaves, water], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath check-unknown.ozen:15:8-15:16 args=["0 s"]: The critical path is 0 s
 --> check-unknown.ozen:15
  | recipe misoSoup(servings: 2) -> Soup {
@@ -30,6 +34,10 @@ warning OZN903 forMany check-unknown.ozen:15:33-15:37: for many
 --> check-unknown.ozen:15
  | recipe misoSoup(servings: 2) -> Soup {
  |                                 ^~~~
+info ASM013 callForm check-unknown.ozen:20:15-20:37 args=["combine([water, miso])", "[water, miso] |> combine"]: combine([water, miso]) is written in call form; write [water, miso] |> combine
+--> check-unknown.ozen:20
+ |   let mixed = combine([water, miso])
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath check-unknown.ozen:22:8-22:13 args=["0 s"]: The critical path is 0 s
 --> check-unknown.ozen:22
  | recipe broth -> Soup {
@@ -38,5 +46,9 @@ error TYP020 servingsUnknown check-unknown.ozen:22:17-22:21: The servings are no
 --> check-unknown.ozen:22
  | recipe broth -> Soup {
  |                 ^~~~
-result error errors=1 warnings=4 infos=5
+info ASM013 callForm check-unknown.ozen:26:15-26:31 args=["combine([water])", "[water] |> combine"]: combine([water]) is written in call form; write [water] |> combine
+--> check-unknown.ozen:26
+ |   let mixed = combine([water])
+ |               ^~~~~~~~~~~~~~~~
+result error errors=1 warnings=4 infos=8
 exit 1

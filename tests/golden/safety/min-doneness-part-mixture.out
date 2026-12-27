@@ -2,6 +2,10 @@ info SCH009 criticalPath min-doneness-part-mixture.ozen:37:8-37:15 args=["120 s"
 --> min-doneness-part-mixture.ozen:37
  | recipe tunaMix {
  |        ^~~~~~~
+info ASM013 callForm min-doneness-part-mixture.ozen:42:14-42:32 args=["mix([akami, kama])", "[akami, kama] |> mix"]: mix([akami, kama]) is written in call form; write [akami, kama] |> mix
+--> min-doneness-part-mixture.ozen:42
+ |   let both = mix([akami, kama])
+ |              ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked min-doneness-part-mixture.ozen:42:14-42:32 args=["Tuna", "raw"]: Tuna is undercooked (raw)
 --> min-doneness-part-mixture.ozen:42
  |   let both = mix([akami, kama])
@@ -10,6 +14,10 @@ info SCH009 criticalPath min-doneness-part-mixture.ozen:44:8-44:23 args=["120 s"
 --> min-doneness-part-mixture.ozen:44
  | recipe tunaMixReversed {
  |        ^~~~~~~~~~~~~~~
+info ASM013 callForm min-doneness-part-mixture.ozen:49:14-49:32 args=["mix([kama, akami])", "[kama, akami] |> mix"]: mix([kama, akami]) is written in call form; write [kama, akami] |> mix
+--> min-doneness-part-mixture.ozen:49
+ |   let both = mix([kama, akami])
+ |              ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked min-doneness-part-mixture.ozen:49:14-49:32 args=["Tuna", "raw"]: Tuna is undercooked (raw)
 --> min-doneness-part-mixture.ozen:49
  |   let both = mix([kama, akami])
@@ -18,6 +26,10 @@ info SCH009 criticalPath min-doneness-part-mixture.ozen:51:8-51:16 args=["180 s"
 --> min-doneness-part-mixture.ozen:51
  | recipe shisoMix(servings: Count = 1) {
  |        ^~~~~~~~
+info ASM013 callForm min-doneness-part-mixture.ozen:56:14-56:31 args=["mix([leaf, stem])", "[leaf, stem] |> mix"]: mix([leaf, stem]) is written in call form; write [leaf, stem] |> mix
+--> min-doneness-part-mixture.ozen:56
+ |   let both = mix([leaf, stem])
+ |              ^~~~~~~~~~~~~~~~~
 error SAF001 undercooked min-doneness-part-mixture.ozen:58:36-58:40 args=["Shiso", "raw"]: Shiso is undercooked (raw)
 --> min-doneness-part-mixture.ozen:58
  |     plate perPerson on FlatPlate { both }
@@ -26,6 +38,18 @@ info SCH009 criticalPath min-doneness-part-mixture.ozen:61:8-61:17 args=["180 s"
 --> min-doneness-part-mixture.ozen:61
  | recipe safeFirst {
  |        ^~~~~~~~~
+info ASM013 callForm min-doneness-part-mixture.ozen:68:18-68:35 args=["grind(tofu, salt)", "tofu |> grind(salt)"]: grind(tofu, salt) is written in call form; write tofu |> grind(salt)
+--> min-doneness-part-mixture.ozen:68
+ |   let tofuMash = grind(tofu, salt)
+ |                  ^~~~~~~~~~~~~~~~~
+info ASM013 callForm min-doneness-part-mixture.ozen:69:21-69:42 args=["grind(chicken, salt2)", "chicken |> grind(salt2)"]: grind(chicken, salt2) is written in call form; write chicken |> grind(salt2)
+--> min-doneness-part-mixture.ozen:69
+ |   let chickenMash = grind(chicken, salt2)
+ |                     ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm min-doneness-part-mixture.ozen:70:14-70:42 args=["mix([tofuMash, chickenMash])", "[tofuMash, chickenMash] |> mix"]: mix([tofuMash, chickenMash]) is written in call form; write [tofuMash, chickenMash] |> mix
+--> min-doneness-part-mixture.ozen:70
+ |   let both = mix([tofuMash, chickenMash])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked min-doneness-part-mixture.ozen:70:14-70:42 args=["Mash", "raw"]: Mash is undercooked (raw)
 --> min-doneness-part-mixture.ozen:70
  |   let both = mix([tofuMash, chickenMash])
@@ -34,9 +58,21 @@ info SCH009 criticalPath min-doneness-part-mixture.ozen:72:8-72:19 args=["180 s"
 --> min-doneness-part-mixture.ozen:72
  | recipe hazardFirst {
  |        ^~~~~~~~~~~
+info ASM013 callForm min-doneness-part-mixture.ozen:79:18-79:35 args=["grind(tofu, salt)", "tofu |> grind(salt)"]: grind(tofu, salt) is written in call form; write tofu |> grind(salt)
+--> min-doneness-part-mixture.ozen:79
+ |   let tofuMash = grind(tofu, salt)
+ |                  ^~~~~~~~~~~~~~~~~
+info ASM013 callForm min-doneness-part-mixture.ozen:80:21-80:42 args=["grind(chicken, salt2)", "chicken |> grind(salt2)"]: grind(chicken, salt2) is written in call form; write chicken |> grind(salt2)
+--> min-doneness-part-mixture.ozen:80
+ |   let chickenMash = grind(chicken, salt2)
+ |                     ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm min-doneness-part-mixture.ozen:81:14-81:42 args=["mix([chickenMash, tofuMash])", "[chickenMash, tofuMash] |> mix"]: mix([chickenMash, tofuMash]) is written in call form; write [chickenMash, tofuMash] |> mix
+--> min-doneness-part-mixture.ozen:81
+ |   let both = mix([chickenMash, tofuMash])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked min-doneness-part-mixture.ozen:81:14-81:42 args=["Mash", "raw"]: Mash is undercooked (raw)
 --> min-doneness-part-mixture.ozen:81
  |   let both = mix([chickenMash, tofuMash])
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=5 warnings=0 infos=5
+result error errors=5 warnings=0 infos=14
 exit 1

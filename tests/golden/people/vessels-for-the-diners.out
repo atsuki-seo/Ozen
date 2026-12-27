@@ -7,6 +7,10 @@ info ASM007 provisionalValue vessels-for-the-diners.ozen:6:16-6:26 args=["wash"]
 --> vessels-for-the-diners.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
+info ASM013 callForm vessels-for-the-diners.ozen:6:16-6:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> vessels-for-the-diners.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked vessels-for-the-diners.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> vessels-for-the-diners.ozen:6
  |   let washed = wash(rice)
@@ -19,5 +23,5 @@ error KIT003 vesselShortage vessels-for-the-diners.ozen:11:5-11:40 args=["Donbur
 --> vessels-for-the-diners.ozen:11
  |     plate perPerson on Donburi { rice }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=3
 exit 1

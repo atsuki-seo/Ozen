@@ -10,5 +10,9 @@ info SCH009 criticalPath duplicate.ozen:16:8-16:13 args=["300 s"]: The critical 
 --> duplicate.ozen:16
  | recipe salad {
  |        ^~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm duplicate.ozen:23:14-23:35 args=["stir([leaves, cubes])", "[leaves, cubes] |> stir"]: stir([leaves, cubes]) is written in call form; write [leaves, cubes] |> stir
+--> duplicate.ozen:23
+ |   let bowl = stir([leaves, cubes])
+ |              ^~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 exit 1

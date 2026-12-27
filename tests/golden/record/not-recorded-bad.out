@@ -24,10 +24,14 @@ error TYP025 recordMark not-recorded-bad.ozen:10:3-10:37 args=["notRecorded", "r
 --> not-recorded-bad.ozen:10
  |   @notRecorded(note: 3, kind: other) {
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm not-recorded-bad.ozen:12:16-12:47 args=["simmer(dashi, 5 min, heat: low)", "dashi |> simmer(5 min, heat: low)"]: simmer(dashi, 5 min, heat: low) is written in call form; write dashi |> simmer(5 min, heat: low)
+--> not-recorded-bad.ozen:12
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged not-recorded-bad.ozen:12:16-12:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> not-recorded-bad.ozen:12
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=3 warnings=0 infos=2
+result error errors=3 warnings=0 infos=3
 exit 1

@@ -20,6 +20,10 @@ info SCH009 criticalPath alias-spec.ozen:8:8-8:12 args=["900 s"]: The critical p
 --> alias-spec.ozen:8
  | recipe soup -> OnionSoup {
  |        ^~~~
+info ASM013 callForm alias-spec.ozen:14:14-14:35 args=["combine([cut, water])", "[cut, water] |> combine"]: combine([cut, water]) is written in call form; write [cut, water] |> combine
+--> alias-spec.ozen:14
+ |   let soup = combine([cut, water]) |> simmer(10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath alias-spec.ozen:16:8-16:12 args=["300 s"]: The critical path is 300 s
 --> alias-spec.ozen:16
  | recipe pork -> Meats {
@@ -28,5 +32,5 @@ info SCH009 criticalPath alias-spec.ozen:22:8-22:14 args=["300 s"]: The critical
 --> alias-spec.ozen:22
  | recipe sliced -> SlicedOnion {
  |        ^~~~~~
-result error errors=3 warnings=0 infos=3
+result error errors=3 warnings=0 infos=4
 exit 1

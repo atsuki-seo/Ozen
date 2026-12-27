@@ -2,22 +2,42 @@ info SCH009 criticalPath serve-chilled.ozen:12:8-12:19 args=["360 s"]: The criti
 --> serve-chilled.ozen:12
  | recipe tomatoSalad -> ColdSalad {
  |        ^~~~~~~~~~~
+info ASM013 callForm serve-chilled.ozen:17:15-17:100 args=["combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)])", "[tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)] |> combine"]: combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)]) is written in call form; write [tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)] |> combine
+--> serve-chilled.ozen:17
+ |   let salad = combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:19:8-19:20 args=["2160 s"]: The critical path is 2160 s
 --> serve-chilled.ozen:19
  | recipe chilledSalad -> ColdSalad {
  |        ^~~~~~~~~~~~
+info ASM013 callForm serve-chilled.ozen:24:15-24:100 args=["combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)])", "[tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)] |> combine"]: combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)]) is written in call form; write [tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)] |> combine
+--> serve-chilled.ozen:24
+ |   let salad = combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)]) |> chill(30 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:26:8-26:19 args=["2160 s"]: The critical path is 2160 s
 --> serve-chilled.ozen:26
  | recipe halfChilled -> ColdSalad {
  |        ^~~~~~~~~~~
+info ASM013 callForm serve-chilled.ozen:31:15-31:117 args=["combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)])", "[tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)] |> combine"]: combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)]) is written in call form; write [tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)] |> combine
+--> serve-chilled.ozen:31
+ |   let salad = combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:33:8-33:12 args=["60 s"]: The critical path is 60 s
 --> serve-chilled.ozen:33
  | recipe milk -> ColdMilk {
  |        ^~~~
+info ASM013 callForm serve-chilled.ozen:37:16-37:33 args=["rest(milk, 1 min)", "milk |> rest(1 min)"]: rest(milk, 1 min) is written in call form; write milk |> rest(1 min)
+--> serve-chilled.ozen:37
+ |   let poured = rest(milk, 1 min)
+ |                ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:39:8-39:17 args=["900 s"]: The critical path is 900 s
 --> serve-chilled.ozen:39
  | recipe onionSoup -> ColdSoup {
  |        ^~~~~~~~~
+info ASM013 callForm serve-chilled.ozen:44:14-44:73 args=["simmer([onion |> peel |> cut(style: slice), water], 10 min)", "[onion |> peel |> cut(style: slice), water] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), water], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), water] |> simmer(10 min)
+--> serve-chilled.ozen:44
+ |   let soup = simmer([onion |> peel |> cut(style: slice), water], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:46:6-46:11 args=["2220 s"]: The critical path is 2220 s
 --> serve-chilled.ozen:46
  | menu lunch {
@@ -40,7 +60,7 @@ error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chil
 --> serve-chilled.ozen:57
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
-result error errors=3 warnings=0 infos=6
+result error errors=3 warnings=0 infos=11
 exit 1
 ir tomatoSalad
   %1 = in tomato : Tomato 1 pcs
@@ -120,22 +140,42 @@ info SCH009 criticalPath serve-chilled.ozen:12:8-12:19 args=["360 s"]: The criti
 --> serve-chilled.ozen:12
  | recipe tomatoSalad -> ColdSalad {
  |        ^~~~~~~~~~~
+info ASM013 callForm serve-chilled.ozen:17:15-17:100 args=["combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)])", "[tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)] |> combine"]: combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)]) is written in call form; write [tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)] |> combine
+--> serve-chilled.ozen:17
+ |   let salad = combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:19:8-19:20 args=["2160 s"]: The critical path is 2160 s
 --> serve-chilled.ozen:19
  | recipe chilledSalad -> ColdSalad {
  |        ^~~~~~~~~~~~
+info ASM013 callForm serve-chilled.ozen:24:15-24:100 args=["combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)])", "[tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)] |> combine"]: combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)]) is written in call form; write [tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)] |> combine
+--> serve-chilled.ozen:24
+ |   let salad = combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)]) |> chill(30 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:26:8-26:19 args=["2160 s"]: The critical path is 2160 s
 --> serve-chilled.ozen:26
  | recipe halfChilled -> ColdSalad {
  |        ^~~~~~~~~~~
+info ASM013 callForm serve-chilled.ozen:31:15-31:117 args=["combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)])", "[tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)] |> combine"]: combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)]) is written in call form; write [tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)] |> combine
+--> serve-chilled.ozen:31
+ |   let salad = combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:33:8-33:12 args=["60 s"]: The critical path is 60 s
 --> serve-chilled.ozen:33
  | recipe milk -> ColdMilk {
  |        ^~~~
+info ASM013 callForm serve-chilled.ozen:37:16-37:33 args=["rest(milk, 1 min)", "milk |> rest(1 min)"]: rest(milk, 1 min) is written in call form; write milk |> rest(1 min)
+--> serve-chilled.ozen:37
+ |   let poured = rest(milk, 1 min)
+ |                ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:39:8-39:17 args=["900 s"]: The critical path is 900 s
 --> serve-chilled.ozen:39
  | recipe onionSoup -> ColdSoup {
  |        ^~~~~~~~~
+info ASM013 callForm serve-chilled.ozen:44:14-44:73 args=["simmer([onion |> peel |> cut(style: slice), water], 10 min)", "[onion |> peel |> cut(style: slice), water] |> simmer(10 min)"]: simmer([onion |> peel |> cut(style: slice), water], 10 min) is written in call form; write [onion |> peel |> cut(style: slice), water] |> simmer(10 min)
+--> serve-chilled.ozen:44
+ |   let soup = simmer([onion |> peel |> cut(style: slice), water], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath serve-chilled.ozen:46:6-46:11 args=["2220 s"]: The critical path is 2220 s
 --> serve-chilled.ozen:46
  | menu lunch {
@@ -158,5 +198,5 @@ error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chil
 --> serve-chilled.ozen:57
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
-result error errors=3 warnings=0 infos=6
+result error errors=3 warnings=0 infos=11
 exit 1

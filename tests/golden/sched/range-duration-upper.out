@@ -2,9 +2,17 @@ schedule gohan level=1 cooks=1
   0..180 (60) %2 wash by cook1
   180..1980 (1980) %3 soak unattended
   total 1980
+info ASM013 callForm range-duration-upper.ozen:4:16-4:26 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> range-duration-upper.ozen:4
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
+info ASM013 callForm range-duration-upper.ozen:5:16-5:28 args=["soak(washed)", "washed |> soak"]: soak(washed) is written in call form; write washed |> soak
+--> range-duration-upper.ozen:5
+ |   let soaked = soak(washed)
+ |                ^~~~~~~~~~~~
 error SAF001 undercooked range-duration-upper.ozen:5:16-5:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> range-duration-upper.ozen:5
  |   let soaked = soak(washed)
  |                ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=2
 exit 1

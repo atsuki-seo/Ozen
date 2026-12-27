@@ -2,5 +2,9 @@ info SCH009 criticalPath liquid-unknown.ozen:2:8-2:15 args=["600 s"]: The critic
 --> liquid-unknown.ozen:2
  | recipe stirFry(servings: 1) {
  |        ^~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm liquid-unknown.ozen:6:15-6:40 args=["fry([pieces, oil], 3 min)", "[pieces, oil] |> fry(3 min)"]: fry([pieces, oil], 3 min) is written in call form; write [pieces, oil] |> fry(3 min)
+--> liquid-unknown.ozen:6
+ |   let fried = fry([pieces, oil], 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

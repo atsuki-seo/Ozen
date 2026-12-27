@@ -22,5 +22,13 @@ error REC004 positionMissing vague-amount-quiet.ozen:7:3-7:44 args=["tear"]: tea
 --> vague-amount-quiet.ozen:7
  |   let seasoned = mix([tear(lettuce), salt])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=5 warnings=0 infos=1
+info ASM013 callForm vague-amount-quiet.ozen:7:18-7:44 args=["mix([tear(lettuce), salt])", "[tear(lettuce), salt] |> mix"]: mix([tear(lettuce), salt]) is written in call form; write [tear(lettuce), salt] |> mix
+--> vague-amount-quiet.ozen:7
+ |   let seasoned = mix([tear(lettuce), salt])
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm vague-amount-quiet.ozen:7:23-7:36 args=["tear(lettuce)", "lettuce |> tear"]: tear(lettuce) is written in call form; write lettuce |> tear
+--> vague-amount-quiet.ozen:7
+ |   let seasoned = mix([tear(lettuce), salt])
+ |                       ^~~~~~~~~~~~~
+result error errors=5 warnings=0 infos=3
 exit 1

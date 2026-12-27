@@ -5,5 +5,9 @@ info SCH009 criticalPath vague-argument-off-schedule.ozen:2:8-2:15 args=["0 s"]:
 --> vague-argument-off-schedule.ozen:2
  | recipe karaage(servings: 2) {
  |        ^~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm vague-argument-off-schedule.ozen:7:15-7:70 args=["deepFry(chicken, oil, [any amount], temp: [any amount])", "chicken |> deepFry(oil, [any amount], temp: [any amount])"]: deepFry(chicken, oil, [any amount], temp: [any amount]) is written in call form; write chicken |> deepFry(oil, [any amount], temp: [any amount])
+--> vague-argument-off-schedule.ozen:7
+ |   let fried = deepFry(chicken, oil, [any amount], temp: [any amount])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

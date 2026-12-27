@@ -1,3 +1,7 @@
+info ASM013 callForm volume-bounds.ozen:19:14-19:46 args=["simmer([dashi, cabbage], 10 min)", "[dashi, cabbage] |> simmer(10 min)"]: simmer([dashi, cabbage], 10 min) is written in call form; write [dashi, cabbage] |> simmer(10 min)
+--> volume-bounds.ozen:19
+ |   let soup = simmer([dashi, cabbage], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged volume-bounds.ozen:19:14-19:46 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> volume-bounds.ozen:19
  |   let soup = simmer([dashi, cabbage], 10 min)
@@ -10,6 +14,10 @@ warning SCH001 vesselOverflow volume-bounds.ozen:21:35-21:39 args=["SoupBowl", "
 --> volume-bounds.ozen:21
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
+info ASM013 callForm volume-bounds.ozen:29:14-29:46 args=["simmer([dashi, cabbage], 10 min)", "[dashi, cabbage] |> simmer(10 min)"]: simmer([dashi, cabbage], 10 min) is written in call form; write [dashi, cabbage] |> simmer(10 min)
+--> volume-bounds.ozen:29
+ |   let soup = simmer([dashi, cabbage], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged volume-bounds.ozen:29:14-29:46 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> volume-bounds.ozen:29
  |   let soup = simmer([dashi, cabbage], 10 min)
@@ -22,8 +30,16 @@ info SCH001 vesselOverflow volume-bounds.ozen:31:35-31:39 args=["SoupBowl", "100
 --> volume-bounds.ozen:31
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
+info ASM013 callForm volume-bounds.ozen:36:14-36:36 args=["simmer([dashi], 5 min)", "[dashi] |> simmer(5 min)"]: simmer([dashi], 5 min) is written in call form; write [dashi] |> simmer(5 min)
+--> volume-bounds.ozen:36
+ |   let soup = simmer([dashi], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged volume-bounds.ozen:36:14-36:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> volume-bounds.ozen:36
+ |   let soup = simmer([dashi], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm volume-bounds.ozen:43:14-43:36 args=["simmer([dashi], 5 min)", "[dashi] |> simmer(5 min)"]: simmer([dashi], 5 min) is written in call form; write [dashi] |> simmer(5 min)
+--> volume-bounds.ozen:43
  |   let soup = simmer([dashi], 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged volume-bounds.ozen:43:14-43:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
@@ -35,8 +51,12 @@ warning SCH001 vesselOverflow volume-bounds.ozen:45:35-45:39 args=["SoupBowl", "
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=2 infos=7
+result ok errors=0 warnings=2 infos=11
 exit 0
+info ASM013 callForm volume-bounds.ozen:19:14-19:46 args=["simmer([dashi, cabbage], 10 min)", "[dashi, cabbage] |> simmer(10 min)"]: simmer([dashi, cabbage], 10 min) is written in call form; write [dashi, cabbage] |> simmer(10 min)
+--> volume-bounds.ozen:19
+ |   let soup = simmer([dashi, cabbage], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged volume-bounds.ozen:19:14-19:46 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> volume-bounds.ozen:19
  |   let soup = simmer([dashi, cabbage], 10 min)
@@ -49,6 +69,10 @@ warning SCH001 vesselOverflow volume-bounds.ozen:21:35-21:39 args=["SoupBowl", "
 --> volume-bounds.ozen:21
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
+info ASM013 callForm volume-bounds.ozen:29:14-29:46 args=["simmer([dashi, cabbage], 10 min)", "[dashi, cabbage] |> simmer(10 min)"]: simmer([dashi, cabbage], 10 min) is written in call form; write [dashi, cabbage] |> simmer(10 min)
+--> volume-bounds.ozen:29
+ |   let soup = simmer([dashi, cabbage], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged volume-bounds.ozen:29:14-29:46 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> volume-bounds.ozen:29
  |   let soup = simmer([dashi, cabbage], 10 min)
@@ -61,8 +85,16 @@ warning SCH001 vesselOverflow volume-bounds.ozen:31:35-31:39 args=["SoupBowl", "
 --> volume-bounds.ozen:31
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
+info ASM013 callForm volume-bounds.ozen:36:14-36:36 args=["simmer([dashi], 5 min)", "[dashi] |> simmer(5 min)"]: simmer([dashi], 5 min) is written in call form; write [dashi] |> simmer(5 min)
+--> volume-bounds.ozen:36
+ |   let soup = simmer([dashi], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged volume-bounds.ozen:36:14-36:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> volume-bounds.ozen:36
+ |   let soup = simmer([dashi], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm volume-bounds.ozen:43:14-43:36 args=["simmer([dashi], 5 min)", "[dashi] |> simmer(5 min)"]: simmer([dashi], 5 min) is written in call form; write [dashi] |> simmer(5 min)
+--> volume-bounds.ozen:43
  |   let soup = simmer([dashi], 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged volume-bounds.ozen:43:14-43:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
@@ -74,5 +106,5 @@ warning SCH001 vesselOverflow volume-bounds.ozen:45:35-45:39 args=["SoupBowl", "
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=3 infos=6
+result ok errors=0 warnings=3 infos=10
 exit 0

@@ -1,7 +1,15 @@
+info ASM013 callForm make-entry-only.ozen:3:14-3:25 args=["peel(onion)", "onion |> peel"] via make-entry-only.ozen:10:14-10:43: peel(onion) is written in call form; write onion |> peel
+--> make-entry-only.ozen:3
+ |   let bare = peel(onion)
+ |              ^~~~~~~~~~~
 error TYP006 stateRequired make-entry-only.ozen:3:19-3:24 args=["peel", "x", "onion"] via make-entry-only.ozen:10:14-10:43: onion is not in the state that peel needs for x
 --> make-entry-only.ozen:3
  |   let bare = peel(onion)
  |                   ^~~~~
+info ASM013 callForm make-entry-only.ozen:4:14-4:43 args=["simmer([bare, stock], 20 min)", "[bare, stock] |> simmer(20 min)"] via make-entry-only.ozen:10:14-10:43: simmer([bare, stock], 20 min) is written in call form; write [bare, stock] |> simmer(20 min)
+--> make-entry-only.ozen:4
+ |   let soup = simmer([bare, stock], 20 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating make-entry-only.ozen:4:14-4:43 args=["simmer", "Onion", "1200 s", "2580..6570 s"] via make-entry-only.ozen:10:14-10:43: simmer for 1200 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> make-entry-only.ozen:4
  |   let soup = simmer([bare, stock], 20 min)
@@ -22,10 +30,14 @@ info ASM007 provisionalValue make-entry-only.ozen:9:16-9:27 args=["peel"]: The t
 --> make-entry-only.ozen:9
  |   let peeled = peel(onion)
  |                ^~~~~~~~~~~
+info ASM013 callForm make-entry-only.ozen:9:16-9:27 args=["peel(onion)", "onion |> peel"]: peel(onion) is written in call form; write onion |> peel
+--> make-entry-only.ozen:9
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
 info ASM007 provisionalValue make-entry-only.ozen:12:5-12:41 args=["plate"]: The time to plate is a provisional value
 --> make-entry-only.ozen:12
  |     plate perPerson on SoupBowl { soup }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=1 warnings=1 infos=5
+result error errors=1 warnings=1 infos=8
 exit 1

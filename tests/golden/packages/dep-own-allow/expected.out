@@ -10,7 +10,11 @@ info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: The critical path is 
 --> soup.ozen:2
  | recipe soup {
  |        ^~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm soup.ozen:4:3-4:18 args=["discard(bonito)", "bonito |> discard"]: discard(bonito) is written in call form; write bonito |> discard
+--> soup.ozen:4
+ |   discard(bonito)
+ |   ^~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 exit 1
 error SAF008 safetyUnknown deps/dashi/stock.ozen:9:5-9:20 args=["Porc", "NAM001"]: The safety of Porc cannot be checked because of the error NAM001; fix that error
 --> deps/dashi/stock.ozen:9
@@ -24,5 +28,9 @@ info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: The critical path is 
 --> soup.ozen:2
  | recipe soup {
  |        ^~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm soup.ozen:4:3-4:18 args=["discard(bonito)", "bonito |> discard"]: discard(bonito) is written in call form; write bonito |> discard
+--> soup.ozen:4
+ |   discard(bonito)
+ |   ^~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 exit 1

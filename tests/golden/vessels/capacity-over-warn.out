@@ -1,3 +1,7 @@
+info ASM013 callForm capacity-over-warn.ozen:15:16-15:36 args=["simmer(dashi, 5 min)", "dashi |> simmer(5 min)"]: simmer(dashi, 5 min) is written in call form; write dashi |> simmer(5 min)
+--> capacity-over-warn.ozen:15
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged capacity-over-warn.ozen:15:16-15:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> capacity-over-warn.ozen:15
  |   let boiled = simmer(dashi, 5 min)
@@ -7,5 +11,5 @@ warning SCH001 vesselOverflow capacity-over-warn.ozen:17:35-17:41 args=["SoupBow
  |     plate perPerson on SoupBowl { boiled }
  |                                   ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

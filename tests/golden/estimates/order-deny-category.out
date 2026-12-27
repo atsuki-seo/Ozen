@@ -2,6 +2,14 @@ info SCH009 criticalPath order-deny-category.ozen:3:8-3:14 args=["1080 s"]: The 
 --> order-deny-category.ozen:3
  | recipe nimono {
  |        ^~~~~~
+info ASM013 callForm order-deny-category.ozen:10:15-10:36 args=["simmer(leaves, 5 min)", "leaves |> simmer(5 min)"]: simmer(leaves, 5 min) is written in call form; write leaves |> simmer(5 min)
+--> order-deny-category.ozen:10
+ |   let first = simmer(leaves, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm order-deny-category.ozen:11:16-11:48 args=["simmer([first, carrots], 10 min)", "[first, carrots] |> simmer(10 min)"]: simmer([first, carrots], 10 min) is written in call form; write [first, carrots] |> simmer(10 min)
+--> order-deny-category.ozen:11
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error EST001 unevenAddition order-deny-category.ozen:11:16-11:48 args=["Cabbage", "Carrot"]: Carrot is added raw after Cabbage is heated, so they cook unevenly
 --> order-deny-category.ozen:11
  |   let second = simmer([first, carrots], 10 min)
@@ -15,15 +23,23 @@ error SAF007 soilServed order-deny-category.ozen:11:16-11:48 args=["Carrot"]: Th
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=3 warnings=0 infos=1
+result error errors=3 warnings=0 infos=3
 exit 1
 info SCH009 criticalPath order-deny-category.ozen:3:8-3:14 args=["1080 s"]: The critical path is 1080 s
 --> order-deny-category.ozen:3
  | recipe nimono {
  |        ^~~~~~
+info ASM013 callForm order-deny-category.ozen:10:15-10:36 args=["simmer(leaves, 5 min)", "leaves |> simmer(5 min)"]: simmer(leaves, 5 min) is written in call form; write leaves |> simmer(5 min)
+--> order-deny-category.ozen:10
+ |   let first = simmer(leaves, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm order-deny-category.ozen:11:16-11:48 args=["simmer([first, carrots], 10 min)", "[first, carrots] |> simmer(10 min)"]: simmer([first, carrots], 10 min) is written in call form; write [first, carrots] |> simmer(10 min)
+--> order-deny-category.ozen:11
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed order-deny-category.ozen:11:16-11:48 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-deny-category.ozen:11
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

@@ -22,5 +22,9 @@ error NAM001 undefined local-import-rejected.ozen:17:11-17:20 args=["HouseSalt"]
 --> local-import-rejected.ozen:17
  |     salt: HouseSalt 2 g
  |           ^~~~~~~~~
-result error errors=3 warnings=0 infos=3
+info ASM013 callForm local-import-rejected.ozen:19:18-19:46 args=["simmer([water, salt], 5 min)", "[water, salt] |> simmer(5 min)"]: simmer([water, salt], 5 min) is written in call form; write [water, salt] |> simmer(5 min)
+--> local-import-rejected.ozen:19
+ |   let simmered = simmer([water, salt], 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=3 warnings=0 infos=4
 exit 1

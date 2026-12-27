@@ -9,11 +9,35 @@ info SCH009 criticalPath simmer-keeps-liquid.ozen:3:8-3:18 args=["1200 s"]: The 
 --> simmer-keeps-liquid.ozen:3
  | recipe carrotSoup {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm simmer-keeps-liquid.ozen:8:14-8:69 args=["simmer([cut(peel(carrot), dice, 10 mm), water], 15 min)", "[cut(peel(carrot), dice, 10 mm), water] |> simmer(15 min)"]: simmer([cut(peel(carrot), dice, 10 mm), water], 15 min) is written in call form; write [cut(peel(carrot), dice, 10 mm), water] |> simmer(15 min)
+--> simmer-keeps-liquid.ozen:8
+ |   let soup = simmer([cut(peel(carrot), dice, 10 mm), water], 15 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-keeps-liquid.ozen:8:22-8:52 args=["cut(peel(carrot), dice, 10 mm)", "peel(carrot) |> cut(dice, 10 mm)"]: cut(peel(carrot), dice, 10 mm) is written in call form; write peel(carrot) |> cut(dice, 10 mm)
+--> simmer-keeps-liquid.ozen:8
+ |   let soup = simmer([cut(peel(carrot), dice, 10 mm), water], 15 min)
+ |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-keeps-liquid.ozen:8:26-8:38 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> simmer-keeps-liquid.ozen:8
+ |   let soup = simmer([cut(peel(carrot), dice, 10 mm), water], 15 min)
+ |                          ^~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0
 info SCH009 criticalPath simmer-keeps-liquid.ozen:3:8-3:18 args=["1200 s"]: The critical path is 1200 s
 --> simmer-keeps-liquid.ozen:3
  | recipe carrotSoup {
  |        ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm simmer-keeps-liquid.ozen:8:14-8:69 args=["simmer([cut(peel(carrot), dice, 10 mm), water], 15 min)", "[cut(peel(carrot), dice, 10 mm), water] |> simmer(15 min)"]: simmer([cut(peel(carrot), dice, 10 mm), water], 15 min) is written in call form; write [cut(peel(carrot), dice, 10 mm), water] |> simmer(15 min)
+--> simmer-keeps-liquid.ozen:8
+ |   let soup = simmer([cut(peel(carrot), dice, 10 mm), water], 15 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-keeps-liquid.ozen:8:22-8:52 args=["cut(peel(carrot), dice, 10 mm)", "peel(carrot) |> cut(dice, 10 mm)"]: cut(peel(carrot), dice, 10 mm) is written in call form; write peel(carrot) |> cut(dice, 10 mm)
+--> simmer-keeps-liquid.ozen:8
+ |   let soup = simmer([cut(peel(carrot), dice, 10 mm), water], 15 min)
+ |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-keeps-liquid.ozen:8:26-8:38 args=["peel(carrot)", "carrot |> peel"]: peel(carrot) is written in call form; write carrot |> peel
+--> simmer-keeps-liquid.ozen:8
+ |   let soup = simmer([cut(peel(carrot), dice, 10 mm), water], 15 min)
+ |                          ^~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=4
 exit 0

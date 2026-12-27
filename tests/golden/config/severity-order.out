@@ -26,9 +26,21 @@ error LIN006 unended severity-order.ozen:13:7-13:17 args=["washedRice", "Rice<su
 --> severity-order.ozen:13
  |   let washedRice = wash(bowlRice)
  |       ^~~~~~~~~~
+info ASM013 callForm severity-order.ozen:13:20-13:34 args=["wash(bowlRice)", "bowlRice |> wash"]: wash(bowlRice) is written in call form; write bowlRice |> wash
+--> severity-order.ozen:13
+ |   let washedRice = wash(bowlRice)
+ |                    ^~~~~~~~~~~~~~
 error LIN006 unended severity-order.ozen:14:7-14:20 args=["washedSprouts", "BeanSprouts<surface has wet>"]: washedSprouts (BeanSprouts<surface has wet>) never ends: serve it, give it to a step, store it or discard it
 --> severity-order.ozen:14
  |   let washedSprouts = wash(bowlSprouts)
  |       ^~~~~~~~~~~~~
-result error errors=5 warnings=3 infos=0
+info ASM013 callForm severity-order.ozen:14:23-14:40 args=["wash(bowlSprouts)", "bowlSprouts |> wash"]: wash(bowlSprouts) is written in call form; write bowlSprouts |> wash
+--> severity-order.ozen:14
+ |   let washedSprouts = wash(bowlSprouts)
+ |                       ^~~~~~~~~~~~~~~~~
+info ASM013 callForm severity-order.ozen:15:14-15:44 args=["mix([salt, oil, water, dashi])", "[salt, oil, water, dashi] |> mix"]: mix([salt, oil, water, dashi]) is written in call form; write [salt, oil, water, dashi] |> mix
+--> severity-order.ozen:15
+ |   let soup = mix([salt, oil, water, dashi])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=5 warnings=3 infos=3
 exit 1

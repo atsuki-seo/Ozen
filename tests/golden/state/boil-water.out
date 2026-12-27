@@ -24,5 +24,9 @@ info SCH009 criticalPath boil-water.ozen:15:8-15:14 args=["600 s"]: The critical
 --> boil-water.ozen:15
  | recipe boiled {
  |        ^~~~~~
-result error errors=1 warnings=0 infos=3
+info ASM013 callForm boil-water.ozen:17:16-17:32 args=["boilWater(water)", "water |> boilWater"]: boilWater(water) is written in call form; write water |> boilWater
+--> boil-water.ozen:17
+ |   let boiled = boilWater(water)
+ |                ^~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=4
 exit 1

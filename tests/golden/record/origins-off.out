@@ -43,10 +43,26 @@ warning TYP003 vagueAmount origins-off.ozen:14:16-14:28 args=["salt"]: The amoun
 --> origins-off.ozen:14
  |     salt: Salt [any amount]        @source(ingredient: 3)
  |                ^~~~~~~~~~~~
+info ASM013 callForm origins-off.ozen:19:15-19:41 args=["mix([beaten, sugar, salt])", "[beaten, sugar, salt] |> mix"]: mix([beaten, sugar, salt]) is written in call form; write [beaten, sugar, salt] |> mix
+--> origins-off.ozen:19
+ |   let mixed = mix([beaten, sugar, salt])  @source(step: 2)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origins-off.ozen:20:16-20:41 args=["rest(mixed, [any amount])", "mixed |> rest([any amount])"]: rest(mixed, [any amount]) is written in call form; write mixed |> rest([any amount])
+--> origins-off.ozen:20
+ |   let rested = rest(mixed, [any amount]) @source(step: 2)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM010 estimatedDuration origins-off.ozen:21:15-21:90 args=["fry", "120..240 s", "heating"]: The time of fry is estimated as 120..240 s by heating
 --> origins-off.ozen:21
  |   let fried = fry(season(rested, with: oil), heat: [any amount], until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origins-off.ozen:21:15-21:90 args=["fry(season(rested, with: oil), heat: [any amount], until: doneness >= done)", "season(rested, with: oil) |> fry(heat: [any amount], until: doneness >= done)"]: fry(season(rested, with: oil), heat: [any amount], until: doneness >= done) is written in call form; write season(rested, with: oil) |> fry(heat: [any amount], until: doneness >= done)
+--> origins-off.ozen:21
+ |   let fried = fry(season(rested, with: oil), heat: [any amount], until: doneness >= done)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origins-off.ozen:21:19-21:44 args=["season(rested, with: oil)", "rested |> season(with: oil)"]: season(rested, with: oil) is written in call form; write rested |> season(with: oil)
+--> origins-off.ozen:21
+ |   let fried = fry(season(rested, with: oil), heat: [any amount], until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=1 infos=6
 exit 0

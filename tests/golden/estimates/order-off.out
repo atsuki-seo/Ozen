@@ -2,9 +2,17 @@ info SCH009 criticalPath order-off.ozen:2:8-2:14 args=["1080 s"]: The critical p
 --> order-off.ozen:2
  | recipe nimono {
  |        ^~~~~~
+info ASM013 callForm order-off.ozen:10:15-10:36 args=["simmer(leaves, 5 min)", "leaves |> simmer(5 min)"]: simmer(leaves, 5 min) is written in call form; write leaves |> simmer(5 min)
+--> order-off.ozen:10
+ |   let first = simmer(leaves, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm order-off.ozen:11:16-11:55 args=["simmer([first, carrots, water], 10 min)", "[first, carrots, water] |> simmer(10 min)"]: simmer([first, carrots, water], 10 min) is written in call form; write [first, carrots, water] |> simmer(10 min)
+--> order-off.ozen:11
+ |   let second = simmer([first, carrots, water], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed order-off.ozen:11:16-11:55 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-off.ozen:11
  |   let second = simmer([first, carrots, water], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

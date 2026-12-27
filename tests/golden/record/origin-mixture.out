@@ -34,9 +34,17 @@ error REC004 positionMissing origin-mixture.ozen:7:3-7:31 args=["mix"]: mix has 
 --> origin-mixture.ozen:7
  |   let mixed = mix([oil, salt])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm origin-mixture.ozen:7:15-7:31 args=["mix([oil, salt])", "[oil, salt] |> mix"]: mix([oil, salt]) is written in call form; write [oil, salt] |> mix
+--> origin-mixture.ozen:7
+ |   let mixed = mix([oil, salt])
+ |               ^~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-mixture.ozen:8:3-8:26 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-mixture.ozen:8
  |   let shaken = mix(mixed)
  |   ^~~~~~~~~~~~~~~~~~~~~~~
-result error errors=6 warnings=0 infos=1
+info ASM013 callForm origin-mixture.ozen:8:16-8:26 args=["mix(mixed)", "mixed |> mix"]: mix(mixed) is written in call form; write mixed |> mix
+--> origin-mixture.ozen:8
+ |   let shaken = mix(mixed)
+ |                ^~~~~~~~~~
+result error errors=6 warnings=0 infos=3
 exit 1

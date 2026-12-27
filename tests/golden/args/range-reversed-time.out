@@ -2,9 +2,13 @@ info SCH009 criticalPath range-reversed-time.ozen:2:8-2:18 args=["30 s"]: The cr
 --> range-reversed-time.ozen:2
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
+info ASM013 callForm range-reversed-time.ozen:6:15-6:46 args=["fry(egg |> crack, 5 min..3 min)", "egg |> crack |> fry(5 min..3 min)"]: fry(egg |> crack, 5 min..3 min) is written in call form; write egg |> crack |> fry(5 min..3 min)
+--> range-reversed-time.ozen:6
+ |   let fried = fry(egg |> crack, 5 min..3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP033 reversedRange range-reversed-time.ozen:6:33-6:45 args=["5 min..3 min"]: The range 5 min..3 min runs from high to low; write the smaller end first
 --> range-reversed-time.ozen:6
  |   let fried = fry(egg |> crack, 5 min..3 min)
  |                                 ^~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

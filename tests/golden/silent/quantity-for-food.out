@@ -2,9 +2,13 @@ info SCH009 criticalPath quantity-for-food.ozen:2:8-2:13 args=["120 s"]: The cri
 --> quantity-for-food.ozen:2
  | recipe salad {
  |        ^~~~~
+info ASM013 callForm quantity-for-food.ozen:6:3-6:14 args=["peel(5 min)", "5 min |> peel"]: peel(5 min) is written in call form; write 5 min |> peel
+--> quantity-for-food.ozen:6
+ |   peel(5 min)
+ |   ^~~~~~~~~~~
 error TYP015 type quantity-for-food.ozen:6:8-6:13 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> quantity-for-food.ozen:6
  |   peel(5 min)
  |        ^~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

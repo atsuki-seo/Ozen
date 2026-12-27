@@ -2,5 +2,9 @@ info SCH009 criticalPath served-done.ozen:1:8-1:17 args=["1200 s"]: The critical
 --> served-done.ozen:1
  | recipe boiledEgg {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+info ASM013 callForm served-done.ozen:3:28-3:51 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> served-done.ozen:3
+ |   let boiled = egg |> boil(boilWater(boilingWater), 10 min)
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=2
 exit 0

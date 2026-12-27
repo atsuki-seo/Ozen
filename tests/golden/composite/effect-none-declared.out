@@ -2,6 +2,10 @@ info SCH009 criticalPath effect-none-declared.ozen:2:8-2:19 args=["30 s"]: The c
 --> effect-none-declared.ozen:2
  | recipe seasonedOil {
  |        ^~~~~~~~~~~
+info ASM013 callForm effect-none-declared.ozen:7:3-7:22 args=["season(oil, pepper)", "oil |> season(pepper)"]: season(oil, pepper) is written in call form; write oil |> season(pepper)
+--> effect-none-declared.ozen:7
+ |   season(oil, pepper)
+ |   ^~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath effect-none-declared.ozen:9:8-9:21 args=["30 s"]: The critical path is 30 s
 --> effect-none-declared.ozen:9
  | recipe saltedLettuce {
@@ -10,5 +14,9 @@ info SCH009 criticalPath effect-none-declared.ozen:16:8-16:17 args=["120 s"]: Th
 --> effect-none-declared.ozen:16
  | recipe saltInOil {
  |        ^~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+info ASM013 callForm effect-none-declared.ozen:21:3-21:19 args=["mix([salt, oil])", "[salt, oil] |> mix"]: mix([salt, oil]) is written in call form; write [salt, oil] |> mix
+--> effect-none-declared.ozen:21
+ |   mix([salt, oil])
+ |   ^~~~~~~~~~~~~~~~
+result ok errors=0 warnings=0 infos=5
 exit 0

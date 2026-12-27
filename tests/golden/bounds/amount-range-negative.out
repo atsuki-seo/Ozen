@@ -10,5 +10,9 @@ error TYP021 nonPositiveAmount amount-range-negative.ozen:4:13-4:24 args=["peppe
 --> amount-range-negative.ozen:4
  |     pepper: -0.5..0.8 g
  |             ^~~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+info ASM013 callForm amount-range-negative.ozen:6:15-6:38 args=["combine([salt, pepper])", "[salt, pepper] |> combine"]: combine([salt, pepper]) is written in call form; write [salt, pepper] |> combine
+--> amount-range-negative.ozen:6
+ |   let mixed = combine([salt, pepper])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~
+result error errors=2 warnings=0 infos=2
 exit 1

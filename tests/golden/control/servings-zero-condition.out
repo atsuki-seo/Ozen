@@ -2,6 +2,10 @@ error NAM012 arity servings-zero-condition.ozen:15:17-15:26 args=["fry", "time"]
 --> servings-zero-condition.ozen:15
  |     let first = fry(rice)
  |                 ^~~~~~~~~
+info ASM013 callForm servings-zero-condition.ozen:27:3-27:16 args=["discard(rice)", "rice |> discard"]: discard(rice) is written in call form; write rice |> discard
+--> servings-zero-condition.ozen:27
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
 error NAM001 undefined servings-zero-condition.ozen:28:10-28:18 args=["servings"]: servings is not defined
 --> servings-zero-condition.ozen:28
  |   repeat servings { let apple = wash(rice) }
@@ -10,5 +14,5 @@ error TYP012 rangeViolation <options>:2:13-2:14 args=["servings", "0", "1.."]: T
 --> <options>:2
  |   servings: 0
  |             ^
-result error errors=3 warnings=0 infos=0
+result error errors=3 warnings=0 infos=1
 exit 1

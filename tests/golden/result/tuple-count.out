@@ -6,5 +6,9 @@ error TYP019 outputMismatch tuple-count.ozen:6:17-6:48 args=["three", "(Buri<bac
 --> tuple-count.ozen:6
  | recipe three -> (Buri<back>, Buri<belly>, Buri) {
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+info ASM013 callForm tuple-count.ozen:10:23-10:34 args=["halve(fish)", "fish |> halve"]: halve(fish) is written in call form; write fish |> halve
+--> tuple-count.ozen:10
+ |   let (back, belly) = halve(fish)
+ |                       ^~~~~~~~~~~
+result error errors=1 warnings=0 infos=2
 exit 1

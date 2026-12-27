@@ -18,6 +18,14 @@ error SAF007 soilServed ordered-no-regress.ozen:4:19-4:110 args=["Potato"]: The 
 --> ordered-no-regress.ozen:4
  |   let parboiled = potato |> boil(boilWater(boilingWater), 20 min) |> parboil(boilWater(boilingWater2), 5 min)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm ordered-no-regress.ozen:4:34-4:57 args=["boilWater(boilingWater)", "boilingWater |> boilWater"]: boilWater(boilingWater) is written in call form; write boilingWater |> boilWater
+--> ordered-no-regress.ozen:4
+ |   let parboiled = potato |> boil(boilWater(boilingWater), 20 min) |> parboil(boilWater(boilingWater2), 5 min)
+ |                                  ^~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm ordered-no-regress.ozen:4:78-4:102 args=["boilWater(boilingWater2)", "boilingWater2 |> boilWater"]: boilWater(boilingWater2) is written in call form; write boilingWater2 |> boilWater
+--> ordered-no-regress.ozen:4
+ |   let parboiled = potato |> boil(boilWater(boilingWater), 20 min) |> parboil(boilWater(boilingWater2), 5 min)
+ |                                                                              ^~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=4
 exit 1

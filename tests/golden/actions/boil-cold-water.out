@@ -2,9 +2,13 @@ info SCH009 criticalPath boil-cold-water.ozen:2:8-2:17 args=["600 s"]: The criti
 --> boil-cold-water.ozen:2
  | recipe coldStart {
  |        ^~~~~~~~~
+info ASM013 callForm boil-cold-water.ozen:7:16-7:40 args=["boil(egg, water, 10 min)", "egg |> boil(water, 10 min)"]: boil(egg, water, 10 min) is written in call form; write egg |> boil(water, 10 min)
+--> boil-cold-water.ozen:7
+ |   let cooked = boil(egg, water, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired boil-cold-water.ozen:7:26-7:31 args=["boil", "water", "water"]: water is not in the state that boil needs for water
 --> boil-cold-water.ozen:7
  |   let cooked = boil(egg, water, 10 min)
  |                          ^~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

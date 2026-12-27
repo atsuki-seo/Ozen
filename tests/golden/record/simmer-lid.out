@@ -30,21 +30,49 @@ error REC004 positionMissing simmer-lid.ozen:9:3-9:63 args=["peel"]: peel has no
 --> simmer-lid.ozen:9
  |   let unsaid = simmer([cut(peel(a), slice, 3 mm), wa], 10 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-lid.ozen:9:16-9:63 args=["simmer([cut(peel(a), slice, 3 mm), wa], 10 min)", "[cut(peel(a), slice, 3 mm), wa] |> simmer(10 min)"]: simmer([cut(peel(a), slice, 3 mm), wa], 10 min) is written in call form; write [cut(peel(a), slice, 3 mm), wa] |> simmer(10 min)
+--> simmer-lid.ozen:9
+ |   let unsaid = simmer([cut(peel(a), slice, 3 mm), wa], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument simmer-lid.ozen:9:16-9:63 args=["simmer", "heat", "low"]: simmer takes heat from its definition (low); write the value, [any amount] or [unstated]
 --> simmer-lid.ozen:9
  |   let unsaid = simmer([cut(peel(a), slice, 3 mm), wa], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-lid.ozen:9:24-9:49 args=["cut(peel(a), slice, 3 mm)", "peel(a) |> cut(slice, 3 mm)"]: cut(peel(a), slice, 3 mm) is written in call form; write peel(a) |> cut(slice, 3 mm)
+--> simmer-lid.ozen:9
+ |   let unsaid = simmer([cut(peel(a), slice, 3 mm), wa], 10 min)
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-lid.ozen:9:28-9:35 args=["peel(a)", "a |> peel"]: peel(a) is written in call form; write a |> peel
+--> simmer-lid.ozen:9
+ |   let unsaid = simmer([cut(peel(a), slice, 3 mm), wa], 10 min)
+ |                            ^~~~~~~
 error REC004 positionMissing simmer-lid.ozen:10:3-10:78 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> simmer-lid.ozen:10
  |   let covered = simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-lid.ozen:10:17-10:78 args=["simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered)", "[cut(peel(b), slice, 3 mm), wb] |> simmer(10 min, lid: covered)"]: simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered) is written in call form; write [cut(peel(b), slice, 3 mm), wb] |> simmer(10 min, lid: covered)
+--> simmer-lid.ozen:10
+ |   let covered = simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument simmer-lid.ozen:10:17-10:78 args=["simmer", "heat", "low"]: simmer takes heat from its definition (low); write the value, [any amount] or [unstated]
 --> simmer-lid.ozen:10
  |   let covered = simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-lid.ozen:10:25-10:50 args=["cut(peel(b), slice, 3 mm)", "peel(b) |> cut(slice, 3 mm)"]: cut(peel(b), slice, 3 mm) is written in call form; write peel(b) |> cut(slice, 3 mm)
+--> simmer-lid.ozen:10
+ |   let covered = simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered)
+ |                         ^~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm simmer-lid.ozen:10:29-10:36 args=["peel(b)", "b |> peel"]: peel(b) is written in call form; write b |> peel
+--> simmer-lid.ozen:10
+ |   let covered = simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered)
+ |                             ^~~~~~~
 error REC004 positionMissing simmer-lid.ozen:11:3-11:36 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> simmer-lid.ozen:11
  |   let dish = mix([unsaid, covered])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=11 warnings=0 infos=1
+info ASM013 callForm simmer-lid.ozen:11:14-11:36 args=["mix([unsaid, covered])", "[unsaid, covered] |> mix"]: mix([unsaid, covered]) is written in call form; write [unsaid, covered] |> mix
+--> simmer-lid.ozen:11
+ |   let dish = mix([unsaid, covered])
+ |              ^~~~~~~~~~~~~~~~~~~~~~
+result error errors=11 warnings=0 infos=8
 exit 1

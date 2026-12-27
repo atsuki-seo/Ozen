@@ -6,9 +6,13 @@ error TYP001 dimension untaken-dimension.ozen:7:27-7:30 args=["Mass", "Time"]: T
 --> untaken-dimension.ozen:7
  |     let fried = fry(rice, 5 g)
  |                           ^~~
+info ASM013 callForm untaken-dimension.ozen:9:18-9:28 args=["wash(rice)", "rice |> wash"]: wash(rice) is written in call form; write rice |> wash
+--> untaken-dimension.ozen:9
+ |     let washed = wash(rice)
+ |                  ^~~~~~~~~~
 error SAF001 undercooked untaken-dimension.ozen:9:18-9:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> untaken-dimension.ozen:9
  |     let washed = wash(rice)
  |                  ^~~~~~~~~~
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1

@@ -5,9 +5,13 @@ info SCH009 criticalPath alias-name-in-diag.ozen:2:8-2:16 args=["180 s"]: The cr
 --> alias-name-in-diag.ozen:2
  | recipe yakiniku {
  |        ^~~~~~~~
+info ASM013 callForm alias-name-in-diag.ozen:4:16-4:41 args=["cut(karubi, style: slice)", "karubi |> cut(style: slice)"]: cut(karubi, style: slice) is written in call form; write karubi |> cut(style: slice)
+--> alias-name-in-diag.ozen:4
+ |   let sliced = cut(karubi, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked alias-name-in-diag.ozen:4:16-4:41 args=["Karubi", "raw"]: Karubi is undercooked (raw)
 --> alias-name-in-diag.ozen:4
  |   let sliced = cut(karubi, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -18,9 +18,17 @@ error REC004 positionMissing until-unstated.ozen:4:3-4:90 args=["cut"]: cut has 
 --> until-unstated.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-unstated.ozen:4:16-4:90 args=["simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])", "cut(pork, slice, size: 3 mm) |> simmer(20 min, heat: low, until: [unstated])"]: simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated]) is written in call form; write cut(pork, slice, size: 3 mm) |> simmer(20 min, heat: low, until: [unstated])
+--> until-unstated.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm until-unstated.ozen:4:23-4:51 args=["cut(pork, slice, size: 3 mm)", "pork |> cut(slice, size: 3 mm)"]: cut(pork, slice, size: 3 mm) is written in call form; write pork |> cut(slice, size: 3 mm)
+--> until-unstated.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP024 unstatedPlace until-unstated.ozen:4:79-4:89: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> until-unstated.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])
  |                                                                               ^~~~~~~~~~
-result error errors=5 warnings=0 infos=1
+result error errors=5 warnings=0 infos=3
 exit 1

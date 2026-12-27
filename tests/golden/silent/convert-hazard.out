@@ -2,6 +2,10 @@ info SCH009 criticalPath convert-hazard.ozen:10:8-10:15 args=["270 s"]: The crit
 --> convert-hazard.ozen:10
  | recipe hamburg {
  |        ^~~~~~~
+info ASM013 callForm convert-hazard.ozen:16:15-16:39 args=["shapePatty(beaten, pork)", "beaten |> shapePatty(pork)"]: shapePatty(beaten, pork) is written in call form; write beaten |> shapePatty(pork)
+--> convert-hazard.ozen:16
+ |   let patty = shapePatty(beaten, pork)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked convert-hazard.ozen:18:36-18:41 args=["Patty", "raw"]: Patty is undercooked (raw)
 --> convert-hazard.ozen:18
  |     plate perPerson on FlatPlate { patty }
@@ -10,9 +14,13 @@ info SCH009 criticalPath convert-hazard.ozen:29:8-29:14 args=["180 s"]: The crit
 --> convert-hazard.ozen:29
  | recipe spread {
  |        ^~~~~~
+info ASM013 callForm convert-hazard.ozen:34:15-34:40 args=["grindPaste(chicken, salt)", "chicken |> grindPaste(salt)"]: grindPaste(chicken, salt) is written in call form; write chicken |> grindPaste(salt)
+--> convert-hazard.ozen:34
+ |   let paste = grindPaste(chicken, salt)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked convert-hazard.ozen:36:36-36:41 args=["Paste", "raw"]: Paste is undercooked (raw)
 --> convert-hazard.ozen:36
  |     plate perPerson on FlatPlate { paste }
  |                                    ^~~~~
-result error errors=2 warnings=0 infos=2
+result error errors=2 warnings=0 infos=4
 exit 1

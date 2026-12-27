@@ -9,6 +9,10 @@ info ASM007 provisionalValue allergen-mixture.ozen:8:15-8:35 args=["mix"]: The t
 --> allergen-mixture.ozen:8
  |   let mixed = mix([naan, lettuce])
  |               ^~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm allergen-mixture.ozen:8:15-8:35 args=["mix([naan, lettuce])", "[naan, lettuce] |> mix"]: mix([naan, lettuce]) is written in call form; write [naan, lettuce] |> mix
+--> allergen-mixture.ozen:8
+ |   let mixed = mix([naan, lettuce])
+ |               ^~~~~~~~~~~~~~~~~~~~
 info SCH006 washInserted allergen-mixture.ozen:20:16-20:45 args=["bowl#1", "allergen(wheat)"]: A wash of bowl#1 was inserted (dirt: allergen(wheat))
 --> allergen-mixture.ozen:20
  |   let tossed = cabbage |> rest(5 min) |> mix
@@ -17,7 +21,7 @@ info ASM002 noPlating allergen-mixture.ozen:22:6-22:15 args=["naanLunch"]: naanL
 --> allergen-mixture.ozen:22
  | menu naanLunch(people: 2) {
  |      ^~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0
 schedule soloLunch level=2 cooks=1
   0..120 (30) %2 mix by cook1 [bowl#1]
@@ -29,6 +33,10 @@ info ASM007 provisionalValue allergen-mixture.ozen:14:15-14:24 args=["mix"]: The
 --> allergen-mixture.ozen:14
  |   let mixed = mix(naan)
  |               ^~~~~~~~~
+info ASM013 callForm allergen-mixture.ozen:14:15-14:24 args=["mix(naan)", "naan |> mix"]: mix(naan) is written in call form; write naan |> mix
+--> allergen-mixture.ozen:14
+ |   let mixed = mix(naan)
+ |               ^~~~~~~~~
 info SCH006 washInserted allergen-mixture.ozen:20:16-20:45 args=["bowl#1", "allergen(wheat)"]: A wash of bowl#1 was inserted (dirt: allergen(wheat))
 --> allergen-mixture.ozen:20
  |   let tossed = cabbage |> rest(5 min) |> mix
@@ -37,5 +45,5 @@ info ASM002 noPlating allergen-mixture.ozen:25:6-25:15 args=["soloLunch"]: soloL
 --> allergen-mixture.ozen:25
  | menu soloLunch(people: 2) {
  |      ^~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

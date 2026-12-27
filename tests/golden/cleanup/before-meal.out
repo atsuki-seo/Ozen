@@ -5,9 +5,13 @@ schedule dinner level=2 cooks=2
   120..180 (150) wipe counter#1 after use by cook1 [counter#1]
   serve main at 180
   total 180
+info ASM013 callForm before-meal.ozen:22:17-22:30 args=["trim(lettuce)", "lettuce |> trim"]: trim(lettuce) is written in call form; write lettuce |> trim
+--> before-meal.ozen:22
+ |   let trimmed = trim(lettuce)
+ |                 ^~~~~~~~~~~~~
 info ASM007 provisionalValue before-meal.ozen:27:5-27:48 args=["plate"]: The time to plate is a provisional value
 --> before-meal.ozen:27
  |     plate perPerson on FlatPlate { saladPlate }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0

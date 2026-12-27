@@ -2,6 +2,10 @@ error LIN006 unended severity-conflict.ozen:6:17-6:21 args=["rest", "Rice"]: res
 --> severity-conflict.ozen:6
  |   let (portion, rest) = split(rice, 100 g)
  |                 ^~~~
+info ASM013 callForm severity-conflict.ozen:7:16-7:29 args=["wash(portion)", "portion |> wash"]: wash(portion) is written in call form; write portion |> wash
+--> severity-conflict.ozen:7
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
 error SAF001 undercooked severity-conflict.ozen:7:16-7:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> severity-conflict.ozen:7
  |   let washed = wash(portion)
@@ -10,5 +14,5 @@ error NAM014 duplicateArgument severity-conflict.ozen:11:10-11:17 args=["Options
 --> severity-conflict.ozen:11
  |   deny: [unended]
  |          ^~~~~~~
-result error errors=3 warnings=0 infos=0
+result error errors=3 warnings=0 infos=1
 exit 1

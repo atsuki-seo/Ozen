@@ -14,6 +14,10 @@ error SAF008 safetyUnknown read-first-doneness.ozen:18:5-18:23 args=["Hamhock", 
 --> read-first-doneness.ozen:18
  |     ham: Hamhock 200 g
  |     ^~~~~~~~~~~~~~~~~~
+info ASM013 callForm read-first-doneness.ozen:20:16-20:38 args=["cut(ham, style: slice)", "ham |> cut(style: slice)"]: cut(ham, style: slice) is written in call form; write ham |> cut(style: slice)
+--> read-first-doneness.ozen:20
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked read-first-doneness.ozen:20:16-20:38 args=["Hamhock", "raw"]: Hamhock is undercooked (raw)
 --> read-first-doneness.ozen:20
  |   let sliced = cut(ham, style: slice)
@@ -26,6 +30,10 @@ error SAF008 safetyUnknown read-first-doneness.ozen:24:5-24:26 args=["Hamshank",
 --> read-first-doneness.ozen:24
  |     shank: Hamshank 200 g
  |     ^~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm read-first-doneness.ozen:26:16-26:40 args=["cut(shank, style: slice)", "shank |> cut(style: slice)"]: cut(shank, style: slice) is written in call form; write shank |> cut(style: slice)
+--> read-first-doneness.ozen:26
+ |   let sliced = cut(shank, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath read-first-doneness.ozen:28:8-28:20 args=["180 s"]: The critical path is 180 s
 --> read-first-doneness.ozen:28
  | recipe chickenPlate {
@@ -34,9 +42,13 @@ error NAM014 duplicateArgument read-first-doneness.ozen:30:37-30:51 args=["Chick
 --> read-first-doneness.ozen:30
  |     chicken: Chicken<doneness: raw, doneness: done> 200 g
  |                                     ^~~~~~~~~~~~~~
+info ASM013 callForm read-first-doneness.ozen:32:16-32:42 args=["cut(chicken, style: slice)", "chicken |> cut(style: slice)"]: cut(chicken, style: slice) is written in call form; write chicken |> cut(style: slice)
+--> read-first-doneness.ozen:32
+ |   let sliced = cut(chicken, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked read-first-doneness.ozen:32:16-32:42 args=["Chicken", "raw"]: Chicken is undercooked (raw)
 --> read-first-doneness.ozen:32
  |   let sliced = cut(chicken, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=7 warnings=0 infos=3
+result error errors=7 warnings=0 infos=6
 exit 1
