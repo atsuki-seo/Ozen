@@ -1,12 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-# Checks the IR of every golden and sample that checks without errors: each op node has an input
-# for each food parameter of its action and, when the action gives one value, an output type; each
-# plate node has an input.
-# With --validate-only, it validates every JSON result against the result schema instead. An entry
-# that gives no JSON result counts as a problem.
-
 import argparse
 import concurrent.futures
 import json

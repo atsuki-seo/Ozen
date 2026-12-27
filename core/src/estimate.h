@@ -18,8 +18,6 @@ const char *ozni_est_field_name(ozni_est_field_id id);
 
 #define EST_FIELD(id) ozni_est_field_name(OZNI_F_##id)
 
-/* The names that only the estimates read (estimate_items.def), read as lang.h reads the base table's: ITEM for a row
-   with the owner _, ITEM_OF for a value and ITEM_OWNER for the name of the value's owner. */
 typedef enum ozni_item : uint8_t {
 #define OZNI_LANG(name, kind, owner, use) OZNI_ITEM_##owner##_##name,
 #include "estimate_items.def"
@@ -35,7 +33,6 @@ const char *ozni_item_name(ozni_item id);
 
 struct sema;
 
-/* What a model reads of a leaf, computed by the analysis from a copy of the check's food. */
 typedef struct ozni_est_part {
   ozni_index file;
   ozni_index node;
@@ -60,18 +57,16 @@ typedef struct ozni_est_volume {
   bool liquid;
 } ozni_est_volume;
 
-/* The analysis' results for one record of the check, in the order of the records. */
 typedef struct ozni_est_result {
-  bool estimated;  /* an until: step whose time the estimates give */
-  bool waiting;    /* a wait whose time adds to the waits before it */
-  bool hazard;     /* a wait of a hazardous food, judged at the last step of its chain */
-  bool continued;  /* a wait a later wait of the same food continues */
-  uint8_t flow;    /* a flow record's ozni_est_flow */
-  ozni_index type; /* the hazardous leaf of a wait */
+  bool estimated;
+  bool waiting;
+  bool hazard;
+  bool continued;
+  uint8_t flow;
+  ozni_index type;
   ozni_ival waited;
 } ozni_est_result;
 
-/* A step with until: whose time the analysis estimated: its IR node, the record slot of its time, and the time. */
 typedef struct ozni_est_step {
   ozni_index irn;
   uint32_t rslot;
@@ -80,15 +75,13 @@ typedef struct ozni_est_step {
 
 struct sema_estimates {
   uint32_t est_done;
-  uint32_t entry_steps;        /* the first of estimated_steps that the entry being run estimated */
-  ozni_table *estimated_steps; /* ozni_est_step, in the order of the records */
+  uint32_t entry_steps;
+  ozni_table *estimated_steps;
   ozni_table *results;
 };
 
-/* The names of the sources a model's result read, made on the first name it adds. A copy of the struct shares the
-   table, so a result is copied only from one no longer read. */
 typedef struct ozni_est_sources {
-  ozni_table *names; /* ozni_index */
+  ozni_table *names;
 } ozni_est_sources;
 
 typedef struct ozni_est_until {
@@ -129,7 +122,6 @@ void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
                          ozni_index heat, const ozni_est_part *parts, uint32_t n, ozni_est_until *out);
 void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action,
                            const ozni_est_part *parts, uint32_t n, ozni_ival time, ozni_est_written *out);
-/* Whether the estimates give a time for the action to take the leaf to its part's stage. */
 bool ozni_estimate_heating_known(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action,
                                  const ozni_est_part *part);
 void ozni_estimate_evaporation(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index heat,
@@ -153,11 +145,7 @@ void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
 void ozni_estimates_note(ozni_ctx *c, const ozni_est_sources *used);
 ozni_est_flow ozni_estimate_flow(const ozni_est_volume *leaves, uint32_t n);
 void ozni_sema_estimate_stage(struct sema *s);
-/* The time of the IR node irn (1-based), or of its variant (an index of the graph's variants, NONE for the node): the
-   estimate where the analysis estimated the step and the check left that time to it, else the time the check wrote.
-   False when the time stays unknown. */
 bool ozni_estimate_step_time(const struct sema *s, ozni_index irn, uint32_t variant, ozni_rat *lo, ozni_rat *hi);
-/* Whether the record slot of the entry being run holds a time that the analysis estimated. */
 bool ozni_estimate_slot(const struct sema *s, uint32_t slot);
 void ozni_estimate_check(ozni_project *pr, bool bundled);
 void ozni_estimate_check_values(struct sema *s, ozni_project *pr, bool bundled);

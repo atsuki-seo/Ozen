@@ -122,7 +122,6 @@ static ozni_index source_at(const ozni_est_sources *used, uint32_t k) {
   return *(const ozni_index *)ozni_table_get(used->names, k);
 }
 
-/* Drops the names added after the first kept, when the value that cited them is not used. */
 static void keep_sources(ozni_est_sources *used, uint32_t kept) {
   if (used->names != nullptr) {
     ozni_table_truncate(used->names, kept);
@@ -393,7 +392,6 @@ void ozni_estimate_evaporation(struct sema *s, ozni_ctx *c, const ozni_project *
     }
     any = true;
   }
-  // The std's base units are g and ml, so the two values compare a gram with a millilitre.
   if (!any || ozni_rat_cmp(mass.hi, volume.lo) > 0) {
     return;
   }

@@ -485,7 +485,6 @@ static bool serve_everyone(sema *s, const ozni_node *mk, ozni_index rfile, const
   return unfit;
 }
 
-/* The places of a make's arguments servings and people, which a count in the made recipe reports. */
 static void made_count_places(sema *s, const ozni_index *pnames, uint32_t np, const ozni_index *anodes, const bool *set,
                               count_at *servings_at, count_at *people_at) {
   *servings_at = *people_at = (count_at){0};

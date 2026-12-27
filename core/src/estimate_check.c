@@ -398,8 +398,6 @@ static void limit_of(struct sema *s, est_check *e, ozni_index property) {
   }
 }
 
-/* The values of the estimates' properties (riseTime, evaporationRate, waitLimit) and the order of the ends of each range
-   in an estimates section, in the modules of the std (bundled) or of the project. */
 void ozni_estimate_check_values(struct sema *s, ozni_project *pr, bool bundled) {
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);

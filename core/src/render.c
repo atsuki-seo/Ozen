@@ -5,8 +5,6 @@
 #include "render.h"
 #include "text.h"
 
-/* Chains such as a + b + c are parsed iteratively and do not count toward the parse depth, so the
-   dump bounds its own recursion to keep the C stack small. */
 enum { OZNI_DUMP_DEPTH = 1024 };
 
 typedef struct pos {

@@ -43,7 +43,6 @@ expect() {
   fi
 }
 
-# ---- spdx ----
 spdx_repo() {
   local r; r=$(new_repo); mkdir -p "$r/scripts"
   printf '#!/bin/sh\nif [ "${1:-}" = --list ]; then printf "a\\nb\\nc\\n"; exit 0; fi\necho "spdx: %s files checked, 0 missing, 0 wrong"\n' "$1" > "$r/scripts/check-spdx.sh"
@@ -102,7 +101,6 @@ expect notice-good "$(notice_repo ok)" notice 0 '^notice: 6 items, 0 failed$'
 expect notice-no-sha "$(notice_repo nosha)" notice 1 '^notice: 5 items, 1 failed$' '^FAIL  SHA-256'
 expect notice-empty-input "$(new_repo)" notice 1 '^notice: 0 items, 6 failed$'
 
-# ---- no-third-party ----
 third_party() {
   local r i; r=$(new_repo); mkdir -p "$r/scripts"
   for i in $(seq 1 19); do echo "vendor$i"; done > "$r/scripts/rc-third-party.txt"
@@ -117,7 +115,6 @@ expect third-party-broken-pattern "$(third_party 'vendor20(' 'plain text')" no-t
 expect third-party-few-patterns "$(third_party '' 'plain text')" no-third-party 1 '^no-third-party: 2 items, 1 failed$' '^FAIL  patterns >= 20'
 expect third-party-empty-input "$(new_repo)" no-third-party 1 '^no-third-party: [0-9]+ items, [1-9][0-9]* failed$'
 
-# ---- public ----
 PERSONAL=/fixture-hom; PERSONAL=${PERSONAL}e/someone
 # public_repo PATTERN TEXT [MESSAGE]: a list of PATTERN and a second pattern, a file of TEXT, one commit of MESSAGE.
 public_repo() {
@@ -149,7 +146,6 @@ expect public-bad-regex "$(public_repo '/fixture-hom[z-a]/' 'plain text')" publi
 expect public-outside-subset "$(public_repo '/fixture-hom.*/' 'plain text')" public 1 '^public: [1-9][0-9]* items, 1 failed$' \
   '^      \| scripts/personal-patterns.txt:2: not literal characters and bracket expressions'
 
-# ---- agent-settings ----
 agent_repo() {
   local r; r=$(new_repo); mkdir -p "$r/.claude" "$r/scripts"
   echo "commits use $NR" > "$r/CLAUDE.md"
@@ -167,7 +163,6 @@ expect agent-good "$(agent_repo ok)" agent-settings 0 '^agent-settings: 5 items,
 expect agent-allow-writes "$(agent_repo writes)" agent-settings 1 '^agent-settings: 4 items, 1 failed$' '^FAIL  writing commands'
 expect agent-empty-input "$(new_repo)" agent-settings 1 '^agent-settings: [0-9]+ items, [1-9][0-9]* failed$'
 
-# ---- setup ----
 setup_repo() {
   local r; r=$(new_repo); mkdir -p "$r/scripts" "$r/.githooks"
   echo "$1" > "$r/scripts/setup.sh"
@@ -182,7 +177,6 @@ expect setup-good "$(setup_repo 'git config core.hooksPath .githooks')" setup 0 
 expect setup-installs "$(setup_repo 'sudo apt-get install foo')" setup 1 '^setup: 3 items, 1 failed$' '^FAIL  install commands'
 expect setup-empty-input "$(new_repo)" setup 1 '^setup: 2 items, 3 failed$'
 
-# ---- workflows ----
 wf_repo() {
   local r; r=$(new_repo)
   mkdir -p "$r/.github/workflows" "$r/scripts" "$r/ci"
@@ -278,7 +272,6 @@ expect wait-tag-if-runs "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' "
 r=$(wait_repo 7800 140); job_set "$r" ci.yml gate if "github.actor == 'someone'"
 expect wait-if-unread "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' "^FAIL  ci: the if of gate, read on a v\* tag: "
 
-# ---- lint-budget ----
 budget_repo() { # LINT-TIME-CONTENT (@HEAD: the commit's SHA; none: no file); its goals.sh leaves a mark if run
   local r; r=$(new_repo); mkdir -p "$r/scripts"
   printf '#!/bin/sh\ntouch ran\nexit 1\n' > "$r/scripts/goals.sh"; chmod +x "$r/scripts/goals.sh"
@@ -299,7 +292,6 @@ expect lint-budget-no-goals "$(budget_repo $'@HEAD\nlint: 0 goals, 500 ms')" "li
 expect lint-budget-unreadable "$(budget_repo $'@HEAD\nlint goals')" "lint-budget 20000" 1 '^lint-budget: 1 items, 1 failed$' "^FAIL  lint line: 'lint goals'$"
 expect lint-budget-empty-input "$(new_repo)" "lint-budget 20000" 1 '^lint-budget: [0-9]+ items, [1-9][0-9]* failed$'
 
-# ---- rulesync ----
 rulesync_repo() {
   local r; r=$(new_repo); mkdir -p "$r/scripts" "$r/.rulesync/rules"
   printf 'CLAUDE.md\nAGENTS.md\n' > "$r/scripts/agent-outputs.txt"
@@ -315,7 +307,6 @@ expect rulesync-good "$(rulesync_repo 'exit 0')" rulesync 0 '^rulesync: 9 items,
 expect rulesync-check-fails "$(rulesync_repo '[ "$2" = --check ] && exit 1; exit 0')" rulesync 1 '^rulesync: 9 items, 1 failed$' '^FAIL  generate --check'
 expect rulesync-empty-input "$(new_repo)" rulesync 1 '^rulesync: [0-9]+ items, [1-9][0-9]* failed$'
 
-# ---- release-published ----
 mkdir -p "$work/bin" "$work/dl/pkg/ozen-0.1.0/bin"
 printf '#!/bin/sh\necho "ozen 0.1.0"\n' > "$work/dl/pkg/ozen-0.1.0/bin/ozen"; chmod +x "$work/dl/pkg/ozen-0.1.0/bin/ozen"
 tar czf "$work/dl/ozen-0.1.0-linux-x86_64.tar.gz" -C "$work/dl/pkg" ozen-0.1.0
@@ -352,7 +343,6 @@ run_release release-run-failed "$ASSETS" "9 failure" reference/ai-guide.md 1 '^r
 run_release release-no-guide "$ASSETS" "9 success" "" 1 '^release-published: 4 items, 1 failed$' '^FAIL  guide at the tag'
 run_release release-empty-input "" "" "" 1 '^release-published: [0-9]+ items, [1-4] failed$'
 
-# ---- version ----
 # version_repo STD SARIF-OUT BINARY [ESTIMATES-OUT [BUNDLE-HEADER-LINE]]
 version_repo() {
   local r; r=$(new_repo); mkdir -p "$r/stdlib" "$r/tests/golden/api" "$r/tests/golden/bundle/head" "$r/build/core-gcc-release"
@@ -383,7 +373,6 @@ expect estimates-literal-in-bundle-header "$(version_repo 0.1.0 '{{STD_VERSION}}
   version 1 '^version: 17 items, 1 failed$' '^FAIL  literal estimates version'
 expect version-empty-input "$(new_repo)" version 1 '^version: [0-9]+ items, [1-9][0-9]* failed$'
 
-# ---- est-version ----
 # est_repo TAG: a commit of VERSION 0.1.0, estimates 0.1.0 and two definition files, tagged TAG unless it is empty.
 est_repo() {
   local r; r=$(new_repo); mkdir -p "$r/estimates"
@@ -452,7 +441,6 @@ expect selftests-good "$(selftests_repo 'echo "selftests: 3 scripts, 0 without t
 expect selftests-failing "$(selftests_repo 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 2 excused, 1 failed"; exit 1')" selftests 1 '^selftests: 2 items, 1 failed$' '^      \| failed: scripts/a.sh'
 expect selftests-empty-input "$(new_repo)" selftests 1 '^selftests: [0-9]+ items, [1-9][0-9]* failed$'
 
-# ---- tools-ci ----
 tools_ci() {
   local r; r=$(new_repo)
   mkdir -p "$r/scripts" "$r/ci" "$r/art/tools-linux" "$r/art/tools-ios"
@@ -477,7 +465,6 @@ r=$(tools_ci); tci tools-ci-ran "$r" "linux ios agents" "$r/art" 0 '^tools-ci: 6
 r=$(tools_ci); echo 'gcc 14.1.0' > "$r/art/tools-linux/tools.txt"; tci tools-ci-mismatch "$r" "linux ios" "$r/art" 1 '^tools-ci: 4 items, 1 failed$' '^FAIL  ci-tools'
 r=$(tools_ci); tci tools-ci-empty-input "$r" "" "$r/art" 1 '^tools-ci: 2 items, 2 failed$'
 
-# ---- noreply ----
 home=$(mktemp -d -p "$work")
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER="
 nr_repo() { # NOTES-CONTENT [LIST-CONTENT]; the list defaults to the real one

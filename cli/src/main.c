@@ -153,7 +153,6 @@ static bool stat_file(const char *path) {
 
 static int cmp_path(const void *a, const void *b) { return strcmp(*(char *const *)a, *(char *const *)b); }
 
-/* Options */
 
 typedef struct cli_options {
   const char *kitchen;
@@ -680,7 +679,6 @@ static bool condition_flags(void) {
          opt.prefer != nullptr;
 }
 
-/* Projects and declarations */
 
 typedef struct project {
   strings paths;
@@ -781,8 +779,6 @@ static const char *core_target(const char *target) {
   return alone || (t != nullptr && strcmp(t, "package.ozen") == 0) ? nullptr : target;
 }
 
-/* The core matches a FILE target with the path from the package's folder; only the file's folder is resolved, so a
-   linked file keeps its own name. */
 static char *package_path(const char *arg) {
   struct stat st;
   if (stat(arg, &st) != 0 || !S_ISREG(st.st_mode)) {
@@ -976,7 +972,6 @@ static char *cli_options_text(const char *base, size_t base_len, bool levels, si
 
 static bool result_failed(const char *json) { return strstr(json, "\"status\":\"error\"") != nullptr; }
 
-/* Text output through the core */
 
 static int emit_text(const ozni_allocator *a, char *text, int has_errors) {
   if (text == nullptr) {
@@ -1073,7 +1068,6 @@ static int json_run(const ozni_allocator *a, project *p, const char *entry, cons
   return -1;
 }
 
-/* Entries */
 
 typedef struct entry_ref {
   char *module;
@@ -1423,9 +1417,7 @@ static char *on_path(const char *argv0) {
   return nullptr;
 }
 
-/* The renderer is JavaScript next to the source tree, so it is found from the executable's real path
-   (build/<dir>/ozen); OZEN_RENDERER overrides that for installs elsewhere. macOS has no /proc/self/exe,
-   so a bare argv[0] is looked up on PATH as the shell did. */
+/* macOS has no /proc/self/exe; a bare argv[0] is resolved on PATH. */
 static char *find_renderer(const char *argv0) {
   const char *env = getenv("OZEN_RENDERER");
   if (env != nullptr) {

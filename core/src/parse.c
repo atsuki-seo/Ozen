@@ -1007,7 +1007,6 @@ static ozni_index items_into(parser *p, ozni_index parent, ozni_tok_kind close) 
   return p->failed ? 0 : parent;
 }
 
-/* Types */
 
 static ozni_index type_args(parser *p, ozni_index parent) {
   mark(p, OZNI_R_type_args);
@@ -1317,7 +1316,6 @@ static void paren_params(parser *p, ozni_index parent, bool required) {
   leave(p);
 }
 
-/* Statements */
 
 static bool block_end(parser *p) {
   if (at(p, OZNI_T_SEP)) {
@@ -1554,7 +1552,6 @@ static ozni_index block(parser *p, block_kind kind) {
   return p->failed ? 0 : finish(p, n);
 }
 
-/* Declarations */
 
 static ozni_index member(parser *p, body_kind kind) {
   mark(p, OZNI_R_member);

@@ -21,8 +21,6 @@ static const value_arg *size_arg(const value_args *args) {
   return nullptr;
 }
 
-/* What the models read of a leaf: its cut, whether it is whole, its doneness, its heat against boiling, whether it
-   is a liquid, an oil or a solid, and its volume and mass. */
 static ozni_est_part part_of(sema *s, const food *c) {
   ozni_est_part part = {.file = c->comps == nullptr ? c->file : NONE, .node = c->node};
   for (uint32_t k = 0; k < c->naxes; k++) {
@@ -70,7 +68,6 @@ static bool std_enum(sema *s, ozni_index afile, ozni_index type, const char *nam
          mod_at(s, ozni_sema_mod_of_file(s, df))->is_std;
 }
 
-/* The step's heat: the argument whose parameter has the std's type Heat. */
 static ozni_index heat_argument(sema *s, const ozni_step_record *r) {
   for (uint32_t k = 0; k < r->nargs; k++) {
     if (r->args[k].kind == V_ENUM &&
@@ -81,7 +78,6 @@ static ozni_index heat_argument(sema *s, const ozni_step_record *r) {
   return 0;
 }
 
-/* Whether the step leaves the std's Lid uncovered, which lets a liquid boil away. */
 static bool uncovered_lid(sema *s, const ozni_step_record *r) {
   for (uint32_t k = 0; k < r->nargs; k++) {
     ozni_index type = field_type_node(s, r->afile, r->args[k].param), range;
@@ -115,8 +111,6 @@ static const ozni_est_step *estimated_step(const sema *s, ozni_index irn) {
   return nullptr;
 }
 
-/* Whether the check left the time of the node, or of its variant, to the estimate of its until: target: a slot of the
-   time that waits for the target and that the definition's takes does not give. */
 static bool left_to_estimate(const sema *s, ozni_index irn, uint32_t variant) {
   for (ozni_index k = 0; s->irb.time_slots != nullptr && k < ozni_table_count(s->irb.time_slots); k++) {
     const ir_slot *t = ozni_table_get(s->irb.time_slots, k);
@@ -147,8 +141,6 @@ bool ozni_estimate_slot(const sema *s, uint32_t slot) {
   return false;
 }
 
-/* The food an until: target is read on: the first food argument, or the one the output is made from when the
-   action joins its inputs. */
 static const food *until_input(sema *s, const ozni_step_record *r) {
   const food *in = nullptr;
   for (uint32_t k = 0; k < r->nargs; k++) {
@@ -181,8 +173,7 @@ static void estimate_until(sema *s, const ozni_step_record *r, ozni_est_result *
   }
 }
 
-/* EST001: for each list the step combined, a heated leaf added with a raw one that takes longer. */
-static void estimate_order(sema *s, const ozni_step_record *r) {
+static void estimate_uneven_addition(sema *s, const ozni_step_record *r) {
   if (ozni_sema_ordered_output_arg(s, r->afile, r->anode, named(s, LANG(doneness))) == nullptr) {
     return;
   }
@@ -217,8 +208,6 @@ static void estimate_order(sema *s, const ozni_step_record *r) {
   }
 }
 
-/* The leaves of a step's food with the value of doneness the step raises each to as its stage (0 where it raises
-   none), or nullptr when the step changes the number of its leaves or raises none. */
 static ozni_est_part *raised_parts(sema *s, const ozni_step_record *r, const food *in, ozni_index **types) {
   const food *out = r->out;
   if (leaves(in) != leaves(out) || composite(in) != composite(out)) {
@@ -249,9 +238,8 @@ static ozni_est_part *raised_parts(sema *s, const ozni_step_record *r, const foo
   return any ? parts : nullptr;
 }
 
-/* EST013: a written time shorter than the time a leaf whose doneness the step raises needs. */
-static void estimate_written(sema *s, const ozni_step_record *r, const ozni_est_part *parts, const ozni_index *types,
-                             uint32_t n, ozni_ival time) {
+static void estimate_short_heating(sema *s, const ozni_step_record *r, const ozni_est_part *parts,
+                                   const ozni_index *types, uint32_t n, ozni_ival time) {
   ozni_est_written w;
   ozni_estimate_written(s, s->c, s->pr, r->action, parts, n, time, &w);
   if (!w.found) {
@@ -264,10 +252,8 @@ static void estimate_written(sema *s, const ozni_step_record *r, const ozni_est_
   }
 }
 
-/* EST016: a leaf whose doneness a step with a written time raises to a value the estimates give no time for. Two
-   leaves of one type and value say the same at the same place, and ozni_sema_report_once keeps one. */
-static void estimate_not_judged(sema *s, const ozni_step_record *r, const ozni_est_part *parts,
-                                const ozni_index *types, uint32_t n) {
+static void estimate_heating_not_judged(sema *s, const ozni_step_record *r, const ozni_est_part *parts,
+                                        const ozni_index *types, uint32_t n) {
   for (uint32_t i = 0; i < n; i++) {
     if (parts[i].stage == 0 || ozni_estimate_heating_known(s, s->c, s->pr, r->action, &parts[i])) {
       continue;
@@ -277,8 +263,7 @@ static void estimate_not_judged(sema *s, const ozni_step_record *r, const ozni_e
   }
 }
 
-/* EST015: an uncovered step whose written time boils its liquid away. */
-static void estimate_evaporation(sema *s, const ozni_step_record *r, const food *in, ozni_ival time) {
+static void estimate_liquid_boils_away(sema *s, const ozni_step_record *r, const food *in, ozni_ival time) {
   uint32_t n = leaves(in);
   ozni_est_part *parts = parts_of(s, in, n);
   if (parts == nullptr) {
@@ -295,8 +280,6 @@ static void estimate_evaporation(sema *s, const ozni_step_record *r, const food 
   }
 }
 
-/* The chain of waits on a food: a waiting step adds its time to the wait of the step that made its food, if that
-   step waited too; a wait of a hazardous food is judged at the last step of its chain. */
 static void chain_wait(sema *s, const ozni_step_record *r, uint32_t at) {
   const food *in = r->kind == OZNI_RECORD_STEP && r->heated != UINT32_MAX ? r->args[r->heated].food : nullptr;
   if (in == nullptr || r->out == nullptr || !field_on(s, r->afile, r->anode, OZNI_F_action_waits)) {
@@ -321,8 +304,7 @@ static void chain_wait(sema *s, const ozni_step_record *r, uint32_t at) {
   }
 }
 
-/* EST014: the wait of a hazardous food longer than the limit. */
-static void estimate_wait(sema *s, const ozni_step_record *r, const ozni_est_result *res) {
+static void estimate_hazard_wait(sema *s, const ozni_step_record *r, const ozni_est_result *res) {
   ozni_est_wait w;
   if (!res->hazard || res->continued || !ozni_estimate_wait(s, s->c, s->pr, res->waited, &w)) {
     return;
@@ -335,7 +317,7 @@ static void estimate_wait(sema *s, const ozni_step_record *r, const ozni_est_res
 
 static void estimate_step(sema *s, const ozni_step_record *r, ozni_est_result *res) {
   if (s->c->est.on) {
-    estimate_order(s, r);
+    estimate_uneven_addition(s, r);
   }
   estimate_until(s, r, res);
   const food *in = r->heated != UINT32_MAX ? r->args[r->heated].food : nullptr;
@@ -347,20 +329,19 @@ static void estimate_step(sema *s, const ozni_step_record *r, ozni_est_result *r
   ozni_est_part *raised = r->ntimes > 0 ? raised_parts(s, r, in, &types) : nullptr;
   for (uint32_t k = 0; k < r->ntimes; k++) {
     if (raised != nullptr) {
-      estimate_written(s, r, raised, types, leaves(in), r->times[k]);
+      estimate_short_heating(s, r, raised, types, leaves(in), r->times[k]);
     }
     if (uncovered) {
-      estimate_evaporation(s, r, in, r->times[k]);
+      estimate_liquid_boils_away(s, r, in, r->times[k]);
       uncovered = false;
     }
   }
   if (raised != nullptr) {
-    estimate_not_judged(s, r, raised, types, leaves(in));
+    estimate_heating_not_judged(s, r, raised, types, leaves(in));
   }
-  estimate_wait(s, r, res);
+  estimate_hazard_wait(s, r, res);
 }
 
-/* A plated mixture's liquid: whether its runny leaves may or must flow over its solid ones. */
 static void estimate_flow(sema *s, const ozni_step_record *r, ozni_est_result *res) {
   uint32_t n = leaves(r->plated);
   ozni_est_volume *parts = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *parts);
@@ -376,8 +357,7 @@ static void estimate_flow(sema *s, const ozni_step_record *r, ozni_est_result *r
   res->flow = ozni_estimate_flow(parts, n);
 }
 
-/* EST002: a mixture whose liquid flows, plated on a vessel that does not hold a liquid. */
-static void estimate_liquid(sema *s, const ozni_step_record *r) {
+static void estimate_liquid_on_dry_vessel(sema *s, const ozni_step_record *r) {
   const ozni_est_result *f = result_of(s, r->flow);
   if (f->flow == OZNI_EST_FLOW_NONE) {
     return;
@@ -401,7 +381,6 @@ void ozni_sema_estimate_stage(sema *s) {
       break;
     }
   }
-  // A record whose result cannot be kept is not judged, here or at a later entry.
   uint32_t kept = s->settled->results != nullptr ? ozni_table_count(s->settled->results) : 0;
   uint32_t judged = kept < count ? kept : count;
   s->c->oom = s->c->oom || judged < count;
@@ -417,7 +396,7 @@ void ozni_sema_estimate_stage(sema *s) {
     } else if (r->kind == OZNI_RECORD_FLOW && s->c->est.on) {
       estimate_flow(s, r, result_of(s, s->settled->est_done));
     } else if (r->kind == OZNI_RECORD_PLACEMENT && s->c->est.on) {
-      estimate_liquid(s, r);
+      estimate_liquid_on_dry_vessel(s, r);
     }
   }
   ozni_sema_site_leave(s, was);

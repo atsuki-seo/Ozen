@@ -115,8 +115,6 @@ static bool module_used(const bundler *b, ozni_index mi) {
   return false;
 }
 
-/* Extensions, washing rules and checks act on the whole project wherever they are written, so a
-   bundle keeps every one of them instead of following names to them. */
 static void take_global(bundler *b) {
   for (ozni_index mi = 0; mi < ozni_table_count(b->pr->modules); mi++) {
     const ozni_module *m = mod(b, mi);
@@ -135,8 +133,6 @@ static void take_global(bundler *b) {
   }
 }
 
-/* The estimates read their properties by name from the module of each step, so no name in a recipe
-   leads to a module's own property; a bundle keeps the ones each kept module would read. */
 static void take_estimates(bundler *b) {
   const char *const read[] = {ITEM(riseTime), ITEM(evaporationRate), ITEM(waitLimit)};
   for (ozni_index mi = 0; mi < ozni_table_count(b->pr->modules); mi++) {

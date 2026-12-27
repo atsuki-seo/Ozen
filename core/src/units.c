@@ -267,8 +267,6 @@ typedef struct unit_info {
   ozni_ival f;
 } unit_info;
 
-/* A walk of the units' definitions: the build resolves each unit once, with the units it is resolving on the stack; a
-   reader of the built table walks with no stack and resolves nothing. */
 typedef struct unit_walk {
   const ozni_project *pr;
   ozni_index *stack;
@@ -409,9 +407,6 @@ static void ozni_sema_unknown(sema *s, ozni_qty *q, ozni_diag_id id, ozni_index 
   diag_node(s, id, file, at, args, nargs);
 }
 
-/* The quantity a literal writes, read through the walk W; S, when not null, reports what it refuses, and the build (a
-   walk with a stack) reports an unknown unit and parts of two dimensions in a unit's value, which no check reads
-   again. */
 static bool qty_parts(unit_walk *w, sema *s, ozni_index mod, ozni_index file, ozni_index node, ozni_qty *out) {
   const ozni_node *n = unit_node(w, file, node);
   *out = (ozni_qty){0};

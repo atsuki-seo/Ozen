@@ -24,8 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
-/* Layout: a game-inventory screen. Grey bevelled panels on a dark lacquer ground, slots for inputs,
-   a crafting row for "recipe × kitchen × today → schedule". --p is one screen pixel of the GUI. */
+
 :root {
 	--p: 2px;
 	--bg: #24232a;
@@ -73,7 +72,6 @@ body {
 	font-family: var(--font);
 	font-size: 16px;
 	line-height: 1.65;
-	/* Break Japanese lines between phrases rather than inside a word. */
 	word-break: auto-phrase;
 	text-wrap: pretty;
 }
@@ -95,7 +93,7 @@ canvas.icon {
 	flex: none;
 }
 
-/* Tabs, after the creative inventory's */
+
 
 .tabs {
 	position: sticky;
@@ -159,7 +157,7 @@ a:focus-visible,
 	}
 }
 
-/* Page */
+
 
 main {
 	max-width: 1040px;
@@ -173,7 +171,7 @@ main {
 
 section { scroll-margin-top: 72px; }
 
-/* Parent groups: a title on the dark ground, like the reference's page title, then their panels */
+
 
 .group {
 	display: grid;
@@ -265,7 +263,7 @@ strong {
 }
 
 
-/* Slots and the crafting row */
+
 
 .slot {
 	position: relative;
@@ -348,7 +346,7 @@ strong {
 	.arrow { width: calc(var(--p) * 14); height: calc(var(--p) * 10); margin-top: calc(var(--p) * 7); }
 }
 
-/* Code, set like the in-game chat: dark, inset, coloured by formatting code */
+
 
 .code {
 	margin: 0;
@@ -401,10 +399,9 @@ strong {
 .in { color: var(--aqua); }
 .hl { color: var(--yellow); }
 
-/* Three type checks */
 
-/* Each column spans the heading, sentence and code rows of the parent grid, so the code
-   boxes side by side start on the same line and end on the same line. */
+
+
 .trio {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -441,7 +438,7 @@ strong {
 	.pair { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Schedule chart */
+
 
 .charts {
 	display: grid;
@@ -470,7 +467,7 @@ strong {
 
 .chart-head h3 { margin: 0; }
 
-/* The serve flag sits over the lanes' column, ending at the serve line. */
+
 .serve-flag {
 	position: absolute;
 	bottom: 0;
@@ -572,7 +569,7 @@ strong {
 
 
 
-/* Tooltip, after the game's item tooltip */
+
 
 .tooltip {
 	position: fixed;
@@ -595,7 +592,7 @@ strong {
 .tooltip .t-name { display: block; color: #fff; }
 .tooltip .t-body { display: block; color: #a8a8a8; }
 
-/* Footer */
+
 
 .footer {
 	max-width: 1040px;
@@ -961,7 +958,6 @@ strong {
 
 <script>
 (() => {
-	// 16×16 pixel icons, drawn into canvases so nothing is fetched.
 	const ICONS = {
 		tray: {
 			pal: { k: "#2b1a14", w: "#f4f2ea", r: "#9c2a22", y: "#c8963c", B: "#3a2a28", R: "#c8382e", d: "#7a1d18" },
@@ -1168,7 +1164,6 @@ strong {
 		});
 	}
 
-	// Schedules from `ozen debug schedule` (seconds from the start).
 	const TOTAL = 3600;
 	const NAMES = {
 		wash: ["洗", "米を洗う"],
@@ -1255,7 +1250,6 @@ strong {
 		charts.append(wrap);
 	}
 
-	// Tooltip, after the game's: follows the pointer, and taps toggle it on touch screens.
 	const tip = document.getElementById("tooltip");
 	let current = null;
 
@@ -1314,7 +1308,6 @@ strong {
 	document.addEventListener("focusout", hide);
 	addEventListener("scroll", () => { if (current) hide(); }, { passive: true });
 
-	// Mark the tab of the section in view.
 	const tabs = [...document.querySelectorAll(".tab")];
 	const sections = tabs.map((t) => document.querySelector(t.getAttribute("href")));
 	const observer = new IntersectionObserver((entries) => {

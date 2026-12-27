@@ -76,7 +76,6 @@ def selftest_lines(repo):
     return out
 
 
-# ---------------------------------------------------------------- workflows
 
 WORKFLOWS = ".github/workflows/"
 WORKFLOW_EXCEPTIONS = "scripts/workflow-exceptions.txt"
@@ -299,7 +298,6 @@ def plan_hits(text, tags=None):
 
 
 
-# ---------------------------------------------------------------- the table
 
 def read_checks(repo):
     """The checks of ci/goals.tsv in order, and the findings of the runner."""
@@ -659,7 +657,6 @@ def cmd_workflows(repo):
 
 
 
-# ---------------------------------------------------------------- rules
 
 COLLECTIONS = (ast.List, ast.Set, ast.Dict, ast.Tuple, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
 COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -784,7 +781,6 @@ def cmd_rules(repo):
     return wants, "%d wants" % wants, findings
 
 
-# ---------------------------------------------------------------- exceptions
 
 # Each list of exceptions, with the goal whose checker reads it. Whether a line is dead depends on what the rule
 # examines, so only that checker can tell; this table makes a new list without such a rule a finding.
@@ -853,7 +849,6 @@ def cmd_exceptions(repo):
     return len(EXCEPTION_LISTS), "%d lists, %d lines" % (len(EXCEPTION_LISTS), lines), findings
 
 
-# ---------------------------------------------------------------- the index of ended plans
 
 INDEX = PLAN_PATH + "README.md"
 ENDED = "## Ended plans"

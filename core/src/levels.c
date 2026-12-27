@@ -230,7 +230,6 @@ static void collect_notes(levels *l, ozni_index mod, ozni_index file, ozni_index
 }
 
 static ozni_index dependency_at(const levels *l, ozni_span at) {
-  /* A diagnostic with no place is reported at the start of the first file loaded, which may be a dependency's. */
   if (at.file == 0 && at.start == 0 && at.end == 0) {
     return NONE;
   }
@@ -281,8 +280,6 @@ static bool level_field(const levels *l, const ozni_node *fn) {
   return same(field, "allow") || same(field, "warn") || same(field, "deny");
 }
 
-/* The names of an options block's allow, warn and deny, and of a type's default of those fields written as a list of
-   DiagnosticName, which an options block of the type reads when it does not write the field. */
 static void check_option_names(levels *l, ozni_index file, ozni_index options) {
   for (ozni_index f = nd(l, file, options)->first; f != 0; f = nd(l, file, f)->next) {
     const ozni_node *fn = nd(l, file, f);

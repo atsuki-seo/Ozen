@@ -1427,9 +1427,6 @@ static bool claimed(const sema *s, const ozni_diag *far, const ozni_diag *near, 
   return false;
 }
 
-// An unknown time stands for the interval [0, ∞). The schedule is made once with the unknown times at a bound far
-// beyond any written time and once at 0: a diagnostic of both runs holds for every value, one of a single run only
-// for some, and the latter is reported as possible (an info, a warning with --strict).
 static bool schedule_unknown(sema *s, sched_out *o) {
   ozni_index from = ozni_table_count(s->c->diags);
   ozni_rat far_at = ozni_rat_int(10000000);

@@ -76,7 +76,6 @@ static void diag_name(ozni_project *pr, ozni_diag_id id, ozni_index file, const 
   }
 }
 
-/* Definitions of a module, looked up by interned name. */
 
 static bool defs_insert(ozni_project *pr, ozni_module *m, ozni_index name, ozni_index def) {
   if (m->slots == nullptr || (uint64_t)ozni_table_count(m->defs) * 2 >= m->cap) {
@@ -128,7 +127,6 @@ static ozni_index defs_find(const ozni_module *m, ozni_index name) {
 
 static const ozni_def *def_at(const ozni_module *m, ozni_index d) { return ozni_table_get(m->defs, d); }
 
-/* Sources, packages and modules */
 
 static bool starts_with(const char *s, const char *prefix) { return ozni_strncmp(s, prefix, strlen(prefix)) == 0; }
 
@@ -293,7 +291,6 @@ static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix,
   }
 }
 
-/* Packages named by a bundle's `from` own no folder, so their prefix starts with a byte no path has. */
 static const char bundle_prefix[] = "\x01bundle/";
 
 static void check_std_version(ozni_project *pr, ozni_index file, const ozni_node *at, ozni_index want_text,
@@ -702,7 +699,6 @@ static void check_overrides(ozni_project *pr, ozni_index mi) {
   }
 }
 
-/* Import graph checks */
 
 static void import_edges(ozni_project *pr, ozni_index mi, ozni_table *out) {
   ozni_module *m = M(pr, mi);
@@ -841,7 +837,6 @@ static void check_graph(ozni_project *pr) {
   }
 }
 
-/* Package-level checks */
 
 static ozni_index requires_field(ozni_project *pr, const ozni_package *p) {
   for (ozni_index i = node(pr, p->file, p->decl)->first; i != 0; i = node(pr, p->file, i)->next) {
@@ -969,7 +964,6 @@ static void check_requires(ozni_project *pr) {
   }
 }
 
-/* Name references */
 
 typedef enum found_kind : uint8_t { F_NONE, F_LOCAL, F_DEF, F_MODULE, F_OTHER, F_AMBIGUOUS } found_kind;
 
@@ -1757,7 +1751,6 @@ bool ozni_project_estimates(const ozni_project *pr, ozni_index file, ozni_index 
   return false;
 }
 
-/* Loading */
 
 static bool embed(ozni_ctx *c, ozni_source *to, const ozni_std_file *files, size_t n, const char *prefix) {
   size_t np = strlen(prefix);
@@ -1913,7 +1906,6 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
   return !c->oom;
 }
 
-/* Lookups for later phases */
 
 static bool find_qualified(const ozni_project *pr, const ozni_module *m, ozni_str q, ozni_index *out_mod,
                            ozni_index *out_def) {
@@ -2046,7 +2038,6 @@ const ozni_node *ozni_project_node(const ozni_project *pr, ozni_index file, ozni
   return ozni_node_get(&pr->asts[file], i);
 }
 
-/* Debug output */
 
 bool ozni_render_modules(const ozni_project *pr, ozni_buf *b) {
   ozni_index n = ozni_table_count(pr->modules);

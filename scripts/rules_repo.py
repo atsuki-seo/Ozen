@@ -32,7 +32,6 @@ def git_out(*args):
     return sh(["git"] + list(args))[0]
 
 
-# ---- publishing ----
 
 def spdx(r):
     out = r.last("spdx", ["scripts/check-spdx.sh"],
@@ -176,7 +175,6 @@ def public(r):
                ["%s %s" % x for x in lines if x[1] is not None and any(p.search(x[1]) for p in pats)])
 
 
-# ---- licenses ----
 
 def license_text(r):
     r.ge1("MIT permission", hits("LICENSE-MIT", re.escape("Permission is hereby granted, free of charge")))
@@ -205,7 +203,6 @@ def notice(r):
     r.ge1("SHA-256", hits(p, r"^- SHA-256: [0-9a-f]{64}$"))
 
 
-# ---- agents and setup ----
 
 def agent_settings(r):
     for f in ("CLAUDE.md", "AGENTS.md"):
@@ -230,7 +227,6 @@ def setup(r):
         r.want("%s executable in git" % h, mode.startswith("100755 "), mode.split(" ")[0])
 
 
-# ---- workflows ----
 
 TAG_CONTEXT = {"github.event_name": "push", "github.ref": "refs/tags/v0.0.0"}
 IF_TOKEN = re.compile(r"\s*(?:('(?:[^']|'')*')|(&&|\|\||==|!=|!|\(|\)|,)|([A-Za-z_][\w.]*))")
@@ -426,7 +422,6 @@ def lint_budget(r, limit_ms):
     r.want("lint time <= %s ms (%s ms)" % (limit_ms, m.group(2)), int(m.group(2)) <= int(limit_ms))
 
 
-# ---- rulesync ----
 
 def rulesync(r):
     outputs = [l for l in text_lines("scripts/agent-outputs.txt") if l != ""]
@@ -456,7 +451,6 @@ def rulesync(r):
     r.want("node >= 22.22 for rulesync", ok, node[0][1] if node and len(node[0]) >= 2 else "no node line")
 
 
-# ---- release ----
 
 def release_published(r):
     v = (rulelib.read("VERSION", "") or "").rstrip("\n")
@@ -491,7 +485,6 @@ def release_published(r):
     r.eq("guide at the tag", "reference/ai-guide.md", (p.stdout + p.stderr).rstrip("\n"))
 
 
-# ---- versions and tools ----
 
 def version(r):
     v = (rulelib.read("VERSION", "") or "").rstrip("\n")
