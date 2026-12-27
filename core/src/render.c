@@ -355,7 +355,12 @@ bool ozni_render_result_head(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
     ozni_buf_puts(b, "],\"fixes\":[");
     if (d->fix != 0) {
       ozni_str fx = ozni_intern_get(c->names, d->fix - 1);
+      ozni_span at = d->fix_span.end > d->fix_span.start ? d->fix_span : d->span;
+      ozni_buf_puts(b, "{\"span\":");
+      put_json_span(b, c, at);
+      ozni_buf_puts(b, ",\"replacement\":");
       ozni_buf_json(b, fx.p, fx.len);
+      ozni_buf_puts(b, "}");
     }
     ozni_buf_puts(b, "]}");
   }

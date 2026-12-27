@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include "sarif.h"
 
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -348,14 +349,19 @@ bool ozen_write_sarif(FILE *f, const char *json, size_t len) {
     if (fixes != nullptr && fixes->kind == J_ARR && fixes->n > 0) {
       fputs(",\"fixes\":[", f);
       for (size_t k = 0; k < fixes->n; k++) {
+        const jv *fx = &fixes->items[k];
+        const jv *span = get(fx, "span");
+        if (span == nullptr) {
+          span = get(d, "span");
+        }
         fputs(k == 0 ? "{\"description\":{\"text\":" : ",{\"description\":{\"text\":", f);
-        put_str(f, str_of(&fixes->items[k]));
+        put_str(f, str_of(get(fx, "replacement")));
         fputs("},\"artifactChanges\":[{\"artifactLocation\":", f);
-        put_artifact(f, files, get(d, "span"));
+        put_artifact(f, files, span);
         fputs(",\"replacements\":[{\"deletedRegion\":", f);
-        put_region(f, get(d, "span"));
+        put_region(f, span);
         fputs(",\"insertedContent\":{\"text\":", f);
-        put_str(f, str_of(&fixes->items[k]));
+        put_str(f, str_of(get(fx, "replacement")));
         fputs("}}]}]}", f);
       }
       fputs("]", f);
@@ -368,4 +374,162 @@ bool ozen_write_sarif(FILE *f, const char *json, size_t len) {
   free(rules);
   release(&root);
   return true;
+}
+
+static size_t offset_of(const char *text, size_t len, long long line, long long col) {
+  size_t i = 0;
+  long long l = 1, c = 1;
+  while (i < len && (l < line || (l == line && c < col))) {
+    if (text[i] == '\n') {
+      l++;
+      c = 1;
+    } else {
+      c++;
+    }
+    i++;
+  }
+  return i;
+}
+
+static char *copy_text(const char *s) {
+  size_t n = strlen(s);
+  char *out = malloc(n + 1);
+  if (out != nullptr) {
+    memcpy(out, s, n + 1);
+  }
+  return out;
+}
+
+static char *read_path(const char *path, size_t *len) {
+  FILE *f = fopen(path, "rb");
+  if (f == nullptr) {
+    return nullptr;
+  }
+  size_t cap = 4096, n = 0;
+  char *buf = malloc(cap + 1);
+  while (buf != nullptr) {
+    size_t got = fread(buf + n, 1, cap - n, f);
+    n += got;
+    if (got == 0) {
+      break;
+    }
+    if (n == cap) {
+      char *bigger = realloc(buf, cap * 2 + 1);
+      if (bigger == nullptr) {
+        free(buf);
+        buf = nullptr;
+        break;
+      }
+      buf = bigger;
+      cap *= 2;
+    }
+  }
+  fclose(f);
+  if (buf != nullptr) {
+    buf[n] = '\0';
+  }
+  *len = n;
+  return buf;
+}
+
+typedef struct edit {
+  size_t file;
+  size_t start;
+  size_t end;
+  char *repl;
+} edit;
+
+static int cmp_edit(const void *a, const void *b) {
+  const edit *x = a, *y = b;
+  if (x->file != y->file) {
+    return x->file < y->file ? -1 : 1;
+  }
+  if (x->start != y->start) {
+    return x->start > y->start ? -1 : 1;
+  }
+  return 0;
+}
+
+int ozen_apply_fixes(const char *json, size_t len) {
+  reader r = {json, json + len, false};
+  jv root = parse(&r, 0);
+  if (r.failed || root.kind != J_OBJ) {
+    release(&root);
+    return 2;
+  }
+  const jv *diags = get(&root, "diagnostics"), *files = get(&root, "files");
+  size_t nd = diags != nullptr && diags->kind == J_ARR ? diags->n : 0;
+  edit *edits = calloc(nd + 1, sizeof *edits);
+  size_t ne = 0;
+  int applied = 0;
+  for (size_t i = 0; edits != nullptr && i < nd; i++) {
+    const jv *d = &diags->items[i];
+    const char *code = str_of(get(d, "code"));
+    const jv *fixes = get(d, "fixes");
+    if (code[0] == 'S' && code[1] == 'A' && code[2] == 'F') {
+      continue;
+    }
+    if (fixes == nullptr || fixes->kind != J_ARR || fixes->n != 1) {
+      continue;
+    }
+    const jv *fx = &fixes->items[0];
+    const jv *span = get(fx, "span");
+    const char *repl = str_of(get(fx, "replacement"));
+    long long file = num_of(get(span, "file"));
+    if (span == nullptr || repl[0] == '\0' || file < 0) {
+      continue;
+    }
+    const jv *start = get(span, "start"), *end = get(span, "end");
+    const char *path = files != nullptr && (size_t)file < files->n ? str_of(&files->items[file]) : "";
+    size_t flen = 0;
+    char *src = read_path(path, &flen);
+    if (src == nullptr) {
+      continue;
+    }
+    edits[ne++] = (edit){(size_t)file, offset_of(src, flen, num_of(get(start, "line")), num_of(get(start, "column"))),
+                         offset_of(src, flen, num_of(get(end, "line")), num_of(get(end, "column"))), copy_text(repl)};
+    free(src);
+  }
+  qsort(edits, ne, sizeof *edits, cmp_edit);
+  for (size_t i = 0; i < ne; i++) {
+    bool clash = false;
+    for (size_t j = 0; j < ne; j++) {
+      if (i != j && edits[i].file == edits[j].file && edits[i].start < edits[j].end && edits[j].start < edits[i].end) {
+        clash = true;
+      }
+    }
+    if (clash || edits[i].repl == nullptr) {
+      continue;
+    }
+    const char *path = files != nullptr && edits[i].file < files->n ? str_of(&files->items[edits[i].file]) : "";
+    size_t flen = 0;
+    char *src = read_path(path, &flen);
+    if (src == nullptr || edits[i].end > flen || edits[i].start > edits[i].end) {
+      free(src);
+      continue;
+    }
+    size_t rlen = strlen(edits[i].repl);
+    size_t nlen = flen - (edits[i].end - edits[i].start) + rlen;
+    char *out = malloc(nlen + 1);
+    if (out != nullptr) {
+      memcpy(out, src, edits[i].start);
+      memcpy(out + edits[i].start, edits[i].repl, rlen);
+      memcpy(out + edits[i].start + rlen, src + edits[i].end, flen - edits[i].end);
+      out[nlen] = '\0';
+      FILE *f = fopen(path, "wb");
+      if (f != nullptr) {
+        fwrite(out, 1, nlen, f);
+        fclose(f);
+        applied++;
+      }
+      free(out);
+    }
+    free(src);
+  }
+  for (size_t i = 0; i < ne; i++) {
+    free(edits[i].repl);
+  }
+  free(edits);
+  release(&root);
+  return applied > 0 ? 0 : 1;
 }

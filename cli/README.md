@@ -13,6 +13,7 @@ ozen build [OPTIONS] [ENTRY|FILE...]                 # every entry into out/
 ozen render [OPTIONS] [ENTRY|FILE]                   # text or HTML through the renderer
 ozen bundle [ENTRY|DIR] [-o FILE]                    # one shareable file
 ozen unbundle FILE [-o DIR]                          # back to module files
+ozen fix [FILE]                                      # apply each unique non-safety fix
 ozen debug ast [--no-spans] [--rules] FILE           # the syntax tree of one file
 ozen debug modules                                   # each module with its file
 ozen debug definitions [FILE]                        # every definition, as JSON

@@ -71,7 +71,15 @@ def main():
         nam = [d for d in data.get("diagnostics", []) if d.get("code") == "NAM001"]
         want("a json candidate", nam and nam[0].get("args") == ["simer", "simmer"], str(nam))
         typ = [d for d in data.get("diagnostics", []) if d.get("code") == "TYP006"]
-        want("a json fix", typ and typ[0].get("fixes") == ["onion |> peel"], str(typ))
+        fixes = typ[0].get("fixes") if typ else []
+        want(
+            "a json fix",
+            bool(fixes)
+            and isinstance(fixes[0], dict)
+            and fixes[0].get("replacement") == "onion |> peel"
+            and "span" in fixes[0],
+            str(typ),
+        )
 
         code, out, err = run(ozen, ["check", "--format", "json", "double.ozen"], work)
         try:

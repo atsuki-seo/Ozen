@@ -1008,7 +1008,9 @@ static void suggest_fix(sema *s, const food *f, ozni_index afile, ozni_index ano
       if (b.failed) {
         s->c->oom = true;
       } else if (count > 0) {
-        ((ozni_diag *)ozni_table_at(s->c->diags, count - 1))->fix = ozni_sema_intern(s, b.p, b.len) + 1;
+        ozni_diag *diag = ozni_table_at(s->c->diags, count - 1);
+        diag->fix = ozni_sema_intern(s, b.p, b.len) + 1;
+        diag->fix_span = diag->span;
       }
       ozni_buf_discard(&b);
       return;

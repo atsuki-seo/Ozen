@@ -309,7 +309,20 @@
         },
         "fixes": {
           "items": {
-            "type": "string"
+            "additionalProperties": false,
+            "properties": {
+              "replacement": {
+                "type": "string"
+              },
+              "span": {
+                "$ref": "#/$defs/span"
+              }
+            },
+            "required": [
+              "replacement",
+              "span"
+            ],
+            "type": "object"
           },
           "type": "array"
         },

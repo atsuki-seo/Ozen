@@ -119,6 +119,7 @@ void ozni_suggest_names(ozni_project *pr) {
             return;
           }
           d->fix = fix + 1;
+          d->fix_span = d->span;
         }
       }
     }

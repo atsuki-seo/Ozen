@@ -310,6 +310,7 @@ static void put_usage(FILE *f) {
         "       ozen render [OPTIONS] [ENTRY|FILE]\n"
         "       ozen bundle [ENTRY|DIR] [-o FILE]\n"
         "       ozen unbundle FILE [-o DIR]\n"
+        "       ozen fix [FILE]\n"
         "       ozen debug ast [--no-spans] [--rules] FILE\n"
         "       ozen debug modules\n"
         "       ozen debug definitions [FILE]\n"
@@ -1782,6 +1783,32 @@ static int unbundle(const ozni_allocator *a, int nargs, char **args) {
   return rc;
 }
 
+static int fix_cmd(const ozni_allocator *a, int nargs, char **args) {
+  if (nargs > 1) {
+    return usage();
+  }
+  const char *target = nargs == 1 ? args[0] : nullptr;
+  if (!target_ok(target)) {
+    return 2;
+  }
+  project p = {0};
+  int rc = load_project(&p, target, false);
+  if (rc != 0) {
+    free_project(&p);
+    return rc;
+  }
+  char *out = nullptr;
+  rc = json_run(a, &p, opt.entry, core_target(target), false, 0, &out);
+  free_project(&p);
+  if (out == nullptr) {
+    fputs("ozen: out of memory\n", stderr);
+    return 2;
+  }
+  rc = ozen_apply_fixes(out, strlen(out));
+  ozni_free_text(a, out);
+  return rc;
+}
+
 static int check(const ozni_allocator *a, int nargs, char **args, ozni_mode mode) {
   if (nargs > 1) {
     return usage();
@@ -2004,6 +2031,8 @@ int main(int argc, char **argv) {
     return bundle(&a, nargs, args);
   case CMD_UNBUNDLE:
     return unbundle(&a, nargs, args);
+  case CMD_FIX:
+    return fix_cmd(&a, nargs, args);
   case CMD_VERSION:
     puts("ozen " OZEN_VERSION);
     return 0;

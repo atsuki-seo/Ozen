@@ -27,6 +27,7 @@ typedef struct ozni_diag {
   ozni_index trail;
   bool hidden;
   ozni_index fix;
+  ozni_span fix_span;
   ozni_index code_text;
   ozni_index name_text;
   bool lowered;

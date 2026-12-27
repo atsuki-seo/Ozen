@@ -31,7 +31,7 @@ if [ "$fmt" = json ]; then
   if [ "$file" = double.ozen ]; then
     printf '%s\n' '{"diagnostics":[{"code":"LIN001","related":[{"kind":"firstUse"}]}]}'
   else
-    printf '%s\n' '{"diagnostics":[{"code":"NAM001","args":["simer","simmer"]},{"code":"TYP006","fixes":["onion |> peel"]}]}'
+    printf '%s\n' '{"diagnostics":[{"code":"NAM001","args":["simer","simmer"]},{"code":"TYP006","fixes":[{"replacement":"onion |> peel","span":{"file":0}}]}]}'
   fi
   exit 1
 fi
