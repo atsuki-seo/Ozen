@@ -1,0 +1,7 @@
+recipe soup {
+  ingredients {
+    water: 200 ml
+    onion: 1 pcs
+  }
+  let boiled = water |> boilWater
+}
