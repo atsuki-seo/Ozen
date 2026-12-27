@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Bounded exhaustive check of Ozen linear use against the real compiler."""
 from __future__ import annotations
 
 import argparse
@@ -9,11 +8,17 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import NamedTuple
 
-# Each case is a complete recipe. `lin` is the set of LIN codes the compiler must report.
-# Other diagnostics (SAF001, SCH009) are ignored: they are outside this property.
-CASES: list[tuple[str, str, frozenset[str]]] = [
-    (
+
+class LinearCase(NamedTuple):
+    name: str
+    source: str
+    want_lin: frozenset[str]
+
+
+CASES: list[LinearCase] = [
+    LinearCase(
         "unused-rice",
         """recipe r {
   ingredients { rice: 300 g }
@@ -21,7 +26,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN006"}),
     ),
-    (
+    LinearCase(
         "wash-as-result",
         """recipe r {
   ingredients { rice: 300 g }
@@ -30,7 +35,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset(),
     ),
-    (
+    LinearCase(
         "wash-discard",
         """recipe r {
   ingredients { rice: 300 g }
@@ -40,7 +45,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset(),
     ),
-    (
+    LinearCase(
         "wash-store",
         """recipe r {
   ingredients { rice: 300 g }
@@ -50,7 +55,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset(),
     ),
-    (
+    LinearCase(
         "wash-rice-twice",
         """recipe r {
   ingredients { rice: 300 g }
@@ -62,7 +67,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN001"}),
     ),
-    (
+    LinearCase(
         "discard-washed-twice",
         """recipe r {
   ingredients { rice: 300 g }
@@ -73,7 +78,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN001"}),
     ),
-    (
+    LinearCase(
         "list-washed-twice",
         """recipe r {
   ingredients { rice: 300 g }
@@ -84,7 +89,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN001"}),
     ),
-    (
+    LinearCase(
         "half-rest-unended",
         """recipe r {
   ingredients { rice: 300 g }
@@ -95,7 +100,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN006"}),
     ),
-    (
+    LinearCase(
         "half-and-half",
         """recipe r {
   ingredients { rice: 300 g }
@@ -109,7 +114,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset(),
     ),
-    (
+    LinearCase(
         "half-thrice",
         """recipe r {
   ingredients { rice: 300 g }
@@ -123,7 +128,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN002"}),
     ),
-    (
+    LinearCase(
         "two-unused",
         """recipe r {
   ingredients {
@@ -134,7 +139,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN006"}),
     ),
-    (
+    LinearCase(
         "two-use-rice-only",
         """recipe r {
   ingredients {
@@ -147,7 +152,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN006"}),
     ),
-    (
+    LinearCase(
         "two-use-water-only",
         """recipe r {
   ingredients {
@@ -160,7 +165,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN006"}),
     ),
-    (
+    LinearCase(
         "two-use-both",
         """recipe r {
   ingredients {
@@ -175,7 +180,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset(),
     ),
-    (
+    LinearCase(
         "two-rice-twice-water-once",
         """recipe r {
   ingredients {
@@ -192,7 +197,7 @@ CASES: list[tuple[str, str, frozenset[str]]] = [
 """,
         frozenset({"LIN001"}),
     ),
-    (
+    LinearCase(
         "water-twice",
         """recipe r {
   ingredients { water: 300 ml }
@@ -224,28 +229,28 @@ def main() -> int:
     failed = 0
     with tempfile.TemporaryDirectory(prefix="ozen-linear-") as tmp:
         tmp_path = Path(tmp)
-        for name, source, want in CASES:
-            path = tmp_path / f"{name}.ozen"
-            path.write_text(source)
+        for case in CASES:
+            path = tmp_path / f"{case.name}.ozen"
+            path.write_text(case.source)
             proc = subprocess.run(
                 [ozen, "check", "--format", "json", str(path)],
                 text=True,
                 capture_output=True,
             )
             if proc.returncode not in (0, 1):
-                print(f"finding: {name}: ozen exit {proc.returncode}: {proc.stderr}", file=sys.stderr)
+                print(f"finding: {case.name}: ozen exit {proc.returncode}: {proc.stderr}", file=sys.stderr)
                 failed += 1
                 continue
             try:
                 payload = json.loads(proc.stdout)
             except json.JSONDecodeError as exc:
-                print(f"finding: {name}: JSON: {exc}: {proc.stdout[:200]}", file=sys.stderr)
+                print(f"finding: {case.name}: JSON: {exc}: {proc.stdout[:200]}", file=sys.stderr)
                 failed += 1
                 continue
             got = lin_codes(payload)
-            if got != want:
+            if got != case.want_lin:
                 print(
-                    f"finding: {name}: want LIN {sorted(want) or '{}'} got {sorted(got) or '{}'}",
+                    f"finding: {case.name}: want LIN {sorted(case.want_lin) or '{}'} got {sorted(got) or '{}'}",
                     file=sys.stderr,
                 )
                 print(proc.stdout, file=sys.stderr)
