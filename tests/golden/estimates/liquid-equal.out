@@ -1,12 +1,12 @@
-info SCH009 criticalPath liquid-equal.ozen:2:8-2:13 args=["360 s"]: critical path
+info SCH009 criticalPath liquid-equal.ozen:2:8-2:13 args=["360 s"]: The critical path is 360 s
 --> liquid-equal.ozen:2
  | recipe syrup {
  |        ^~~~~
-info EST016 heatingNotJudged liquid-equal.ozen:7:15-7:44 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged liquid-equal.ozen:7:15-7:44 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> liquid-equal.ozen:7
  |   let syrup = simmer([dashi, sugar], 5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST002 liquidOnDryVessel liquid-equal.ozen:9:36-9:41 args=["syrup", "FlatPlate"]: liquid on dry vessel
+warning EST002 liquidOnDryVessel liquid-equal.ozen:9:36-9:41 args=["syrup", "FlatPlate"]: syrup holds much liquid and may spill from FlatPlate
 --> liquid-equal.ozen:9
  |     plate perPerson on FlatPlate { syrup }
  |                                    ^~~~~

@@ -1,16 +1,16 @@
-info SCH009 criticalPath written-until.ozen:2:8-2:18 args=["360 s"]: critical path
+info SCH009 criticalPath written-until.ozen:2:8-2:18 args=["360 s"]: The critical path is 360 s
 --> written-until.ozen:2
  | recipe timedUntil {
  |        ^~~~~~~~~~
-warning EST013 shortHeating written-until.ozen:4:14-4:94 args=["simmer", "Onion", "60 s", "480..900 s"]: short heating
+warning EST013 shortHeating written-until.ozen:4:14-4:94 args=["simmer", "Onion", "60 s", "480..900 s"]: simmer for 60 s is shorter than the 480..900 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> written-until.ozen:4
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 min, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath written-until.ozen:6:8-6:16 args=["360 s"]: critical path
+info SCH009 criticalPath written-until.ozen:6:8-6:16 args=["360 s"]: The critical path is 360 s
 --> written-until.ozen:6
  | recipe timedCue {
  |        ^~~~~~~~
-warning EST013 shortHeating written-until.ozen:8:14-8:83 args=["fry", "Onion", "60 s", "301..532 s"]: short heating
+warning EST013 shortHeating written-until.ozen:8:14-8:83 args=["fry", "Onion", "60 s", "301..532 s"]: fry for 60 s is shorter than the 301..532 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> written-until.ozen:8
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> fry(1 min, until: fragrant)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

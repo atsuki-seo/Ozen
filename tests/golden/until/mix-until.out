@@ -1,12 +1,12 @@
-info SCH009 criticalPath mix-until.ozen:1:8-1:15 args=["150 s"]: critical path
+info SCH009 criticalPath mix-until.ozen:1:8-1:15 args=["150 s"]: The critical path is 150 s
 --> mix-until.ozen:1
  | recipe softEgg {
  |        ^~~~~~~
-error SAF001 undercooked mix-until.ozen:3:16-3:59 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked mix-until.ozen:3:16-3:59 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> mix-until.ozen:3
  |   let cooked = egg |> crack |> mix(until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM013 unknownArgument mix-until.ozen:3:36-3:58 args=["mix", "until"]: unknown argument
+error NAM013 unknownArgument mix-until.ozen:3:36-3:58 args=["mix", "until"]: mix has no argument named until
 --> mix-until.ozen:3
  |   let cooked = egg |> crack |> mix(until: doneness >= par)
  |                                    ^~~~~~~~~~~~~~~~~~~~~~

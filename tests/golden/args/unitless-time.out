@@ -1,8 +1,8 @@
-info SCH009 criticalPath unitless-time.ozen:1:8-1:18 args=["33 s"]: critical path
+info SCH009 criticalPath unitless-time.ozen:1:8-1:18 args=["33 s"]: The critical path is 33 s
 --> unitless-time.ozen:1
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
-error TYP001 dimension unitless-time.ozen:5:33-5:34 args=["Dimensionless", "Time"]: dimension
+error TYP001 dimension unitless-time.ozen:5:33-5:34 args=["Dimensionless", "Time"]: The dimensions differ (Dimensionless and Time)
 --> unitless-time.ozen:5
  |   let fried = fry(egg |> crack, 3)
  |                                 ^

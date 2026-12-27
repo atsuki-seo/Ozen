@@ -1,16 +1,16 @@
-warning EST013 shortHeating composite.ozen:3:17-3:30 args=["fry", "Egg", "60 s", "120..240 s"]: short heating
+warning EST013 shortHeating composite.ozen:3:17-3:30 args=["fry", "Egg", "60 s", "120..240 s"]: fry for 60 s is shorter than the 120..240 s that the Egg needs by the estimates; heat it longer, or check that it is cooked through
 --> composite.ozen:3
  |     let fried = fry(x, 1 min)
  |                 ^~~~~~~~~~~~~
-info SCH009 criticalPath composite.ozen:11:8-11:18 args=["95 s"]: critical path
+info SCH009 criticalPath composite.ozen:11:8-11:18 args=["95 s"]: The critical path is 95 s
 --> composite.ozen:11
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
-error TYP001 dimension composite.ozen:15:36-15:40 args=["Volume", "Time"]: dimension
+error TYP001 dimension composite.ozen:15:36-15:40 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> composite.ozen:15
  |   let first = quickA(egg |> crack, 3 ml)
  |                                    ^~~~
-error TYP001 dimension composite.ozen:16:30-16:33 args=["Mass", "Time"]: dimension
+error TYP001 dimension composite.ozen:16:30-16:33 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> composite.ozen:16
  |   let second = quickB(first, 5 g)
  |                              ^~~

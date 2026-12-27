@@ -1,8 +1,8 @@
-info SCH009 criticalPath lettuce-fry.ozen:2:8-2:20 args=["60 s"]: critical path
+info SCH009 criticalPath lettuce-fry.ozen:2:8-2:20 args=["60 s"]: The critical path is 60 s
 --> lettuce-fry.ozen:2
  | recipe friedLettuce {
  |        ^~~~~~~~~~~~
-error TYP027 effectLost lettuce-fry.ozen:6:3-6:10 args=["fry", "Lettuce"]: effect lost
+error TYP027 effectLost lettuce-fry.ozen:6:3-6:10 args=["fry", "Lettuce"]: fry changes nothing in Lettuce: no ingredient in it has an axis that fry changes
 --> lettuce-fry.ozen:6
  |   lettuce |> fry(1 min)
  |   ^~~~~~~

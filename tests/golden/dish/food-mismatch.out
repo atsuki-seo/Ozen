@@ -1,20 +1,20 @@
-info SCH009 criticalPath food-mismatch.ozen:5:8-5:13 args=["120 s"]: critical path
+info SCH009 criticalPath food-mismatch.ozen:5:8-5:13 args=["120 s"]: The critical path is 120 s
 --> food-mismatch.ozen:5
  | recipe whole -> CutOnion {
  |        ^~~~~
-error TYP019 outputMismatch food-mismatch.ozen:5:17-5:25 args=["whole", "Onion<skin: removed>"]: output mismatch
+error TYP019 outputMismatch food-mismatch.ozen:5:17-5:25 args=["whole", "Onion<skin: removed>"]: The output type of whole differs from its result (Onion<skin: removed>)
 --> food-mismatch.ozen:5
  | recipe whole -> CutOnion {
  |                 ^~~~~~~~
-info SCH009 criticalPath food-mismatch.ozen:9:8-9:14 args=["300 s"]: critical path
+info SCH009 criticalPath food-mismatch.ozen:9:8-9:14 args=["300 s"]: The critical path is 300 s
 --> food-mismatch.ozen:9
  | recipe sliced -> CutOnion {
  |        ^~~~~~
-info SCH009 criticalPath food-mismatch.ozen:13:8-13:14 args=["300 s"]: critical path
+info SCH009 criticalPath food-mismatch.ozen:13:8-13:14 args=["300 s"]: The critical path is 300 s
 --> food-mismatch.ozen:13
  | recipe carrot -> CutOnion {
  |        ^~~~~~
-error TYP019 outputMismatch food-mismatch.ozen:13:18-13:26 args=["carrot", "Carrot<form: pieces(slice, 3 mm), skin: removed>"]: output mismatch
+error TYP019 outputMismatch food-mismatch.ozen:13:18-13:26 args=["carrot", "Carrot<form: pieces(slice, 3 mm), skin: removed>"]: The output type of carrot differs from its result (Carrot<form: pieces(slice, 3 mm), skin: removed>)
 --> food-mismatch.ozen:13
  | recipe carrot -> CutOnion {
  |                  ^~~~~~~~

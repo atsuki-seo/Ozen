@@ -1,16 +1,16 @@
-info SCH009 criticalPath list-literal-used.ozen:2:8-2:12 args=["300 s"]: critical path
+info SCH009 criticalPath list-literal-used.ozen:2:8-2:12 args=["300 s"]: The critical path is 300 s
 --> list-literal-used.ozen:2
  | recipe stew(servings: 1) {
  |        ^~~~
-error LIN006 unended list-literal-used.ozen:8:7-8:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+error LIN006 unended list-literal-used.ozen:8:7-8:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
 --> list-literal-used.ozen:8
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
-error SAF001 undercooked list-literal-used.ozen:9:14-9:36 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked list-literal-used.ozen:9:14-9:36 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-literal-used.ozen:9
  |   let stew = combine([diced, pork])
  |              ^~~~~~~~~~~~~~~~~~~~~~
-error LIN001 doubleUse list-literal-used.ozen:9:30-9:34 args=["pork"] firstUse list-literal-used.ozen:8:19-8:23: double use
+error LIN001 doubleUse list-literal-used.ozen:9:30-9:34 args=["pork"] firstUse list-literal-used.ozen:8:19-8:23: pork is used twice
 --> list-literal-used.ozen:9
  |   let stew = combine([diced, pork])
  |                              ^~~~

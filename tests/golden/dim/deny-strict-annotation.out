@@ -1,16 +1,16 @@
-info SCH009 criticalPath deny-strict-annotation.ozen:1:8-1:16 args=["30 s"]: critical path
+info SCH009 criticalPath deny-strict-annotation.ozen:1:8-1:16 args=["30 s"]: The critical path is 30 s
 --> deny-strict-annotation.ozen:1
  | recipe misoSoup @deny(strict) {
  |        ^~~~~~~~
-error TYP003 vagueAmount deny-strict-annotation.ozen:2:23-2:35 args=["salt"]: vague amount
+error TYP003 vagueAmount deny-strict-annotation.ozen:2:23-2:35 args=["salt"]: The amount of salt is vague
 --> deny-strict-annotation.ozen:2
  |   ingredients { salt: [any amount] }
  |                       ^~~~~~~~~~~~
-info SCH009 criticalPath deny-strict-annotation.ozen:5:8-5:18 args=["30 s"]: critical path
+info SCH009 criticalPath deny-strict-annotation.ozen:5:8-5:18 args=["30 s"]: The critical path is 30 s
 --> deny-strict-annotation.ozen:5
  | recipe greenSalad {
  |        ^~~~~~~~~~
-warning TYP003 vagueAmount deny-strict-annotation.ozen:6:25-6:37 args=["pepper"]: vague amount
+warning TYP003 vagueAmount deny-strict-annotation.ozen:6:25-6:37 args=["pepper"]: The amount of pepper is vague
 --> deny-strict-annotation.ozen:6
  |   ingredients { pepper: [any amount] }
  |                         ^~~~~~~~~~~~

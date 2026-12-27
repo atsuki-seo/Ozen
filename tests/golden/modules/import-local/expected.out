@@ -1,4 +1,4 @@
-error NAM005 importLocal main.ozen:1:11-1:17 args=["helper", "book.a"]: import local
+error NAM005 importLocal main.ozen:1:11-1:17 args=["helper", "book.a"]: helper is local to book.a and cannot be imported
 --> main.ozen:1
  | import a.{helper}
  |           ^~~~~~

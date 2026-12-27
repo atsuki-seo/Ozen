@@ -1,8 +1,8 @@
-info SCH009 criticalPath cut-written.ozen:2:8-2:17 args=["1200 s"]: critical path
+info SCH009 criticalPath cut-written.ozen:2:8-2:17 args=["1200 s"]: The critical path is 1200 s
 --> cut-written.ozen:2
  | recipe onionSoup {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration cut-written.ozen:6:14-6:87 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-written.ozen:6:14-6:87 args=["simmer", "480..900 s", "heating"]: The time of simmer is estimated as 480..900 s by heating
 --> cut-written.ozen:6
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

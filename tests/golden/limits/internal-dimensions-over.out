@@ -1,12 +1,12 @@
-error MAC005 internalLimit internal-dimensions-over.ozen:1:1-1:1 args=["dimensions", "16"]: internal limit
+error MAC005 internalLimit internal-dimensions-over.ozen:1:1-1:1 args=["dimensions", "16"]: This input reaches the limit dimensions of 16 inside the checker, so the result is not complete
 --> internal-dimensions-over.ozen:1
  | // args: check
  | ^
-info SCH009 criticalPath internal-dimensions-over.ozen:13:8-13:12 args=["180 s"]: critical path
+info SCH009 criticalPath internal-dimensions-over.ozen:13:8-13:12 args=["180 s"]: The critical path is 180 s
 --> internal-dimensions-over.ozen:13
  | recipe dish(servings: 1) {
  |        ^~~~
-error SAF001 undercooked internal-dimensions-over.ozen:15:14-15:24 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked internal-dimensions-over.ozen:15:14-15:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> internal-dimensions-over.ozen:15
  |   let done = wash(rice)
  |              ^~~~~~~~~~

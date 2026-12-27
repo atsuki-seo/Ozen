@@ -1,8 +1,8 @@
-info SCH009 criticalPath density-missing.ozen:2:8-2:22 args=["120 s"]: critical path
+info SCH009 criticalPath density-missing.ozen:2:8-2:22 args=["120 s"]: The critical path is 120 s
 --> density-missing.ozen:2
  | recipe pancakeTopping {
  |        ^~~~~~~~~~~~~~
-error TYP002 densityMissing density-missing.ozen:7:21-7:35 args=["Syrup"]: density missing
+error TYP002 densityMissing density-missing.ozen:7:21-7:35 args=["Syrup"]: Syrup has no density, so weight and volume cannot be converted
 --> density-missing.ozen:7
  |   let topping = mix([syrup, sugar])
  |                     ^~~~~~~~~~~~~~

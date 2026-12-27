@@ -26,35 +26,35 @@ ir warmedThenChilled
 ir unwritten
   %1 = in broth : Broth 100 ml
   %2 = op keepFrozen %1 : Broth -> Broth 100 ml [hands; 60 s]
-info SCH009 criticalPath temp-initial.ozen:22:8-22:15 args=["90 s"]: critical path
+info SCH009 criticalPath temp-initial.ozen:22:8-22:15 args=["90 s"]: The critical path is 90 s
 --> temp-initial.ozen:22
  | recipe storage {
  |        ^~~~~~~
-info SCH009 criticalPath temp-initial.ozen:37:8-37:17 args=["90 s"]: critical path
+info SCH009 criticalPath temp-initial.ozen:37:8-37:17 args=["90 s"]: The critical path is 90 s
 --> temp-initial.ozen:37
  | recipe wrongTemp {
  |        ^~~~~~~~~
-error TYP006 stateRequired temp-initial.ozen:42:17-42:20 args=["keepRoom", "x", "egg"]: state required
+error TYP006 stateRequired temp-initial.ozen:42:17-42:20 args=["keepRoom", "x", "egg"]: egg is not in the state that keepRoom needs for x
 --> temp-initial.ozen:42
  |   let roomEgg = egg |> keepRoom
  |                 ^~~
-error TYP006 stateRequired temp-initial.ozen:44:19-44:24 args=["keepCold", "x", "onion"]: state required
+error TYP006 stateRequired temp-initial.ozen:44:19-44:24 args=["keepCold", "x", "onion"]: onion is not in the state that keepCold needs for x
 --> temp-initial.ozen:44
  |   let coldOnion = onion |> keepCold
  |                   ^~~~~
-info SCH009 criticalPath temp-initial.ozen:46:8-46:14 args=["60 s"]: critical path
+info SCH009 criticalPath temp-initial.ozen:46:8-46:14 args=["60 s"]: The critical path is 60 s
 --> temp-initial.ozen:46
  | recipe warmed {
  |        ^~~~~~
-info SCH009 criticalPath temp-initial.ozen:50:8-50:25 args=["360 s"]: critical path
+info SCH009 criticalPath temp-initial.ozen:50:8-50:25 args=["360 s"]: The critical path is 360 s
 --> temp-initial.ozen:50
  | recipe warmedThenChilled {
  |        ^~~~~~~~~~~~~~~~~
-error SAF007 soilServed temp-initial.ozen:52:16-52:46 args=["Carrot"]: soil served
+error SAF007 soilServed temp-initial.ozen:52:16-52:46 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> temp-initial.ozen:52
  |   let cooled = carrot |> warm |> chill(5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath temp-initial.ozen:57:8-57:17 args=["60 s"]: critical path
+info SCH009 criticalPath temp-initial.ozen:57:8-57:17 args=["60 s"]: The critical path is 60 s
 --> temp-initial.ozen:57
  | recipe unwritten {
  |        ^~~~~~~~~

@@ -1,28 +1,28 @@
-error SYN009 reservedWord reserved-words.ozen:9:7-9:13 args=["branch"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:9:7-9:13 args=["branch", "a name"]: branch is a reserved word and cannot be a name
 --> reserved-words.ozen:9
  |   let branch = 1
  |       ^~~~~~
-error SYN009 reservedWord reserved-words.ozen:10:7-10:10 args=["for"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:10:7-10:10 args=["for", "a name"]: for is a reserved word and cannot be a name
 --> reserved-words.ozen:10
  |   let for = 1
  |       ^~~
-error SYN009 reservedWord reserved-words.ozen:11:7-11:12 args=["macro"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:11:7-11:12 args=["macro", "a name"]: macro is a reserved word and cannot be a name
 --> reserved-words.ozen:11
  |   let macro = 1
  |       ^~~~~
-error SYN009 reservedWord reserved-words.ozen:12:7-12:15 args=["parallel"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:12:7-12:15 args=["parallel", "a name"]: parallel is a reserved word and cannot be a name
 --> reserved-words.ozen:12
  |   let parallel = 1
  |       ^~~~~~~~
-error SYN009 reservedWord reserved-words.ozen:13:7-13:12 args=["quote"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:13:7-13:12 args=["quote", "a name"]: quote is a reserved word and cannot be a name
 --> reserved-words.ozen:13
  |   let quote = 1
  |       ^~~~~
-error SYN009 reservedWord reserved-words.ozen:14:7-14:15 args=["requires"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:14:7-14:15 args=["requires", "a name"]: requires is a reserved word and cannot be a name
 --> reserved-words.ozen:14
  |   let requires = 1
  |       ^~~~~~~~
-error SYN009 reservedWord reserved-words.ozen:15:7-15:12 args=["where"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:15:7-15:12 args=["where", "a name"]: where is a reserved word and cannot be a name
 --> reserved-words.ozen:15
  |   let where = 1
  |       ^~~~~

@@ -1,20 +1,20 @@
-error PKG006 requiresNewer std-version-check.ozen:2:3-2:16 args=["std", "0.99.0", "{{STD_VERSION}}"]: requires newer
+error PKG006 requiresNewer std-version-check.ozen:2:3-2:16 args=["std", "0.99.0", "{{STD_VERSION}}"]: std 0.99.0 or newer is required, but {{STD_VERSION}} is available
 --> std-version-check.ozen:2
  |   std: "0.99.0"
  |   ^~~~~~~~~~~~~
-info ASM002 noPlating std-version-check.ozen:8:8-8:12 args=["soup"]: no plating
+info ASM002 noPlating std-version-check.ozen:8:8-8:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> std-version-check.ozen:8
  | recipe soup {
  |        ^~~~
-info ASM004 unlimitedEquipment std-version-check.ozen:8:8-8:12: unlimited equipment
+info ASM004 unlimitedEquipment std-version-check.ozen:8:8-8:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> std-version-check.ozen:8
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath std-version-check.ozen:8:8-8:12 args=["300 s"]: critical path
+info SCH009 criticalPath std-version-check.ozen:8:8-8:12 args=["300 s"]: The critical path is 300 s
 --> std-version-check.ozen:8
  | recipe soup {
  |        ^~~~
-info EST016 heatingNotJudged std-version-check.ozen:12:18-12:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged std-version-check.ozen:12:18-12:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> std-version-check.ozen:12
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-error NAM001 undefined no-typevar.ozen:2:17-2:33 args=["Q", "U"]: undefined
+error NAM001 undefined no-typevar.ozen:2:17-2:33 args=["Q", "U"]: Q is not defined; did you mean U?
 --> no-typevar.ozen:2
  | action steam(x: Q<skin: removed>) -> x<doneness: done> {
  |                 ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath no-typevar.ozen:12:8-12:12 args=["60 s"]: critical path
+info SCH009 criticalPath no-typevar.ozen:12:8-12:12 args=["60 s"]: The critical path is 60 s
 --> no-typevar.ozen:12
  | recipe dish @allow(unended) {
  |        ^~~~
-error TYP006 stateRequired no-typevar.ozen:17:19-17:24 args=["blanch", "x", "onion"]: state required
+error TYP006 stateRequired no-typevar.ozen:17:19-17:24 args=["blanch", "x", "onion"]: onion is not in the state that blanch needs for x
 --> no-typevar.ozen:17
  |   let b2 = blanch(onion)
  |                   ^~~~~

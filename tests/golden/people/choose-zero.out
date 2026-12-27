@@ -3,19 +3,19 @@ ir lunch
   %2 = op cut %1 style=dice size=3 mm : Tofu -> Tofu<form: pieces(dice, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   wave 1
   %3 = plate perPerson choice { %2 dish=dicedTofu: 2 } on Donburi [hands, Vessel; 18..60 s]
-error SAF001 undercooked choose-zero.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked choose-zero.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> choose-zero.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM007 provisionalValue choose-zero.ozen:12:15-12:37 args=["cut"]: provisional value
+info ASM007 provisionalValue choose-zero.ozen:12:15-12:37 args=["cut"]: The time to cut is a provisional value
 --> choose-zero.ozen:12
  |   let diced = cut(tofu, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment choose-zero.ozen:14:6-14:11: unlimited equipment
+info ASM004 unlimitedEquipment choose-zero.ozen:14:6-14:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> choose-zero.ozen:14
  | menu lunch(people: 2) {
  |      ^~~~~
-info ASM007 provisionalValue choose-zero.ozen:17:5-17:42 args=["plate"]: provisional value
+info ASM007 provisionalValue choose-zero.ozen:17:5-17:42 args=["plate"]: The time to plate is a provisional value
 --> choose-zero.ozen:17
  |     plate perPerson on Donburi { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

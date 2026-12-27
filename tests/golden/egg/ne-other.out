@@ -1,7 +1,7 @@
 recipe onionCup
   onion : Onion 1 pcs
   %1 = fill(onion) : Onion 1 pcs
-info SCH009 criticalPath ne-other.ozen:6:8-6:16 args=["60 s"]: critical path
+info SCH009 criticalPath ne-other.ozen:6:8-6:16 args=["60 s"]: The critical path is 60 s
 --> ne-other.ozen:6
  | recipe onionCup {
  |        ^~~~~~~~

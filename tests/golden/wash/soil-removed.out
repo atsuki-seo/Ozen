@@ -14,27 +14,27 @@ ir fried
   %1 = in potato : Potato<surface has soil> 1 pcs
   %2 = op fry %1 time=600 s heat=medium : Potato<surface has soil> -> Potato<doneness: done, browning: light, surface has soil> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 600 s]
   %3 = op store %2 : Potato<doneness: done, browning: light, surface has soil> [hands, Chilling; 18..60 s]
-info SCH009 criticalPath soil-removed.ozen:2:8-2:14 args=["240 s"]: critical path
+info SCH009 criticalPath soil-removed.ozen:2:8-2:14 args=["240 s"]: The critical path is 240 s
 --> soil-removed.ozen:2
  | recipe washed {
  |        ^~~~~~
-info SCH009 criticalPath soil-removed.ozen:7:8-7:14 args=["180 s"]: critical path
+info SCH009 criticalPath soil-removed.ozen:7:8-7:14 args=["180 s"]: The critical path is 180 s
 --> soil-removed.ozen:7
  | recipe peeled {
  |        ^~~~~~
-info SCH009 criticalPath soil-removed.ozen:12:8-12:16 args=["660 s"]: critical path
+info SCH009 criticalPath soil-removed.ozen:12:8-12:16 args=["660 s"]: The critical path is 660 s
 --> soil-removed.ozen:12
  | recipe simmered {
  |        ^~~~~~~~
-warning EST013 shortHeating soil-removed.ozen:14:16-14:40 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
+warning EST013 shortHeating soil-removed.ozen:14:16-14:40 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: simmer for 600 s is shorter than the 1020..2160 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> soil-removed.ozen:14
  |   let cooked = carrot |> simmer(10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath soil-removed.ozen:17:8-17:13 args=["660 s"]: critical path
+info SCH009 criticalPath soil-removed.ozen:17:8-17:13 args=["660 s"]: The critical path is 660 s
 --> soil-removed.ozen:17
  | recipe fried {
  |        ^~~~~
-info EST016 heatingNotJudged soil-removed.ozen:19:16-19:37 args=["fry", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged soil-removed.ozen:19:16-19:37 args=["fry", "Potato", "done"]: fry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> soil-removed.ozen:19
  |   let cooked = potato |> fry(10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~

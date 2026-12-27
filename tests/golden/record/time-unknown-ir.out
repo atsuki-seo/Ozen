@@ -2,23 +2,23 @@ ir friedEgg
   %1 = in egg : Egg 1 pcs
   %2 = op crack %1 : Egg -> Egg<shell: open> 1 pcs [hands, MixingBowl; 12..30 s]
   %3 = op fry %2 time=[unstated] heat=medium : Egg<shell: open> -> Egg<doneness: done, shell: open> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; ?]
-error REC004 positionMissing time-unknown-ir.ozen:2:8-2:16 args=["servings"]: position missing
+error REC004 positionMissing time-unknown-ir.ozen:2:8-2:16 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown-ir.ozen:2
  | recipe friedEgg(servings: 1) {
  |        ^~~~~~~~
-error REC005 sourceMissing time-unknown-ir.ozen:2:8-2:16 args=["friedEgg"]: source missing
+error REC005 sourceMissing time-unknown-ir.ozen:2:8-2:16 args=["friedEgg"]: friedEgg has no source or no declared lines; write @source with the source and @lines on the header
 --> time-unknown-ir.ozen:2
  | recipe friedEgg(servings: 1) {
  |        ^~~~~~~~
-error REC004 positionMissing time-unknown-ir.ozen:3:17-3:27 args=["egg"]: position missing
+error REC004 positionMissing time-unknown-ir.ozen:3:17-3:27 args=["egg"]: egg has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown-ir.ozen:3
  |   ingredients { egg: 1 pcs }
  |                 ^~~~~~~~~~
-error REC004 positionMissing time-unknown-ir.ozen:4:3-4:56 args=["crack"]: position missing
+error REC004 positionMissing time-unknown-ir.ozen:4:3-4:56 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown-ir.ozen:4
  |   let fried = fry(crack(egg), [unstated], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown time-unknown-ir.ozen:4:15-4:56 args=["fry"]: duration unknown
+warning SCH012 durationUnknown time-unknown-ir.ozen:4:15-4:56 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> time-unknown-ir.ozen:4
  |   let fried = fry(crack(egg), [unstated], heat: medium)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

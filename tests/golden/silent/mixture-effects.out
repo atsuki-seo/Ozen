@@ -4,11 +4,11 @@ recipe vegetablePaste
   %1 = combine([onion, cabbage]) : Mixture<contains Onion, contains Cabbage> 250..350 g with RawEdible
   %2 = fry(%1, 180 s) : Mixture<contains Onion<doneness: done, browning: light>, contains Cabbage<doneness: done, browning: light>> 250..350 g with RawEdible
   %3 = blend(%2) : Mixture<contains Onion<doneness: done, browning: light, form: blended>, contains Cabbage<doneness: done, browning: light, form: blended>> 250..350 g with RawEdible
-info SCH009 criticalPath mixture-effects.ozen:2:8-2:22 args=["270 s"]: critical path
+info SCH009 criticalPath mixture-effects.ozen:2:8-2:22 args=["270 s"]: The critical path is 270 s
 --> mixture-effects.ozen:2
  | recipe vegetablePaste {
  |        ^~~~~~~~~~~~~~
-warning EST013 shortHeating mixture-effects.ozen:7:3-7:33 args=["fry", "Onion", "180 s", "340..7532 s"]: short heating
+warning EST013 shortHeating mixture-effects.ozen:7:3-7:33 args=["fry", "Onion", "180 s", "340..7532 s"]: fry for 180 s is shorter than the 340..7532 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> mixture-effects.ozen:7
  |   [onion, cabbage] |> fry(3 min) |> blend
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

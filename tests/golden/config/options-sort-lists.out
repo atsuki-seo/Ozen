@@ -1,20 +1,20 @@
-info ASM004 unlimitedEquipment options-sort-lists.ozen:2:6-2:12: unlimited equipment
+info ASM004 unlimitedEquipment options-sort-lists.ozen:2:6-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-sort-lists.ozen:2
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue options-sort-lists.ozen:5:5-5:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-sort-lists.ozen:5:5-5:38 args=["plate"]: The time to plate is a provisional value
 --> options-sort-lists.ozen:5
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown options-sort-lists.ozen:8:9-8:14 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown options-sort-lists.ozen:8:9-8:14 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> options-sort-lists.ozen:8
  | options today {
  |         ^~~~~
-error TYP015 type options-sort-lists.ozen:9:10-9:13 args=["Quantity", "List"]: type
+error TYP015 type options-sort-lists.ozen:9:10-9:13 args=["Quantity", "List"]: The types differ (Quantity and List)
 --> options-sort-lists.ozen:9
  |   cooks: [2]
  |          ^~~
-error TYP015 type options-sort-lists.ozen:10:12-10:17 args=["Record", "Definition"]: type
+error TYP015 type options-sort-lists.ozen:10:12-10:17 args=["Record", "Definition"]: The types differ (Record and Definition)
 --> options-sort-lists.ozen:10
  |   diners: [Onion]
  |            ^~~~~

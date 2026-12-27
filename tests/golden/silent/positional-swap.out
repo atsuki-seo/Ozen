@@ -1,12 +1,12 @@
-info SCH009 criticalPath positional-swap.ozen:2:8-2:15 args=["0 s"]: critical path
+info SCH009 criticalPath positional-swap.ozen:2:8-2:15 args=["0 s"]: The critical path is 0 s
 --> positional-swap.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-error TYP015 type positional-swap.ozen:6:13-6:17 args=["Quantity", "Value"]: type
+error TYP015 type positional-swap.ozen:6:13-6:17 args=["Quantity", "Value"]: The types differ (Quantity and Value)
 --> positional-swap.ozen:6
  |   fry(pork, high, 3 min)
  |             ^~~~
-error TYP015 type positional-swap.ozen:6:19-6:24 args=["Heat", "Quantity"]: type
+error TYP015 type positional-swap.ozen:6:19-6:24 args=["Heat", "Quantity"]: The types differ (Heat and Quantity)
 --> positional-swap.ozen:6
  |   fry(pork, high, 3 min)
  |                   ^~~~~

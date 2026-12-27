@@ -1,8 +1,8 @@
-info SCH009 criticalPath until-stage-first.ozen:17:8-17:16 args=["600 s"]: critical path
+info SCH009 criticalPath until-stage-first.ozen:17:8-17:16 args=["600 s"]: The critical path is 600 s
 --> until-stage-first.ozen:17
  | recipe taroStew {
  |        ^~~~~~~~
-info ASM010 estimatedDuration until-stage-first.ozen:21:16-21:55 args=["simmer", "600 s", "heating"]: estimated duration
+info ASM010 estimatedDuration until-stage-first.ozen:21:16-21:55 args=["simmer", "600 s", "heating"]: The time of simmer is estimated as 600 s by heating
 --> until-stage-first.ozen:21
  |   let cooked = taro |> simmer(until: doneness >= done)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,28 +1,28 @@
-info EST007 estimatesOverride not-judged-bundled-check.ozen:10:1-18:2 args=["Pork", "estimates.ingredients"]: estimates override
+info EST007 estimatesOverride not-judged-bundled-check.ozen:10:1-18:2 args=["Pork", "estimates.ingredients"]: The estimates of Pork here replace those of estimates.ingredients
 --> not-judged-bundled-check.ozen:10
  | extend ingredient Pork {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating not-judged-bundled-check.ozen:20:8-20:14 args=["dinner"]: no plating
+info ASM002 noPlating not-judged-bundled-check.ozen:20:8-20:14 args=["dinner"]: dinner has no plating, so it is scheduled only up to cooking
 --> not-judged-bundled-check.ozen:20
  | recipe dinner {
  |        ^~~~~~
-info ASM004 unlimitedEquipment not-judged-bundled-check.ozen:20:8-20:14: unlimited equipment
+info ASM004 unlimitedEquipment not-judged-bundled-check.ozen:20:8-20:14: Without a kitchen, equipment and cooks were treated as unlimited
 --> not-judged-bundled-check.ozen:20
  | recipe dinner {
  |        ^~~~~~
-info SCH009 criticalPath not-judged-bundled-check.ozen:20:8-20:14 args=["300 s"]: critical path
+info SCH009 criticalPath not-judged-bundled-check.ozen:20:8-20:14 args=["300 s"]: The critical path is 300 s
 --> not-judged-bundled-check.ozen:20
  | recipe dinner {
  |        ^~~~~~
-info ASM007 provisionalValue not-judged-bundled-check.ozen:25:14-25:38 args=["cut"]: provisional value
+info ASM007 provisionalValue not-judged-bundled-check.ozen:25:14-25:38 args=["cut"]: The time to cut is a provisional value
 --> not-judged-bundled-check.ozen:25
  |   let meat = pork |> cut(slice, 3 mm) |> fry(time: 1 s)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating not-judged-bundled-check.ozen:25:14-25:56 args=["fry", "Pork", "1 s", "300..360 s"]: short heating
+warning EST013 shortHeating not-judged-bundled-check.ozen:25:14-25:56 args=["fry", "Pork", "1 s", "300..360 s"]: fry for 1 s is shorter than the 300..360 s that the Pork needs by the estimates; heat it longer, or check that it is cooked through
 --> not-judged-bundled-check.ozen:25
  |   let meat = pork |> cut(slice, 3 mm) |> fry(time: 1 s)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged not-judged-bundled-check.ozen:26:14-26:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged not-judged-bundled-check.ozen:26:14-26:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> not-judged-bundled-check.ozen:26
  |   let soup = dashi |> simmer(5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~

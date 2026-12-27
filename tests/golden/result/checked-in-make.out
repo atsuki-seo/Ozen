@@ -1,28 +1,28 @@
-info SCH009 criticalPath checked-in-make.ozen:2:8-2:19 args=["300 s"]: critical path
+info SCH009 criticalPath checked-in-make.ozen:2:8-2:19 args=["300 s"]: The critical path is 300 s
 --> checked-in-make.ozen:2
  | recipe slicedOnion(size: Length = 3 mm) -> Onion<form: pieces(slice, 3 mm)> {
  |        ^~~~~~~~~~~
-error TYP019 outputMismatch checked-in-make.ozen:2:44-2:76 args=["slicedOnion", "Onion<form: pieces(slice, 10 mm), skin: removed>"] via checked-in-make.ozen:21:3-21:32: output mismatch
+error TYP019 outputMismatch checked-in-make.ozen:2:44-2:76 args=["slicedOnion", "Onion<form: pieces(slice, 10 mm), skin: removed>"] via checked-in-make.ozen:21:3-21:32: The output type of slicedOnion differs from its result (Onion<form: pieces(slice, 10 mm), skin: removed>)
 --> checked-in-make.ozen:2
  | recipe slicedOnion(size: Length = 3 mm) -> Onion<form: pieces(slice, 3 mm)> {
  |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath checked-in-make.ozen:8:8-8:18 args=["420 s"]: critical path
+info SCH009 criticalPath checked-in-make.ozen:8:8-8:18 args=["420 s"]: The critical path is 420 s
 --> checked-in-make.ozen:8
  | recipe onionWater(size: Length = 3 mm) -> Mixture<contains Onion<form: pieces(slice, 3 mm)>> {
  |        ^~~~~~~~~~
-error TYP026 containsMismatch checked-in-make.ozen:8:51-8:92 args=["onionWater", "contains Onion<form: pieces(slice, 3 mm)>", "Mixture<contains Onion<form: pieces(slice, 10 mm), skin: removed>, contains Water>"] via checked-in-make.ozen:24:3-24:31: contains mismatch
+error TYP026 containsMismatch checked-in-make.ozen:8:51-8:92 args=["onionWater", "contains Onion<form: pieces(slice, 3 mm)>", "Mixture<contains Onion<form: pieces(slice, 10 mm), skin: removed>, contains Water>"] via checked-in-make.ozen:24:3-24:31: The result of onionWater does not match contains Onion<form: pieces(slice, 3 mm)> (Mixture<contains Onion<form: pieces(slice, 10 mm), skin: removed>, contains Water>)
 --> checked-in-make.ozen:8
  | recipe onionWater(size: Length = 3 mm) -> Mixture<contains Onion<form: pieces(slice, 3 mm)>> {
  |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath checked-in-make.ozen:15:6-15:11 args=["420 s"]: critical path
+info SCH009 criticalPath checked-in-make.ozen:15:6-15:11 args=["420 s"]: The critical path is 420 s
 --> checked-in-make.ozen:15
  | menu lunch {
  |      ^~~~~
-info SCH009 criticalPath checked-in-make.ozen:20:6-20:12 args=["300 s"]: critical path
+info SCH009 criticalPath checked-in-make.ozen:20:6-20:12 args=["300 s"]: The critical path is 300 s
 --> checked-in-make.ozen:20
  | menu dinner {
  |      ^~~~~~
-info SCH009 criticalPath checked-in-make.ozen:23:6-23:12 args=["420 s"]: critical path
+info SCH009 criticalPath checked-in-make.ozen:23:6-23:12 args=["420 s"]: The critical path is 420 s
 --> checked-in-make.ozen:23
  | menu supper {
  |      ^~~~~~

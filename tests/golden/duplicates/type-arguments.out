@@ -1,44 +1,44 @@
-error NAM014 duplicateArgument type-arguments.ozen:3:53-3:62 args=["Allergen", "kind"]: duplicate argument
+error NAM014 duplicateArgument type-arguments.ozen:3:53-3:62 args=["Allergen", "kind"]: kind of Allergen is written twice
 --> type-arguments.ozen:3
  | ingredient Wheatcake : Grain, Allergen<kind: wheat, kind: egg> {
  |                                                     ^~~~~~~~~
-error NAM014 duplicateArgument type-arguments.ozen:7:45-7:54 args=["Allergen", "kind"]: duplicate argument
+error NAM014 duplicateArgument type-arguments.ozen:7:45-7:54 args=["Allergen", "kind"]: kind of Allergen is written twice
 --> type-arguments.ozen:7
  | ingredient Eggcake : Grain, Allergen<wheat, kind: egg> {
  |                                             ^~~~~~~~~
-error NAM014 duplicateArgument type-arguments.ozen:12:47-12:61 args=["Onion", "doneness"]: duplicate argument
+error NAM014 duplicateArgument type-arguments.ozen:12:47-12:61 args=["Onion", "doneness"]: doneness of Onion is written twice
 --> type-arguments.ozen:12
  |   food: Mixture<contains Onion<doneness: raw, doneness: done>>
  |                                               ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument type-arguments.ozen:14:36-14:49 args=["Food", "doneness"]: duplicate argument
+error NAM014 duplicateArgument type-arguments.ozen:14:36-14:49 args=["Food", "doneness"]: doneness of Food is written twice
 --> type-arguments.ozen:14
  | action sear(x: Food<doneness: raw, doneness: raw>) -> x<browning: light, browning: golden> {
  |                                    ^~~~~~~~~~~~~
-error NAM014 duplicateArgument type-arguments.ozen:14:74-14:90 args=["x", "browning"]: duplicate argument
+error NAM014 duplicateArgument type-arguments.ozen:14:74-14:90 args=["x", "browning"]: browning of x is written twice
 --> type-arguments.ozen:14
  | action sear(x: Food<doneness: raw, doneness: raw>) -> x<browning: light, browning: golden> {
  |                                                                          ^~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument type-arguments.ozen:15:38-15:50 args=["FryingPan", "heated"]: duplicate argument
+error NAM014 duplicateArgument type-arguments.ozen:15:38-15:50 args=["FryingPan", "heated"]: heated of FryingPan is written twice
 --> type-arguments.ozen:15
  |   uses hands, FryingPan<heated: low, heated: high>
  |                                      ^~~~~~~~~~~~
-info SCH009 criticalPath type-arguments.ozen:18:8-18:19 args=["120 s"]: critical path
+info SCH009 criticalPath type-arguments.ozen:18:8-18:19 args=["120 s"]: The critical path is 120 s
 --> type-arguments.ozen:18
  | recipe searedOnion {
  |        ^~~~~~~~~~~
-error NAM014 duplicateArgument type-arguments.ozen:20:33-20:47 args=["Onion", "doneness"]: duplicate argument
+error NAM014 duplicateArgument type-arguments.ozen:20:33-20:47 args=["Onion", "doneness"]: doneness of Onion is written twice
 --> type-arguments.ozen:20
  |     onion: Onion<doneness: raw, doneness: done, surface has wet, surface has wet> 1 pcs
  |                                 ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument type-arguments.ozen:20:66-20:81 args=["Onion", "surface has wet"]: duplicate argument
+error NAM014 duplicateArgument type-arguments.ozen:20:66-20:81 args=["Onion", "surface has wet"]: surface has wet of Onion is written twice
 --> type-arguments.ozen:20
  |     onion: Onion<doneness: raw, doneness: done, surface has wet, surface has wet> 1 pcs
  |                                                                  ^~~~~~~~~~~~~~~
-error LIN006 unended type-arguments.ozen:22:7-22:13 args=["seared", "Onion<browning: light, surface has wet>"]: unended
+error LIN006 unended type-arguments.ozen:22:7-22:13 args=["seared", "Onion<browning: light, surface has wet>"]: seared (Onion<browning: light, surface has wet>) never ends: serve it, give it to a step, store it or discard it
 --> type-arguments.ozen:22
  |   let seared = onion |> sear
  |       ^~~~~~
-error NAM014 duplicateArgument type-arguments.ozen:23:38-23:51 args=["Onion", "temp"]: duplicate argument
+error NAM014 duplicateArgument type-arguments.ozen:23:38-23:51 args=["Onion", "temp"]: temp of Onion is written twice
 --> type-arguments.ozen:23
  |   let bought = buy Onion<temp: room, temp: chilled> 1 pcs
  |                                      ^~~~~~~~~~~~~

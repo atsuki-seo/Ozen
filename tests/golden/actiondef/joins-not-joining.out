@@ -19,37 +19,37 @@ ir poured
   %1 = in milk : Milk 200 ml
   %2 = in cream : Cream 50 ml
   %3 = op pour %1, %2 : Milk, Cream -> Mixture 200 ml with Allergen<milk> [hands; 60 s]
-info SCH009 criticalPath joins-not-joining.ozen:24:8-24:14 args=["90 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:24:8-24:14 args=["90 s"]: The critical path is 90 s
 --> joins-not-joining.ozen:24
  | recipe folded {
  |        ^~~~~~
-info SCH009 criticalPath joins-not-joining.ozen:31:8-31:16 args=["300 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:31:8-31:16 args=["300 s"]: The critical path is 300 s
 --> joins-not-joining.ozen:31
  | recipe gathered {
  |        ^~~~~~~~
-info SCH009 criticalPath joins-not-joining.ozen:40:8-40:14 args=["240 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:40:8-40:14 args=["240 s"]: The critical path is 240 s
 --> joins-not-joining.ozen:40
  | recipe gutted {
  |        ^~~~~~
-info SCH009 criticalPath joins-not-joining.ozen:48:8-48:14 args=["60 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:48:8-48:14 args=["60 s"]: The critical path is 60 s
 --> joins-not-joining.ozen:48
  | recipe poured {
  |        ^~~~~~
 result ok errors=0 warnings=0 infos=4
 exit 0
-info SCH009 criticalPath joins-not-joining.ozen:24:8-24:14 args=["90 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:24:8-24:14 args=["90 s"]: The critical path is 90 s
 --> joins-not-joining.ozen:24
  | recipe folded {
  |        ^~~~~~
-info SCH009 criticalPath joins-not-joining.ozen:31:8-31:16 args=["300 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:31:8-31:16 args=["300 s"]: The critical path is 300 s
 --> joins-not-joining.ozen:31
  | recipe gathered {
  |        ^~~~~~~~
-info SCH009 criticalPath joins-not-joining.ozen:40:8-40:14 args=["240 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:40:8-40:14 args=["240 s"]: The critical path is 240 s
 --> joins-not-joining.ozen:40
  | recipe gutted {
  |        ^~~~~~
-info SCH009 criticalPath joins-not-joining.ozen:48:8-48:14 args=["60 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:48:8-48:14 args=["60 s"]: The critical path is 60 s
 --> joins-not-joining.ozen:48
  | recipe poured {
  |        ^~~~~~

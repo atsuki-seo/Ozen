@@ -1,8 +1,8 @@
-error SYN018 removedSyntax word-link.ozen:6:18-6:21 args=["<->", "none"]: removed syntax
+error SYN018 removedSyntax word-link.ozen:6:18-6:21 args=["<->", "none"]: { $arg1 
 --> word-link.ozen:6
  |   let linked = 1 <-> 2
  |                  ^~~
-error SYN003 unexpectedToken word-link.ozen:7:7-7:8 args=["="]: unexpected token
+error SYN003 unexpectedToken word-link.ozen:7:7-7:8 args=["=", "a name"]: = is not expected here; expected a name
 --> word-link.ozen:7
  |   let = onion
  |       ^

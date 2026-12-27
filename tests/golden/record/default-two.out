@@ -1,28 +1,28 @@
-error REC004 positionMissing default-two.ozen:5:8-5:16 args=["servings"]: position missing
+error REC004 positionMissing default-two.ozen:5:8-5:16 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> default-two.ozen:5
  | recipe warmMilk(servings: 1) {
  |        ^~~~~~~~
-error REC005 sourceMissing default-two.ozen:5:8-5:16 args=["warmMilk"]: source missing
+error REC005 sourceMissing default-two.ozen:5:8-5:16 args=["warmMilk"]: warmMilk has no source or no declared lines; write @source with the source and @lines on the header
 --> default-two.ozen:5
  | recipe warmMilk(servings: 1) {
  |        ^~~~~~~~
-info SCH009 criticalPath default-two.ozen:5:8-5:16 args=["60 s"]: critical path
+info SCH009 criticalPath default-two.ozen:5:8-5:16 args=["60 s"]: The critical path is 60 s
 --> default-two.ozen:5
  | recipe warmMilk(servings: 1) {
  |        ^~~~~~~~
-error REC004 positionMissing default-two.ozen:6:17-6:29 args=["milk"]: position missing
+error REC004 positionMissing default-two.ozen:6:17-6:29 args=["milk"]: milk has no position in the source; write @source, or @supplied when the source does not have it
 --> default-two.ozen:6
  |   ingredients { milk: 200 ml }
  |                 ^~~~~~~~~~~~
-error REC004 positionMissing default-two.ozen:7:3-7:26 args=["warmUp"]: position missing
+error REC004 positionMissing default-two.ozen:7:3-7:26 args=["warmUp"]: warmUp has no position in the source; write @source, or @supplied when the source does not have it
 --> default-two.ozen:7
  |   let warm = warmUp(milk)
  |   ^~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument default-two.ozen:7:14-7:26 args=["warmUp", "heat", "low"]: default argument
+error REC002 defaultArgument default-two.ozen:7:14-7:26 args=["warmUp", "heat", "low"]: warmUp takes heat from its definition (low); write the value, [any amount] or [unstated]
 --> default-two.ozen:7
  |   let warm = warmUp(milk)
  |              ^~~~~~~~~~~~
-error REC002 defaultArgument default-two.ozen:7:14-7:26 args=["warmUp", "time", "1 min"]: default argument
+error REC002 defaultArgument default-two.ozen:7:14-7:26 args=["warmUp", "time", "1 min"]: warmUp takes time from its definition (1 min); write the value, [any amount] or [unstated]
 --> default-two.ozen:7
  |   let warm = warmUp(milk)
  |              ^~~~~~~~~~~~

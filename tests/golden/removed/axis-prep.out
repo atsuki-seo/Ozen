@@ -1,28 +1,36 @@
-error SYN018 removedSyntax axis-prep.ozen:3:19-3:23 args=["prep", "surface, hydration"]: removed syntax
+error SYN018 removedSyntax axis-prep.ozen:3:19-3:23 args=["prep", "surface, hydration"]: { $arg2 ->
+    [none] prep is no longer part of the language, and nothing replaces it
+   *[other] prep is no longer part of the language; use surface, hydration instead
 --> axis-prep.ozen:3
  |   axes: doneness, prep, form, surface, temp
  |                   ^~~~
-error SYN018 removedSyntax axis-prep.ozen:6:27-6:31 args=["prep", "surface, hydration"]: removed syntax
+error SYN018 removedSyntax axis-prep.ozen:6:27-6:31 args=["prep", "surface, hydration"]: { $arg2 ->
+    [none] prep is no longer part of the language, and nothing replaces it
+   *[other] prep is no longer part of the language; use surface, hydration instead
 --> axis-prep.ozen:6
  | action rinseAgain(x: Food<prep has washed>) -> x<prep has soaked(10 min)> {
  |                           ^~~~
-error SYN018 removedSyntax axis-prep.ozen:6:50-6:54 args=["prep", "surface, hydration"]: removed syntax
+error SYN018 removedSyntax axis-prep.ozen:6:50-6:54 args=["prep", "surface, hydration"]: { $arg2 ->
+    [none] prep is no longer part of the language, and nothing replaces it
+   *[other] prep is no longer part of the language; use surface, hydration instead
 --> axis-prep.ozen:6
  | action rinseAgain(x: Food<prep has washed>) -> x<prep has soaked(10 min)> {
  |                                                  ^~~~
-info SCH009 criticalPath axis-prep.ozen:10:8-10:14 args=["240 s"]: critical path
+info SCH009 criticalPath axis-prep.ozen:10:8-10:14 args=["240 s"]: The critical path is 240 s
 --> axis-prep.ozen:10
  | recipe rinsed -> Rice<prep has washed> {
  |        ^~~~~~
-error SYN018 removedSyntax axis-prep.ozen:10:23-10:27 args=["prep", "surface, hydration"]: removed syntax
+error SYN018 removedSyntax axis-prep.ozen:10:23-10:27 args=["prep", "surface, hydration"]: { $arg2 ->
+    [none] prep is no longer part of the language, and nothing replaces it
+   *[other] prep is no longer part of the language; use surface, hydration instead
 --> axis-prep.ozen:10
  | recipe rinsed -> Rice<prep has washed> {
  |                       ^~~~
-error SAF001 undercooked axis-prep.ozen:14:20-14:46 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked axis-prep.ozen:14:20-14:46 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> axis-prep.ozen:14
  |   let rinsedRice = rice |> wash |> rinseAgain
  |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired axis-prep.ozen:14:20-14:32 args=["rinseAgain", "x", "rice |> wash"]: state required
+error TYP006 stateRequired axis-prep.ozen:14:20-14:32 args=["rinseAgain", "x", "rice |> wash"]: rice |> wash is not in the state that rinseAgain needs for x
 --> axis-prep.ozen:14
  |   let rinsedRice = rice |> wash |> rinseAgain
  |                    ^~~~~~~~~~~~

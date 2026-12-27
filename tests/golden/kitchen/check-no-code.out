@@ -1,4 +1,4 @@
-error TYP036 checkCode check-no-code.ozen:3:3-3:38 args=["MyOptions", "none"]: check code
+error TYP036 checkCode check-no-code.ozen:3:3-3:38 args=["MyOptions", "none"]: The check in MyOptions names no diagnostic (none); a check needs a name, which --allow, --warn, --deny and @allow select, and a code: one of 900 to 999 in your own types, or a code of the registry in the std
 --> check-no-code.ozen:3
  |   check bigCrew: cooks <= 2 else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

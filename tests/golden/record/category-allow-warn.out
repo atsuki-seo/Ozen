@@ -1,28 +1,28 @@
-warning REC004 positionMissing category-allow-warn.ozen:2:8-2:15 args=["servings"]: position missing
+warning REC004 positionMissing category-allow-warn.ozen:2:8-2:15 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> category-allow-warn.ozen:2
  | recipe stirFry(servings: 1) {
  |        ^~~~~~~
-warning REC005 sourceMissing category-allow-warn.ozen:2:8-2:15 args=["stirFry"]: source missing
+warning REC005 sourceMissing category-allow-warn.ozen:2:8-2:15 args=["stirFry"]: stirFry has no source or no declared lines; write @source with the source and @lines on the header
 --> category-allow-warn.ozen:2
  | recipe stirFry(servings: 1) {
  |        ^~~~~~~
-info SCH009 criticalPath category-allow-warn.ozen:2:8-2:15 args=["480 s"]: critical path
+info SCH009 criticalPath category-allow-warn.ozen:2:8-2:15 args=["480 s"]: The critical path is 480 s
 --> category-allow-warn.ozen:2
  | recipe stirFry(servings: 1) {
  |        ^~~~~~~
-warning REC004 positionMissing category-allow-warn.ozen:4:5-4:19 args=["cabbage"]: position missing
+warning REC004 positionMissing category-allow-warn.ozen:4:5-4:19 args=["cabbage"]: cabbage has no position in the source; write @source, or @supplied when the source does not have it
 --> category-allow-warn.ozen:4
  |     cabbage: 200 g
  |     ^~~~~~~~~~~~~~
-warning REC001 amountMissing category-allow-warn.ozen:5:5-5:15 args=["salt"]: amount missing
+warning REC001 amountMissing category-allow-warn.ozen:5:5-5:15 args=["salt"]: salt has no amount; write the amount, [any amount] or [unstated]
 --> category-allow-warn.ozen:5
  |     salt: Salt
  |     ^~~~~~~~~~
-warning REC004 positionMissing category-allow-warn.ozen:5:5-5:15 args=["salt"]: position missing
+warning REC004 positionMissing category-allow-warn.ozen:5:5-5:15 args=["salt"]: salt has no position in the source; write @source, or @supplied when the source does not have it
 --> category-allow-warn.ozen:5
  |     salt: Salt
  |     ^~~~~~~~~~
-warning REC004 positionMissing category-allow-warn.ozen:7:3-7:84 args=["cut"]: position missing
+warning REC004 positionMissing category-allow-warn.ozen:7:3-7:84 args=["cut"]: cut has no position in the source; write @source, or @supplied when the source does not have it
 --> category-allow-warn.ozen:7
  |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt]), 3 min, heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

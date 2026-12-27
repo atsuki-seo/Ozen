@@ -1,24 +1,24 @@
-error TYP006 stateRequired make-inner.ozen:3:19-3:24 args=["peel", "x", "onion"] via make-inner.ozen:10:15-10:45: state required
+error TYP006 stateRequired make-inner.ozen:3:19-3:24 args=["peel", "x", "onion"] via make-inner.ozen:10:15-10:45: onion is not in the state that peel needs for x
 --> make-inner.ozen:3
  |   let bare = peel(onion)
  |                   ^~~~~
-info ASM007 provisionalValue make-inner.ozen:4:16-4:38 args=["cut"]: provisional value
+info ASM007 provisionalValue make-inner.ozen:4:16-4:38 args=["cut"]: The time to cut is a provisional value
 --> make-inner.ozen:4
  |   let sliced = cut(bare, slice, 2 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment make-inner.ozen:7:6-7:12: unlimited equipment
+info ASM004 unlimitedEquipment make-inner.ozen:7:6-7:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-inner.ozen:7
  | menu dinner(people: 2) {
  |      ^~~~~~
-info SCH009 criticalPath make-inner.ozen:7:6-7:12 args=["480 s"]: critical path
+info SCH009 criticalPath make-inner.ozen:7:6-7:12 args=["480 s"]: The critical path is 480 s
 --> make-inner.ozen:7
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue make-inner.ozen:9:16-9:27 args=["peel"]: provisional value
+info ASM007 provisionalValue make-inner.ozen:9:16-9:27 args=["peel"]: The time to peel is a provisional value
 --> make-inner.ozen:9
  |   let peeled = peel(onion)
  |                ^~~~~~~~~~~
-info ASM007 provisionalValue make-inner.ozen:12:5-12:43 args=["plate"]: provisional value
+info ASM007 provisionalValue make-inner.ozen:12:5-12:43 args=["plate"]: The time to plate is a provisional value
 --> make-inner.ozen:12
  |     plate perPerson on SmallBowl { salad }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

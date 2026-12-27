@@ -1,8 +1,8 @@
-error SYN003 unexpectedToken syntax-first.ozen:17:1-17:2 args=["}"]: unexpected token
+error SYN003 unexpectedToken syntax-first.ozen:17:1-17:2 args=["}", "an expression"]: } is not expected here; expected an expression
 --> syntax-first.ozen:17
  | }
  | ^
 result error errors=1 warnings=0 infos=0
 exit 1
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["syntax-first.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":17,"column":1},"end":{"line":17,"column":2}},"args":["}"],"related":[],"fixes":[]}]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["syntax-first.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":17,"column":1},"end":{"line":17,"column":2}},"args":["}","an expression"],"related":[],"fixes":[]}]}
 exit 1

@@ -6,23 +6,23 @@ ir min
 ir kg
   %1 = in onion : Onion 1000 g
   %2 = op fry %1 time=120 s heat=medium : Onion -> Onion<doneness: done, browning: light> 1000 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 120 s]
-info SCH009 criticalPath unit-recipe-name.ozen:2:8-2:11 args=["900 s"]: critical path
+info SCH009 criticalPath unit-recipe-name.ozen:2:8-2:11 args=["900 s"]: The critical path is 900 s
 --> unit-recipe-name.ozen:2
  | recipe min(servings: 1) {
  |        ^~~
-info EST016 heatingNotJudged unit-recipe-name.ozen:4:16-4:62 args=["boil", "Carrot", "done"]: heating not judged
+info EST016 heatingNotJudged unit-recipe-name.ozen:4:16-4:62 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> unit-recipe-name.ozen:4
  |   let boiled = carrot |> boil(boilWater(boilingWater), 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed unit-recipe-name.ozen:4:16-4:62 args=["Carrot"]: soil served
+error SAF007 soilServed unit-recipe-name.ozen:4:16-4:62 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> unit-recipe-name.ozen:4
  |   let boiled = carrot |> boil(boilWater(boilingWater), 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath unit-recipe-name.ozen:6:8-6:10 args=["120 s"]: critical path
+info SCH009 criticalPath unit-recipe-name.ozen:6:8-6:10 args=["120 s"]: The critical path is 120 s
 --> unit-recipe-name.ozen:6
  | recipe kg(servings: 1) {
  |        ^~
-warning EST013 shortHeating unit-recipe-name.ozen:8:15-8:34 args=["fry", "Onion", "120 s", "340..7532 s"]: short heating
+warning EST013 shortHeating unit-recipe-name.ozen:8:15-8:34 args=["fry", "Onion", "120 s", "340..7532 s"]: fry for 120 s is shorter than the 340..7532 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> unit-recipe-name.ozen:8
  |   let fried = onion |> fry(2 min)
  |               ^~~~~~~~~~~~~~~~~~~

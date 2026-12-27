@@ -1,27 +1,27 @@
-info EST016 heatingNotJudged menu-capacity.ozen:10:13-10:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged menu-capacity.ozen:10:13-10:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> menu-capacity.ozen:10
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged menu-capacity.ozen:14:13-14:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged menu-capacity.ozen:14:13-14:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> menu-capacity.ozen:14
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
-warning SCH001 vesselOverflow menu-capacity.ozen:21:35-21:38 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
+warning SCH001 vesselOverflow menu-capacity.ozen:21:35-21:38 args=["SoupBowl", "400 ml", "300 ml"]: It does not fit in SoupBowl (400 ml for 300 ml)
 --> menu-capacity.ozen:21
  |     plate perPerson on SoupBowl { big }
  |                                   ^~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=2
 exit 0
-info EST016 heatingNotJudged menu-capacity.ozen:10:13-10:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged menu-capacity.ozen:10:13-10:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> menu-capacity.ozen:10
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged menu-capacity.ozen:14:13-14:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged menu-capacity.ozen:14:13-14:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> menu-capacity.ozen:14
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
-warning SCH001 vesselOverflow menu-capacity.ozen:21:35-21:38 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
+warning SCH001 vesselOverflow menu-capacity.ozen:21:35-21:38 args=["SoupBowl", "400 ml", "300 ml"]: It does not fit in SoupBowl (400 ml for 300 ml)
 --> menu-capacity.ozen:21
  |     plate perPerson on SoupBowl { big }
  |                                   ^~~

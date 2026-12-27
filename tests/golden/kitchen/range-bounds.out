@@ -1,4 +1,4 @@
-error TYP012 rangeViolation range-bounds.ozen:6:33-6:38 args=["diameter", "41 cm", "10 cm..40 cm"]: range violation
+error TYP012 rangeViolation range-bounds.ozen:6:33-6:38 args=["diameter", "41 cm", "10 cm..40 cm"]: The value 41 cm of diameter is outside 10 cm..40 cm
 --> range-bounds.ozen:6
  |     huge: FryingPan { diameter: 41 cm }
  |                                 ^~~~~

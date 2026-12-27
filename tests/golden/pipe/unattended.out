@@ -1,12 +1,12 @@
-info SCH009 criticalPath unattended.ozen:2:8-2:13 args=["3180 s"]: critical path
+info SCH009 criticalPath unattended.ozen:2:8-2:13 args=["3180 s"]: The critical path is 3180 s
 --> unattended.ozen:2
  | recipe gohan {
  |        ^~~~~
-error TYP017 annotationTarget unattended.ozen:4:45-4:56 args=["unattended"]: annotation target
+error TYP017 annotationTarget unattended.ozen:4:45-4:56 args=["unattended"]: @unattended cannot be attached here
 --> unattended.ozen:4
  |   let soaked = rice |> wash |> soak(30 min) @unattended
  |                                             ^~~~~~~~~~~
-info SCH003 variantChosen unattended.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen unattended.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> unattended.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,98 +1,98 @@
-info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> allergen-kind-kept-flags.ozen:1
  | // args: check --options wheatFree --allow axisValue
  | ^
-error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> allergen-kind-kept-flags.ozen:7
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: arity
+error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: Allergen is missing the argument kind
 --> allergen-kind-kept-flags.ozen:11
  | ingredient Roll : Grain, Allergen {
  |                          ^~~~~~~~
-error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:20:13-20:26 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:20:13-20:26 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> allergen-kind-kept-flags.ozen:20
  |   let bar = buy Bar 1 pcs
  |             ^~~~~~~~~~~~~
-error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:21:14-21:28 args=["Roll", "NAM012"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:21:14-21:28 args=["Roll", "NAM012"]: The safety of Roll cannot be checked because of the error NAM012; fix that error
 --> allergen-kind-kept-flags.ozen:21
  |   let roll = buy Roll 1 pcs
  |              ^~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> allergen-kind-kept-flags.ozen:1
  | // args: check --options wheatFree --allow axisValue
  | ^
-error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> allergen-kind-kept-flags.ozen:7
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: arity
+error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: Allergen is missing the argument kind
 --> allergen-kind-kept-flags.ozen:11
  | ingredient Roll : Grain, Allergen {
  |                          ^~~~~~~~
-warning TYP013 axisValue allergen-kind-kept-flags.ozen:15:38-15:42 args=["Color", "blue"]: axis value
+warning TYP013 axisValue allergen-kind-kept-flags.ozen:15:38-15:42 args=["Color", "blue"]: Color has no value blue
 --> allergen-kind-kept-flags.ozen:15
  | ingredient Berry : Vegetable, Tinted<blue> {
  |                                      ^~~~
-error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:20:13-20:26 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:20:13-20:26 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> allergen-kind-kept-flags.ozen:20
  |   let bar = buy Bar 1 pcs
  |             ^~~~~~~~~~~~~
-error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:21:14-21:28 args=["Roll", "NAM012"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:21:14-21:28 args=["Roll", "NAM012"]: The safety of Roll cannot be checked because of the error NAM012; fix that error
 --> allergen-kind-kept-flags.ozen:21
  |   let roll = buy Roll 1 pcs
  |              ^~~~~~~~~~~~~~
 result error errors=4 warnings=1 infos=1
 exit 1
-info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["NAM"]: fixed severity
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
 --> allergen-kind-kept-flags.ozen:1
  | // args: check --options wheatFree --allow axisValue
  | ^
-info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["TYP"]: fixed severity
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["TYP"]: The severity of TYP cannot be changed
 --> allergen-kind-kept-flags.ozen:1
  | // args: check --options wheatFree --allow axisValue
  | ^
-error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> allergen-kind-kept-flags.ozen:7
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: arity
+error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: Allergen is missing the argument kind
 --> allergen-kind-kept-flags.ozen:11
  | ingredient Roll : Grain, Allergen {
  |                          ^~~~~~~~
-error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:20:13-20:26 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:20:13-20:26 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> allergen-kind-kept-flags.ozen:20
  |   let bar = buy Bar 1 pcs
  |             ^~~~~~~~~~~~~
-error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:21:14-21:28 args=["Roll", "NAM012"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:21:14-21:28 args=["Roll", "NAM012"]: The safety of Roll cannot be checked because of the error NAM012; fix that error
 --> allergen-kind-kept-flags.ozen:21
  |   let roll = buy Roll 1 pcs
  |              ^~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=2
 exit 1
-info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["arity"]: fixed severity
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["arity"]: The severity of arity cannot be changed
 --> allergen-kind-kept-flags.ozen:1
  | // args: check --options wheatFree --allow axisValue
  | ^
-info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> allergen-kind-kept-flags.ozen:1
  | // args: check --options wheatFree --allow axisValue
  | ^
-error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> allergen-kind-kept-flags.ozen:7
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: arity
+error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: Allergen is missing the argument kind
 --> allergen-kind-kept-flags.ozen:11
  | ingredient Roll : Grain, Allergen {
  |                          ^~~~~~~~
-error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:20:13-20:26 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:20:13-20:26 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> allergen-kind-kept-flags.ozen:20
  |   let bar = buy Bar 1 pcs
  |             ^~~~~~~~~~~~~
-error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:21:14-21:28 args=["Roll", "NAM012"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept-flags.ozen:21:14-21:28 args=["Roll", "NAM012"]: The safety of Roll cannot be checked because of the error NAM012; fix that error
 --> allergen-kind-kept-flags.ozen:21
  |   let roll = buy Roll 1 pcs
  |              ^~~~~~~~~~~~~~

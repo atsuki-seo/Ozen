@@ -1,4 +1,6 @@
-error SYN018 removedSyntax heating-own-action.ozen:10:33-10:40 args=["heating()", "until:"]: removed syntax
+error SYN018 removedSyntax heating-own-action.ozen:10:33-10:40 args=["heating()", "until:"]: { $arg2 ->
+    [none] heating() is no longer part of the language, and nothing replaces it
+   *[other] heating() is no longer part of the language; use until: instead
 --> heating-own-action.ozen:10
  |   let stewed = onion |> peel |> heating
  |                                 ^~~~~~~

@@ -16,7 +16,7 @@ record crispPotato checks=off
   duration %5 definition
   coverage ingredient 1 referred refs=1
   coverage step 1 referred refs=1
-info SCH009 criticalPath origin-composite-call.ozen:8:8-8:19 args=["540 s"]: critical path
+info SCH009 criticalPath origin-composite-call.ozen:8:8-8:19 args=["540 s"]: The critical path is 540 s
 --> origin-composite-call.ozen:8
  | recipe crispPotato(servings: 1) @lines(ingredient: 1, step: 1) {
  |        ^~~~~~~~~~~

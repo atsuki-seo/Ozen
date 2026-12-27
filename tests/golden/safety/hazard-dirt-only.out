@@ -8,7 +8,7 @@ schedule cookedPork level=2 cooks=1
   180..240 (240) %3 mark by cook1 [board#1]
   240..300 (300) %5 touch by cook1 [board#1]
   total 300
-info SCH006 washInserted hazard-dirt-only.ozen:25:17-25:39 args=["board#1", "rawMeat"]: wash inserted
+info SCH006 washInserted hazard-dirt-only.ozen:25:17-25:39 args=["board#1", "rawMeat"]: A wash of board#1 was inserted (dirt: rawMeat)
 --> hazard-dirt-only.ozen:25
  |   let touched = touch(cabbage, marked)
  |                 ^~~~~~~~~~~~~~~~~~~~~~

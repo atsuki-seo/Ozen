@@ -1,8 +1,8 @@
-error TYP004 unitCycle unit-cycle-definitions.ozen:2:1-2:20 args=["a", "b", "a"]: unit cycle
+error TYP004 unitCycle unit-cycle-definitions.ozen:2:1-2:20 args=["a", "b", "a"]: The unit definitions form a cycle (a → b → a)
 --> unit-cycle-definitions.ozen:2
  | unit a : Mass = 2 b
  | ^~~~~~~~~~~~~~~~~~~
-error TYP005 baseUnitChanged unit-cycle-definitions.ozen:4:1-4:25 args=["grain", "Mass", "g"]: base unit changed
+error TYP005 baseUnitChanged unit-cycle-definitions.ozen:4:1-4:25 args=["grain", "Mass", "g"]: The unit grain changes the base unit g of Mass
 --> unit-cycle-definitions.ozen:4
  | unit grain : Mass = base
  | ^~~~~~~~~~~~~~~~~~~~~~~~

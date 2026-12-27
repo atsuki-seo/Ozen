@@ -1,20 +1,20 @@
-info ASM009 notEvaluated made-skip.ozen:28:3-28:37 args=["kitchen.stove.burners"] via made-skip.ozen:64:16-64:40: not evaluated
+info ASM009 notEvaluated made-skip.ozen:28:3-28:37 args=["kitchen.stove.burners"] via made-skip.ozen:64:16-64:40: Without a kitchen, kitchen.stove.burners has no value, so this statement was not evaluated
 --> made-skip.ozen:28
  |   let number = kitchen.stove.burners
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent made-skip.ozen:28:16-28:37 args=["kitchen.stove.burners"] via made-skip.ozen:64:16-64:40: kitchen dependent
+info SCH002 kitchenDependent made-skip.ozen:28:16-28:37 args=["kitchen.stove.burners"] via made-skip.ozen:64:16-64:40: kitchen.stove.burners depends on the kitchen
 --> made-skip.ozen:28
  |   let number = kitchen.stove.burners
  |                ^~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating made-skip.ozen:62:6-62:12 args=["broken"]: no plating
+info ASM002 noPlating made-skip.ozen:62:6-62:12 args=["broken"]: broken has no plating, so it is scheduled only up to cooking
 --> made-skip.ozen:62
  | menu broken(people: 2) {
  |      ^~~~~~
-info ASM004 unlimitedEquipment made-skip.ozen:62:6-62:12: unlimited equipment
+info ASM004 unlimitedEquipment made-skip.ozen:62:6-62:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> made-skip.ozen:62
  | menu broken(people: 2) {
  |      ^~~~~~
-info SCH009 criticalPath made-skip.ozen:62:6-62:12 args=["0 s"]: critical path
+info SCH009 criticalPath made-skip.ozen:62:6-62:12 args=["0 s"]: The critical path is 0 s
 --> made-skip.ozen:62
  | menu broken(people: 2) {
  |      ^~~~~~

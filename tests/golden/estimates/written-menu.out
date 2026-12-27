@@ -1,12 +1,12 @@
-info SCH009 criticalPath written-menu.ozen:2:8-2:12 args=["300 s"]: critical path
+info SCH009 criticalPath written-menu.ozen:2:8-2:12 args=["300 s"]: The critical path is 300 s
 --> written-menu.ozen:2
  | recipe prep {
  |        ^~~~
-info SCH009 criticalPath written-menu.ozen:6:6-6:12 args=["361 s"]: critical path
+info SCH009 criticalPath written-menu.ozen:6:6-6:12 args=["361 s"]: The critical path is 361 s
 --> written-menu.ozen:6
  | menu dinner {
  |      ^~~~~~
-warning EST013 shortHeating written-menu.ozen:8:14-8:32 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
+warning EST013 shortHeating written-menu.ozen:8:14-8:32 args=["simmer", "Onion", "1 s", "480..900 s"]: simmer for 1 s is shorter than the 480..900 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> written-menu.ozen:8
  |   let soup = raw |> simmer(1 s)
  |              ^~~~~~~~~~~~~~~~~~

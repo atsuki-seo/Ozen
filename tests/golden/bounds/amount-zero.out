@@ -1,8 +1,8 @@
-info SCH009 criticalPath amount-zero.ozen:1:8-1:17 args=["600 s"]: critical path
+info SCH009 criticalPath amount-zero.ozen:1:8-1:17 args=["600 s"]: The critical path is 600 s
 --> amount-zero.ozen:1
  | recipe hiyayakko {
  |        ^~~~~~~~~
-error TYP021 nonPositiveAmount amount-zero.ozen:3:16-3:21 args=["tofu", "0 pcs"]: non positive amount
+error TYP021 nonPositiveAmount amount-zero.ozen:3:16-3:21 args=["tofu", "0 pcs"]: The amount 0 pcs of tofu must be more than zero
 --> amount-zero.ozen:3
  |     tofu: Tofu 0 pcs
  |                ^~~~~

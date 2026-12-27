@@ -1,8 +1,8 @@
-warning SCH012 durationUnknown steps-unknown-time.ozen:10:14-10:55 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown steps-unknown-time.ozen:10:14-10:55 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> steps-unknown-time.ozen:10
  |   let soft = simmer([sliced], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error MAC001 fuelExhausted steps-unknown-time.ozen:12:6-12:12 args=["100"]: fuel exhausted
+error MAC001 fuelExhausted steps-unknown-time.ozen:12:6-12:12 args=["100"]: Evaluation reached its step limit (100)
 --> steps-unknown-time.ozen:12
  | menu dinner {
  |      ^~~~~~

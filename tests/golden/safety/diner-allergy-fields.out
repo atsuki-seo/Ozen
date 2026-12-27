@@ -1,88 +1,88 @@
-error SAF008 safetyUnknown diner-allergy-fields.ozen:14:9-14:17 args=["diners", "NAM013"]: safety unknown
+error SAF008 safetyUnknown diner-allergy-fields.ozen:14:9-14:17 args=["diners", "NAM013"]: The safety of diners cannot be checked because of the error NAM013; fix that error
 --> diner-allergy-fields.ozen:14
  | options misnamed {
  |         ^~~~~~~~
-error NAM013 unknownArgument diner-allergy-fields.ozen:15:20-15:35 args=["Diner", "allergy"]: unknown argument
+error NAM013 unknownArgument diner-allergy-fields.ozen:15:20-15:35 args=["Diner", "allergy"]: Diner has no argument named allergy
 --> diner-allergy-fields.ozen:15
  |   diners: [Diner { allergy: [milk] }]
  |                    ^~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["unknownArgument"]: fixed severity
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["unknownArgument"]: The severity of unknownArgument cannot be changed
 --> diner-allergy-fields.ozen:1
  | // args: check --options misnamed
  | ^
-error SAF008 safetyUnknown diner-allergy-fields.ozen:14:9-14:17 args=["diners", "NAM013"]: safety unknown
+error SAF008 safetyUnknown diner-allergy-fields.ozen:14:9-14:17 args=["diners", "NAM013"]: The safety of diners cannot be checked because of the error NAM013; fix that error
 --> diner-allergy-fields.ozen:14
  | options misnamed {
  |         ^~~~~~~~
-error NAM013 unknownArgument diner-allergy-fields.ozen:15:20-15:35 args=["Diner", "allergy"]: unknown argument
+error NAM013 unknownArgument diner-allergy-fields.ozen:15:20-15:35 args=["Diner", "allergy"]: Diner has no argument named allergy
 --> diner-allergy-fields.ozen:15
  |   diners: [Diner { allergy: [milk] }]
  |                    ^~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["NAM"]: fixed severity
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
 --> diner-allergy-fields.ozen:1
  | // args: check --options misnamed
  | ^
-error SAF008 safetyUnknown diner-allergy-fields.ozen:14:9-14:17 args=["diners", "NAM013"]: safety unknown
+error SAF008 safetyUnknown diner-allergy-fields.ozen:14:9-14:17 args=["diners", "NAM013"]: The safety of diners cannot be checked because of the error NAM013; fix that error
 --> diner-allergy-fields.ozen:14
  | options misnamed {
  |         ^~~~~~~~
-error NAM013 unknownArgument diner-allergy-fields.ozen:15:20-15:35 args=["Diner", "allergy"]: unknown argument
+error NAM013 unknownArgument diner-allergy-fields.ozen:15:20-15:35 args=["Diner", "allergy"]: Diner has no argument named allergy
 --> diner-allergy-fields.ozen:15
  |   diners: [Diner { allergy: [milk] }]
  |                    ^~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-error SAF008 safetyUnknown diner-allergy-fields.ozen:17:9-17:13 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-allergy-fields.ozen:17:9-17:13 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-allergy-fields.ozen:17
  | options bare {
  |         ^~~~
-error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: type
+error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: The types differ (List and Value)
 --> diner-allergy-fields.ozen:18
  |   diners: [Diner { allergies: milk }]
  |                               ^~~~
 result error errors=2 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["type"]: fixed severity
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["type"]: The severity of type cannot be changed
 --> diner-allergy-fields.ozen:1
  | // args: check --options misnamed
  | ^
-error SAF008 safetyUnknown diner-allergy-fields.ozen:17:9-17:13 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-allergy-fields.ozen:17:9-17:13 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-allergy-fields.ozen:17
  | options bare {
  |         ^~~~
-error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: type
+error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: The types differ (List and Value)
 --> diner-allergy-fields.ozen:18
  |   diners: [Diner { allergies: milk }]
  |                               ^~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["TYP"]: fixed severity
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["TYP"]: The severity of TYP cannot be changed
 --> diner-allergy-fields.ozen:1
  | // args: check --options misnamed
  | ^
-error SAF008 safetyUnknown diner-allergy-fields.ozen:17:9-17:13 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-allergy-fields.ozen:17:9-17:13 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-allergy-fields.ozen:17
  | options bare {
  |         ^~~~
-error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: type
+error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: The types differ (List and Value)
 --> diner-allergy-fields.ozen:18
  |   diners: [Diner { allergies: milk }]
  |                               ^~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["type"]: fixed severity
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["type"]: The severity of type cannot be changed
 --> diner-allergy-fields.ozen:1
  | // args: check --options misnamed
  | ^
-error SAF008 safetyUnknown diner-allergy-fields.ozen:17:9-17:13 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-allergy-fields.ozen:17:9-17:13 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-allergy-fields.ozen:17
  | options bare {
  |         ^~~~
-error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: type
+error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: The types differ (List and Value)
 --> diner-allergy-fields.ozen:18
  |   diners: [Diner { allergies: milk }]
  |                               ^~~~

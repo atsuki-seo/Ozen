@@ -1,16 +1,16 @@
-info SCH009 criticalPath ordered-ge.ozen:2:8-2:22 args=["1200 s"]: critical path
+info SCH009 criticalPath ordered-ge.ozen:2:8-2:22 args=["1200 s"]: The critical path is 1200 s
 --> ordered-ge.ozen:2
  | recipe vegetablePlate {
  |        ^~~~~~~~~~~~~~
-error TYP006 stateRequired ordered-ge.ozen:8:28-8:33 args=["plateHot", "x", "onion"]: state required
+error TYP006 stateRequired ordered-ge.ozen:8:28-8:33 args=["plateHot", "x", "onion"]: onion is not in the state that plateHot needs for x
 --> ordered-ge.ozen:8
  |   let servedRaw = plateHot(onion)
  |                            ^~~~~
-error SAF007 soilServed ordered-ge.ozen:10:22-10:77 args=["Carrot"]: soil served
+error SAF007 soilServed ordered-ge.ozen:10:22-10:77 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> ordered-ge.ozen:10
  |   let servedBoiled = plateHot(boil(carrot, boilWater(boilingWater), 10 min))
  |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged ordered-ge.ozen:10:31-10:76 args=["boil", "Carrot", "done"]: heating not judged
+info EST016 heatingNotJudged ordered-ge.ozen:10:31-10:76 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> ordered-ge.ozen:10
  |   let servedBoiled = plateHot(boil(carrot, boilWater(boilingWater), 10 min))
  |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

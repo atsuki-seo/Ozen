@@ -1,36 +1,36 @@
-info SCH009 criticalPath raw-rice-potato.ozen:1:8-1:15 args=["60 s"]: critical path
+info SCH009 criticalPath raw-rice-potato.ozen:1:8-1:15 args=["60 s"]: The critical path is 60 s
 --> raw-rice-potato.ozen:1
  | recipe rawRice {
  |        ^~~~~~~
-error SAF001 undercooked raw-rice-potato.ozen:6:35-6:39 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked raw-rice-potato.ozen:6:35-6:39 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> raw-rice-potato.ozen:6
  |     plate perPerson on RiceBowl { rice }
  |                                   ^~~~
-info SCH009 criticalPath raw-rice-potato.ozen:9:8-9:17 args=["300 s"]: critical path
+info SCH009 criticalPath raw-rice-potato.ozen:9:8-9:17 args=["300 s"]: The critical path is 300 s
 --> raw-rice-potato.ozen:9
  | recipe rawPotato {
  |        ^~~~~~~~~
-error SAF001 undercooked raw-rice-potato.ozen:13:16-13:50 args=["Potato", "raw"]: undercooked
+error SAF001 undercooked raw-rice-potato.ozen:13:16-13:50 args=["Potato", "raw"]: Potato is undercooked (raw)
 --> raw-rice-potato.ozen:13
  |   let sliced = potato |> peel |> cut(slice, 2 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath raw-rice-potato.ozen:15:8-15:18 args=["60 s"]: critical path
+info SCH009 criticalPath raw-rice-potato.ozen:15:8-15:18 args=["60 s"]: The critical path is 60 s
 --> raw-rice-potato.ozen:15
  | recipe rawSprouts {
  |        ^~~~~~~~~~
-error SAF001 undercooked raw-rice-potato.ozen:20:31-20:38 args=["BeanSprouts", "raw"]: undercooked
+error SAF001 undercooked raw-rice-potato.ozen:20:31-20:38 args=["BeanSprouts", "raw"]: BeanSprouts is undercooked (raw)
 --> raw-rice-potato.ozen:20
  |     plate perPerson on Bowl { sprouts }
  |                               ^~~~~~~
-info SCH009 criticalPath raw-rice-potato.ozen:23:8-23:13 args=["480 s"]: critical path
+info SCH009 criticalPath raw-rice-potato.ozen:23:8-23:13 args=["480 s"]: The critical path is 480 s
 --> raw-rice-potato.ozen:23
  | recipe salad {
  |        ^~~~~
-error SAF001 undercooked raw-rice-potato.ozen:32:14-32:57 args=["Potato", "raw"]: undercooked
+error SAF001 undercooked raw-rice-potato.ozen:32:14-32:57 args=["Potato", "raw"]: Potato is undercooked (raw)
 --> raw-rice-potato.ozen:32
  |   let dish = mix([potatoSticks, carrotSticks, shredded])
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath raw-rice-potato.ozen:34:8-34:14 args=["420 s"]: critical path
+info SCH009 criticalPath raw-rice-potato.ozen:34:8-34:14 args=["420 s"]: The critical path is 420 s
 --> raw-rice-potato.ozen:34
  | recipe greens {
  |        ^~~~~~

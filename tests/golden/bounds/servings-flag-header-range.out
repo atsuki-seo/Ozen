@@ -1,4 +1,4 @@
-error TYP012 rangeViolation <options>:2:13-2:14 args=["servings", "0", "1.."]: range violation
+error TYP012 rangeViolation <options>:2:13-2:14 args=["servings", "0", "1.."]: The value 0 of servings is outside 1..
 --> <options>:2
  |   servings: 0
  |             ^

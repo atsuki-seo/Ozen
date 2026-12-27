@@ -12,7 +12,7 @@ schedule teishoku level=2 cooks=1
   1050..1080 (1056) %8 discard by cook1
   1080..1110 (1086) %4 discard by cook1
   total 1110
-info SCH006 washInserted prefer-pace-then-tools.ozen:34:18-34:31 args=["board#1", "soil"]: wash inserted
+info SCH006 washInserted prefer-pace-then-tools.ozen:34:18-34:31 args=["board#1", "soil"]: A wash of board#1 was inserted (dirt: soil)
 --> prefer-pace-then-tools.ozen:34
  |   let lettuce0 = trim(lettuce)
  |                  ^~~~~~~~~~~~~

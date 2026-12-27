@@ -1,16 +1,16 @@
-error TYP044 kindCycle kind-type-cycle.ozen:2:1-2:13 args=["KA", "KB", "KA"]: kind cycle
+error TYP044 kindCycle kind-type-cycle.ozen:2:1-2:13 args=["KA", "KB", "KA"]: The parents of KA lead back to KA; a trait, kind or type cannot descend from itself
 --> kind-type-cycle.ozen:2
  | kind KA : KB
  | ^~~~~~~~~~~~
-error TYP044 kindCycle kind-type-cycle.ozen:4:1-6:2 args=["TA", "TB", "TA"]: kind cycle
+error TYP044 kindCycle kind-type-cycle.ozen:4:1-6:2 args=["TA", "TB", "TA"]: The parents of TA lead back to TA; a trait, kind or type cannot descend from itself
 --> kind-type-cycle.ozen:4
  | type TA : TB {
  | ^~~~~~~~~~~~~~
-error SAF008 safetyUnknown kind-type-cycle.ozen:8:9-8:13 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown kind-type-cycle.ozen:8:9-8:13 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> kind-type-cycle.ozen:8
  | options home : TA {}
  |         ^~~~
-error TYP015 type kind-type-cycle.ozen:8:16-8:18 args=["Options", "TA"]: type
+error TYP015 type kind-type-cycle.ozen:8:16-8:18 args=["Options", "TA"]: The types differ (Options and TA)
 --> kind-type-cycle.ozen:8
  | options home : TA {}
  |                ^~

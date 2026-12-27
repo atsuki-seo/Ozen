@@ -1,4 +1,4 @@
-error SYN010 inputTooLarge <kitchen>:1:1-1:1 args=["116", "115"]: input too large
+error SYN010 inputTooLarge <kitchen>:1:1-1:1 args=["116", "115"]: The input is too large (116 bytes, limit 115)
 --> <kitchen>:1
  | kitchen home {
  | ^

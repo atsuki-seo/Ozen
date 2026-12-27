@@ -4,11 +4,11 @@ schedule lunchBought level=2 cooks=1
   360..420 (378) %5 plate perPerson by cook1
   serve main at 420
   total 420
-info ASM007 provisionalValue choose-bound-ingredient.ozen:11:16-11:39 args=["cut"]: provisional value
+info ASM007 provisionalValue choose-bound-ingredient.ozen:11:16-11:39 args=["cut"]: The time to cut is a provisional value
 --> choose-bound-ingredient.ozen:11
  |   let sticks = cut(cuke, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue choose-bound-ingredient.ozen:14:5-14:40 args=["plate"]: provisional value
+info ASM007 provisionalValue choose-bound-ingredient.ozen:14:5-14:40 args=["plate"]: The time to plate is a provisional value
 --> choose-bound-ingredient.ozen:14
  |     plate perPerson on Donburi { side }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

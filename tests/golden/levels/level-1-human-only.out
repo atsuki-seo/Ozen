@@ -3,7 +3,7 @@ schedule bibimbapPrep level=1 cooks=2
   0..180 (60) %5 wash by cook2
   180..210 (186) %3 discard by cook1
   total 210
-error SAF001 undercooked level-1-human-only.ozen:9:23-9:34 args=["BeanSprouts", "raw"]: undercooked
+error SAF001 undercooked level-1-human-only.ozen:9:23-9:34 args=["BeanSprouts", "raw"]: BeanSprouts is undercooked (raw)
 --> level-1-human-only.ozen:9
  |   let washedSprouts = wash(beans)
  |                       ^~~~~~~~~~~

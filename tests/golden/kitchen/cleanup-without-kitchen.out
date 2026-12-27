@@ -1,4 +1,4 @@
-warning TYP018 optionLevel cleanup-without-kitchen.ozen:3:12-3:21 args=["cleanup"]: option level
+warning TYP018 optionLevel cleanup-without-kitchen.ozen:3:12-3:21 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> cleanup-without-kitchen.ozen:3
  |   cleanup: afterMeal
  |            ^~~~~~~~~

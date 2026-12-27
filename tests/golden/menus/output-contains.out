@@ -1,148 +1,148 @@
-info SCH009 criticalPath output-contains.ozen:4:8-4:17 args=["900 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:4:8-4:17 args=["900 s"]: The critical path is 900 s
 --> output-contains.ozen:4
  | recipe onionSoup -> Mixture<doneness: done, contains Onion<form: pieces(slice, 3 mm)>, contains Dashi> {
  |        ^~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:10:14-10:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:10:14-10:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:10
  |   let soup = simmer([sliced, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:12:8-12:22 args=["720 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:12:8-12:22 args=["720 s"]: The critical path is 720 s
 --> output-contains.ozen:12
  | recipe uncutOnionSoup -> Mixture<doneness: done, contains Onion<form: pieces(slice, 3 mm)>> {
  |        ^~~~~~~~~~~~~~
-error TYP026 containsMismatch output-contains.ozen:12:50-12:91 args=["uncutOnionSoup", "contains Onion<form: pieces(slice, 3 mm)>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:12:50-12:91 args=["uncutOnionSoup", "contains Onion<form: pieces(slice, 3 mm)>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of uncutOnionSoup does not match contains Onion<form: pieces(slice, 3 mm)> (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
 --> output-contains.ozen:12
  | recipe uncutOnionSoup -> Mixture<doneness: done, contains Onion<form: pieces(slice, 3 mm)>> {
  |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:18:14-18:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:18:14-18:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:18
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:18:14-18:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:18:14-18:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:18
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:20:8-20:16 args=["900 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:20:8-20:16 args=["900 s"]: The critical path is 900 s
 --> output-contains.ozen:20
  | recipe partOnly -> Mixture<contains Onion<form: pieces>> {
  |        ^~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:26:14-26:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:26:14-26:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:26
  |   let soup = simmer([sliced, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:28:8-28:18 args=["1020 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:28:8-28:18 args=["1020 s"]: The critical path is 1020 s
 --> output-contains.ozen:28
  | recipe nestedSoup -> Mixture<contains Onion<form: pieces>, contains Carrot<form: pieces(dice)>, contains Dashi> {
  |        ^~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:37:14-37:43 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:37:14-37:43 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:37
  |   let soup = simmer([base, diced], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:39:8-39:19 args=["1020 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:39:8-39:19 args=["1020 s"]: The critical path is 1020 s
 --> output-contains.ozen:39
  | recipe nestedUncut -> Mixture<contains Onion<form: pieces>, contains Carrot<form: pieces(dice)>> {
  |        ^~~~~~~~~~~
-error TYP026 containsMismatch output-contains.ozen:39:61-39:96 args=["nestedUncut", "contains Carrot<form: pieces(dice)>", "Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Dashi<doneness: done>, contains Carrot<doneness: done, skin: removed>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:39:61-39:96 args=["nestedUncut", "contains Carrot<form: pieces(dice)>", "Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Dashi<doneness: done>, contains Carrot<doneness: done, skin: removed>>"]: The result of nestedUncut does not match contains Carrot<form: pieces(dice)> (Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Dashi<doneness: done>, contains Carrot<doneness: done, skin: removed>>)
 --> output-contains.ozen:39
  | recipe nestedUncut -> Mixture<contains Onion<form: pieces>, contains Carrot<form: pieces(dice)>> {
  |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:48:14-48:44 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:48:14-48:44 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: simmer for 600 s is shorter than the 1020..2160 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:48
  |   let soup = simmer([base, peeled], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:48:14-48:44 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:48:14-48:44 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:48
  |   let soup = simmer([base, peeled], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:50:8-50:15 args=["900 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:50:8-50:15 args=["900 s"]: The critical path is 900 s
 --> output-contains.ozen:50
  | recipe halfCut -> Mixture<contains Onion<form: pieces>> {
  |        ^~~~~~~
-error TYP026 containsMismatch output-contains.ozen:50:27-50:55 args=["halfCut", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:50:27-50:55 args=["halfCut", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of halfCut does not match contains Onion<form: pieces> (Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
 --> output-contains.ozen:50
  | recipe halfCut -> Mixture<contains Onion<form: pieces>> {
  |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:58:14-58:53 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:58:14-58:53 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:58
  |   let soup = simmer([sliced, peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:58:14-58:53 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:58:14-58:53 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:58
  |   let soup = simmer([sliced, peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:60:8-60:16 args=["720 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:60:8-60:16 args=["720 s"]: The critical path is 720 s
 --> output-contains.ozen:60
  | recipe noCarrot -> Mixture<contains Carrot> {
  |        ^~~~~~~~
-error TYP026 containsMismatch output-contains.ozen:60:28-60:43 args=["noCarrot", "contains Carrot", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:60:28-60:43 args=["noCarrot", "contains Carrot", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of noCarrot does not match contains Carrot (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
 --> output-contains.ozen:60
  | recipe noCarrot -> Mixture<contains Carrot> {
  |                            ^~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:66:14-66:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:66:14-66:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:66
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:66:14-66:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:66:14-66:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:66
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:68:8-68:23 args=["720 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:68:8-68:23 args=["720 s"]: The critical path is 720 s
 --> output-contains.ozen:68
  | recipe eitherVegetable -> Mixture<contains Carrot | contains Cabbage> {
  |        ^~~~~~~~~~~~~~~
-error TYP019 outputMismatch output-contains.ozen:68:27-68:70 args=["eitherVegetable", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: output mismatch
+error TYP019 outputMismatch output-contains.ozen:68:27-68:70 args=["eitherVegetable", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The output type of eitherVegetable differs from its result (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
 --> output-contains.ozen:68
  | recipe eitherVegetable -> Mixture<contains Carrot | contains Cabbage> {
  |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:74:14-74:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:74:14-74:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:74
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:74:14-74:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:74:14-74:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:74
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:76:8-76:18 args=["720 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:76:8-76:18 args=["720 s"]: The critical path is 720 s
 --> output-contains.ozen:76
  | recipe misspelled -> Mixture<contains Onoin> {
  |        ^~~~~~~~~~
-error NAM001 undefined output-contains.ozen:76:39-76:44 args=["Onoin", "Onion"]: undefined
+error NAM001 undefined output-contains.ozen:76:39-76:44 args=["Onoin", "Onion"]: Onoin is not defined; did you mean Onion?
 --> output-contains.ozen:76
  | recipe misspelled -> Mixture<contains Onoin> {
  |                                       ^~~~~
-warning EST013 shortHeating output-contains.ozen:82:14-82:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:82:14-82:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:82
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:82:14-82:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:82:14-82:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:82
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:89:8-89:19 args=["660 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:89:8-89:19 args=["660 s"]: The critical path is 660 s
 --> output-contains.ozen:89
  | recipe brothPoured {
  |        ^~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:94:15-94:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:94:15-94:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:94
  |   let broth = simmer([onion, dashi], 10 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:94:15-94:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:94:15-94:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:94
  |   let broth = simmer([onion, dashi], 10 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:97:8-97:18 args=["660 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:97:8-97:18 args=["660 s"]: The critical path is 660 s
 --> output-contains.ozen:97
  | recipe milkPoured {
  |        ^~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:102:15-102:44 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:102:15-102:44 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:102
  |   let broth = simmer([onion, milk], 10 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:102:15-102:44 args=["simmer", "Milk", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:102:15-102:44 args=["simmer", "Milk", "done"]: simmer is not checked against the estimates for Milk at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:102
  |   let broth = simmer([onion, milk], 10 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired output-contains.ozen:103:25-103:30 args=["pourSoup", "soup", "broth"]: state required
+error TYP006 stateRequired output-contains.ozen:103:25-103:30 args=["pourSoup", "soup", "broth"]: broth is not in the state that pourSoup needs for soup
 --> output-contains.ozen:103
  |   let poured = pourSoup(broth)
  |                         ^~~~~
@@ -186,151 +186,151 @@ recipe brothPoured
 recipe milkPoured
   requires HeatSource<stovetop>, Pot
   variants warm: microwave | toaster | pan
-info SCH009 criticalPath output-contains.ozen:4:8-4:17 args=["900 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:4:8-4:17 args=["900 s"]: The critical path is 900 s
 --> output-contains.ozen:4
  | recipe onionSoup -> Mixture<doneness: done, contains Onion<form: pieces(slice, 3 mm)>, contains Dashi> {
  |        ^~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:10:14-10:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:10:14-10:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:10
  |   let soup = simmer([sliced, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:12:8-12:22 args=["720 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:12:8-12:22 args=["720 s"]: The critical path is 720 s
 --> output-contains.ozen:12
  | recipe uncutOnionSoup -> Mixture<doneness: done, contains Onion<form: pieces(slice, 3 mm)>> {
  |        ^~~~~~~~~~~~~~
-error TYP026 containsMismatch output-contains.ozen:12:50-12:91 args=["uncutOnionSoup", "contains Onion<form: pieces(slice, 3 mm)>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:12:50-12:91 args=["uncutOnionSoup", "contains Onion<form: pieces(slice, 3 mm)>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of uncutOnionSoup does not match contains Onion<form: pieces(slice, 3 mm)> (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
 --> output-contains.ozen:12
  | recipe uncutOnionSoup -> Mixture<doneness: done, contains Onion<form: pieces(slice, 3 mm)>> {
  |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:18:14-18:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:18:14-18:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:18
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:18:14-18:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:18:14-18:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:18
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:20:8-20:16 args=["900 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:20:8-20:16 args=["900 s"]: The critical path is 900 s
 --> output-contains.ozen:20
  | recipe partOnly -> Mixture<contains Onion<form: pieces>> {
  |        ^~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:26:14-26:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:26:14-26:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:26
  |   let soup = simmer([sliced, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:28:8-28:18 args=["1020 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:28:8-28:18 args=["1020 s"]: The critical path is 1020 s
 --> output-contains.ozen:28
  | recipe nestedSoup -> Mixture<contains Onion<form: pieces>, contains Carrot<form: pieces(dice)>, contains Dashi> {
  |        ^~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:37:14-37:43 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:37:14-37:43 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:37
  |   let soup = simmer([base, diced], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:39:8-39:19 args=["1020 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:39:8-39:19 args=["1020 s"]: The critical path is 1020 s
 --> output-contains.ozen:39
  | recipe nestedUncut -> Mixture<contains Onion<form: pieces>, contains Carrot<form: pieces(dice)>> {
  |        ^~~~~~~~~~~
-error TYP026 containsMismatch output-contains.ozen:39:61-39:96 args=["nestedUncut", "contains Carrot<form: pieces(dice)>", "Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Dashi<doneness: done>, contains Carrot<doneness: done, skin: removed>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:39:61-39:96 args=["nestedUncut", "contains Carrot<form: pieces(dice)>", "Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Dashi<doneness: done>, contains Carrot<doneness: done, skin: removed>>"]: The result of nestedUncut does not match contains Carrot<form: pieces(dice)> (Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Dashi<doneness: done>, contains Carrot<doneness: done, skin: removed>>)
 --> output-contains.ozen:39
  | recipe nestedUncut -> Mixture<contains Onion<form: pieces>, contains Carrot<form: pieces(dice)>> {
  |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:48:14-48:44 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:48:14-48:44 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: simmer for 600 s is shorter than the 1020..2160 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:48
  |   let soup = simmer([base, peeled], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:48:14-48:44 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:48:14-48:44 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:48
  |   let soup = simmer([base, peeled], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:50:8-50:15 args=["900 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:50:8-50:15 args=["900 s"]: The critical path is 900 s
 --> output-contains.ozen:50
  | recipe halfCut -> Mixture<contains Onion<form: pieces>> {
  |        ^~~~~~~
-error TYP026 containsMismatch output-contains.ozen:50:27-50:55 args=["halfCut", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:50:27-50:55 args=["halfCut", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of halfCut does not match contains Onion<form: pieces> (Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
 --> output-contains.ozen:50
  | recipe halfCut -> Mixture<contains Onion<form: pieces>> {
  |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:58:14-58:53 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:58:14-58:53 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:58
  |   let soup = simmer([sliced, peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:58:14-58:53 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:58:14-58:53 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:58
  |   let soup = simmer([sliced, peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:60:8-60:16 args=["720 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:60:8-60:16 args=["720 s"]: The critical path is 720 s
 --> output-contains.ozen:60
  | recipe noCarrot -> Mixture<contains Carrot> {
  |        ^~~~~~~~
-error TYP026 containsMismatch output-contains.ozen:60:28-60:43 args=["noCarrot", "contains Carrot", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:60:28-60:43 args=["noCarrot", "contains Carrot", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of noCarrot does not match contains Carrot (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
 --> output-contains.ozen:60
  | recipe noCarrot -> Mixture<contains Carrot> {
  |                            ^~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:66:14-66:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:66:14-66:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:66
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:66:14-66:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:66:14-66:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:66
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:68:8-68:23 args=["720 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:68:8-68:23 args=["720 s"]: The critical path is 720 s
 --> output-contains.ozen:68
  | recipe eitherVegetable -> Mixture<contains Carrot | contains Cabbage> {
  |        ^~~~~~~~~~~~~~~
-error TYP019 outputMismatch output-contains.ozen:68:27-68:70 args=["eitherVegetable", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: output mismatch
+error TYP019 outputMismatch output-contains.ozen:68:27-68:70 args=["eitherVegetable", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The output type of eitherVegetable differs from its result (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
 --> output-contains.ozen:68
  | recipe eitherVegetable -> Mixture<contains Carrot | contains Cabbage> {
  |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:74:14-74:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:74:14-74:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:74
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:74:14-74:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:74:14-74:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:74
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:76:8-76:18 args=["720 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:76:8-76:18 args=["720 s"]: The critical path is 720 s
 --> output-contains.ozen:76
  | recipe misspelled -> Mixture<contains Onoin> {
  |        ^~~~~~~~~~
-error NAM001 undefined output-contains.ozen:76:39-76:44 args=["Onoin", "Onion"]: undefined
+error NAM001 undefined output-contains.ozen:76:39-76:44 args=["Onoin", "Onion"]: Onoin is not defined; did you mean Onion?
 --> output-contains.ozen:76
  | recipe misspelled -> Mixture<contains Onoin> {
  |                                       ^~~~~
-warning EST013 shortHeating output-contains.ozen:82:14-82:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:82:14-82:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:82
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:82:14-82:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:82:14-82:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:82
  |   let soup = simmer([peeled, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:89:8-89:19 args=["660 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:89:8-89:19 args=["660 s"]: The critical path is 660 s
 --> output-contains.ozen:89
  | recipe brothPoured {
  |        ^~~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:94:15-94:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:94:15-94:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:94
  |   let broth = simmer([onion, dashi], 10 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:94:15-94:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:94:15-94:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:94
  |   let broth = simmer([onion, dashi], 10 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath output-contains.ozen:97:8-97:18 args=["660 s"]: critical path
+info SCH009 criticalPath output-contains.ozen:97:8-97:18 args=["660 s"]: The critical path is 660 s
 --> output-contains.ozen:97
  | recipe milkPoured {
  |        ^~~~~~~~~~
-warning EST013 shortHeating output-contains.ozen:102:15-102:44 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating output-contains.ozen:102:15-102:44 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> output-contains.ozen:102
  |   let broth = simmer([onion, milk], 10 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged output-contains.ozen:102:15-102:44 args=["simmer", "Milk", "done"]: heating not judged
+info EST016 heatingNotJudged output-contains.ozen:102:15-102:44 args=["simmer", "Milk", "done"]: simmer is not checked against the estimates for Milk at done, for which they have no heating data; check that it is cooked through
 --> output-contains.ozen:102
  |   let broth = simmer([onion, milk], 10 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired output-contains.ozen:103:25-103:30 args=["pourSoup", "soup", "broth"]: state required
+error TYP006 stateRequired output-contains.ozen:103:25-103:30 args=["pourSoup", "soup", "broth"]: broth is not in the state that pourSoup needs for soup
 --> output-contains.ozen:103
  |   let poured = pourSoup(broth)
  |                         ^~~~~

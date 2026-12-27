@@ -1,15 +1,15 @@
-warning EST003 unknownEstimatesField direct-field.ozen:9:9-9:15 args=["ingredient.heating", "direct"]: unknown estimates field
+warning EST003 unknownEstimatesField direct-field.ozen:9:9-9:15 args=["ingredient.heating", "direct"]: direct is not a field of ingredient.heating in the estimates, so this ingredient has no estimates
 --> direct-field.ozen:9
  |         direct: 3..5 min
  |         ^~~~~~
-warning SCH012 durationUnknown direct-field.ozen:16:14-16:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown direct-field.ozen:16:14-16:73 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> direct-field.ozen:16
  |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=2 infos=0
 exit 0
-warning SCH012 durationUnknown direct-field.ozen:16:14-16:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown direct-field.ozen:16:14-16:73 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> direct-field.ozen:16
  |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

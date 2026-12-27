@@ -1,84 +1,84 @@
-error TYP027 effectLost effect-lost-forms.ozen:4:25-4:26 args=["simmer", "Lettuce"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:4:25-4:26 args=["simmer", "Lettuce"]: simmer changes nothing in Lettuce: no ingredient in it has an axis that simmer changes
 --> effect-lost-forms.ozen:4
  |     let cooked = simmer(x, 5 min)
  |                         ^
-error NAM001 undefined effect-lost-forms.ozen:11:27-11:39 args=["nosuch"]: undefined
+error NAM001 undefined effect-lost-forms.ozen:11:27-11:39 args=["nosuch"]: nosuch is not defined
 --> effect-lost-forms.ozen:11
  | action mark(x: Food) -> x<nosuch: done> {
  |                           ^~~~~~~~~~~~
-info SCH009 criticalPath effect-lost-forms.ozen:15:8-15:17 args=["300 s"]: critical path
+info SCH009 criticalPath effect-lost-forms.ozen:15:8-15:17 args=["300 s"]: The critical path is 300 s
 --> effect-lost-forms.ozen:15
  | recipe composite {
  |        ^~~~~~~~~
-info SCH009 criticalPath effect-lost-forms.ozen:22:8-22:13 args=["120 s"]: critical path
+info SCH009 criticalPath effect-lost-forms.ozen:22:8-22:13 args=["120 s"]: The critical path is 120 s
 --> effect-lost-forms.ozen:22
  | recipe chain {
  |        ^~~~~
-error TYP027 effectLost effect-lost-forms.ozen:27:19-27:26 args=["fry", "Lettuce"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:27:19-27:26 args=["fry", "Lettuce"]: fry changes nothing in Lettuce: no ingredient in it has an axis that fry changes
 --> effect-lost-forms.ozen:27
  |   let first = fry(lettuce, 1 min)
  |                   ^~~~~~~
-info SCH009 criticalPath effect-lost-forms.ozen:32:8-32:14 args=["120 s"]: critical path
+info SCH009 criticalPath effect-lost-forms.ozen:32:8-32:14 args=["120 s"]: The critical path is 120 s
 --> effect-lost-forms.ozen:32
  | recipe untils {
  |        ^~~~~~
-error TYP027 effectLost effect-lost-forms.ozen:38:10-38:15 args=["simmer", "Sugar"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:38:10-38:15 args=["simmer", "Sugar"]: simmer changes nothing in Sugar: no ingredient in it has an axis that simmer changes
 --> effect-lost-forms.ozen:38
  |   simmer(sugar, until: doneness >= par)
  |          ^~~~~
-error TYP027 effectLost effect-lost-forms.ozen:39:7-39:11 args=["fry", "Salt"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:39:7-39:11 args=["fry", "Salt"]: fry changes nothing in Salt: no ingredient in it has an axis that fry changes
 --> effect-lost-forms.ozen:39
  |   fry(salt, until: golden)
  |       ^~~~
-error TYP027 effectLost effect-lost-forms.ozen:40:22-40:25 args=["fry", "Oil"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:40:22-40:25 args=["fry", "Oil"]: fry changes nothing in Oil: no ingredient in it has an axis that fry changes
 --> effect-lost-forms.ozen:40
  |   let friedOil = fry(oil, 2 min, until: browning >= light)
  |                      ^~~
-info SCH009 criticalPath effect-lost-forms.ozen:42:8-42:19 args=["900 s"]: critical path
+info SCH009 criticalPath effect-lost-forms.ozen:42:8-42:19 args=["900 s"]: The critical path is 900 s
 --> effect-lost-forms.ozen:42
  | recipe unknownType {
  |        ^~~~~~~~~~~
-error SAF008 safetyUnknown effect-lost-forms.ozen:44:5-44:18 args=["Foo", "NAM001"]: safety unknown
+error SAF008 safetyUnknown effect-lost-forms.ozen:44:5-44:18 args=["Foo", "NAM001"]: The safety of Foo cannot be checked because of the error NAM001; fix that error
 --> effect-lost-forms.ozen:44
  |     foo: Foo 10 g
  |     ^~~~~~~~~~~~~
-error NAM001 undefined effect-lost-forms.ozen:44:10-44:13 args=["Foo"]: undefined
+error NAM001 undefined effect-lost-forms.ozen:44:10-44:13 args=["Foo"]: Foo is not defined
 --> effect-lost-forms.ozen:44
  |     foo: Foo 10 g
  |          ^~~
-info EST016 heatingNotJudged effect-lost-forms.ozen:49:23-49:66 args=["boil", "Onion", "done"]: heating not judged
+info EST016 heatingNotJudged effect-lost-forms.ozen:49:23-49:66 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> effect-lost-forms.ozen:49
  |   let seventh = glaze(boil(onion, boilWater(boilingWater), 3 min))
  |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath effect-lost-forms.ozen:52:8-52:16 args=["3000 s"]: critical path
+info SCH009 criticalPath effect-lost-forms.ozen:52:8-52:16 args=["3000 s"]: The critical path is 3000 s
 --> effect-lost-forms.ozen:52
  | recipe variants {
  |        ^~~~~~~~
-info SCH003 variantChosen effect-lost-forms.ozen:58:15-58:54 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen effect-lost-forms.ozen:58:15-58:54 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> effect-lost-forms.ozen:58
  |   let third = cookRice(soak(rice, 30 min), riceWater)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP027 effectLost effect-lost-forms.ozen:59:8-59:13 args=["soak", "Water"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:59:8-59:13 args=["soak", "Water"]: soak changes nothing in Water: no ingredient in it has an axis that soak changes
 --> effect-lost-forms.ozen:59
  |   soak(water, 10 min)
  |        ^~~~~
-info SCH009 criticalPath effect-lost-forms.ozen:61:8-61:13 args=["2580 s"]: critical path
+info SCH009 criticalPath effect-lost-forms.ozen:61:8-61:13 args=["2580 s"]: The critical path is 2580 s
 --> effect-lost-forms.ozen:61
  | recipe parts {
  |        ^~~~~
-error TYP006 stateRequired effect-lost-forms.ozen:72:13-72:24 args=["boilWater", "x", "wash(belly)"]: state required
+error TYP006 stateRequired effect-lost-forms.ozen:72:13-72:24 args=["boilWater", "x", "wash(belly)"]: wash(belly) is not in the state that boilWater needs for x
 --> effect-lost-forms.ozen:72
  |   boilWater(wash(belly))
  |             ^~~~~~~~~~~
-info SCH009 criticalPath effect-lost-forms.ozen:78:8-78:13 args=["180 s"]: critical path
+info SCH009 criticalPath effect-lost-forms.ozen:78:8-78:13 args=["180 s"]: The critical path is 180 s
 --> effect-lost-forms.ozen:78
  | recipe named {
  |        ^~~~~
-error TYP027 effectLost effect-lost-forms.ozen:84:22-84:29 args=["fry", "Lettuce"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:84:22-84:29 args=["fry", "Lettuce"]: fry changes nothing in Lettuce: no ingredient in it has an axis that fry changes
 --> effect-lost-forms.ozen:84
  |   let first = fry(x: lettuce, time: 1 min)
  |                      ^~~~~~~
-error TYP027 effectLost effect-lost-forms.ozen:85:29-85:33 args=["twice", "Salt"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:85:29-85:33 args=["twice", "Salt"]: twice changes nothing in Salt: no ingredient in it has an axis that twice changes
 --> effect-lost-forms.ozen:85
  |   let second = twice(onion, salt)
  |                             ^~~~

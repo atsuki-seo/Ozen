@@ -1,7 +1,7 @@
 recipe flatbread
   dough : Dough 200 g
   %1 = press(dough) : Dough<shape: flat, prep has scored> 200 g
-info SCH009 criticalPath axis-shape-user.ozen:12:8-12:17 args=["60 s"]: critical path
+info SCH009 criticalPath axis-shape-user.ozen:12:8-12:17 args=["60 s"]: The critical path is 60 s
 --> axis-shape-user.ozen:12
  | recipe flatbread -> Dough<shape: flat, prep has scored> {
  |        ^~~~~~~~~

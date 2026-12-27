@@ -1,8 +1,8 @@
-info SCH009 criticalPath order-overlap.ozen:24:8-24:15 args=["2100 s"]: critical path
+info SCH009 criticalPath order-overlap.ozen:24:8-24:15 args=["2100 s"]: The critical path is 2100 s
 --> order-overlap.ozen:24
  | recipe overlap {
  |        ^~~~~~~
-info SCH009 criticalPath order-overlap.ozen:33:8-33:17 args=["3000 s"]: critical path
+info SCH009 criticalPath order-overlap.ozen:33:8-33:17 args=["3000 s"]: The critical path is 3000 s
 --> order-overlap.ozen:33
  | recipe equalEnds {
  |        ^~~~~~~~~

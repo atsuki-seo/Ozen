@@ -1,8 +1,8 @@
-info SCH009 criticalPath amount-expression.ozen:1:8-1:17 args=["120 s"]: critical path
+info SCH009 criticalPath amount-expression.ozen:1:8-1:17 args=["120 s"]: The critical path is 120 s
 --> amount-expression.ozen:1
  | recipe seasoning {
  |        ^~~~~~~~~
-error TYP021 nonPositiveAmount amount-expression.ozen:3:11-3:24 args=["salt", "100 g - 100 g"]: non positive amount
+error TYP021 nonPositiveAmount amount-expression.ozen:3:11-3:24 args=["salt", "100 g - 100 g"]: The amount 100 g - 100 g of salt must be more than zero
 --> amount-expression.ozen:3
  |     salt: 100 g - 100 g
  |           ^~~~~~~~~~~~~

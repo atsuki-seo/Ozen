@@ -1,8 +1,8 @@
-error MAC005 internalLimit internal-aliasDepth-over.ozen:1:1-1:1 args=["aliasDepth", "8"]: internal limit
+error MAC005 internalLimit internal-aliasDepth-over.ozen:1:1-1:1 args=["aliasDepth", "8"]: This input reaches the limit aliasDepth of 8 inside the checker, so the result is not complete
 --> internal-aliasDepth-over.ozen:1
  | // args: check
  | ^
-info SCH009 criticalPath internal-aliasDepth-over.ozen:12:8-12:12 args=["180 s"]: critical path
+info SCH009 criticalPath internal-aliasDepth-over.ozen:12:8-12:12 args=["180 s"]: The critical path is 180 s
 --> internal-aliasDepth-over.ozen:12
  | recipe dish(servings: 1) {
  |        ^~~~

@@ -1,8 +1,8 @@
-info SCH009 criticalPath fuel-short.ozen:2:8-2:17 args=["0 s"]: critical path
+info SCH009 criticalPath fuel-short.ozen:2:8-2:17 args=["0 s"]: The critical path is 0 s
 --> fuel-short.ozen:2
  | recipe rinseRice {
  |        ^~~~~~~~~
-error MAC001 fuelExhausted fuel-short.ozen:4:17-4:18 args=["8"]: fuel exhausted
+error MAC001 fuelExhausted fuel-short.ozen:4:17-4:18 args=["8"]: Evaluation reached its step limit (8)
 --> fuel-short.ozen:4
  |     let rinse = 1
  |                 ^

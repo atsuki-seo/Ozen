@@ -1,8 +1,8 @@
-error NAM001 undefined name-axes.ozen:3:15-3:23 args=["ripeness"]: undefined
+error NAM001 undefined name-axes.ozen:3:15-3:23 args=["ripeness"]: ripeness is not defined
 --> name-axes.ozen:3
  |   axes: form, ripeness, surface, temp
  |               ^~~~~~~~
-info SCH009 criticalPath name-axes.ozen:6:8-6:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-axes.ozen:6:8-6:13 args=["120 s"]: The critical path is 120 s
 --> name-axes.ozen:6
  | recipe salad {
  |        ^~~~~

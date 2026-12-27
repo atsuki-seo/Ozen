@@ -1,4 +1,4 @@
-error SYN003 unexpectedToken bad-target-make.ozen:7:27-7:31 args=["make"]: unexpected token
+error SYN003 unexpectedToken bad-target-make.ozen:7:27-7:31 args=["make"]: make is not expected here; expected { $arg2 }
 --> bad-target-make.ozen:7
  |   let salad = tomatoes |> make tomatoSalad
  |                           ^~~~

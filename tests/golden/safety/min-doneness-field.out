@@ -1,24 +1,24 @@
-error TYP013 axisValue min-doneness-field.ozen:12:18-12:24 args=["doneness", "cooked"]: axis value
+error TYP013 axisValue min-doneness-field.ozen:12:18-12:24 args=["doneness", "cooked"]: doneness has no value cooked
 --> min-doneness-field.ozen:12
  |     minDoneness: cooked
  |                  ^~~~~~
-error NAM014 duplicateArgument min-doneness-field.ozen:20:5-20:22 args=["Oyster", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument min-doneness-field.ozen:20:5-20:22 args=["Oyster", "minDoneness"]: minDoneness of Oyster is written twice
 --> min-doneness-field.ozen:20
  |     minDoneness: done
  |     ^~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument min-doneness-field.ozen:26:9-26:25 args=["Oyster", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument min-doneness-field.ozen:26:9-26:25 args=["Oyster", "minDoneness"]: minDoneness of Oyster is written twice
 --> min-doneness-field.ozen:26
  |         minDoneness: raw
  |         ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath min-doneness-field.ozen:31:8-31:15 args=["720 s"]: critical path
+info SCH009 criticalPath min-doneness-field.ozen:31:8-31:15 args=["720 s"]: The critical path is 720 s
 --> min-doneness-field.ozen:31
  | recipe steamed {
  |        ^~~~~~~
-info EST016 heatingNotJudged min-doneness-field.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: heating not judged
+info EST016 heatingNotJudged min-doneness-field.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: parboil is not checked against the estimates for Scallop at par, for which they have no heating data; check that it is cooked through
 --> min-doneness-field.ozen:36
  |   let blanched = parboil(scallop, boilWater(boilingWater), 2 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked min-doneness-field.ozen:36:18-36:66 args=["Scallop"]: lightly cooked
+warning SAF006 lightlyCooked min-doneness-field.ozen:36:18-36:66 args=["Scallop"]: The Scallop is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> min-doneness-field.ozen:36
  |   let blanched = parboil(scallop, boilWater(boilingWater), 2 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -131,7 +131,7 @@ recipe salad(servings: 2) {
 | --- | --- | --- |
 | SYN001 | `invalidUtf8` | The file contains bytes that are not valid UTF-8 |
 | SYN002 | `nonAsciiIdent` | The identifier <arg1> contains non-ASCII characters |
-| SYN003 | `unexpectedToken` | <arg1> is not expected here |
+| SYN003 | `unexpectedToken` | <arg1> is not expected here; expected <arg2> |
 | SYN004 | `unexpectedCharacter` | The character <arg1> is not expected here |
 | SYN005 | `unterminatedString` | The string is not terminated |
 | SYN006 | `unterminatedComment` | The comment is not terminated |

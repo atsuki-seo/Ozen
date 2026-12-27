@@ -1,152 +1,152 @@
-error TYP024 unstatedPlace unstated-place.ozen:2:38-2:48: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:2:38-2:48: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:2
  | action warmFor(x: Food, time: Time = [unstated]) -> x<doneness: done> {
  |                                      ^~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:7:23-7:33: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:7:23-7:33: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:7
  |     let done = fry(x, [unstated], heat: medium)
  |                       ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:10:8-10:14 args=["servings"]: position missing
+error REC004 positionMissing unstated-place.ozen:10:8-10:14 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:10
  | recipe dinner(servings: 2) {
  |        ^~~~~~
-error REC005 sourceMissing unstated-place.ozen:10:8-10:14 args=["dinner"]: source missing
+error REC005 sourceMissing unstated-place.ozen:10:8-10:14 args=["dinner"]: dinner has no source or no declared lines; write @source with the source and @lines on the header
 --> unstated-place.ozen:10
  | recipe dinner(servings: 2) {
  |        ^~~~~~
-info SCH009 criticalPath unstated-place.ozen:10:8-10:14 args=["1230 s"]: critical path
+info SCH009 criticalPath unstated-place.ozen:10:8-10:14 args=["1230 s"]: The critical path is 1230 s
 --> unstated-place.ozen:10
  | recipe dinner(servings: 2) {
  |        ^~~~~~
-error REC004 positionMissing unstated-place.ozen:12:5-12:15 args=["egg"]: position missing
+error REC004 positionMissing unstated-place.ozen:12:5-12:15 args=["egg"]: egg has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:12
  |     egg: 4 pcs
  |     ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:13:5-13:17 args=["onion"]: position missing
+error REC004 positionMissing unstated-place.ozen:13:5-13:17 args=["onion"]: onion has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:13
  |     onion: 1 pcs
  |     ^~~~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:14:5-14:36 args=["oil"]: position missing
+error REC004 positionMissing unstated-place.ozen:14:5-14:36 args=["oil"]: oil has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:14
  |     oil: Oil [unstated] per serving
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:14:14-14:24: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:14:14-14:24: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:14
  |     oil: Oil [unstated] per serving
  |              ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:15:5-15:15 args=["water"]: position missing
+error REC004 positionMissing unstated-place.ozen:15:5-15:15 args=["water"]: water has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:15
  |     water: 1 L
  |     ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:17:3-17:15 args=["discard"]: position missing
+error REC004 positionMissing unstated-place.ozen:17:3-17:15 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:17
  |   discard(oil)
  |   ^~~~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:18:3-18:62 args=["crack"]: position missing
+error REC004 positionMissing unstated-place.ozen:18:3-18:62 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:18
  |   let cracked = fry(crack(egg), 2 * [unstated], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:18:37-18:47: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:18:37-18:47: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:18
  |   let cracked = fry(crack(egg), 2 * [unstated], heat: medium)
  |                                     ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:19:3-19:19 args=["discard"]: position missing
+error REC004 positionMissing unstated-place.ozen:19:3-19:19 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:19
  |   discard(cracked)
  |   ^~~~~~~~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:20:3-20:61 args=["simmer"]: position missing
+error REC004 positionMissing unstated-place.ozen:20:3-20:61 args=["simmer"]: simmer has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:20
  |   let boiled = simmer([water, [unstated]], 1 min, heat: low)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:20:31-20:41: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:20:31-20:41: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:20
  |   let boiled = simmer([water, [unstated]], 1 min, heat: low)
  |                               ^~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:21:14-21:24: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:21:14-21:24: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:21
  |   let bare = [unstated]
  |              ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:22:3-22:51 args=["fry"]: position missing
+error REC004 positionMissing unstated-place.ozen:22:3-22:51 args=["fry"]: fry has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:22
  |   let fried = fry([unstated], 1 min, heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:22:19-22:29: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:22:19-22:29: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:22
  |   let fried = fry([unstated], 1 min, heat: medium)
  |                   ^~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:23:34-23:44: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:23:34-23:44: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:23
  |   let sideDish = make side(size: [unstated])
  |                                  ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:24:3-24:20 args=["discard"]: position missing
+error REC004 positionMissing unstated-place.ozen:24:3-24:20 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:24
  |   discard(sideDish)
  |   ^~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:25:10-25:20: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:25:10-25:20: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:25
  |   repeat [unstated] { let warmed = warmFor(oil, 1 min) }
  |          ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:26:3-26:63 args=["peel"]: position missing
+error REC004 positionMissing unstated-place.ozen:26:3-26:63 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:26
  |   let sliced = cut(peel(onion), slice, size: 1 mm..[unstated])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:26:52-26:62: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:26:52-26:62: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:26
  |   let sliced = cut(peel(onion), slice, size: 1 mm..[unstated])
  |                                                    ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:27:3-27:18 args=["discard"]: position missing
+error REC004 positionMissing unstated-place.ozen:27:3-27:18 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:27
  |   discard(sliced)
  |   ^~~~~~~~~~~~~~~
-error KIT005 vesselMissing unstated-place.ozen:29:5-29:35: vessel missing
+error KIT005 vesselMissing unstated-place.ozen:29:5-29:35: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 --> unstated-place.ozen:29
  |     plate perPerson { [unstated] }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:29:5-29:35 args=["plate"]: position missing
+error REC004 positionMissing unstated-place.ozen:29:5-29:35 args=["plate"]: plate has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:29
  |     plate perPerson { [unstated] }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:29:23-29:33: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:29:23-29:33: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:29
  |     plate perPerson { [unstated] }
  |                       ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:32:8-32:12 args=["servings"]: position missing
+error REC004 positionMissing unstated-place.ozen:32:8-32:12 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:32
  | recipe side(servings: 1, size: [unstated]) {
  |        ^~~~
-error REC005 sourceMissing unstated-place.ozen:32:8-32:12 args=["side"]: source missing
+error REC005 sourceMissing unstated-place.ozen:32:8-32:12 args=["side"]: side has no source or no declared lines; write @source with the source and @lines on the header
 --> unstated-place.ozen:32
  | recipe side(servings: 1, size: [unstated]) {
  |        ^~~~
-info SCH009 criticalPath unstated-place.ozen:32:8-32:12 args=["1200 s"]: critical path
+info SCH009 criticalPath unstated-place.ozen:32:8-32:12 args=["1200 s"]: The critical path is 1200 s
 --> unstated-place.ozen:32
  | recipe side(servings: 1, size: [unstated]) {
  |        ^~~~
-error TYP024 unstatedPlace unstated-place.ozen:32:32-32:42: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:32:32-32:42: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:32
  | recipe side(servings: 1, size: [unstated]) {
  |                                ^~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:33:17-33:28 args=["rice"]: position missing
+error REC004 positionMissing unstated-place.ozen:33:17-33:28 args=["rice"]: rice has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:33
  |   ingredients { rice: 150 g, boilingWater: Water 1 L }
  |                 ^~~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:33:30-33:53 args=["boilingWater"]: position missing
+error REC004 positionMissing unstated-place.ozen:33:30-33:53 args=["boilingWater"]: boilingWater has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:33
  |   ingredients { rice: 150 g, boilingWater: Water 1 L }
  |                              ^~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing unstated-place.ozen:34:3-34:65 args=["wash"]: position missing
+error REC004 positionMissing unstated-place.ozen:34:3-34:65 args=["wash"]: wash has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place.ozen:34
  |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged unstated-place.ozen:34:16-34:65 args=["boil", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged unstated-place.ozen:34:16-34:65 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> unstated-place.ozen:34
  |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:37:32-37:42: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:37:32-37:42: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:37
  |   tools { pot: Pot { capacity: [unstated] } }
  |                                ^~~~~~~~~~
-error TYP024 unstatedPlace unstated-place.ozen:40:10-40:20: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:40:10-40:20: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place.ozen:40
  |   cooks: [unstated]
  |          ^~~~~~~~~~

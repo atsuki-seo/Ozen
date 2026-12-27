@@ -1,23 +1,23 @@
-info SCH009 criticalPath expect-mixed.ozen:3:8-3:16 args=["300 s"]: critical path
+info SCH009 criticalPath expect-mixed.ozen:3:8-3:16 args=["300 s"]: The critical path is 300 s
 --> expect-mixed.ozen:3
  | recipe hotWater {
  |        ^~~~~~~~
-info EST016 heatingNotJudged expect-mixed.ozen:7:13-7:35 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged expect-mixed.ozen:7:13-7:35 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> expect-mixed.ozen:7
  |   let hot = dashi |> simmer(5 min) @expect(ASM)
  |             ^~~~~~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled expect-mixed.ozen:7:36-7:48 args=["ASM"]: expect unfulfilled
+warning NAM018 expectUnfulfilled expect-mixed.ozen:7:36-7:48 args=["ASM"]: The expected diagnostic ASM did not occur
 --> expect-mixed.ozen:7
  |   let hot = dashi |> simmer(5 min) @expect(ASM)
  |                                    ^~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=2
 exit 0
-info SCH009 criticalPath expect-mixed.ozen:3:8-3:16 args=["300 s"]: critical path
+info SCH009 criticalPath expect-mixed.ozen:3:8-3:16 args=["300 s"]: The critical path is 300 s
 --> expect-mixed.ozen:3
  | recipe hotWater {
  |        ^~~~~~~~
-warning NAM018 expectUnfulfilled expect-mixed.ozen:7:36-7:48 args=["ASM"]: expect unfulfilled
+warning NAM018 expectUnfulfilled expect-mixed.ozen:7:36-7:48 args=["ASM"]: The expected diagnostic ASM did not occur
 --> expect-mixed.ozen:7
  |   let hot = dashi |> simmer(5 min) @expect(ASM)
  |                                    ^~~~~~~~~~~~

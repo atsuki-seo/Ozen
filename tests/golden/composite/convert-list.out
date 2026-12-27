@@ -1,20 +1,20 @@
-error TYP028 effectForm convert-list.ozen:6:17-6:27 args=["blendAll", "xs: [Food]"]: effect form
+error TYP028 effectForm convert-list.ozen:6:17-6:27 args=["blendAll", "xs: [Food]"]: xs: [Food] cannot be written in blendAll; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> convert-list.ozen:6
  | action blendAll(xs: [Food]) -> Paste {
  |                 ^~~~~~~~~~
-error TYP028 effectForm convert-list.ozen:10:26-10:36 args=["blendTwo", "ys: [Food]"]: effect form
+error TYP028 effectForm convert-list.ozen:10:26-10:36 args=["blendTwo", "ys: [Food]"]: ys: [Food] cannot be written in blendTwo; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> convert-list.ozen:10
  | action blendTwo(x: Food, ys: [Food]) -> Paste {
  |                          ^~~~~~~~~~
-info SCH009 criticalPath convert-list.ozen:14:8-14:13 args=["210 s"]: critical path
+info SCH009 criticalPath convert-list.ozen:14:8-14:13 args=["210 s"]: The critical path is 210 s
 --> convert-list.ozen:14
  | recipe caseA {
  |        ^~~~~
-error SAF001 undercooked convert-list.ozen:25:36-25:41 args=["Paste", "raw"]: undercooked
+error SAF001 undercooked convert-list.ozen:25:36-25:41 args=["Paste", "raw"]: Paste is undercooked (raw)
 --> convert-list.ozen:25
  |     plate perPerson on FlatPlate { paste, other }
  |                                    ^~~~~
-error SAF001 undercooked convert-list.ozen:25:43-25:48 args=["Paste", "raw"]: undercooked
+error SAF001 undercooked convert-list.ozen:25:43-25:48 args=["Paste", "raw"]: Paste is undercooked (raw)
 --> convert-list.ozen:25
  |     plate perPerson on FlatPlate { paste, other }
  |                                           ^~~~~

@@ -1,12 +1,12 @@
-info SCH009 criticalPath out-tuple-part.ozen:5:8-5:14 args=["0 s"]: critical path
+info SCH009 criticalPath out-tuple-part.ozen:5:8-5:14 args=["0 s"]: The critical path is 0 s
 --> out-tuple-part.ozen:5
  | recipe halves @allow(unended) {
  |        ^~~~~~
-error TYP009 partless out-tuple-part.ozen:9:24-9:36 args=["Onion", "collar"]: partless
+error TYP009 partless out-tuple-part.ozen:9:24-9:36 args=["Onion", "collar"]: Onion has no part collar
 --> out-tuple-part.ozen:9
  |   let (head, collar) = halve(onion)
  |                        ^~~~~~~~~~~~
-error TYP009 partless out-tuple-part.ozen:9:24-9:36 args=["Onion", "head"]: partless
+error TYP009 partless out-tuple-part.ozen:9:24-9:36 args=["Onion", "head"]: Onion has no part head
 --> out-tuple-part.ozen:9
  |   let (head, collar) = halve(onion)
  |                        ^~~~~~~~~~~~

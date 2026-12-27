@@ -1,16 +1,16 @@
-info SCH009 criticalPath boiled-water-flat.ozen:3:8-3:16 args=["600 s"]: critical path
+info SCH009 criticalPath boiled-water-flat.ozen:3:8-3:16 args=["600 s"]: The critical path is 600 s
 --> boiled-water-flat.ozen:3
  | recipe hotWater {
  |        ^~~~~~~~
-info SCH009 criticalPath boiled-water-flat.ozen:7:6-7:9 args=["660 s"]: critical path
+info SCH009 criticalPath boiled-water-flat.ozen:7:6-7:9 args=["660 s"]: The critical path is 660 s
 --> boiled-water-flat.ozen:7
  | menu tea {
  |      ^~~
-error TYP014 vesselLiquid boiled-water-flat.ozen:11:36-11:39 args=["cup", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid boiled-water-flat.ozen:11:36-11:39 args=["cup", "FlatPlate"]: cup is a liquid and cannot be served on FlatPlate
 --> boiled-water-flat.ozen:11
  |     plate perPerson on FlatPlate { cup }
  |                                    ^~~
-error TYP014 vesselLiquid boiled-water-flat.ozen:12:36-12:41 args=["plain", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid boiled-water-flat.ozen:12:36-12:41 args=["plain", "FlatPlate"]: plain is a liquid and cannot be served on FlatPlate
 --> boiled-water-flat.ozen:12
  |     plate perPerson on FlatPlate { plain }
  |                                    ^~~~~
@@ -26,19 +26,19 @@ ir tea
   wave 1
   %4 = plate perPerson %2 dish=hotWater on FlatPlate [hands, Vessel; 18..60 s]
   %5 = plate perPerson %3 on FlatPlate [hands, Vessel; 18..60 s]
-info SCH009 criticalPath boiled-water-flat.ozen:3:8-3:16 args=["600 s"]: critical path
+info SCH009 criticalPath boiled-water-flat.ozen:3:8-3:16 args=["600 s"]: The critical path is 600 s
 --> boiled-water-flat.ozen:3
  | recipe hotWater {
  |        ^~~~~~~~
-info SCH009 criticalPath boiled-water-flat.ozen:7:6-7:9 args=["660 s"]: critical path
+info SCH009 criticalPath boiled-water-flat.ozen:7:6-7:9 args=["660 s"]: The critical path is 660 s
 --> boiled-water-flat.ozen:7
  | menu tea {
  |      ^~~
-error TYP014 vesselLiquid boiled-water-flat.ozen:11:36-11:39 args=["cup", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid boiled-water-flat.ozen:11:36-11:39 args=["cup", "FlatPlate"]: cup is a liquid and cannot be served on FlatPlate
 --> boiled-water-flat.ozen:11
  |     plate perPerson on FlatPlate { cup }
  |                                    ^~~
-error TYP014 vesselLiquid boiled-water-flat.ozen:12:36-12:41 args=["plain", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid boiled-water-flat.ozen:12:36-12:41 args=["plain", "FlatPlate"]: plain is a liquid and cannot be served on FlatPlate
 --> boiled-water-flat.ozen:12
  |     plate perPerson on FlatPlate { plain }
  |                                    ^~~~~

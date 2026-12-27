@@ -1,4 +1,4 @@
-error SYN001 invalidUtf8 utf8-invalid.ozen:2:16-2:17: invalid utf8
+error SYN001 invalidUtf8 utf8-invalid.ozen:2:16-2:17: The file contains bytes that are not valid UTF-8
 --> utf8-invalid.ozen:2
  |   let label = "ÿ"
  |                ^

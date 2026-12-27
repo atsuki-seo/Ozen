@@ -1,10 +1,10 @@
-error NAM009 ambiguousEntry a.ozen:1:1-1:1 args=["a.lunch", "b.lunch"]: ambiguous entry
+error NAM009 ambiguousEntry a.ozen:1:1-1:1 args=["a.lunch", "b.lunch"]: There are several entries (a.lunch, b.lunch); choose one with --entry
 --> a.ozen:1
  | import c.{soup}
  | ^
 result error errors=1 warnings=0 infos=0
 exit 1
-error NAM009 ambiguousEntry a.ozen:1:1-1:1 args=["a.lunch", "b.lunch"]: ambiguous entry
+error NAM009 ambiguousEntry a.ozen:1:1-1:1 args=["a.lunch", "b.lunch"]: There are several entries (a.lunch, b.lunch); choose one with --entry
 --> a.ozen:1
  | import c.{soup}
  | ^

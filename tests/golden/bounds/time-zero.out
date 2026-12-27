@@ -1,8 +1,8 @@
-info SCH009 criticalPath time-zero.ozen:1:8-1:12 args=["0 s"]: critical path
+info SCH009 criticalPath time-zero.ozen:1:8-1:12 args=["0 s"]: The critical path is 0 s
 --> time-zero.ozen:1
  | recipe soup {
  |        ^~~~
-error TYP012 rangeViolation time-zero.ozen:5:32-5:37 args=["time", "0 min", "0 s<.."]: range violation
+error TYP012 rangeViolation time-zero.ozen:5:32-5:37 args=["time", "0 min", "0 s<.."]: The value 0 min of time is outside 0 s<..
 --> time-zero.ozen:5
  |   let simmered = simmer(dashi, 0 min)
  |                                ^~~~~

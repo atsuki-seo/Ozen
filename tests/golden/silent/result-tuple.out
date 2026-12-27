@@ -1,8 +1,8 @@
-info SCH009 criticalPath result-tuple.ozen:2:8-2:18 args=["180 s"]: critical path
+info SCH009 criticalPath result-tuple.ozen:2:8-2:18 args=["180 s"]: The critical path is 180 s
 --> result-tuple.ozen:2
  | recipe buriSlices -> (Buri<back>, Buri<belly>) {
  |        ^~~~~~~~~~
-error TYP019 outputMismatch result-tuple.ozen:2:22-2:47 args=["buriSlices", "Buri<form: pieces(slice, 3 mm)>"]: output mismatch
+error TYP019 outputMismatch result-tuple.ozen:2:22-2:47 args=["buriSlices", "Buri<form: pieces(slice, 3 mm)>"]: The output type of buriSlices differs from its result (Buri<form: pieces(slice, 3 mm)>)
 --> result-tuple.ozen:2
  | recipe buriSlices -> (Buri<back>, Buri<belly>) {
  |                      ^~~~~~~~~~~~~~~~~~~~~~~~~

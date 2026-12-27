@@ -1,12 +1,12 @@
-error TYP013 axisValue allergen-kind-other-enum.ozen:3:34-3:37 args=["AllergenKind", "red"]: axis value
+error TYP013 axisValue allergen-kind-other-enum.ozen:3:34-3:37 args=["AllergenKind", "red"]: AllergenKind has no value red
 --> allergen-kind-other-enum.ozen:3
  | ingredient Bar : Grain, Allergen<red> {
  |                                  ^~~
-info SCH009 criticalPath allergen-kind-other-enum.ozen:7:6-7:11 args=["60 s"]: critical path
+info SCH009 criticalPath allergen-kind-other-enum.ozen:7:6-7:11 args=["60 s"]: The critical path is 60 s
 --> allergen-kind-other-enum.ozen:7
  | menu lunch(people: 1) {
  |      ^~~~~
-error SAF008 safetyUnknown allergen-kind-other-enum.ozen:8:13-8:26 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-other-enum.ozen:8:13-8:26 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> allergen-kind-other-enum.ozen:8
  |   let bar = buy Bar 1 pcs
  |             ^~~~~~~~~~~~~

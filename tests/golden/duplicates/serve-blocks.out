@@ -1,8 +1,8 @@
-info SCH009 criticalPath serve-blocks.ozen:3:6-3:12 args=["60 s"]: critical path
+info SCH009 criticalPath serve-blocks.ozen:3:6-3:12 args=["60 s"]: The critical path is 60 s
 --> serve-blocks.ozen:3
  | menu dinner {
  |      ^~~~~~
-error NAM014 duplicateArgument serve-blocks.ozen:10:3-12:4 args=["dinner", "main"]: duplicate argument
+error NAM014 duplicateArgument serve-blocks.ozen:10:3-12:4 args=["dinner", "main"]: main of dinner is written twice
 --> serve-blocks.ozen:10
  |   serve main {
  |   ^~~~~~~~~~~~

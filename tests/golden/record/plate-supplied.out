@@ -10,11 +10,11 @@ record salad checks=on
   coverage heading 1 referred refs=1
   coverage ingredient 1 referred refs=1
   coverage step 1 referred refs=1
-info SCH009 criticalPath plate-supplied.ozen:5:8-5:13 args=["180 s"]: critical path
+info SCH009 criticalPath plate-supplied.ozen:5:8-5:13 args=["180 s"]: The critical path is 180 s
 --> plate-supplied.ozen:5
  | recipe salad(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) {
  |        ^~~~~
-error KIT005 vesselMissing plate-supplied.ozen:9:5-9:94: vessel missing
+error KIT005 vesselMissing plate-supplied.ozen:9:5-9:94: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 --> plate-supplied.ozen:9
  |     plate perPerson { torn } @supplied(other, reason: "the source does not say how to serve")
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

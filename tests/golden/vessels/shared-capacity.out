@@ -1,23 +1,23 @@
-info EST016 heatingNotJudged shared-capacity.ozen:13:13-13:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged shared-capacity.ozen:13:13-13:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> shared-capacity.ozen:13
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
-warning SCH001 vesselOverflow shared-capacity.ozen:15:28-15:31 args=["Bowl", "2000 ml", "1000 ml"]: vessel overflow
+warning SCH001 vesselOverflow shared-capacity.ozen:15:28-15:31 args=["Bowl", "2000 ml", "1000 ml"]: It does not fit in Bowl (2000 ml for 1000 ml)
 --> shared-capacity.ozen:15
  |     plate shared on Bowl { hot }
  |                            ^~~
-info EST016 heatingNotJudged shared-capacity.ozen:20:13-20:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged shared-capacity.ozen:20:13-20:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> shared-capacity.ozen:20
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=2
 exit 0
-info EST016 heatingNotJudged shared-capacity.ozen:13:13-13:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged shared-capacity.ozen:13:13-13:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> shared-capacity.ozen:13
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged shared-capacity.ozen:20:13-20:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged shared-capacity.ozen:20:13-20:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> shared-capacity.ozen:20
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~

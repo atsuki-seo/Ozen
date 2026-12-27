@@ -1,4 +1,4 @@
-info SCH009 criticalPath pinch-strict-ok.ozen:2:8-2:15 args=["30 s"]: critical path
+info SCH009 criticalPath pinch-strict-ok.ozen:2:8-2:15 args=["30 s"]: The critical path is 30 s
 --> pinch-strict-ok.ozen:2
  | recipe onigiri {
  |        ^~~~~~~

@@ -1,24 +1,24 @@
-info SCH009 criticalPath make-args.ozen:2:8-2:11 args=["180 s"]: critical path
+info SCH009 criticalPath make-args.ozen:2:8-2:11 args=["180 s"]: The critical path is 180 s
 --> make-args.ozen:2
  | recipe sub(servings: Count = 2, minutes: Time = 3 min) {
  |        ^~~
-info EST016 heatingNotJudged make-args.ozen:6:16-6:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged make-args.ozen:6:16-6:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> make-args.ozen:6
  |   let boiled = simmer(dashi, minutes)
  |                ^~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath make-args.ozen:8:6-8:12 args=["120 s"]: critical path
+info SCH009 criticalPath make-args.ozen:8:6-8:12 args=["120 s"]: The critical path is 120 s
 --> make-args.ozen:8
  | menu dinner {
  |      ^~~~~~
-error NAM012 arity make-args.ozen:9:35-9:36 args=["sub"]: arity
+error NAM012 arity make-args.ozen:9:35-9:36 args=["sub"]: sub is missing the argument { $arg2 }
 --> make-args.ozen:9
  |   let stewed = make sub(1, 2 min, 3, 4, servngs: 4)
  |                                   ^
-error NAM012 arity make-args.ozen:9:38-9:39 args=["sub"]: arity
+error NAM012 arity make-args.ozen:9:38-9:39 args=["sub"]: sub is missing the argument { $arg2 }
 --> make-args.ozen:9
  |   let stewed = make sub(1, 2 min, 3, 4, servngs: 4)
  |                                      ^
-error NAM013 unknownArgument make-args.ozen:9:41-9:51 args=["sub", "servngs"]: unknown argument
+error NAM013 unknownArgument make-args.ozen:9:41-9:51 args=["sub", "servngs"]: sub has no argument named servngs
 --> make-args.ozen:9
  |   let stewed = make sub(1, 2 min, 3, 4, servngs: 4)
  |                                         ^~~~~~~~~~

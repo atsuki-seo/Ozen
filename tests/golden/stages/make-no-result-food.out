@@ -1,12 +1,12 @@
-info SCH009 criticalPath make-no-result-food.ozen:2:8-2:13 args=["30 s"]: critical path
+info SCH009 criticalPath make-no-result-food.ozen:2:8-2:13 args=["30 s"]: The critical path is 30 s
 --> make-no-result-food.ozen:2
  | recipe plain {
  |        ^~~~~
-info SCH009 criticalPath make-no-result-food.ozen:8:8-8:12 args=["180 s"]: critical path
+info SCH009 criticalPath make-no-result-food.ozen:8:8-8:12 args=["180 s"]: The critical path is 180 s
 --> make-no-result-food.ozen:8
  | recipe main {
  |        ^~~~
-error TYP015 type make-no-result-food.ozen:14:20-14:26 args=["Food", "Nothing"]: type
+error TYP015 type make-no-result-food.ozen:14:20-14:26 args=["Food", "Nothing"]: The types differ (Food and Nothing)
 --> make-no-result-food.ozen:14
  |   let third = wash(result)
  |                    ^~~~~~

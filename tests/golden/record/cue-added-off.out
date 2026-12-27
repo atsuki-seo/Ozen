@@ -1,8 +1,8 @@
-warning SCH012 durationUnknown cue-added-off.ozen:8:17-8:61 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown cue-added-off.ozen:8:17-8:61 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> cue-added-off.ozen:8
  |   let pounded = simmer(wash(rice), heat: low, until: sticky)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged cue-added-off.ozen:9:15-9:68 args=["simmer", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged cue-added-off.ozen:9:15-9:68 args=["simmer", "Rice", "done"]: simmer is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> cue-added-off.ozen:9
  |   let timed = simmer(wash(mochi), 10 min, heat: low, until: sticky)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

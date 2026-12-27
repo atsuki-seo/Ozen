@@ -1,4 +1,4 @@
-error TYP004 unitCycle tea.ozen:1:1-1:20 args=["a", "b", "a"]: unit cycle
+error TYP004 unitCycle tea.ozen:1:1-1:20 args=["a", "b", "a"]: The unit definitions form a cycle (a → b → a)
 --> tea.ozen:1
  | unit a : Mass = 2 b
  | ^~~~~~~~~~~~~~~~~~~

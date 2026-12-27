@@ -1,16 +1,16 @@
-info SCH009 criticalPath servings-unknown.ozen:2:8-2:13 args=["3180 s"]: critical path
+info SCH009 criticalPath servings-unknown.ozen:2:8-2:13 args=["3180 s"]: The critical path is 3180 s
 --> servings-unknown.ozen:2
  | recipe gohan {
  |        ^~~~~
-error TYP020 servingsUnknown servings-unknown.ozen:3:23-3:39: servings unknown
+error TYP020 servingsUnknown servings-unknown.ozen:3:23-3:39: The servings are not known, so an amount per serving has no total
 --> servings-unknown.ozen:3
  |   ingredients { rice: 75 g per serving, riceWater: Water 112.5 ml per serving }
  |                       ^~~~~~~~~~~~~~~~
-error TYP020 servingsUnknown servings-unknown.ozen:3:58-3:78: servings unknown
+error TYP020 servingsUnknown servings-unknown.ozen:3:58-3:78: The servings are not known, so an amount per serving has no total
 --> servings-unknown.ozen:3
  |   ingredients { rice: 75 g per serving, riceWater: Water 112.5 ml per serving }
  |                                                          ^~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen servings-unknown.ozen:4:16-4:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen servings-unknown.ozen:4:16-4:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> servings-unknown.ozen:4
  |   let cooked = rice |> wash |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

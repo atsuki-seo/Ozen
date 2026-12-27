@@ -1,22 +1,22 @@
 recipe porkGinger
   pork : Pork 600 g
-info ASM002 noPlating skip-later-statements.ozen:11:8-11:18 args=["porkGinger"]: no plating
+info ASM002 noPlating skip-later-statements.ozen:11:8-11:18 args=["porkGinger"]: porkGinger has no plating, so it is scheduled only up to cooking
 --> skip-later-statements.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM004 unlimitedEquipment skip-later-statements.ozen:11:8-11:18: unlimited equipment
+info ASM004 unlimitedEquipment skip-later-statements.ozen:11:8-11:18: Without a kitchen, equipment and cooks were treated as unlimited
 --> skip-later-statements.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info SCH009 criticalPath skip-later-statements.ozen:11:8-11:18 args=["0 s"]: critical path
+info SCH009 criticalPath skip-later-statements.ozen:11:8-11:18 args=["0 s"]: The critical path is 0 s
 --> skip-later-statements.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM009 notEvaluated skip-later-statements.ozen:13:3-13:50 args=["kitchen.pan.capacity"]: not evaluated
+info ASM009 notEvaluated skip-later-statements.ozen:13:3-13:50 args=["kitchen.pan.capacity"]: Without a kitchen, kitchen.pan.capacity has no value, so this statement was not evaluated
 --> skip-later-statements.ozen:13
  |   let batches = ceil(pork / kitchen.pan.capacity)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent skip-later-statements.ozen:13:29-13:49 args=["kitchen.pan.capacity"]: kitchen dependent
+info SCH002 kitchenDependent skip-later-statements.ozen:13:29-13:49 args=["kitchen.pan.capacity"]: kitchen.pan.capacity depends on the kitchen
 --> skip-later-statements.ozen:13
  |   let batches = ceil(pork / kitchen.pan.capacity)
  |                             ^~~~~~~~~~~~~~~~~~~~

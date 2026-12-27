@@ -1,48 +1,48 @@
-error NAM024 reservedName std-ingredient-reserved.ozen:4:1-7:2 args=["Carrot"]: reserved name
+error NAM024 reservedName std-ingredient-reserved.ozen:4:1-7:2 args=["Carrot"]: Carrot is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> std-ingredient-reserved.ozen:4
  | ingredient Carrot : Root {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath std-ingredient-reserved.ozen:19:8-19:13 args=["180 s"]: critical path
+info SCH009 criticalPath std-ingredient-reserved.ozen:19:8-19:13 args=["180 s"]: The critical path is 180 s
 --> std-ingredient-reserved.ozen:19
  | recipe salad {
  |        ^~~~~
-error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carrot", "NAM024"]: safety unknown
+error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carrot", "NAM024"]: The safety of Carrot cannot be checked because of the error NAM024; fix that error
 --> std-ingredient-reserved.ozen:20
  |   ingredients { carrot: 1 pcs }
  |                 ^~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity std-ingredient-reserved.ozen:1:1-1:1 args=["reservedName"]: fixed severity
+info SAF002 fixedSeverity std-ingredient-reserved.ozen:1:1-1:1 args=["reservedName"]: The severity of reservedName cannot be changed
 --> std-ingredient-reserved.ozen:1
  | // args: check
  | ^
-error NAM024 reservedName std-ingredient-reserved.ozen:4:1-7:2 args=["Carrot"]: reserved name
+error NAM024 reservedName std-ingredient-reserved.ozen:4:1-7:2 args=["Carrot"]: Carrot is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> std-ingredient-reserved.ozen:4
  | ingredient Carrot : Root {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath std-ingredient-reserved.ozen:19:8-19:13 args=["180 s"]: critical path
+info SCH009 criticalPath std-ingredient-reserved.ozen:19:8-19:13 args=["180 s"]: The critical path is 180 s
 --> std-ingredient-reserved.ozen:19
  | recipe salad {
  |        ^~~~~
-error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carrot", "NAM024"]: safety unknown
+error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carrot", "NAM024"]: The safety of Carrot cannot be checked because of the error NAM024; fix that error
 --> std-ingredient-reserved.ozen:20
  |   ingredients { carrot: 1 pcs }
  |                 ^~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1
-info SAF002 fixedSeverity std-ingredient-reserved.ozen:1:1-1:1 args=["NAM"]: fixed severity
+info SAF002 fixedSeverity std-ingredient-reserved.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
 --> std-ingredient-reserved.ozen:1
  | // args: check
  | ^
-error NAM024 reservedName std-ingredient-reserved.ozen:4:1-7:2 args=["Carrot"]: reserved name
+error NAM024 reservedName std-ingredient-reserved.ozen:4:1-7:2 args=["Carrot"]: Carrot is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> std-ingredient-reserved.ozen:4
  | ingredient Carrot : Root {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath std-ingredient-reserved.ozen:19:8-19:13 args=["180 s"]: critical path
+info SCH009 criticalPath std-ingredient-reserved.ozen:19:8-19:13 args=["180 s"]: The critical path is 180 s
 --> std-ingredient-reserved.ozen:19
  | recipe salad {
  |        ^~~~~
-error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carrot", "NAM024"]: safety unknown
+error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carrot", "NAM024"]: The safety of Carrot cannot be checked because of the error NAM024; fix that error
 --> std-ingredient-reserved.ozen:20
  |   ingredients { carrot: 1 pcs }
  |                 ^~~~~~~~~~~~~

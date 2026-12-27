@@ -1,12 +1,12 @@
-info ASM002 noPlating asm-strict-info.ozen:2:8-2:15 args=["stirFry"]: no plating
+info ASM002 noPlating asm-strict-info.ozen:2:8-2:15 args=["stirFry"]: stirFry has no plating, so it is scheduled only up to cooking
 --> asm-strict-info.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-info ASM004 unlimitedEquipment asm-strict-info.ozen:2:8-2:15: unlimited equipment
+info ASM004 unlimitedEquipment asm-strict-info.ozen:2:8-2:15: Without a kitchen, equipment and cooks were treated as unlimited
 --> asm-strict-info.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-info SCH009 criticalPath asm-strict-info.ozen:2:8-2:15 args=["180 s"]: critical path
+info SCH009 criticalPath asm-strict-info.ozen:2:8-2:15 args=["180 s"]: The critical path is 180 s
 --> asm-strict-info.ozen:2
  | recipe stirFry {
  |        ^~~~~~~

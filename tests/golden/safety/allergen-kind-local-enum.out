@@ -1,26 +1,26 @@
-error NAM024 reservedName allergen-kind-local-enum.ozen:3:1-3:28 args=["AllergenKind"]: reserved name
+error NAM024 reservedName allergen-kind-local-enum.ozen:3:1-3:28 args=["AllergenKind"]: AllergenKind is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> allergen-kind-local-enum.ozen:3
  | enum AllergenKind { wheet }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP013 axisValue allergen-kind-local-enum.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue allergen-kind-local-enum.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> allergen-kind-local-enum.ozen:4
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error SAF008 safetyUnknown allergen-kind-local-enum.ozen:9:13-9:26 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-local-enum.ozen:9:13-9:26 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> allergen-kind-local-enum.ozen:9
  |   let bar = buy Bar 1 pcs
  |             ^~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1
-error NAM024 reservedName allergen-kind-local-enum.ozen:3:1-3:28 args=["AllergenKind"]: reserved name
+error NAM024 reservedName allergen-kind-local-enum.ozen:3:1-3:28 args=["AllergenKind"]: AllergenKind is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> allergen-kind-local-enum.ozen:3
  | enum AllergenKind { wheet }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP013 axisValue allergen-kind-local-enum.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue allergen-kind-local-enum.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> allergen-kind-local-enum.ozen:4
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error SAF008 safetyUnknown allergen-kind-local-enum.ozen:9:13-9:26 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-local-enum.ozen:9:13-9:26 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> allergen-kind-local-enum.ozen:9
  |   let bar = buy Bar 1 pcs
  |             ^~~~~~~~~~~~~

@@ -1,24 +1,24 @@
-info ASM007 provisionalValue label-distinct.ozen:7:19-7:39 args=["beat"]: provisional value
+info ASM007 provisionalValue label-distinct.ozen:7:19-7:39 args=["beat"]: The time to beat is a provisional value
 --> label-distinct.ozen:7
  |   let scrambled = egg |> crack |> beat |> fry(2 min)
  |                   ^~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue label-distinct.ozen:7:19-7:31 args=["crack"]: provisional value
+info ASM007 provisionalValue label-distinct.ozen:7:19-7:31 args=["crack"]: The time to crack is a provisional value
 --> label-distinct.ozen:7
  |   let scrambled = egg |> crack |> beat |> fry(2 min)
  |                   ^~~~~~~~~~~~
-info ASM007 provisionalValue label-distinct.ozen:15:15-15:39 args=["cut"]: provisional value
+info ASM007 provisionalValue label-distinct.ozen:15:15-15:39 args=["cut"]: The time to cut is a provisional value
 --> label-distinct.ozen:15
  |   let diced = cut(tomato, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue label-distinct.ozen:16:14-16:32 args=["mix"]: provisional value
+info ASM007 provisionalValue label-distinct.ozen:16:14-16:32 args=["mix"]: The time to mix is a provisional value
 --> label-distinct.ozen:16
  |   let bowl = mix([diced, rice])
  |              ^~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment label-distinct.ozen:18:6-18:11: unlimited equipment
+info ASM004 unlimitedEquipment label-distinct.ozen:18:6-18:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> label-distinct.ozen:18
  | menu lunch(people: 2) {
  |      ^~~~~
-info ASM007 provisionalValue label-distinct.ozen:21:5-21:40 args=["plate"]: provisional value
+info ASM007 provisionalValue label-distinct.ozen:21:5-21:40 args=["plate"]: The time to plate is a provisional value
 --> label-distinct.ozen:21
  |     plate perPerson on Donburi { bowl }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

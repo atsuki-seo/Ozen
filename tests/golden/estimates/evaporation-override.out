@@ -1,12 +1,12 @@
-info EST007 estimatesOverride evaporation-override.ozen:2:1-2:93 args=["evaporationRate", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride evaporation-override.ozen:2:1-2:93 args=["evaporationRate", "estimates.prelude"]: The estimates of evaporationRate here replace those of estimates.prelude
 --> evaporation-override.ozen:2
  | property evaporationRate = { low: 20..40 ml/min, medium: 5..15 ml/min, high: 10..30 ml/min }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-override.ozen:3:8-3:19 args=["3900 s"]: critical path
+info SCH009 criticalPath evaporation-override.ozen:3:8-3:19 args=["3900 s"]: The critical path is 3900 s
 --> evaporation-override.ozen:3
  | recipe projectRate {
  |        ^~~~~~~~~~~
-warning EST015 liquidBoilsAway evaporation-override.ozen:5:14-5:90 args=["simmer", "3600 s", "960..1980 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-override.ozen:5:14-5:90 args=["simmer", "3600 s", "960..1980 s"]: simmer uncovered for 3600 s boils its liquid away, which lasts 960..1980 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-override.ozen:5
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(60 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

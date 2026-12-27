@@ -1,32 +1,32 @@
-error TYP028 effectForm lacks-not-set.ozen:1:28-1:47 args=["unfry", "doneness lacks done"]: effect form
+error TYP028 effectForm lacks-not-set.ozen:1:28-1:47 args=["unfry", "doneness lacks done"]: doneness lacks done cannot be written in unfry; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> lacks-not-set.ozen:1
  | action unfry(x: Food) -> x<doneness lacks done> {
  |                            ^~~~~~~~~~~~~~~~~~~
-error TYP013 axisValue lacks-not-set.ozen:4:24-4:43 args=["doneness", "lacks done"]: axis value
+error TYP013 axisValue lacks-not-set.ozen:4:24-4:43 args=["doneness", "lacks done"]: doneness has no value lacks done
 --> lacks-not-set.ozen:4
  | action rawOnly(x: Food<doneness lacks done>) -> x {
  |                        ^~~~~~~~~~~~~~~~~~~
-error NAM001 undefined lacks-not-set.ozen:8:29-8:48 args=["nosuch"]: undefined
+error NAM001 undefined lacks-not-set.ozen:8:29-8:48 args=["nosuch"]: nosuch is not defined
 --> lacks-not-set.ozen:8
  | action unsalt(x: Food) -> x<nosuch lacks salted> {
  |                             ^~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lacks-not-set.ozen:11:8-11:13 args=["120 s"]: critical path
+info SCH009 criticalPath lacks-not-set.ozen:11:8-11:13 args=["120 s"]: The critical path is 120 s
 --> lacks-not-set.ozen:11
  | recipe salad(servings: 1) {
  |        ^~~~~
-error SAF007 soilServed lacks-not-set.ozen:13:14-13:40 args=["Carrot"]: soil served
+error SAF007 soilServed lacks-not-set.ozen:13:14-13:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> lacks-not-set.ozen:13
  |   let done = carrot |> rawOnly |> unfry
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP013 axisValue lacks-not-set.ozen:15:26-15:40 args=["form", "has whole"]: axis value
+error TYP013 axisValue lacks-not-set.ozen:15:26-15:40 args=["form", "has whole"]: form has no value has whole
 --> lacks-not-set.ozen:15
  | action wholeOnly(x: Food<form has whole>) -> x {
  |                          ^~~~~~~~~~~~~~
-error TYP028 effectForm lacks-not-set.ozen:19:30-19:44 args=["rewhole", "form has whole"]: effect form
+error TYP028 effectForm lacks-not-set.ozen:19:30-19:44 args=["rewhole", "form has whole"]: form has whole cannot be written in rewhole; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> lacks-not-set.ozen:19
  | action rewhole(x: Food) -> x<form has whole> {
  |                              ^~~~~~~~~~~~~~
-info SCH009 criticalPath lacks-not-set.ozen:22:8-22:14 args=["180 s"]: critical path
+info SCH009 criticalPath lacks-not-set.ozen:22:8-22:14 args=["180 s"]: The critical path is 180 s
 --> lacks-not-set.ozen:22
  | recipe onions(servings: 1) {
  |        ^~~~~~

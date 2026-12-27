@@ -1,12 +1,12 @@
-info SCH009 criticalPath mix-list-in-shell.ozen:1:8-1:15 args=["120 s"]: critical path
+info SCH009 criticalPath mix-list-in-shell.ozen:1:8-1:15 args=["120 s"]: The critical path is 120 s
 --> mix-list-in-shell.ozen:1
  | recipe custard {
  |        ^~~~~~~
-error SAF001 undercooked mix-list-in-shell.ozen:6:15-6:31 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked mix-list-in-shell.ozen:6:15-6:31 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> mix-list-in-shell.ozen:6
  |   let mixed = mix([egg, milk])
  |               ^~~~~~~~~~~~~~~~
-error TYP006 stateRequired mix-list-in-shell.ozen:6:20-6:23 args=["mix", "x", "egg"]: state required
+error TYP006 stateRequired mix-list-in-shell.ozen:6:20-6:23 args=["mix", "x", "egg"]: egg is not in the state that mix needs for x
 --> mix-list-in-shell.ozen:6
  |   let mixed = mix([egg, milk])
  |                    ^~~

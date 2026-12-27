@@ -1,4 +1,4 @@
-error MAC005 internalLimit internal-diners-over.ozen:1:1-1:1 args=["diners", "64"]: internal limit
+error MAC005 internalLimit internal-diners-over.ozen:1:1-1:1 args=["diners", "64"]: This input reaches the limit diners of 64 inside the checker, so the result is not complete
 --> internal-diners-over.ozen:1
  | // args: check --options today
  | ^

@@ -1,12 +1,12 @@
-info SCH009 criticalPath unended-part.ozen:1:8-1:17 args=["1980 s"]: critical path
+info SCH009 criticalPath unended-part.ozen:1:8-1:17 args=["1980 s"]: The critical path is 1980 s
 --> unended-part.ozen:1
  | recipe buriPlate {
  |        ^~~~~~~~~
-error LIN006 unended unended-part.ozen:6:42-6:46 args=["skin", "Buri<skin>"]: unended
+error LIN006 unended unended-part.ozen:6:42-6:46 args=["skin", "Buri<skin>"]: skin (Buri<skin>) never ends: serve it, give it to a step, store it or discard it
 --> unended-part.ozen:6
  |   let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
  |                                          ^~~~
-error LIN006 unended unended-part.ozen:11:17-11:21 args=["rest", "Tofu"]: unended
+error LIN006 unended unended-part.ozen:11:17-11:21 args=["rest", "Tofu"]: rest (Tofu) never ends: serve it, give it to a step, store it or discard it
 --> unended-part.ozen:11
  |   let (portion, rest) = split(tofu, 100 g)
  |                 ^~~~

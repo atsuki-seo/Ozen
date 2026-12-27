@@ -1,42 +1,42 @@
-info SCH009 criticalPath frozen-liquid.ozen:3:8-3:15 args=["10800 s"]: critical path
+info SCH009 criticalPath frozen-liquid.ozen:3:8-3:15 args=["10800 s"]: The critical path is 10800 s
 --> frozen-liquid.ozen:3
  | recipe iceMilk {
  |        ^~~~~~~
-info SCH009 criticalPath frozen-liquid.ozen:7:8-7:16 args=["3600 s"]: critical path
+info SCH009 criticalPath frozen-liquid.ozen:7:8-7:16 args=["3600 s"]: The critical path is 3600 s
 --> frozen-liquid.ozen:7
  | recipe coldMilk {
  |        ^~~~~~~~
-info SCH009 criticalPath frozen-liquid.ozen:11:6-11:13 args=["10860 s"]: critical path
+info SCH009 criticalPath frozen-liquid.ozen:11:6-11:13 args=["10860 s"]: The critical path is 10860 s
 --> frozen-liquid.ozen:11
  | menu dessert {
  |      ^~~~~~~
-info SCH008 longWait frozen-liquid.ozen:18:36-18:40 args=["cold", "7260 s"]: long wait
+info SCH008 longWait frozen-liquid.ozen:18:36-18:40 args=["cold", "7260 s"]: cold waits 7260 s before serving
 --> frozen-liquid.ozen:18
  |     plate perPerson on FlatPlate { cold }
  |                                    ^~~~
-error TYP014 vesselLiquid frozen-liquid.ozen:18:36-18:40 args=["cold", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid frozen-liquid.ozen:18:36-18:40 args=["cold", "FlatPlate"]: cold is a liquid and cannot be served on FlatPlate
 --> frozen-liquid.ozen:18
  |     plate perPerson on FlatPlate { cold }
  |                                    ^~~~
 result error errors=1 warnings=0 infos=4
 exit 1
-info SCH009 criticalPath frozen-liquid.ozen:3:8-3:15 args=["10800 s"]: critical path
+info SCH009 criticalPath frozen-liquid.ozen:3:8-3:15 args=["10800 s"]: The critical path is 10800 s
 --> frozen-liquid.ozen:3
  | recipe iceMilk {
  |        ^~~~~~~
-info SCH009 criticalPath frozen-liquid.ozen:7:8-7:16 args=["3600 s"]: critical path
+info SCH009 criticalPath frozen-liquid.ozen:7:8-7:16 args=["3600 s"]: The critical path is 3600 s
 --> frozen-liquid.ozen:7
  | recipe coldMilk {
  |        ^~~~~~~~
-info SCH009 criticalPath frozen-liquid.ozen:11:6-11:13 args=["10860 s"]: critical path
+info SCH009 criticalPath frozen-liquid.ozen:11:6-11:13 args=["10860 s"]: The critical path is 10860 s
 --> frozen-liquid.ozen:11
  | menu dessert {
  |      ^~~~~~~
-info SCH008 longWait frozen-liquid.ozen:18:36-18:40 args=["cold", "7260 s"]: long wait
+info SCH008 longWait frozen-liquid.ozen:18:36-18:40 args=["cold", "7260 s"]: cold waits 7260 s before serving
 --> frozen-liquid.ozen:18
  |     plate perPerson on FlatPlate { cold }
  |                                    ^~~~
-error TYP014 vesselLiquid frozen-liquid.ozen:18:36-18:40 args=["cold", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid frozen-liquid.ozen:18:36-18:40 args=["cold", "FlatPlate"]: cold is a liquid and cannot be served on FlatPlate
 --> frozen-liquid.ozen:18
  |     plate perPerson on FlatPlate { cold }
  |                                    ^~~~

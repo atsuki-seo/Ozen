@@ -1,22 +1,22 @@
 recipe porkGinger
   pork : Pork 600 g
-info ASM002 noPlating repeat-no-kitchen.ozen:2:8-2:18 args=["porkGinger"]: no plating
+info ASM002 noPlating repeat-no-kitchen.ozen:2:8-2:18 args=["porkGinger"]: porkGinger has no plating, so it is scheduled only up to cooking
 --> repeat-no-kitchen.ozen:2
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM004 unlimitedEquipment repeat-no-kitchen.ozen:2:8-2:18: unlimited equipment
+info ASM004 unlimitedEquipment repeat-no-kitchen.ozen:2:8-2:18: Without a kitchen, equipment and cooks were treated as unlimited
 --> repeat-no-kitchen.ozen:2
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info SCH009 criticalPath repeat-no-kitchen.ozen:2:8-2:18 args=["0 s"]: critical path
+info SCH009 criticalPath repeat-no-kitchen.ozen:2:8-2:18 args=["0 s"]: The critical path is 0 s
 --> repeat-no-kitchen.ozen:2
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM009 notEvaluated repeat-no-kitchen.ozen:6:3-8:4 args=["kitchen.pan.capcity"]: not evaluated
+info ASM009 notEvaluated repeat-no-kitchen.ozen:6:3-8:4 args=["kitchen.pan.capcity"]: Without a kitchen, kitchen.pan.capcity has no value, so this statement was not evaluated
 --> repeat-no-kitchen.ozen:6
  |   repeat ceil(pork / kitchen.pan.capcity) {
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent repeat-no-kitchen.ozen:6:22-6:41 args=["kitchen.pan.capcity"]: kitchen dependent
+info SCH002 kitchenDependent repeat-no-kitchen.ozen:6:22-6:41 args=["kitchen.pan.capcity"]: kitchen.pan.capcity depends on the kitchen
 --> repeat-no-kitchen.ozen:6
  |   repeat ceil(pork / kitchen.pan.capcity) {
  |                      ^~~~~~~~~~~~~~~~~~~

@@ -5,7 +5,7 @@ schedule prepBoard level=2 cooks=1
   240..300 (300) %6 mark by cook1 [board#1]
   300..330 (306) %7 discard by cook1
   total 330
-info SCH006 washInserted same-food-same-state.ozen:24:23-24:43 args=["board#1", "rawMeat"]: wash inserted
+info SCH006 washInserted same-food-same-state.ozen:24:23-24:43 args=["board#1", "rawMeat"]: A wash of board#1 was inserted (dirt: rawMeat)
 --> same-food-same-state.ozen:24
  |   let markedChicken = mark(ch, secondPork)
  |                       ^~~~~~~~~~~~~~~~~~~~

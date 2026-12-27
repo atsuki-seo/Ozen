@@ -1,22 +1,22 @@
-error NAM010 noEntry entry-package-field.ozen:1:1-1:1 args=["nosuch"]: no entry
+error NAM010 noEntry entry-package-field.ozen:1:1-1:1 args=["nosuch"]: There is no menu or recipe to use as the entry
 --> entry-package-field.ozen:1
  | // args: check
  | ^
 result error errors=1 warnings=0 infos=0
 exit 1
-info ASM002 noPlating entry-package-field.ozen:10:8-10:12 args=["soup"]: no plating
+info ASM002 noPlating entry-package-field.ozen:10:8-10:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> entry-package-field.ozen:10
  | recipe soup {
  |        ^~~~
-info ASM004 unlimitedEquipment entry-package-field.ozen:10:8-10:12: unlimited equipment
+info ASM004 unlimitedEquipment entry-package-field.ozen:10:8-10:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> entry-package-field.ozen:10
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath entry-package-field.ozen:10:8-10:12 args=["300 s"]: critical path
+info SCH009 criticalPath entry-package-field.ozen:10:8-10:12 args=["300 s"]: The critical path is 300 s
 --> entry-package-field.ozen:10
  | recipe soup {
  |        ^~~~
-info EST016 heatingNotJudged entry-package-field.ozen:14:18-14:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged entry-package-field.ozen:14:18-14:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> entry-package-field.ozen:14
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~

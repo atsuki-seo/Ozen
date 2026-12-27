@@ -1,4 +1,4 @@
-error NAM014 duplicateArgument calibration.ozen:9:5-9:18 args=["home", "stovetop"]: duplicate argument
+error NAM014 duplicateArgument calibration.ozen:9:5-9:18 args=["home", "stovetop"]: stovetop of home is written twice
 --> calibration.ozen:9
  |     stovetop: 1.1
  |     ^~~~~~~~~~~~~

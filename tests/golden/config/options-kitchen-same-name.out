@@ -1,16 +1,16 @@
-error NAM004 duplicateDefinition options-kitchen-same-name.ozen:7:1-9:2 args=["today"]: duplicate definition
+error NAM004 duplicateDefinition options-kitchen-same-name.ozen:7:1-9:2 args=["today"]: today is defined twice
 --> options-kitchen-same-name.ozen:7
  | options today {
  | ^~~~~~~~~~~~~~~
-error SAF008 safetyUnknown options-kitchen-same-name.ozen:7:9-7:14 args=["diners", "NAM004"]: safety unknown
+error SAF008 safetyUnknown options-kitchen-same-name.ozen:7:9-7:14 args=["diners", "NAM004"]: The safety of diners cannot be checked because of the error NAM004; fix that error
 --> options-kitchen-same-name.ozen:7
  | options today {
  |         ^~~~~
-error SAF001 undercooked options-kitchen-same-name.ozen:14:17-14:29 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked options-kitchen-same-name.ozen:14:17-14:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> options-kitchen-same-name.ozen:14
  |   let options = rice |> wash
  |                 ^~~~~~~~~~~~
-error NAM008 kitchenReference options-kitchen-same-name.ozen:15:16-15:21 args=["today"]: kitchen reference
+error NAM008 kitchenReference options-kitchen-same-name.ozen:15:16-15:21 args=["today"]: Recipes and menus cannot refer to the kitchen today by name
 --> options-kitchen-same-name.ozen:15
  |   let picked = today
  |                ^~~~~

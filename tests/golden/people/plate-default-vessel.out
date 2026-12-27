@@ -1,20 +1,20 @@
-info ASM007 provisionalValue plate-default-vessel.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue plate-default-vessel.ozen:6:16-6:26 args=["wash"]: The time to wash is a provisional value
 --> plate-default-vessel.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked plate-default-vessel.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked plate-default-vessel.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> plate-default-vessel.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM004 unlimitedEquipment plate-default-vessel.ozen:8:6-8:12: unlimited equipment
+info ASM004 unlimitedEquipment plate-default-vessel.ozen:8:6-8:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> plate-default-vessel.ozen:8
  | menu dinner(people: 2) {
  |      ^~~~~~
-info SCH009 criticalPath plate-default-vessel.ozen:8:6-8:12 args=["240 s"]: critical path
+info SCH009 criticalPath plate-default-vessel.ozen:8:6-8:12 args=["240 s"]: The critical path is 240 s
 --> plate-default-vessel.ozen:8
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue plate-default-vessel.ozen:11:5-11:31 args=["plate"]: provisional value
+info ASM007 provisionalValue plate-default-vessel.ozen:11:5-11:31 args=["plate"]: The time to plate is a provisional value
 --> plate-default-vessel.ozen:11
  |     plate perPerson { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~

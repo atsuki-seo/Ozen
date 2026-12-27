@@ -1,8 +1,8 @@
-error NAM014 duplicateArgument part-names.ozen:13:5-13:11 args=["Mackerel", "fillet"]: duplicate argument
+error NAM014 duplicateArgument part-names.ozen:13:5-13:11 args=["Mackerel", "fillet"]: fillet of Mackerel is written twice
 --> part-names.ozen:13
  |     fillet
  |     ^~~~~~
-error NAM014 duplicateArgument part-names.ozen:14:5-18:6 args=["Mackerel", "head"]: duplicate argument
+error NAM014 duplicateArgument part-names.ozen:14:5-18:6 args=["Mackerel", "head"]: head of Mackerel is written twice
 --> part-names.ozen:14
  |     head {
  |     ^~~~~~

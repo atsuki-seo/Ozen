@@ -1,8 +1,8 @@
-info SCH009 criticalPath internal-containsDepth-exact.ozen:46:8-46:12 args=["780 s"]: critical path
+info SCH009 criticalPath internal-containsDepth-exact.ozen:46:8-46:12 args=["780 s"]: The critical path is 780 s
 --> internal-containsDepth-exact.ozen:46
  | recipe dish(servings: 1) {
  |        ^~~~
-info EST016 heatingNotJudged internal-containsDepth-exact.ozen:48:14-48:59 args=["boil", "C8", "done"]: heating not judged
+info EST016 heatingNotJudged internal-containsDepth-exact.ozen:48:14-48:59 args=["boil", "C8", "done"]: boil is not checked against the estimates for C8 at done, for which they have no heating data; check that it is cooked through
 --> internal-containsDepth-exact.ozen:48
  |   let done = chain |> boil(boilWater(boilingWater), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

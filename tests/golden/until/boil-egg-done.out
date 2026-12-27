@@ -3,11 +3,11 @@ ir boiledEgg
   %2 = op boilWater %1 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
   %3 = in egg : Egg 1 pcs
   %4 = op boil %3, %2 until=doneness >= done : Egg, Water<temp: boiling> -> Egg<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600..720 s]
-info SCH009 criticalPath boil-egg-done.ozen:3:8-3:17 args=["1320 s"]: critical path
+info SCH009 criticalPath boil-egg-done.ozen:3:8-3:17 args=["1320 s"]: The critical path is 1320 s
 --> boil-egg-done.ozen:3
  | recipe boiledEgg {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration boil-egg-done.ozen:5:16-5:77 args=["boil", "600..720 s", "heating"]: estimated duration
+info ASM010 estimatedDuration boil-egg-done.ozen:5:16-5:77 args=["boil", "600..720 s", "heating"]: The time of boil is estimated as 600..720 s by heating
 --> boil-egg-done.ozen:5
  |   let boiled = egg |> boil(boilWater(boilingWater), until: doneness >= done)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

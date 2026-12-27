@@ -1,12 +1,12 @@
-info SCH009 criticalPath plate-on-kind.ozen:2:8-2:13 args=["120 s"]: critical path
+info SCH009 criticalPath plate-on-kind.ozen:2:8-2:13 args=["120 s"]: The critical path is 120 s
 --> plate-on-kind.ozen:2
  | recipe salad {
  |        ^~~~~
-info SCH009 criticalPath plate-on-kind.ozen:8:6-8:11 args=["180 s"]: critical path
+info SCH009 criticalPath plate-on-kind.ozen:8:6-8:11 args=["180 s"]: The critical path is 180 s
 --> plate-on-kind.ozen:8
  | menu lunch {
  |      ^~~~~
-error TYP029 declarationKind plate-on-kind.ozen:11:24-11:29 args=["Onion", "vessel, a property made with vesselOrder", "ingredient"]: declaration kind
+error TYP029 declarationKind plate-on-kind.ozen:11:24-11:29 args=["Onion", "vessel, a property made with vesselOrder", "ingredient"]: Onion (ingredient) cannot be written here; this position takes: vessel, a property made with vesselOrder
 --> plate-on-kind.ozen:11
  |     plate perPerson on Onion { made }
  |                        ^~~~~

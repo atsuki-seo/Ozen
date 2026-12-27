@@ -1,12 +1,12 @@
-info SCH009 criticalPath shared-leftover.ozen:5:8-5:12 args=["1800 s"]: critical path
+info SCH009 criticalPath shared-leftover.ozen:5:8-5:12 args=["1800 s"]: The critical path is 1800 s
 --> shared-leftover.ozen:5
  | recipe stew {
  |        ^~~~
-info SCH009 criticalPath shared-leftover.ozen:11:6-11:12 args=["1860 s"]: critical path
+info SCH009 criticalPath shared-leftover.ozen:11:6-11:12 args=["1860 s"]: The critical path is 1860 s
 --> shared-leftover.ozen:11
  | menu dinner(people: 4) {
  |      ^~~~~~
-error LIN006 unended shared-leftover.ozen:13:16-13:24 args=["leftover", "Pork<doneness: done>"]: unended
+error LIN006 unended shared-leftover.ozen:13:16-13:24 args=["leftover", "Pork<doneness: done>"]: leftover (Pork<doneness: done>) never ends: serve it, give it to a step, store it or discard it
 --> shared-leftover.ozen:13
  |   let (served, leftover) = split(stewPot, 200 g)
  |                ^~~~~~~~

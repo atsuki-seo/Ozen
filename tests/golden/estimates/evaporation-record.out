@@ -1,32 +1,32 @@
-error REC003 servingsMissing evaporation-record.ozen:2:8-2:14 args=["longer"]: servings missing
+error REC003 servingsMissing evaporation-record.ozen:2:8-2:14 args=["longer"]: longer has no servings; write the servings, or servings: [unstated]
 --> evaporation-record.ozen:2
  | recipe longer {
  |        ^~~~~~
-error REC005 sourceMissing evaporation-record.ozen:2:8-2:14 args=["longer"]: source missing
+error REC005 sourceMissing evaporation-record.ozen:2:8-2:14 args=["longer"]: longer has no source or no declared lines; write @source with the source and @lines on the header
 --> evaporation-record.ozen:2
  | recipe longer {
  |        ^~~~~~
-info SCH009 criticalPath evaporation-record.ozen:2:8-2:14 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-record.ozen:2:8-2:14 args=["15780 s"]: The critical path is 15780 s
 --> evaporation-record.ozen:2
  | recipe longer {
  |        ^~~~~~
-error REC004 positionMissing evaporation-record.ozen:3:17-3:29 args=["onion"]: position missing
+error REC004 positionMissing evaporation-record.ozen:3:17-3:29 args=["onion"]: onion has no position in the source; write @source, or @supplied when the source does not have it
 --> evaporation-record.ozen:3
  |   ingredients { onion: 1 pcs, water: 500 ml }
  |                 ^~~~~~~~~~~~
-error REC004 positionMissing evaporation-record.ozen:3:31-3:44 args=["water"]: position missing
+error REC004 positionMissing evaporation-record.ozen:3:31-3:44 args=["water"]: water has no position in the source; write @source, or @supplied when the source does not have it
 --> evaporation-record.ozen:3
  |   ingredients { onion: 1 pcs, water: 500 ml }
  |                               ^~~~~~~~~~~~~
-error REC004 positionMissing evaporation-record.ozen:4:3-4:91 args=["peel"]: position missing
+error REC004 positionMissing evaporation-record.ozen:4:3-4:91 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> evaporation-record.ozen:4
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST015 liquidBoilsAway evaporation-record.ozen:4:14-4:91 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-record.ozen:4:14-4:91 args=["simmer", "15480 s", "3960..15480 s"]: simmer uncovered for 15480 s boils its liquid away, which lasts 3960..15480 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-record.ozen:4
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument evaporation-record.ozen:4:14-4:91 args=["simmer", "heat", "low"]: default argument
+error REC002 defaultArgument evaporation-record.ozen:4:14-4:91 args=["simmer", "heat", "low"]: simmer takes heat from its definition (low); write the value, [any amount] or [unstated]
 --> evaporation-record.ozen:4
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

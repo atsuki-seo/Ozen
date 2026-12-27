@@ -1,8 +1,8 @@
-info SCH009 criticalPath not-callable-ingredient.ozen:1:8-1:13 args=["30 s"]: critical path
+info SCH009 criticalPath not-callable-ingredient.ozen:1:8-1:13 args=["30 s"]: The critical path is 30 s
 --> not-callable-ingredient.ozen:1
  | recipe salad {
  |        ^~~~~
-error NAM020 notCallable not-callable-ingredient.ozen:4:16-4:21 args=["Onion", "ingredient"]: not callable
+error NAM020 notCallable not-callable-ingredient.ozen:4:16-4:21 args=["Onion", "ingredient"]: Onion is a ingredient: only an action can be called, and only a recipe can be made with make
 --> not-callable-ingredient.ozen:4
  |   let sliced = Onion(onion)
  |                ^~~~~

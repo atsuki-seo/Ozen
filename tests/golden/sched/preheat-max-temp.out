@@ -1,8 +1,8 @@
-error KIT002 requiresUnmet preheat-max-temp.ozen:14:17-14:30 args=["HeatSource<oven, heated: 200 degC>"]: requires unmet
+error KIT002 requiresUnmet preheat-max-temp.ozen:14:17-14:30 args=["HeatSource<oven, heated: 200 degC>"]: The kitchen has no HeatSource<oven, heated: 200 degC>
 --> preheat-max-temp.ozen:14
  |   let roasted = roast(potato)
  |                 ^~~~~~~~~~~~~
-error SAF007 soilServed preheat-max-temp.ozen:14:17-14:30 args=["Potato"]: soil served
+error SAF007 soilServed preheat-max-temp.ozen:14:17-14:30 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> preheat-max-temp.ozen:14
  |   let roasted = roast(potato)
  |                 ^~~~~~~~~~~~~

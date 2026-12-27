@@ -1,12 +1,12 @@
-info SCH009 criticalPath list-pipe.ozen:1:8-1:15 args=["120 s"]: critical path
+info SCH009 criticalPath list-pipe.ozen:1:8-1:15 args=["120 s"]: The critical path is 120 s
 --> list-pipe.ozen:1
  | recipe custard {
  |        ^~~~~~~
-error SAF001 undercooked list-pipe.ozen:6:15-6:33 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked list-pipe.ozen:6:15-6:33 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> list-pipe.ozen:6
  |   let mixed = [egg, milk] |> mix
  |               ^~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired list-pipe.ozen:6:16-6:19 args=["mix", "x", "egg"]: state required
+error TYP006 stateRequired list-pipe.ozen:6:16-6:19 args=["mix", "x", "egg"]: egg is not in the state that mix needs for x
 --> list-pipe.ozen:6
  |   let mixed = [egg, milk] |> mix
  |                ^~~

@@ -1,28 +1,28 @@
-error SAF001 undercooked options-sort-names.ozen:6:16-6:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked options-sort-names.ozen:6:16-6:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> options-sort-names.ozen:6
  |   let washed = rice |> wash
  |                ^~~~~~~~~~~~
-error SAF008 safetyUnknown options-sort-names.ozen:8:9-8:14 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown options-sort-names.ozen:8:9-8:14 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> options-sort-names.ozen:8
  | options today {
  |         ^~~~~
-error TYP015 type options-sort-names.ozen:9:10-9:15 args=["Quantity", "Definition"]: type
+error TYP015 type options-sort-names.ozen:9:10-9:15 args=["Quantity", "Definition"]: The types differ (Quantity and Definition)
 --> options-sort-names.ozen:9
  |   cooks: Onion
  |          ^~~~~
-error TYP015 type options-sort-names.ozen:10:13-10:17 args=["Quantity", "Bool"]: type
+error TYP015 type options-sort-names.ozen:10:13-10:17 args=["Quantity", "Bool"]: The types differ (Quantity and Bool)
 --> options-sort-names.ozen:10
  |   servings: true
  |             ^~~~
-error TYP015 type options-sort-names.ozen:11:12-11:17 args=["Quantity", "Equipment"]: type
+error TYP015 type options-sort-names.ozen:11:12-11:17 args=["Quantity", "Equipment"]: The types differ (Quantity and Equipment)
 --> options-sort-names.ozen:11
  |   serveAt: Knife
  |            ^~~~~
-error TYP015 type options-sort-names.ozen:12:11-12:14 args=["List", "String"]: type
+error TYP015 type options-sort-names.ozen:12:11-12:14 args=["List", "String"]: The types differ (List and String)
 --> options-sort-names.ozen:12
  |   diners: "x"
  |           ^~~
-error TYP015 type options-sort-names.ozen:13:9-13:16 args=["List", "Value"]: type
+error TYP015 type options-sort-names.ozen:13:9-13:16 args=["List", "Value"]: The types differ (List and Value)
 --> options-sort-names.ozen:13
  |   deny: unended
  |         ^~~~~~~

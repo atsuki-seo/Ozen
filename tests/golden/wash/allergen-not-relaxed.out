@@ -1,8 +1,8 @@
-error SAF004 allergen allergen-not-relaxed.ozen:2:12-2:20 args=["Allergen"]: allergen
+error SAF004 allergen allergen-not-relaxed.ozen:2:12-2:20 args=["Allergen"]: Allergen may get mixed in
 --> allergen-not-relaxed.ozen:2
  | rule after Allergen: none
  |            ^~~~~~~~
-info SCH009 criticalPath allergen-not-relaxed.ozen:3:8-3:17 args=["60 s"]: critical path
+info SCH009 criticalPath allergen-not-relaxed.ozen:3:8-3:17 args=["60 s"]: The critical path is 60 s
 --> allergen-not-relaxed.ozen:3
  | recipe naanPlate {
  |        ^~~~~~~~~

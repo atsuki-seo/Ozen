@@ -1,20 +1,20 @@
-info ASM004 unlimitedEquipment extend-in-assumptions.ozen:7:8-7:17: unlimited equipment
+info ASM004 unlimitedEquipment extend-in-assumptions.ozen:7:8-7:17: Without a kitchen, equipment and cooks were treated as unlimited
 --> extend-in-assumptions.ozen:7
  | recipe naanPlate @vessel(FlatPlate) {
  |        ^~~~~~~~~
-info SCH009 criticalPath extend-in-assumptions.ozen:7:8-7:17 args=["120 s"]: critical path
+info SCH009 criticalPath extend-in-assumptions.ozen:7:8-7:17 args=["120 s"]: The critical path is 120 s
 --> extend-in-assumptions.ozen:7
  | recipe naanPlate @vessel(FlatPlate) {
  |        ^~~~~~~~~
-info ASM007 provisionalValue extend-in-assumptions.ozen:7:18-7:36 args=["plate"]: provisional value
+info ASM007 provisionalValue extend-in-assumptions.ozen:7:18-7:36 args=["plate"]: The time to plate is a provisional value
 --> extend-in-assumptions.ozen:7
  | recipe naanPlate @vessel(FlatPlate) {
  |                  ^~~~~~~~~~~~~~~~~~
-info ASM006 firstVariant extend-in-assumptions.ozen:9:16-9:26 args=["warm", "microwave", "toaster, pan, oven"]: first variant
+info ASM006 firstVariant extend-in-assumptions.ozen:9:16-9:26 args=["warm", "microwave", "toaster, pan, oven"]: warm used the first candidate microwave (others: toaster, pan, oven)
 --> extend-in-assumptions.ozen:9
  |   let warmed = warm(naan)
  |                ^~~~~~~~~~
-info ASM007 provisionalValue extend-in-assumptions.ozen:9:16-9:26 args=["warm"]: provisional value
+info ASM007 provisionalValue extend-in-assumptions.ozen:9:16-9:26 args=["warm"]: The time to warm is a provisional value
 --> extend-in-assumptions.ozen:9
  |   let warmed = warm(naan)
  |                ^~~~~~~~~~

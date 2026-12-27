@@ -1,12 +1,12 @@
-error SYN003 unexpectedToken recover-multiple.ozen:2:7-2:8 args=["1"]: unexpected token
+error SYN003 unexpectedToken recover-multiple.ozen:2:7-2:8 args=["1", "a name"]: 1 is not expected here; expected a name
 --> recover-multiple.ozen:2
  |   let 1 = potato
  |       ^
-error SYN003 unexpectedToken recover-multiple.ozen:3:13-3:14 args=[")"]: unexpected token
+error SYN003 unexpectedToken recover-multiple.ozen:3:13-3:14 args=[")", "newline or }"]: ) is not expected here; expected newline or }
 --> recover-multiple.ozen:3
  |   stir(pot) )
  |             ^
-error SYN003 unexpectedToken recover-multiple.ozen:4:18-4:19 args=["*"]: unexpected token
+error SYN003 unexpectedToken recover-multiple.ozen:4:18-4:19 args=["*", "an expression"]: * is not expected here; expected an expression
 --> recover-multiple.ozen:4
  |   let seasoned = *
  |                  ^

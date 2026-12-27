@@ -1,8 +1,8 @@
-info SCH009 criticalPath liquid-soup-bowl.ozen:2:8-2:17 args=["960 s"]: critical path
+info SCH009 criticalPath liquid-soup-bowl.ozen:2:8-2:17 args=["960 s"]: The critical path is 960 s
 --> liquid-soup-bowl.ozen:2
  | recipe onionSoup {
  |        ^~~~~~~~~
-info EST016 heatingNotJudged liquid-soup-bowl.ozen:8:14-8:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged liquid-soup-bowl.ozen:8:14-8:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> liquid-soup-bowl.ozen:8
  |   let soup = simmer([dashi, onions], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

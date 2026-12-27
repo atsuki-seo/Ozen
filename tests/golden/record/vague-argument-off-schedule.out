@@ -1,7 +1,7 @@
 schedule karaage level=0
   0..0 (0) %3 deepFry
   total 0
-info SCH009 criticalPath vague-argument-off-schedule.ozen:2:8-2:15 args=["0 s"]: critical path
+info SCH009 criticalPath vague-argument-off-schedule.ozen:2:8-2:15 args=["0 s"]: The critical path is 0 s
 --> vague-argument-off-schedule.ozen:2
  | recipe karaage(servings: 2) {
  |        ^~~~~~~

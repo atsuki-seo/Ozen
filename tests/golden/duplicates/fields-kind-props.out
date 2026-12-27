@@ -1,16 +1,16 @@
-error NAM014 duplicateArgument fields-kind-props.ozen:6:5-6:20 args=["Smoker", "washTime"]: duplicate argument
+error NAM014 duplicateArgument fields-kind-props.ozen:6:5-6:20 args=["Smoker", "washTime"]: washTime of Smoker is written twice
 --> fields-kind-props.ozen:6
  |     washTime: 6 min
  |     ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-kind-props.ozen:8:5-8:20 args=["Smoker", "wipeTime"]: duplicate argument
+error NAM014 duplicateArgument fields-kind-props.ozen:8:5-8:20 args=["Smoker", "wipeTime"]: wipeTime of Smoker is written twice
 --> fields-kind-props.ozen:8
  |     wipeTime: 2 min
  |     ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-kind-props.ozen:10:5-10:20 args=["Smoker", "runTime"]: duplicate argument
+error NAM014 duplicateArgument fields-kind-props.ozen:10:5-10:20 args=["Smoker", "runTime"]: runTime of Smoker is written twice
 --> fields-kind-props.ozen:10
  |     runTime: 20 min
  |     ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-kind-props.ozen:12:5-12:23 args=["Smoker", "preheatTime"]: duplicate argument
+error NAM014 duplicateArgument fields-kind-props.ozen:12:5-12:23 args=["Smoker", "preheatTime"]: preheatTime of Smoker is written twice
 --> fields-kind-props.ozen:12
  |     preheatTime: 8 min
  |     ^~~~~~~~~~~~~~~~~~

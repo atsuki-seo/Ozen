@@ -205,11 +205,11 @@ recipe onionSoup {
 
 <!-- run: ozen check soup.ozen -->
 ```text
-info SCH009 criticalPath soup.ozen:1:8-1:17 args=["1200 s"]: critical path
+info SCH009 criticalPath soup.ozen:1:8-1:17 args=["1200 s"]: The critical path is 1200 s
 --> soup.ozen:1
  | recipe onionSoup {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration soup.ozen:5:14-5:87 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration soup.ozen:5:14-5:87 args=["simmer", "480..900 s", "heating"]: The time of simmer is estimated as 480..900 s by heating
 --> soup.ozen:5
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -272,11 +272,11 @@ recipe tofuSoup {
 
 <!-- run: ozen check tofu.ozen -->
 ```text
-info SCH009 criticalPath tofu.ozen:1:8-1:16 args=["900 s"]: critical path
+info SCH009 criticalPath tofu.ozen:1:8-1:16 args=["900 s"]: The critical path is 900 s
 --> tofu.ozen:1
  | recipe tofuSoup {
  |        ^~~~~~~~
-info EST016 heatingNotJudged tofu.ozen:6:14-6:98 args=["simmer", "Tofu", "done"]: heating not judged
+info EST016 heatingNotJudged tofu.ozen:6:14-6:98 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> tofu.ozen:6
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), tofu |> cut(dice, 15 mm)] |> simmer(10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -347,11 +347,11 @@ recipe broth {
 
 <!-- run: ozen check broth.ozen -->
 ```text
-info SCH009 criticalPath broth.ozen:1:8-1:13 args=["15780 s"]: critical path
+info SCH009 criticalPath broth.ozen:1:8-1:13 args=["15780 s"]: The critical path is 15780 s
 --> broth.ozen:1
  | recipe broth {
  |        ^~~~~
-warning EST015 liquidBoilsAway broth.ozen:6:15-6:92 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+warning EST015 liquidBoilsAway broth.ozen:6:15-6:92 args=["simmer", "15480 s", "3960..15480 s"]: simmer uncovered for 15480 s boils its liquid away, which lasts 3960..15480 s by the estimates; cover the pot, add liquid, or shorten the time
 --> broth.ozen:6
  |   let broth = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

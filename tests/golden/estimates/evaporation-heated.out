@@ -1,12 +1,12 @@
-info SCH009 criticalPath evaporation-heated.ozen:2:8-2:20 args=["16560 s"]: critical path
+info SCH009 criticalPath evaporation-heated.ozen:2:8-2:20 args=["16560 s"]: The critical path is 16560 s
 --> evaporation-heated.ozen:2
  | recipe heatedLonger {
  |        ^~~~~~~~~~~~
-warning EST015 liquidBoilsAway evaporation-heated.ozen:5:14-5:53 args=["simmer", "15060 s", "3720..15000 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-heated.ozen:5:14-5:53 args=["simmer", "15060 s", "3720..15000 s"]: simmer uncovered for 15060 s boils its liquid away, which lasts 3720..15000 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-heated.ozen:5
  |   let soup = base |> simmer(251 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-heated.ozen:7:8-7:22 args=["16500 s"]: critical path
+info SCH009 criticalPath evaporation-heated.ozen:7:8-7:22 args=["16500 s"]: The critical path is 16500 s
 --> evaporation-heated.ozen:7
  | recipe heatedAtTheEnd {
  |        ^~~~~~~~~~~~~~

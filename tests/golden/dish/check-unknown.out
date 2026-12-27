@@ -1,8 +1,8 @@
-info SCH009 criticalPath check-unknown.ozen:7:8-7:19 args=["960 s"]: critical path
+info SCH009 criticalPath check-unknown.ozen:7:8-7:19 args=["960 s"]: The critical path is 960 s
 --> check-unknown.ozen:7
  | recipe cabbageSoup(servings: 2) -> Soup {
  |        ^~~~~~~~~~~
-info ASM011 volumeUnknown check-unknown.ozen:7:36-7:40 args=["Cabbage", "cabbageSoup"]: volume unknown
+info ASM011 volumeUnknown check-unknown.ozen:7:36-7:40 args=["Cabbage", "cabbageSoup"]: The volume of Cabbage is not known, so the volume for the cabbageSoup is judged without it: the fit in a vessel from the other foods only, and a check of a dish that reads the volume not at all
 --> check-unknown.ozen:7
  | recipe cabbageSoup(servings: 2) -> Soup {
  |                                    ^~~~
@@ -14,11 +14,11 @@ warning OZN903 forMany check-unknown.ozen:7:36-7:40: for many
 --> check-unknown.ozen:7
  | recipe cabbageSoup(servings: 2) -> Soup {
  |                                    ^~~~
-info SCH009 criticalPath check-unknown.ozen:15:8-15:16 args=["0 s"]: critical path
+info SCH009 criticalPath check-unknown.ozen:15:8-15:16 args=["0 s"]: The critical path is 0 s
 --> check-unknown.ozen:15
  | recipe misoSoup(servings: 2) -> Soup {
  |        ^~~~~~~~
-info ASM012 massUnknown check-unknown.ozen:15:33-15:37 args=["Miso", "misoSoup"]: mass unknown
+info ASM012 massUnknown check-unknown.ozen:15:33-15:37 args=["Miso", "misoSoup"]: The mass of Miso is not known, so the shares by mass of misoSoup and the checks of its dish that read a mass are not judged; write its amount by weight, or give it a weight per piece
 --> check-unknown.ozen:15
  | recipe misoSoup(servings: 2) -> Soup {
  |                                 ^~~~
@@ -30,11 +30,11 @@ warning OZN903 forMany check-unknown.ozen:15:33-15:37: for many
 --> check-unknown.ozen:15
  | recipe misoSoup(servings: 2) -> Soup {
  |                                 ^~~~
-info SCH009 criticalPath check-unknown.ozen:22:8-22:13 args=["0 s"]: critical path
+info SCH009 criticalPath check-unknown.ozen:22:8-22:13 args=["0 s"]: The critical path is 0 s
 --> check-unknown.ozen:22
  | recipe broth -> Soup {
  |        ^~~~~
-error TYP020 servingsUnknown check-unknown.ozen:22:17-22:21: servings unknown
+error TYP020 servingsUnknown check-unknown.ozen:22:17-22:21: The servings are not known, so an amount per serving has no total
 --> check-unknown.ozen:22
  | recipe broth -> Soup {
  |                 ^~~~

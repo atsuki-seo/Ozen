@@ -1,8 +1,8 @@
-info SCH009 criticalPath method-call-chain.ozen:1:8-1:19 args=["30 s"]: critical path
+info SCH009 criticalPath method-call-chain.ozen:1:8-1:19 args=["30 s"]: The critical path is 30 s
 --> method-call-chain.ozen:1
  | recipe negiTopping {
  |        ^~~~~~~~~~~
-error NAM019 methodCall method-call-chain.ozen:4:16-4:25 args=["negi", "peel"]: method call
+error NAM019 methodCall method-call-chain.ozen:4:16-4:25 args=["negi", "peel"]: negi.peel is not allowed; chain actions with |> as in negi |> peel
 --> method-call-chain.ozen:4
  |   let sliced = negi.peel.cut(slice, 2 mm)
  |                ^~~~~~~~~

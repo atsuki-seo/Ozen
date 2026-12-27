@@ -1,4 +1,4 @@
-error SYN017 argumentOrder argument-order.ozen:2:30-2:36: argument order
+error SYN017 argumentOrder argument-order.ozen:2:30-2:36: Positional arguments cannot follow named arguments
 --> argument-order.ozen:2
  |   fry(chicken, heat: medium, 10 min)
  |                              ^~~~~~

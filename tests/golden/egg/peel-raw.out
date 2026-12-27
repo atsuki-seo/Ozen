@@ -1,12 +1,12 @@
-info SCH009 criticalPath peel-raw.ozen:1:8-1:15 args=["120 s"]: critical path
+info SCH009 criticalPath peel-raw.ozen:1:8-1:15 args=["120 s"]: The critical path is 120 s
 --> peel-raw.ozen:1
  | recipe eggPeel {
  |        ^~~~~~~
-error SAF001 undercooked peel-raw.ozen:3:16-3:27 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked peel-raw.ozen:3:16-3:27 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> peel-raw.ozen:3
  |   let peeled = egg |> peel
  |                ^~~~~~~~~~~
-error TYP006 stateRequired peel-raw.ozen:3:16-3:19 args=["peel", "x", "egg"]: state required
+error TYP006 stateRequired peel-raw.ozen:3:16-3:19 args=["peel", "x", "egg"]: egg is not in the state that peel needs for x
 --> peel-raw.ozen:3
  |   let peeled = egg |> peel
  |                ^~~

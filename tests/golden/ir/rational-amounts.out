@@ -1,7 +1,7 @@
 ir onionSlices
   %1 = in onion : Onion 1/3 pcs
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1/3 pcs [hands, WorkSurface; 60..120 s]
-info SCH009 criticalPath rational-amounts.ozen:2:8-2:19 args=["120 s"]: critical path
+info SCH009 criticalPath rational-amounts.ozen:2:8-2:19 args=["120 s"]: The critical path is 120 s
 --> rational-amounts.ozen:2
  | recipe onionSlices {
  |        ^~~~~~~~~~~

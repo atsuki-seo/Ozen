@@ -1,12 +1,12 @@
-info SCH009 criticalPath evaporation-two-liquids.ozen:2:8-2:21 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-two-liquids.ozen:2:8-2:21 args=["15780 s"]: The critical path is 15780 s
 --> evaporation-two-liquids.ozen:2
  | recipe waterAndDashi {
  |        ^~~~~~~~~~~~~
-warning EST015 liquidBoilsAway evaporation-two-liquids.ozen:4:14-4:98 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-two-liquids.ozen:4:14-4:98 args=["simmer", "15480 s", "3960..15480 s"]: simmer uncovered for 15480 s boils its liquid away, which lasts 3960..15480 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-two-liquids.ozen:4
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water, dashi] |> simmer(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged evaporation-two-liquids.ozen:4:14-4:98 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged evaporation-two-liquids.ozen:4:14-4:98 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> evaporation-two-liquids.ozen:4
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water, dashi] |> simmer(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

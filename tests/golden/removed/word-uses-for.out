@@ -1,8 +1,10 @@
-error SYN018 removedSyntax word-uses-for.ozen:3:14-3:17 args=["uses for", "takes"]: removed syntax
+error SYN018 removedSyntax word-uses-for.ozen:3:14-3:17 args=["uses for", "takes"]: { $arg2 ->
+    [none] uses for is no longer part of the language, and nothing replaces it
+   *[other] uses for is no longer part of the language; use takes instead
 --> word-uses-for.ozen:3
  |   uses hands for 2 min
  |              ^~~
-error SYN003 unexpectedToken word-uses-for.ozen:10:7-10:8 args=["="]: unexpected token
+error SYN003 unexpectedToken word-uses-for.ozen:10:7-10:8 args=["=", "a name"]: = is not expected here; expected a name
 --> word-uses-for.ozen:10
  |   let = onion
  |       ^

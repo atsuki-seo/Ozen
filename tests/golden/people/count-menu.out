@@ -1,8 +1,8 @@
-info ASM007 provisionalValue count-menu.ozen:5:5-5:41 args=["plate"]: provisional value
+info ASM007 provisionalValue count-menu.ozen:5:5-5:41 args=["plate"]: The time to plate is a provisional value
 --> count-menu.ozen:5
  |     plate perPerson on SoupBowl { soup }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error KIT003 vesselShortage count-menu.ozen:5:5-5:41 args=["SoupBowl", "3", "2"]: vessel shortage
+error KIT003 vesselShortage count-menu.ozen:5:5-5:41 args=["SoupBowl", "3", "2"]: Not enough SoupBowl (needs 3, has 2)
 --> count-menu.ozen:5
  |     plate perPerson on SoupBowl { soup }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

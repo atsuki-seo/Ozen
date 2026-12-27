@@ -1,16 +1,16 @@
-error MAC005 internalLimit choose-people-over.ozen:1:1-1:1 args=["people", "9999"]: internal limit
+error MAC005 internalLimit choose-people-over.ozen:1:1-1:1 args=["people", "9999"]: This input reaches the limit people of 9999 inside the checker, so the result is not complete
 --> choose-people-over.ozen:1
  | // args: check --entry dinner
  | ^
-info ASM002 noPlating choose-people-over.ozen:2:6-2:12 args=["dinner"]: no plating
+info ASM002 noPlating choose-people-over.ozen:2:6-2:12 args=["dinner"]: dinner has no plating, so it is scheduled only up to cooking
 --> choose-people-over.ozen:2
  | menu dinner(people: 10000) {
  |      ^~~~~~
-info ASM004 unlimitedEquipment choose-people-over.ozen:2:6-2:12: unlimited equipment
+info ASM004 unlimitedEquipment choose-people-over.ozen:2:6-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> choose-people-over.ozen:2
  | menu dinner(people: 10000) {
  |      ^~~~~~
-info SCH009 criticalPath choose-people-over.ozen:2:6-2:12 args=["0 s"]: critical path
+info SCH009 criticalPath choose-people-over.ozen:2:6-2:12 args=["0 s"]: The critical path is 0 s
 --> choose-people-over.ozen:2
  | menu dinner(people: 10000) {
  |      ^~~~~~

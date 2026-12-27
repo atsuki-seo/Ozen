@@ -1,36 +1,36 @@
-info SCH009 criticalPath declaration-kind.ozen:2:8-2:16 args=["180 s"]: critical path
+info SCH009 criticalPath declaration-kind.ozen:2:8-2:16 args=["180 s"]: The critical path is 180 s
 --> declaration-kind.ozen:2
  | recipe heatDish -> Heat {
  |        ^~~~~~~~
-error TYP029 declarationKind declaration-kind.ozen:2:20-2:24 args=["Heat", "ingredient, alias", "enum"]: declaration kind
+error TYP029 declarationKind declaration-kind.ozen:2:20-2:24 args=["Heat", "ingredient, alias", "enum"]: Heat (enum) cannot be written here; this position takes: ingredient, alias
 --> declaration-kind.ozen:2
  | recipe heatDish -> Heat {
  |                    ^~~~
-info SCH009 criticalPath declaration-kind.ozen:8:8-8:16 args=["180 s"]: critical path
+info SCH009 criticalPath declaration-kind.ozen:8:8-8:16 args=["180 s"]: The critical path is 180 s
 --> declaration-kind.ozen:8
  | recipe washDish -> wash {
  |        ^~~~~~~~
-error TYP029 declarationKind declaration-kind.ozen:8:20-8:24 args=["wash", "ingredient, alias", "action"]: declaration kind
+error TYP029 declarationKind declaration-kind.ozen:8:20-8:24 args=["wash", "ingredient, alias", "action"]: wash (action) cannot be written here; this position takes: ingredient, alias
 --> declaration-kind.ozen:8
  | recipe washDish -> wash {
  |                    ^~~~
-info SCH009 criticalPath declaration-kind.ozen:14:8-14:16 args=["180 s"]: critical path
+info SCH009 criticalPath declaration-kind.ozen:14:8-14:16 args=["180 s"]: The critical path is 180 s
 --> declaration-kind.ozen:14
  | recipe massDish -> Mass {
  |        ^~~~~~~~
-error TYP029 declarationKind declaration-kind.ozen:14:20-14:24 args=["Mass", "ingredient, alias", "dimension"]: declaration kind
+error TYP029 declarationKind declaration-kind.ozen:14:20-14:24 args=["Mass", "ingredient, alias", "dimension"]: Mass (dimension) cannot be written here; this position takes: ingredient, alias
 --> declaration-kind.ozen:14
  | recipe massDish -> Mass {
  |                    ^~~~
-info SCH009 criticalPath declaration-kind.ozen:20:8-20:15 args=["180 s"]: critical path
+info SCH009 criticalPath declaration-kind.ozen:20:8-20:15 args=["180 s"]: The critical path is 180 s
 --> declaration-kind.ozen:20
  | recipe potDish -> Pot {
  |        ^~~~~~~
-error TYP029 declarationKind declaration-kind.ozen:20:19-20:22 args=["Pot", "ingredient, alias", "kind"]: declaration kind
+error TYP029 declarationKind declaration-kind.ozen:20:19-20:22 args=["Pot", "ingredient, alias", "kind"]: Pot (kind) cannot be written here; this position takes: ingredient, alias
 --> declaration-kind.ozen:20
  | recipe potDish -> Pot {
  |                   ^~~
-info SCH009 criticalPath declaration-kind.ozen:26:8-26:17 args=["180 s"]: critical path
+info SCH009 criticalPath declaration-kind.ozen:26:8-26:17 args=["180 s"]: The critical path is 180 s
 --> declaration-kind.ozen:26
  | recipe greenDish -> Vegetable {
  |        ^~~~~~~~~

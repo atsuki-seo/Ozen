@@ -3,11 +3,11 @@ recipe riceForPot
   water : Water 450 ml
   %1 = combine([rice, water]) : Mixture<contains Rice, contains Water> 748.0425..749.9865 g
   %2 = mix(%1) : Mixture<contains Rice, contains Water> 748.0425..749.9865 g
-info SCH009 criticalPath amount-sum.ozen:2:8-2:18 args=["120 s"]: critical path
+info SCH009 criticalPath amount-sum.ozen:2:8-2:18 args=["120 s"]: The critical path is 120 s
 --> amount-sum.ozen:2
  | recipe riceForPot {
  |        ^~~~~~~~~~
-error SAF001 undercooked amount-sum.ozen:7:15-7:33 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked amount-sum.ozen:7:15-7:33 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> amount-sum.ozen:7
  |   let inPot = mix([rice, water])
  |               ^~~~~~~~~~~~~~~~~~

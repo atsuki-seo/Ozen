@@ -1,28 +1,28 @@
-info ASM007 provisionalValue plated-twice.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue plated-twice.ozen:6:16-6:26 args=["wash"]: The time to wash is a provisional value
 --> plated-twice.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked plated-twice.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked plated-twice.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> plated-twice.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM004 unlimitedEquipment plated-twice.ozen:8:6-8:11: unlimited equipment
+info ASM004 unlimitedEquipment plated-twice.ozen:8:6-8:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> plated-twice.ozen:8
  | menu lunch(people: 2) {
  |      ^~~~~
-info SCH009 criticalPath plated-twice.ozen:8:6-8:11 args=["240 s"]: critical path
+info SCH009 criticalPath plated-twice.ozen:8:6-8:11 args=["240 s"]: The critical path is 240 s
 --> plated-twice.ozen:8
  | menu lunch(people: 2) {
  |      ^~~~~
-info ASM001 evenChoice plated-twice.ozen:9:16-9:72 args=["perPerson", "2"]: even choice
+info ASM001 evenChoice plated-twice.ozen:9:16-9:72 args=["perPerson", "2"]: No breakdown was given for the choice (perPerson), so 2 people were split evenly
 --> plated-twice.ozen:9
  |   let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue plated-twice.ozen:11:5-11:44 args=["plate"]: provisional value
+info ASM007 provisionalValue plated-twice.ozen:11:5-11:44 args=["plate"]: The time to plate is a provisional value
 --> plated-twice.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error LIN001 doubleUse plated-twice.ozen:12:36-12:42 args=["staple"] firstUse plated-twice.ozen:11:36-11:42: double use
+error LIN001 doubleUse plated-twice.ozen:12:36-12:42 args=["staple"] firstUse plated-twice.ozen:11:36-11:42: staple is used twice
 --> plated-twice.ozen:12
  |     plate perPerson on FlatPlate { staple }
  |                                    ^~~~~~

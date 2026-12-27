@@ -1,4 +1,4 @@
-error KIT003 vesselShortage count-short.ozen:14:5-14:44 args=["Donburi", "4", "3"]: vessel shortage
+error KIT003 vesselShortage count-short.ozen:14:5-14:44 args=["Donburi", "4", "3"]: Not enough Donburi (needs 4, has 3)
 --> count-short.ozen:14
  |     plate perPerson on Donburi { stewBowl }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

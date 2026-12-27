@@ -1,20 +1,20 @@
-info SCH009 criticalPath order-second.ozen:2:8-2:16 args=["1080 s"]: critical path
+info SCH009 criticalPath order-second.ozen:2:8-2:16 args=["1080 s"]: The critical path is 1080 s
 --> order-second.ozen:2
  | recipe rootStew {
  |        ^~~~~~~~
-warning EST013 shortHeating order-second.ozen:11:22-11:44 args=["simmer", "Carrot", "300 s", "720..1080 s"]: short heating
+warning EST013 shortHeating order-second.ozen:11:22-11:44 args=["simmer", "Carrot", "300 s", "720..1080 s"]: simmer for 300 s is shorter than the 720..1080 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> order-second.ozen:11
  |   let cookedCarrot = simmer(carrots, 5 min)
  |                      ^~~~~~~~~~~~~~~~~~~~~~
-warning EST001 unevenAddition order-second.ozen:13:13-13:68 args=["Cabbage", "Potato"]: uneven addition
+warning EST001 unevenAddition order-second.ozen:13:13-13:68 args=["Cabbage", "Potato"]: Potato is added raw after Cabbage is heated, so they cook unevenly
 --> order-second.ozen:13
  |   let all = simmer([cookedCarrot, cookedCabbage, potatoes], 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating order-second.ozen:13:13-13:68 args=["simmer", "Potato", "600 s", "1020..1530 s"]: short heating
+warning EST013 shortHeating order-second.ozen:13:13-13:68 args=["simmer", "Potato", "600 s", "1020..1530 s"]: simmer for 600 s is shorter than the 1020..1530 s that the Potato needs by the estimates; heat it longer, or check that it is cooked through
 --> order-second.ozen:13
  |   let all = simmer([cookedCarrot, cookedCabbage, potatoes], 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed order-second.ozen:13:13-13:68 args=["Carrot"]: soil served
+error SAF007 soilServed order-second.ozen:13:13-13:68 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-second.ozen:13
  |   let all = simmer([cookedCarrot, cookedCabbage, potatoes], 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-error NAM001 undefined name-rule-case.ozen:2:31-2:36 args=["scrub", "crab"]: undefined
+error NAM001 undefined name-rule-case.ozen:2:31-2:36 args=["scrub", "crab"]: scrub is not defined; did you mean crab?
 --> name-rule-case.ozen:2
  | rule afterMuddy after Soiled: scrub, polish before RawEdible
  |                               ^~~~~
-error NAM001 undefined name-rule-case.ozen:2:38-2:44 args=["polish"]: undefined
+error NAM001 undefined name-rule-case.ozen:2:38-2:44 args=["polish"]: polish is not defined
 --> name-rule-case.ozen:2
  | rule afterMuddy after Soiled: scrub, polish before RawEdible
  |                                      ^~~~~~
-info SCH009 criticalPath name-rule-case.ozen:3:8-3:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-rule-case.ozen:3:8-3:13 args=["120 s"]: The critical path is 120 s
 --> name-rule-case.ozen:3
  | recipe salad {
  |        ^~~~~

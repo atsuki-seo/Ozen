@@ -1,56 +1,56 @@
-info SCH009 criticalPath evaporation-released-liquid.ozen:2:8-2:17 args=["3780 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:2:8-2:17 args=["3780 s"]: The critical path is 3780 s
 --> evaporation-released-liquid.ozen:2
  | recipe tomatoPot {
  |        ^~~~~~~~~
-info EST016 heatingNotJudged evaporation-released-liquid.ozen:4:14-4:80 args=["simmer", "Tomato", "done"]: heating not judged
+info EST016 heatingNotJudged evaporation-released-liquid.ozen:4:14-4:80 args=["simmer", "Tomato", "done"]: simmer is not checked against the estimates for Tomato at done, for which they have no heating data; check that it is cooked through
 --> evaporation-released-liquid.ozen:4
  |   let soup = [tomato |> cut(biteSize), water] |> simmer(60 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-released-liquid.ozen:6:8-6:19 args=["12180 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:6:8-6:19 args=["12180 s"]: The critical path is 12180 s
 --> evaporation-released-liquid.ozen:6
  | recipe fewTomatoes {
  |        ^~~~~~~~~~~
-warning EST015 liquidBoilsAway evaporation-released-liquid.ozen:8:14-8:81 args=["simmer", "12000 s", "2340..9300 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-released-liquid.ozen:8:14-8:81 args=["simmer", "12000 s", "2340..9300 s"]: simmer uncovered for 12000 s boils its liquid away, which lasts 2340..9300 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-released-liquid.ozen:8
  |   let soup = [tomato |> cut(biteSize), water] |> simmer(200 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged evaporation-released-liquid.ozen:8:14-8:81 args=["simmer", "Tomato", "done"]: heating not judged
+info EST016 heatingNotJudged evaporation-released-liquid.ozen:8:14-8:81 args=["simmer", "Tomato", "done"]: simmer is not checked against the estimates for Tomato at done, for which they have no heating data; check that it is cooked through
 --> evaporation-released-liquid.ozen:8
  |   let soup = [tomato |> cut(biteSize), water] |> simmer(200 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-released-liquid.ozen:10:8-10:15 args=["12180 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:10:8-10:15 args=["12180 s"]: The critical path is 12180 s
 --> evaporation-released-liquid.ozen:10
  | recipe evenPot {
  |        ^~~~~~~
-warning EST015 liquidBoilsAway evaporation-released-liquid.ozen:12:14-12:81 args=["simmer", "12000 s", "2340..9300 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-released-liquid.ozen:12:14-12:81 args=["simmer", "12000 s", "2340..9300 s"]: simmer uncovered for 12000 s boils its liquid away, which lasts 2340..9300 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-released-liquid.ozen:12
  |   let soup = [tomato |> cut(biteSize), water] |> simmer(200 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged evaporation-released-liquid.ozen:12:14-12:81 args=["simmer", "Tomato", "done"]: heating not judged
+info EST016 heatingNotJudged evaporation-released-liquid.ozen:12:14-12:81 args=["simmer", "Tomato", "done"]: simmer is not checked against the estimates for Tomato at done, for which they have no heating data; check that it is cooked through
 --> evaporation-released-liquid.ozen:12
  |   let soup = [tomato |> cut(biteSize), water] |> simmer(200 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-released-liquid.ozen:14:8-14:18 args=["12180 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:14:8-14:18 args=["12180 s"]: The critical path is 12180 s
 --> evaporation-released-liquid.ozen:14
  | recipe heavierPot {
  |        ^~~~~~~~~~
-info EST016 heatingNotJudged evaporation-released-liquid.ozen:16:14-16:81 args=["simmer", "Tomato", "done"]: heating not judged
+info EST016 heatingNotJudged evaporation-released-liquid.ozen:16:14-16:81 args=["simmer", "Tomato", "done"]: simmer is not checked against the estimates for Tomato at done, for which they have no heating data; check that it is cooked through
 --> evaporation-released-liquid.ozen:16
  |   let soup = [tomato |> cut(biteSize), water] |> simmer(200 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-released-liquid.ozen:18:8-18:17 args=["18300 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:18:8-18:17 args=["18300 s"]: The critical path is 18300 s
 --> evaporation-released-liquid.ozen:18
  | recipe twoOnions {
  |        ^~~~~~~~~
-info SCH009 criticalPath evaporation-released-liquid.ozen:22:8-22:16 args=["15900 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:22:8-22:16 args=["15900 s"]: The critical path is 15900 s
 --> evaporation-released-liquid.ozen:22
  | recipe oiledPot {
  |        ^~~~~~~~
-warning EST015 liquidBoilsAway evaporation-released-liquid.ozen:24:14-24:96 args=["simmer", "15600 s", "4020..15540 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-released-liquid.ozen:24:14-24:96 args=["simmer", "15600 s", "4020..15540 s"]: simmer uncovered for 15600 s boils its liquid away, which lasts 4020..15540 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-released-liquid.ozen:24
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water, oil] |> simmer(260 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-released-liquid.ozen:26:8-26:15 args=["3900 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:26:8-26:15 args=["3900 s"]: The critical path is 3900 s
 --> evaporation-released-liquid.ozen:26
  | recipe oilOnly {
  |        ^~~~~~~

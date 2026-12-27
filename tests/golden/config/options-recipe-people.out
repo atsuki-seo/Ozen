@@ -1,7 +1,7 @@
 ir onigiri
   %1 = in rice : Rice 200 g
   %2 = op wash %1 : Rice -> Rice<surface has wet> 200 g [hands, Washing; 60..180 s]
-error SAF001 undercooked options-recipe-people.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked options-recipe-people.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> options-recipe-people.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

@@ -1,8 +1,8 @@
-info SCH009 criticalPath if-unknown.ozen:2:8-2:13 args=["0 s"]: critical path
+info SCH009 criticalPath if-unknown.ozen:2:8-2:13 args=["0 s"]: The critical path is 0 s
 --> if-unknown.ozen:2
  | recipe gohan(servings: Count) {
  |        ^~~~~
-error TYP020 servingsUnknown if-unknown.ozen:6:6-6:18: servings unknown
+error TYP020 servingsUnknown if-unknown.ozen:6:6-6:18: The servings are not known, so an amount per serving has no total
 --> if-unknown.ozen:6
  |   if servings > 2 {
  |      ^~~~~~~~~~~~

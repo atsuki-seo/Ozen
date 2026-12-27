@@ -1,16 +1,16 @@
-error NAM023 unknownField unknown-field.ozen:3:3-3:9 args=["dish", "liquid"]: unknown field
+error NAM023 unknownField unknown-field.ozen:3:3-3:9 args=["dish", "liquid"]: liquid is not a field or a section of dish
 --> unknown-field.ozen:3
  |   liquid
  |   ^~~~~~
-error NAM023 unknownField unknown-field.ozen:4:3-4:7 args=["dish", "salt"]: unknown field
+error NAM023 unknownField unknown-field.ozen:4:3-4:7 args=["dish", "salt"]: salt is not a field or a section of dish
 --> unknown-field.ozen:4
  |   salt: 3 g
  |   ^~~~
-error NAM014 duplicateArgument unknown-field.ozen:5:3-5:15 args=["Soup", "liquid"]: duplicate argument
+error NAM014 duplicateArgument unknown-field.ozen:5:3-5:15 args=["Soup", "liquid"]: liquid of Soup is written twice
 --> unknown-field.ozen:5
  |   liquid: true
  |   ^~~~~~~~~~~~
-info SCH009 criticalPath unknown-field.ozen:7:8-7:12 args=["120 s"]: critical path
+info SCH009 criticalPath unknown-field.ozen:7:8-7:12 args=["120 s"]: The critical path is 120 s
 --> unknown-field.ozen:7
  | recipe soup -> Soup {
  |        ^~~~

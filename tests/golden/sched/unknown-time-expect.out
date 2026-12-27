@@ -1,34 +1,34 @@
-info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:26 args=["peel"]: provisional value
+info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:26 args=["peel"]: The time to peel is a provisional value
 --> unknown-time-expect.ozen:9
  |   let veg = onion |> peel |> cut(dice, size: 10 mm)
  |             ^~~~~~~~~~~~~
-warning SCH012 durationUnknown unknown-time-expect.ozen:10:14-10:58 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown unknown-time-expect.ozen:10:14-10:58 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> unknown-time-expect.ozen:10
  |   let soft = simmer([meat, veg], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue unknown-time-expect.ozen:14:16-14:48 args=["cut"]: provisional value
+info ASM007 provisionalValue unknown-time-expect.ozen:14:16-14:48 args=["cut"]: The time to cut is a provisional value
 --> unknown-time-expect.ozen:14
  |   let sliced = cut(cucumber, slice, size: 3 mm) @expect(washInserted)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue unknown-time-expect.ozen:21:5-21:42 args=["plate"]: provisional value
+info ASM007 provisionalValue unknown-time-expect.ozen:21:5-21:42 args=["plate"]: The time to plate is a provisional value
 --> unknown-time-expect.ozen:21
  |     plate perPerson on SmallBowl { cold }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=3
 exit 0
-info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:52 args=["cut"]: provisional value
+info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:52 args=["cut"]: The time to cut is a provisional value
 --> unknown-time-expect.ozen:9
  |   let veg = onion |> peel |> cut(dice, size: 10 mm)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:26 args=["peel"]: provisional value
+info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:26 args=["peel"]: The time to peel is a provisional value
 --> unknown-time-expect.ozen:9
  |   let veg = onion |> peel |> cut(dice, size: 10 mm)
  |             ^~~~~~~~~~~~~
-info ASM010 estimatedDuration unknown-time-expect.ozen:10:14-10:58 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration unknown-time-expect.ozen:10:14-10:58 args=["simmer", "480..900 s", "heating"]: The time of simmer is estimated as 480..900 s by heating
 --> unknown-time-expect.ozen:10
  |   let soft = simmer([meat, veg], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue unknown-time-expect.ozen:20:5-20:41 args=["plate"]: provisional value
+info ASM007 provisionalValue unknown-time-expect.ozen:20:5-20:41 args=["plate"]: The time to plate is a provisional value
 --> unknown-time-expect.ozen:20
  |     plate perPerson on DeepPlate { hot }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

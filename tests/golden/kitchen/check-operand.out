@@ -1,22 +1,22 @@
-error TYP037 checkForm check-operand.ozen:4:3-4:46 args=["heavy", "cooks <= 2 kg"]: check form
+error TYP037 checkForm check-operand.ozen:4:3-4:46 args=["heavy", "cooks <= 2 kg"]: The check heavy cannot use cooks <= 2 kg; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 --> check-operand.ozen:4
  |   check TYP901 heavy: cooks <= 2 kg else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP037 checkForm check-operand.ozen:5:3-5:67 args=["noEntry", "cooks <= kitchen.nosuch.capacity"]: check form
+error TYP037 checkForm check-operand.ozen:5:3-5:67 args=["noEntry", "cooks <= kitchen.nosuch.capacity"]: The check noEntry cannot use cooks <= kitchen.nosuch.capacity; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 --> check-operand.ozen:5
  |   check TYP902 noEntry: cooks <= kitchen.nosuch.capacity else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP037 checkForm check-operand.ozen:6:3-6:69 args=["noField", "cooks <= kitchen.floor.nosuchfield"]: check form
+error TYP037 checkForm check-operand.ozen:6:3-6:69 args=["noField", "cooks <= kitchen.floor.nosuchfield"]: The check noField cannot use cooks <= kitchen.floor.nosuchfield; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 --> check-operand.ozen:6
  |   check TYP903 noField: cooks <= kitchen.floor.nosuchfield else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH101 tooManyCooks check-operand.ozen:11:9-11:14: too many cooks
+warning SCH101 tooManyCooks check-operand.ozen:11:9-11:14: There are more cooks than the kitchen has room for
 --> check-operand.ozen:11
  | options today : MyOptions {
  |         ^~~~~
 result error errors=3 warnings=1 infos=0
 exit 1
-error TYP037 checkForm check-operand.ozen:4:3-4:46 args=["heavy", "cooks <= 2 kg"]: check form
+error TYP037 checkForm check-operand.ozen:4:3-4:46 args=["heavy", "cooks <= 2 kg"]: The check heavy cannot use cooks <= 2 kg; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 --> check-operand.ozen:4
  |   check TYP901 heavy: cooks <= 2 kg else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

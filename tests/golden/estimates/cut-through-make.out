@@ -1,36 +1,36 @@
-info ASM007 provisionalValue cut-through-make.ozen:22:17-22:30 args=["peel"]: provisional value
+info ASM007 provisionalValue cut-through-make.ozen:22:17-22:30 args=["peel"]: The time to peel is a provisional value
 --> cut-through-make.ozen:22
  |   let chopped = onion |> peel |> cut(roughChop, 10 mm)
  |                 ^~~~~~~~~~~~~
-info ASM007 provisionalValue cut-through-make.ozen:27:16-27:45 args=["cut"]: provisional value
+info ASM007 provisionalValue cut-through-make.ozen:27:16-27:45 args=["cut"]: The time to cut is a provisional value
 --> cut-through-make.ozen:27
  |   let pieces = body |> cut(roughChop, 10 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue cut-through-make.ozen:28:3-28:16 args=["discard"]: provisional value
+info ASM007 provisionalValue cut-through-make.ozen:28:3-28:16 args=["discard"]: The time to discard is a provisional value
 --> cut-through-make.ozen:28
  |   discard(head)
  |   ^~~~~~~~~~~~~
-info ASM004 unlimitedEquipment cut-through-make.ozen:30:6-30:12: unlimited equipment
+info ASM004 unlimitedEquipment cut-through-make.ozen:30:6-30:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> cut-through-make.ozen:30
  | menu dinner {
  |      ^~~~~~
-info SCH009 criticalPath cut-through-make.ozen:30:6-30:12 args=["1260 s"]: critical path
+info SCH009 criticalPath cut-through-make.ozen:30:6-30:12 args=["1260 s"]: The critical path is 1260 s
 --> cut-through-make.ozen:30
  | menu dinner {
  |      ^~~~~~
-info ASM010 estimatedDuration cut-through-make.ozen:33:14-33:53 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-through-make.ozen:33:14-33:53 args=["simmer", "480..900 s", "heating"]: The time of simmer is estimated as 480..900 s by heating
 --> cut-through-make.ozen:33
  |   let soup = half |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM010 estimatedDuration cut-through-make.ozen:34:14-34:53 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-through-make.ozen:34:14-34:53 args=["simmer", "480..900 s", "heating"]: The time of simmer is estimated as 480..900 s by heating
 --> cut-through-make.ozen:34
  |   let side = rest |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM010 estimatedDuration cut-through-make.ozen:36:16-36:55 args=["simmer", "180..360 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-through-make.ozen:36:16-36:55 args=["simmer", "180..360 s", "heating"]: The time of simmer is estimated as 180..360 s by heating
 --> cut-through-make.ozen:36
  |   let stewed = fish |> simmer(until: doneness >= done)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue cut-through-make.ozen:40:5-40:44 args=["plate"]: provisional value
+info ASM007 provisionalValue cut-through-make.ozen:40:5-40:44 args=["plate"]: The time to plate is a provisional value
 --> cut-through-make.ozen:40
  |     plate perPerson on DeepPlate { stewed }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

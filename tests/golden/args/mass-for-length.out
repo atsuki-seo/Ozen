@@ -1,12 +1,12 @@
-info SCH009 criticalPath mass-for-length.ozen:1:8-1:13 args=["300 s"]: critical path
+info SCH009 criticalPath mass-for-length.ozen:1:8-1:13 args=["300 s"]: The critical path is 300 s
 --> mass-for-length.ozen:1
  | recipe salad {
  |        ^~~~~
-error SAF001 undercooked mass-for-length.ozen:5:16-5:49 args=["Potato", "raw"]: undercooked
+error SAF001 undercooked mass-for-length.ozen:5:16-5:49 args=["Potato", "raw"]: Potato is undercooked (raw)
 --> mass-for-length.ozen:5
  |   let sliced = potato |> peel |> cut(slice, 3 g)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP001 dimension mass-for-length.ozen:5:45-5:48 args=["Mass", "Length"]: dimension
+error TYP001 dimension mass-for-length.ozen:5:45-5:48 args=["Mass", "Length"]: The dimensions differ (Mass and Length)
 --> mass-for-length.ozen:5
  |   let sliced = potato |> peel |> cut(slice, 3 g)
  |                                             ^~~

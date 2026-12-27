@@ -1,12 +1,12 @@
-info SCH009 criticalPath chilled-no-dish.ozen:3:8-3:17 args=["720 s"]: critical path
+info SCH009 criticalPath chilled-no-dish.ozen:3:8-3:17 args=["720 s"]: The critical path is 720 s
 --> chilled-no-dish.ozen:3
  | recipe onionSoup {
  |        ^~~~~~~~~
-warning EST013 shortHeating chilled-no-dish.ozen:8:14-8:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating chilled-no-dish.ozen:8:14-8:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> chilled-no-dish.ozen:8
  |   let soup = simmer([onion |> peel, water], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath chilled-no-dish.ozen:10:6-10:12 args=["780 s"]: critical path
+info SCH009 criticalPath chilled-no-dish.ozen:10:6-10:12 args=["780 s"]: The critical path is 780 s
 --> chilled-no-dish.ozen:10
  | menu dinner {
  |      ^~~~~~
@@ -21,15 +21,15 @@ schedule dinner level=2 cooks=1
   720..780 hold soup [fridge#1]
   serve main at 780
   total 780
-warning EST013 shortHeating chilled-no-dish.ozen:8:14-8:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating chilled-no-dish.ozen:8:14-8:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> chilled-no-dish.ozen:8
  |   let soup = simmer([onion |> peel, water], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue chilled-no-dish.ozen:8:22-8:35 args=["peel"]: provisional value
+info ASM007 provisionalValue chilled-no-dish.ozen:8:22-8:35 args=["peel"]: The time to peel is a provisional value
 --> chilled-no-dish.ozen:8
  |   let soup = simmer([onion |> peel, water], 10 min)
  |                      ^~~~~~~~~~~~~
-info ASM007 provisionalValue chilled-no-dish.ozen:13:5-13:50 args=["plate"]: provisional value
+info ASM007 provisionalValue chilled-no-dish.ozen:13:5-13:50 args=["plate"]: The time to plate is a provisional value
 --> chilled-no-dish.ozen:13
  |     plate perPerson on SoupBowl { soup } @chilled
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

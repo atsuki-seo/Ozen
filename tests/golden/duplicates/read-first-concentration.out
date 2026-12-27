@@ -1,24 +1,28 @@
-error NAM014 duplicateArgument read-first-concentration.ozen:4:33-4:45 args=["SaltyBroth", "Salt"]: duplicate argument
+error NAM014 duplicateArgument read-first-concentration.ozen:4:33-4:45 args=["SaltyBroth", "Salt"]: Salt of SaltyBroth is written twice
 --> read-first-concentration.ozen:4
  |   concentration { Salt: 1..2 %, Salt: 3..4 % }
  |                                 ^~~~~~~~~~~~
-error NAM014 duplicateArgument read-first-concentration.ozen:9:3-9:33 args=["PlainBroth", "concentration"]: duplicate argument
+error NAM014 duplicateArgument read-first-concentration.ozen:9:3-9:33 args=["PlainBroth", "concentration"]: concentration of PlainBroth is written twice
 --> read-first-concentration.ozen:9
  |   concentration { Salt: 3..4 % }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath read-first-concentration.ozen:11:8-11:18 args=["0 s"]: critical path
+info SCH009 criticalPath read-first-concentration.ozen:11:8-11:18 args=["0 s"]: The critical path is 0 s
 --> read-first-concentration.ozen:11
  | recipe saltyBroth -> SaltyBroth {
  |        ^~~~~~~~~~
-error TYP041 concentrationMismatch read-first-concentration.ozen:11:22-11:32 args=["saltyBroth", "Salt", "1..2 %", "0.744..0.748 %", "definite"]: concentration mismatch
+error TYP041 concentrationMismatch read-first-concentration.ozen:11:22-11:32 args=["saltyBroth", "Salt", "1..2 %", "0.744..0.748 %", "definite"]: { $arg5 ->
+    [possible] In saltyBroth, the share of Salt by mass is 0.744..0.748 %, which may fall outside the dish's 1..2 %; narrow the amounts, or widen the range
+   *[definite] In saltyBroth, the share of Salt by mass is 0.744..0.748 %, not within the dish's 1..2 %; change the amounts or the range
 --> read-first-concentration.ozen:11
  | recipe saltyBroth -> SaltyBroth {
  |                      ^~~~~~~~~~
-info SCH009 criticalPath read-first-concentration.ozen:18:8-18:18 args=["0 s"]: critical path
+info SCH009 criticalPath read-first-concentration.ozen:18:8-18:18 args=["0 s"]: The critical path is 0 s
 --> read-first-concentration.ozen:18
  | recipe plainBroth -> PlainBroth {
  |        ^~~~~~~~~~
-error TYP041 concentrationMismatch read-first-concentration.ozen:18:22-18:32 args=["plainBroth", "Salt", "1..2 %", "0.744..0.748 %", "definite"]: concentration mismatch
+error TYP041 concentrationMismatch read-first-concentration.ozen:18:22-18:32 args=["plainBroth", "Salt", "1..2 %", "0.744..0.748 %", "definite"]: { $arg5 ->
+    [possible] In plainBroth, the share of Salt by mass is 0.744..0.748 %, which may fall outside the dish's 1..2 %; narrow the amounts, or widen the range
+   *[definite] In plainBroth, the share of Salt by mass is 0.744..0.748 %, not within the dish's 1..2 %; change the amounts or the range
 --> read-first-concentration.ozen:18
  | recipe plainBroth -> PlainBroth {
  |                      ^~~~~~~~~~

@@ -1,4 +1,4 @@
-error NAM001 undefined extend-undefined.ozen:2:15-2:27 args=["nosuchAction"]: undefined
+error NAM001 undefined extend-undefined.ozen:2:15-2:27 args=["nosuchAction"]: nosuchAction is not defined
 --> extend-undefined.ozen:2
  | extend action nosuchAction {
  |               ^~~~~~~~~~~~

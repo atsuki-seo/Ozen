@@ -1,84 +1,84 @@
-error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: The field diner of HomeOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:8
  |   diner: [Diner] = [Diner { allergies: [wheat] }]
  |   ^~~~~
-error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: The field host of HomeOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:9
  |   host: Diner? = none
  |   ^~~~
-error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: The field table of HomeOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:10
  |   table: Table = Table {}
  |   ^~~~~
-error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: The field guests of PartyOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:13
  |   guests: [Diner] = []
  |   ^~~~~~
-info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: unlimited equipment
+info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-type-diners-name.ozen:16
  | menu dinner(people: 1) {
  |      ^~~~~~
-info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: The time to plate is a provisional value
 --> options-type-diners-name.ozen:19
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=2
 exit 1
-error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: The field diner of HomeOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:8
  |   diner: [Diner] = [Diner { allergies: [wheat] }]
  |   ^~~~~
-error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: The field host of HomeOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:9
  |   host: Diner? = none
  |   ^~~~
-error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: The field table of HomeOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:10
  |   table: Table = Table {}
  |   ^~~~~
-error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: The field guests of PartyOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:13
  |   guests: [Diner] = []
  |   ^~~~~~
-info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: unlimited equipment
+info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-type-diners-name.ozen:16
  | menu dinner(people: 1) {
  |      ^~~~~~
-info SCH009 criticalPath options-type-diners-name.ozen:16:6-16:12 args=["60 s"]: critical path
+info SCH009 criticalPath options-type-diners-name.ozen:16:6-16:12 args=["60 s"]: The critical path is 60 s
 --> options-type-diners-name.ozen:16
  | menu dinner(people: 1) {
  |      ^~~~~~
-info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: The time to plate is a provisional value
 --> options-type-diners-name.ozen:19
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=3
 exit 1
-info SAF002 fixedSeverity options-type-diners-name.ozen:1:1-1:1 args=["dinersUnread"]: fixed severity
+info SAF002 fixedSeverity options-type-diners-name.ozen:1:1-1:1 args=["dinersUnread"]: The severity of dinersUnread cannot be changed
 --> options-type-diners-name.ozen:1
  | // args: check --entry dinner --options home
  | ^
-error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: The field diner of HomeOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:8
  |   diner: [Diner] = [Diner { allergies: [wheat] }]
  |   ^~~~~
-error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: The field host of HomeOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:9
  |   host: Diner? = none
  |   ^~~~
-error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: The field table of HomeOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:10
  |   table: Table = Table {}
  |   ^~~~~
-error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: diners unread
+error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: The field guests of PartyOptions holds diners, but only the field diners is read for their allergies; move them to diners
 --> options-type-diners-name.ozen:13
  |   guests: [Diner] = []
  |   ^~~~~~
-info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: unlimited equipment
+info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-type-diners-name.ozen:16
  | menu dinner(people: 1) {
  |      ^~~~~~
-info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: The time to plate is a provisional value
 --> options-type-diners-name.ozen:19
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

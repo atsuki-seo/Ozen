@@ -1,20 +1,20 @@
-info SCH009 criticalPath evaporation-other-enum.ozen:11:8-11:17 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-other-enum.ozen:11:8-11:17 args=["15780 s"]: The critical path is 15780 s
 --> evaporation-other-enum.ozen:11
  | recipe otherEnum {
  |        ^~~~~~~~~
-info EST016 heatingNotJudged evaporation-other-enum.ozen:13:14-13:90 args=["steep", "Onion", "done"]: heating not judged
+info EST016 heatingNotJudged evaporation-other-enum.ozen:13:14-13:90 args=["steep", "Onion", "done"]: steep is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> evaporation-other-enum.ozen:13
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> steep(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-other-enum.ozen:15:8-15:17 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-other-enum.ozen:15:8-15:17 args=["15780 s"]: The critical path is 15780 s
 --> evaporation-other-enum.ozen:15
  | recipe otherName {
  |        ^~~~~~~~~
-warning EST015 liquidBoilsAway evaporation-other-enum.ozen:17:14-17:91 args=["stew", "15480 s", "3960..15480 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-other-enum.ozen:17:14-17:91 args=["stew", "15480 s", "3960..15480 s"]: stew uncovered for 15480 s boils its liquid away, which lasts 3960..15480 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-other-enum.ozen:17
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> stew(258 min, cover: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged evaporation-other-enum.ozen:17:14-17:91 args=["stew", "Onion", "done"]: heating not judged
+info EST016 heatingNotJudged evaporation-other-enum.ozen:17:14-17:91 args=["stew", "Onion", "done"]: stew is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> evaporation-other-enum.ozen:17
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> stew(258 min, cover: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

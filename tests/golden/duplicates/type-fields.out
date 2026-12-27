@@ -1,8 +1,8 @@
-error NAM014 duplicateArgument type-fields.ozen:5:3-5:20 args=["GrillSpec", "grates"]: duplicate argument
+error NAM014 duplicateArgument type-fields.ozen:5:3-5:20 args=["GrillSpec", "grates"]: grates of GrillSpec is written twice
 --> type-fields.ozen:5
  |   grates: Count = 2
  |   ^~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument type-fields.ozen:7:47-7:61 args=["grill", "height"]: duplicate argument
+error NAM014 duplicateArgument type-fields.ozen:7:47-7:61 args=["grill", "height"]: height of grill is written twice
 --> type-fields.ozen:7
  | action grill(x: Food, rack: { height: Length, height: Length }) -> x<doneness: done> {
  |                                               ^~~~~~~~~~~~~~

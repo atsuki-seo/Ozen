@@ -4,7 +4,7 @@ recipe gohan
   %1 = wash(rice) : Rice<surface has wet> 300 g
   %2 = soak(%1) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
   %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 698.26..699.988 g
-info SCH003 variantChosen count-options.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen count-options.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> count-options.ozen:9
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

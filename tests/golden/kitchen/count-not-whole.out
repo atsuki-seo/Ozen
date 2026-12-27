@@ -1,76 +1,76 @@
-error TYP045 wholeCount count-not-whole.ozen:15:31-15:34 args=["burners", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:15:31-15:34 args=["burners", "1.5"]: burners counts things and takes a whole number, not 1.5
 --> count-not-whole.ozen:15
  |     stove: IHStove { burners: 1.5 }
  |                               ^~~
-error TYP045 wholeCount count-not-whole.ozen:18:34-18:37 args=["count", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:18:34-18:37 args=["count", "1.5"]: count counts things and takes a whole number, not 1.5
 --> count-not-whole.ozen:18
  |     board: CuttingBoard { count: 1.5 }
  |                                  ^~~
-error TYP045 wholeCount count-not-whole.ozen:24:21-24:24 args=["people", "2.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:24:21-24:24 args=["people", "2.5"]: people counts things and takes a whole number, not 2.5
 --> count-not-whole.ozen:24
  | menu dinner(people: 2.5) {
  |                     ^~~
-error KIT002 requiresUnmet count-not-whole.ozen:26:17-26:27 args=["CuttingSurface"]: requires unmet
+error KIT002 requiresUnmet count-not-whole.ozen:26:17-26:27 args=["CuttingSurface"]: The kitchen has no CuttingSurface
 --> count-not-whole.ozen:26
  |   let trimmed = trim(leaf)
  |                 ^~~~~~~~~~
-info ASM007 provisionalValue count-not-whole.ozen:28:5-28:45 args=["plate"]: provisional value
+info ASM007 provisionalValue count-not-whole.ozen:28:5-28:45 args=["plate"]: The time to plate is a provisional value
 --> count-not-whole.ozen:28
  |     plate perPerson on FlatPlate { trimmed }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP045 wholeCount count-not-whole.ozen:32:10-32:13 args=["cooks", "2.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:32:10-32:13 args=["cooks", "2.5"]: cooks counts things and takes a whole number, not 2.5
 --> count-not-whole.ozen:32
  |   cooks: 2.5
  |          ^~~
 result error errors=5 warnings=0 infos=1
 exit 1
-error TYP045 wholeCount count-not-whole.ozen:15:31-15:34 args=["burners", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:15:31-15:34 args=["burners", "1.5"]: burners counts things and takes a whole number, not 1.5
 --> count-not-whole.ozen:15
  |     stove: IHStove { burners: 1.5 }
  |                               ^~~
-error TYP045 wholeCount count-not-whole.ozen:18:34-18:37 args=["count", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:18:34-18:37 args=["count", "1.5"]: count counts things and takes a whole number, not 1.5
 --> count-not-whole.ozen:18
  |     board: CuttingBoard { count: 1.5 }
  |                                  ^~~
-error TYP045 wholeCount count-not-whole.ozen:24:21-24:24 args=["people", "2.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:24:21-24:24 args=["people", "2.5"]: people counts things and takes a whole number, not 2.5
 --> count-not-whole.ozen:24
  | menu dinner(people: 2.5) {
  |                     ^~~
-error KIT002 requiresUnmet count-not-whole.ozen:26:17-26:27 args=["CuttingSurface"]: requires unmet
+error KIT002 requiresUnmet count-not-whole.ozen:26:17-26:27 args=["CuttingSurface"]: The kitchen has no CuttingSurface
 --> count-not-whole.ozen:26
  |   let trimmed = trim(leaf)
  |                 ^~~~~~~~~~
-info ASM007 provisionalValue count-not-whole.ozen:28:5-28:45 args=["plate"]: provisional value
+info ASM007 provisionalValue count-not-whole.ozen:28:5-28:45 args=["plate"]: The time to plate is a provisional value
 --> count-not-whole.ozen:28
  |     plate perPerson on FlatPlate { trimmed }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP045 wholeCount <options>:2:10-2:13 args=["cooks", "2.5"]: whole count
+error TYP045 wholeCount <options>:2:10-2:13 args=["cooks", "2.5"]: cooks counts things and takes a whole number, not 2.5
 --> <options>:2
  |   cooks: 2.5
  |          ^~~
 result error errors=5 warnings=0 infos=1
 exit 1
-error TYP045 wholeCount count-not-whole.ozen:10:18-10:21 args=["cooks", "2.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:10:18-10:21 args=["cooks", "2.5"]: cooks counts things and takes a whole number, not 2.5
 --> count-not-whole.ozen:10
  |   cooks: Count = 2.5
  |                  ^~~
-error TYP045 wholeCount count-not-whole.ozen:15:31-15:34 args=["burners", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:15:31-15:34 args=["burners", "1.5"]: burners counts things and takes a whole number, not 1.5
 --> count-not-whole.ozen:15
  |     stove: IHStove { burners: 1.5 }
  |                               ^~~
-error TYP045 wholeCount count-not-whole.ozen:18:34-18:37 args=["count", "1.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:18:34-18:37 args=["count", "1.5"]: count counts things and takes a whole number, not 1.5
 --> count-not-whole.ozen:18
  |     board: CuttingBoard { count: 1.5 }
  |                                  ^~~
-error TYP045 wholeCount count-not-whole.ozen:24:21-24:24 args=["people", "2.5"]: whole count
+error TYP045 wholeCount count-not-whole.ozen:24:21-24:24 args=["people", "2.5"]: people counts things and takes a whole number, not 2.5
 --> count-not-whole.ozen:24
  | menu dinner(people: 2.5) {
  |                     ^~~
-error KIT002 requiresUnmet count-not-whole.ozen:26:17-26:27 args=["CuttingSurface"]: requires unmet
+error KIT002 requiresUnmet count-not-whole.ozen:26:17-26:27 args=["CuttingSurface"]: The kitchen has no CuttingSurface
 --> count-not-whole.ozen:26
  |   let trimmed = trim(leaf)
  |                 ^~~~~~~~~~
-info ASM007 provisionalValue count-not-whole.ozen:28:5-28:45 args=["plate"]: provisional value
+info ASM007 provisionalValue count-not-whole.ozen:28:5-28:45 args=["plate"]: The time to plate is a provisional value
 --> count-not-whole.ozen:28
  |     plate perPerson on FlatPlate { trimmed }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

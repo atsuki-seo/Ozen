@@ -1,8 +1,8 @@
-error TYP030 peopleCount diners-count.ozen:21:11-21:41 args=["3", "2"]: people count
+error TYP030 peopleCount diners-count.ozen:21:11-21:41 args=["3", "2"]: There are 3 diners, but the number of people is 2
 --> diners-count.ozen:21
  |   diners: [Diner {}, Diner {}, Diner {}]
  |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP030 peopleCount diners-count.ozen:21:11-21:41 args=["3", "4"]: people count
+error TYP030 peopleCount diners-count.ozen:21:11-21:41 args=["3", "4"]: There are 3 diners, but the number of people is 4
 --> diners-count.ozen:21
  |   diners: [Diner {}, Diner {}, Diner {}]
  |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

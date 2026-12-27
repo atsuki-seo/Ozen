@@ -1,16 +1,16 @@
-info ASM004 unlimitedEquipment missing-plate-item-in-error.ozen:2:6-2:12: unlimited equipment
+info ASM004 unlimitedEquipment missing-plate-item-in-error.ozen:2:6-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> missing-plate-item-in-error.ozen:2
  | menu dinner(people: 2) {
  |      ^~~~~~
-info SCH009 criticalPath missing-plate-item-in-error.ozen:2:6-2:12 args=["60 s"]: critical path
+info SCH009 criticalPath missing-plate-item-in-error.ozen:2:6-2:12 args=["60 s"]: The critical path is 60 s
 --> missing-plate-item-in-error.ozen:2
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue missing-plate-item-in-error.ozen:4:5-4:32 args=["plate"]: provisional value
+info ASM007 provisionalValue missing-plate-item-in-error.ozen:4:5-4:32 args=["plate"]: The time to plate is a provisional value
 --> missing-plate-item-in-error.ozen:4
  |     plate perPerson { nothing }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM001 undefined missing-plate-item-in-error.ozen:4:23-4:30 args=["nothing"]: undefined
+error NAM001 undefined missing-plate-item-in-error.ozen:4:23-4:30 args=["nothing"]: nothing is not defined
 --> missing-plate-item-in-error.ozen:4
  |     plate perPerson { nothing }
  |                       ^~~~~~~

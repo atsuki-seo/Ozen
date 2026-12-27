@@ -1,4 +1,4 @@
-error TYP001 dimension <options>:2:13-2:16 args=["Volume", "Count"]: dimension
+error TYP001 dimension <options>:2:13-2:16 args=["Volume", "Count"]: The dimensions differ (Volume and Count)
 --> <options>:2
  |   servings: 3ml
  |             ^~~

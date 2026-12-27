@@ -1,8 +1,8 @@
-info SCH009 criticalPath prelude-implicit.ozen:1:8-1:13 args=["180 s"]: critical path
+info SCH009 criticalPath prelude-implicit.ozen:1:8-1:13 args=["180 s"]: The critical path is 180 s
 --> prelude-implicit.ozen:1
  | recipe gohan {
  |        ^~~~~
-error SAF001 undercooked prelude-implicit.ozen:3:16-3:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked prelude-implicit.ozen:3:16-3:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> prelude-implicit.ozen:3
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

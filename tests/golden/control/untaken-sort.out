@@ -1,12 +1,12 @@
-info SCH009 criticalPath untaken-sort.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath untaken-sort.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> untaken-sort.ozen:2
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-error TYP015 type untaken-sort.ozen:7:23-7:28 args=["Food", "Quantity"]: type
+error TYP015 type untaken-sort.ozen:7:23-7:28 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> untaken-sort.ozen:7
  |     let rinsed = wash(5 min)
  |                       ^~~~~
-error SAF001 undercooked untaken-sort.ozen:9:18-9:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked untaken-sort.ozen:9:18-9:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> untaken-sort.ozen:9
  |     let washed = wash(rice)
  |                  ^~~~~~~~~~

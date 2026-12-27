@@ -1,12 +1,12 @@
-info SCH009 criticalPath cut-in-shell.ozen:1:8-1:17 args=["180 s"]: critical path
+info SCH009 criticalPath cut-in-shell.ozen:1:8-1:17 args=["180 s"]: The critical path is 180 s
 --> cut-in-shell.ozen:1
  | recipe eggSlices {
  |        ^~~~~~~~~
-error SAF001 undercooked cut-in-shell.ozen:3:16-3:39 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked cut-in-shell.ozen:3:16-3:39 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> cut-in-shell.ozen:3
  |   let sliced = egg |> cut(slice, 5 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired cut-in-shell.ozen:3:16-3:19 args=["cut", "x", "egg"]: state required
+error TYP006 stateRequired cut-in-shell.ozen:3:16-3:19 args=["cut", "x", "egg"]: egg is not in the state that cut needs for x
 --> cut-in-shell.ozen:3
  |   let sliced = egg |> cut(slice, 5 mm)
  |                ^~~

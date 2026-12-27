@@ -1,26 +1,26 @@
-error SAF008 safetyUnknown deps/dashi/stock.ozen:9:5-9:20 args=["Porc", "NAM001"]: safety unknown
+error SAF008 safetyUnknown deps/dashi/stock.ozen:9:5-9:20 args=["Porc", "NAM001"]: The safety of Porc cannot be checked because of the error NAM001; fix that error
 --> deps/dashi/stock.ozen:9
  |     pork: Porc 10 g
  |     ^~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:2
  | recipe soup {
  |        ^~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-error SAF008 safetyUnknown deps/dashi/stock.ozen:9:5-9:20 args=["Porc", "NAM001"]: safety unknown
+error SAF008 safetyUnknown deps/dashi/stock.ozen:9:5-9:20 args=["Porc", "NAM001"]: The safety of Porc cannot be checked because of the error NAM001; fix that error
 --> deps/dashi/stock.ozen:9
  |     pork: Porc 10 g
  |     ^~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:2
  | recipe soup {
  |        ^~~~

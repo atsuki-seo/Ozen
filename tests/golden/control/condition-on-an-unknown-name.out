@@ -1,12 +1,12 @@
-info SCH009 criticalPath condition-on-an-unknown-name.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath condition-on-an-unknown-name.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> condition-on-an-unknown-name.ozen:2
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-error NAM012 arity condition-on-an-unknown-name.ozen:10:24-10:25 args=["ceil"]: arity
+error NAM012 arity condition-on-an-unknown-name.ozen:10:24-10:25 args=["ceil"]: ceil is missing the argument { $arg2 }
 --> condition-on-an-unknown-name.ozen:10
  |   let number = ceil(1, 2)
  |                        ^
-error SAF001 undercooked condition-on-an-unknown-name.ozen:27:16-27:26 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked condition-on-an-unknown-name.ozen:27:16-27:26 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> condition-on-an-unknown-name.ozen:27
  |   let washed = wash(pork)
  |                ^~~~~~~~~~

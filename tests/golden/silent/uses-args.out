@@ -1,12 +1,12 @@
-error NAM001 undefined uses-args.ozen:3:26-3:34 args=["stovetpo"]: undefined
+error NAM001 undefined uses-args.ozen:3:26-3:34 args=["stovetpo"]: stovetpo is not defined
 --> uses-args.ozen:3
  |   uses hands, HeatSource<stovetpo>, Pot<heatd: heat>
  |                          ^~~~~~~~
-error NAM013 unknownArgument uses-args.ozen:3:41-3:52 args=["Pot", "heatd"]: unknown argument
+error NAM013 unknownArgument uses-args.ozen:3:41-3:52 args=["Pot", "heatd"]: Pot has no argument named heatd
 --> uses-args.ozen:3
  |   uses hands, HeatSource<stovetpo>, Pot<heatd: heat>
  |                                         ^~~~~~~~~~~
-info SCH009 criticalPath uses-args.ozen:6:8-6:13 args=["120 s"]: critical path
+info SCH009 criticalPath uses-args.ozen:6:8-6:13 args=["120 s"]: The critical path is 120 s
 --> uses-args.ozen:6
  | recipe salad {
  |        ^~~~~

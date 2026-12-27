@@ -1,12 +1,12 @@
-info EST016 heatingNotJudged absorbs-volume.ozen:23:17-23:43 args=["plump", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged absorbs-volume.ozen:23:17-23:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-volume.ozen:23
  |   let plumped = plump(rice, water, 20 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged absorbs-volume.ozen:33:17-33:43 args=["plump", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged absorbs-volume.ozen:33:17-33:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-volume.ozen:33
  |   let plumped = plump(rice, water, 20 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH001 vesselOverflow absorbs-volume.ozen:35:35-35:42 args=["RiceBowl", "860 ml", "800 ml"]: vessel overflow
+warning SCH001 vesselOverflow absorbs-volume.ozen:35:35-35:42 args=["RiceBowl", "860 ml", "800 ml"]: It does not fit in RiceBowl (860 ml for 800 ml)
 --> absorbs-volume.ozen:35
  |     plate perPerson on RiceBowl { plumped }
  |                                   ^~~~~~~

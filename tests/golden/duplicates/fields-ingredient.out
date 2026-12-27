@@ -1,48 +1,48 @@
-error NAM014 duplicateArgument fields-ingredient.ozen:5:3-5:38 args=["Leek", "axes"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:5:3-5:38 args=["Leek", "axes"]: axes of Leek is written twice
 --> fields-ingredient.ozen:5
  |   axes: doneness, form, surface, temp
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient.ozen:6:3-6:20 args=["Leek", "axes"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:6:3-6:20 args=["Leek", "axes"]: axes of Leek is written twice
 --> fields-ingredient.ozen:6
  |   axes { doneness }
  |   ^~~~~~~~~~~~~~~~~
-error TYP015 type fields-ingredient.ozen:6:3-6:7 args=["Names", "Section"]: type
+error TYP015 type fields-ingredient.ozen:6:3-6:7 args=["Names", "Section"]: The types differ (Names and Section)
 --> fields-ingredient.ozen:6
  |   axes { doneness }
  |   ^~~~
-error NAM014 duplicateArgument fields-ingredient.ozen:8:3-8:29 args=["Leek", "initial"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:8:3-8:29 args=["Leek", "initial"]: initial of Leek is written twice
 --> fields-ingredient.ozen:8
  |   initial: { temp: chilled }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient.ozen:10:3-10:18 args=["Leek", "leaves"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:10:3-10:18 args=["Leek", "leaves"]: leaves of Leek is written twice
 --> fields-ingredient.ozen:10
  |   leaves: rawMeat
  |   ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient.ozen:12:3-12:33 args=["Leek", "contains"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:12:3-12:33 args=["Leek", "contains"]: contains of Leek is written twice
 --> fields-ingredient.ozen:12
  |   contains: { Starch: 20..30 % }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient.ozen:14:3-14:20 args=["Leek", "structural"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:14:3-14:20 args=["Leek", "structural"]: structural of Leek is written twice
 --> fields-ingredient.ozen:14
  |   structural: false
  |   ^~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient.ozen:18:3-20:4 args=["Leek", "props"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:18:3-20:4 args=["Leek", "props"]: props of Leek is written twice
 --> fields-ingredient.ozen:18
  |   props {
  |   ^~~~~~~
-warning EST006 duplicateEstimates fields-ingredient.ozen:24:3-26:4 args=["Leek"]: duplicate estimates
+warning EST006 duplicateEstimates fields-ingredient.ozen:24:3-26:4 args=["Leek"]: Leek has more than one estimates section, so it has no estimates
 --> fields-ingredient.ozen:24
  |   estimates {
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient.ozen:24:3-26:4 args=["Leek", "estimates"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:24:3-26:4 args=["Leek", "estimates"]: estimates of Leek is written twice
 --> fields-ingredient.ozen:24
  |   estimates {
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient.ozen:30:3-32:4 args=["Leek", "parts"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:30:3-32:4 args=["Leek", "parts"]: parts of Leek is written twice
 --> fields-ingredient.ozen:30
  |   parts {
  |   ^~~~~~~
-error NAM014 duplicateArgument fields-ingredient.ozen:34:3-34:26 args=["Leek", "meta"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient.ozen:34:3-34:26 args=["Leek", "meta"]: meta of Leek is written twice
 --> fields-ingredient.ozen:34
  |   meta { note: "second" }
  |   ^~~~~~~~~~~~~~~~~~~~~~~

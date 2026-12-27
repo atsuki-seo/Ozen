@@ -1,12 +1,12 @@
-info SCH009 criticalPath qualified-unit-unknown.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath qualified-unit-unknown.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> qualified-unit-unknown.ozen:2
  | recipe gohan {
  |        ^~~~~
-error NAM011 unknownUnit qualified-unit-unknown.ozen:3:23-3:32 args=["jp.cupp"]: unknown unit
+error NAM011 unknownUnit qualified-unit-unknown.ozen:3:23-3:32 args=["jp.cupp"]: The unit jp.cupp is not defined
 --> qualified-unit-unknown.ozen:3
  |   ingredients { rice: 2 jp.cupp }
  |                       ^~~~~~~~~
-error SAF001 undercooked qualified-unit-unknown.ozen:4:16-4:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked qualified-unit-unknown.ozen:4:16-4:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> qualified-unit-unknown.ozen:4
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

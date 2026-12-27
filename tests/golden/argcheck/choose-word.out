@@ -1,20 +1,20 @@
-info SCH009 criticalPath choose-word.ozen:2:8-2:19 args=["3000 s"]: critical path
+info SCH009 criticalPath choose-word.ozen:2:8-2:19 args=["3000 s"]: The critical path is 3000 s
 --> choose-word.ozen:2
  | recipe steamedRice {
  |        ^~~~~~~~~~~
-info SCH003 variantChosen choose-word.ozen:7:16-7:51 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen choose-word.ozen:7:16-7:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> choose-word.ozen:7
  |   let cooked = rice |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath choose-word.ozen:9:6-9:12 args=["3000 s"]: critical path
+info SCH009 criticalPath choose-word.ozen:9:6-9:12 args=["3000 s"]: The critical path is 3000 s
 --> choose-word.ozen:9
  | menu dinner {
  |      ^~~~~~
-error TYP013 axisValue choose-word.ozen:10:22-10:28 args=["choose", "shared"]: axis value
+error TYP013 axisValue choose-word.ozen:10:22-10:28 args=["choose", "shared"]: choose has no value shared
 --> choose-word.ozen:10
  |   let first = choose shared from { make steamedRice, buy Naan 2 pcs }
  |                      ^~~~~~
-error TYP013 axisValue choose-word.ozen:11:23-11:29 args=["choose", "banana"]: axis value
+error TYP013 axisValue choose-word.ozen:11:23-11:29 args=["choose", "banana"]: choose has no value banana
 --> choose-word.ozen:11
  |   let second = choose banana from { make steamedRice, buy Naan 2 pcs }
  |                       ^~~~~~

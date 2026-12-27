@@ -19,7 +19,7 @@ ir threePots
   %18 = op simmer %17 time=600 s heat=low lid=none : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 349.13..449.994 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
   %19 = op combine %6, %12, %18 : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water>, Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water>, Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 1047.39..1349.982 g with RawEdible [0 s]
   %20 = op mix %19 : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 1047.39..1349.982 g with RawEdible [hands, MixingBowl; 30..120 s]
-info SCH009 criticalPath simmer-lid.ozen:4:8-4:17 args=["1020 s"]: critical path
+info SCH009 criticalPath simmer-lid.ozen:4:8-4:17 args=["1020 s"]: The critical path is 1020 s
 --> simmer-lid.ozen:4
  | recipe threePots(servings: 2) {
  |        ^~~~~~~~~

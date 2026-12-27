@@ -6,11 +6,11 @@ menu dinner
   %3 = cut(%2.1, style: slice) : Buri<back, form: pieces(slice, 3 mm)> 750..900 g
   %4 = store(%2.2)
   %5 = discard(%2.3)
-info SCH009 criticalPath multiple-outputs.ozen:3:8-3:18 args=["0 s"]: critical path
+info SCH009 criticalPath multiple-outputs.ozen:3:8-3:18 args=["0 s"]: The critical path is 0 s
 --> multiple-outputs.ozen:3
  | recipe filletBuri(fish: Buri) -> (Buri<back>, Buri<collar>, Buri<frame>) {
  |        ^~~~~~~~~~
-info SCH009 criticalPath multiple-outputs.ozen:6:6-6:12 args=["180 s"]: critical path
+info SCH009 criticalPath multiple-outputs.ozen:6:6-6:12 args=["180 s"]: The critical path is 180 s
 --> multiple-outputs.ozen:6
  | menu dinner {
  |      ^~~~~~

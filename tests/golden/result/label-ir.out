@@ -7,23 +7,23 @@ ir dinner
   wave 1
   %6 = plate perPerson %4 dish=misoSoup on SoupBowl [hands, Vessel; 18..60 s]
   %7 = plate shared %2 dish=tomatoSalad, %5 on Bowl [hands, Vessel; 18..60 s]
-info ASM007 provisionalValue label-ir.ozen:6:15-6:39 args=["cut"]: provisional value
+info ASM007 provisionalValue label-ir.ozen:6:15-6:39 args=["cut"]: The time to cut is a provisional value
 --> label-ir.ozen:6
  |   let diced = cut(tomato, style: dice)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged label-ir.ozen:12:14-12:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged label-ir.ozen:12:14-12:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> label-ir.ozen:12
  |   let soup = simmer(dashi, 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment label-ir.ozen:14:6-14:12: unlimited equipment
+info ASM004 unlimitedEquipment label-ir.ozen:14:6-14:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> label-ir.ozen:14
  | menu dinner {
  |      ^~~~~~
-info SCH009 criticalPath label-ir.ozen:14:6-14:12 args=["360 s"]: critical path
+info SCH009 criticalPath label-ir.ozen:14:6-14:12 args=["360 s"]: The critical path is 360 s
 --> label-ir.ozen:14
  | menu dinner {
  |      ^~~~~~
-info ASM007 provisionalValue label-ir.ozen:20:5-20:43 args=["plate"]: provisional value
+info ASM007 provisionalValue label-ir.ozen:20:5-20:43 args=["plate"]: The time to plate is a provisional value
 --> label-ir.ozen:20
  |     plate shared on Bowl { salad, leaves }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

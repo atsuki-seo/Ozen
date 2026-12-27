@@ -1,26 +1,26 @@
-info SCH009 criticalPath liquid-order.ozen:6:8-6:19 args=["780 s"]: critical path
+info SCH009 criticalPath liquid-order.ozen:6:8-6:19 args=["780 s"]: The critical path is 780 s
 --> liquid-order.ozen:6
  | recipe cabbageSoup -> CabbageSoup {
  |        ^~~~~~~~~~~
-info SCH009 criticalPath liquid-order.ozen:13:6-13:12 args=["840 s"]: critical path
+info SCH009 criticalPath liquid-order.ozen:13:6-13:12 args=["840 s"]: The critical path is 840 s
 --> liquid-order.ozen:13
  | menu dinner {
  |      ^~~~~~
-error TYP014 vesselLiquid liquid-order.ozen:16:36-16:40 args=["soup", "smallBowl"]: vessel liquid
+error TYP014 vesselLiquid liquid-order.ozen:16:36-16:40 args=["soup", "smallBowl"]: soup is a liquid and cannot be served on smallBowl
 --> liquid-order.ozen:16
  |     plate perPerson on smallBowl { soup }
  |                                    ^~~~
 result error errors=1 warnings=0 infos=2
 exit 1
-info SCH009 criticalPath liquid-order.ozen:6:8-6:19 args=["780 s"]: critical path
+info SCH009 criticalPath liquid-order.ozen:6:8-6:19 args=["780 s"]: The critical path is 780 s
 --> liquid-order.ozen:6
  | recipe cabbageSoup -> CabbageSoup {
  |        ^~~~~~~~~~~
-info SCH009 criticalPath liquid-order.ozen:13:6-13:12 args=["840 s"]: critical path
+info SCH009 criticalPath liquid-order.ozen:13:6-13:12 args=["840 s"]: The critical path is 840 s
 --> liquid-order.ozen:13
  | menu dinner {
  |      ^~~~~~
-error TYP014 vesselLiquid liquid-order.ozen:16:36-16:40 args=["soup", "smallBowl"]: vessel liquid
+error TYP014 vesselLiquid liquid-order.ozen:16:36-16:40 args=["soup", "smallBowl"]: soup is a liquid and cannot be served on smallBowl
 --> liquid-order.ozen:16
  |     plate perPerson on smallBowl { soup }
  |                                    ^~~~

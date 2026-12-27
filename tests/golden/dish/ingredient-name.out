@@ -1,16 +1,16 @@
-error NAM024 reservedName ingredient-name.ozen:2:1-4:2 args=["Onion"]: reserved name
+error NAM024 reservedName ingredient-name.ozen:2:1-4:2 args=["Onion"]: Onion is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> ingredient-name.ozen:2
  | dish Onion {
  | ^~~~~~~~~~~~
-info SCH009 criticalPath ingredient-name.ozen:5:8-5:14 args=["120 s"]: critical path
+info SCH009 criticalPath ingredient-name.ozen:5:8-5:14 args=["120 s"]: The critical path is 120 s
 --> ingredient-name.ozen:5
  | recipe peeled -> Onion {
  |        ^~~~~~
-error SAF008 safetyUnknown ingredient-name.ozen:7:5-7:17 args=["Onion", "TYP029"]: safety unknown
+error SAF008 safetyUnknown ingredient-name.ozen:7:5-7:17 args=["Onion", "TYP029"]: The safety of Onion cannot be checked because of the error TYP029; fix that error
 --> ingredient-name.ozen:7
  |     onion: 1 pcs
  |     ^~~~~~~~~~~~
-error TYP029 declarationKind ingredient-name.ozen:7:5-7:10 args=["Onion", "ingredient, alias", "dish"]: declaration kind
+error TYP029 declarationKind ingredient-name.ozen:7:5-7:10 args=["Onion", "ingredient, alias", "dish"]: Onion (dish) cannot be written here; this position takes: ingredient, alias
 --> ingredient-name.ozen:7
  |     onion: 1 pcs
  |     ^~~~~

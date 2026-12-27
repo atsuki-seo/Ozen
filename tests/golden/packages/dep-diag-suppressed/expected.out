@@ -1,8 +1,8 @@
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:2
  | recipe soup {
  |        ^~~~

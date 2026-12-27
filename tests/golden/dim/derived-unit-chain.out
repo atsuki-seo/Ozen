@@ -1,20 +1,20 @@
-error TYP001 dimension derived-unit-chain.ozen:7:23-7:29 args=["Mass", "Mass/Count"]: dimension
+error TYP001 dimension derived-unit-chain.ozen:7:23-7:29 args=["Mass", "Mass/Count"]: The dimensions differ (Mass and Mass/Count)
 --> derived-unit-chain.ozen:7
  |   props { unitWeight: 1 heap }
  |                       ^~~~~~
-warning EST004 estimatesFieldType derived-unit-chain.ozen:11:17-11:23 args=["heatUp", "Time", "Mass"]: estimates field type
+warning EST004 estimatesFieldType derived-unit-chain.ozen:11:17-11:23 args=["heatUp", "Time", "Mass"]: heatUp in the estimates wants Time, not Mass, so this ingredient has no estimates
 --> derived-unit-chain.ozen:11
  |         heatUp: 1 heap
  |                 ^~~~~~
-error TYP001 dimension derived-unit-chain.ozen:24:26-24:32 args=["Mass", "Volume"]: dimension
+error TYP001 dimension derived-unit-chain.ozen:24:26-24:32 args=["Mass", "Volume"]: The dimensions differ (Mass and Volume)
 --> derived-unit-chain.ozen:24
  |     pot: Pot { capacity: 1 heap }
  |                          ^~~~~~
-error SAF008 safetyUnknown derived-unit-chain.ozen:30:17-30:28 args=["Taro", "TYP001"]: safety unknown
+error SAF008 safetyUnknown derived-unit-chain.ozen:30:17-30:28 args=["Taro", "TYP001"]: The safety of Taro cannot be checked because of the error TYP001; fix that error
 --> derived-unit-chain.ozen:30
  |   ingredients { taro: 300 g }
  |                 ^~~~~~~~~~~
-warning SCH012 durationUnknown derived-unit-chain.ozen:31:14-31:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown derived-unit-chain.ozen:31:14-31:73 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> derived-unit-chain.ozen:31
  |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

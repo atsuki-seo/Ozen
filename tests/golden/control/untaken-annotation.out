@@ -1,48 +1,48 @@
-info ASM002 noPlating untaken-annotation.ozen:2:8-2:12 args=["main"]: no plating
+info ASM002 noPlating untaken-annotation.ozen:2:8-2:12 args=["main"]: main has no plating, so it is scheduled only up to cooking
 --> untaken-annotation.ozen:2
  | recipe main {
  |        ^~~~
-info ASM004 unlimitedEquipment untaken-annotation.ozen:2:8-2:12: unlimited equipment
+info ASM004 unlimitedEquipment untaken-annotation.ozen:2:8-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> untaken-annotation.ozen:2
  | recipe main {
  |        ^~~~
-info SCH009 criticalPath untaken-annotation.ozen:2:8-2:12 args=["180 s"]: critical path
+info SCH009 criticalPath untaken-annotation.ozen:2:8-2:12 args=["180 s"]: The critical path is 180 s
 --> untaken-annotation.ozen:2
  | recipe main {
  |        ^~~~
-error NAM011 unknownUnit untaken-annotation.ozen:8:62-8:68 args=["nope", "none"]: unknown unit
+error NAM011 unknownUnit untaken-annotation.ozen:8:62-8:68 args=["nope", "none"]: The unit nope is not defined
 --> untaken-annotation.ozen:8
  |     let fig = simmer(washed, 10 min) @group(prep) @useWithin(3 nope) @useWithin(nope) @vessel(Nope + 1) @source(step: 3..4)
  |                                                              ^~~~~~
-error NAM014 duplicateArgument untaken-annotation.ozen:8:70-8:86 args=["fig", "useWithin"]: duplicate argument
+error NAM014 duplicateArgument untaken-annotation.ozen:8:70-8:86 args=["fig", "useWithin"]: useWithin of fig is written twice
 --> untaken-annotation.ozen:8
  |     let fig = simmer(washed, 10 min) @group(prep) @useWithin(3 nope) @useWithin(nope) @vessel(Nope + 1) @source(step: 3..4)
  |                                                                      ^~~~~~~~~~~~~~~~
-error NAM001 undefined untaken-annotation.ozen:8:81-8:85 args=["nope", "none"]: undefined
+error NAM001 undefined untaken-annotation.ozen:8:81-8:85 args=["nope", "none"]: nope is not defined; did you mean none?
 --> untaken-annotation.ozen:8
  |     let fig = simmer(washed, 10 min) @group(prep) @useWithin(3 nope) @useWithin(nope) @vessel(Nope + 1) @source(step: 3..4)
  |                                                                                 ^~~~
-error TYP017 annotationTarget untaken-annotation.ozen:8:87-8:104 args=["vessel"]: annotation target
+error TYP017 annotationTarget untaken-annotation.ozen:8:87-8:104 args=["vessel"]: @vessel cannot be attached here
 --> untaken-annotation.ozen:8
  |     let fig = simmer(washed, 10 min) @group(prep) @useWithin(3 nope) @useWithin(nope) @vessel(Nope + 1) @source(step: 3..4)
  |                                                                                       ^~~~~~~~~~~~~~~~~
-error TYP015 type untaken-annotation.ozen:8:95-8:103 args=["Name", "Value"]: type
+error TYP015 type untaken-annotation.ozen:8:95-8:103 args=["Name", "Value"]: The types differ (Name and Value)
 --> untaken-annotation.ozen:8
  |     let fig = simmer(washed, 10 min) @group(prep) @useWithin(3 nope) @useWithin(nope) @vessel(Nope + 1) @source(step: 3..4)
  |                                                                                               ^~~~~~~~
-error NAM017 unknownDiagnostic untaken-annotation.ozen:9:35-9:42 args=["nope(1)"]: unknown diagnostic
+error NAM017 unknownDiagnostic untaken-annotation.ozen:9:35-9:42 args=["nope(1)"]: There is no diagnostic named nope(1)
 --> untaken-annotation.ozen:9
  |     let grape = wash(fig) @expect(nope(1), wash(3))
  |                                   ^~~~~~~
-error NAM017 unknownDiagnostic untaken-annotation.ozen:9:44-9:51 args=["wash(3)"]: unknown diagnostic
+error NAM017 unknownDiagnostic untaken-annotation.ozen:9:44-9:51 args=["wash(3)"]: There is no diagnostic named wash(3)
 --> untaken-annotation.ozen:9
  |     let grape = wash(fig) @expect(nope(1), wash(3))
  |                                            ^~~~~~~
-info ASM007 provisionalValue untaken-annotation.ozen:11:18-11:28 args=["wash"]: provisional value
+info ASM007 provisionalValue untaken-annotation.ozen:11:18-11:28 args=["wash"]: The time to wash is a provisional value
 --> untaken-annotation.ozen:11
  |     let washed = wash(rice)
  |                  ^~~~~~~~~~
-error SAF001 undercooked untaken-annotation.ozen:11:18-11:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked untaken-annotation.ozen:11:18-11:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> untaken-annotation.ozen:11
  |     let washed = wash(rice)
  |                  ^~~~~~~~~~

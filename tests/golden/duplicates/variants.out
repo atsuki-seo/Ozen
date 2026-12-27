@@ -1,4 +1,4 @@
-error NAM014 duplicateArgument variants.ozen:14:3-17:4 args=["steamRice", "variant"]: duplicate argument
+error NAM014 duplicateArgument variants.ozen:14:3-17:4 args=["steamRice", "variant"]: variant of steamRice is written twice
 --> variants.ozen:14
  |   variant pot {
  |   ^~~~~~~~~~~~~

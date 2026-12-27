@@ -3,15 +3,15 @@ recipe soup
   %1 = warm(water) : Water<temp: warm> 300 ml
 menu dinner
   %1 = make soup(servings: 0) : Water<temp: warm>
-info SCH009 criticalPath servings-make-invalid.ozen:2:8-2:12 args=["60 s"]: critical path
+info SCH009 criticalPath servings-make-invalid.ozen:2:8-2:12 args=["60 s"]: The critical path is 60 s
 --> servings-make-invalid.ozen:2
  | recipe soup(servings: Count = 2) {
  |        ^~~~
-info SCH009 criticalPath servings-make-invalid.ozen:8:6-8:12 args=["60 s"]: critical path
+info SCH009 criticalPath servings-make-invalid.ozen:8:6-8:12 args=["60 s"]: The critical path is 60 s
 --> servings-make-invalid.ozen:8
  | menu dinner {
  |      ^~~~~~
-error TYP012 rangeViolation servings-make-invalid.ozen:9:34-9:35 args=["servings", "0", "1.."]: range violation
+error TYP012 rangeViolation servings-make-invalid.ozen:9:34-9:35 args=["servings", "0", "1.."]: The value 0 of servings is outside 1..
 --> servings-make-invalid.ozen:9
  |   let dish = make soup(servings: 0)
  |                                  ^

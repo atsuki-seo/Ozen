@@ -1,4 +1,4 @@
-info SCH009 criticalPath raw-edible-exception.ozen:1:8-1:19 args=["180 s"]: critical path
+info SCH009 criticalPath raw-edible-exception.ozen:1:8-1:19 args=["180 s"]: The critical path is 180 s
 --> raw-edible-exception.ozen:1
  | recipe buriSashimi {
  |        ^~~~~~~~~~~

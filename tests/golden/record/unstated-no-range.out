@@ -1,8 +1,8 @@
-warning SCH012 durationUnknown unstated-no-range.ozen:7:15-7:38 args=["fry"]: duration unknown
+warning SCH012 durationUnknown unstated-no-range.ozen:7:15-7:38 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> unstated-no-range.ozen:7
  |   let fried = fry(sliced, [unstated])
  |               ^~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown unstated-no-range.ozen:8:16-8:45 args=["warmWithin"]: duration unknown
+warning SCH012 durationUnknown unstated-no-range.ozen:8:16-8:45 args=["warmWithin"]: the time of warmWithin is not known, so the schedule counts it as no time
 --> unstated-no-range.ozen:8
  |   let warmed = warmWithin(fried, [unstated])
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~

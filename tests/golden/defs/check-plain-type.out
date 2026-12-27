@@ -1,8 +1,8 @@
-error TYP037 checkForm check-plain-type.ozen:4:3-4:42 args=["crew", "Spec"]: check form
+error TYP037 checkForm check-plain-type.ozen:4:3-4:42 args=["crew", "Spec"]: The check crew cannot use Spec; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 --> check-plain-type.ozen:4
  |   check OZN901 crew: cooks >= 2 else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP037 checkForm check-plain-type.ozen:5:3-5:32 args=["pair", "Spec"]: check form
+error TYP037 checkForm check-plain-type.ozen:5:3-5:32 args=["pair", "Spec"]: The check pair cannot use Spec; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 --> check-plain-type.ozen:5
  |   check OZN902 pair: cooks <= 2
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,20 +1,20 @@
-info ASM007 provisionalValue servings-mismatch.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue servings-mismatch.ozen:6:16-6:26 args=["wash"]: The time to wash is a provisional value
 --> servings-mismatch.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked servings-mismatch.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked servings-mismatch.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> servings-mismatch.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM004 unlimitedEquipment servings-mismatch.ozen:8:6-8:11: unlimited equipment
+info ASM004 unlimitedEquipment servings-mismatch.ozen:8:6-8:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> servings-mismatch.ozen:8
  | menu lunch(people: 3) {
  |      ^~~~~
-error TYP030 peopleCount servings-mismatch.ozen:9:65-9:66 args=["3", "1"]: people count
+error TYP030 peopleCount servings-mismatch.ozen:9:65-9:66 args=["3", "1"]: There are 3 diners, but the number of people is 1
 --> servings-mismatch.ozen:9
  |   let staple = choose perPerson from { make plainRice(servings: 1), buy Naan 2 pcs }
  |                                                                 ^
-info ASM007 provisionalValue servings-mismatch.ozen:11:5-11:44 args=["plate"]: provisional value
+info ASM007 provisionalValue servings-mismatch.ozen:11:5-11:44 args=["plate"]: The time to plate is a provisional value
 --> servings-mismatch.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

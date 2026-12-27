@@ -1,12 +1,12 @@
-error NAM014 duplicateArgument deps/dashi/stock.ozen:7:5-7:21 args=["Sardine", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument deps/dashi/stock.ozen:7:5-7:21 args=["Sardine", "minDoneness"]: minDoneness of Sardine is written twice
 --> deps/dashi/stock.ozen:7
  |     minDoneness: raw
  |     ^~~~~~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:2:8-2:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:2
  | recipe soup {
  |        ^~~~

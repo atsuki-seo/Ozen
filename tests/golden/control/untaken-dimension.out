@@ -1,12 +1,12 @@
-info SCH009 criticalPath untaken-dimension.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath untaken-dimension.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> untaken-dimension.ozen:2
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-error TYP001 dimension untaken-dimension.ozen:7:27-7:30 args=["Mass", "Time"]: dimension
+error TYP001 dimension untaken-dimension.ozen:7:27-7:30 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> untaken-dimension.ozen:7
  |     let fried = fry(rice, 5 g)
  |                           ^~~
-error SAF001 undercooked untaken-dimension.ozen:9:18-9:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked untaken-dimension.ozen:9:18-9:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> untaken-dimension.ozen:9
  |     let washed = wash(rice)
  |                  ^~~~~~~~~~

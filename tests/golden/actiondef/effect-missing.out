@@ -1,28 +1,28 @@
-error TYP038 effectMissing effect-missing.ozen:2:8-2:12 args=["noop"]: effect missing
+error TYP038 effectMissing effect-missing.ozen:2:8-2:12 args=["noop"]: noop declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 --> effect-missing.ozen:2
  | action noop(x: Food) -> x {
  |        ^~~~
-error TYP038 effectMissing effect-missing.ozen:6:8-6:15 args=["stirFor"]: effect missing
+error TYP038 effectMissing effect-missing.ozen:6:8-6:15 args=["stirFor"]: stirFor declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 --> effect-missing.ozen:6
  | action stirFor(x: Food, n: Count) -> x {
  |        ^~~~~~~
-error TYP038 effectMissing effect-missing.ozen:11:8-11:16 args=["holdOver"]: effect missing
+error TYP038 effectMissing effect-missing.ozen:11:8-11:16 args=["holdOver"]: holdOver declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 --> effect-missing.ozen:11
  | action holdOver(x: Food<doneness >= done>) -> x {
  |        ^~~~~~~~
-error TYP038 effectMissing effect-missing.ozen:19:8-19:12 args=["idle"]: effect missing
+error TYP038 effectMissing effect-missing.ozen:19:8-19:12 args=["idle"]: idle declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 --> effect-missing.ozen:19
  | action idle(x: Food) -> x {
  |        ^~~~
-error TYP038 effectMissing effect-missing.ozen:24:8-24:20 args=["idleTogether"]: effect missing
+error TYP038 effectMissing effect-missing.ozen:24:8-24:20 args=["idleTogether"]: idleTogether declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 --> effect-missing.ozen:24
  | action idleTogether(x: Food) -> x {
  |        ^~~~~~~~~~~~
-error TYP015 type effect-missing.ozen:32:10-32:11 args=["Bool", "Quantity"]: type
+error TYP015 type effect-missing.ozen:32:10-32:11 args=["Bool", "Quantity"]: The types differ (Bool and Quantity)
 --> effect-missing.ozen:32
  |   waits: 3
  |          ^
-info SCH009 criticalPath effect-missing.ozen:34:8-34:13 args=["180 s"]: critical path
+info SCH009 criticalPath effect-missing.ozen:34:8-34:13 args=["180 s"]: The critical path is 180 s
 --> effect-missing.ozen:34
  | recipe salad {
  |        ^~~~~

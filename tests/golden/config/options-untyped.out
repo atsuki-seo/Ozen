@@ -1,24 +1,24 @@
-error SAF008 safetyUnknown options-untyped.ozen:5:9-5:14 args=["diners", "NAM013"]: safety unknown
+error SAF008 safetyUnknown options-untyped.ozen:5:9-5:14 args=["diners", "NAM013"]: The safety of diners cannot be checked because of the error NAM013; fix that error
 --> options-untyped.ozen:5
  | options today {
  |         ^~~~~
-error NAM013 unknownArgument options-untyped.ozen:7:3-7:13 args=["Options", "serving"]: unknown argument
+error NAM013 unknownArgument options-untyped.ozen:7:3-7:13 args=["Options", "serving"]: Options has no argument named serving
 --> options-untyped.ozen:7
  |   serving: 3
  |   ^~~~~~~~~~
-info ASM002 noPlating options-untyped.ozen:9:8-9:13 args=["gohan"]: no plating
+info ASM002 noPlating options-untyped.ozen:9:8-9:13 args=["gohan"]: gohan has no plating, so it is scheduled only up to cooking
 --> options-untyped.ozen:9
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-info ASM004 unlimitedEquipment options-untyped.ozen:9:8-9:13: unlimited equipment
+info ASM004 unlimitedEquipment options-untyped.ozen:9:8-9:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-untyped.ozen:9
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-info ASM005 defaultServings options-untyped.ozen:9:8-9:13 args=["2"]: default servings
+info ASM005 defaultServings options-untyped.ozen:9:8-9:13 args=["2"]: No servings were given, so 2 were assumed
 --> options-untyped.ozen:9
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-info ASM007 provisionalValue options-untyped.ozen:13:16-13:30 args=["peel"]: provisional value
+info ASM007 provisionalValue options-untyped.ozen:13:16-13:30 args=["peel"]: The time to peel is a provisional value
 --> options-untyped.ozen:13
  |   let peeled = carrot |> peel
  |                ^~~~~~~~~~~~~~

@@ -1,4 +1,6 @@
-error SYN018 removedSyntax safe-doneness.ozen:7:5-7:17 args=["props.safeDoneness", "minDoneness"]: removed syntax
+error SYN018 removedSyntax safe-doneness.ozen:7:5-7:17 args=["props.safeDoneness", "minDoneness"]: { $arg2 ->
+    [none] props.safeDoneness is no longer part of the language, and nothing replaces it
+   *[other] props.safeDoneness is no longer part of the language; use minDoneness instead
 --> safe-doneness.ozen:7
  |     safeDoneness: par
  |     ^~~~~~~~~~~~

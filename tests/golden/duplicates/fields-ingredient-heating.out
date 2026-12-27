@@ -1,39 +1,39 @@
-error NAM014 duplicateArgument fields-ingredient-heating.ozen:11:9-11:22 args=["Burdock", "heatUp"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:11:9-11:22 args=["Burdock", "heatUp"]: heatUp of Burdock is written twice
 --> fields-ingredient-heating.ozen:11
  |         heatUp: 3 min
  |         ^~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-heating.ozen:13:9-13:17 args=["Burdock", "at"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:13:9-13:17 args=["Burdock", "at"]: at of Burdock is written twice
 --> fields-ingredient-heating.ozen:13
  |         at: 2 cm
  |         ^~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-heating.ozen:15:9-15:23 args=["Burdock", "soften"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:15:9-15:23 args=["Burdock", "soften"]: soften of Burdock is written twice
 --> fields-ingredient-heating.ozen:15
  |         soften: 20 min
  |         ^~~~~~~~~~~~~~
-warning EST009 incompleteModel fields-ingredient-heating.ozen:17:7-17:13 args=["Burdock", "simmer", "heatUp"]: incomplete model
+warning EST009 incompleteModel fields-ingredient-heating.ozen:17:7-17:13 args=["Burdock", "simmer", "heatUp"]: The estimates of Burdock for simmer have no heatUp, so this ingredient has no estimates
 --> fields-ingredient-heating.ozen:17
  |       simmer {
  |       ^~~~~~
-error NAM014 duplicateArgument fields-ingredient-heating.ozen:17:7-19:8 args=["Burdock", "simmer"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:17:7-19:8 args=["Burdock", "simmer"]: simmer of Burdock is written twice
 --> fields-ingredient-heating.ozen:17
  |       simmer {
  |       ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=4 warnings=1 infos=0
 exit 1
-error NAM014 duplicateArgument fields-ingredient-heating.ozen:11:9-11:22 args=["Burdock", "heatUp"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:11:9-11:22 args=["Burdock", "heatUp"]: heatUp of Burdock is written twice
 --> fields-ingredient-heating.ozen:11
  |         heatUp: 3 min
  |         ^~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-heating.ozen:13:9-13:17 args=["Burdock", "at"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:13:9-13:17 args=["Burdock", "at"]: at of Burdock is written twice
 --> fields-ingredient-heating.ozen:13
  |         at: 2 cm
  |         ^~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-heating.ozen:15:9-15:23 args=["Burdock", "soften"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:15:9-15:23 args=["Burdock", "soften"]: soften of Burdock is written twice
 --> fields-ingredient-heating.ozen:15
  |         soften: 20 min
  |         ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-heating.ozen:17:7-19:8 args=["Burdock", "simmer"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:17:7-19:8 args=["Burdock", "simmer"]: simmer of Burdock is written twice
 --> fields-ingredient-heating.ozen:17
  |       simmer {
  |       ^~~~~~~~

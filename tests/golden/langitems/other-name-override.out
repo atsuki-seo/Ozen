@@ -1,20 +1,20 @@
-error NAM024 reservedName other-name-override.ozen:2:1-5:2 args=["Onion"]: reserved name
+error NAM024 reservedName other-name-override.ozen:2:1-5:2 args=["Onion"]: Onion is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> other-name-override.ozen:2
  | ingredient Onion : Vegetable {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info NAM006 localOverride other-name-override.ozen:6:1-9:2 args=["peel", "std.prelude"]: local override
+info NAM006 localOverride other-name-override.ozen:6:1-9:2 args=["peel", "std.prelude"]: peel overrides the definition from std.prelude
 --> other-name-override.ozen:6
  | action peel(x: Food) -> x<skin: removed> {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info NAM006 localOverride other-name-override.ozen:10:1-10:12 args=["Fatty", "std.prelude"]: local override
+info NAM006 localOverride other-name-override.ozen:10:1-10:12 args=["Fatty", "std.prelude"]: Fatty overrides the definition from std.prelude
 --> other-name-override.ozen:10
  | trait Fatty
  | ^~~~~~~~~~~
-info SCH009 criticalPath other-name-override.ozen:11:8-11:13 args=["60 s"]: critical path
+info SCH009 criticalPath other-name-override.ozen:11:8-11:13 args=["60 s"]: The critical path is 60 s
 --> other-name-override.ozen:11
  | recipe salad {
  |        ^~~~~
-error SAF008 safetyUnknown other-name-override.ozen:13:5-13:17 args=["Onion", "NAM024"]: safety unknown
+error SAF008 safetyUnknown other-name-override.ozen:13:5-13:17 args=["Onion", "NAM024"]: The safety of Onion cannot be checked because of the error NAM024; fix that error
 --> other-name-override.ozen:13
  |     onion: 1 pcs
  |     ^~~~~~~~~~~~

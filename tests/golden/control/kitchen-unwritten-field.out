@@ -1,48 +1,48 @@
-error NAM021 valueField kitchen-unwritten-field.ozen:16:6-16:17 args=["kitchen", "wok"]: value field
+error NAM021 valueField kitchen-unwritten-field.ozen:16:6-16:17 args=["kitchen", "wok"]: kitchen has no field wok
 --> kitchen-unwritten-field.ozen:16
  |   if kitchen.wok.capacity > 3 g { let apple = wash(rice) }
  |      ^~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-unwritten-field.ozen:16:6-16:26 args=["kitchen.wok.capacity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-unwritten-field.ozen:16:6-16:26 args=["kitchen.wok.capacity"]: kitchen.wok.capacity depends on the kitchen
 --> kitchen-unwritten-field.ozen:16
  |   if kitchen.wok.capacity > 3 g { let apple = wash(rice) }
  |      ^~~~~~~~~~~~~~~~~~~~
-error NAM021 valueField kitchen-unwritten-field.ozen:17:6-17:25 args=["kitchen.pan", "capcity"]: value field
+error NAM021 valueField kitchen-unwritten-field.ozen:17:6-17:25 args=["kitchen.pan", "capcity"]: kitchen.pan has no field capcity
 --> kitchen-unwritten-field.ozen:17
  |   if kitchen.pan.capcity > 3 g { let apple = wash(rice) }
  |      ^~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-unwritten-field.ozen:17:6-17:25 args=["kitchen.pan.capcity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-unwritten-field.ozen:17:6-17:25 args=["kitchen.pan.capcity"]: kitchen.pan.capcity depends on the kitchen
 --> kitchen-unwritten-field.ozen:17
  |   if kitchen.pan.capcity > 3 g { let apple = wash(rice) }
  |      ^~~~~~~~~~~~~~~~~~~
-error NAM021 valueField kitchen-unwritten-field.ozen:18:6-18:26 args=["kitchen.pot", "capacity"]: value field
+error NAM021 valueField kitchen-unwritten-field.ozen:18:6-18:26 args=["kitchen.pot", "capacity"]: kitchen.pot has no field capacity
 --> kitchen-unwritten-field.ozen:18
  |   if kitchen.pot.capacity > 3 g { let apple = wash(rice) }
  |      ^~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-unwritten-field.ozen:18:6-18:26 args=["kitchen.pot.capacity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-unwritten-field.ozen:18:6-18:26 args=["kitchen.pot.capacity"]: kitchen.pot.capacity depends on the kitchen
 --> kitchen-unwritten-field.ozen:18
  |   if kitchen.pot.capacity > 3 g { let apple = wash(rice) }
  |      ^~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-unwritten-field.ozen:19:6-19:26 args=["kitchen.pan.capacity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-unwritten-field.ozen:19:6-19:26 args=["kitchen.pan.capacity"]: kitchen.pan.capacity depends on the kitchen
 --> kitchen-unwritten-field.ozen:19
  |   if kitchen.pan.capacity > 3 g { let bean = wash(rice)
  |      ^~~~~~~~~~~~~~~~~~~~
-error NAM012 arity kitchen-unwritten-field.ozen:21:23-21:44 args=["fry", "time"]: arity
+error NAM012 arity kitchen-unwritten-field.ozen:21:23-21:44 args=["fry", "time"]: fry is missing the argument time
 --> kitchen-unwritten-field.ozen:21
  |   } else { let corn = fry(kitchen.wok.size) }
  |                       ^~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-unwritten-field.ozen:24:10-24:27 args=["kitchen.pot.count"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-unwritten-field.ozen:24:10-24:27 args=["kitchen.pot.count"]: kitchen.pot.count depends on the kitchen
 --> kitchen-unwritten-field.ozen:24
  |   repeat kitchen.pot.count { let third = 1 }
  |          ^~~~~~~~~~~~~~~~~
-warning SCH013 equipmentOverflow kitchen-unwritten-field.ozen:25:16-25:46 args=["FryingPan", "600 g", "250 g"]: equipment overflow
+warning SCH013 equipmentOverflow kitchen-unwritten-field.ozen:25:16-25:46 args=["FryingPan", "600 g", "250 g"]: The food does not fit in the FryingPan (600 g for 250 g); use a larger one or cook it in batches
 --> kitchen-unwritten-field.ozen:25
  |   let quince = fry(pork, kitchen.stove.speed)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM021 valueField kitchen-unwritten-field.ozen:25:26-25:45 args=["kitchen.stove", "speed"]: value field
+error NAM021 valueField kitchen-unwritten-field.ozen:25:26-25:45 args=["kitchen.stove", "speed"]: kitchen.stove has no field speed
 --> kitchen-unwritten-field.ozen:25
  |   let quince = fry(pork, kitchen.stove.speed)
  |                          ^~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-unwritten-field.ozen:25:26-25:45 args=["kitchen.stove.speed"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-unwritten-field.ozen:25:26-25:45 args=["kitchen.stove.speed"]: kitchen.stove.speed depends on the kitchen
 --> kitchen-unwritten-field.ozen:25
  |   let quince = fry(pork, kitchen.stove.speed)
  |                          ^~~~~~~~~~~~~~~~~~~

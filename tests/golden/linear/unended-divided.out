@@ -1,36 +1,36 @@
-info SCH009 criticalPath unended-divided.ozen:2:8-2:16 args=["600 s"]: critical path
+info SCH009 criticalPath unended-divided.ozen:2:8-2:16 args=["600 s"]: The critical path is 600 s
 --> unended-divided.ozen:2
  | recipe halfUsed {
  |        ^~~~~~~~
-error LIN006 unended unended-divided.ozen:4:5-4:9 args=["pork", "Pork"]: unended
+error LIN006 unended unended-divided.ozen:4:5-4:9 args=["pork", "Pork"]: pork (Pork) never ends: serve it, give it to a step, store it or discard it
 --> unended-divided.ozen:4
  |     pork: Pork 200 g
  |     ^~~~
-info SCH009 criticalPath unended-divided.ozen:9:8-9:18 args=["600 s"]: critical path
+info SCH009 criticalPath unended-divided.ozen:9:8-9:18 args=["600 s"]: The critical path is 600 s
 --> unended-divided.ozen:9
  | recipe halfUnused {
  |        ^~~~~~~~~~
-error LIN006 unended unended-divided.ozen:14:7-14:12 args=["other", "Pork"]: unended
+error LIN006 unended unended-divided.ozen:14:7-14:12 args=["other", "Pork"]: other (Pork) never ends: serve it, give it to a step, store it or discard it
 --> unended-divided.ozen:14
  |   let other = pork / 2
  |       ^~~~~
-info SCH009 criticalPath unended-divided.ozen:17:8-17:17 args=["600 s"]: critical path
+info SCH009 criticalPath unended-divided.ozen:17:8-17:17 args=["600 s"]: The critical path is 600 s
 --> unended-divided.ozen:17
  | recipe splitRest {
  |        ^~~~~~~~~
-error LIN006 unended unended-divided.ozen:21:14-21:18 args=["rest", "Pork"]: unended
+error LIN006 unended unended-divided.ozen:21:14-21:18 args=["rest", "Pork"]: rest (Pork) never ends: serve it, give it to a step, store it or discard it
 --> unended-divided.ozen:21
  |   let (most, rest) = split(pork, 100 g)
  |              ^~~~
-info SCH009 criticalPath unended-divided.ozen:24:8-24:18 args=["660 s"]: critical path
+info SCH009 criticalPath unended-divided.ozen:24:8-24:18 args=["660 s"]: The critical path is 660 s
 --> unended-divided.ozen:24
  | recipe halfServed(servings: Count = 1) {
  |        ^~~~~~~~~~
-error LIN006 unended unended-divided.ozen:26:5-26:9 args=["pork", "Pork"]: unended
+error LIN006 unended unended-divided.ozen:26:5-26:9 args=["pork", "Pork"]: pork (Pork) never ends: serve it, give it to a step, store it or discard it
 --> unended-divided.ozen:26
  |     pork: Pork 200 g
  |     ^~~~
-info SCH009 criticalPath unended-divided.ozen:34:8-34:15 args=["720 s"]: critical path
+info SCH009 criticalPath unended-divided.ozen:34:8-34:15 args=["720 s"]: The critical path is 720 s
 --> unended-divided.ozen:34
  | recipe allUsed {
  |        ^~~~~~~

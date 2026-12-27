@@ -1,86 +1,86 @@
-info ASM007 provisionalValue make-list-allergen.ozen:12:14-12:37 args=["cut"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:12:14-12:37 args=["cut"]: The time to cut is a provisional value
 --> make-list-allergen.ozen:12
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment make-list-allergen.ozen:37:6-37:15: unlimited equipment
+info ASM004 unlimitedEquipment make-list-allergen.ozen:37:6-37:15: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:37
  | menu lunchMade(people: 2) {
  |      ^~~~~~~~~
-info ASM007 provisionalValue make-list-allergen.ozen:40:5-40:40 args=["plate"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:40:5-40:40 args=["plate"]: The time to plate is a provisional value
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen make-list-allergen.ozen:40:5-40:40 args=["wheat", "both"]: allergen
+error SAF004 allergen make-list-allergen.ozen:40:5-40:40 args=["wheat", "both"]: wheat may get mixed in
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP015 type make-list-allergen.ozen:40:34-40:38 args=["Food", "List"]: type
+error TYP015 type make-list-allergen.ozen:40:34-40:38 args=["Food", "List"]: The types differ (Food and List)
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |                                  ^~~~
 result error errors=2 warnings=0 infos=3
 exit 1
-info ASM007 provisionalValue make-list-allergen.ozen:12:14-12:37 args=["cut"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:12:14-12:37 args=["cut"]: The time to cut is a provisional value
 --> make-list-allergen.ozen:12
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment make-list-allergen.ozen:37:6-37:15: unlimited equipment
+info ASM004 unlimitedEquipment make-list-allergen.ozen:37:6-37:15: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:37
  | menu lunchMade(people: 2) {
  |      ^~~~~~~~~
-info ASM007 provisionalValue make-list-allergen.ozen:40:5-40:40 args=["plate"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:40:5-40:40 args=["plate"]: The time to plate is a provisional value
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen make-list-allergen.ozen:40:5-40:40 args=["wheat", "both"]: allergen
+error SAF004 allergen make-list-allergen.ozen:40:5-40:40 args=["wheat", "both"]: wheat may get mixed in
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=3
 exit 1
-error TYP019 outputMismatch make-list-allergen.ozen:16:20-16:24 args=["twoTyped", "[Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>]"]: output mismatch
+error TYP019 outputMismatch make-list-allergen.ozen:16:20-16:24 args=["twoTyped", "[Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>]"]: The output type of twoTyped differs from its result ([Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>])
 --> make-list-allergen.ozen:16
  | recipe twoTyped -> Food {
  |                    ^~~~
-info ASM007 provisionalValue make-list-allergen.ozen:21:14-21:37 args=["cut"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:21:14-21:37 args=["cut"]: The time to cut is a provisional value
 --> make-list-allergen.ozen:21
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment make-list-allergen.ozen:43:6-43:16: unlimited equipment
+info ASM004 unlimitedEquipment make-list-allergen.ozen:43:6-43:16: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:43
  | menu lunchTyped(people: 2) {
  |      ^~~~~~~~~~
-info ASM007 provisionalValue make-list-allergen.ozen:46:5-46:40 args=["plate"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:46:5-46:40 args=["plate"]: The time to plate is a provisional value
 --> make-list-allergen.ozen:46
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen make-list-allergen.ozen:46:5-46:40 args=["wheat", "both"]: allergen
+error SAF004 allergen make-list-allergen.ozen:46:5-46:40 args=["wheat", "both"]: wheat may get mixed in
 --> make-list-allergen.ozen:46
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP015 type make-list-allergen.ozen:46:34-46:38 args=["Food", "List"]: type
+error TYP015 type make-list-allergen.ozen:46:34-46:38 args=["Food", "List"]: The types differ (Food and List)
 --> make-list-allergen.ozen:46
  |     plate perPerson on Donburi { both }
  |                                  ^~~~
 result error errors=3 warnings=0 infos=3
 exit 1
-error TYP019 outputMismatch make-list-allergen.ozen:16:20-16:24 args=["twoTyped", "[Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>]"]: output mismatch
+error TYP019 outputMismatch make-list-allergen.ozen:16:20-16:24 args=["twoTyped", "[Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>]"]: The output type of twoTyped differs from its result ([Naan<form: pieces(slice, 3 mm)>, Cabbage<form: pieces(slice, 3 mm)>])
 --> make-list-allergen.ozen:16
  | recipe twoTyped -> Food {
  |                    ^~~~
-info ASM007 provisionalValue make-list-allergen.ozen:21:14-21:37 args=["cut"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:21:14-21:37 args=["cut"]: The time to cut is a provisional value
 --> make-list-allergen.ozen:21
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment make-list-allergen.ozen:43:6-43:16: unlimited equipment
+info ASM004 unlimitedEquipment make-list-allergen.ozen:43:6-43:16: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:43
  | menu lunchTyped(people: 2) {
  |      ^~~~~~~~~~
-info ASM007 provisionalValue make-list-allergen.ozen:46:5-46:40 args=["plate"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:46:5-46:40 args=["plate"]: The time to plate is a provisional value
 --> make-list-allergen.ozen:46
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen make-list-allergen.ozen:46:5-46:40 args=["wheat", "both"]: allergen
+error SAF004 allergen make-list-allergen.ozen:46:5-46:40 args=["wheat", "both"]: wheat may get mixed in
 --> make-list-allergen.ozen:46
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -93,45 +93,45 @@ ir lunchMade
   %4 = op cut %3 style=slice size=3 mm : Cabbage -> Cabbage<form: pieces(slice, 3 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   wave 1
   %5 = plate perPerson on Donburi [hands, Vessel; 18..60 s]
-info ASM007 provisionalValue make-list-allergen.ozen:12:14-12:37 args=["cut"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:12:14-12:37 args=["cut"]: The time to cut is a provisional value
 --> make-list-allergen.ozen:12
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment make-list-allergen.ozen:37:6-37:15: unlimited equipment
+info ASM004 unlimitedEquipment make-list-allergen.ozen:37:6-37:15: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:37
  | menu lunchMade(people: 2) {
  |      ^~~~~~~~~
-info ASM007 provisionalValue make-list-allergen.ozen:40:5-40:40 args=["plate"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:40:5-40:40 args=["plate"]: The time to plate is a provisional value
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen make-list-allergen.ozen:40:5-40:40 args=["wheat", "both"]: allergen
+error SAF004 allergen make-list-allergen.ozen:40:5-40:40 args=["wheat", "both"]: wheat may get mixed in
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP015 type make-list-allergen.ozen:40:34-40:38 args=["Food", "List"]: type
+error TYP015 type make-list-allergen.ozen:40:34-40:38 args=["Food", "List"]: The types differ (Food and List)
 --> make-list-allergen.ozen:40
  |     plate perPerson on Donburi { both }
  |                                  ^~~~
 result error errors=2 warnings=0 infos=3
 exit 1
-info ASM007 provisionalValue make-list-allergen.ozen:31:14-31:37 args=["cut"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:31:14-31:37 args=["cut"]: The time to cut is a provisional value
 --> make-list-allergen.ozen:31
  |   let torn = cut(naan, style: slice)
  |              ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue make-list-allergen.ozen:32:3-32:16 args=["discard"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:32:3-32:16 args=["discard"]: The time to discard is a provisional value
 --> make-list-allergen.ozen:32
  |   discard(torn)
  |   ^~~~~~~~~~~~~
-info ASM004 unlimitedEquipment make-list-allergen.ozen:49:6-49:17: unlimited equipment
+info ASM004 unlimitedEquipment make-list-allergen.ozen:49:6-49:17: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-list-allergen.ozen:49
  | menu lunchGreens(people: 2) {
  |      ^~~~~~~~~~~
-info ASM007 provisionalValue make-list-allergen.ozen:52:5-52:42 args=["plate"]: provisional value
+info ASM007 provisionalValue make-list-allergen.ozen:52:5-52:42 args=["plate"]: The time to plate is a provisional value
 --> make-list-allergen.ozen:52
  |     plate perPerson on Donburi { greens }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen make-list-allergen.ozen:52:5-52:42 args=["wheat", "greens"]: allergen
+error SAF004 allergen make-list-allergen.ozen:52:5-52:42 args=["wheat", "greens"]: wheat may get mixed in
 --> make-list-allergen.ozen:52
  |     plate perPerson on Donburi { greens }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,156 +1,156 @@
-error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: The package mill has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:1
  | package book {
  | ^
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:6
  |     bakery: "2.0"
  |     ^~~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:4
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:8
  | recipe toast {
  |        ^~~~~
 result error errors=3 warnings=0 infos=2
 exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["dependencyErrors"]: fixed severity
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["dependencyErrors"]: The severity of dependencyErrors cannot be changed
 --> deps/bakery/bread.ozen:1
  | import mill.flour.{Semolina}
  | ^
-error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: The package mill has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:1
  | package book {
  | ^
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:6
  |     bakery: "2.0"
  |     ^~~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:4
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:8
  | recipe toast {
  |        ^~~~~
 result error errors=3 warnings=0 infos=3
 exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["PKG"]: fixed severity
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["PKG"]: The severity of PKG cannot be changed
 --> deps/bakery/bread.ozen:1
  | import mill.flour.{Semolina}
  | ^
-error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: The package mill has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:1
  | package book {
  | ^
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:6
  |     bakery: "2.0"
  |     ^~~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:4
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:8
  | recipe toast {
  |        ^~~~~
 result error errors=3 warnings=0 infos=3
 exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["PKG"]: fixed severity
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["PKG"]: The severity of PKG cannot be changed
 --> deps/bakery/bread.ozen:1
  | import mill.flour.{Semolina}
  | ^
-error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: The package mill has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:1
  | package book {
  | ^
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:6
  |     bakery: "2.0"
  |     ^~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
-error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: The package mill has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:1
  | package book {
  | ^
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:6
  |     bakery: "2.0"
  |     ^~~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:4
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:8
  | recipe toast {
  |        ^~~~~
 result error errors=3 warnings=0 infos=2
 exit 1
-error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: The package mill has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:1
  | package book {
  | ^
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:6
  |     bakery: "2.0"
  |     ^~~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:4
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:8
  | recipe toast {
  |        ^~~~~
 result error errors=3 warnings=0 infos=2
 exit 1
-error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: The package mill has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:1
  | package book {
  | ^
-error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: The package dashi has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     dashi: "1.2"
  |     ^~~~~~~~~~~~
-error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:6
  |     bakery: "2.0"
  |     ^~~~~~~~~~~~~
-info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:4
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: The critical path is 30 s
 --> soup.ozen:8
  | recipe toast {
  |        ^~~~~

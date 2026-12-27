@@ -1,28 +1,28 @@
-info SCH009 criticalPath coarser-once.ozen:2:8-2:19 args=["480 s"]: critical path
+info SCH009 criticalPath coarser-once.ozen:2:8-2:19 args=["480 s"]: The critical path is 480 s
 --> coarser-once.ozen:2
  | recipe coarserOnce {
  |        ^~~~~~~~~~~
-error TYP007 cutCoarser coarser-once.ozen:8:3-8:20 args=["mince", "slice"]: cut coarser
+error TYP007 cutCoarser coarser-once.ozen:8:3-8:20 args=["mince", "slice"]: Something cut into mince cannot be cut coarser into slice
 --> coarser-once.ozen:8
  |   cut(mixed, slice)
  |   ^~~~~~~~~~~~~~~~~
-info SCH009 criticalPath coarser-once.ozen:10:8-10:18 args=["900 s"]: critical path
+info SCH009 criticalPath coarser-once.ozen:10:8-10:18 args=["900 s"]: The critical path is 900 s
 --> coarser-once.ozen:10
  | recipe allReached {
  |        ^~~~~~~~~~
-error SAF007 soilServed coarser-once.ozen:17:3-17:127 args=["Carrot"]: soil served
+error SAF007 soilServed coarser-once.ozen:17:3-17:127 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> coarser-once.ozen:17
  |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged coarser-once.ozen:17:11-17:54 args=["boil", "Onion", "done"]: heating not judged
+info EST016 heatingNotJudged coarser-once.ozen:17:11-17:54 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> coarser-once.ozen:17
  |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
  |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged coarser-once.ozen:17:56-17:101 args=["boil", "Carrot", "done"]: heating not judged
+info EST016 heatingNotJudged coarser-once.ozen:17:56-17:101 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> coarser-once.ozen:17
  |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
  |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP023 untilTarget coarser-once.ozen:17:111-17:126 args=["simmer", "doneness >= par"]: until target
+error TYP023 untilTarget coarser-once.ozen:17:111-17:126 args=["simmer", "doneness >= par"]: simmer cannot go on until doneness >= par
 --> coarser-once.ozen:17
  |   simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
  |                                                                                                               ^~~~~~~~~~~~~~~

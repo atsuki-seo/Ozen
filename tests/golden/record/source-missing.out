@@ -1,24 +1,24 @@
-error REC005 sourceMissing source-missing.ozen:5:8-5:16 args=["noSource"]: source missing
+error REC005 sourceMissing source-missing.ozen:5:8-5:16 args=["noSource"]: noSource has no source or no declared lines; write @source with the source and @lines on the header
 --> source-missing.ozen:5
  | recipe noSource(servings: 1) @lines(heading: 1, ingredient: 1, step: 1) @source(heading: 1) {
  |        ^~~~~~~~
-info SCH009 criticalPath source-missing.ozen:5:8-5:16 args=["300 s"]: critical path
+info SCH009 criticalPath source-missing.ozen:5:8-5:16 args=["300 s"]: The critical path is 300 s
 --> source-missing.ozen:5
  | recipe noSource(servings: 1) @lines(heading: 1, ingredient: 1, step: 1) @source(heading: 1) {
  |        ^~~~~~~~
-info EST016 heatingNotJudged source-missing.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged source-missing.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> source-missing.ozen:7
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC005 sourceMissing source-missing.ozen:9:8-9:15 args=["noLines"]: source missing
+error REC005 sourceMissing source-missing.ozen:9:8-9:15 args=["noLines"]: noLines has no source or no declared lines; write @source with the source and @lines on the header
 --> source-missing.ozen:9
  | recipe noLines(servings: 1) @source(homeNotes, heading: 1) {
  |        ^~~~~~~
-info SCH009 criticalPath source-missing.ozen:9:8-9:15 args=["300 s"]: critical path
+info SCH009 criticalPath source-missing.ozen:9:8-9:15 args=["300 s"]: The critical path is 300 s
 --> source-missing.ozen:9
  | recipe noLines(servings: 1) @source(homeNotes, heading: 1) {
  |        ^~~~~~~
-info EST016 heatingNotJudged source-missing.ozen:11:16-11:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged source-missing.ozen:11:16-11:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> source-missing.ozen:11
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

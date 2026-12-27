@@ -1,8 +1,8 @@
-info SCH009 criticalPath main.ozen:3:8-3:13 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:3:8-3:13 args=["180 s"]: The critical path is 180 s
 --> main.ozen:3
  | recipe gohan {
  |        ^~~~~
-error SAF001 undercooked main.ozen:5:16-5:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked main.ozen:5:16-5:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> main.ozen:5
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

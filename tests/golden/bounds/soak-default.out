@@ -1,8 +1,8 @@
-info SCH009 criticalPath soak-default.ozen:1:8-1:13 args=["1800 s"]: critical path
+info SCH009 criticalPath soak-default.ozen:1:8-1:13 args=["1800 s"]: The critical path is 1800 s
 --> soak-default.ozen:1
  | recipe lunch {
  |        ^~~~~
-error SAF001 undercooked soak-default.ozen:8:14-8:39 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked soak-default.ozen:8:14-8:39 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> soak-default.ozen:8
  |   let dish = combine([soaked, sliced])
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,16 +1,16 @@
-error NAM001 undefined name-property.ozen:2:33-2:40 args=["Charger"]: undefined
+error NAM001 undefined name-property.ozen:2:33-2:40 args=["Charger"]: Charger is not defined
 --> name-property.ozen:2
  | property bigPlate = vesselOrder(Charger, Platter)
  |                                 ^~~~~~~
-error NAM001 undefined name-property.ozen:3:33-3:41 args=["coolTime"]: undefined
+error NAM001 undefined name-property.ozen:3:33-3:41 args=["coolTime"]: coolTime is not defined
 --> name-property.ozen:3
  | property lukewarm = serveWithin(coolTime)
  |                                 ^~~~~~~~
-error NAM001 undefined name-property.ozen:4:29-4:35 args=["Zester"]: undefined
+error NAM001 undefined name-property.ozen:4:29-4:35 args=["Zester"]: Zester is not defined
 --> name-property.ozen:4
  | property helpers = [Peeler, Zester]
  |                             ^~~~~~
-info SCH009 criticalPath name-property.ozen:5:8-5:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-property.ozen:5:8-5:13 args=["120 s"]: The critical path is 120 s
 --> name-property.ozen:5
  | recipe salad {
  |        ^~~~~

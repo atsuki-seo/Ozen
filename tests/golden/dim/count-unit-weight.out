@@ -3,7 +3,7 @@ recipe glazedOnion
   sugar : Sugar 10 g
   %1 = combine([onion, sugar]) : Mixture<contains Onion, contains Sugar> 310..510 g with RawEdible
   %2 = mix(%1) : Mixture<contains Onion, contains Sugar> 310..510 g with RawEdible
-info SCH009 criticalPath count-unit-weight.ozen:2:8-2:19 args=["120 s"]: critical path
+info SCH009 criticalPath count-unit-weight.ozen:2:8-2:19 args=["120 s"]: The critical path is 120 s
 --> count-unit-weight.ozen:2
  | recipe glazedOnion {
  |        ^~~~~~~~~~~

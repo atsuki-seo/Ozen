@@ -1,42 +1,42 @@
-info SCH009 criticalPath freeze-misuse.ozen:6:8-6:18 args=["600 s"]: critical path
+info SCH009 criticalPath freeze-misuse.ozen:6:8-6:18 args=["600 s"]: The critical path is 600 s
 --> freeze-misuse.ozen:6
  | recipe agarFrozen {
  |        ^~~~~~~~~~
-error TYP027 effectLost freeze-misuse.ozen:10:16-10:20 args=["freeze", "Agar"]: effect lost
+error TYP027 effectLost freeze-misuse.ozen:10:16-10:20 args=["freeze", "Agar"]: freeze changes nothing in Agar: no ingredient in it has an axis that freeze changes
 --> freeze-misuse.ozen:10
  |   let frozen = agar |> freeze(10 min)
  |                ^~~~
-info SCH009 criticalPath freeze-misuse.ozen:12:8-12:15 args=["0 s"]: critical path
+info SCH009 criticalPath freeze-misuse.ozen:12:8-12:15 args=["0 s"]: The critical path is 0 s
 --> freeze-misuse.ozen:12
  | recipe instant {
  |        ^~~~~~~
-error TYP012 rangeViolation freeze-misuse.ozen:16:31-16:34 args=["time", "0 s", "0 s<.."]: range violation
+error TYP012 rangeViolation freeze-misuse.ozen:16:31-16:34 args=["time", "0 s", "0 s<.."]: The value 0 s of time is outside 0 s<..
 --> freeze-misuse.ozen:16
  |   let frozen = milk |> freeze(0 s)
  |                               ^~~
-info SCH009 criticalPath freeze-misuse.ozen:18:8-18:15 args=["600 s"]: critical path
+info SCH009 criticalPath freeze-misuse.ozen:18:8-18:15 args=["600 s"]: The critical path is 600 s
 --> freeze-misuse.ozen:18
  | recipe iceMilk {
  |        ^~~~~~~
 result error errors=2 warnings=0 infos=3
 exit 1
-error KIT002 requiresUnmet freeze-misuse.ozen:10:16-10:38 args=["Freezing"]: requires unmet
+error KIT002 requiresUnmet freeze-misuse.ozen:10:16-10:38 args=["Freezing"]: The kitchen has no Freezing
 --> freeze-misuse.ozen:10
  |   let frozen = agar |> freeze(10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~
-error TYP027 effectLost freeze-misuse.ozen:10:16-10:20 args=["freeze", "Agar"]: effect lost
+error TYP027 effectLost freeze-misuse.ozen:10:16-10:20 args=["freeze", "Agar"]: freeze changes nothing in Agar: no ingredient in it has an axis that freeze changes
 --> freeze-misuse.ozen:10
  |   let frozen = agar |> freeze(10 min)
  |                ^~~~
-error KIT002 requiresUnmet freeze-misuse.ozen:16:16-16:35 args=["Freezing"]: requires unmet
+error KIT002 requiresUnmet freeze-misuse.ozen:16:16-16:35 args=["Freezing"]: The kitchen has no Freezing
 --> freeze-misuse.ozen:16
  |   let frozen = milk |> freeze(0 s)
  |                ^~~~~~~~~~~~~~~~~~~
-error TYP012 rangeViolation freeze-misuse.ozen:16:31-16:34 args=["time", "0 s", "0 s<.."]: range violation
+error TYP012 rangeViolation freeze-misuse.ozen:16:31-16:34 args=["time", "0 s", "0 s<.."]: The value 0 s of time is outside 0 s<..
 --> freeze-misuse.ozen:16
  |   let frozen = milk |> freeze(0 s)
  |                               ^~~
-error KIT002 requiresUnmet freeze-misuse.ozen:22:16-22:38 args=["Freezing"]: requires unmet
+error KIT002 requiresUnmet freeze-misuse.ozen:22:16-22:38 args=["Freezing"]: The kitchen has no Freezing
 --> freeze-misuse.ozen:22
  |   let frozen = milk |> freeze(10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~

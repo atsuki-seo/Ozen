@@ -1,120 +1,120 @@
-error TYP015 type fields-forms.ozen:5:14-5:15 args=["String", "Quantity"]: type
+error TYP015 type fields-forms.ozen:5:14-5:15 args=["String", "Quantity"]: The types differ (String and Quantity)
 --> fields-forms.ozen:5
  |   publisher: 3
  |              ^
-error TYP015 type fields-forms.ozen:6:8-6:12 args=["String", "Bool"]: type
+error TYP015 type fields-forms.ozen:6:8-6:12 args=["String", "Bool"]: The types differ (String and Bool)
 --> fields-forms.ozen:6
  |   url: true
  |        ^~~~
-error TYP015 type fields-forms.ozen:9:10-9:11 args=["Names", "Quantity"]: type
+error TYP015 type fields-forms.ozen:9:10-9:11 args=["Names", "Quantity"]: The types differ (Names and Quantity)
 --> fields-forms.ozen:9
  |   modes: 3
  |          ^
-error TYP015 type fields-forms.ozen:12:9-12:10 args=["Names", "Quantity"]: type
+error TYP015 type fields-forms.ozen:12:9-12:10 args=["Names", "Quantity"]: The types differ (Names and Quantity)
 --> fields-forms.ozen:12
  |   axes: 3, form, surface, temp
  |         ^
-error TYP015 type fields-forms.ozen:13:12-13:15 args=["Record", "Value"]: type
+error TYP015 type fields-forms.ozen:13:12-13:15 args=["Record", "Value"]: The types differ (Record and Value)
 --> fields-forms.ozen:13
  |   initial: raw
  |            ^~~
-error TYP015 type fields-forms.ozen:14:11-14:17 args=["Names", "String"]: type
+error TYP015 type fields-forms.ozen:14:11-14:17 args=["Names", "String"]: The types differ (Names and String)
 --> fields-forms.ozen:14
  |   leaves: "peel"
  |           ^~~~~~
-error TYP015 type fields-forms.ozen:15:13-15:16 args=["Record", "Quantity"]: type
+error TYP015 type fields-forms.ozen:15:13-15:16 args=["Record", "Quantity"]: The types differ (Record and Quantity)
 --> fields-forms.ozen:15
  |   contains: 5 g
  |             ^~~
-error TYP015 type fields-forms.ozen:16:10-16:11 args=["Section", "Quantity"]: type
+error TYP015 type fields-forms.ozen:16:10-16:11 args=["Section", "Quantity"]: The types differ (Section and Quantity)
 --> fields-forms.ozen:16
  |   props: 3
  |          ^
-error NAM014 duplicateArgument fields-forms.ozen:17:3-19:4 args=["Taro", "props"]: duplicate argument
+error NAM014 duplicateArgument fields-forms.ozen:17:3-19:4 args=["Taro", "props"]: props of Taro is written twice
 --> fields-forms.ozen:17
  |   props {
  |   ^~~~~~~
-error NAM011 unknownUnit fields-forms.ozen:18:14-18:22 args=["zz"]: unknown unit
+error NAM011 unknownUnit fields-forms.ozen:18:14-18:22 args=["zz"]: The unit zz is not defined
 --> fields-forms.ozen:18
  |     density: 1.0 g/zz
  |              ^~~~~~~~
-warning EST009 incompleteModel fields-forms.ozen:22:7-22:13 args=["Taro", "simmer", "heatUp"]: incomplete model
+warning EST009 incompleteModel fields-forms.ozen:22:7-22:13 args=["Taro", "simmer", "heatUp"]: The estimates of Taro for simmer have no heatUp, so this ingredient has no estimates
 --> fields-forms.ozen:22
  |       simmer {
  |       ^~~~~~
-warning EST004 estimatesFieldType fields-forms.ozen:23:17-23:20 args=["soften", "Time", "Mass"]: estimates field type
+warning EST004 estimatesFieldType fields-forms.ozen:23:17-23:20 args=["soften", "Time", "Mass"]: soften in the estimates wants Time, not Mass, so this ingredient has no estimates
 --> fields-forms.ozen:23
  |         soften: 3 g
  |                 ^~~
-warning EST003 unknownEstimatesField fields-forms.ozen:24:9-24:15 args=["ingredient.heating", "direct"]: unknown estimates field
+warning EST003 unknownEstimatesField fields-forms.ozen:24:9-24:15 args=["ingredient.heating", "direct"]: direct is not a field of ingredient.heating in the estimates, so this ingredient has no estimates
 --> fields-forms.ozen:24
  |         direct: 2 cm
  |         ^~~~~~
-warning EST005 unknownEstimatesMethod fields-forms.ozen:26:7-26:12 args=["Onion"]: unknown estimates method
+warning EST005 unknownEstimatesMethod fields-forms.ozen:26:7-26:12 args=["Onion"]: No action is named Onion, so this ingredient has no estimates
 --> fields-forms.ozen:26
  |       Onion {
  |       ^~~~~
-warning EST003 unknownEstimatesField fields-forms.ozen:29:7-29:10 args=["ingredient.heating", "fry"]: unknown estimates field
+warning EST003 unknownEstimatesField fields-forms.ozen:29:7-29:10 args=["ingredient.heating", "fry"]: fry is not a field of ingredient.heating in the estimates, so this ingredient has no estimates
 --> fields-forms.ozen:29
  |       fry: 3 min
  |       ^~~
-error TYP015 type fields-forms.ozen:33:11-33:12 args=["Section", "Quantity"]: type
+error TYP015 type fields-forms.ozen:33:11-33:12 args=["Section", "Quantity"]: The types differ (Section and Quantity)
 --> fields-forms.ozen:33
  |     skin: 3
  |           ^
-error TYP015 type fields-forms.ozen:35:16-35:17 args=["Name", "Quantity"]: type
+error TYP015 type fields-forms.ozen:35:16-35:17 args=["Name", "Quantity"]: The types differ (Name and Quantity)
 --> fields-forms.ozen:35
  |       extends: 3
  |                ^
-error TYP015 type fields-forms.ozen:36:15-36:22 args=["Names", "List"]: type
+error TYP015 type fields-forms.ozen:36:15-36:22 args=["Names", "List"]: The types differ (Names and List)
 --> fields-forms.ozen:36
  |       traits: [Hairy]
  |               ^~~~~~~
-error TYP001 dimension fields-forms.ozen:38:17-38:22 args=["Time", "Dimensionless"]: dimension
+error TYP001 dimension fields-forms.ozen:38:17-38:22 args=["Time", "Dimensionless"]: The dimensions differ (Time and Dimensionless)
 --> fields-forms.ozen:38
  |         refuse: 3 min
  |                 ^~~~~
-error TYP001 dimension fields-forms.ozen:39:18-39:23 args=["Time", "Mass/Volume"]: dimension
+error TYP001 dimension fields-forms.ozen:39:18-39:23 args=["Time", "Mass/Volume"]: The dimensions differ (Time and Mass/Volume)
 --> fields-forms.ozen:39
  |         density: 2 min
  |                  ^~~~~
-error TYP001 dimension fields-forms.ozen:40:21-40:25 args=["Volume", "Mass/Count"]: dimension
+error TYP001 dimension fields-forms.ozen:40:21-40:25 args=["Volume", "Mass/Count"]: The dimensions differ (Volume and Mass/Count)
 --> fields-forms.ozen:40
  |         unitWeight: 3 ml
  |                     ^~~~
-error NAM014 duplicateArgument fields-forms.ozen:48:3-48:20 args=["Yam", "axes"]: duplicate argument
+error NAM014 duplicateArgument fields-forms.ozen:48:3-48:20 args=["Yam", "axes"]: axes of Yam is written twice
 --> fields-forms.ozen:48
  |   axes { doneness }
  |   ^~~~~~~~~~~~~~~~~
-error TYP015 type fields-forms.ozen:48:3-48:7 args=["Names", "Section"]: type
+error TYP015 type fields-forms.ozen:48:3-48:7 args=["Names", "Section"]: The types differ (Names and Section)
 --> fields-forms.ozen:48
  |   axes { doneness }
  |   ^~~~
-error NAM023 unknownField fields-forms.ozen:49:3-49:13 args=["ingredient", "structural"]: unknown field
+error NAM023 unknownField fields-forms.ozen:49:3-49:13 args=["ingredient", "structural"]: structural is not a field or a section of ingredient
 --> fields-forms.ozen:49
  |   structural
  |   ^~~~~~~~~~
-error NAM023 unknownField fields-forms.ozen:52:3-52:11 args=["kind", "abstract"]: unknown field
+error NAM023 unknownField fields-forms.ozen:52:3-52:11 args=["kind", "abstract"]: abstract is not a field or a section of kind
 --> fields-forms.ozen:52
  |   abstract
  |   ^~~~~~~~
-error TYP001 dimension fields-forms.ozen:54:14-54:17 args=["Mass", "Time"]: dimension
+error TYP001 dimension fields-forms.ozen:54:14-54:17 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> fields-forms.ozen:54
  |     runTime: 3 g
  |              ^~~
-error TYP001 dimension fields-forms.ozen:55:15-55:19 args=["Length", "Time"]: dimension
+error TYP001 dimension fields-forms.ozen:55:15-55:19 args=["Length", "Time"]: The dimensions differ (Length and Time)
 --> fields-forms.ozen:55
  |     wipeTime: 2 cm
  |               ^~~~
-error TYP028 effectForm fields-forms.ozen:58:13-58:23 args=["mash", "xs: [Food]"]: effect form
+error TYP028 effectForm fields-forms.ozen:58:13-58:23 args=["mash", "xs: [Food]"]: xs: [Food] cannot be written in mash; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> fields-forms.ozen:58
  | action mash(xs: [Food]) -> Mixture {
  |             ^~~~~~~~~~
-error TYP015 type fields-forms.ozen:59:15-59:16 args=["Bool", "Quantity"]: type
+error TYP015 type fields-forms.ozen:59:15-59:16 args=["Bool", "Quantity"]: The types differ (Bool and Quantity)
 --> fields-forms.ozen:59
  |   structural: 3
  |               ^
-error NAM023 unknownField fields-forms.ozen:64:3-64:9 args=["action", "effort"]: unknown field
+error NAM023 unknownField fields-forms.ozen:64:3-64:9 args=["action", "effort"]: effort is not a field or a section of action
 --> fields-forms.ozen:64
  |   effort: 3
  |   ^~~~~~

@@ -11,19 +11,19 @@ menu dinner
     plate perPerson on FlatPlate { %1 }
   serve sweets after main + 2400 s
     plate perPerson on Glass { %2 }
-info SCH009 criticalPath waves.ozen:2:8-2:13 args=["120 s"]: critical path
+info SCH009 criticalPath waves.ozen:2:8-2:13 args=["120 s"]: The critical path is 120 s
 --> waves.ozen:2
  | recipe salad {
  |        ^~~~~
-info SCH009 criticalPath waves.ozen:6:8-6:15 args=["180 s"]: critical path
+info SCH009 criticalPath waves.ozen:6:8-6:15 args=["180 s"]: The critical path is 180 s
 --> waves.ozen:6
  | recipe dessert {
  |        ^~~~~~~
-info SCH009 criticalPath waves.ozen:10:6-10:12 args=["240 s"]: critical path
+info SCH009 criticalPath waves.ozen:10:6-10:12 args=["240 s"]: The critical path is 240 s
 --> waves.ozen:10
  | menu dinner {
  |      ^~~~~~
-info SCH008 longWait waves.ozen:17:32-17:44 args=["dessertPlate", "2520 s"]: long wait
+info SCH008 longWait waves.ozen:17:32-17:44 args=["dessertPlate", "2520 s"]: dessertPlate waits 2520 s before serving
 --> waves.ozen:17
  |     plate perPerson on Glass { dessertPlate }
  |                                ^~~~~~~~~~~~

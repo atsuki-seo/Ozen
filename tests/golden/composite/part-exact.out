@@ -1,32 +1,32 @@
-info SCH009 criticalPath part-exact.ozen:2:8-2:14 args=["0 s"]: critical path
+info SCH009 criticalPath part-exact.ozen:2:8-2:14 args=["0 s"]: The critical path is 0 s
 --> part-exact.ozen:2
  | recipe halves {
  |        ^~~~~~
-error SAF001 undercooked part-exact.ozen:6:3-6:32 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-exact.ozen:6:3-6:32 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-exact.ozen:6
  |   combine([rice / 2, rice / 2])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath part-exact.ozen:8:8-8:18 args=["0 s"]: critical path
+info SCH009 criticalPath part-exact.ozen:8:8-8:18 args=["0 s"]: The critical path is 0 s
 --> part-exact.ozen:8
  | recipe threeParts {
  |        ^~~~~~~~~~
-error SAF001 undercooked part-exact.ozen:12:3-12:42 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-exact.ozen:12:3-12:42 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-exact.ozen:12
  |   combine([rice / 2, rice / 3, rice / 6])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath part-exact.ozen:14:8-14:16 args=["0 s"]: critical path
+info SCH009 criticalPath part-exact.ozen:14:8-14:16 args=["0 s"]: The critical path is 0 s
 --> part-exact.ozen:14
  | recipe splitAll {
  |        ^~~~~~~~
-error SAF001 undercooked part-exact.ozen:19:3-19:24 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-exact.ozen:19:3-19:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-exact.ozen:19
  |   combine([most, rest])
  |   ^~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath part-exact.ozen:21:8-21:18 args=["0 s"]: critical path
+info SCH009 criticalPath part-exact.ozen:21:8-21:18 args=["0 s"]: The critical path is 0 s
 --> part-exact.ozen:21
  | recipe splitWhole {
  |        ^~~~~~~~~~
-error SAF001 undercooked part-exact.ozen:25:21-25:40 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-exact.ozen:25:21-25:40 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-exact.ozen:25
  |   let (all, none) = split(rice, 1200 g)
  |                     ^~~~~~~~~~~~~~~~~~~

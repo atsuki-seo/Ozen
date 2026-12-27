@@ -1,16 +1,16 @@
-info SCH009 criticalPath made-then-changed.ozen:11:8-11:20 args=["180 s"]: critical path
+info SCH009 criticalPath made-then-changed.ozen:11:8-11:20 args=["180 s"]: The critical path is 180 s
 --> made-then-changed.ozen:11
  | recipe washedRadish(servings: Count = 1) {
  |        ^~~~~~~~~~~~
-info SCH009 criticalPath made-then-changed.ozen:15:6-15:12 args=["300 s"]: critical path
+info SCH009 criticalPath made-then-changed.ozen:15:6-15:12 args=["300 s"]: The critical path is 300 s
 --> made-then-changed.ozen:15
  | menu dinner(people: 1) {
  |      ^~~~~~
-error SAF007 soilServed made-then-changed.ozen:19:36-19:43 args=["Radish"]: soil served
+error SAF007 soilServed made-then-changed.ozen:19:36-19:43 args=["Radish"]: The Radish still has soil on it; wash or peel it before serving
 --> made-then-changed.ozen:19
  |     plate perPerson on FlatPlate { muddied }
  |                                    ^~~~~~~
-info SCH009 criticalPath made-then-changed.ozen:22:6-22:10 args=["240 s"]: critical path
+info SCH009 criticalPath made-then-changed.ozen:22:6-22:10 args=["240 s"]: The critical path is 240 s
 --> made-then-changed.ozen:22
  | menu kept(people: 1) {
  |      ^~~~

@@ -1,8 +1,8 @@
-info SCH009 criticalPath recipe-names-kitchen.ozen:2:8-2:13 args=["0 s"]: critical path
+info SCH009 criticalPath recipe-names-kitchen.ozen:2:8-2:13 args=["0 s"]: The critical path is 0 s
 --> recipe-names-kitchen.ozen:2
  | recipe gohan {
  |        ^~~~~
-error NAM008 kitchenReference recipe-names-kitchen.ozen:3:20-3:24 args=["home"]: kitchen reference
+error NAM008 kitchenReference recipe-names-kitchen.ozen:3:20-3:24 args=["home"]: Recipes and menus cannot refer to the kitchen home by name
 --> recipe-names-kitchen.ozen:3
  |   let kitchenRef = home
  |                    ^~~~

@@ -1,4 +1,4 @@
-info SCH009 criticalPath line-allowed.ozen:2:8-2:17 args=["1200 s"]: critical path
+info SCH009 criticalPath line-allowed.ozen:2:8-2:17 args=["1200 s"]: The critical path is 1200 s
 --> line-allowed.ozen:2
  | recipe onionSoup {
  |        ^~~~~~~~~

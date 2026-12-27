@@ -1,8 +1,8 @@
-error SYN016 memberPlacement member-placement.ozen:2:3-2:13 args=["uses"]: member placement
+error SYN016 memberPlacement member-placement.ozen:2:3-2:13 args=["uses"]: uses cannot be written here
 --> member-placement.ozen:2
  |   uses hands
  |   ^~~~~~~~~~
-error SYN016 memberPlacement member-placement.ozen:6:5-6:32 args=["ingredients"]: member placement
+error SYN016 memberPlacement member-placement.ozen:6:5-6:32 args=["ingredients"]: ingredients cannot be written here
 --> member-placement.ozen:6
  |     ingredients { rice: 150 g }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~

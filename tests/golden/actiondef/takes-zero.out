@@ -1,7 +1,7 @@
 schedule dish level=1 cooks=1
   0..0 (0) %2 mark by cook1
   total 0
-error SAF001 undercooked takes-zero.ozen:11:16-11:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked takes-zero.ozen:11:16-11:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> takes-zero.ozen:11
  |   let marked = rice |> mark
  |                ^~~~~~~~~~~~

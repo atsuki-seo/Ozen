@@ -1,8 +1,8 @@
-info SCH009 criticalPath unstated-place-food.ozen:1:8-1:20 args=["120 s"]: critical path
+info SCH009 criticalPath unstated-place-food.ozen:1:8-1:20 args=["120 s"]: The critical path is 120 s
 --> unstated-place-food.ozen:1
  | recipe friedNothing {
  |        ^~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place-food.ozen:2:19-2:29: unstated place
+error TYP024 unstatedPlace unstated-place-food.ozen:2:19-2:29: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place-food.ozen:2
  |   let fried = fry([unstated], 2 min)
  |                   ^~~~~~~~~~

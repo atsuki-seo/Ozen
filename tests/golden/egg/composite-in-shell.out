@@ -1,12 +1,12 @@
-error TYP006 stateRequired composite-in-shell.ozen:3:21-3:22 args=["mix", "x", "x"]: state required
+error TYP006 stateRequired composite-in-shell.ozen:3:21-3:22 args=["mix", "x", "x"]: x is not in the state that mix needs for x
 --> composite-in-shell.ozen:3
  |     let mixed = mix(x)
  |                     ^
-info SCH009 criticalPath composite-in-shell.ozen:6:8-6:18 args=["120 s"]: critical path
+info SCH009 criticalPath composite-in-shell.ozen:6:8-6:18 args=["120 s"]: The critical path is 120 s
 --> composite-in-shell.ozen:6
  | recipe stirredEgg {
  |        ^~~~~~~~~~
-error SAF001 undercooked composite-in-shell.ozen:8:17-8:28 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked composite-in-shell.ozen:8:17-8:28 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> composite-in-shell.ozen:8
  |   let stirred = egg |> stir
  |                 ^~~~~~~~~~~

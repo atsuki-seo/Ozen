@@ -1,11 +1,11 @@
 ir gohan
   %1 = in rice : Rice 400 ml
   %2 = op wash %1 : Rice -> Rice<surface has wet> 400 ml [hands, Washing; 60..180 s]
-info SCH009 criticalPath qualified-unit.ozen:3:8-3:13 args=["180 s"]: critical path
+info SCH009 criticalPath qualified-unit.ozen:3:8-3:13 args=["180 s"]: The critical path is 180 s
 --> qualified-unit.ozen:3
  | recipe gohan {
  |        ^~~~~
-error SAF001 undercooked qualified-unit.ozen:5:16-5:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked qualified-unit.ozen:5:16-5:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> qualified-unit.ozen:5
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

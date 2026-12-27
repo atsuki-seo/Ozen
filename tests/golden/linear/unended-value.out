@@ -1,28 +1,28 @@
-info ASM007 provisionalValue unended-value.ozen:7:21-7:32 args=["peel"]: provisional value
+info ASM007 provisionalValue unended-value.ozen:7:21-7:32 args=["peel"]: The time to peel is a provisional value
 --> unended-value.ozen:7
  |   let onionPeeled = peel(onion)
  |                     ^~~~~~~~~~~
-error LIN006 unended unended-value.ozen:8:7-8:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+error LIN006 unended unended-value.ozen:8:7-8:19 args=["carrotPeeled", "Carrot<skin: removed>"]: carrotPeeled (Carrot<skin: removed>) never ends: serve it, give it to a step, store it or discard it
 --> unended-value.ozen:8
  |   let carrotPeeled = peel(carrot)
  |       ^~~~~~~~~~~~
-info ASM007 provisionalValue unended-value.ozen:9:16-9:45 args=["cut"]: provisional value
+info ASM007 provisionalValue unended-value.ozen:9:16-9:45 args=["cut"]: The time to cut is a provisional value
 --> unended-value.ozen:9
  |   let sliced = cut(onionPeeled, slice, 2 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment unended-value.ozen:11:6-11:12: unlimited equipment
+info ASM004 unlimitedEquipment unended-value.ozen:11:6-11:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> unended-value.ozen:11
  | menu dinner(people: 2) {
  |      ^~~~~~
-info SCH009 criticalPath unended-value.ozen:11:6-11:12 args=["360 s"]: critical path
+info SCH009 criticalPath unended-value.ozen:11:6-11:12 args=["360 s"]: The critical path is 360 s
 --> unended-value.ozen:11
  | menu dinner(people: 2) {
  |      ^~~~~~
-error LIN006 unended unended-value.ozen:13:7-13:16 args=["spareTofu", "Tofu"]: unended
+error LIN006 unended unended-value.ozen:13:7-13:16 args=["spareTofu", "Tofu"]: spareTofu (Tofu) never ends: serve it, give it to a step, store it or discard it
 --> unended-value.ozen:13
  |   let spareTofu = buy Tofu 100 g
  |       ^~~~~~~~~
-info ASM007 provisionalValue unended-value.ozen:15:5-15:44 args=["plate"]: provisional value
+info ASM007 provisionalValue unended-value.ozen:15:5-15:44 args=["plate"]: The time to plate is a provisional value
 --> unended-value.ozen:15
  |     plate perPerson on SmallPlate { salad }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,16 +1,16 @@
-info SCH009 criticalPath forward-reference.ozen:1:6-1:12 args=["180 s"]: critical path
+info SCH009 criticalPath forward-reference.ozen:1:6-1:12 args=["180 s"]: The critical path is 180 s
 --> forward-reference.ozen:1
  | menu dinner {
  |      ^~~~~~
-error SAF001 undercooked forward-reference.ozen:2:20-2:30 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked forward-reference.ozen:2:20-2:30 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> forward-reference.ozen:2
  |   let curryPlate = make curry
  |                    ^~~~~~~~~~
-info SCH009 criticalPath forward-reference.ozen:4:8-4:13 args=["180 s"]: critical path
+info SCH009 criticalPath forward-reference.ozen:4:8-4:13 args=["180 s"]: The critical path is 180 s
 --> forward-reference.ozen:4
  | recipe curry {
  |        ^~~~~
-error SAF001 undercooked forward-reference.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked forward-reference.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> forward-reference.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

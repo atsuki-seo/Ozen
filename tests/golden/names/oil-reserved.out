@@ -1,8 +1,8 @@
-error NAM024 reservedName oil-reserved.ozen:2:1-5:2 args=["Oil"]: reserved name
+error NAM024 reservedName oil-reserved.ozen:2:1-5:2 args=["Oil"]: Oil is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> oil-reserved.ozen:2
  | ingredient Oil {
  | ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath oil-reserved.ozen:6:8-6:15 args=["360 s"]: critical path
+info SCH009 criticalPath oil-reserved.ozen:6:8-6:15 args=["360 s"]: The critical path is 360 s
 --> oil-reserved.ozen:6
  | recipe karaage {
  |        ^~~~~~~

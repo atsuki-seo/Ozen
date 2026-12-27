@@ -1,48 +1,48 @@
-info EST007 estimatesOverride codes-stay.ozen:2:1-2:55 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride codes-stay.ozen:2:1-2:55 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> codes-stay.ozen:2
  | property riseTime = { low: 10 min/L, tepid: 20 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST003 unknownEstimatesField codes-stay.ozen:2:38-2:43 args=["riseTime", "tepid"]: unknown estimates field
+warning EST003 unknownEstimatesField codes-stay.ozen:2:38-2:43 args=["riseTime", "tepid"]: tepid is not a field of riseTime in the estimates, so this ingredient has no estimates
 --> codes-stay.ozen:2
  | property riseTime = { low: 10 min/L, tepid: 20 min/L }
  |                                      ^~~~~
-error TYP008 axisDefinition codes-stay.ozen:3:40-3:48 args=["unreachable", "ripeness", "overripe"]: axis definition
+error TYP008 axisDefinition codes-stay.ozen:3:40-3:48 args=["unreachable", "ripeness", "overripe"]: The axis ripeness is not consistent (unreachable: overripe)
 --> codes-stay.ozen:3
  | axis ripeness : ordered { green, ripe, overripe }
  |                                        ^~~~~~~~
-warning EST003 unknownEstimatesField codes-stay.ozen:10:9-10:13 args=["ingredient.heating", "rest"]: unknown estimates field
+warning EST003 unknownEstimatesField codes-stay.ozen:10:9-10:13 args=["ingredient.heating", "rest"]: rest is not a field of ingredient.heating in the estimates, so this ingredient has no estimates
 --> codes-stay.ozen:10
  |         rest: 2 min
  |         ^~~~
-warning EST006 duplicateEstimates codes-stay.ozen:15:1-19:2 args=["Papaya"]: duplicate estimates
+warning EST006 duplicateEstimates codes-stay.ozen:15:1-19:2 args=["Papaya"]: Papaya has more than one estimates section, so it has no estimates
 --> codes-stay.ozen:15
  | extend ingredient Papaya {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST006 duplicateEstimates codes-stay.ozen:20:1-24:2 args=["Papaya"]: duplicate estimates
+warning EST006 duplicateEstimates codes-stay.ozen:20:1-24:2 args=["Papaya"]: Papaya has more than one estimates section, so it has no estimates
 --> codes-stay.ozen:20
  | extend ingredient Papaya {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP008 axisDefinition codes-stay.ozen:26:1-26:78 args=["contradiction", "ripeness", "green"]: axis definition
+error TYP008 axisDefinition codes-stay.ozen:26:1-26:78 args=["contradiction", "ripeness", "green"]: The axis ripeness is not consistent (contradiction: green)
 --> codes-stay.ozen:26
  | action unripen(x: Food<ripeness >= ripe>) -> x<ripeness: green> { takes 0 s }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG014 checkCodeDuplicate codes-stay.ozen:29:3-29:43 args=["TYP900"]: check code duplicate
+error PKG014 checkCodeDuplicate codes-stay.ozen:29:3-29:43 args=["TYP900"]: The check code TYP900 is already used
 --> codes-stay.ozen:29
  |   check TYP900 again: cooks >= 1 else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP017 annotationTarget codes-stay.ozen:38:30-38:37 args=["frozen"]: annotation target
+error TYP017 annotationTarget codes-stay.ozen:38:30-38:37 args=["frozen"]: @frozen cannot be attached here
 --> codes-stay.ozen:38
  |   let ripe = papaya |> ripen @frozen
  |                              ^~~~~~~
-error TYP006 stateRequired codes-stay.ozen:39:16-39:20 args=["peel", "x", "ripe"]: state required
+error TYP006 stateRequired codes-stay.ozen:39:16-39:20 args=["peel", "x", "ripe"]: ripe is not in the state that peel needs for x
 --> codes-stay.ozen:39
  |   let peeled = ripe |> peel @sameVessel
  |                ^~~~
-error TYP017 annotationTarget codes-stay.ozen:39:29-39:40 args=["sameVessel"]: annotation target
+error TYP017 annotationTarget codes-stay.ozen:39:29-39:40 args=["sameVessel"]: @sameVessel cannot be attached here
 --> codes-stay.ozen:39
  |   let peeled = ripe |> peel @sameVessel
  |                             ^~~~~~~~~~~
-error NAM004 duplicateDefinition codes-stay.ozen:41:1-46:2 args=["papaya"]: duplicate definition
+error NAM004 duplicateDefinition codes-stay.ozen:41:1-46:2 args=["papaya"]: papaya is defined twice
 --> codes-stay.ozen:41
  | recipe papaya {
  | ^~~~~~~~~~~~~~~

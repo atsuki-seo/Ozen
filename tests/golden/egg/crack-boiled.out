@@ -1,8 +1,8 @@
-info SCH009 criticalPath crack-boiled.ozen:1:8-1:17 args=["1230 s"]: critical path
+info SCH009 criticalPath crack-boiled.ozen:1:8-1:17 args=["1230 s"]: The critical path is 1230 s
 --> crack-boiled.ozen:1
  | recipe boiledEgg {
  |        ^~~~~~~~~
-error TYP006 stateRequired crack-boiled.ozen:4:17-4:23 args=["crack", "x", "boiled"]: state required
+error TYP006 stateRequired crack-boiled.ozen:4:17-4:23 args=["crack", "x", "boiled"]: boiled is not in the state that crack needs for x
 --> crack-boiled.ozen:4
  |   let cracked = boiled |> crack
  |                 ^~~~~~

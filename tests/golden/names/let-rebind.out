@@ -1,12 +1,12 @@
-info SCH009 criticalPath let-rebind.ozen:1:8-1:13 args=["1980 s"]: critical path
+info SCH009 criticalPath let-rebind.ozen:1:8-1:13 args=["1980 s"]: The critical path is 1980 s
 --> let-rebind.ozen:1
  | recipe gohan {
  |        ^~~~~
-error NAM003 rebind let-rebind.ozen:4:7-4:13 args=["washed"]: rebind
+error NAM003 rebind let-rebind.ozen:4:7-4:13 args=["washed"]: washed is already bound
 --> let-rebind.ozen:4
  |   let washed = soak(washed)
  |       ^~~~~~
-error SAF001 undercooked let-rebind.ozen:4:16-4:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked let-rebind.ozen:4:16-4:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> let-rebind.ozen:4
  |   let washed = soak(washed)
  |                ^~~~~~~~~~~~

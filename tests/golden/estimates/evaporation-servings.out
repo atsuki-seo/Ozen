@@ -1,69 +1,69 @@
-info ASM002 noPlating evaporation-servings.ozen:17:8-17:12 args=["soup"]: no plating
+info ASM002 noPlating evaporation-servings.ozen:17:8-17:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> evaporation-servings.ozen:17
  | recipe soup(servings: 1) {
  |        ^~~~
-info ASM004 unlimitedEquipment evaporation-servings.ozen:17:8-17:12: unlimited equipment
+info ASM004 unlimitedEquipment evaporation-servings.ozen:17:8-17:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> evaporation-servings.ozen:17
  | recipe soup(servings: 1) {
  |        ^~~~
-info ASM005 defaultServings evaporation-servings.ozen:17:8-17:12 args=["1"]: default servings
+info ASM005 defaultServings evaporation-servings.ozen:17:8-17:12 args=["1"]: No servings were given, so 1 were assumed
 --> evaporation-servings.ozen:17
  | recipe soup(servings: 1) {
  |        ^~~~
-info SCH009 criticalPath evaporation-servings.ozen:17:8-17:12 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-servings.ozen:17:8-17:12 args=["15780 s"]: The critical path is 15780 s
 --> evaporation-servings.ozen:17
  | recipe soup(servings: 1) {
  |        ^~~~
-warning EST015 liquidBoilsAway evaporation-servings.ozen:19:14-19:91 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-servings.ozen:19:14-19:91 args=["simmer", "15480 s", "3960..15480 s"]: simmer uncovered for 15480 s boils its liquid away, which lasts 3960..15480 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-servings.ozen:19
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:48 args=["cut"]: provisional value
+info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:48 args=["cut"]: The time to cut is a provisional value
 --> evaporation-servings.ozen:19
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:28 args=["peel"]: provisional value
+info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:28 args=["peel"]: The time to peel is a provisional value
 --> evaporation-servings.ozen:19
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |               ^~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=6
 exit 0
-info ASM002 noPlating evaporation-servings.ozen:17:8-17:12 args=["soup"]: no plating
+info ASM002 noPlating evaporation-servings.ozen:17:8-17:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> evaporation-servings.ozen:17
  | recipe soup(servings: 1) {
  |        ^~~~
-info ASM004 unlimitedEquipment evaporation-servings.ozen:17:8-17:12: unlimited equipment
+info ASM004 unlimitedEquipment evaporation-servings.ozen:17:8-17:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> evaporation-servings.ozen:17
  | recipe soup(servings: 1) {
  |        ^~~~
-info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:48 args=["cut"]: provisional value
+info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:48 args=["cut"]: The time to cut is a provisional value
 --> evaporation-servings.ozen:19
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:28 args=["peel"]: provisional value
+info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:28 args=["peel"]: The time to peel is a provisional value
 --> evaporation-servings.ozen:19
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |               ^~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=4
 exit 0
-info ASM002 noPlating evaporation-servings.ozen:17:8-17:12 args=["soup"]: no plating
+info ASM002 noPlating evaporation-servings.ozen:17:8-17:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> evaporation-servings.ozen:17
  | recipe soup(servings: 1) {
  |        ^~~~
-info ASM005 defaultServings evaporation-servings.ozen:17:8-17:12 args=["1"]: default servings
+info ASM005 defaultServings evaporation-servings.ozen:17:8-17:12 args=["1"]: No servings were given, so 1 were assumed
 --> evaporation-servings.ozen:17
  | recipe soup(servings: 1) {
  |        ^~~~
-warning EST015 liquidBoilsAway evaporation-servings.ozen:19:14-19:91 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-servings.ozen:19:14-19:91 args=["simmer", "15480 s", "3960..15480 s"]: simmer uncovered for 15480 s boils its liquid away, which lasts 3960..15480 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-servings.ozen:19
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:48 args=["cut"]: provisional value
+info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:48 args=["cut"]: The time to cut is a provisional value
 --> evaporation-servings.ozen:19
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:28 args=["peel"]: provisional value
+info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:28 args=["peel"]: The time to peel is a provisional value
 --> evaporation-servings.ozen:19
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |               ^~~~~~~~~~~~~

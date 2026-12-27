@@ -1,28 +1,28 @@
-error TYP024 unstatedPlace kitchen-written-field.ozen:7:32-7:42: unstated place
+error TYP024 unstatedPlace kitchen-written-field.ozen:7:32-7:42: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> kitchen-written-field.ozen:7
  |     pan: FryingPan { capacity: [unstated] }
  |                                ^~~~~~~~~~
-error TYP001 dimension kitchen-written-field.ozen:8:26-8:31 args=["Time", "Volume"]: dimension
+error TYP001 dimension kitchen-written-field.ozen:8:26-8:31 args=["Time", "Volume"]: The dimensions differ (Time and Volume)
 --> kitchen-written-field.ozen:8
  |     pot: Pot { capacity: 3 min }
  |                          ^~~~~
-info ASM002 noPlating kitchen-written-field.ozen:11:8-11:12 args=["main"]: no plating
+info ASM002 noPlating kitchen-written-field.ozen:11:8-11:12 args=["main"]: main has no plating, so it is scheduled only up to cooking
 --> kitchen-written-field.ozen:11
  | recipe main {
  |        ^~~~
-info ASM007 provisionalValue kitchen-written-field.ozen:15:3-15:16 args=["discard"]: provisional value
+info ASM007 provisionalValue kitchen-written-field.ozen:15:3-15:16 args=["discard"]: The time to discard is a provisional value
 --> kitchen-written-field.ozen:15
  |   discard(rice)
  |   ^~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-written-field.ozen:16:6-16:26 args=["kitchen.pan.capacity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-written-field.ozen:16:6-16:26 args=["kitchen.pan.capacity"]: kitchen.pan.capacity depends on the kitchen
 --> kitchen-written-field.ozen:16
  |   if kitchen.pan.capacity > 3 g {
  |      ^~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-written-field.ozen:19:6-19:26 args=["kitchen.pot.capacity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-written-field.ozen:19:6-19:26 args=["kitchen.pot.capacity"]: kitchen.pot.capacity depends on the kitchen
 --> kitchen-written-field.ozen:19
  |   if kitchen.pot.capacity > 3 l {
  |      ^~~~~~~~~~~~~~~~~~~~
-error NAM011 unknownUnit kitchen-written-field.ozen:19:29-19:32 args=["l", "g"]: unknown unit
+error NAM011 unknownUnit kitchen-written-field.ozen:19:29-19:32 args=["l", "g"]: The unit l is not defined
 --> kitchen-written-field.ozen:19
  |   if kitchen.pot.capacity > 3 l {
  |                             ^~~

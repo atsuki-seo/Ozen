@@ -1,28 +1,28 @@
-info SCH009 criticalPath evaporation-uncovered.ozen:2:8-2:14 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-uncovered.ozen:2:8-2:14 args=["15780 s"]: The critical path is 15780 s
 --> evaporation-uncovered.ozen:2
  | recipe longer {
  |        ^~~~~~
-warning EST015 liquidBoilsAway evaporation-uncovered.ozen:4:14-4:91 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-uncovered.ozen:4:14-4:91 args=["simmer", "15480 s", "3960..15480 s"]: simmer uncovered for 15480 s boils its liquid away, which lasts 3960..15480 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-uncovered.ozen:4
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-uncovered.ozen:6:8-6:16 args=["15750 s"]: critical path
+info SCH009 criticalPath evaporation-uncovered.ozen:6:8-6:16 args=["15750 s"]: The critical path is 15750 s
 --> evaporation-uncovered.ozen:6
  | recipe atTheEnd {
  |        ^~~~~~~~
-info SCH009 criticalPath evaporation-uncovered.ozen:10:8-10:14 args=["15900 s"]: critical path
+info SCH009 criticalPath evaporation-uncovered.ozen:10:8-10:14 args=["15900 s"]: The critical path is 15900 s
 --> evaporation-uncovered.ozen:10
  | recipe across {
  |        ^~~~~~
-info SCH009 criticalPath evaporation-uncovered.ozen:14:8-14:18 args=["17450 s"]: critical path
+info SCH009 criticalPath evaporation-uncovered.ozen:14:8-14:18 args=["17450 s"]: The critical path is 17450 s
 --> evaporation-uncovered.ozen:14
  | recipe roundedEnd {
  |        ^~~~~~~~~~
-info SCH009 criticalPath evaporation-uncovered.ozen:18:8-18:23 args=["17451 s"]: critical path
+info SCH009 criticalPath evaporation-uncovered.ozen:18:8-18:23 args=["17451 s"]: The critical path is 17451 s
 --> evaporation-uncovered.ozen:18
  | recipe aboveRoundedEnd {
  |        ^~~~~~~~~~~~~~~
-warning EST015 liquidBoilsAway evaporation-uncovered.ozen:20:14-20:91 args=["simmer", "17151 s", "4380..17160 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-uncovered.ozen:20:14-20:91 args=["simmer", "17151 s", "4380..17160 s"]: simmer uncovered for 17151 s boils its liquid away, which lasts 4380..17160 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-uncovered.ozen:20
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(17151 s, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

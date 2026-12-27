@@ -1,11 +1,11 @@
 recipe yakiniku
   karubi : Karubi 300 g
   %1 = cut(karubi, style: slice) : Karubi<form: pieces(slice, 3 mm)> 300 g
-info SCH009 criticalPath alias-name-in-diag.ozen:2:8-2:16 args=["180 s"]: critical path
+info SCH009 criticalPath alias-name-in-diag.ozen:2:8-2:16 args=["180 s"]: The critical path is 180 s
 --> alias-name-in-diag.ozen:2
  | recipe yakiniku {
  |        ^~~~~~~~
-error SAF001 undercooked alias-name-in-diag.ozen:4:16-4:41 args=["Karubi", "raw"]: undercooked
+error SAF001 undercooked alias-name-in-diag.ozen:4:16-4:41 args=["Karubi", "raw"]: Karubi is undercooked (raw)
 --> alias-name-in-diag.ozen:4
  |   let sliced = cut(karubi, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~

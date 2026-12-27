@@ -1,16 +1,16 @@
-info ASM004 unlimitedEquipment relative-import.ozen:10:6-10:12: unlimited equipment
+info ASM004 unlimitedEquipment relative-import.ozen:10:6-10:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> relative-import.ozen:10
  | menu dinner(people: 2) {
  |      ^~~~~~
-info SCH009 criticalPath relative-import.ozen:10:6-10:12 args=["360 s"]: critical path
+info SCH009 criticalPath relative-import.ozen:10:6-10:12 args=["360 s"]: The critical path is 360 s
 --> relative-import.ozen:10
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue relative-import.ozen:13:5-13:45 args=["plate"]: provisional value
+info ASM007 provisionalValue relative-import.ozen:13:5-13:45 args=["plate"]: The time to plate is a provisional value
 --> relative-import.ozen:13
  |     plate perPerson on SoupBowl { simmered }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged relative-import.ozen:23:18-23:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged relative-import.ozen:23:18-23:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> relative-import.ozen:23
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~

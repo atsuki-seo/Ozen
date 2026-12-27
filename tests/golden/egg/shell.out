@@ -10,31 +10,31 @@ recipe twice
   egg : Egg 1 pcs
   %1 = crack(egg) : Egg<shell: open> 1 pcs
   %2 = crack(%1) : Egg<shell: open> 1 pcs
-info SCH009 criticalPath shell.ozen:2:8-2:16 args=["210 s"]: critical path
+info SCH009 criticalPath shell.ozen:2:8-2:16 args=["210 s"]: The critical path is 210 s
 --> shell.ozen:2
  | recipe omelette {
  |        ^~~~~~~~
-info SCH009 criticalPath shell.ozen:7:8-7:15 args=["180 s"]: critical path
+info SCH009 criticalPath shell.ozen:7:8-7:15 args=["180 s"]: The critical path is 180 s
 --> shell.ozen:7
  | recipe inShell {
  |        ^~~~~~~
-error SAF001 undercooked shell.ozen:9:16-9:39 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked shell.ozen:9:16-9:39 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> shell.ozen:9
  |   let sliced = egg |> cut(slice, 5 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired shell.ozen:9:16-9:19 args=["cut", "x", "egg"]: state required
+error TYP006 stateRequired shell.ozen:9:16-9:19 args=["cut", "x", "egg"]: egg is not in the state that cut needs for x
 --> shell.ozen:9
  |   let sliced = egg |> cut(slice, 5 mm)
  |                ^~~
-info SCH009 criticalPath shell.ozen:11:8-11:13 args=["60 s"]: critical path
+info SCH009 criticalPath shell.ozen:11:8-11:13 args=["60 s"]: The critical path is 60 s
 --> shell.ozen:11
  | recipe twice {
  |        ^~~~~
-error SAF001 undercooked shell.ozen:13:15-13:36 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked shell.ozen:13:15-13:36 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> shell.ozen:13
  |   let again = egg |> crack |> crack
  |               ^~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired shell.ozen:13:15-13:27 args=["crack", "x", "egg |> crack"]: state required
+error TYP006 stateRequired shell.ozen:13:15-13:27 args=["crack", "x", "egg |> crack"]: egg |> crack is not in the state that crack needs for x
 --> shell.ozen:13
  |   let again = egg |> crack |> crack
  |               ^~~~~~~~~~~~

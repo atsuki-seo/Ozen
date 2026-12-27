@@ -1,8 +1,8 @@
-error MAC005 internalLimit internal-people-over.ozen:1:1-1:1 args=["people", "9999"]: internal limit
+error MAC005 internalLimit internal-people-over.ozen:1:1-1:1 args=["people", "9999"]: This input reaches the limit people of 9999 inside the checker, so the result is not complete
 --> internal-people-over.ozen:1
  | // args: check --entry dinner --kitchen home
  | ^
-info ASM007 provisionalValue internal-people-over.ozen:5:5-5:43 args=["plate"]: provisional value
+info ASM007 provisionalValue internal-people-over.ozen:5:5-5:43 args=["plate"]: The time to plate is a provisional value
 --> internal-people-over.ozen:5
  |     plate perPerson on FlatPlate { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

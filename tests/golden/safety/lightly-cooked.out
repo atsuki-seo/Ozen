@@ -1,146 +1,146 @@
-info SCH009 criticalPath lightly-cooked.ozen:18:8-18:15 args=["720 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:18:8-18:15 args=["720 s"]: The critical path is 720 s
 --> lightly-cooked.ozen:18
  | recipe softEgg {
  |        ^~~~~~~
-info EST016 heatingNotJudged lightly-cooked.ozen:23:14-23:69 args=["parboil", "Egg", "par"]: heating not judged
+info EST016 heatingNotJudged lightly-cooked.ozen:23:14-23:69 args=["parboil", "Egg", "par"]: parboil is not checked against the estimates for Egg at par, for which they have no heating data; check that it is cooked through
 --> lightly-cooked.ozen:23
  |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> lightly-cooked.ozen:23
  |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: The critical path is 30 s
 --> lightly-cooked.ozen:25
  | recipe crackedEgg {
  |        ^~~~~~~~~~
-error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> lightly-cooked.ozen:29
  |   let cracked = crack(egg)
  |                 ^~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: The critical path is 660 s
 --> lightly-cooked.ozen:31
  | recipe blanchedScallop {
  |        ^~~~~~~~~~~~~~~
-info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: heating not judged
+info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: parboil is not checked against the estimates for Scallop at par, for which they have no heating data; check that it is cooked through
 --> lightly-cooked.ozen:36
  |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: The critical path is 60 s
 --> lightly-cooked.ozen:38
  | recipe rawOyster {
  |        ^~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: The critical path is 720 s
 --> lightly-cooked.ozen:46
  | recipe blanchedChicken {
  |        ^~~~~~~~~~~~~~~
-error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: undercooked
+error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: Chicken is undercooked (par)
 --> lightly-cooked.ozen:51
  |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: The critical path is 180 s
 --> lightly-cooked.ozen:53
  | recipe friedBeef {
  |        ^~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=1 infos=8
 exit 1
-info SAF002 fixedSeverity lightly-cooked.ozen:1:1-1:1 args=["lightlyCooked"]: fixed severity
+info SAF002 fixedSeverity lightly-cooked.ozen:1:1-1:1 args=["lightlyCooked"]: The severity of lightlyCooked cannot be changed
 --> lightly-cooked.ozen:1
  | // args: check
  | ^
-info SCH009 criticalPath lightly-cooked.ozen:18:8-18:15 args=["720 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:18:8-18:15 args=["720 s"]: The critical path is 720 s
 --> lightly-cooked.ozen:18
  | recipe softEgg {
  |        ^~~~~~~
-info EST016 heatingNotJudged lightly-cooked.ozen:23:14-23:69 args=["parboil", "Egg", "par"]: heating not judged
+info EST016 heatingNotJudged lightly-cooked.ozen:23:14-23:69 args=["parboil", "Egg", "par"]: parboil is not checked against the estimates for Egg at par, for which they have no heating data; check that it is cooked through
 --> lightly-cooked.ozen:23
  |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> lightly-cooked.ozen:23
  |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: The critical path is 30 s
 --> lightly-cooked.ozen:25
  | recipe crackedEgg {
  |        ^~~~~~~~~~
-error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> lightly-cooked.ozen:29
  |   let cracked = crack(egg)
  |                 ^~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: The critical path is 660 s
 --> lightly-cooked.ozen:31
  | recipe blanchedScallop {
  |        ^~~~~~~~~~~~~~~
-info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: heating not judged
+info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: parboil is not checked against the estimates for Scallop at par, for which they have no heating data; check that it is cooked through
 --> lightly-cooked.ozen:36
  |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: The critical path is 60 s
 --> lightly-cooked.ozen:38
  | recipe rawOyster {
  |        ^~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: The critical path is 720 s
 --> lightly-cooked.ozen:46
  | recipe blanchedChicken {
  |        ^~~~~~~~~~~~~~~
-error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: undercooked
+error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: Chicken is undercooked (par)
 --> lightly-cooked.ozen:51
  |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: The critical path is 180 s
 --> lightly-cooked.ozen:53
  | recipe friedBeef {
  |        ^~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=1 infos=9
 exit 1
-info SAF002 fixedSeverity lightly-cooked.ozen:1:1-1:1 args=["SAF"]: fixed severity
+info SAF002 fixedSeverity lightly-cooked.ozen:1:1-1:1 args=["SAF"]: The severity of SAF cannot be changed
 --> lightly-cooked.ozen:1
  | // args: check
  | ^
-info SCH009 criticalPath lightly-cooked.ozen:18:8-18:15 args=["720 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:18:8-18:15 args=["720 s"]: The critical path is 720 s
 --> lightly-cooked.ozen:18
  | recipe softEgg {
  |        ^~~~~~~
-info EST016 heatingNotJudged lightly-cooked.ozen:23:14-23:69 args=["parboil", "Egg", "par"]: heating not judged
+info EST016 heatingNotJudged lightly-cooked.ozen:23:14-23:69 args=["parboil", "Egg", "par"]: parboil is not checked against the estimates for Egg at par, for which they have no heating data; check that it is cooked through
 --> lightly-cooked.ozen:23
  |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked lightly-cooked.ozen:23:14-23:69 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> lightly-cooked.ozen:23
  |   let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:25:8-25:18 args=["30 s"]: The critical path is 30 s
 --> lightly-cooked.ozen:25
  | recipe crackedEgg {
  |        ^~~~~~~~~~
-error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked lightly-cooked.ozen:29:17-29:27 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> lightly-cooked.ozen:29
  |   let cracked = crack(egg)
  |                 ^~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:31:8-31:23 args=["660 s"]: The critical path is 660 s
 --> lightly-cooked.ozen:31
  | recipe blanchedScallop {
  |        ^~~~~~~~~~~~~~~
-info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: heating not judged
+info EST016 heatingNotJudged lightly-cooked.ozen:36:18-36:66 args=["parboil", "Scallop", "par"]: parboil is not checked against the estimates for Scallop at par, for which they have no heating data; check that it is cooked through
 --> lightly-cooked.ozen:36
  |   let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:38:8-38:17 args=["60 s"]: The critical path is 60 s
 --> lightly-cooked.ozen:38
  | recipe rawOyster {
  |        ^~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:46:8-46:23 args=["720 s"]: The critical path is 720 s
 --> lightly-cooked.ozen:46
  | recipe blanchedChicken {
  |        ^~~~~~~~~~~~~~~
-error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: undercooked
+error SAF001 undercooked lightly-cooked.ozen:51:18-51:66 args=["Chicken", "par"]: Chicken is undercooked (par)
 --> lightly-cooked.ozen:51
  |   let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: critical path
+info SCH009 criticalPath lightly-cooked.ozen:53:8-53:17 args=["180 s"]: The critical path is 180 s
 --> lightly-cooked.ozen:53
  | recipe friedBeef {
  |        ^~~~~~~~~

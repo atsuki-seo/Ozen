@@ -1,12 +1,12 @@
-error TYP001 dimension default-unchecked.ozen:1:40-1:44 args=["Volume", "Time"]: dimension
+error TYP001 dimension default-unchecked.ozen:1:40-1:44 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> default-unchecked.ozen:1
  | action slowChill(x: Food, time: Time = 3 ml) -> x {
  |                                        ^~~~
-error TYP001 dimension default-unchecked.ozen:5:41-5:45 args=["Volume", "Time"]: dimension
+error TYP001 dimension default-unchecked.ozen:5:41-5:45 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> default-unchecked.ozen:5
  | action quickChill(x: Food, time: Time = 3 ml) -> x {
  |                                         ^~~~
-info SCH009 criticalPath default-unchecked.ozen:10:8-10:17 args=["9 s"]: critical path
+info SCH009 criticalPath default-unchecked.ozen:10:8-10:17 args=["9 s"]: The critical path is 9 s
 --> default-unchecked.ozen:10
  | recipe hiyayakko {
  |        ^~~~~~~~~

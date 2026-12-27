@@ -1,32 +1,32 @@
-info ASM004 unlimitedEquipment pick-kind.ozen:10:6-10:11: unlimited equipment
+info ASM004 unlimitedEquipment pick-kind.ozen:10:6-10:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> pick-kind.ozen:10
  | menu lunch(people: 6) {
  |      ^~~~~
-info ASM007 provisionalValue pick-kind.ozen:13:5-13:44 args=["plate"]: provisional value
+info ASM007 provisionalValue pick-kind.ozen:13:5-13:44 args=["plate"]: The time to plate is a provisional value
 --> pick-kind.ozen:13
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown pick-kind.ozen:16:9-16:14 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown pick-kind.ozen:16:9-16:14 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> pick-kind.ozen:16
  | options today {
  |         ^~~~~
-error TYP013 axisValue pick-kind.ozen:17:28-17:33 args=["Pick", "lunch"]: axis value
+error TYP013 axisValue pick-kind.ozen:17:28-17:33 args=["Pick", "lunch"]: Pick has no value lunch
 --> pick-kind.ozen:17
  |   diners: [Diner { picks: [lunch] }, Diner { picks: [FlatPlate] }, Diner { picks: [Stove] }, Diner { picks: [Liquid] }, Diner { picks: [Curry] }, Diner { picks: [Naan] }]
  |                            ^~~~~
-error TYP013 axisValue pick-kind.ozen:17:54-17:63 args=["Pick", "FlatPlate"]: axis value
+error TYP013 axisValue pick-kind.ozen:17:54-17:63 args=["Pick", "FlatPlate"]: Pick has no value FlatPlate
 --> pick-kind.ozen:17
  |   diners: [Diner { picks: [lunch] }, Diner { picks: [FlatPlate] }, Diner { picks: [Stove] }, Diner { picks: [Liquid] }, Diner { picks: [Curry] }, Diner { picks: [Naan] }]
  |                                                      ^~~~~~~~~
-error TYP013 axisValue pick-kind.ozen:17:84-17:89 args=["Pick", "Stove"]: axis value
+error TYP013 axisValue pick-kind.ozen:17:84-17:89 args=["Pick", "Stove"]: Pick has no value Stove
 --> pick-kind.ozen:17
  |   diners: [Diner { picks: [lunch] }, Diner { picks: [FlatPlate] }, Diner { picks: [Stove] }, Diner { picks: [Liquid] }, Diner { picks: [Curry] }, Diner { picks: [Naan] }]
  |                                                                                    ^~~~~
-error TYP013 axisValue pick-kind.ozen:17:110-17:116 args=["Pick", "Liquid"]: axis value
+error TYP013 axisValue pick-kind.ozen:17:110-17:116 args=["Pick", "Liquid"]: Pick has no value Liquid
 --> pick-kind.ozen:17
  |   diners: [Diner { picks: [lunch] }, Diner { picks: [FlatPlate] }, Diner { picks: [Stove] }, Diner { picks: [Liquid] }, Diner { picks: [Curry] }, Diner { picks: [Naan] }]
  |                                                                                                              ^~~~~~
-error TYP013 axisValue pick-kind.ozen:17:137-17:142 args=["Pick", "Curry"]: axis value
+error TYP013 axisValue pick-kind.ozen:17:137-17:142 args=["Pick", "Curry"]: Pick has no value Curry
 --> pick-kind.ozen:17
  |   diners: [Diner { picks: [lunch] }, Diner { picks: [FlatPlate] }, Diner { picks: [Stove] }, Diner { picks: [Liquid] }, Diner { picks: [Curry] }, Diner { picks: [Naan] }]
  |                                                                                                                                         ^~~~~

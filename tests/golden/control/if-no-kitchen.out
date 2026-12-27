@@ -1,22 +1,22 @@
 recipe roastPork
   pork : Pork 200 g
-info ASM002 noPlating if-no-kitchen.ozen:2:8-2:17 args=["roastPork"]: no plating
+info ASM002 noPlating if-no-kitchen.ozen:2:8-2:17 args=["roastPork"]: roastPork has no plating, so it is scheduled only up to cooking
 --> if-no-kitchen.ozen:2
  | recipe roastPork {
  |        ^~~~~~~~~
-info ASM004 unlimitedEquipment if-no-kitchen.ozen:2:8-2:17: unlimited equipment
+info ASM004 unlimitedEquipment if-no-kitchen.ozen:2:8-2:17: Without a kitchen, equipment and cooks were treated as unlimited
 --> if-no-kitchen.ozen:2
  | recipe roastPork {
  |        ^~~~~~~~~
-info SCH009 criticalPath if-no-kitchen.ozen:2:8-2:17 args=["0 s"]: critical path
+info SCH009 criticalPath if-no-kitchen.ozen:2:8-2:17 args=["0 s"]: The critical path is 0 s
 --> if-no-kitchen.ozen:2
  | recipe roastPork {
  |        ^~~~~~~~~
-info ASM009 notEvaluated if-no-kitchen.ozen:6:3-10:4 args=["kitchen.has(Oven)"]: not evaluated
+info ASM009 notEvaluated if-no-kitchen.ozen:6:3-10:4 args=["kitchen.has(Oven)"]: Without a kitchen, kitchen.has(Oven) has no value, so this statement was not evaluated
 --> if-no-kitchen.ozen:6
  |   if kitchen.has(Oven) {
  |   ^~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent if-no-kitchen.ozen:6:6-6:23 args=["kitchen.has(Oven)"]: kitchen dependent
+info SCH002 kitchenDependent if-no-kitchen.ozen:6:6-6:23 args=["kitchen.has(Oven)"]: kitchen.has(Oven) depends on the kitchen
 --> if-no-kitchen.ozen:6
  |   if kitchen.has(Oven) {
  |      ^~~~~~~~~~~~~~~~~

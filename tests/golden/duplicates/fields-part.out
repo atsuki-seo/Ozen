@@ -1,16 +1,16 @@
-error NAM014 duplicateArgument fields-part.ozen:12:7-12:20 args=["Celeriac", "extends"]: duplicate argument
+error NAM014 duplicateArgument fields-part.ozen:12:7-12:20 args=["Celeriac", "extends"]: extends of Celeriac is written twice
 --> fields-part.ozen:12
  |       extends: skin
  |       ^~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-part.ozen:14:7-14:19 args=["Celeriac", "traits"]: duplicate argument
+error NAM014 duplicateArgument fields-part.ozen:14:7-14:19 args=["Celeriac", "traits"]: traits of Celeriac is written twice
 --> fields-part.ozen:14
  |       traits: Waxy
  |       ^~~~~~~~~~~~
-error NAM014 duplicateArgument fields-part.ozen:16:7-16:20 args=["Celeriac", "discard"]: duplicate argument
+error NAM014 duplicateArgument fields-part.ozen:16:7-16:20 args=["Celeriac", "discard"]: discard of Celeriac is written twice
 --> fields-part.ozen:16
  |       discard: true
  |       ^~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-part.ozen:20:7-22:8 args=["Celeriac", "props"]: duplicate argument
+error NAM014 duplicateArgument fields-part.ozen:20:7-22:8 args=["Celeriac", "props"]: props of Celeriac is written twice
 --> fields-part.ozen:20
  |       props {
  |       ^~~~~~~

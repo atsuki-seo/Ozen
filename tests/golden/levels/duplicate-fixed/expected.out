@@ -1,114 +1,114 @@
-error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: minDoneness of Mussel is written twice
 --> plain.ozen:6
  |     minDoneness: raw
  |     ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: critical path
+info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: The critical path is 180 s
 --> plain.ozen:9
  | recipe salad {
  |        ^~~~~
-error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["duplicateArgument"]: fixed severity
+info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> plain.ozen:1
  | ingredient Mussel : Fish {
  | ^
-error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: minDoneness of Mussel is written twice
 --> plain.ozen:6
  |     minDoneness: raw
  |     ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: critical path
+info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: The critical path is 180 s
 --> plain.ozen:9
  | recipe salad {
  |        ^~~~~
-error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1
-info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["NAM"]: fixed severity
+info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
 --> plain.ozen:1
  | ingredient Mussel : Fish {
  | ^
-error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: minDoneness of Mussel is written twice
 --> plain.ozen:6
  |     minDoneness: raw
  |     ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: critical path
+info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: The critical path is 180 s
 --> plain.ozen:9
  | recipe salad {
  |        ^~~~~
-error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1
-info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["duplicateArgument"]: fixed severity
+info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> plain.ozen:1
  | ingredient Mussel : Fish {
  | ^
-error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: minDoneness of Mussel is written twice
 --> plain.ozen:6
  |     minDoneness: raw
  |     ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: critical path
+info SCH009 criticalPath plain.ozen:9:8-9:13 args=["180 s"]: The critical path is 180 s
 --> plain.ozen:9
  | recipe salad {
  |        ^~~~~
-error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1
-info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["duplicateArgument"]: fixed severity
+info SAF002 fixedSeverity plain.ozen:1:1-1:1 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> plain.ozen:1
  | ingredient Mussel : Fish {
  | ^
-error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:6:5-6:21 args=["Mussel", "minDoneness"]: minDoneness of Mussel is written twice
 --> plain.ozen:6
  |     minDoneness: raw
  |     ^~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: duplicate argument
+error NAM014 duplicateArgument plain.ozen:11:44-11:55 args=["cut", "style"]: style of cut is written twice
 --> plain.ozen:11
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity annotated.ozen:2:26-2:51 args=["duplicateArgument"]: fixed severity
+info SAF002 fixedSeverity annotated.ozen:2:26-2:51 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> annotated.ozen:2
  | ingredient Mussel : Fish @allow(duplicateArgument) {
  |                          ^~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument annotated.ozen:7:5-7:21 args=["Mussel", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument annotated.ozen:7:5-7:21 args=["Mussel", "minDoneness"]: minDoneness of Mussel is written twice
 --> annotated.ozen:7
  |     minDoneness: raw
  |     ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath annotated.ozen:10:8-10:13 args=["180 s"]: critical path
+info SCH009 criticalPath annotated.ozen:10:8-10:13 args=["180 s"]: The critical path is 180 s
 --> annotated.ozen:10
  | recipe salad @expect(duplicateArgument) {
  |        ^~~~~
-info SAF002 fixedSeverity annotated.ozen:10:14-10:40 args=["duplicateArgument"]: fixed severity
+info SAF002 fixedSeverity annotated.ozen:10:14-10:40 args=["duplicateArgument"]: The severity of duplicateArgument cannot be changed
 --> annotated.ozen:10
  | recipe salad @expect(duplicateArgument) {
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument annotated.ozen:12:44-12:55 args=["cut", "style"]: duplicate argument
+error NAM014 duplicateArgument annotated.ozen:12:44-12:55 args=["cut", "style"]: style of cut is written twice
 --> annotated.ozen:12
  |   let sliced = cut(cucumber, style: slice, style: dice)
  |                                            ^~~~~~~~~~~
-info SCH009 criticalPath annotated.ozen:14:8-14:12 args=["180 s"]: critical path
+info SCH009 criticalPath annotated.ozen:14:8-14:12 args=["180 s"]: The critical path is 180 s
 --> annotated.ozen:14
  | recipe slaw @allow(loose) {
  |        ^~~~
-info SAF002 fixedSeverity annotated.ozen:14:13-14:26 args=["loose"]: fixed severity
+info SAF002 fixedSeverity annotated.ozen:14:13-14:26 args=["loose"]: The severity of loose cannot be changed
 --> annotated.ozen:14
  | recipe slaw @allow(loose) {
  |             ^~~~~~~~~~~~~
-error NAM014 duplicateArgument annotated.ozen:16:45-16:56 args=["cut", "style"]: duplicate argument
+error NAM014 duplicateArgument annotated.ozen:16:45-16:56 args=["cut", "style"]: style of cut is written twice
 --> annotated.ozen:16
  |   let shredded = cut(cabbage, style: slice, style: dice)
  |                                             ^~~~~~~~~~~

@@ -1,20 +1,20 @@
-error TYP013 axisValue compare-enum.ozen:1:36-1:49 args=["CutStyle", "style >= dice"]: axis value
+error TYP013 axisValue compare-enum.ozen:1:36-1:49 args=["CutStyle", "style >= dice"]: CutStyle has no value style >= dice
 --> compare-enum.ozen:1
  | action styled(x: Food<form: pieces(style >= dice)>) -> x { takes 0 s; waits: true }
  |                                    ^~~~~~~~~~~~~
-error TYP013 axisValue compare-enum.ozen:2:35-2:48 args=["CutStyle", "style < slice"]: axis value
+error TYP013 axisValue compare-enum.ozen:2:35-2:48 args=["CutStyle", "style < slice"]: CutStyle has no value style < slice
 --> compare-enum.ozen:2
  | alias Finer = Carrot<form: pieces(style < slice)>
  |                                   ^~~~~~~~~~~~~
-info SCH009 criticalPath compare-enum.ozen:3:8-3:14 args=["210 s"]: critical path
+info SCH009 criticalPath compare-enum.ozen:3:8-3:14 args=["210 s"]: The critical path is 210 s
 --> compare-enum.ozen:3
  | recipe sliced -> Carrot<form: pieces(style <= mince)> {
  |        ^~~~~~
-error TYP013 axisValue compare-enum.ozen:3:38-3:52 args=["CutStyle", "style <= mince"]: axis value
+error TYP013 axisValue compare-enum.ozen:3:38-3:52 args=["CutStyle", "style <= mince"]: CutStyle has no value style <= mince
 --> compare-enum.ozen:3
  | recipe sliced -> Carrot<form: pieces(style <= mince)> {
  |                                      ^~~~~~~~~~~~~~
-error SAF007 soilServed compare-enum.ozen:10:14-10:40 args=["Carrot"]: soil served
+error SAF007 soilServed compare-enum.ozen:10:14-10:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> compare-enum.ozen:10
  |   let thin = carrot |> cut(slice, 2 mm)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~

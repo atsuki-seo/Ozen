@@ -1,20 +1,24 @@
-info SCH009 criticalPath decl.ozen:11:8-11:17 args=["900 s"]: critical path
+info SCH009 criticalPath decl.ozen:11:8-11:17 args=["900 s"]: The critical path is 900 s
 --> decl.ozen:11
  | recipe onionSoup(servings: 2) -> OnionSoup {
  |        ^~~~~~~~~
-error TYP041 concentrationMismatch decl.ozen:11:34-11:43 args=["onionSoup", "Salt", "0.6..1.2 %", "0 %", "definite"]: concentration mismatch
+error TYP041 concentrationMismatch decl.ozen:11:34-11:43 args=["onionSoup", "Salt", "0.6..1.2 %", "0 %", "definite"]: { $arg5 ->
+    [possible] In onionSoup, the share of Salt by mass is 0 %, which may fall outside the dish's 0.6..1.2 %; narrow the amounts, or widen the range
+   *[definite] In onionSoup, the share of Salt by mass is 0 %, not within the dish's 0.6..1.2 %; change the amounts or the range
 --> decl.ozen:11
  | recipe onionSoup(servings: 2) -> OnionSoup {
  |                                  ^~~~~~~~~
-info EST016 heatingNotJudged decl.ozen:17:14-17:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged decl.ozen:17:14-17:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> decl.ozen:17
  |   let soup = simmer([sliced, dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath decl.ozen:19:6-19:12 args=["960 s"]: critical path
+info SCH009 criticalPath decl.ozen:19:6-19:12 args=["960 s"]: The critical path is 960 s
 --> decl.ozen:19
  | menu dinner {
  |      ^~~~~~
-error TYP042 serveTemperature decl.ozen:22:35-22:39 args=["soup", "chilled", "room", "food"]: serve temperature
+error TYP042 serveTemperature decl.ozen:22:35-22:39 args=["soup", "chilled", "room", "food"]: { $arg4 ->
+    [annotation] soup is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
+   *[food] soup is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
 --> decl.ozen:22
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~

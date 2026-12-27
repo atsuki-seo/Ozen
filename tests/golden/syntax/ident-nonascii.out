@@ -1,4 +1,4 @@
-error SYN002 nonAsciiIdent ident-nonascii.ozen:1:8-1:14 args=["crêpe"]: non ascii ident
+error SYN002 nonAsciiIdent ident-nonascii.ozen:1:8-1:14 args=["crêpe"]: The identifier crêpe contains non-ASCII characters
 --> ident-nonascii.ozen:1
  | recipe crêpe {}
  |        ^~~~~~

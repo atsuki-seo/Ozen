@@ -1,12 +1,12 @@
-error TYP032 durationMissing fields-false.ozen:2:8-2:14 args=["gather"]: duration missing
+error TYP032 durationMissing fields-false.ozen:2:8-2:14 args=["gather"]: gather has no duration; write it with takes (takes 5 min, or takes and the name of a parameter)
 --> fields-false.ozen:2
  | action gather(x: Food) -> x {
  |        ^~~~~~
-info SCH009 criticalPath fields-false.ozen:6:8-6:12 args=["0 s"]: critical path
+info SCH009 criticalPath fields-false.ozen:6:8-6:12 args=["0 s"]: The critical path is 0 s
 --> fields-false.ozen:6
  | recipe dish {
  |        ^~~~
-error SAF001 undercooked fields-false.ozen:10:18-10:32 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked fields-false.ozen:10:18-10:32 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> fields-false.ozen:10
  |   let gathered = rice |> gather
  |                  ^~~~~~~~~~~~~~

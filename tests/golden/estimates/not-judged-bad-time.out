@@ -1,8 +1,8 @@
-info SCH009 criticalPath not-judged-bad-time.ozen:2:8-2:14 args=["180 s"]: critical path
+info SCH009 criticalPath not-judged-bad-time.ozen:2:8-2:14 args=["180 s"]: The critical path is 180 s
 --> not-judged-bad-time.ozen:2
  | recipe noTime {
  |        ^~~~~~
-error TYP012 rangeViolation not-judged-bad-time.ozen:4:58-4:61 args=["time", "0 s", "0 s<.."]: range violation
+error TYP012 rangeViolation not-judged-bad-time.ozen:4:58-4:61 args=["time", "0 s", "0 s<.."]: The value 0 s of time is outside 0 s<..
 --> not-judged-bad-time.ozen:4
  |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(0 s)
  |                                                          ^~~

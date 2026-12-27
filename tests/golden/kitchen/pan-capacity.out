@@ -1,12 +1,12 @@
-warning SCH013 equipmentOverflow pan-capacity.ozen:25:15-25:31 args=["FryingPan", "600 g", "300 g"]: equipment overflow
+warning SCH013 equipmentOverflow pan-capacity.ozen:25:15-25:31 args=["FryingPan", "600 g", "300 g"]: The food does not fit in the FryingPan (600 g for 300 g); use a larger one or cook it in batches
 --> pan-capacity.ozen:25
  |   let fried = fry(pork, 5 min)
  |               ^~~~~~~~~~~~~~~~
-info ASM011 volumeUnknown pan-capacity.ozen:31:15-31:34 args=["Mystery", "FryingPan"]: volume unknown
+info ASM011 volumeUnknown pan-capacity.ozen:31:15-31:34 args=["Mystery", "FryingPan"]: The volume of Mystery is not known, so the volume for the FryingPan is judged without it: the fit in a vessel from the other foods only, and a check of a dish that reads the volume not at all
 --> pan-capacity.ozen:31
  |   let fried = fry(mystery, 5 min)
  |               ^~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged pan-capacity.ozen:31:15-31:34 args=["fry", "Mystery", "done"]: heating not judged
+info EST016 heatingNotJudged pan-capacity.ozen:31:15-31:34 args=["fry", "Mystery", "done"]: fry is not checked against the estimates for Mystery at done, for which they have no heating data; check that it is cooked through
 --> pan-capacity.ozen:31
  |   let fried = fry(mystery, 5 min)
  |               ^~~~~~~~~~~~~~~~~~~

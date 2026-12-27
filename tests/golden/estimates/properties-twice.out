@@ -1,24 +1,24 @@
-info EST007 estimatesOverride properties-twice.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride properties-twice.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> properties-twice.ozen:2
  | property riseTime = { low: 10 min/L, medium: 6 min/L, low: 20 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument properties-twice.ozen:2:55-2:68 args=["riseTime", "low"]: duplicate argument
+error NAM014 duplicateArgument properties-twice.ozen:2:55-2:68 args=["riseTime", "low"]: low of riseTime is written twice
 --> properties-twice.ozen:2
  | property riseTime = { low: 10 min/L, medium: 6 min/L, low: 20 min/L }
  |                                                       ^~~~~~~~~~~~~
-info SCH009 criticalPath properties-twice.ozen:3:8-3:13 args=["1200 s"]: critical path
+info SCH009 criticalPath properties-twice.ozen:3:8-3:13 args=["1200 s"]: The critical path is 1200 s
 --> properties-twice.ozen:3
  | recipe twice {
  |        ^~~~~
-info ASM010 estimatedDuration properties-twice.ozen:5:14-5:96 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration properties-twice.ozen:5:14-5:96 args=["simmer", "480..900 s", "heating"]: The time of simmer is estimated as 480..900 s by heating
 --> properties-twice.ozen:5
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath properties-twice.ozen:7:8-7:12 args=["1380 s"]: critical path
+info SCH009 criticalPath properties-twice.ozen:7:8-7:12 args=["1380 s"]: The critical path is 1380 s
 --> properties-twice.ozen:7
  | recipe once {
  |        ^~~~
-info ASM010 estimatedDuration properties-twice.ozen:9:14-9:110 args=["simmer", "660..1080 s", "heating"]: estimated duration
+info ASM010 estimatedDuration properties-twice.ozen:9:14-9:110 args=["simmer", "660..1080 s", "heating"]: The time of simmer is estimated as 660..1080 s by heating
 --> properties-twice.ozen:9
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done, heat: medium)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

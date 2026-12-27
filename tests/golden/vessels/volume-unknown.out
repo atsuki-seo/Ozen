@@ -1,12 +1,12 @@
-info EST016 heatingNotJudged volume-unknown.ozen:18:14-18:46 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged volume-unknown.ozen:18:14-18:46 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> volume-unknown.ozen:18
  |   let soup = simmer([dashi, cabbage], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM011 volumeUnknown volume-unknown.ozen:20:35-20:39 args=["Cabbage", "SoupBowl"]: volume unknown
+info ASM011 volumeUnknown volume-unknown.ozen:20:35-20:39 args=["Cabbage", "SoupBowl"]: The volume of Cabbage is not known, so the volume for the SoupBowl is judged without it: the fit in a vessel from the other foods only, and a check of a dish that reads the volume not at all
 --> volume-unknown.ozen:20
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
-info SCH001 vesselOverflow volume-unknown.ozen:20:35-20:39 args=["SoupBowl", "300 ml", "1000 ml"]: vessel overflow
+info SCH001 vesselOverflow volume-unknown.ozen:20:35-20:39 args=["SoupBowl", "300 ml", "1000 ml"]: It does not fit in SoupBowl (300 ml for 1000 ml)
 --> volume-unknown.ozen:20
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~

@@ -11,27 +11,27 @@ schedule friedAndBoiled level=2 cooks=1
   3780..4380 (4080) preheat pot#1 to 170 degC unattended [pot#1, stove#1]
   4380..4560 (4560) %10 deepFry by cook1 [stove#1, pot#1]
   total 4560
-info EST016 heatingNotJudged after-simmer.ozen:16:15-16:50 args=["deepFry", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged after-simmer.ozen:16:15-16:50 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> after-simmer.ozen:16
  |   let first = deepFry(potato / 2, oil / 2, 3 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating after-simmer.ozen:18:16-18:56 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
+warning EST013 shortHeating after-simmer.ozen:18:16-18:56 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: simmer for 600 s is shorter than the 1020..2160 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> after-simmer.ozen:18
  |   let stewed = carrot |> rest(40 min) |> simmer(10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted after-simmer.ozen:18:16-18:56 args=["pot#1", "oil"]: wash inserted
+info SCH006 washInserted after-simmer.ozen:18:16-18:56 args=["pot#1", "oil"]: A wash of pot#1 was inserted (dirt: oil)
 --> after-simmer.ozen:18
  |   let stewed = carrot |> rest(40 min) |> simmer(10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged after-simmer.ozen:21:16-21:46 args=["deepFry", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged after-simmer.ozen:21:16-21:46 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> after-simmer.ozen:21
  |   let second = deepFry(later, oil / 2, 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed after-simmer.ozen:21:16-21:46 args=["Potato"]: soil served
+error SAF007 soilServed after-simmer.ozen:21:16-21:46 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> after-simmer.ozen:21
  |   let second = deepFry(later, oil / 2, 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted after-simmer.ozen:21:16-21:46 args=["pot#1", "soil"]: wash inserted
+info SCH006 washInserted after-simmer.ozen:21:16-21:46 args=["pot#1", "soil"]: A wash of pot#1 was inserted (dirt: soil)
 --> after-simmer.ozen:21
  |   let second = deepFry(later, oil / 2, 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,16 +1,16 @@
-info SCH009 criticalPath min-doneness-part.ozen:28:8-28:12 args=["60 s"]: critical path
+info SCH009 criticalPath min-doneness-part.ozen:28:8-28:12 args=["60 s"]: The critical path is 60 s
 --> min-doneness-part.ozen:28
  | recipe tuna {
  |        ^~~~
-error SAF001 undercooked min-doneness-part.ozen:34:43-34:47 args=["Tuna", "raw"]: undercooked
+error SAF001 undercooked min-doneness-part.ozen:34:43-34:47 args=["Tuna", "raw"]: Tuna is undercooked (raw)
 --> min-doneness-part.ozen:34
  |     plate perPerson on FlatPlate { akami, kama }
  |                                           ^~~~
-info SCH009 criticalPath min-doneness-part.ozen:37:8-37:13 args=["60 s"]: critical path
+info SCH009 criticalPath min-doneness-part.ozen:37:8-37:13 args=["60 s"]: The critical path is 60 s
 --> min-doneness-part.ozen:37
  | recipe shiso {
  |        ^~~~~
-error SAF001 undercooked min-doneness-part.ozen:43:36-43:40 args=["Shiso", "raw"]: undercooked
+error SAF001 undercooked min-doneness-part.ozen:43:36-43:40 args=["Shiso", "raw"]: Shiso is undercooked (raw)
 --> min-doneness-part.ozen:43
  |     plate perPerson on FlatPlate { stem, leaf }
  |                                    ^~~~

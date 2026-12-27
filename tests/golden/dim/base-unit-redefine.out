@@ -1,4 +1,4 @@
-error TYP005 baseUnitChanged base-unit-redefine.ozen:1:1-1:25 args=["grain", "Mass", "g"]: base unit changed
+error TYP005 baseUnitChanged base-unit-redefine.ozen:1:1-1:25 args=["grain", "Mass", "g"]: The unit grain changes the base unit g of Mass
 --> base-unit-redefine.ozen:1
  | unit grain : Mass = base
  | ^~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,8 +1,8 @@
-error NAM001 undefined name-default-food.ozen:2:39-2:45 args=["nosuch"]: undefined
+error NAM001 undefined name-default-food.ozen:2:39-2:45 args=["nosuch"]: nosuch is not defined
 --> name-default-food.ozen:2
  | action garnish(x: Food, extra: Food = nosuch) -> x {
  |                                       ^~~~~~
-info SCH009 criticalPath name-default-food.ozen:6:8-6:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-default-food.ozen:6:8-6:13 args=["120 s"]: The critical path is 120 s
 --> name-default-food.ozen:6
  | recipe salad {
  |        ^~~~~

@@ -1,4 +1,4 @@
-error NAM010 noEntry entry-unknown.ozen:1:1-1:1 args=["nosuch"]: no entry
+error NAM010 noEntry entry-unknown.ozen:1:1-1:1 args=["nosuch"]: There is no menu or recipe to use as the entry
 --> entry-unknown.ozen:1
  | // args: check --entry nosuch
  | ^

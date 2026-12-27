@@ -1,8 +1,8 @@
-info SCH009 criticalPath amount-negative.ozen:1:8-1:12 args=["60 s"]: critical path
+info SCH009 criticalPath amount-negative.ozen:1:8-1:12 args=["60 s"]: The critical path is 60 s
 --> amount-negative.ozen:1
  | recipe soup {
  |        ^~~~
-error TYP021 nonPositiveAmount amount-negative.ozen:3:12-3:19 args=["water", "-100 ml"]: non positive amount
+error TYP021 nonPositiveAmount amount-negative.ozen:3:12-3:19 args=["water", "-100 ml"]: The amount -100 ml of water must be more than zero
 --> amount-negative.ozen:3
  |     water: -100 ml
  |            ^~~~~~~

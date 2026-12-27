@@ -1,8 +1,8 @@
-info SCH009 criticalPath same-vessel-fail.ozen:1:8-1:16 args=["480 s"]: critical path
+info SCH009 criticalPath same-vessel-fail.ozen:1:8-1:16 args=["480 s"]: The critical path is 480 s
 --> same-vessel-fail.ozen:1
  | recipe porkSoup {
  |        ^~~~~~~~
-error TYP017 annotationTarget same-vessel-fail.ozen:7:44-7:55 args=["sameVessel"]: annotation target
+error TYP017 annotationTarget same-vessel-fail.ozen:7:44-7:55 args=["sameVessel"]: @sameVessel cannot be attached here
 --> same-vessel-fail.ozen:7
  |   let soup = simmer([fried, water], 5 min) @sameVessel
  |                                            ^~~~~~~~~~~

@@ -1,84 +1,84 @@
-info SCH009 criticalPath condition-on-an-error.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath condition-on-an-error.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> condition-on-an-error.ozen:2
  | recipe gohan {
  |        ^~~~~
-error NAM011 unknownUnit condition-on-an-error.ozen:7:23-7:28 args=["foo"]: unknown unit
+error NAM011 unknownUnit condition-on-an-error.ozen:7:23-7:28 args=["foo"]: The unit foo is not defined
 --> condition-on-an-error.ozen:7
  |   let bad = fry(pork, 5 foo)
  |                       ^~~~~
-error TYP015 type condition-on-an-error.ozen:9:6-9:10 args=["Bool", "Definition"]: type
+error TYP015 type condition-on-an-error.ozen:9:6-9:10 args=["Bool", "Definition"]: The types differ (Bool and Definition)
 --> condition-on-an-error.ozen:9
  |   if wash { let apple = 1 }
  |      ^~~~
-error TYP015 type condition-on-an-error.ozen:10:6-10:10 args=["Bool", "Equipment"]: type
+error TYP015 type condition-on-an-error.ozen:10:6-10:10 args=["Bool", "Equipment"]: The types differ (Bool and Equipment)
 --> condition-on-an-error.ozen:10
  |   if Oven { let apple = 1 }
  |      ^~~~
-error TYP015 type condition-on-an-error.ozen:11:6-11:10 args=["Bool", "Food"]: type
+error TYP015 type condition-on-an-error.ozen:11:6-11:10 args=["Bool", "Food"]: The types differ (Bool and Food)
 --> condition-on-an-error.ozen:11
  |   if rice { let apple = 1 }
  |      ^~~~
-error TYP015 type condition-on-an-error.ozen:12:6-12:11 args=["Bool", "String"]: type
+error TYP015 type condition-on-an-error.ozen:12:6-12:11 args=["Bool", "String"]: The types differ (Bool and String)
 --> condition-on-an-error.ozen:12
  |   if "yes" { let apple = 1 }
  |      ^~~~~
-error TYP015 type condition-on-an-error.ozen:13:6-13:9 args=["Bool", "Quantity"]: type
+error TYP015 type condition-on-an-error.ozen:13:6-13:9 args=["Bool", "Quantity"]: The types differ (Bool and Quantity)
 --> condition-on-an-error.ozen:13
  |   if 3 g { let apple = 1 }
  |      ^~~
-error TYP043 foodArithmetic condition-on-an-error.ozen:14:6-14:18 args=["==", "Food"]: food arithmetic
+error TYP043 foodArithmetic condition-on-an-error.ozen:14:6-14:18 args=["==", "Food"]: == does not combine foods; use mix([a, b]) or another action
 --> condition-on-an-error.ozen:14
  |   if rice == pork { let apple = 1 }
  |      ^~~~~~~~~~~~
-error TYP015 type condition-on-an-error.ozen:15:6-15:9 args=["Bool", "Food"]: type
+error TYP015 type condition-on-an-error.ozen:15:6-15:9 args=["Bool", "Food"]: The types differ (Bool and Food)
 --> condition-on-an-error.ozen:15
  |   if bad { let apple = 1 }
  |      ^~~
-error TYP043 foodArithmetic condition-on-an-error.ozen:16:6-16:14 args=["==", "Food"]: food arithmetic
+error TYP043 foodArithmetic condition-on-an-error.ozen:16:6-16:14 args=["==", "Food"]: == does not combine foods; use mix([a, b]) or another action
 --> condition-on-an-error.ozen:16
  |   if bad == 2 { let apple = 1 }
  |      ^~~~~~~~
-error TYP024 unstatedPlace condition-on-an-error.ozen:17:6-17:16: unstated place
+error TYP024 unstatedPlace condition-on-an-error.ozen:17:6-17:16: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> condition-on-an-error.ozen:17
  |   if [unstated] { let apple = 1 }
  |      ^~~~~~~~~~
-error NAM001 undefined condition-on-an-error.ozen:18:6-18:10 args=["nope", "none"]: undefined
+error NAM001 undefined condition-on-an-error.ozen:18:6-18:10 args=["nope", "none"]: nope is not defined; did you mean none?
 --> condition-on-an-error.ozen:18
  |   if nope { let apple = 1 }
  |      ^~~~
-error NAM001 undefined condition-on-an-error.ozen:19:6-19:10 args=["nope", "none"]: undefined
+error NAM001 undefined condition-on-an-error.ozen:19:6-19:10 args=["nope", "none"]: nope is not defined; did you mean none?
 --> condition-on-an-error.ozen:19
  |   if nope > 2 { let apple = 1 }
  |      ^~~~
-error NAM011 unknownUnit condition-on-an-error.ozen:20:6-20:11 args=["foo"]: unknown unit
+error NAM011 unknownUnit condition-on-an-error.ozen:20:6-20:11 args=["foo"]: The unit foo is not defined
 --> condition-on-an-error.ozen:20
  |   if 3 foo > 2 g { let apple = 1 }
  |      ^~~~~
-error TYP001 dimension condition-on-an-error.ozen:21:6-21:17 args=["Mass", "Time"]: dimension
+error TYP001 dimension condition-on-an-error.ozen:21:6-21:17 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> condition-on-an-error.ozen:21
  |   if 3 g > 2 min { let apple = 1 }
  |      ^~~~~~~~~~~
-error TYP015 type condition-on-an-error.ozen:22:6-22:14 args=["Bool", "Value"]: type
+error TYP015 type condition-on-an-error.ozen:22:6-22:14 args=["Bool", "Value"]: The types differ (Bool and Value)
 --> condition-on-an-error.ozen:22
  |   if not done { let apple = 1 }
  |      ^~~~~~~~
-error NAM012 arity condition-on-an-error.ozen:23:51-23:60 args=["fry", "time"]: arity
+error NAM012 arity condition-on-an-error.ozen:23:51-23:60 args=["fry", "time"]: fry is missing the argument time
 --> condition-on-an-error.ozen:23
  |   if not true { let apple = 1 } else { let bean = fry(rice) }
  |                                                   ^~~~~~~~~
-error TYP015 type condition-on-an-error.ozen:24:6-24:16 args=["Bool", "Food"]: type
+error TYP015 type condition-on-an-error.ozen:24:6-24:16 args=["Bool", "Food"]: The types differ (Bool and Food)
 --> condition-on-an-error.ozen:24
  |   if wash(rice) { let apple = 1 }
  |      ^~~~~~~~~~
-error LIN001 doubleUse condition-on-an-error.ozen:24:11-24:15 args=["rice"] firstUse condition-on-an-error.ozen:23:55-23:59: double use
+error LIN001 doubleUse condition-on-an-error.ozen:24:11-24:15 args=["rice"] firstUse condition-on-an-error.ozen:23:55-23:59: rice is used twice
 --> condition-on-an-error.ozen:24
  |   if wash(rice) { let apple = 1 }
  |           ^~~~
-error TYP015 type condition-on-an-error.ozen:25:6-25:14 args=["Bool", "Range"]: type
+error TYP015 type condition-on-an-error.ozen:25:6-25:14 args=["Bool", "Range"]: The types differ (Bool and Range)
 --> condition-on-an-error.ozen:25
  |   if 1..3 > 2 { let apple = 1 }
  |      ^~~~~~~~
-error TYP015 type condition-on-an-error.ozen:26:6-26:19 args=["Bool", "Value"]: type
+error TYP015 type condition-on-an-error.ozen:26:6-26:19 args=["Bool", "Value"]: The types differ (Bool and Value)
 --> condition-on-an-error.ozen:26
  |   if true and done { let apple = 1 }
  |      ^~~~~~~~~~~~~

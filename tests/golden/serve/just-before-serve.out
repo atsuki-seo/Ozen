@@ -6,11 +6,11 @@ schedule dinner level=1 cooks=2
   1800..1860 (1818) %6 plate perPerson by cook1
   serve main at 1860
   total 1860
-info ASM004 unlimitedEquipment just-before-serve.ozen:22:6-22:12: unlimited equipment
+info ASM004 unlimitedEquipment just-before-serve.ozen:22:6-22:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> just-before-serve.ozen:22
  | menu dinner {
  |      ^~~~~~
-info ASM007 provisionalValue just-before-serve.ozen:27:5-27:57 args=["plate"]: provisional value
+info ASM007 provisionalValue just-before-serve.ozen:27:5-27:57 args=["plate"]: The time to plate is a provisional value
 --> just-before-serve.ozen:27
  |     plate perPerson on Glass { topped } @justBeforeServe
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

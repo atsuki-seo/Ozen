@@ -29,91 +29,91 @@ schedule dinner level=2 cooks=1
   5010..5070 (5028) %43 plate perPerson by cook1 [donburi#1, donburi#2, donburi#3, donburi#4]
   serve main at 5070
   total 5070
-info ASM007 provisionalValue pull-forward-fallback.ozen:29:16-29:28 args=["wash"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:29:16-29:28 args=["wash"]: The time to wash is a provisional value
 --> pull-forward-fallback.ozen:29
  |   let soaked = rice |> wash |> soak(30 min)
  |                ^~~~~~~~~~~~
-info ASM007 provisionalValue pull-forward-fallback.ozen:30:16-30:45 args=["cookRice"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:30:16-30:45 args=["cookRice"]: The time to cookRice is a provisional value
 --> pull-forward-fallback.ozen:30
  |   let cooked = soaked |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen pull-forward-fallback.ozen:30:16-30:45 args=["cookRice", "pot", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen pull-forward-fallback.ozen:30:16-30:45 args=["cookRice", "pot", "cooker", "earlier"]: cookRice uses pot ({ $reason })
 --> pull-forward-fallback.ozen:30
  |   let cooked = soaked |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue pull-forward-fallback.ozen:42:18-42:51 args=["cut"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:42:18-42:51 args=["cut"]: The time to cut is a provisional value
 --> pull-forward-fallback.ozen:42
  |   let onionCut = onion |> peel |> cut(slice, 5 mm)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue pull-forward-fallback.ozen:42:18-42:31 args=["peel"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:42:18-42:31 args=["peel"]: The time to peel is a provisional value
 --> pull-forward-fallback.ozen:42
  |   let onionCut = onion |> peel |> cut(slice, 5 mm)
  |                  ^~~~~~~~~~~~~
-info EST016 heatingNotJudged pull-forward-fallback.ozen:43:18-43:77 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged pull-forward-fallback.ozen:43:18-43:77 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pull-forward-fallback.ozen:43
  |   let simmered = simmer([chickenCut, onionCut, water, dashi, sugar], 10 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue pull-forward-fallback.ozen:44:16-44:36 args=["beat"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:44:16-44:36 args=["beat"]: The time to beat is a provisional value
 --> pull-forward-fallback.ozen:44
  |   let beaten = egg |> crack |> beat
  |                ^~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue pull-forward-fallback.ozen:44:16-44:28 args=["crack"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:44:16-44:28 args=["crack"]: The time to crack is a provisional value
 --> pull-forward-fallback.ozen:44
  |   let beaten = egg |> crack |> beat
  |                ^~~~~~~~~~~~
-info EST016 heatingNotJudged pull-forward-fallback.ozen:45:17-45:58 args=["simmerWatched", "Egg", "par"]: heating not judged
+info EST016 heatingNotJudged pull-forward-fallback.ozen:45:17-45:58 args=["simmerWatched", "Egg", "par"]: simmerWatched is not checked against the estimates for Egg at par, for which they have no heating data; check that it is cooked through
 --> pull-forward-fallback.ozen:45
  |   let topping = simmerWatched([simmered, beaten], 18 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked pull-forward-fallback.ozen:45:17-45:58 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked pull-forward-fallback.ozen:45:17-45:58 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> pull-forward-fallback.ozen:45
  |   let topping = simmerWatched([simmered, beaten], 18 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue pull-forward-fallback.ozen:57:15-57:41 args=["mix"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:57:15-57:41 args=["mix"]: The time to mix is a provisional value
 --> pull-forward-fallback.ozen:57
  |   let sauce = mix([water, dashi, sugar])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted pull-forward-fallback.ozen:57:15-57:41 args=["bowl#1", "rawEgg"]: wash inserted
+info SCH006 washInserted pull-forward-fallback.ozen:57:15-57:41 args=["bowl#1", "rawEgg"]: A wash of bowl#1 was inserted (dirt: rawEgg)
 --> pull-forward-fallback.ozen:57
  |   let sauce = mix([water, dashi, sugar])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged pull-forward-fallback.ozen:58:17-58:62 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged pull-forward-fallback.ozen:58:17-58:62 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pull-forward-fallback.ozen:58
  |   let topping = simmer([chickenCut, onionCut, sauce], 10 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted pull-forward-fallback.ozen:68:17-68:41 args=["board#1", "rawMeat"]: wash inserted
+info SCH006 washInserted pull-forward-fallback.ozen:68:17-68:41 args=["board#1", "rawMeat"]: A wash of board#1 was inserted (dirt: rawMeat)
 --> pull-forward-fallback.ozen:68
  |   let tofuCut = tofu |> cut(dice, 15 mm)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted pull-forward-fallback.ozen:68:17-68:41 args=["knife#1", "rawMeat"]: wash inserted
+info SCH006 washInserted pull-forward-fallback.ozen:68:17-68:41 args=["knife#1", "rawMeat"]: A wash of knife#1 was inserted (dirt: rawMeat)
 --> pull-forward-fallback.ozen:68
  |   let tofuCut = tofu |> cut(dice, 15 mm)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue pull-forward-fallback.ozen:69:16-69:34 args=["boilWater"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:69:16-69:34 args=["boilWater"]: The time to boilWater is a provisional value
 --> pull-forward-fallback.ozen:69
  |   let boiled = water |> boilWater
  |                ^~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged pull-forward-fallback.ozen:70:18-70:65 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged pull-forward-fallback.ozen:70:18-70:65 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pull-forward-fallback.ozen:70
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged pull-forward-fallback.ozen:70:18-70:65 args=["simmer", "Tofu", "done"]: heating not judged
+info EST016 heatingNotJudged pull-forward-fallback.ozen:70:18-70:65 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> pull-forward-fallback.ozen:70
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue pull-forward-fallback.ozen:71:14-71:46 args=["dissolve"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:71:14-71:46 args=["dissolve"]: The time to dissolve is a provisional value
 --> pull-forward-fallback.ozen:71
  |   let soup = miso |> dissolve(into: simmered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH008 longWait pull-forward-fallback.ozen:79:40-79:47 args=["topping", "2880 s"]: long wait
+info SCH008 longWait pull-forward-fallback.ozen:79:40-79:47 args=["topping", "2880 s"]: topping waits 2880 s before serving
 --> pull-forward-fallback.ozen:79
  |     plate perPerson on Donburi { rice, topping }
  |                                        ^~~~~~~
-info ASM007 provisionalValue pull-forward-fallback.ozen:80:5-80:41 args=["plate"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:80:5-80:41 args=["plate"]: The time to plate is a provisional value
 --> pull-forward-fallback.ozen:80
  |     plate perPerson on SoupBowl { soup }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH008 longWait pull-forward-fallback.ozen:80:35-80:39 args=["soup", "2520 s"]: long wait
+info SCH008 longWait pull-forward-fallback.ozen:80:35-80:39 args=["soup", "2520 s"]: soup waits 2520 s before serving
 --> pull-forward-fallback.ozen:80
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~

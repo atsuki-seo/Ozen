@@ -11,27 +11,31 @@ recipe mochi
   %2 = pound(%1) : RiceCake 300 g
   serve main
     plate perPerson on FlatPlate { %2 }
-error SYN018 removedSyntax conversion.ozen:6:26-6:34 args=["conversion of one food", "alias of a state"]: removed syntax
+error SYN018 removedSyntax conversion.ozen:6:26-6:34 args=["conversion of one food", "alias of a state"]: { $arg2 ->
+    [none] conversion of one food is no longer part of the language, and nothing replaces it
+   *[other] conversion of one food is no longer part of the language; use alias of a state instead
 --> conversion.ozen:6
  | action pound(x: Food) -> RiceCake {
  |                          ^~~~~~~~
-error SYN018 removedSyntax conversion.ozen:10:30-10:40 args=["conversion of one food", "alias of a state"]: removed syntax
+error SYN018 removedSyntax conversion.ozen:10:30-10:40 args=["conversion of one food", "alias of a state"]: { $arg2 ->
+    [none] conversion of one food is no longer part of the language, and nothing replaces it
+   *[other] conversion of one food is no longer part of the language; use alias of a state instead
 --> conversion.ozen:10
  | action pressRice(x: Food) -> CookedRice {
  |                              ^~~~~~~~~~
-info SCH009 criticalPath conversion.ozen:14:8-14:13 args=["3060 s"]: critical path
+info SCH009 criticalPath conversion.ozen:14:8-14:13 args=["3060 s"]: The critical path is 3060 s
 --> conversion.ozen:14
  | recipe gohan {
  |        ^~~~~
-info SCH003 variantChosen conversion.ozen:19:16-19:51 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen conversion.ozen:19:16-19:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> conversion.ozen:19
  |   let cooked = rice |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath conversion.ozen:24:8-24:13 args=["2160 s"]: critical path
+info SCH009 criticalPath conversion.ozen:24:8-24:13 args=["2160 s"]: The critical path is 2160 s
 --> conversion.ozen:24
  | recipe mochi {
  |        ^~~~~
-error SAF001 undercooked conversion.ozen:30:36-30:40 args=["RiceCake", "raw"]: undercooked
+error SAF001 undercooked conversion.ozen:30:36-30:40 args=["RiceCake", "raw"]: RiceCake is undercooked (raw)
 --> conversion.ozen:30
  |     plate perPerson on FlatPlate { cake }
  |                                    ^~~~

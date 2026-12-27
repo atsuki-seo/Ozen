@@ -1,20 +1,20 @@
-error PKG005 stdReserved std-module-rejected.ozen:7:1-9:2 args=["std.prelude"]: std reserved
+error PKG005 stdReserved std-module-rejected.ozen:7:1-9:2 args=["std.prelude"]: std.prelude is reserved for std
 --> std-module-rejected.ozen:7
  | module std.prelude {
  | ^~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating std-module-rejected.ozen:12:8-12:12 args=["soup"]: no plating
+info ASM002 noPlating std-module-rejected.ozen:12:8-12:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> std-module-rejected.ozen:12
  | recipe soup {
  |        ^~~~
-info ASM004 unlimitedEquipment std-module-rejected.ozen:12:8-12:12: unlimited equipment
+info ASM004 unlimitedEquipment std-module-rejected.ozen:12:8-12:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> std-module-rejected.ozen:12
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath std-module-rejected.ozen:12:8-12:12 args=["300 s"]: critical path
+info SCH009 criticalPath std-module-rejected.ozen:12:8-12:12 args=["300 s"]: The critical path is 300 s
 --> std-module-rejected.ozen:12
  | recipe soup {
  |        ^~~~
-info EST016 heatingNotJudged std-module-rejected.ozen:16:18-16:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged std-module-rejected.ozen:16:18-16:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> std-module-rejected.ozen:16
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~

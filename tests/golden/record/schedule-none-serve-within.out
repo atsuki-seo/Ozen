@@ -3,35 +3,35 @@ schedule dinner level=1 cooks=1
   0..60 (18) %3 plate perPerson by cook1
   serve main at 60
   total 60
-error REC004 positionMissing schedule-none-serve-within.ozen:6:8-6:15 args=["servings"]: position missing
+error REC004 positionMissing schedule-none-serve-within.ozen:6:8-6:15 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-serve-within.ozen:6
  | recipe dessert(servings: 1) {
  |        ^~~~~~~
-error REC005 sourceMissing schedule-none-serve-within.ozen:6:8-6:15 args=["dessert"]: source missing
+error REC005 sourceMissing schedule-none-serve-within.ozen:6:8-6:15 args=["dessert"]: dessert has no source or no declared lines; write @source with the source and @lines on the header
 --> schedule-none-serve-within.ozen:6
  | recipe dessert(servings: 1) {
  |        ^~~~~~~
-error REC004 positionMissing schedule-none-serve-within.ozen:8:5-8:26 args=["ice"]: position missing
+error REC004 positionMissing schedule-none-serve-within.ozen:8:5-8:26 args=["ice"]: ice has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-serve-within.ozen:8
  |     ice: VanillaIce 100 g
  |     ^~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing schedule-none-serve-within.ozen:10:3-10:38 args=["topIt"]: position missing
+error REC004 positionMissing schedule-none-serve-within.ozen:10:3-10:38 args=["topIt"]: topIt has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-serve-within.ozen:10
  |   let topped = topIt(ice, [unstated])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown schedule-none-serve-within.ozen:10:16-10:38 args=["topIt"]: duration unknown
+warning SCH012 durationUnknown schedule-none-serve-within.ozen:10:16-10:38 args=["topIt"]: the time of topIt is not known, so the schedule counts it as no time
 --> schedule-none-serve-within.ozen:10
  |   let topped = topIt(ice, [unstated])
  |                ^~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment schedule-none-serve-within.ozen:12:6-12:12: unlimited equipment
+info ASM004 unlimitedEquipment schedule-none-serve-within.ozen:12:6-12:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> schedule-none-serve-within.ozen:12
  | menu dinner {
  |      ^~~~~~
-info ASM007 provisionalValue schedule-none-serve-within.ozen:15:5-15:59 args=["plate"]: provisional value
+info ASM007 provisionalValue schedule-none-serve-within.ozen:15:5-15:59 args=["plate"]: The time to plate is a provisional value
 --> schedule-none-serve-within.ozen:15
  |     plate perPerson on Glass { topped } @serveWithin(30 s)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH010 serveWithinMissed schedule-none-serve-within.ozen:15:32-15:38 args=["topped", "60 s", "30 s"]: serve within missed
+warning SCH010 serveWithinMissed schedule-none-serve-within.ozen:15:32-15:38 args=["topped", "60 s", "30 s"]: topped waits 60 s before serving, over its limit of 30 s
 --> schedule-none-serve-within.ozen:15
  |     plate perPerson on Glass { topped } @serveWithin(30 s)
  |                                ^~~~~~

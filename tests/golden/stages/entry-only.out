@@ -1,20 +1,20 @@
-info ASM002 noPlating entry-only.ozen:2:8-2:13 args=["gohan"]: no plating
+info ASM002 noPlating entry-only.ozen:2:8-2:13 args=["gohan"]: gohan has no plating, so it is scheduled only up to cooking
 --> entry-only.ozen:2
  | recipe gohan {
  |        ^~~~~
-info ASM004 unlimitedEquipment entry-only.ozen:2:8-2:13: unlimited equipment
+info ASM004 unlimitedEquipment entry-only.ozen:2:8-2:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> entry-only.ozen:2
  | recipe gohan {
  |        ^~~~~
-info SCH009 criticalPath entry-only.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath entry-only.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> entry-only.ozen:2
  | recipe gohan {
  |        ^~~~~
-info ASM007 provisionalValue entry-only.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue entry-only.ozen:6:16-6:26 args=["wash"]: The time to wash is a provisional value
 --> entry-only.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked entry-only.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked entry-only.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> entry-only.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

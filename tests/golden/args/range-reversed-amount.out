@@ -1,20 +1,20 @@
-info SCH009 criticalPath range-reversed-amount.ozen:2:8-2:12 args=["630 s"]: critical path
+info SCH009 criticalPath range-reversed-amount.ozen:2:8-2:12 args=["630 s"]: The critical path is 630 s
 --> range-reversed-amount.ozen:2
  | recipe soup {
  |        ^~~~
-error TYP033 reversedRange range-reversed-amount.ozen:4:12-4:22 args=["300..100 g"]: reversed range
+error TYP033 reversedRange range-reversed-amount.ozen:4:12-4:22 args=["300..100 g"]: The range 300..100 g runs from high to low; write the smaller end first
 --> range-reversed-amount.ozen:4
  |     onion: 300..100 g
  |            ^~~~~~~~~~
-warning EST013 shortHeating range-reversed-amount.ozen:7:19-7:40 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating range-reversed-amount.ozen:7:19-7:40 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> range-reversed-amount.ozen:7
  |   let onionSoup = simmer(onion, 10 min)
  |                   ^~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating range-reversed-amount.ozen:9:20-9:42 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
+warning EST013 shortHeating range-reversed-amount.ozen:9:20-9:42 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: simmer for 600 s is shorter than the 1020..2160 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> range-reversed-amount.ozen:9
  |   let carrotSoup = simmer(carrot, 10 min)
  |                    ^~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed range-reversed-amount.ozen:9:20-9:42 args=["Carrot"]: soil served
+error SAF007 soilServed range-reversed-amount.ozen:9:20-9:42 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> range-reversed-amount.ozen:9
  |   let carrotSoup = simmer(carrot, 10 min)
  |                    ^~~~~~~~~~~~~~~~~~~~~~

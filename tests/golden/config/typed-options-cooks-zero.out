@@ -1,4 +1,4 @@
-error SAF008 safetyUnknown typed-options-cooks-zero.ozen:9:9-9:14 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown typed-options-cooks-zero.ozen:9:9-9:14 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> typed-options-cooks-zero.ozen:9
  | options today : MyOptions {
  |         ^~~~~
@@ -6,39 +6,39 @@ warning TYP900 lowest typed-options-cooks-zero.ozen:9:9-9:14: lowest
 --> typed-options-cooks-zero.ozen:9
  | options today : MyOptions {
  |         ^~~~~
-error TYP015 type typed-options-cooks-zero.ozen:12:12-12:15 args=["Record", "Definition"]: type
+error TYP015 type typed-options-cooks-zero.ozen:12:12-12:15 args=["Record", "Definition"]: The types differ (Record and Definition)
 --> typed-options-cooks-zero.ozen:12
  |   diners: [Kid, Diner]
  |            ^~~
-error TYP015 type typed-options-cooks-zero.ozen:12:17-12:22 args=["Record", "Definition"]: type
+error TYP015 type typed-options-cooks-zero.ozen:12:17-12:22 args=["Record", "Definition"]: The types differ (Record and Definition)
 --> typed-options-cooks-zero.ozen:12
  |   diners: [Kid, Diner]
  |                 ^~~~~
-error NAM013 unknownArgument typed-options-cooks-zero.ozen:13:3-13:13 args=["MyOptions", "serving"]: unknown argument
+error NAM013 unknownArgument typed-options-cooks-zero.ozen:13:3-13:13 args=["MyOptions", "serving"]: MyOptions has no argument named serving
 --> typed-options-cooks-zero.ozen:13
  |   serving: 3
  |   ^~~~~~~~~~
-info ASM002 noPlating typed-options-cooks-zero.ozen:15:8-15:13 args=["gohan"]: no plating
+info ASM002 noPlating typed-options-cooks-zero.ozen:15:8-15:13 args=["gohan"]: gohan has no plating, so it is scheduled only up to cooking
 --> typed-options-cooks-zero.ozen:15
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-info ASM004 unlimitedEquipment typed-options-cooks-zero.ozen:15:8-15:13: unlimited equipment
+info ASM004 unlimitedEquipment typed-options-cooks-zero.ozen:15:8-15:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> typed-options-cooks-zero.ozen:15
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-info ASM005 defaultServings typed-options-cooks-zero.ozen:15:8-15:13 args=["2"]: default servings
+info ASM005 defaultServings typed-options-cooks-zero.ozen:15:8-15:13 args=["2"]: No servings were given, so 2 were assumed
 --> typed-options-cooks-zero.ozen:15
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-info ASM007 provisionalValue typed-options-cooks-zero.ozen:19:16-19:26 args=["wash"]: provisional value
+info ASM007 provisionalValue typed-options-cooks-zero.ozen:19:16-19:26 args=["wash"]: The time to wash is a provisional value
 --> typed-options-cooks-zero.ozen:19
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked typed-options-cooks-zero.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked typed-options-cooks-zero.ozen:19:16-19:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> typed-options-cooks-zero.ozen:19
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error TYP012 rangeViolation <options>:2:10-2:11 args=["cooks", "0", "1.."]: range violation
+error TYP012 rangeViolation <options>:2:10-2:11 args=["cooks", "0", "1.."]: The value 0 of cooks is outside 1..
 --> <options>:2
  |   cooks: 0
  |          ^

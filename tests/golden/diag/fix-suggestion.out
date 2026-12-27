@@ -1,16 +1,16 @@
-info SCH009 criticalPath fix-suggestion.ozen:2:8-2:18 args=["180 s"]: critical path
+info SCH009 criticalPath fix-suggestion.ozen:2:8-2:18 args=["180 s"]: The critical path is 180 s
 --> fix-suggestion.ozen:2
  | recipe onionSalad {
  |        ^~~~~~~~~~
-error TYP006 stateRequired fix-suggestion.ozen:4:20-4:25 args=["cut", "x", "onion"] fixes=["onion |> peel"]: state required
+error TYP006 stateRequired fix-suggestion.ozen:4:20-4:25 args=["cut", "x", "onion"] fixes=["onion |> peel"]: onion is not in the state that cut needs for x
 --> fix-suggestion.ozen:4
  |   let sliced = cut(onion, style: slice)
  |                    ^~~~~
-info SCH009 criticalPath fix-suggestion.ozen:6:8-6:17 args=["600 s"]: critical path
+info SCH009 criticalPath fix-suggestion.ozen:6:8-6:17 args=["600 s"]: The critical path is 600 s
 --> fix-suggestion.ozen:6
  | recipe boiledEgg {
  |        ^~~~~~~~~
-error TYP006 stateRequired fix-suggestion.ozen:11:26-11:31 args=["boil", "water", "water"] fixes=["water |> boilWater"]: state required
+error TYP006 stateRequired fix-suggestion.ozen:11:26-11:31 args=["boil", "water", "water"] fixes=["water |> boilWater"]: water is not in the state that boil needs for water
 --> fix-suggestion.ozen:11
  |   let cooked = boil(egg, water, 10 min)
  |                          ^~~~~

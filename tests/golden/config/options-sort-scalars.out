@@ -1,28 +1,28 @@
-error SAF001 undercooked options-sort-scalars.ozen:6:16-6:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked options-sort-scalars.ozen:6:16-6:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> options-sort-scalars.ozen:6
  |   let washed = rice |> wash
  |                ^~~~~~~~~~~~
-error SAF008 safetyUnknown options-sort-scalars.ozen:8:9-8:14 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown options-sort-scalars.ozen:8:9-8:14 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> options-sort-scalars.ozen:8
  | options today {
  |         ^~~~~
-error TYP015 type options-sort-scalars.ozen:9:10-9:15 args=["Quantity", "String"]: type
+error TYP015 type options-sort-scalars.ozen:9:10-9:15 args=["Quantity", "String"]: The types differ (Quantity and String)
 --> options-sort-scalars.ozen:9
  |   cooks: "two"
  |          ^~~~~
-error TYP015 type options-sort-scalars.ozen:10:13-10:17 args=["Quantity", "Value"]: type
+error TYP015 type options-sort-scalars.ozen:10:13-10:17 args=["Quantity", "Value"]: The types differ (Quantity and Value)
 --> options-sort-scalars.ozen:10
  |   servings: high
  |             ^~~~
-error TYP015 type options-sort-scalars.ozen:11:12-11:18 args=["Quantity", "String"]: type
+error TYP015 type options-sort-scalars.ozen:11:12-11:18 args=["Quantity", "String"]: The types differ (Quantity and String)
 --> options-sort-scalars.ozen:11
  |   serveAt: "noon"
  |            ^~~~~~
-error TYP015 type options-sort-scalars.ozen:12:11-12:12 args=["List", "Quantity"]: type
+error TYP015 type options-sort-scalars.ozen:12:11-12:12 args=["List", "Quantity"]: The types differ (List and Quantity)
 --> options-sort-scalars.ozen:12
  |   diners: 3
  |           ^
-error TYP015 type options-sort-scalars.ozen:13:9-13:16 args=["List", "Value"]: type
+error TYP015 type options-sort-scalars.ozen:13:9-13:16 args=["List", "Value"]: The types differ (List and Value)
 --> options-sort-scalars.ozen:13
  |   deny: unended
  |         ^~~~~~~

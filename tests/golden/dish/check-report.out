@@ -1,4 +1,4 @@
-info SCH009 criticalPath check-report.ozen:7:8-7:12 args=["960 s"]: critical path
+info SCH009 criticalPath check-report.ozen:7:8-7:12 args=["960 s"]: The critical path is 960 s
 --> check-report.ozen:7
  | recipe soup(servings: 2) -> CabbageSoup {
  |        ^~~~
@@ -10,7 +10,7 @@ warning OZN902 filling check-report.ozen:7:29-7:40: filling
 --> check-report.ozen:7
  | recipe soup(servings: 2) -> CabbageSoup {
  |                             ^~~~~~~~~~~
-info SCH009 criticalPath check-report.ozen:16:6-16:12 args=["1020 s"]: critical path
+info SCH009 criticalPath check-report.ozen:16:6-16:12 args=["1020 s"]: The critical path is 1020 s
 --> check-report.ozen:16
  | menu dinner {
  |      ^~~~~~
@@ -24,23 +24,23 @@ warning OZN902 filling check-report.ozen:7:29-7:40: filling
 --> check-report.ozen:7
  | recipe soup(servings: 2) -> CabbageSoup {
  |                             ^~~~~~~~~~~
-info ASM007 provisionalValue check-report.ozen:13:16-13:52 args=["cut"]: provisional value
+info ASM007 provisionalValue check-report.ozen:13:16-13:52 args=["cut"]: The time to cut is a provisional value
 --> check-report.ozen:13
  |   let leaves = cabbage |> wash |> cut(style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue check-report.ozen:13:16-13:31 args=["wash"]: provisional value
+info ASM007 provisionalValue check-report.ozen:13:16-13:31 args=["wash"]: The time to wash is a provisional value
 --> check-report.ozen:13
  |   let leaves = cabbage |> wash |> cut(style: slice)
  |                ^~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment check-report.ozen:16:6-16:12: unlimited equipment
+info ASM004 unlimitedEquipment check-report.ozen:16:6-16:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> check-report.ozen:16
  | menu dinner {
  |      ^~~~~~
-info SCH009 criticalPath check-report.ozen:16:6-16:12 args=["1020 s"]: critical path
+info SCH009 criticalPath check-report.ozen:16:6-16:12 args=["1020 s"]: The critical path is 1020 s
 --> check-report.ozen:16
  | menu dinner {
  |      ^~~~~~
-info ASM007 provisionalValue check-report.ozen:20:5-20:42 args=["plate"]: provisional value
+info ASM007 provisionalValue check-report.ozen:20:5-20:42 args=["plate"]: The time to plate is a provisional value
 --> check-report.ozen:20
  |     plate perPerson on SoupBowl { small }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

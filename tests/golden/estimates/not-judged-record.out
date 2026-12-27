@@ -1,32 +1,32 @@
-error REC003 servingsMissing not-judged-record.ozen:2:8-2:16 args=["tofuSoup"]: servings missing
+error REC003 servingsMissing not-judged-record.ozen:2:8-2:16 args=["tofuSoup"]: tofuSoup has no servings; write the servings, or servings: [unstated]
 --> not-judged-record.ozen:2
  | recipe tofuSoup {
  |        ^~~~~~~~
-error REC005 sourceMissing not-judged-record.ozen:2:8-2:16 args=["tofuSoup"]: source missing
+error REC005 sourceMissing not-judged-record.ozen:2:8-2:16 args=["tofuSoup"]: tofuSoup has no source or no declared lines; write @source with the source and @lines on the header
 --> not-judged-record.ozen:2
  | recipe tofuSoup {
  |        ^~~~~~~~
-info SCH009 criticalPath not-judged-record.ozen:2:8-2:16 args=["480 s"]: critical path
+info SCH009 criticalPath not-judged-record.ozen:2:8-2:16 args=["480 s"]: The critical path is 480 s
 --> not-judged-record.ozen:2
  | recipe tofuSoup {
  |        ^~~~~~~~
-error REC004 positionMissing not-judged-record.ozen:3:17-3:28 args=["tofu"]: position missing
+error REC004 positionMissing not-judged-record.ozen:3:17-3:28 args=["tofu"]: tofu has no position in the source; write @source, or @supplied when the source does not have it
 --> not-judged-record.ozen:3
  |   ingredients { tofu: 1 pcs, water: 500 ml }
  |                 ^~~~~~~~~~~
-error REC004 positionMissing not-judged-record.ozen:3:30-3:43 args=["water"]: position missing
+error REC004 positionMissing not-judged-record.ozen:3:30-3:43 args=["water"]: water has no position in the source; write @source, or @supplied when the source does not have it
 --> not-judged-record.ozen:3
  |   ingredients { tofu: 1 pcs, water: 500 ml }
  |                              ^~~~~~~~~~~~~
-error REC004 positionMissing not-judged-record.ozen:4:3-4:64 args=["cut"]: position missing
+error REC004 positionMissing not-judged-record.ozen:4:3-4:64 args=["cut"]: cut has no position in the source; write @source, or @supplied when the source does not have it
 --> not-judged-record.ozen:4
  |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged not-judged-record.ozen:4:14-4:64 args=["simmer", "Tofu", "done"]: heating not judged
+info EST016 heatingNotJudged not-judged-record.ozen:4:14-4:64 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> not-judged-record.ozen:4
  |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument not-judged-record.ozen:4:14-4:64 args=["simmer", "heat", "low"]: default argument
+error REC002 defaultArgument not-judged-record.ozen:4:14-4:64 args=["simmer", "heat", "low"]: simmer takes heat from its definition (low); write the value, [any amount] or [unstated]
 --> not-judged-record.ozen:4
  |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

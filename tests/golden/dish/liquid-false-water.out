@@ -1,12 +1,12 @@
-info SCH009 criticalPath liquid-false-water.ozen:5:8-5:16 args=["600 s"]: critical path
+info SCH009 criticalPath liquid-false-water.ozen:5:8-5:16 args=["600 s"]: The critical path is 600 s
 --> liquid-false-water.ozen:5
  | recipe hotWater -> HotWater {
  |        ^~~~~~~~
-info SCH009 criticalPath liquid-false-water.ozen:9:6-9:12 args=["660 s"]: critical path
+info SCH009 criticalPath liquid-false-water.ozen:9:6-9:12 args=["660 s"]: The critical path is 660 s
 --> liquid-false-water.ozen:9
  | menu dinner {
  |      ^~~~~~
-error TYP014 vesselLiquid liquid-false-water.ozen:12:36-12:39 args=["cup", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid liquid-false-water.ozen:12:36-12:39 args=["cup", "FlatPlate"]: cup is a liquid and cannot be served on FlatPlate
 --> liquid-false-water.ozen:12
  |     plate perPerson on FlatPlate { cup }
  |                                    ^~~

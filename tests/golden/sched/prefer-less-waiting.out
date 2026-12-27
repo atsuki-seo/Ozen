@@ -7,7 +7,7 @@ schedule teishoku level=2 cooks=2
   420..540 (540) %3 fold by cook1
   600..720 (720) %8 fold by cook1
   total 720
-error SAF007 soilServed prefer-less-waiting.ozen:32:13-32:47 args=["Carrot"]: soil served
+error SAF007 soilServed prefer-less-waiting.ozen:32:13-32:47 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> prefer-less-waiting.ozen:32
  |   let all = [carrot1, pork0, onion1, cabbage1]
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

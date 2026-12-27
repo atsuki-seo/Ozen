@@ -1,16 +1,16 @@
-error TYP029 declarationKind uses-kind.ozen:3:8-3:13 args=["Onion", "trait, kind, hands", "ingredient"]: declaration kind
+error TYP029 declarationKind uses-kind.ozen:3:8-3:13 args=["Onion", "trait, kind, hands", "ingredient"]: Onion (ingredient) cannot be written here; this position takes: trait, kind, hands
 --> uses-kind.ozen:3
  |   uses Onion, doneness, Mass
  |        ^~~~~
-error TYP029 declarationKind uses-kind.ozen:3:15-3:23 args=["doneness", "trait, kind, hands", "axis"]: declaration kind
+error TYP029 declarationKind uses-kind.ozen:3:15-3:23 args=["doneness", "trait, kind, hands", "axis"]: doneness (axis) cannot be written here; this position takes: trait, kind, hands
 --> uses-kind.ozen:3
  |   uses Onion, doneness, Mass
  |               ^~~~~~~~
-error TYP029 declarationKind uses-kind.ozen:3:25-3:29 args=["Mass", "trait, kind, hands", "dimension"]: declaration kind
+error TYP029 declarationKind uses-kind.ozen:3:25-3:29 args=["Mass", "trait, kind, hands", "dimension"]: Mass (dimension) cannot be written here; this position takes: trait, kind, hands
 --> uses-kind.ozen:3
  |   uses Onion, doneness, Mass
  |                         ^~~~
-info SCH009 criticalPath uses-kind.ozen:7:8-7:13 args=["120 s"]: critical path
+info SCH009 criticalPath uses-kind.ozen:7:8-7:13 args=["120 s"]: The critical path is 120 s
 --> uses-kind.ozen:7
  | recipe salad {
  |        ^~~~~

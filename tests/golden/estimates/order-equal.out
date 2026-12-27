@@ -1,16 +1,16 @@
-info SCH009 criticalPath order-equal.ozen:2:8-2:16 args=["1080 s"]: critical path
+info SCH009 criticalPath order-equal.ozen:2:8-2:16 args=["1080 s"]: The critical path is 1080 s
 --> order-equal.ozen:2
  | recipe rootStew {
  |        ^~~~~~~~
-warning EST013 shortHeating order-equal.ozen:9:16-9:38 args=["simmer", "Carrot", "300 s", "720..1080 s"]: short heating
+warning EST013 shortHeating order-equal.ozen:9:16-9:38 args=["simmer", "Carrot", "300 s", "720..1080 s"]: simmer for 300 s is shorter than the 720..1080 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> order-equal.ozen:9
  |   let cooked = simmer(carrots, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating order-equal.ozen:10:14-10:48 args=["simmer", "Potato", "600 s", "1020..1530 s"]: short heating
+warning EST013 shortHeating order-equal.ozen:10:14-10:48 args=["simmer", "Potato", "600 s", "1020..1530 s"]: simmer for 600 s is shorter than the 1020..1530 s that the Potato needs by the estimates; heat it longer, or check that it is cooked through
 --> order-equal.ozen:10
  |   let both = simmer([cooked, potatoes], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed order-equal.ozen:10:14-10:48 args=["Carrot"]: soil served
+error SAF007 soilServed order-equal.ozen:10:14-10:48 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-equal.ozen:10
  |   let both = simmer([cooked, potatoes], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

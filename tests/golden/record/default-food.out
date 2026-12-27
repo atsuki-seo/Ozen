@@ -1,28 +1,28 @@
-error TYP028 effectForm default-food.ozen:2:25-2:39 args=["plateUp", "extras: [Food]"]: effect form
+error TYP028 effectForm default-food.ozen:2:25-2:39 args=["plateUp", "extras: [Food]"]: extras: [Food] cannot be written in plateUp; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> default-food.ozen:2
  | action plateUp(x: Food, extras: [Food] = [], tools: [Tool] = [], time: Time = 1 min) -> x {
  |                         ^~~~~~~~~~~~~~
-error REC004 positionMissing default-food.ozen:5:8-5:13 args=["servings"]: position missing
+error REC004 positionMissing default-food.ozen:5:8-5:13 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> default-food.ozen:5
  | recipe salad(servings: 1) {
  |        ^~~~~
-error REC005 sourceMissing default-food.ozen:5:8-5:13 args=["salad"]: source missing
+error REC005 sourceMissing default-food.ozen:5:8-5:13 args=["salad"]: salad has no source or no declared lines; write @source with the source and @lines on the header
 --> default-food.ozen:5
  | recipe salad(servings: 1) {
  |        ^~~~~
-info SCH009 criticalPath default-food.ozen:5:8-5:13 args=["180 s"]: critical path
+info SCH009 criticalPath default-food.ozen:5:8-5:13 args=["180 s"]: The critical path is 180 s
 --> default-food.ozen:5
  | recipe salad(servings: 1) {
  |        ^~~~~
-error REC004 positionMissing default-food.ozen:6:17-6:31 args=["lettuce"]: position missing
+error REC004 positionMissing default-food.ozen:6:17-6:31 args=["lettuce"]: lettuce has no position in the source; write @source, or @supplied when the source does not have it
 --> default-food.ozen:6
  |   ingredients { lettuce: 1 pcs }
  |                 ^~~~~~~~~~~~~~
-error REC004 positionMissing default-food.ozen:7:3-7:38 args=["tear"]: position missing
+error REC004 positionMissing default-food.ozen:7:3-7:38 args=["tear"]: tear has no position in the source; write @source, or @supplied when the source does not have it
 --> default-food.ozen:7
  |   let plated = plateUp(tear(lettuce))
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument default-food.ozen:7:16-7:38 args=["plateUp", "time", "1 min"]: default argument
+error REC002 defaultArgument default-food.ozen:7:16-7:38 args=["plateUp", "time", "1 min"]: plateUp takes time from its definition (1 min); write the value, [any amount] or [unstated]
 --> default-food.ozen:7
  |   let plated = plateUp(tear(lettuce))
  |                ^~~~~~~~~~~~~~~~~~~~~~

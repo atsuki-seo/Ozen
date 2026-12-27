@@ -1,4 +1,4 @@
-info SCH009 criticalPath unstated-named-argument.ozen:1:8-1:19 args=["300 s"]: critical path
+info SCH009 criticalPath unstated-named-argument.ozen:1:8-1:19 args=["300 s"]: The critical path is 300 s
 --> unstated-named-argument.ozen:1
  | recipe slicedOnion {
  |        ^~~~~~~~~~~

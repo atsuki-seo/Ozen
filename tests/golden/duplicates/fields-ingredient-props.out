@@ -1,20 +1,20 @@
-error NAM014 duplicateArgument fields-ingredient-props.ozen:8:5-8:22 args=["Turnip", "density"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-props.ozen:8:5-8:22 args=["Turnip", "density"]: density of Turnip is written twice
 --> fields-ingredient-props.ozen:8
  |     density: 1.1 g/ml
  |     ^~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-props.ozen:10:5-10:26 args=["Turnip", "unitWeight"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-props.ozen:10:5-10:26 args=["Turnip", "unitWeight"]: unitWeight of Turnip is written twice
 --> fields-ingredient-props.ozen:10
  |     unitWeight: 120 g/pcs
  |     ^~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-props.ozen:12:5-12:22 args=["Turnip", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-props.ozen:12:5-12:22 args=["Turnip", "minDoneness"]: minDoneness of Turnip is written twice
 --> fields-ingredient-props.ozen:12
  |     minDoneness: done
  |     ^~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-props.ozen:14:5-14:15 args=["Turnip", "size"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-props.ozen:14:5-14:15 args=["Turnip", "size"]: size of Turnip is written twice
 --> fields-ingredient-props.ozen:14
  |     size: 6 cm
  |     ^~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-props.ozen:16:5-16:17 args=["Turnip", "refuse"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-props.ozen:16:5-16:17 args=["Turnip", "refuse"]: refuse of Turnip is written twice
 --> fields-ingredient-props.ozen:16
  |     refuse: 20 %
  |     ^~~~~~~~~~~~

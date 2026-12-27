@@ -1,44 +1,44 @@
-error NAM012 arity value-arg-count.ozen:1:50-1:55 args=["pieces"]: arity
+error NAM012 arity value-arg-count.ozen:1:50-1:55 args=["pieces"]: pieces is missing the argument { $arg2 }
 --> value-arg-count.ozen:1
  | action tooMany(x: Food<form: pieces(slice, 2 mm, 50 mm)>) -> x { takes 0 s; waits: true }
  |                                                  ^~~~~
-error NAM014 duplicateArgument value-arg-count.ozen:2:47-2:58 args=["pieces", "size"]: duplicate argument
+error NAM014 duplicateArgument value-arg-count.ozen:2:47-2:58 args=["pieces", "size"]: size of pieces is written twice
 --> value-arg-count.ozen:2
  | action twice(x: Food<form: pieces(size: 2 mm, size: 40 mm)>) -> x { takes 0 s; waits: true }
  |                                               ^~~~~~~~~~~
-error NAM014 duplicateArgument value-arg-count.ozen:3:41-3:53 args=["pieces", "style"]: duplicate argument
+error NAM014 duplicateArgument value-arg-count.ozen:3:41-3:53 args=["pieces", "style"]: style of pieces is written twice
 --> value-arg-count.ozen:3
  | action again(x: Food<form: pieces(dice, style: slice)>) -> x { takes 0 s; waits: true }
  |                                         ^~~~~~~~~~~~
-error NAM012 arity value-arg-count.ozen:4:54-4:58 args=["coated"]: arity
+error NAM012 arity value-arg-count.ozen:4:54-4:58 args=["coated"]: coated is missing the argument { $arg2 }
 --> value-arg-count.ozen:4
  | action coatedTwice(x: Food<surface has coated(Onion, Salt)>) -> x { takes 0 s; waits: true }
  |                                                      ^~~~
-error NAM012 arity value-arg-count.ozen:5:56-5:60 args=["pieces"]: arity
+error NAM012 arity value-arg-count.ozen:5:56-5:60 args=["pieces"]: pieces is missing the argument { $arg2 }
 --> value-arg-count.ozen:5
  | action trimMany(x: Food) -> x<form: pieces(dice, 5 mm, 9 mm)> { uses hands; takes 1 min }
  |                                                        ^~~~
-error NAM014 duplicateArgument value-arg-count.ozen:6:57-6:67 args=["pieces", "size"]: duplicate argument
+error NAM014 duplicateArgument value-arg-count.ozen:6:57-6:67 args=["pieces", "size"]: size of pieces is written twice
 --> value-arg-count.ozen:6
  | action trimTwice(x: Food) -> x<form: pieces(size: 5 mm, size: 9 mm)> { uses hands; takes 1 min }
  |                                                         ^~~~~~~~~~
-error NAM012 arity value-arg-count.ozen:7:49-7:53 args=["pieces"]: arity
+error NAM012 arity value-arg-count.ozen:7:49-7:53 args=["pieces"]: pieces is missing the argument { $arg2 }
 --> value-arg-count.ozen:7
  | alias Sliver = Carrot<form: pieces(slice, 1 mm, 2 mm)>
  |                                                 ^~~~
-info SCH009 criticalPath value-arg-count.ozen:8:8-8:14 args=["180 s"]: critical path
+info SCH009 criticalPath value-arg-count.ozen:8:8-8:14 args=["180 s"]: The critical path is 180 s
 --> value-arg-count.ozen:8
  | recipe sliced -> Carrot<form: pieces(slice, size: 2 mm, size: 3 mm)> {
  |        ^~~~~~
-error NAM014 duplicateArgument value-arg-count.ozen:8:57-8:67 args=["pieces", "size"]: duplicate argument
+error NAM014 duplicateArgument value-arg-count.ozen:8:57-8:67 args=["pieces", "size"]: size of pieces is written twice
 --> value-arg-count.ozen:8
  | recipe sliced -> Carrot<form: pieces(slice, size: 2 mm, size: 3 mm)> {
  |                                                         ^~~~~~~~~~
-error SAF007 soilServed value-arg-count.ozen:12:14-12:40 args=["Carrot"]: soil served
+error SAF007 soilServed value-arg-count.ozen:12:14-12:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> value-arg-count.ozen:12
  |   let thin = carrot |> cut(slice, 2 mm)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath value-arg-count.ozen:14:8-14:15 args=["90 s"]: critical path
+info SCH009 criticalPath value-arg-count.ozen:14:8-14:15 args=["90 s"]: The critical path is 90 s
 --> value-arg-count.ozen:14
  | recipe trimmed {
  |        ^~~~~~~

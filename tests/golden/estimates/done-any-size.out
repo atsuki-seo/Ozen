@@ -1,32 +1,32 @@
-info SCH009 criticalPath done-any-size.ozen:2:8-2:15 args=["540 s"]: critical path
+info SCH009 criticalPath done-any-size.ozen:2:8-2:15 args=["540 s"]: The critical path is 540 s
 --> done-any-size.ozen:2
  | recipe unsized {
  |        ^~~~~~~
-info ASM010 estimatedDuration done-any-size.ozen:4:14-4:74 args=["simmer", "180..360 s", "heating"]: estimated duration
+info ASM010 estimatedDuration done-any-size.ozen:4:14-4:74 args=["simmer", "180..360 s", "heating"]: The time of simmer is estimated as 180..360 s by heating
 --> done-any-size.ozen:4
  |   let soft = cabbage |> cut(roughChop) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath done-any-size.ozen:6:8-6:13 args=["540 s"]: critical path
+info SCH009 criticalPath done-any-size.ozen:6:8-6:13 args=["540 s"]: The critical path is 540 s
 --> done-any-size.ozen:6
  | recipe large {
  |        ^~~~~
-info ASM010 estimatedDuration done-any-size.ozen:8:14-8:81 args=["simmer", "180..360 s", "heating"]: estimated duration
+info ASM010 estimatedDuration done-any-size.ozen:8:14-8:81 args=["simmer", "180..360 s", "heating"]: The time of simmer is estimated as 180..360 s by heating
 --> done-any-size.ozen:8
  |   let soft = cabbage |> cut(roughChop, 40 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath done-any-size.ozen:10:8-10:13 args=["420 s"]: critical path
+info SCH009 criticalPath done-any-size.ozen:10:8-10:13 args=["420 s"]: The critical path is 420 s
 --> done-any-size.ozen:10
  | recipe fried {
  |        ^~~~~
-info ASM010 estimatedDuration done-any-size.ozen:12:14-12:78 args=["fry", "120..240 s", "heating"]: estimated duration
+info ASM010 estimatedDuration done-any-size.ozen:12:14-12:78 args=["fry", "120..240 s", "heating"]: The time of fry is estimated as 120..240 s by heating
 --> done-any-size.ozen:12
  |   let soft = cabbage |> cut(roughChop, 40 mm) |> fry(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath done-any-size.ozen:14:8-14:15 args=["120 s"]: critical path
+info SCH009 criticalPath done-any-size.ozen:14:8-14:15 args=["120 s"]: The critical path is 120 s
 --> done-any-size.ozen:14
  | recipe sprouts {
  |        ^~~~~~~
-info ASM010 estimatedDuration done-any-size.ozen:16:14-16:57 args=["fry", "60..120 s", "heating"]: estimated duration
+info ASM010 estimatedDuration done-any-size.ozen:16:14-16:57 args=["fry", "60..120 s", "heating"]: The time of fry is estimated as 60..120 s by heating
 --> done-any-size.ozen:16
  |   let soft = beanSprouts |> fry(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

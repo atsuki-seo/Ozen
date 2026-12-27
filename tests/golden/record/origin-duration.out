@@ -48,63 +48,63 @@ record onions checks=on
   duration %14 unstated
   step %16 mix stated
   duration %16 definition
-error REC004 positionMissing origin-duration.ozen:2:8-2:14 args=["servings"]: position missing
+error REC004 positionMissing origin-duration.ozen:2:8-2:14 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:2
  | recipe onions(servings: 4) {
  |        ^~~~~~
-error REC005 sourceMissing origin-duration.ozen:2:8-2:14 args=["onions"]: source missing
+error REC005 sourceMissing origin-duration.ozen:2:8-2:14 args=["onions"]: onions has no source or no declared lines; write @source with the source and @lines on the header
 --> origin-duration.ozen:2
  | recipe onions(servings: 4) {
  |        ^~~~~~
-error REC004 positionMissing origin-duration.ozen:4:5-4:23 args=["first"]: position missing
+error REC004 positionMissing origin-duration.ozen:4:5-4:23 args=["first"]: first has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:4
  |     first: Onion 1 pcs
  |     ^~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-duration.ozen:5:5-5:24 args=["second"]: position missing
+error REC004 positionMissing origin-duration.ozen:5:5-5:24 args=["second"]: second has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:5
  |     second: Onion 1 pcs
  |     ^~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-duration.ozen:6:5-6:23 args=["third"]: position missing
+error REC004 positionMissing origin-duration.ozen:6:5-6:23 args=["third"]: third has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:6
  |     third: Onion 1 pcs
  |     ^~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-duration.ozen:7:5-7:16 args=["pork"]: position missing
+error REC004 positionMissing origin-duration.ozen:7:5-7:16 args=["pork"]: pork has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:7
  |     pork: 100 g
  |     ^~~~~~~~~~~
-error REC004 positionMissing origin-duration.ozen:9:3-9:72 args=["peel"]: position missing
+error REC004 positionMissing origin-duration.ozen:9:3-9:72 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:9
  |   let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating origin-duration.ozen:9:13-9:72 args=["fry", "Onion", "120 s", "300..430 s"]: short heating
+warning EST013 shortHeating origin-duration.ozen:9:13-9:72 args=["fry", "Onion", "120 s", "300..430 s"]: fry for 120 s is shorter than the 300..430 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> origin-duration.ozen:9
  |   let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-duration.ozen:10:3-10:91 args=["peel"]: position missing
+error REC004 positionMissing origin-duration.ozen:10:3-10:91 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:10
  |   let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown origin-duration.ozen:10:13-10:91 args=["fry"]: duration unknown
+warning SCH012 durationUnknown origin-duration.ozen:10:13-10:91 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> origin-duration.ozen:10
  |   let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-duration.ozen:11:3-11:79 args=["peel"]: position missing
+error REC004 positionMissing origin-duration.ozen:11:3-11:79 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:11
  |   let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown origin-duration.ozen:11:15-11:79 args=["fry"]: duration unknown
+warning SCH012 durationUnknown origin-duration.ozen:11:15-11:79 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> origin-duration.ozen:11
  |   let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-duration.ozen:12:3-12:62 args=["simmer"]: position missing
+error REC004 positionMissing origin-duration.ozen:12:3-12:62 args=["simmer"]: simmer has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:12
  |   let four = simmer(pork, heat: low, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown origin-duration.ozen:12:14-12:62 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown origin-duration.ozen:12:14-12:62 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> origin-duration.ozen:12
  |   let four = simmer(pork, heat: low, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-duration.ozen:13:3-13:41 args=["mix"]: position missing
+error REC004 positionMissing origin-duration.ozen:13:3-13:41 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-duration.ozen:13
  |   let all = mix([one, two, three, four])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,16 +1,16 @@
-info SCH009 criticalPath order-leaves.ozen:2:8-2:14 args=["1080 s"]: critical path
+info SCH009 criticalPath order-leaves.ozen:2:8-2:14 args=["1080 s"]: The critical path is 1080 s
 --> order-leaves.ozen:2
  | recipe nimono {
  |        ^~~~~~
-warning EST001 unevenAddition order-leaves.ozen:11:16-11:48 args=["Cabbage", "Carrot"]: uneven addition
+warning EST001 unevenAddition order-leaves.ozen:11:16-11:48 args=["Cabbage", "Carrot"]: Carrot is added raw after Cabbage is heated, so they cook unevenly
 --> order-leaves.ozen:11
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating order-leaves.ozen:11:16-11:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
+warning EST013 shortHeating order-leaves.ozen:11:16-11:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: simmer for 600 s is shorter than the 720..1080 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> order-leaves.ozen:11
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed order-leaves.ozen:11:16-11:48 args=["Carrot"]: soil served
+error SAF007 soilServed order-leaves.ozen:11:16-11:48 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-leaves.ozen:11
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

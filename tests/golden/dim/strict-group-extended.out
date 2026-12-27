@@ -1,12 +1,12 @@
-info SCH009 criticalPath strict-group-extended.ozen:3:8-3:13 args=["180 s"]: critical path
+info SCH009 criticalPath strict-group-extended.ozen:3:8-3:13 args=["180 s"]: The critical path is 180 s
 --> strict-group-extended.ozen:3
  | recipe gohan {
  |        ^~~~~
-error LIN006 unended strict-group-extended.ozen:5:17-5:21 args=["rest", "Rice"]: unended
+error LIN006 unended strict-group-extended.ozen:5:17-5:21 args=["rest", "Rice"]: rest (Rice) never ends: serve it, give it to a step, store it or discard it
 --> strict-group-extended.ozen:5
  |   let (portion, rest) = split(rice, 100 g)
  |                 ^~~~
-error SAF001 undercooked strict-group-extended.ozen:6:16-6:29 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked strict-group-extended.ozen:6:16-6:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> strict-group-extended.ozen:6
  |   let washed = wash(portion)
  |                ^~~~~~~~~~~~~

@@ -1,8 +1,8 @@
-info SCH009 criticalPath liquid-single-order.ozen:2:8-2:16 args=["60 s"]: critical path
+info SCH009 criticalPath liquid-single-order.ozen:2:8-2:16 args=["60 s"]: The critical path is 60 s
 --> liquid-single-order.ozen:2
  | recipe coldMilk {
  |        ^~~~~~~~
-error TYP014 vesselLiquid liquid-single-order.ozen:5:36-5:40 args=["milk", "smallBowl"]: vessel liquid
+error TYP014 vesselLiquid liquid-single-order.ozen:5:36-5:40 args=["milk", "smallBowl"]: milk is a liquid and cannot be served on smallBowl
 --> liquid-single-order.ozen:5
  |     plate perPerson on smallBowl { milk }
  |                                    ^~~~

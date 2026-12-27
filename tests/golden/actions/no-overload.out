@@ -1,4 +1,4 @@
-error NAM004 duplicateDefinition no-overload.ozen:2:1-2:59 args=["stir"]: duplicate definition
+error NAM004 duplicateDefinition no-overload.ozen:2:1-2:59 args=["stir"]: stir is defined twice
 --> no-overload.ozen:2
  | action stir(x: Food<Meat>) -> x { takes 0 s; waits: true }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

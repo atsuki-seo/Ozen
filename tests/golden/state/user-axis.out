@@ -1,8 +1,8 @@
-info SCH009 criticalPath user-axis.ozen:8:8-8:17 args=["30 s"]: critical path
+info SCH009 criticalPath user-axis.ozen:8:8-8:17 args=["30 s"]: The critical path is 30 s
 --> user-axis.ozen:8
  | recipe hiyayakko {
  |        ^~~~~~~~~
-error TYP006 stateRequired user-axis.ozen:13:18-13:26 args=["slab", "x", "softTofu"]: state required
+error TYP006 stateRequired user-axis.ozen:13:18-13:26 args=["slab", "x", "softTofu"]: softTofu is not in the state that slab needs for x
 --> user-axis.ozen:13
  |   let bad = slab(softTofu)
  |                  ^~~~~~~~

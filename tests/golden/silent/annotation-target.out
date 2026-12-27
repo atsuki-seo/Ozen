@@ -1,16 +1,16 @@
-info SCH009 criticalPath annotation-target.ozen:2:8-2:12 args=["360 s"]: critical path
+info SCH009 criticalPath annotation-target.ozen:2:8-2:12 args=["360 s"]: The critical path is 360 s
 --> annotation-target.ozen:2
  | recipe soup(servings: Count = 2) {
  |        ^~~~
-info EST016 heatingNotJudged annotation-target.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-target.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-target.ozen:6
  |   let boiled = simmer(dashi, 5 min) @vessel(Bowl)
  |                ^~~~~~~~~~~~~~~~~~~~
-error TYP017 annotationTarget annotation-target.ozen:6:37-6:50 args=["vessel"]: annotation target
+error TYP017 annotationTarget annotation-target.ozen:6:37-6:50 args=["vessel"]: @vessel cannot be attached here
 --> annotation-target.ozen:6
  |   let boiled = simmer(dashi, 5 min) @vessel(Bowl)
  |                                     ^~~~~~~~~~~~~
-error TYP017 annotationTarget annotation-target.ozen:7:37-7:48 args=["unattended"]: annotation target
+error TYP017 annotationTarget annotation-target.ozen:7:37-7:48 args=["unattended"]: @unattended cannot be attached here
 --> annotation-target.ozen:7
  |   let again = simmer(boiled, 1 min) @unattended
  |                                     ^~~~~~~~~~~

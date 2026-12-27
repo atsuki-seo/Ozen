@@ -1,8 +1,8 @@
-info SCH009 criticalPath enum-quantity.ozen:2:8-2:15 args=["180 s"]: critical path
+info SCH009 criticalPath enum-quantity.ozen:2:8-2:15 args=["180 s"]: The critical path is 180 s
 --> enum-quantity.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-error TYP015 type enum-quantity.ozen:6:26-6:29 args=["Heat", "Quantity"]: type
+error TYP015 type enum-quantity.ozen:6:26-6:29 args=["Heat", "Quantity"]: The types differ (Heat and Quantity)
 --> enum-quantity.ozen:6
  |   fry(pork, 3 min, heat: 5 g)
  |                          ^~~

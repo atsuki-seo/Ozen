@@ -1,12 +1,12 @@
-error NAM001 undefined name-value-param.ozen:2:36-2:41 args=["Syrup"]: undefined
+error NAM001 undefined name-value-param.ozen:2:36-2:41 args=["Syrup"]: Syrup is not defined
 --> name-value-param.ozen:2
  | axis glaze : { plain, coated(with: Syrup, depth: Thickness) }
  |                                    ^~~~~
-error NAM001 undefined name-value-param.ozen:2:50-2:59 args=["Thickness"]: undefined
+error NAM001 undefined name-value-param.ozen:2:50-2:59 args=["Thickness"]: Thickness is not defined
 --> name-value-param.ozen:2
  | axis glaze : { plain, coated(with: Syrup, depth: Thickness) }
  |                                                  ^~~~~~~~~
-info SCH009 criticalPath name-value-param.ozen:7:8-7:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-value-param.ozen:7:8-7:13 args=["120 s"]: The critical path is 120 s
 --> name-value-param.ozen:7
  | recipe salad {
  |        ^~~~~

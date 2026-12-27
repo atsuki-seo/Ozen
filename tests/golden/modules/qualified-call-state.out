@@ -1,8 +1,8 @@
-info SCH009 criticalPath qualified-call-state.ozen:2:8-2:12 args=["180 s"]: critical path
+info SCH009 criticalPath qualified-call-state.ozen:2:8-2:12 args=["180 s"]: The critical path is 180 s
 --> qualified-call-state.ozen:2
  | recipe soup {
  |        ^~~~
-error TYP006 stateRequired qualified-call-state.ozen:4:22-4:27 args=["cut", "x", "onion"]: state required
+error TYP006 stateRequired qualified-call-state.ozen:4:22-4:27 args=["cut", "x", "onion"]: onion is not in the state that cut needs for x
 --> qualified-call-state.ozen:4
  |   let sliced = p.cut(onion, slice, 3 mm)
  |                      ^~~~~

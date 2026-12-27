@@ -1,44 +1,44 @@
-error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:31 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:31 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
 --> deps/butcher/meat.ozen:6
  |   ingredients { ham: Ham 200 g }
  |                 ^~~~~~~~~~~~~~
-info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: The critical path is 240 s
 --> dinner.ozen:3
  | menu dinner(people: 1) {
  |      ^~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     butcher: "1.0"
  |     ^~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:31 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:31 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
 --> deps/butcher/meat.ozen:6
  |   ingredients { ham: Ham 200 g }
  |                 ^~~~~~~~~~~~~~
-info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: The critical path is 240 s
 --> dinner.ozen:3
  | menu dinner(people: 1) {
  |      ^~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     butcher: "1.0"
  |     ^~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity deps/butcher/meat.ozen:1:1-1:1 args=["SAF"]: fixed severity
+info SAF002 fixedSeverity deps/butcher/meat.ozen:1:1-1:1 args=["SAF"]: The severity of SAF cannot be changed
 --> deps/butcher/meat.ozen:1
  | ingredient Ham : Meat, Hazzard {
  | ^
-error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:31 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:31 args=["Ham", "NAM001"]: The safety of Ham cannot be checked because of the error NAM001; fix that error
 --> deps/butcher/meat.ozen:6
  |   ingredients { ham: Ham 200 g }
  |                 ^~~~~~~~~~~~~~
-info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: The critical path is 240 s
 --> dinner.ozen:3
  | menu dinner(people: 1) {
  |      ^~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     butcher: "1.0"
  |     ^~~~~~~~~~~~~~

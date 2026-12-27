@@ -1,18 +1,18 @@
-error TYP013 axisValue allergen-kind-unknown.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue allergen-kind-unknown.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> allergen-kind-unknown.ozen:4
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error SAF008 safetyUnknown allergen-kind-unknown.ozen:10:5-10:18 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-unknown.ozen:10:5-10:18 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> allergen-kind-unknown.ozen:10
  |     bar: Bar 50 g
  |     ^~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=0
 exit 1
-error TYP013 axisValue allergen-kind-unknown.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue allergen-kind-unknown.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> allergen-kind-unknown.ozen:4
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error SAF008 safetyUnknown allergen-kind-unknown.ozen:10:5-10:18 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-unknown.ozen:10:5-10:18 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> allergen-kind-unknown.ozen:10
  |     bar: Bar 50 g
  |     ^~~~~~~~~~~~~

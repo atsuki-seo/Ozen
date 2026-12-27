@@ -1,24 +1,24 @@
-error REC004 positionMissing default-argument.ozen:2:8-2:16 args=["servings"]: position missing
+error REC004 positionMissing default-argument.ozen:2:8-2:16 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> default-argument.ozen:2
  | recipe friedEgg(servings: 1) {
  |        ^~~~~~~~
-error REC005 sourceMissing default-argument.ozen:2:8-2:16 args=["friedEgg"]: source missing
+error REC005 sourceMissing default-argument.ozen:2:8-2:16 args=["friedEgg"]: friedEgg has no source or no declared lines; write @source with the source and @lines on the header
 --> default-argument.ozen:2
  | recipe friedEgg(servings: 1) {
  |        ^~~~~~~~
-info SCH009 criticalPath default-argument.ozen:2:8-2:16 args=["210 s"]: critical path
+info SCH009 criticalPath default-argument.ozen:2:8-2:16 args=["210 s"]: The critical path is 210 s
 --> default-argument.ozen:2
  | recipe friedEgg(servings: 1) {
  |        ^~~~~~~~
-error REC004 positionMissing default-argument.ozen:3:17-3:27 args=["egg"]: position missing
+error REC004 positionMissing default-argument.ozen:3:17-3:27 args=["egg"]: egg has no position in the source; write @source, or @supplied when the source does not have it
 --> default-argument.ozen:3
  |   ingredients { egg: 1 pcs }
  |                 ^~~~~~~~~~
-error REC004 positionMissing default-argument.ozen:4:3-4:37 args=["crack"]: position missing
+error REC004 positionMissing default-argument.ozen:4:3-4:37 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> default-argument.ozen:4
  |   let fried = fry(crack(egg), 3 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument default-argument.ozen:4:15-4:37 args=["fry", "heat", "medium"]: default argument
+error REC002 defaultArgument default-argument.ozen:4:15-4:37 args=["fry", "heat", "medium"]: fry takes heat from its definition (medium); write the value, [any amount] or [unstated]
 --> default-argument.ozen:4
  |   let fried = fry(crack(egg), 3 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~

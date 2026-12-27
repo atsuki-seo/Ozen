@@ -1,16 +1,16 @@
-info SCH009 criticalPath list-bound-after-use.ozen:2:8-2:12 args=["420 s"]: critical path
+info SCH009 criticalPath list-bound-after-use.ozen:2:8-2:12 args=["420 s"]: The critical path is 420 s
 --> list-bound-after-use.ozen:2
  | recipe stew(servings: 1) {
  |        ^~~~
-error LIN006 unended list-bound-after-use.ozen:8:7-8:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+error LIN006 unended list-bound-after-use.ozen:8:7-8:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
 --> list-bound-after-use.ozen:8
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
-error LIN001 doubleUse list-bound-after-use.ozen:9:22-9:26 args=["pork"] firstUse list-bound-after-use.ozen:8:19-8:23: double use
+error LIN001 doubleUse list-bound-after-use.ozen:9:22-9:26 args=["pork"] firstUse list-bound-after-use.ozen:8:19-8:23: pork is used twice
 --> list-bound-after-use.ozen:9
  |   let both = [diced, pork]
  |                      ^~~~
-error SAF001 undercooked list-bound-after-use.ozen:10:14-10:23 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked list-bound-after-use.ozen:10:14-10:23 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-bound-after-use.ozen:10
  |   let stew = mix(both)
  |              ^~~~~~~~~

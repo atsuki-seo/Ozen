@@ -2,11 +2,11 @@ schedule twoSoups level=2 cooks=1
   0..600 (600) %2 simmer unattended [stove#1, pot#1]
   0..300 (300) %4 simmer unattended [stove#2, pot#2]
   total 600
-info EST016 heatingNotJudged pot-no-capacity.ozen:15:18-15:39 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged pot-no-capacity.ozen:15:18-15:39 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> pot-no-capacity.ozen:15
  |   let hotDashi = simmer(dashi, 10 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged pot-no-capacity.ozen:16:17-16:36 args=["simmer", "Milk", "done"]: heating not judged
+info EST016 heatingNotJudged pot-no-capacity.ozen:16:17-16:36 args=["simmer", "Milk", "done"]: simmer is not checked against the estimates for Milk at done, for which they have no heating data; check that it is cooked through
 --> pot-no-capacity.ozen:16
  |   let hotMilk = simmer(milk, 5 min)
  |                 ^~~~~~~~~~~~~~~~~~~

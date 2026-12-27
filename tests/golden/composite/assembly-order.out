@@ -7,11 +7,11 @@ recipe stacked
   %2 = mix(%1) : Mixture<contains Onion, contains Carrot<surface has soil>> 150 g with RawEdible
   %3 = assemble(tomato, %2) : Assembly<contains Tomato, contains Onion, contains Carrot<surface has soil>> 250 g with RawEdible
   %4 = assemble(rice, %3) : Assembly<contains CookedRice<doneness: done>, contains Tomato, contains Onion, contains Carrot<surface has soil>> 450 g
-info SCH009 criticalPath assembly-order.ozen:2:8-2:15 args=["480 s"]: critical path
+info SCH009 criticalPath assembly-order.ozen:2:8-2:15 args=["480 s"]: The critical path is 480 s
 --> assembly-order.ozen:2
  | recipe stacked {
  |        ^~~~~~~
-error SAF007 soilServed assembly-order.ozen:11:3-11:27 args=["Carrot"]: soil served
+error SAF007 soilServed assembly-order.ozen:11:3-11:27 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> assembly-order.ozen:11
  |   assemble { rice, lower }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~

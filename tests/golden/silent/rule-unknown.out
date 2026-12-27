@@ -1,16 +1,16 @@
-error NAM001 undefined rule-unknown.ozen:2:20-2:29 args=["scrubHard"]: undefined
+error NAM001 undefined rule-unknown.ozen:2:20-2:29 args=["scrubHard"]: scrubHard is not defined
 --> rule-unknown.ozen:2
  | rule after Greasy: scrubHard, polish before nosuchTarget
  |                    ^~~~~~~~~
-error NAM001 undefined rule-unknown.ozen:2:31-2:37 args=["polish"]: undefined
+error NAM001 undefined rule-unknown.ozen:2:31-2:37 args=["polish"]: polish is not defined
 --> rule-unknown.ozen:2
  | rule after Greasy: scrubHard, polish before nosuchTarget
  |                               ^~~~~~
-error NAM001 undefined rule-unknown.ozen:2:45-2:57 args=["nosuchTarget"]: undefined
+error NAM001 undefined rule-unknown.ozen:2:45-2:57 args=["nosuchTarget"]: nosuchTarget is not defined
 --> rule-unknown.ozen:2
  | rule after Greasy: scrubHard, polish before nosuchTarget
  |                                             ^~~~~~~~~~~~
-info SCH009 criticalPath rule-unknown.ozen:3:8-3:13 args=["120 s"]: critical path
+info SCH009 criticalPath rule-unknown.ozen:3:8-3:13 args=["120 s"]: The critical path is 120 s
 --> rule-unknown.ozen:3
  | recipe salad {
  |        ^~~~~

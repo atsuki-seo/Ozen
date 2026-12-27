@@ -1,39 +1,39 @@
-warning EST004 estimatesFieldType thickness-field.ozen:7:16-7:20 args=["thickness", "Length", "Mass"]: estimates field type
+warning EST004 estimatesFieldType thickness-field.ozen:7:16-7:20 args=["thickness", "Length", "Mass"]: thickness in the estimates wants Length, not Mass, so this ingredient has no estimates
 --> thickness-field.ozen:7
  |     thickness: 40 g
  |                ^~~~
-warning EST008 estimatesValueRange thickness-field.ozen:21:16-21:20 args=["thickness", "0 mm"]: estimates value range
+warning EST008 estimatesValueRange thickness-field.ozen:21:16-21:20 args=["thickness", "0 mm"]: thickness in the estimates is 0 mm, which is not above 0, so this ingredient has no estimates
 --> thickness-field.ozen:21
  |     thickness: 0 mm
  |                ^~~~
-warning EST008 estimatesValueRange thickness-field.ozen:35:16-35:24 args=["thickness", "0..40 mm"]: estimates value range
+warning EST008 estimatesValueRange thickness-field.ozen:35:16-35:24 args=["thickness", "0..40 mm"]: thickness in the estimates is 0..40 mm, which is not above 0, so this ingredient has no estimates
 --> thickness-field.ozen:35
  |     thickness: 0..40 mm
  |                ^~~~~~~~
-warning SCH012 durationUnknown thickness-field.ozen:47:14-47:53 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:47:14-47:53 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> thickness-field.ozen:47
  |   let soft = taro |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown thickness-field.ozen:51:14-51:52 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:51:14-51:52 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> thickness-field.ozen:51
  |   let soft = yam |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown thickness-field.ozen:55:14-55:54 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:55:14-55:54 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> thickness-field.ozen:55
  |   let soft = lotus |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=6 infos=0
 exit 0
-warning SCH012 durationUnknown thickness-field.ozen:47:14-47:53 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:47:14-47:53 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> thickness-field.ozen:47
  |   let soft = taro |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown thickness-field.ozen:51:14-51:52 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:51:14-51:52 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> thickness-field.ozen:51
  |   let soft = yam |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown thickness-field.ozen:55:14-55:54 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:55:14-55:54 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> thickness-field.ozen:55
  |   let soft = lotus |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

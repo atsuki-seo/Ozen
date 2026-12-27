@@ -24,19 +24,19 @@ record broth checks=off
   argument %11 time stated
   argument %11 heat stated
   duration %11 stated
-info SCH009 criticalPath origin-amount.ozen:2:8-2:13 args=["420 s"]: critical path
+info SCH009 criticalPath origin-amount.ozen:2:8-2:13 args=["420 s"]: The critical path is 420 s
 --> origin-amount.ozen:2
  | recipe broth(servings: 1) {
  |        ^~~~~
-warning TYP003 vagueAmount origin-amount.ozen:6:20-6:32 args=["pepper"]: vague amount
+warning TYP003 vagueAmount origin-amount.ozen:6:20-6:32 args=["pepper"]: The amount of pepper is vague
 --> origin-amount.ozen:6
  |     pepper: Pepper [any amount]
  |                    ^~~~~~~~~~~~
-info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-amount.ozen:13
  |   let warmed = simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Tofu", "done"]: heating not judged
+info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> origin-amount.ozen:13
  |   let warmed = simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

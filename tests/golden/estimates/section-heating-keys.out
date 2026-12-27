@@ -1,12 +1,12 @@
-warning EST005 unknownEstimatesMethod section-heating-keys.ozen:8:7-8:12 args=["simmr"]: unknown estimates method
+warning EST005 unknownEstimatesMethod section-heating-keys.ozen:8:7-8:12 args=["simmr"]: No action is named simmr, so this ingredient has no estimates
 --> section-heating-keys.ozen:8
  |       simmr {
  |       ^~~~~
-warning EST003 unknownEstimatesField section-heating-keys.ozen:13:9-13:17 args=["ingredient.heating", "wellDone"]: unknown estimates field
+warning EST003 unknownEstimatesField section-heating-keys.ozen:13:9-13:17 args=["ingredient.heating", "wellDone"]: wellDone is not a field of ingredient.heating in the estimates, so this ingredient has no estimates
 --> section-heating-keys.ozen:13
  |         wellDone: 3 min
  |         ^~~~~~~~
-warning EST003 unknownEstimatesField section-heating-keys.ozen:14:9-14:14 args=["ingredient.heating", "sofen"]: unknown estimates field
+warning EST003 unknownEstimatesField section-heating-keys.ozen:14:9-14:14 args=["ingredient.heating", "sofen"]: sofen is not a field of ingredient.heating in the estimates, so this ingredient has no estimates
 --> section-heating-keys.ozen:14
  |         sofen: 4 min
  |         ^~~~~

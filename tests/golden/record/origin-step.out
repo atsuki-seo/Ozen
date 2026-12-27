@@ -27,43 +27,43 @@ record salad checks=on
   step %12 fryTwice stated
   argument %12 time stated
   duration %12 definition
-info EST016 heatingNotJudged origin-step.ozen:4:16-4:42 args=["fry", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged origin-step.ozen:4:16-4:42 args=["fry", "Potato", "done"]: fry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> origin-step.ozen:4
  |     let once = fry(x, time, heat: medium)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-step.ozen:8:8-8:13 args=["servings"]: position missing
+error REC004 positionMissing origin-step.ozen:8:8-8:13 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-step.ozen:8
  | recipe salad(servings: 1) {
  |        ^~~~~
-error REC005 sourceMissing origin-step.ozen:8:8-8:13 args=["salad"]: source missing
+error REC005 sourceMissing origin-step.ozen:8:8-8:13 args=["salad"]: salad has no source or no declared lines; write @source with the source and @lines on the header
 --> origin-step.ozen:8
  | recipe salad(servings: 1) {
  |        ^~~~~
-info SCH009 criticalPath origin-step.ozen:8:8-8:13 args=["540 s"]: critical path
+info SCH009 criticalPath origin-step.ozen:8:8-8:13 args=["540 s"]: The critical path is 540 s
 --> origin-step.ozen:8
  | recipe salad(servings: 1) {
  |        ^~~~~
-error REC004 positionMissing origin-step.ozen:10:5-10:19 args=["lettuce"]: position missing
+error REC004 positionMissing origin-step.ozen:10:5-10:19 args=["lettuce"]: lettuce has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-step.ozen:10
  |     lettuce: 1 pcs
  |     ^~~~~~~~~~~~~~
-error REC004 positionMissing origin-step.ozen:11:5-11:18 args=["tomato"]: position missing
+error REC004 positionMissing origin-step.ozen:11:5-11:18 args=["tomato"]: tomato has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-step.ozen:11
  |     tomato: 1 pcs
  |     ^~~~~~~~~~~~~
-error REC004 positionMissing origin-step.ozen:12:5-12:18 args=["potato"]: position missing
+error REC004 positionMissing origin-step.ozen:12:5-12:18 args=["potato"]: potato has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-step.ozen:12
  |     potato: 1 pcs
  |     ^~~~~~~~~~~~~
-error REC004 positionMissing origin-step.ozen:14:3-14:67 args=["tear"]: position missing
+error REC004 positionMissing origin-step.ozen:14:3-14:67 args=["tear"]: tear has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-step.ozen:14
  |   let mixed = mix([tear(lettuce), cut(tomato, slice, size: 5 mm)])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-step.ozen:15:3-15:17 args=["discard"]: position missing
+error REC004 positionMissing origin-step.ozen:15:3-15:17 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-step.ozen:15
  |   discard(mixed)
  |   ^~~~~~~~~~~~~~
-error REC004 positionMissing origin-step.ozen:16:3-16:68 args=["peel"]: position missing
+error REC004 positionMissing origin-step.ozen:16:3-16:68 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-step.ozen:16
  |   let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), 2 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

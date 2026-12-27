@@ -1,4 +1,4 @@
-error NAM014 duplicateArgument finer.ozen:7:3-7:23 args=["Grind", "coarse"]: duplicate argument
+error NAM014 duplicateArgument finer.ozen:7:3-7:23 args=["Grind", "coarse"]: coarse of Grind is written twice
 --> finer.ozen:7
  |   finer coarse -> fine
  |   ^~~~~~~~~~~~~~~~~~~~

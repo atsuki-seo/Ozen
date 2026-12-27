@@ -1,26 +1,26 @@
-error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["egg", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["egg", "plated"]: egg may get mixed in
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["milk", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["milk", "plated"]: milk may get mixed in
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated"]: wheat may get mixed in
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1
-error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["egg", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["egg", "plated"]: egg may get mixed in
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["milk", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["milk", "plated"]: milk may get mixed in
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated"]: wheat may get mixed in
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -38,11 +38,11 @@ ir lunch
   %4 = op combine %1, %2, %3 : Flour, Butter, Custard -> Mixture<contains Flour, contains Butter, contains Custard> 170 g with Allergen<egg>, Allergen<milk>, Allergen<wheat>, RawEdible [0 s]
   wave 1
   %5 = plate perPerson %4 dish=dough on Platter [hands, Vessel; 18..60 s]
-info SCH009 criticalPath allergen-kind-known.ozen:17:8-17:13 args=["0 s"]: critical path
+info SCH009 criticalPath allergen-kind-known.ozen:17:8-17:13 args=["0 s"]: The critical path is 0 s
 --> allergen-kind-known.ozen:17
  | recipe dough(servings: 1) {
  |        ^~~~~
-info SCH009 criticalPath allergen-kind-known.ozen:21:6-21:11 args=["60 s"]: critical path
+info SCH009 criticalPath allergen-kind-known.ozen:21:6-21:11 args=["60 s"]: The critical path is 60 s
 --> allergen-kind-known.ozen:21
  | menu lunch(people: 1) {
  |      ^~~~~

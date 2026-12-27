@@ -1,24 +1,24 @@
-info SCH009 criticalPath std-whole.ozen:2:8-2:18 args=["6690 s"]: critical path
+info SCH009 criticalPath std-whole.ozen:2:8-2:18 args=["6690 s"]: The critical path is 6690 s
 --> std-whole.ozen:2
  | recipe wholeOnion {
  |        ^~~~~~~~~~
-info ASM010 estimatedDuration std-whole.ozen:4:14-4:62 args=["simmer", "2580..6570 s", "heating"]: estimated duration
+info ASM010 estimatedDuration std-whole.ozen:4:14-4:62 args=["simmer", "2580..6570 s", "heating"]: The time of simmer is estimated as 2580..6570 s by heating
 --> std-whole.ozen:4
  |   let soft = onion |> peel |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath std-whole.ozen:6:8-6:19 args=["2280 s"]: critical path
+info SCH009 criticalPath std-whole.ozen:6:8-6:19 args=["2280 s"]: The critical path is 2280 s
 --> std-whole.ozen:6
  | recipe wholeCarrot {
  |        ^~~~~~~~~~~
-info ASM010 estimatedDuration std-whole.ozen:8:14-8:63 args=["simmer", "1020..2160 s", "heating"]: estimated duration
+info ASM010 estimatedDuration std-whole.ozen:8:14-8:63 args=["simmer", "1020..2160 s", "heating"]: The time of simmer is estimated as 1020..2160 s by heating
 --> std-whole.ozen:8
  |   let soft = carrot |> peel |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath std-whole.ozen:10:8-10:19 args=["4080 s"]: critical path
+info SCH009 criticalPath std-whole.ozen:10:8-10:19 args=["4080 s"]: The critical path is 4080 s
 --> std-whole.ozen:10
  | recipe wholePotato {
  |        ^~~~~~~~~~~
-info ASM010 estimatedDuration std-whole.ozen:12:14-12:63 args=["simmer", "1695..3960 s", "heating"]: estimated duration
+info ASM010 estimatedDuration std-whole.ozen:12:14-12:63 args=["simmer", "1695..3960 s", "heating"]: The time of simmer is estimated as 1695..3960 s by heating
 --> std-whole.ozen:12
  |   let soft = potato |> peel |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

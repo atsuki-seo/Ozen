@@ -1,8 +1,10 @@
-error SYN018 removedSyntax word-requires.ozen:2:20-2:28 args=["requires", "uses"]: removed syntax
+error SYN018 removedSyntax word-requires.ozen:2:20-2:28 args=["requires", "uses"]: { $arg2 ->
+    [none] requires is no longer part of the language, and nothing replaces it
+   *[other] requires is no longer part of the language; use uses instead
 --> word-requires.ozen:2
  | recipe onionGratin requires Oven {
  |                    ^~~~~~~~
-error SYN003 unexpectedToken word-requires.ozen:6:7-6:8 args=["="]: unexpected token
+error SYN003 unexpectedToken word-requires.ozen:6:7-6:8 args=["=", "a name"]: = is not expected here; expected a name
 --> word-requires.ozen:6
  |   let = onion
  |       ^

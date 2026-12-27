@@ -1,11 +1,11 @@
 recipe gohan
   rice : Rice 300 g
   %1 = soak(rice) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-info SCH009 criticalPath if-else.ozen:2:8-2:13 args=["1800 s"]: critical path
+info SCH009 criticalPath if-else.ozen:2:8-2:13 args=["1800 s"]: The critical path is 1800 s
 --> if-else.ozen:2
  | recipe gohan(servings: Count = 3) {
  |        ^~~~~
-error SAF001 undercooked if-else.ozen:9:18-9:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked if-else.ozen:9:18-9:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> if-else.ozen:9
  |     let soaked = soak(rice)
  |                  ^~~~~~~~~~

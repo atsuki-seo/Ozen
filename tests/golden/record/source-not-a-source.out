@@ -1,12 +1,12 @@
-info SCH009 criticalPath source-not-a-source.ozen:2:8-2:13 args=["300 s"]: critical path
+info SCH009 criticalPath source-not-a-source.ozen:2:8-2:13 args=["300 s"]: The critical path is 300 s
 --> source-not-a-source.ozen:2
  | recipe broth(servings: 1)
  |        ^~~~~
-error NAM001 undefined source-not-a-source.ozen:3:11-3:16 args=["Water", "layer"]: undefined
+error NAM001 undefined source-not-a-source.ozen:3:11-3:16 args=["Water", "layer"]: Water is not defined; did you mean layer?
 --> source-not-a-source.ozen:3
  |   @source(Water, heading: 1)
  |           ^~~~~
-info EST016 heatingNotJudged source-not-a-source.ozen:6:16-6:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged source-not-a-source.ozen:6:16-6:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> source-not-a-source.ozen:6
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-info SCH009 criticalPath parboil-par.ozen:1:8-1:21 args=["780 s"]: critical path
+info SCH009 criticalPath parboil-par.ozen:1:8-1:21 args=["780 s"]: The critical path is 780 s
 --> parboil-par.ozen:1
  | recipe softBoiledEgg {
  |        ^~~~~~~~~~~~~
-info EST016 heatingNotJudged parboil-par.ozen:3:20-3:66 args=["parboil", "Egg", "par"]: heating not judged
+info EST016 heatingNotJudged parboil-par.ozen:3:20-3:66 args=["parboil", "Egg", "par"]: parboil is not checked against the estimates for Egg at par, for which they have no heating data; check that it is cooked through
 --> parboil-par.ozen:3
  |   let softBoiled = egg |> parboil(boilWater(boilingWater), 3 min)
  |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked parboil-par.ozen:3:20-3:66 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked parboil-par.ozen:3:20-3:66 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> parboil-par.ozen:3
  |   let softBoiled = egg |> parboil(boilWater(boilingWater), 3 min)
  |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

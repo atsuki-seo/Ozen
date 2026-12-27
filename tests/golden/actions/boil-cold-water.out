@@ -1,8 +1,8 @@
-info SCH009 criticalPath boil-cold-water.ozen:2:8-2:17 args=["600 s"]: critical path
+info SCH009 criticalPath boil-cold-water.ozen:2:8-2:17 args=["600 s"]: The critical path is 600 s
 --> boil-cold-water.ozen:2
  | recipe coldStart {
  |        ^~~~~~~~~
-error TYP006 stateRequired boil-cold-water.ozen:7:26-7:31 args=["boil", "water", "water"]: state required
+error TYP006 stateRequired boil-cold-water.ozen:7:26-7:31 args=["boil", "water", "water"]: water is not in the state that boil needs for water
 --> boil-cold-water.ozen:7
  |   let cooked = boil(egg, water, 10 min)
  |                          ^~~~~

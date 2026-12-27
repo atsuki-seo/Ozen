@@ -8,19 +8,19 @@ recipe chopped
   %4 = discard(%3)
   %5 = mash(potato, blended) : Potato<form: blended, surface has soil> 1 pcs
   %6 = mash(carrot, lumpy)
-info SCH009 criticalPath effect-parameter-value.ozen:12:8-12:15 args=["270 s"]: critical path
+info SCH009 criticalPath effect-parameter-value.ozen:12:8-12:15 args=["270 s"]: The critical path is 270 s
 --> effect-parameter-value.ozen:12
  | recipe chopped {
  |        ^~~~~~~
-error SAF001 undercooked effect-parameter-value.ozen:20:16-20:39 args=["Potato", "raw"]: undercooked
+error SAF001 undercooked effect-parameter-value.ozen:20:16-20:39 args=["Potato", "raw"]: Potato is undercooked (raw)
 --> effect-parameter-value.ozen:20
  |   let smooth = potato |> mash(blended)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed effect-parameter-value.ozen:20:16-20:39 args=["Potato"]: soil served
+error SAF007 soilServed effect-parameter-value.ozen:20:16-20:39 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> effect-parameter-value.ozen:20
  |   let smooth = potato |> mash(blended)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-error TYP013 axisValue effect-parameter-value.ozen:21:31-21:36 args=["form", "lumpy"]: axis value
+error TYP013 axisValue effect-parameter-value.ozen:21:31-21:36 args=["form", "lumpy"]: form has no value lumpy
 --> effect-parameter-value.ozen:21
  |   let chunky = carrot |> mash(lumpy)
  |                               ^~~~~

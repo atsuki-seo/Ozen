@@ -1,54 +1,54 @@
-info ASM007 provisionalValue read-first-diners.ozen:8:17-8:38 args=["blend"]: provisional value
+info ASM007 provisionalValue read-first-diners.ozen:8:17-8:38 args=["blend"]: The time to blend is a provisional value
 --> read-first-diners.ozen:8
  |   let blended = blend([banana, milk])
  |                 ^~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment read-first-diners.ozen:10:6-10:11: unlimited equipment
+info ASM004 unlimitedEquipment read-first-diners.ozen:10:6-10:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> read-first-diners.ozen:10
  | menu lunch(people: 1) {
  |      ^~~~~
-info ASM007 provisionalValue read-first-diners.ozen:13:5-13:39 args=["plate"]: provisional value
+info ASM007 provisionalValue read-first-diners.ozen:13:5-13:39 args=["plate"]: The time to plate is a provisional value
 --> read-first-diners.ozen:13
  |     plate perPerson on Glass { drink }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen read-first-diners.ozen:13:5-13:39 args=["milk", "drink"]: allergen
+error SAF004 allergen read-first-diners.ozen:13:5-13:39 args=["milk", "drink"]: milk may get mixed in
 --> read-first-diners.ozen:13
  |     plate perPerson on Glass { drink }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown read-first-diners.ozen:16:9-16:22 args=["diners", "NAM014"]: safety unknown
+error SAF008 safetyUnknown read-first-diners.ozen:16:9-16:22 args=["diners", "NAM014"]: The safety of diners cannot be checked because of the error NAM014; fix that error
 --> read-first-diners.ozen:16
  | options allergicFirst {
  |         ^~~~~~~~~~~~~
-error NAM014 duplicateArgument read-first-diners.ozen:18:3-18:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument read-first-diners.ozen:18:3-18:21 args=["Options", "diners"]: diners of Options is written twice
 --> read-first-diners.ozen:18
  |   diners: [Diner {}]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument read-first-diners.ozen:22:3-22:40 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument read-first-diners.ozen:22:3-22:40 args=["Options", "diners"]: diners of Options is written twice
 --> read-first-diners.ozen:22
  |   diners: [Diner { allergies: [milk] }]
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=3
 exit 1
-info ASM007 provisionalValue read-first-diners.ozen:8:17-8:38 args=["blend"]: provisional value
+info ASM007 provisionalValue read-first-diners.ozen:8:17-8:38 args=["blend"]: The time to blend is a provisional value
 --> read-first-diners.ozen:8
  |   let blended = blend([banana, milk])
  |                 ^~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment read-first-diners.ozen:10:6-10:11: unlimited equipment
+info ASM004 unlimitedEquipment read-first-diners.ozen:10:6-10:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> read-first-diners.ozen:10
  | menu lunch(people: 1) {
  |      ^~~~~
-info ASM007 provisionalValue read-first-diners.ozen:13:5-13:39 args=["plate"]: provisional value
+info ASM007 provisionalValue read-first-diners.ozen:13:5-13:39 args=["plate"]: The time to plate is a provisional value
 --> read-first-diners.ozen:13
  |     plate perPerson on Glass { drink }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument read-first-diners.ozen:18:3-18:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument read-first-diners.ozen:18:3-18:21 args=["Options", "diners"]: diners of Options is written twice
 --> read-first-diners.ozen:18
  |   diners: [Diner {}]
  |   ^~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown read-first-diners.ozen:20:9-20:23 args=["diners", "NAM014"]: safety unknown
+error SAF008 safetyUnknown read-first-diners.ozen:20:9-20:23 args=["diners", "NAM014"]: The safety of diners cannot be checked because of the error NAM014; fix that error
 --> read-first-diners.ozen:20
  | options allergicSecond {
  |         ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument read-first-diners.ozen:22:3-22:40 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument read-first-diners.ozen:22:3-22:40 args=["Options", "diners"]: diners of Options is written twice
 --> read-first-diners.ozen:22
  |   diners: [Diner { allergies: [milk] }]
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

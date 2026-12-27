@@ -5,11 +5,11 @@ recipe dressedSalad
   %2 = mix(%1) : Mixture<contains Lettuce, contains Dressing> 230..234 g with RawEdible
 menu dinner
   %1 = make dressedSalad() : Mixture<contains Lettuce, contains Dressing> 230..234 g with RawEdible
-info SCH009 criticalPath output-type-explicit.ozen:2:8-2:20 args=["120 s"]: critical path
+info SCH009 criticalPath output-type-explicit.ozen:2:8-2:20 args=["120 s"]: The critical path is 120 s
 --> output-type-explicit.ozen:2
  | recipe dressedSalad -> Mixture {
  |        ^~~~~~~~~~~~
-info SCH009 criticalPath output-type-explicit.ozen:9:6-9:12 args=["120 s"]: critical path
+info SCH009 criticalPath output-type-explicit.ozen:9:6-9:12 args=["120 s"]: The critical path is 120 s
 --> output-type-explicit.ozen:9
  | menu dinner {
  |      ^~~~~~

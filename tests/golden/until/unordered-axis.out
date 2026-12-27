@@ -1,8 +1,8 @@
-info SCH009 criticalPath unordered-axis.ozen:4:8-4:20 args=["420 s"]: critical path
+info SCH009 criticalPath unordered-axis.ozen:4:8-4:20 args=["420 s"]: The critical path is 420 s
 --> unordered-axis.ozen:4
  | recipe mashedPotato {
  |        ^~~~~~~~~~~~
-error TYP023 untilTarget unordered-axis.ozen:6:46-6:61 args=["mash", "form >= blended"]: until target
+error TYP023 untilTarget unordered-axis.ozen:6:46-6:61 args=["mash", "form >= blended"]: mash cannot go on until form >= blended
 --> unordered-axis.ozen:6
  |   let mashed = potato |> peel |> mash(until: form >= blended)
  |                                              ^~~~~~~~~~~~~~~

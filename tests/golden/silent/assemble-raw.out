@@ -1,12 +1,12 @@
-info SCH009 criticalPath assemble-raw.ozen:2:6-2:12 args=["240 s"]: critical path
+info SCH009 criticalPath assemble-raw.ozen:2:6-2:12 args=["240 s"]: The critical path is 240 s
 --> assemble-raw.ozen:2
  | menu dinner {
  |      ^~~~~~
-error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Chicken", "raw"]: undercooked
+error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Chicken", "raw"]: Chicken is undercooked (raw)
 --> assemble-raw.ozen:4
  |     plate perPerson on FlatPlate { assemble { buy Pork 100 g, buy Chicken 100 g } }
  |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> assemble-raw.ozen:4
  |     plate perPerson on FlatPlate { assemble { buy Pork 100 g, buy Chicken 100 g } }
  |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

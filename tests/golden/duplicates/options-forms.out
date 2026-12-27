@@ -1,8 +1,8 @@
-error NAM014 duplicateArgument options-forms.ozen:4:3-4:14 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument options-forms.ozen:4:3-4:14 args=["Options", "strict"]: strict of Options is written twice
 --> options-forms.ozen:4
  |   strict: off
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument options-forms.ozen:6:3-6:16 args=["Options", "estimates"]: duplicate argument
+error NAM014 duplicateArgument options-forms.ozen:6:3-6:16 args=["Options", "estimates"]: estimates of Options is written twice
 --> options-forms.ozen:6
  |   estimates: on
  |   ^~~~~~~~~~~~~

@@ -1,32 +1,32 @@
-info SCH009 criticalPath read-first-levels.ozen:1:8-1:14 args=["600 s"]: critical path
+info SCH009 criticalPath read-first-levels.ozen:1:8-1:14 args=["600 s"]: The critical path is 600 s
 --> read-first-levels.ozen:1
  | recipe teaOne {
  |        ^~~~~~
-warning NAM018 expectUnfulfilled read-first-levels.ozen:5:32-5:50 args=["doubleUse"]: expect unfulfilled
+warning NAM018 expectUnfulfilled read-first-levels.ozen:5:32-5:50 args=["doubleUse"]: The expected diagnostic doubleUse did not occur
 --> read-first-levels.ozen:5
  |   let hot = water |> boilWater @expect(doubleUse)
  |                                ^~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath read-first-levels.ozen:7:8-7:14 args=["600 s"]: critical path
+info SCH009 criticalPath read-first-levels.ozen:7:8-7:14 args=["600 s"]: The critical path is 600 s
 --> read-first-levels.ozen:7
  | recipe teaTwo {
  |        ^~~~~~
-warning NAM018 expectUnfulfilled read-first-levels.ozen:11:32-11:61 args=["doubleUse"]: expect unfulfilled
+warning NAM018 expectUnfulfilled read-first-levels.ozen:11:32-11:61 args=["doubleUse"]: The expected diagnostic doubleUse did not occur
 --> read-first-levels.ozen:11
  |   let hot = water |> boilWater @expect(doubleUse, doubleUse)
  |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument read-first-levels.ozen:11:51-11:60 args=["expect", "doubleUse"]: duplicate argument
+error NAM014 duplicateArgument read-first-levels.ozen:11:51-11:60 args=["expect", "doubleUse"]: doubleUse of expect is written twice
 --> read-first-levels.ozen:11
  |   let hot = water |> boilWater @expect(doubleUse, doubleUse)
  |                                                   ^~~~~~~~~
-info SCH009 criticalPath read-first-levels.ozen:13:8-13:16 args=["600 s"]: critical path
+info SCH009 criticalPath read-first-levels.ozen:13:8-13:16 args=["600 s"]: The critical path is 600 s
 --> read-first-levels.ozen:13
  | recipe teaThree {
  |        ^~~~~~~~
-warning NAM018 expectUnfulfilled read-first-levels.ozen:17:32-17:50 args=["doubleUse"]: expect unfulfilled
+warning NAM018 expectUnfulfilled read-first-levels.ozen:17:32-17:50 args=["doubleUse"]: The expected diagnostic doubleUse did not occur
 --> read-first-levels.ozen:17
  |   let hot = water |> boilWater @expect(doubleUse) @expect(doubleUse)
  |                                ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument read-first-levels.ozen:17:51-17:69 args=["hot", "expect"]: duplicate argument
+error NAM014 duplicateArgument read-first-levels.ozen:17:51-17:69 args=["hot", "expect"]: expect of hot is written twice
 --> read-first-levels.ozen:17
  |   let hot = water |> boilWater @expect(doubleUse) @expect(doubleUse)
  |                                                   ^~~~~~~~~~~~~~~~~~

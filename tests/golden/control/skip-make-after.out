@@ -1,32 +1,32 @@
-info ASM007 provisionalValue skip-make-after.ozen:22:3-22:15 args=["discard"]: provisional value
+info ASM007 provisionalValue skip-make-after.ozen:22:3-22:15 args=["discard"]: The time to discard is a provisional value
 --> skip-make-after.ozen:22
  |   discard(egg)
  |   ^~~~~~~~~~~~
-info ASM002 noPlating skip-make-after.ozen:27:8-27:12 args=["main"]: no plating
+info ASM002 noPlating skip-make-after.ozen:27:8-27:12 args=["main"]: main has no plating, so it is scheduled only up to cooking
 --> skip-make-after.ozen:27
  | recipe main {
  |        ^~~~
-info ASM004 unlimitedEquipment skip-make-after.ozen:27:8-27:12: unlimited equipment
+info ASM004 unlimitedEquipment skip-make-after.ozen:27:8-27:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> skip-make-after.ozen:27
  | recipe main {
  |        ^~~~
-info SCH009 criticalPath skip-make-after.ozen:27:8-27:12 args=["180 s"]: critical path
+info SCH009 criticalPath skip-make-after.ozen:27:8-27:12 args=["180 s"]: The critical path is 180 s
 --> skip-make-after.ozen:27
  | recipe main {
  |        ^~~~
-info ASM009 notEvaluated skip-make-after.ozen:31:3-31:37 args=["kitchen.stove.burners"]: not evaluated
+info ASM009 notEvaluated skip-make-after.ozen:31:3-31:37 args=["kitchen.stove.burners"]: Without a kitchen, kitchen.stove.burners has no value, so this statement was not evaluated
 --> skip-make-after.ozen:31
  |   let number = kitchen.stove.burners
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent skip-make-after.ozen:31:16-31:37 args=["kitchen.stove.burners"]: kitchen dependent
+info SCH002 kitchenDependent skip-make-after.ozen:31:16-31:37 args=["kitchen.stove.burners"]: kitchen.stove.burners depends on the kitchen
 --> skip-make-after.ozen:31
  |   let number = kitchen.stove.burners
  |                ^~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue skip-make-after.ozen:33:16-33:35 args=["wash"]: provisional value
+info ASM007 provisionalValue skip-make-after.ozen:33:16-33:35 args=["wash"]: The time to wash is a provisional value
 --> skip-make-after.ozen:33
  |   let second = wash(rice / result)
  |                ^~~~~~~~~~~~~~~~~~~
-error TYP043 foodArithmetic skip-make-after.ozen:33:21-33:34 args=["/", "Food"]: food arithmetic
+error TYP043 foodArithmetic skip-make-after.ozen:33:21-33:34 args=["/", "Food"]: / does not combine foods; use mix([a, b]) or another action
 --> skip-make-after.ozen:33
  |   let second = wash(rice / result)
  |                     ^~~~~~~~~~~~~

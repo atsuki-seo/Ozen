@@ -1,4 +1,4 @@
-error TYP008 axisDefinition axis-contradiction.ozen:7:1-7:78 args=["contradiction", "ripeness", "green"]: axis definition
+error TYP008 axisDefinition axis-contradiction.ozen:7:1-7:78 args=["contradiction", "ripeness", "green"]: The axis ripeness is not consistent (contradiction: green)
 --> axis-contradiction.ozen:7
  | action unripen(x: Food<ripeness >= ripe>) -> x<ripeness: green> { takes 0 s }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -3,11 +3,11 @@ recipe tamagoyaki
   %1 = crack(egg) : Egg<shell: open> 1 pcs
   %2 = fry(%1, 180..300 s) : Egg<doneness: done, shell: open> 1 pcs
   %3 = fry(%2, ?) : Egg<doneness: done, shell: open> 1 pcs
-info SCH009 criticalPath range-units-steps.ozen:2:8-2:18 args=["330 s"]: critical path
+info SCH009 criticalPath range-units-steps.ozen:2:8-2:18 args=["330 s"]: The critical path is 330 s
 --> range-units-steps.ozen:2
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
-error TYP033 reversedRange range-units-steps.ozen:7:26-7:38 args=["5 min..3 min"]: reversed range
+error TYP033 reversedRange range-units-steps.ozen:7:26-7:38 args=["5 min..3 min"]: The range 5 min..3 min runs from high to low; write the smaller end first
 --> range-units-steps.ozen:7
  |   let again = fry(fried, 5 min..3 min)
  |                          ^~~~~~~~~~~~

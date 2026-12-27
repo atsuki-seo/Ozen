@@ -4,7 +4,7 @@ recipe buriSalad
   %1 = cut(buri, slice, 10 mm) : Buri<form: pieces(slice, 10 mm)> 200 g
   %2 = cut(cabbage, julienne, 1 mm) : Cabbage<form: pieces(julienne, 1 mm)> 100 g
   %3 = combine([%1, %2]) : Mixture<contains Buri<form: pieces(slice, 10 mm)>, contains Cabbage<form: pieces(julienne, 1 mm)>> 300 g with Hazard, RawEdible
-info SCH009 criticalPath raw-edible-mixture.ozen:2:8-2:17 args=["180 s"]: critical path
+info SCH009 criticalPath raw-edible-mixture.ozen:2:8-2:17 args=["180 s"]: The critical path is 180 s
 --> raw-edible-mixture.ozen:2
  | recipe buriSalad {
  |        ^~~~~~~~~

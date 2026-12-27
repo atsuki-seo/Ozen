@@ -1,4 +1,4 @@
-error MAC004 outOfMemory out-of-memory.ozen:1:1-1:1: out of memory
+error MAC004 outOfMemory out-of-memory.ozen:1:1-1:1: Out of memory
 --> out-of-memory.ozen:1
  | // args: check --fail-alloc-at 3
  | ^

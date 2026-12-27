@@ -1,20 +1,20 @@
-error MAC005 internalLimit internal-typeDepth-over.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+error MAC005 internalLimit internal-typeDepth-over.ozen:1:1-1:1 args=["typeDepth", "32"]: This input reaches the limit typeDepth of 32 inside the checker, so the result is not complete
 --> internal-typeDepth-over.ozen:1
  | // args: check
  | ^
-error TYP015 type internal-typeDepth-over.ozen:3:10-3:13 args=["Section", "Value"]: type
+error TYP015 type internal-typeDepth-over.ozen:3:10-3:13 args=["Section", "Value"]: The types differ (Section and Value)
 --> internal-typeDepth-over.ozen:3
  |   parts: tip
  |          ^~~
-info SCH009 criticalPath internal-typeDepth-over.ozen:41:8-41:12 args=["780 s"]: critical path
+info SCH009 criticalPath internal-typeDepth-over.ozen:41:8-41:12 args=["780 s"]: The critical path is 780 s
 --> internal-typeDepth-over.ozen:41
  | recipe dish(servings: 1) {
  |        ^~~~
-error SAF008 safetyUnknown internal-typeDepth-over.ozen:42:17-42:33 args=["Leaf", "TYP015"]: safety unknown
+error SAF008 safetyUnknown internal-typeDepth-over.ozen:42:17-42:33 args=["Leaf", "TYP015"]: The safety of Leaf cannot be checked because of the error TYP015; fix that error
 --> internal-typeDepth-over.ozen:42
  |   ingredients { leaf: Leaf 100 g, boilingWater: Water 1 L }
  |                 ^~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged internal-typeDepth-over.ozen:43:13-43:57 args=["boil", "Leaf", "done"]: heating not judged
+info EST016 heatingNotJudged internal-typeDepth-over.ozen:43:13-43:57 args=["boil", "Leaf", "done"]: boil is not checked against the estimates for Leaf at done, for which they have no heating data; check that it is cooked through
 --> internal-typeDepth-over.ozen:43
  |   let tip = leaf |> boil(boilWater(boilingWater), 3 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

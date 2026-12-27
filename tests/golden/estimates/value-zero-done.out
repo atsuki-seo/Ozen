@@ -1,32 +1,32 @@
-warning EST008 estimatesValueRange value-zero-done.ozen:8:15-8:20 args=["done", "0 min"]: estimates value range
+warning EST008 estimatesValueRange value-zero-done.ozen:8:15-8:20 args=["done", "0 min"]: done in the estimates is 0 min, which is not above 0, so this ingredient has no estimates
 --> value-zero-done.ozen:8
  |         done: 0 min
  |               ^~~~~
-warning EST008 estimatesValueRange value-zero-done.ozen:19:17-19:20 args=["heatUp", "0 s"]: estimates value range
+warning EST008 estimatesValueRange value-zero-done.ozen:19:17-19:20 args=["heatUp", "0 s"]: heatUp in the estimates is 0 s, which is not above 0, so this ingredient has no estimates
 --> value-zero-done.ozen:19
  |         heatUp: 0 s
  |                 ^~~
-warning EST008 estimatesValueRange value-zero-done.ozen:21:17-21:25 args=["soften", "0..2 min"]: estimates value range
+warning EST008 estimatesValueRange value-zero-done.ozen:21:17-21:25 args=["soften", "0..2 min"]: soften in the estimates is 0..2 min, which is not above 0, so this ingredient has no estimates
 --> value-zero-done.ozen:21
  |         soften: 0..2 min
  |                 ^~~~~~~~
-warning EST003 unknownEstimatesField value-zero-done.ozen:24:9-24:15 args=["ingredient.heating", "direct"]: unknown estimates field
+warning EST003 unknownEstimatesField value-zero-done.ozen:24:9-24:15 args=["ingredient.heating", "direct"]: direct is not a field of ingredient.heating in the estimates, so this ingredient has no estimates
 --> value-zero-done.ozen:24
  |         direct: 0 min
  |         ^~~~~~
-warning EST008 estimatesValueRange value-zero-done.ozen:35:15-35:23 args=["done", "0..1 min"]: estimates value range
+warning EST008 estimatesValueRange value-zero-done.ozen:35:15-35:23 args=["done", "0..1 min"]: done in the estimates is 0..1 min, which is not above 0, so this ingredient has no estimates
 --> value-zero-done.ozen:35
  |         done: 0..1 min
  |               ^~~~~~~~
-warning SCH012 durationUnknown value-zero-done.ozen:42:14-42:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown value-zero-done.ozen:42:14-42:73 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> value-zero-done.ozen:42
  |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown value-zero-done.ozen:46:14-46:72 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown value-zero-done.ozen:46:14-46:72 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> value-zero-done.ozen:46
  |   let soft = yam |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown value-zero-done.ozen:50:14-50:74 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown value-zero-done.ozen:50:14-50:74 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> value-zero-done.ozen:50
  |   let soft = lotus |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

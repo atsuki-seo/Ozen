@@ -1,7 +1,7 @@
 recipe hotMilk
   milk : Milk 240 ml
   %1 = discard(milk)
-info SCH009 criticalPath cup-us.ozen:3:8-3:15 args=["30 s"]: critical path
+info SCH009 criticalPath cup-us.ozen:3:8-3:15 args=["30 s"]: The critical path is 30 s
 --> cup-us.ozen:3
  | recipe hotMilk {
  |        ^~~~~~~

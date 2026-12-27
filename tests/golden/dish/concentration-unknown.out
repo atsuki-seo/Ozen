@@ -1,16 +1,16 @@
-info SCH009 criticalPath concentration-unknown.ozen:8:8-8:12 args=["0 s"]: critical path
+info SCH009 criticalPath concentration-unknown.ozen:8:8-8:12 args=["0 s"]: The critical path is 0 s
 --> concentration-unknown.ozen:8
  | recipe soup -> MisoSoup {
  |        ^~~~
-info ASM012 massUnknown concentration-unknown.ozen:8:16-8:24 args=["Miso", "soup"]: mass unknown
+info ASM012 massUnknown concentration-unknown.ozen:8:16-8:24 args=["Miso", "soup"]: The mass of Miso is not known, so the shares by mass of soup and the checks of its dish that read a mass are not judged; write its amount by weight, or give it a weight per piece
 --> concentration-unknown.ozen:8
  | recipe soup -> MisoSoup {
  |                ^~~~~~~~
-info SCH009 criticalPath concentration-unknown.ozen:15:8-15:14 args=["180 s"]: critical path
+info SCH009 criticalPath concentration-unknown.ozen:15:8-15:14 args=["180 s"]: The critical path is 180 s
 --> concentration-unknown.ozen:15
  | recipe wakame -> MisoSoup {
  |        ^~~~~~
-info ASM012 massUnknown concentration-unknown.ozen:15:18-15:26 args=["Wakame", "wakame"]: mass unknown
+info ASM012 massUnknown concentration-unknown.ozen:15:18-15:26 args=["Wakame", "wakame"]: The mass of Wakame is not known, so the shares by mass of wakame and the checks of its dish that read a mass are not judged; write its amount by weight, or give it a weight per piece
 --> concentration-unknown.ozen:15
  | recipe wakame -> MisoSoup {
  |                  ^~~~~~~~

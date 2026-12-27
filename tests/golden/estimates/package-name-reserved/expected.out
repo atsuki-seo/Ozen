@@ -1,12 +1,12 @@
-error PKG005 stdReserved extra.ozen:1:1-2:2 args=["estimates.extra"]: std reserved
+error PKG005 stdReserved extra.ozen:1:1-2:2 args=["estimates.extra"]: estimates.extra is reserved for std
 --> extra.ozen:1
  | module estimates.extra {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error PKG005 stdReserved package.ozen:1:1-3:2 args=["estimates"]: std reserved
+error PKG005 stdReserved package.ozen:1:1-3:2 args=["estimates"]: estimates is reserved for std
 --> package.ozen:1
  | package estimates {
  | ^~~~~~~~~~~~~~~~~~~
-error PKG005 stdReserved shared.ozen:2:1-3:2 args=["estimates.fake"]: std reserved
+error PKG005 stdReserved shared.ozen:2:1-3:2 args=["estimates.fake"]: estimates.fake is reserved for std
 --> shared.ozen:2
  | module estimates.fake {
  | ^~~~~~~~~~~~~~~~~~~~~~~

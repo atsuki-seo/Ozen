@@ -1,4 +1,4 @@
-error PKG006 requiresNewer package.ozen:4:5-4:16 args=["std", "0.99", "{{STD_VERSION}}"]: requires newer
+error PKG006 requiresNewer package.ozen:4:5-4:16 args=["std", "0.99", "{{STD_VERSION}}"]: std 0.99 or newer is required, but {{STD_VERSION}} is available
 --> package.ozen:4
  |     std: "0.99"
  |     ^~~~~~~~~~~

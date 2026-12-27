@@ -1,12 +1,12 @@
-info SCH009 criticalPath unused-in-make-only.ozen:1:8-1:18 args=["2100 s"]: critical path
+info SCH009 criticalPath unused-in-make-only.ozen:1:8-1:18 args=["2100 s"]: The critical path is 2100 s
 --> unused-in-make-only.ozen:1
  | recipe cookedRice(withOnion: Count = 1) {
  |        ^~~~~~~~~~
-error SAF001 undercooked unused-in-make-only.ozen:9:17-9:38 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked unused-in-make-only.ozen:9:17-9:38 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> unused-in-make-only.ozen:9
  |     let mixed = mix([soaked, peeled])
  |                 ^~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath unused-in-make-only.ozen:14:6-14:12 args=["2340 s"]: critical path
+info SCH009 criticalPath unused-in-make-only.ozen:14:6-14:12 args=["2340 s"]: The critical path is 2340 s
 --> unused-in-make-only.ozen:14
  | menu dinner(people: 2) {
  |      ^~~~~~

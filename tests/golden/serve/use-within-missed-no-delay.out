@@ -9,11 +9,11 @@ schedule bananaCream level=1 cooks=2
   1620..1620 (1620) %11 combine unattended
   1620..1680 (1680) %12 rest unattended
   total 1680
-warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:15:46-15:64 args=["whipped", "1200 s", "600 s"]: use within missed
+warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:15:46-15:64 args=["whipped", "1200 s", "600 s"]: whipped waits 1200 s before it is used, over its limit of 600 s
 --> use-within-missed-no-delay.ozen:15
  |   let whipped = whisk([cream, sugar], 5 min) @useWithin(10 min)
  |                                              ^~~~~~~~~~~~~~~~~~
-warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:15:46-15:64 args=["whipped", "900 s", "600 s"]: use within missed
+warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:15:46-15:64 args=["whipped", "900 s", "600 s"]: whipped waits 900 s before it is used, over its limit of 600 s
 --> use-within-missed-no-delay.ozen:15
  |   let whipped = whisk([cream, sugar], 5 min) @useWithin(10 min)
  |                                              ^~~~~~~~~~~~~~~~~~

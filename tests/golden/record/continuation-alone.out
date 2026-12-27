@@ -1,4 +1,4 @@
-error SYN003 unexpectedToken continuation-alone.ozen:1:1-1:2 args=["@"]: unexpected token
+error SYN003 unexpectedToken continuation-alone.ozen:1:1-1:2 args=["@", "a statement"]: @ is not expected here; expected a statement
 --> continuation-alone.ozen:1
  | @unattended
  | ^

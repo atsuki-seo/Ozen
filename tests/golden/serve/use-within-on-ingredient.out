@@ -1,12 +1,12 @@
-info SCH009 criticalPath use-within-on-ingredient.ozen:11:8-11:21 args=["1920 s"]: critical path
+info SCH009 criticalPath use-within-on-ingredient.ozen:11:8-11:21 args=["1920 s"]: The critical path is 1920 s
 --> use-within-on-ingredient.ozen:11
  | recipe potatoTempura {
  |        ^~~~~~~~~~~~~
-error TYP017 annotationTarget use-within-on-ingredient.ozen:13:16-13:34 args=["useWithin"]: annotation target
+error TYP017 annotationTarget use-within-on-ingredient.ozen:13:16-13:34 args=["useWithin"]: @useWithin cannot be attached here
 --> use-within-on-ingredient.ozen:13
  |     egg: 1 pcs @useWithin(10 min)
  |                ^~~~~~~~~~~~~~~~~~
-error SAF007 soilServed use-within-on-ingredient.ozen:20:15-20:34 args=["Potato"]: soil served
+error SAF007 soilServed use-within-on-ingredient.ozen:20:15-20:34 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> use-within-on-ingredient.ozen:20
  |   let fried = fryBattered(coated)
  |               ^~~~~~~~~~~~~~~~~~~

@@ -1,20 +1,20 @@
-info SCH009 criticalPath tuple-result.ozen:7:8-7:16 args=["1800 s"]: critical path
+info SCH009 criticalPath tuple-result.ozen:7:8-7:16 args=["1800 s"]: The critical path is 1800 s
 --> tuple-result.ozen:7
  | recipe filleted {
  |        ^~~~~~~~
-error SAF001 undercooked tuple-result.ozen:9:15-9:29 args=["Saba", "raw"]: undercooked
+error SAF001 undercooked tuple-result.ozen:9:15-9:29 args=["Saba", "raw"]: Saba is undercooked (raw)
 --> tuple-result.ozen:9
  |   let parts = fish |> fillet
  |               ^~~~~~~~~~~~~~
-info SCH009 criticalPath tuple-result.ozen:11:8-11:19 args=["0 s"]: critical path
+info SCH009 criticalPath tuple-result.ozen:11:8-11:19 args=["0 s"]: The critical path is 0 s
 --> tuple-result.ozen:11
  | recipe splitCarrot {
  |        ^~~~~~~~~~~
-error SAF007 soilServed tuple-result.ozen:13:22-13:42 args=["Carrot"]: soil served
+error SAF007 soilServed tuple-result.ozen:13:22-13:42 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> tuple-result.ozen:13
  |   let (one, other) = split(carrot, 1 pcs)
  |                      ^~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath tuple-result.ozen:15:8-15:19 args=["180 s"]: critical path
+info SCH009 criticalPath tuple-result.ozen:15:8-15:19 args=["180 s"]: The critical path is 180 s
 --> tuple-result.ozen:15
  | recipe splitWashed {
  |        ^~~~~~~~~~~

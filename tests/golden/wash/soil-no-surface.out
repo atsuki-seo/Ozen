@@ -1,12 +1,12 @@
-error TYP013 axisValue soil-no-surface.ozen:2:12-2:16 args=["surface", "soil"]: axis value
+error TYP013 axisValue soil-no-surface.ozen:2:12-2:16 args=["surface", "soil"]: surface has no value soil
 --> soil-no-surface.ozen:2
  | ingredient Clay : Root {
  |            ^~~~
-info SCH009 criticalPath soil-no-surface.ozen:12:8-12:15 args=["60 s"]: critical path
+info SCH009 criticalPath soil-no-surface.ozen:12:8-12:15 args=["60 s"]: The critical path is 60 s
 --> soil-no-surface.ozen:12
  | recipe nothing {
  |        ^~~~~~~
-error SAF008 safetyUnknown soil-no-surface.ozen:14:5-14:21 args=["Clay", "TYP013"]: safety unknown
+error SAF008 safetyUnknown soil-no-surface.ozen:14:5-14:21 args=["Clay", "TYP013"]: The safety of Clay cannot be checked because of the error TYP013; fix that error
 --> soil-no-surface.ozen:14
  |     clay: Clay 1 pcs
  |     ^~~~~~~~~~~~~~~~

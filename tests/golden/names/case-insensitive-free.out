@@ -1,4 +1,4 @@
-info SCH009 criticalPath case-insensitive-free.ozen:3:8-3:13 args=["0 s"]: critical path
+info SCH009 criticalPath case-insensitive-free.ozen:3:8-3:13 args=["0 s"]: The critical path is 0 s
 --> case-insensitive-free.ozen:3
  | recipe saute {
  |        ^~~~~

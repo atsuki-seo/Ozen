@@ -30,43 +30,43 @@ schedule prepBoard level=2 cooks=1
   5580..5640 (5640) %40 mark by cook1 [board#1]
   5640..5700 (5700) %42 touch by cook1 [board#1]
   total 5700
-info SCH006 washInserted compat-rules.ozen:44:12-44:25 args=["board#1", "rawMeat"]: wash inserted
+info SCH006 washInserted compat-rules.ozen:44:12-44:25 args=["board#1", "rawMeat"]: A wash of board#1 was inserted (dirt: rawMeat)
 --> compat-rules.ozen:44
  |   let b1 = touch(c1, a1)
  |            ^~~~~~~~~~~~~
-info SCH006 washInserted compat-rules.ozen:48:12-48:25 args=["board#1", "soil"]: wash inserted
+info SCH006 washInserted compat-rules.ozen:48:12-48:25 args=["board#1", "soil"]: A wash of board#1 was inserted (dirt: soil)
 --> compat-rules.ozen:48
  |   let b3 = touch(c3, a3)
  |            ^~~~~~~~~~~~~
-info SCH006 washInserted compat-rules.ozen:50:12-50:25 args=["board#1", "soil"]: wash inserted
+info SCH006 washInserted compat-rules.ozen:50:12-50:25 args=["board#1", "soil"]: A wash of board#1 was inserted (dirt: soil)
 --> compat-rules.ozen:50
  |   let b4 = touch(p1, a4)
  |            ^~~~~~~~~~~~~
-info SCH006 washInserted compat-rules.ozen:53:12-53:25 args=["board#1", "odor"]: wash inserted
+info SCH006 washInserted compat-rules.ozen:53:12-53:25 args=["board#1", "odor"]: A wash of board#1 was inserted (dirt: odor)
 --> compat-rules.ozen:53
  |   let b6 = touch(c4, b5)
  |            ^~~~~~~~~~~~~
-info SCH006 washInserted compat-rules.ozen:55:12-55:25 args=["board#1", "oil"]: wash inserted
+info SCH006 washInserted compat-rules.ozen:55:12-55:25 args=["board#1", "oil"]: A wash of board#1 was inserted (dirt: oil)
 --> compat-rules.ozen:55
  |   let b7 = touch(c5, a7)
  |            ^~~~~~~~~~~~~
-info SCH006 washInserted compat-rules.ozen:57:12-57:25 args=["board#1", "starch"]: wash inserted
+info SCH006 washInserted compat-rules.ozen:57:12-57:25 args=["board#1", "starch"]: A wash of board#1 was inserted (dirt: starch)
 --> compat-rules.ozen:57
  |   let b8 = touch(c6, a8)
  |            ^~~~~~~~~~~~~
-info SCH006 washInserted compat-rules.ozen:59:12-59:25 args=["board#1", "scorch"]: wash inserted
+info SCH006 washInserted compat-rules.ozen:59:12-59:25 args=["board#1", "scorch"]: A wash of board#1 was inserted (dirt: scorch)
 --> compat-rules.ozen:59
  |   let b9 = touch(c8, a9)
  |            ^~~~~~~~~~~~~
-info SCH007 stainLeft compat-rules.ozen:60:13-60:29 args=["board#1", "stain"]: stain left
+info SCH007 stainLeft compat-rules.ozen:60:13-60:29 args=["board#1", "stain"]: board#1 is left with stain
 --> compat-rules.ozen:60
  |   let a10 = mark(tomato, b9)
  |             ^~~~~~~~~~~~~~~~
-error SAF001 undercooked compat-rules.ozen:63:13-63:27 args=["Potato", "raw"]: undercooked
+error SAF001 undercooked compat-rules.ozen:63:13-63:27 args=["Potato", "raw"]: Potato is undercooked (raw)
 --> compat-rules.ozen:63
  |   let b11 = touch(p3, a11)
  |             ^~~~~~~~~~~~~~
-error SAF007 soilServed compat-rules.ozen:63:13-63:27 args=["Potato"]: soil served
+error SAF007 soilServed compat-rules.ozen:63:13-63:27 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> compat-rules.ozen:63
  |   let b11 = touch(p3, a11)
  |             ^~~~~~~~~~~~~~

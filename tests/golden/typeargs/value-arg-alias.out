@@ -1,40 +1,40 @@
-error TYP001 dimension value-arg-alias.ozen:3:41-3:45 args=["Mass", "Length"]: dimension
+error TYP001 dimension value-arg-alias.ozen:3:41-3:45 args=["Mass", "Length"]: The dimensions differ (Mass and Length)
 --> value-arg-alias.ozen:3
  | alias Heavy = Carrot<form: pieces(dice, 3 kg)>
  |                                         ^~~~
-error NAM001 undefined value-arg-alias.ozen:4:33-4:36 args=["wat", "wet"]: undefined
+error NAM001 undefined value-arg-alias.ozen:4:33-4:36 args=["wat", "wet"]: wat is not defined; did you mean wet?
 --> value-arg-alias.ozen:4
  | alias Odd = Carrot<form: pieces(wat)>
  |                                 ^~~
-error NAM001 undefined value-arg-alias.ozen:5:35-5:41 args=["nosuch"]: undefined
+error NAM001 undefined value-arg-alias.ozen:5:35-5:41 args=["nosuch"]: nosuch is not defined
 --> value-arg-alias.ozen:5
  | alias Wrong = Carrot<form: pieces(nosuch: dice)>
  |                                   ^~~~~~
-info SCH009 criticalPath value-arg-alias.ozen:6:8-6:13 args=["180 s"]: critical path
+info SCH009 criticalPath value-arg-alias.ozen:6:8-6:13 args=["180 s"]: The critical path is 180 s
 --> value-arg-alias.ozen:6
  | recipe small -> Diced {
  |        ^~~~~
-error SAF007 soilServed value-arg-alias.ozen:8:15-8:40 args=["Carrot"]: soil served
+error SAF007 soilServed value-arg-alias.ozen:8:15-8:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> value-arg-alias.ozen:8
  |   let cubes = carrot |> cut(dice, 4 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath value-arg-alias.ozen:10:8-10:13 args=["180 s"]: critical path
+info SCH009 criticalPath value-arg-alias.ozen:10:8-10:13 args=["180 s"]: The critical path is 180 s
 --> value-arg-alias.ozen:10
  | recipe large -> Named {
  |        ^~~~~
-error TYP019 outputMismatch value-arg-alias.ozen:10:17-10:22 args=["large", "Carrot<form: pieces(dice, 8 mm), surface has soil>"]: output mismatch
+error TYP019 outputMismatch value-arg-alias.ozen:10:17-10:22 args=["large", "Carrot<form: pieces(dice, 8 mm), surface has soil>"]: The output type of large differs from its result (Carrot<form: pieces(dice, 8 mm), surface has soil>)
 --> value-arg-alias.ozen:10
  | recipe large -> Named {
  |                 ^~~~~
-error SAF007 soilServed value-arg-alias.ozen:12:15-12:40 args=["Carrot"]: soil served
+error SAF007 soilServed value-arg-alias.ozen:12:15-12:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> value-arg-alias.ozen:12
  |   let cubes = carrot |> cut(dice, 8 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath value-arg-alias.ozen:14:6-14:12 args=["240 s"]: critical path
+info SCH009 criticalPath value-arg-alias.ozen:14:6-14:12 args=["240 s"]: The critical path is 240 s
 --> value-arg-alias.ozen:14
  | menu dinner {
  |      ^~~~~~
-error SAF007 soilServed value-arg-alias.ozen:19:36-19:40 args=["Carrot"]: soil served
+error SAF007 soilServed value-arg-alias.ozen:19:36-19:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> value-arg-alias.ozen:19
  |     plate perPerson on FlatPlate { side }
  |                                    ^~~~

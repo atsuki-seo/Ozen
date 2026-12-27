@@ -1,48 +1,48 @@
-info SCH009 criticalPath calls.ozen:3:8-3:13 args=["300 s"]: critical path
+info SCH009 criticalPath calls.ozen:3:8-3:13 args=["300 s"]: The critical path is 300 s
 --> calls.ozen:3
  | recipe broth(servings: Count = 2, salt: Mass = 1 g) {
  |        ^~~~~
-error TYP027 effectLost calls.ozen:7:13-7:18 args=["simmer", "Water"]: effect lost
+error TYP027 effectLost calls.ozen:7:13-7:18 args=["simmer", "Water"]: simmer changes nothing in Water: no ingredient in it has an axis that simmer changes
 --> calls.ozen:7
  |   let hot = water |> simmer(5 min, time: 6 min)
  |             ^~~~~
-error NAM014 duplicateArgument calls.ozen:7:36-7:47 args=["simmer", "time"]: duplicate argument
+error NAM014 duplicateArgument calls.ozen:7:36-7:47 args=["simmer", "time"]: time of simmer is written twice
 --> calls.ozen:7
  |   let hot = water |> simmer(5 min, time: 6 min)
  |                                    ^~~~~~~~~~~
-error LIN001 doubleUse calls.ozen:8:14-8:19 args=["water"] firstUse calls.ozen:7:13-7:18: double use
+error LIN001 doubleUse calls.ozen:8:14-8:19 args=["water"] firstUse calls.ozen:7:13-7:18: water is used twice
 --> calls.ozen:8
  |   let warm = water |> simmer(5 min, heat: low, heat: high)
  |              ^~~~~
-error LIN001 doubleUse calls.ozen:8:14-8:19 args=["water"] firstUse calls.ozen:7:13-7:18, calls.ozen:11:14-11:50: double use
+error LIN001 doubleUse calls.ozen:8:14-8:19 args=["water"] firstUse calls.ozen:7:13-7:18, calls.ozen:11:14-11:50: water is used twice
 --> calls.ozen:8
  |   let warm = water |> simmer(5 min, heat: low, heat: high)
  |              ^~~~~
-error LIN001 doubleUse calls.ozen:8:14-8:19 args=["water"] firstUse calls.ozen:7:13-7:18, calls.ozen:12:15-12:41: double use
+error LIN001 doubleUse calls.ozen:8:14-8:19 args=["water"] firstUse calls.ozen:7:13-7:18, calls.ozen:12:15-12:41: water is used twice
 --> calls.ozen:8
  |   let warm = water |> simmer(5 min, heat: low, heat: high)
  |              ^~~~~
-error TYP027 effectLost calls.ozen:8:14-8:19 args=["simmer", "Water"]: effect lost
+error TYP027 effectLost calls.ozen:8:14-8:19 args=["simmer", "Water"]: simmer changes nothing in Water: no ingredient in it has an axis that simmer changes
 --> calls.ozen:8
  |   let warm = water |> simmer(5 min, heat: low, heat: high)
  |              ^~~~~
-error NAM014 duplicateArgument calls.ozen:8:48-8:58 args=["simmer", "heat"]: duplicate argument
+error NAM014 duplicateArgument calls.ozen:8:48-8:58 args=["simmer", "heat"]: heat of simmer is written twice
 --> calls.ozen:8
  |   let warm = water |> simmer(5 min, heat: low, heat: high)
  |                                                ^~~~~~~~~~
-info SCH009 criticalPath calls.ozen:10:6-10:11 args=["300 s"]: critical path
+info SCH009 criticalPath calls.ozen:10:6-10:11 args=["300 s"]: The critical path is 300 s
 --> calls.ozen:10
  | menu lunch {
  |      ^~~~~
-error NAM014 duplicateArgument calls.ozen:11:38-11:49 args=["broth", "servings"]: duplicate argument
+error NAM014 duplicateArgument calls.ozen:11:38-11:49 args=["broth", "servings"]: servings of broth is written twice
 --> calls.ozen:11
  |   let soup = make broth(servings: 2, servings: 3)
  |                                      ^~~~~~~~~~~
-error NAM014 duplicateArgument calls.ozen:12:29-12:40 args=["broth", "servings"]: duplicate argument
+error NAM014 duplicateArgument calls.ozen:12:29-12:40 args=["broth", "servings"]: servings of broth is written twice
 --> calls.ozen:12
  |   let other = make broth(2, servings: 3)
  |                             ^~~~~~~~~~~
-error NAM014 duplicateArgument calls.ozen:19:52-19:64 args=["pieces", "style"]: duplicate argument
+error NAM014 duplicateArgument calls.ozen:19:52-19:64 args=["pieces", "style"]: style of pieces is written twice
 --> calls.ozen:19
  |   initial: { temp: room, form: pieces(style: dice, style: slice) }
  |                                                    ^~~~~~~~~~~~

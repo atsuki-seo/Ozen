@@ -1,11 +1,11 @@
 schedule boiledPotato level=2 cooks=1
   0..600 (600) %2 twoPots unattended [stove#1, pot#1]
   total 600
-error SAF007 soilServed capacity-impossible.ozen:15:16-15:31 args=["Potato"]: soil served
+error SAF007 soilServed capacity-impossible.ozen:15:16-15:31 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> capacity-impossible.ozen:15
  |   let boiled = twoPots(potato)
  |                ^~~~~~~~~~~~~~~
-error SCH005 capacityShortage capacity-impossible.ozen:15:16-15:31 args=["Pot", "2", "1"]: capacity shortage
+error SCH005 capacityShortage capacity-impossible.ozen:15:16-15:31 args=["Pot", "2", "1"]: Not enough Pot (needs 2, has 1)
 --> capacity-impossible.ozen:15
  |   let boiled = twoPots(potato)
  |                ^~~~~~~~~~~~~~~

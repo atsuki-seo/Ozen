@@ -1,16 +1,16 @@
-info ASM002 noPlating bundle-exact.ozen:9:8-9:12 args=["soup"]: no plating
+info ASM002 noPlating bundle-exact.ozen:9:8-9:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> bundle-exact.ozen:9
  | recipe soup {
  |        ^~~~
-info ASM004 unlimitedEquipment bundle-exact.ozen:9:8-9:12: unlimited equipment
+info ASM004 unlimitedEquipment bundle-exact.ozen:9:8-9:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> bundle-exact.ozen:9
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath bundle-exact.ozen:9:8-9:12 args=["300 s"]: critical path
+info SCH009 criticalPath bundle-exact.ozen:9:8-9:12 args=["300 s"]: The critical path is 300 s
 --> bundle-exact.ozen:9
  | recipe soup {
  |        ^~~~
-info EST016 heatingNotJudged bundle-exact.ozen:13:18-13:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged bundle-exact.ozen:13:18-13:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> bundle-exact.ozen:13
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~

@@ -1,8 +1,8 @@
-error NAM023 unknownField field-typo.ozen:5:3-5:6 args=["ingredient", "axs"]: unknown field
+error NAM023 unknownField field-typo.ozen:5:3-5:6 args=["ingredient", "axs"]: axs is not a field or a section of ingredient
 --> field-typo.ozen:5
  |   axs: doneness
  |   ^~~
-error NAM023 unknownField field-typo.ozen:6:3-6:9 args=["ingredient", "leeves"]: unknown field
+error NAM023 unknownField field-typo.ozen:6:3-6:9 args=["ingredient", "leeves"]: leeves is not a field or a section of ingredient
 --> field-typo.ozen:6
  |   leeves: soil
  |   ^~~~~~

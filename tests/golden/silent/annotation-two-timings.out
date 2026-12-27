@@ -1,12 +1,12 @@
-info SCH009 criticalPath annotation-two-timings.ozen:3:8-3:13 args=["60 s"]: critical path
+info SCH009 criticalPath annotation-two-timings.ozen:3:8-3:13 args=["60 s"]: The critical path is 60 s
 --> annotation-two-timings.ozen:3
  | recipe salad(servings: Count = 2) {
  |        ^~~~~
-error NAM014 duplicateArgument annotation-two-timings.ozen:9:52-9:71 args=["plate", "serveWithin"]: duplicate argument
+error NAM014 duplicateArgument annotation-two-timings.ozen:9:52-9:71 args=["plate", "serveWithin"]: serveWithin of plate is written twice
 --> annotation-two-timings.ozen:9
  |     plate perPerson on SoupBowl { water } @chilled @serveWithin(5 min)
  |                                                    ^~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument annotation-two-timings.ozen:10:50-10:57 args=["plate", "frozen"]: duplicate argument
+error NAM014 duplicateArgument annotation-two-timings.ozen:10:50-10:57 args=["plate", "frozen"]: frozen of plate is written twice
 --> annotation-two-timings.ozen:10
  |     plate perPerson on Glass { juice } @whileHot @frozen
  |                                                  ^~~~~~~

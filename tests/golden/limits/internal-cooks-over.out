@@ -2,15 +2,15 @@ schedule salad level=2 cooks=1
   0..60 (60) %2 trim by cook1 [board#1]
   60..90 (66) %3 discard by cook1
   total 90
-error MAC005 internalLimit internal-cooks-over.ozen:1:1-1:1 args=["cooks", "99"]: internal limit
+error MAC005 internalLimit internal-cooks-over.ozen:1:1-1:1 args=["cooks", "99"]: This input reaches the limit cooks of 99 inside the checker, so the result is not complete
 --> internal-cooks-over.ozen:1
  | // args: debug schedule --entry salad --kitchen home --options today
  | ^
-info ASM002 noPlating internal-cooks-over.ozen:15:8-15:13 args=["salad"]: no plating
+info ASM002 noPlating internal-cooks-over.ozen:15:8-15:13 args=["salad"]: salad has no plating, so it is scheduled only up to cooking
 --> internal-cooks-over.ozen:15
  | recipe salad {
  |        ^~~~~
-info ASM007 provisionalValue internal-cooks-over.ozen:20:3-20:19 args=["discard"]: provisional value
+info ASM007 provisionalValue internal-cooks-over.ozen:20:3-20:19 args=["discard"]: The time to discard is a provisional value
 --> internal-cooks-over.ozen:20
  |   discard(trimmed)
  |   ^~~~~~~~~~~~~~~~

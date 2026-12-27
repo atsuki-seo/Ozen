@@ -1,16 +1,16 @@
-info EST007 estimatesOverride recipes/dinner.ozen:1:1-9:2 args=["Pork", "estimates.ingredients"]: estimates override
+info EST007 estimatesOverride recipes/dinner.ozen:1:1-9:2 args=["Pork", "estimates.ingredients"]: The estimates of Pork here replace those of estimates.ingredients
 --> recipes/dinner.ozen:1
  | extend ingredient Pork {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath recipes/dinner.ozen:11:8-11:14 args=["300 s"]: critical path
+info SCH009 criticalPath recipes/dinner.ozen:11:8-11:14 args=["300 s"]: The critical path is 300 s
 --> recipes/dinner.ozen:11
  | recipe dinner {
  |        ^~~~~~
-warning EST013 shortHeating recipes/dinner.ozen:16:14-16:56 args=["fry", "Pork", "1 s", "300..360 s"]: short heating
+warning EST013 shortHeating recipes/dinner.ozen:16:14-16:56 args=["fry", "Pork", "1 s", "300..360 s"]: fry for 1 s is shorter than the 300..360 s that the Pork needs by the estimates; heat it longer, or check that it is cooked through
 --> recipes/dinner.ozen:16
  |   let meat = pork |> cut(slice, 3 mm) |> fry(time: 1 s)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged recipes/dinner.ozen:17:14-17:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged recipes/dinner.ozen:17:14-17:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> recipes/dinner.ozen:17
  |   let soup = dashi |> simmer(5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~

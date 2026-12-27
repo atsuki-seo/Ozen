@@ -2,27 +2,27 @@ ir gohan
   %1 = in rice : Rice 300 g
   %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
   %3 = op soak %2 time=1800 s : Rice<surface has wet> -> Rice<surface has wet, hydration: soaked(1800 s)> 300 g [Container; 1800 s; unattended]
-info ASM002 noPlating main.ozen:2:8-2:13 args=["gohan"]: no plating
+info ASM002 noPlating main.ozen:2:8-2:13 args=["gohan"]: gohan has no plating, so it is scheduled only up to cooking
 --> main.ozen:2
  | recipe gohan {
  |        ^~~~~
-info ASM004 unlimitedEquipment main.ozen:2:8-2:13: unlimited equipment
+info ASM004 unlimitedEquipment main.ozen:2:8-2:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> main.ozen:2
  | recipe gohan {
  |        ^~~~~
-info SCH009 criticalPath main.ozen:2:8-2:13 args=["1980 s"]: critical path
+info SCH009 criticalPath main.ozen:2:8-2:13 args=["1980 s"]: The critical path is 1980 s
 --> main.ozen:2
  | recipe gohan {
  |        ^~~~~
-error SAF001 undercooked main.ozen:4:3-4:13 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked main.ozen:4:3-4:13 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> main.ozen:4
  |   temp(rice)
  |   ^~~~~~~~~~
-info NAM006 localOverride pantry/house.ozen:1:1-3:2 args=["temp", "std.prelude"]: local override
+info NAM006 localOverride pantry/house.ozen:1:1-3:2 args=["temp", "std.prelude"]: temp overrides the definition from std.prelude
 --> pantry/house.ozen:1
  | action temp(x: Food) -> x<surface has wet, hydration: soaked(30 min)> {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue pantry/house.ozen:2:24-2:33 args=["wash"]: provisional value
+info ASM007 provisionalValue pantry/house.ozen:2:24-2:33 args=["wash"]: The time to wash is a provisional value
 --> pantry/house.ozen:2
  |   steps { let soaked = x |> wash |> soak(30 min) }
  |                        ^~~~~~~~~

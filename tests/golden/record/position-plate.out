@@ -1,16 +1,16 @@
-info SCH009 criticalPath position-plate.ozen:5:8-5:13 args=["240 s"]: critical path
+info SCH009 criticalPath position-plate.ozen:5:8-5:13 args=["240 s"]: The critical path is 240 s
 --> position-plate.ozen:5
  | recipe salad(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 3) {
  |        ^~~~~
-error KIT005 vesselMissing position-plate.ozen:13:5-13:29: vessel missing
+error KIT005 vesselMissing position-plate.ozen:13:5-13:29: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 --> position-plate.ozen:13
  |     plate perPerson { torn }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing position-plate.ozen:13:5-13:29 args=["plate"]: position missing
+error REC004 positionMissing position-plate.ozen:13:5-13:29 args=["plate"]: plate has no position in the source; write @source, or @supplied when the source does not have it
 --> position-plate.ozen:13
  |     plate perPerson { torn }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~
-error KIT005 vesselMissing position-plate.ozen:14:5-14:48: vessel missing
+error KIT005 vesselMissing position-plate.ozen:14:5-14:48: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 --> position-plate.ozen:14
  |     plate perPerson { sliced } @source(step: 3)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

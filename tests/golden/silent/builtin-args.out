@@ -1,16 +1,16 @@
-info SCH009 criticalPath builtin-args.ozen:2:8-2:13 args=["0 s"]: critical path
+info SCH009 criticalPath builtin-args.ozen:2:8-2:13 args=["0 s"]: The critical path is 0 s
 --> builtin-args.ozen:2
  | recipe salad {
  |        ^~~~~
-error TYP015 type builtin-args.ozen:6:17-6:22 args=["Quantity", "String"]: type
+error TYP015 type builtin-args.ozen:6:17-6:22 args=["Quantity", "String"]: The types differ (Quantity and String)
 --> builtin-args.ozen:6
  |   let up = ceil("abc")
  |                 ^~~~~
-error TYP015 type builtin-args.ozen:7:19-7:24 args=["Quantity", "Food"]: type
+error TYP015 type builtin-args.ozen:7:19-7:24 args=["Quantity", "Food"]: The types differ (Quantity and Food)
 --> builtin-args.ozen:7
  |   let least = min(onion)
  |                   ^~~~~
-error TYP015 type builtin-args.ozen:8:19-8:24 args=["List", "Quantity"]: type
+error TYP015 type builtin-args.ozen:8:19-8:24 args=["List", "Quantity"]: The types differ (List and Quantity)
 --> builtin-args.ozen:8
  |   let count = len(5 min)
  |                   ^~~~~

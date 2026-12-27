@@ -1,28 +1,28 @@
-error NAM023 unknownField body-marker.ozen:3:3-3:8 args=["trait", "hairy"]: unknown field
+error NAM023 unknownField body-marker.ozen:3:3-3:8 args=["trait", "hairy"]: hairy is not a field or a section of trait
 --> body-marker.ozen:3
  |   hairy
  |   ^~~~~
-error NAM023 unknownField body-marker.ozen:6:3-6:10 args=["ingredient", "fragile"]: unknown field
+error NAM023 unknownField body-marker.ozen:6:3-6:10 args=["ingredient", "fragile"]: fragile is not a field or a section of ingredient
 --> body-marker.ozen:6
  |   fragile
  |   ^~~~~~~
-error NAM023 unknownField body-marker.ozen:10:5-10:11 args=["ingredient.props", "sticky"]: unknown field
+error NAM023 unknownField body-marker.ozen:10:5-10:11 args=["ingredient.props", "sticky"]: sticky is not a field or a section of ingredient.props
 --> body-marker.ozen:10
  |     sticky
  |     ^~~~~~
-error NAM023 unknownField body-marker.ozen:15:7-15:13 args=["part", "edible"]: unknown field
+error NAM023 unknownField body-marker.ozen:15:7-15:13 args=["part", "edible"]: edible is not a field or a section of part
 --> body-marker.ozen:15
  |       edible
  |       ^~~~~~
-error NAM023 unknownField body-marker.ozen:20:3-20:10 args=["kind", "stacked"]: unknown field
+error NAM023 unknownField body-marker.ozen:20:3-20:10 args=["kind", "stacked"]: stacked is not a field or a section of kind
 --> body-marker.ozen:20
  |   stacked
  |   ^~~~~~~
-error NAM023 unknownField body-marker.ozen:23:3-23:8 args=["vessel", "woven"]: unknown field
+error NAM023 unknownField body-marker.ozen:23:3-23:8 args=["vessel", "woven"]: woven is not a field or a section of vessel
 --> body-marker.ozen:23
  |   woven
  |   ^~~~~
-error NAM023 unknownField body-marker.ozen:28:3-28:8 args=["action", "quick"]: unknown field
+error NAM023 unknownField body-marker.ozen:28:3-28:8 args=["action", "quick"]: quick is not a field or a section of action
 --> body-marker.ozen:28
  |   quick
  |   ^~~~~

@@ -1,4 +1,4 @@
-error SAF008 safetyUnknown typed-options-servings.ozen:9:9-9:14 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown typed-options-servings.ozen:9:9-9:14 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> typed-options-servings.ozen:9
  | options today : MyOptions {
  |         ^~~~~
@@ -6,31 +6,31 @@ warning TYP900 lowest typed-options-servings.ozen:9:9-9:14: lowest
 --> typed-options-servings.ozen:9
  | options today : MyOptions {
  |         ^~~~~
-error TYP015 type typed-options-servings.ozen:12:12-12:15 args=["Record", "Definition"]: type
+error TYP015 type typed-options-servings.ozen:12:12-12:15 args=["Record", "Definition"]: The types differ (Record and Definition)
 --> typed-options-servings.ozen:12
  |   diners: [Kid, Diner]
  |            ^~~
-error TYP015 type typed-options-servings.ozen:12:17-12:22 args=["Record", "Definition"]: type
+error TYP015 type typed-options-servings.ozen:12:17-12:22 args=["Record", "Definition"]: The types differ (Record and Definition)
 --> typed-options-servings.ozen:12
  |   diners: [Kid, Diner]
  |                 ^~~~~
-error NAM013 unknownArgument typed-options-servings.ozen:13:3-13:13 args=["MyOptions", "serving"]: unknown argument
+error NAM013 unknownArgument typed-options-servings.ozen:13:3-13:13 args=["MyOptions", "serving"]: MyOptions has no argument named serving
 --> typed-options-servings.ozen:13
  |   serving: 3
  |   ^~~~~~~~~~
-info ASM002 noPlating typed-options-servings.ozen:15:8-15:13 args=["gohan"]: no plating
+info ASM002 noPlating typed-options-servings.ozen:15:8-15:13 args=["gohan"]: gohan has no plating, so it is scheduled only up to cooking
 --> typed-options-servings.ozen:15
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-info ASM004 unlimitedEquipment typed-options-servings.ozen:15:8-15:13: unlimited equipment
+info ASM004 unlimitedEquipment typed-options-servings.ozen:15:8-15:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> typed-options-servings.ozen:15
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-info ASM007 provisionalValue typed-options-servings.ozen:19:16-19:26 args=["wash"]: provisional value
+info ASM007 provisionalValue typed-options-servings.ozen:19:16-19:26 args=["wash"]: The time to wash is a provisional value
 --> typed-options-servings.ozen:19
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked typed-options-servings.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked typed-options-servings.ozen:19:16-19:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> typed-options-servings.ozen:19
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

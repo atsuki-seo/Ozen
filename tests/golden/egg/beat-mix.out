@@ -4,7 +4,7 @@ recipe scrambledEgg
   %2 = beat(%1) : Egg<form: blended, shell: open> 1 pcs
   %3 = mix(%2) : Egg<form: blended, shell: open> 1 pcs
   %4 = fry(%3, 120 s) : Egg<doneness: done, form: blended, shell: open> 1 pcs
-info SCH009 criticalPath beat-mix.ozen:2:8-2:20 args=["330 s"]: critical path
+info SCH009 criticalPath beat-mix.ozen:2:8-2:20 args=["330 s"]: The critical path is 330 s
 --> beat-mix.ozen:2
  | recipe scrambledEgg {
  |        ^~~~~~~~~~~~

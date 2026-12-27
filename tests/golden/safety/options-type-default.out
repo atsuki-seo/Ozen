@@ -1,54 +1,54 @@
-info ASM004 unlimitedEquipment options-type-default.ozen:15:6-15:12: unlimited equipment
+info ASM004 unlimitedEquipment options-type-default.ozen:15:6-15:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-type-default.ozen:15
  | menu dinner(people: 1) {
  |      ^~~~~~
-info ASM007 provisionalValue options-type-default.ozen:18:5-18:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-type-default.ozen:18:5-18:38 args=["plate"]: The time to plate is a provisional value
 --> options-type-default.ozen:18
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen options-type-default.ozen:18:5-18:38 args=["wheat", "bread"]: allergen
+error SAF004 allergen options-type-default.ozen:18:5-18:38 args=["wheat", "bread"]: wheat may get mixed in
 --> options-type-default.ozen:18
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1
-error TYP030 peopleCount options-type-default.ozen:6:21-6:51 args=["1", "2"]: people count
+error TYP030 peopleCount options-type-default.ozen:6:21-6:51 args=["1", "2"]: There are 1 diners, but the number of people is 2
 --> options-type-default.ozen:6
  |   diners: [Diner] = [Diner { allergies: [wheat] }]
  |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment options-type-default.ozen:21:6-21:11: unlimited equipment
+info ASM004 unlimitedEquipment options-type-default.ozen:21:6-21:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-type-default.ozen:21
  | menu party(people: 2) {
  |      ^~~~~
-info ASM007 provisionalValue options-type-default.ozen:24:5-24:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-type-default.ozen:24:5-24:38 args=["plate"]: The time to plate is a provisional value
 --> options-type-default.ozen:24
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen options-type-default.ozen:24:5-24:38 args=["wheat", "bread"]: allergen
+error SAF004 allergen options-type-default.ozen:24:5-24:38 args=["wheat", "bread"]: wheat may get mixed in
 --> options-type-default.ozen:24
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1
-info ASM004 unlimitedEquipment options-type-default.ozen:15:6-15:12: unlimited equipment
+info ASM004 unlimitedEquipment options-type-default.ozen:15:6-15:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-type-default.ozen:15
  | menu dinner(people: 1) {
  |      ^~~~~~
-info ASM007 provisionalValue options-type-default.ozen:18:5-18:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-type-default.ozen:18:5-18:38 args=["plate"]: The time to plate is a provisional value
 --> options-type-default.ozen:18
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen options-type-default.ozen:18:5-18:38 args=["wheat", "bread"]: allergen
+error SAF004 allergen options-type-default.ozen:18:5-18:38 args=["wheat", "bread"]: wheat may get mixed in
 --> options-type-default.ozen:18
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1
-info ASM004 unlimitedEquipment options-type-default.ozen:15:6-15:12: unlimited equipment
+info ASM004 unlimitedEquipment options-type-default.ozen:15:6-15:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-type-default.ozen:15
  | menu dinner(people: 1) {
  |      ^~~~~~
-info ASM007 provisionalValue options-type-default.ozen:18:5-18:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-type-default.ozen:18:5-18:38 args=["plate"]: The time to plate is a provisional value
 --> options-type-default.ozen:18
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

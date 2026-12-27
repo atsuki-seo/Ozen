@@ -1,12 +1,12 @@
-info SCH009 criticalPath main.ozen:4:8-4:13 args=["0 s"]: critical path
+info SCH009 criticalPath main.ozen:4:8-4:13 args=["0 s"]: The critical path is 0 s
 --> main.ozen:4
  | recipe snack(servings: Count = 1) {
  |        ^~~~~
-error SAF008 safetyUnknown main.ozen:6:5-6:21 args=["Plum", "TYP044"]: safety unknown
+error SAF008 safetyUnknown main.ozen:6:5-6:21 args=["Plum", "TYP044"]: The safety of Plum cannot be checked because of the error TYP044; fix that error
 --> main.ozen:6
  |     plum: Plum 1 pcs
  |     ^~~~~~~~~~~~~~~~
-error TYP044 kindCycle pantry.ozen:1:1-1:19 args=["Sweet", "Ripe", "Sweet"]: kind cycle
+error TYP044 kindCycle pantry.ozen:1:1-1:19 args=["Sweet", "Ripe", "Sweet"]: The parents of Sweet lead back to Sweet; a trait, kind or type cannot descend from itself
 --> pantry.ozen:1
  | trait Sweet : Ripe
  | ^~~~~~~~~~~~~~~~~~

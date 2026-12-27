@@ -1,20 +1,20 @@
-info SCH009 criticalPath whole-size-std.ozen:2:8-2:17 args=["360 s"]: critical path
+info SCH009 criticalPath whole-size-std.ozen:2:8-2:17 args=["360 s"]: The critical path is 360 s
 --> whole-size-std.ozen:2
  | recipe onionDice {
  |        ^~~~~~~~~
-warning TYP040 cutLarger whole-size-std.ozen:4:15-4:49 args=["Onion", "300 mm", "70..110 mm"]: cut larger
+warning TYP040 cutLarger whole-size-std.ozen:4:15-4:49 args=["Onion", "300 mm", "70..110 mm"]: The Onion is cut to 300 mm, larger than the whole food (70..110 mm); check the size of the cut
 --> whole-size-std.ozen:4
  |   let cubes = onion |> peel |> cut(dice, 300 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath whole-size-std.ozen:7:8-7:19 args=["420 s"]: critical path
+info SCH009 criticalPath whole-size-std.ozen:7:8-7:19 args=["420 s"]: The critical path is 420 s
 --> whole-size-std.ozen:7
  | recipe carrotSlice {
  |        ^~~~~~~~~~~
-warning TYP040 cutLarger whole-size-std.ozen:9:16-9:52 args=["Carrot", "3000 mm", "150..200 mm"]: cut larger
+warning TYP040 cutLarger whole-size-std.ozen:9:16-9:52 args=["Carrot", "3000 mm", "150..200 mm"]: The Carrot is cut to 3000 mm, larger than the whole food (150..200 mm); check the size of the cut
 --> whole-size-std.ozen:9
  |   let slices = carrot |> wash |> cut(slice, 300 cm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath whole-size-std.ozen:12:8-12:18 args=["420 s"]: critical path
+info SCH009 criticalPath whole-size-std.ozen:12:8-12:18 args=["420 s"]: The critical path is 420 s
 --> whole-size-std.ozen:12
  | recipe carrotRoll {
  |        ^~~~~~~~~~

@@ -2,7 +2,7 @@ recipe cured
   pork : Pork 200 g
   %1 = cure(pork) : Pork<doneness: done, surface has coated(Salt)> 200 g
   %2 = torch(10 s, %1) : Pork<doneness: done, browning: light, surface has coated(Salt)> 200 g
-info SCH009 criticalPath out-param.ozen:8:8-8:13 args=["120 s"]: critical path
+info SCH009 criticalPath out-param.ozen:8:8-8:13 args=["120 s"]: The critical path is 120 s
 --> out-param.ozen:8
  | recipe cured {
  |        ^~~~~

@@ -1,34 +1,34 @@
-info SCH009 criticalPath list-item-used.ozen:4:8-4:12 args=["300 s"]: critical path
+info SCH009 criticalPath list-item-used.ozen:4:8-4:12 args=["300 s"]: The critical path is 300 s
 --> list-item-used.ozen:4
  | recipe stew(servings: 1) {
  |        ^~~~
-error LIN006 unended list-item-used.ozen:11:7-11:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+error LIN006 unended list-item-used.ozen:11:7-11:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
 --> list-item-used.ozen:11
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
-error SAF001 undercooked list-item-used.ozen:12:14-12:27 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked list-item-used.ozen:12:14-12:27 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-item-used.ozen:12
  |   let stew = combine(both)
  |              ^~~~~~~~~~~~~
-error LIN001 doubleUse list-item-used.ozen:12:22-12:26 args=["pork"] firstUse list-item-used.ozen:11:19-11:23: double use
+error LIN001 doubleUse list-item-used.ozen:12:22-12:26 args=["pork"] firstUse list-item-used.ozen:11:19-11:23: pork is used twice
 --> list-item-used.ozen:12
  |   let stew = combine(both)
  |                      ^~~~
 result error errors=3 warnings=0 infos=1
 exit 1
-info SCH009 criticalPath list-item-used.ozen:4:8-4:12 args=["300 s"]: critical path
+info SCH009 criticalPath list-item-used.ozen:4:8-4:12 args=["300 s"]: The critical path is 300 s
 --> list-item-used.ozen:4
  | recipe stew(servings: 1) {
  |        ^~~~
-error LIN006 unended list-item-used.ozen:11:7-11:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+error LIN006 unended list-item-used.ozen:11:7-11:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
 --> list-item-used.ozen:11
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
-error SAF001 undercooked list-item-used.ozen:12:14-12:27 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked list-item-used.ozen:12:14-12:27 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-item-used.ozen:12
  |   let stew = combine(both)
  |              ^~~~~~~~~~~~~
-error LIN001 doubleUse list-item-used.ozen:12:22-12:26 args=["pork"] firstUse list-item-used.ozen:11:19-11:23: double use
+error LIN001 doubleUse list-item-used.ozen:12:22-12:26 args=["pork"] firstUse list-item-used.ozen:11:19-11:23: pork is used twice
 --> list-item-used.ozen:12
  |   let stew = combine(both)
  |                      ^~~~

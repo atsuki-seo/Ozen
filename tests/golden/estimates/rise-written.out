@@ -10,15 +10,15 @@ schedule writtenUntil level=0
   300..300 (300) %5 combine
   300..900 (900) %6 simmer
   total 900
-info EST007 estimatesOverride rise-written.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride rise-written.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> rise-written.ozen:2
  | property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath rise-written.ozen:3:8-3:15 args=["900 s"]: critical path
+info SCH009 criticalPath rise-written.ozen:3:8-3:15 args=["900 s"]: The critical path is 900 s
 --> rise-written.ozen:3
  | recipe written {
  |        ^~~~~~~
-info SCH009 criticalPath rise-written.ozen:7:8-7:20 args=["900 s"]: critical path
+info SCH009 criticalPath rise-written.ozen:7:8-7:20 args=["900 s"]: The critical path is 900 s
 --> rise-written.ozen:7
  | recipe writtenUntil {
  |        ^~~~~~~~~~~~

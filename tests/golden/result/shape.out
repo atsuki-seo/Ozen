@@ -1,32 +1,32 @@
-info SCH009 criticalPath shape.ozen:6:8-6:16 args=["120 s"]: critical path
+info SCH009 criticalPath shape.ozen:6:8-6:16 args=["120 s"]: The critical path is 120 s
 --> shape.ozen:6
  | recipe twoParts -> (Buri<back>, Buri<belly>) {
  |        ^~~~~~~~
-info SCH009 criticalPath shape.ozen:12:8-12:21 args=["180 s"]: critical path
+info SCH009 criticalPath shape.ozen:12:8-12:21 args=["180 s"]: The critical path is 180 s
 --> shape.ozen:12
  | recipe tupleDeclared -> (Buri<back>, Buri<belly>) {
  |        ^~~~~~~~~~~~~
-error TYP019 outputMismatch shape.ozen:12:25-12:50 args=["tupleDeclared", "Buri<form: pieces(slice, 3 mm)>"]: output mismatch
+error TYP019 outputMismatch shape.ozen:12:25-12:50 args=["tupleDeclared", "Buri<form: pieces(slice, 3 mm)>"]: The output type of tupleDeclared differs from its result (Buri<form: pieces(slice, 3 mm)>)
 --> shape.ozen:12
  | recipe tupleDeclared -> (Buri<back>, Buri<belly>) {
  |                         ^~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath shape.ozen:18:8-18:22 args=["120 s"]: critical path
+info SCH009 criticalPath shape.ozen:18:8-18:22 args=["120 s"]: The critical path is 120 s
 --> shape.ozen:18
  | recipe singleDeclared -> Buri<back> {
  |        ^~~~~~~~~~~~~~
-error TYP019 outputMismatch shape.ozen:18:26-18:36 args=["singleDeclared", "(Buri<back>, Buri<belly>)"]: output mismatch
+error TYP019 outputMismatch shape.ozen:18:26-18:36 args=["singleDeclared", "(Buri<back>, Buri<belly>)"]: The output type of singleDeclared differs from its result ((Buri<back>, Buri<belly>))
 --> shape.ozen:18
  | recipe singleDeclared -> Buri<back> {
  |                          ^~~~~~~~~~
-info SCH009 criticalPath shape.ozen:24:8-24:19 args=["3060 s"]: critical path
+info SCH009 criticalPath shape.ozen:24:8-24:19 args=["3060 s"]: The critical path is 3060 s
 --> shape.ozen:24
  | recipe nothingMade -> CookedRice {
  |        ^~~~~~~~~~~
-error TYP019 outputMismatch shape.ozen:24:23-24:33 args=["nothingMade", ""]: output mismatch
+error TYP019 outputMismatch shape.ozen:24:23-24:33 args=["nothingMade", ""]: The output type of nothingMade differs from its result ()
 --> shape.ozen:24
  | recipe nothingMade -> CookedRice {
  |                       ^~~~~~~~~~
-info SCH003 variantChosen shape.ozen:29:16-29:51 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen shape.ozen:29:16-29:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> shape.ozen:29
  |   let cooked = rice |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

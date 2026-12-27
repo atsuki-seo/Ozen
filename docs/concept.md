@@ -79,11 +79,11 @@ recipe soup {
 
 <!-- run: ozen check soup.ozen -->
 ```text
-info SCH009 criticalPath soup.ozen:1:8-1:12 args=["310 s"]: critical path
+info SCH009 criticalPath soup.ozen:1:8-1:12 args=["310 s"]: The critical path is 310 s
 --> soup.ozen:1
  | recipe soup {
  |        ^~~~
-error TYP001 dimension soup.ozen:7:38-7:42 args=["Mass", "Time"]: dimension
+error TYP001 dimension soup.ozen:7:38-7:42 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> soup.ozen:7
  |   let soup = simmer([sliced, water], 10 g)
  |                                      ^~~~
@@ -111,11 +111,11 @@ recipe soup {
 
 <!-- run: ozen check soup.ozen -->
 ```text
-info SCH009 criticalPath soup.ozen:1:8-1:12 args=["780 s"]: critical path
+info SCH009 criticalPath soup.ozen:1:8-1:12 args=["780 s"]: The critical path is 780 s
 --> soup.ozen:1
  | recipe soup {
  |        ^~~~
-error TYP006 stateRequired soup.ozen:6:16-6:21 args=["cut", "x", "onion"]: state required
+error TYP006 stateRequired soup.ozen:6:16-6:21 args=["cut", "x", "onion"]: onion is not in the state that cut needs for x
 --> soup.ozen:6
  |   let sliced = onion |> cut(slice, 3 mm)
  |                ^~~~~
@@ -142,11 +142,11 @@ recipe stew {
 
 <!-- run: ozen check stew.ozen -->
 ```text
-info SCH009 criticalPath stew.ozen:1:8-1:12 args=["2220 s"]: critical path
+info SCH009 criticalPath stew.ozen:1:8-1:12 args=["2220 s"]: The critical path is 2220 s
 --> stew.ozen:1
  | recipe stew {
  |        ^~~~
-error LIN001 doubleUse stew.ozen:8:26-8:33 args=["browned"] firstUse stew.ozen:7:22-7:29: double use
+error LIN001 doubleUse stew.ozen:8:26-8:33 args=["browned"] firstUse stew.ozen:7:22-7:29: browned is used twice
 --> stew.ozen:8
  |   let plate = mix([soup, browned])
  |                          ^~~~~~~
@@ -183,11 +183,11 @@ recipe shabu {
 
 <!-- run: ozen check shabu.ozen -->
 ```text
-info SCH009 criticalPath shabu.ozen:1:8-1:13 args=["180 s"]: critical path
+info SCH009 criticalPath shabu.ozen:1:8-1:13 args=["180 s"]: The critical path is 180 s
 --> shabu.ozen:1
  | recipe shabu {
  |        ^~~~~
-error SAF001 undercooked shabu.ozen:5:16-5:40 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked shabu.ozen:5:16-5:40 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> shabu.ozen:5
  |   let sliced = pork |> cut(slice, 2 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
@@ -257,19 +257,19 @@ schedule dinner level=0
   180..780 (780) %10 simmer
   1980..3180 (2880) %5 cookRice/microwave
   total 3180
-info SCH009 criticalPath dinner.ozen:1:8-1:14 args=["3180 s"]: critical path
+info SCH009 criticalPath dinner.ozen:1:8-1:14 args=["3180 s"]: The critical path is 3180 s
 --> dinner.ozen:1
  | recipe dinner(servings: 2) {
  |        ^~~~~~
-info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> dinner.ozen:8
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> dinner.ozen:9
  |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done"]: heating not judged
+info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> dinner.ozen:9
  |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -287,15 +287,15 @@ schedule dinner level=2 cooks=1
   360..960 (960) %10 simmer unattended [stove#1, pot#2]
   1980..4080 (3480) %5 cookRice/pot by cook1 [stove#1, pot#1]
   total 4080
-info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "pot", "cooker", "unavailable"]: variant chosen
+info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "pot", "cooker", "unavailable"]: cookRice uses pot ({ $reason })
 --> dinner.ozen:8
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> dinner.ozen:9
  |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done"]: heating not judged
+info EST016 heatingNotJudged dinner.ozen:9:14-9:63 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> dinner.ozen:9
  |   let soup = simmer([dashi, tofu |> cut(dice, 15 mm)], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

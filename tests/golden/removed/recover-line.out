@@ -1,16 +1,20 @@
-error SYN018 removedSyntax recover-line.ozen:6:20-6:21 args=["$", "action with steps"]: removed syntax
+error SYN018 removedSyntax recover-line.ozen:6:20-6:21 args=["$", "action with steps"]: { $arg2 ->
+    [none] $ is no longer part of the language, and nothing replaces it
+   *[other] $ is no longer part of the language; use action with steps instead
 --> recover-line.ozen:6
  |   let clean = wash($rice) |> soak(30 min) )
  |                    ^
-error SYN003 unexpectedToken recover-line.ozen:6:43-6:44 args=[")"]: unexpected token
+error SYN003 unexpectedToken recover-line.ozen:6:43-6:44 args=[")", "newline or }"]: ) is not expected here; expected newline or }
 --> recover-line.ozen:6
  |   let clean = wash($rice) |> soak(30 min) )
  |                                           ^
-error SYN018 removedSyntax recover-line.ozen:7:7-7:8 args=["$", "action with steps"]: removed syntax
+error SYN018 removedSyntax recover-line.ozen:7:7-7:8 args=["$", "action with steps"]: { $arg2 ->
+    [none] $ is no longer part of the language, and nothing replaces it
+   *[other] $ is no longer part of the language; use action with steps instead
 --> recover-line.ozen:7
  |   let $name = clean
  |       ^
-error SYN003 unexpectedToken recover-line.ozen:8:7-8:8 args=["="]: unexpected token
+error SYN003 unexpectedToken recover-line.ozen:8:7-8:8 args=["=", "a name"]: = is not expected here; expected a name
 --> recover-line.ozen:8
  |   let = 1
  |       ^

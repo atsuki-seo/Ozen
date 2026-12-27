@@ -1,16 +1,16 @@
-info SCH009 criticalPath heating-bare.ozen:2:8-2:12 args=["0 s"]: critical path
+info SCH009 criticalPath heating-bare.ozen:2:8-2:12 args=["0 s"]: The critical path is 0 s
 --> heating-bare.ozen:2
  | recipe bare {
  |        ^~~~
-error NAM001 undefined heating-bare.ozen:6:27-6:34 args=["heating"]: undefined
+error NAM001 undefined heating-bare.ozen:6:27-6:34 args=["heating"]: heating is not defined
 --> heating-bare.ozen:6
  |   let hot = simmer(dashi, heating)
  |                           ^~~~~~~
-info SCH009 criticalPath heating-bare.ozen:8:8-8:16 args=["300 s"]: critical path
+info SCH009 criticalPath heating-bare.ozen:8:8-8:16 args=["300 s"]: The critical path is 300 s
 --> heating-bare.ozen:8
  | recipe ownValue {
  |        ^~~~~~~~
-info EST016 heatingNotJudged heating-bare.ozen:13:13-13:35 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged heating-bare.ozen:13:13-13:35 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> heating-bare.ozen:13
  |   let hot = simmer(dashi, heating)
  |             ^~~~~~~~~~~~~~~~~~~~~~

@@ -7,11 +7,11 @@ schedule dinner level=1 cooks=1
   serve main at 180
   serve sweets at 1620
   total 1620
-info ASM004 unlimitedEquipment meal-duration-from-interval.ozen:19:6-19:12: unlimited equipment
+info ASM004 unlimitedEquipment meal-duration-from-interval.ozen:19:6-19:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> meal-duration-from-interval.ozen:19
  | menu dinner {
  |      ^~~~~~
-info ASM007 provisionalValue meal-duration-from-interval.ozen:23:5-23:48 args=["plate"]: provisional value
+info ASM007 provisionalValue meal-duration-from-interval.ozen:23:5-23:48 args=["plate"]: The time to plate is a provisional value
 --> meal-duration-from-interval.ozen:23
  |     plate perPerson on FlatPlate { saladPlate }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

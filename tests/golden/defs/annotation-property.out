@@ -1,16 +1,16 @@
-info SCH009 criticalPath annotation-property.ozen:4:8-4:12 args=["360 s"]: critical path
+info SCH009 criticalPath annotation-property.ozen:4:8-4:12 args=["360 s"]: The critical path is 360 s
 --> annotation-property.ozen:4
  | recipe soup(servings: Count = 2) {
  |        ^~~~
-info EST016 heatingNotJudged annotation-property.ozen:8:16-8:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-property.ozen:8:16-8:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-property.ozen:8
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath annotation-property.ozen:13:8-13:12 args=["360 s"]: critical path
+info SCH009 criticalPath annotation-property.ozen:13:8-13:12 args=["360 s"]: The critical path is 360 s
 --> annotation-property.ozen:13
  | recipe stew(servings: Count = 2) {
  |        ^~~~
-info EST016 heatingNotJudged annotation-property.ozen:17:16-17:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-property.ozen:17:16-17:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-property.ozen:17
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~

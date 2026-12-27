@@ -1,8 +1,8 @@
-info SCH009 criticalPath exclusive-upper-over.ozen:5:8-5:17 args=["660 s"]: critical path
+info SCH009 criticalPath exclusive-upper-over.ozen:5:8-5:17 args=["660 s"]: The critical path is 660 s
 --> exclusive-upper-over.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
-error TYP012 rangeViolation exclusive-upper-over.ozen:9:29-9:35 args=["time", "11 min", "0 s<..10 min"]: range violation
+error TYP012 rangeViolation exclusive-upper-over.ozen:9:29-9:35 args=["time", "11 min", "0 s<..10 min"]: The value 11 min of time is outside 0 s<..10 min
 --> exclusive-upper-over.ozen:9
  |   let steamed = steam(tofu, 11 min)
  |                             ^~~~~~

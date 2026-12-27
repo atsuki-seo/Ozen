@@ -1,7 +1,7 @@
 schedule dish level=1 cooks=1
   0..180 (120) %2 toast by cook1
   total 180
-info ASM010 estimatedDuration takes-until.ozen:21:17-21:54 args=["toast", "120..180 s", "heating"]: estimated duration
+info ASM010 estimatedDuration takes-until.ozen:21:17-21:54 args=["toast", "120..180 s", "heating"]: The time of toast is estimated as 120..180 s by heating
 --> takes-until.ozen:21
  |   let toasted = bun |> toast(until: doneness >= done)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

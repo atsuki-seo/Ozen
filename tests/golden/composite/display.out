@@ -21,11 +21,11 @@ recipe threeOnions
   %10 = mix(%9) : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 698.26..899.988 g with RawEdible
   %11 = combine([%10, %8, sugar]) : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water, contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Sugar> 858.26..1159.988 g with RawEdible
   %12 = simmer(%11, 600 s) : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water, contains Onion<doneness: done, form: pieces(dice, 3 mm), skin: removed>, contains Sugar> 858.26..1159.988 g with RawEdible
-info SCH009 criticalPath display.ozen:2:8-2:17 args=["900 s"]: critical path
+info SCH009 criticalPath display.ozen:2:8-2:17 args=["900 s"]: The critical path is 900 s
 --> display.ozen:2
  | recipe onionSoup {
  |        ^~~~~~~~~
-info SCH009 criticalPath display.ozen:10:8-10:19 args=["1020 s"]: critical path
+info SCH009 criticalPath display.ozen:10:8-10:19 args=["1020 s"]: The critical path is 1020 s
 --> display.ozen:10
  | recipe threeOnions {
  |        ^~~~~~~~~~~

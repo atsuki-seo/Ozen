@@ -1,40 +1,40 @@
-info SCH009 criticalPath beef-potato.ozen:5:8-5:14 args=["120 s"]: critical path
+info SCH009 criticalPath beef-potato.ozen:5:8-5:14 args=["120 s"]: The critical path is 120 s
 --> beef-potato.ozen:5
  | recipe tataki {
  |        ^~~~~~
-info EST016 heatingNotJudged beef-potato.ozen:9:16-9:33 args=["sear", "Beef", "surface"]: heating not judged
+info EST016 heatingNotJudged beef-potato.ozen:9:16-9:33 args=["sear", "Beef", "surface"]: sear is not checked against the estimates for Beef at surface, for which they have no heating data; check that it is cooked through
 --> beef-potato.ozen:9
  |   let seared = sear(beef, 1 min)
  |                ^~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked beef-potato.ozen:11:36-11:42 args=["Beef"]: lightly cooked
+warning SAF006 lightlyCooked beef-potato.ozen:11:36-11:42 args=["Beef"]: The Beef is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> beef-potato.ozen:11
  |     plate perPerson on FlatPlate { seared }
  |                                    ^~~~~~
-info SCH009 criticalPath beef-potato.ozen:14:8-14:15 args=["60 s"]: critical path
+info SCH009 criticalPath beef-potato.ozen:14:8-14:15 args=["60 s"]: The critical path is 60 s
 --> beef-potato.ozen:14
  | recipe beefRaw {
  |        ^~~~~~~
-error SAF001 undercooked beef-potato.ozen:19:36-19:40 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked beef-potato.ozen:19:36-19:40 args=["Beef", "raw"]: Beef is undercooked (raw)
 --> beef-potato.ozen:19
  |     plate perPerson on FlatPlate { beef }
  |                                    ^~~~
-info SCH009 criticalPath beef-potato.ozen:22:8-22:22 args=["780 s"]: critical path
+info SCH009 criticalPath beef-potato.ozen:22:8-22:22 args=["780 s"]: The critical path is 780 s
 --> beef-potato.ozen:22
  | recipe blanchedPotato {
  |        ^~~~~~~~~~~~~~
-info EST016 heatingNotJudged beef-potato.ozen:27:18-27:95 args=["parboil", "Potato", "par"]: heating not judged
+info EST016 heatingNotJudged beef-potato.ozen:27:18-27:95 args=["parboil", "Potato", "par"]: parboil is not checked against the estimates for Potato at par, for which they have no heating data; check that it is cooked through
 --> beef-potato.ozen:27
  |   let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(boilWater(boilingWater), 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked beef-potato.ozen:27:18-27:95 args=["Potato"]: lightly cooked
+warning SAF006 lightlyCooked beef-potato.ozen:27:18-27:95 args=["Potato"]: The Potato is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> beef-potato.ozen:27
  |   let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(boilWater(boilingWater), 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath beef-potato.ozen:29:8-29:17 args=["300 s"]: critical path
+info SCH009 criticalPath beef-potato.ozen:29:8-29:17 args=["300 s"]: The critical path is 300 s
 --> beef-potato.ozen:29
  | recipe potatoRaw {
  |        ^~~~~~~~~
-error SAF001 undercooked beef-potato.ozen:33:15-33:49 args=["Potato", "raw"]: undercooked
+error SAF001 undercooked beef-potato.ozen:33:15-33:49 args=["Potato", "raw"]: Potato is undercooked (raw)
 --> beef-potato.ozen:33
  |   let diced = potato |> peel |> cut(dice, 10 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

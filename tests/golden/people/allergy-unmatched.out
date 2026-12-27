@@ -1,16 +1,16 @@
-error SAF001 undercooked allergy-unmatched.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked allergy-unmatched.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> allergy-unmatched.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM004 unlimitedEquipment allergy-unmatched.ozen:8:6-8:11: unlimited equipment
+info ASM004 unlimitedEquipment allergy-unmatched.ozen:8:6-8:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> allergy-unmatched.ozen:8
  | menu lunch(people: 2) {
  |      ^~~~~
-error TYP031 pickUnmatched allergy-unmatched.ozen:9:16-9:72 args=["2", "Naan", "plainRice"]: pick unmatched
+error TYP031 pickUnmatched allergy-unmatched.ozen:9:16-9:72 args=["2", "Naan", "plainRice"]: The picks of diner 2 must name exactly one alternative of this choice
 --> allergy-unmatched.ozen:9
  |   let staple = choose perPerson from { buy Naan 2 pcs, make plainRice }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue allergy-unmatched.ozen:11:5-11:44 args=["plate"]: provisional value
+info ASM007 provisionalValue allergy-unmatched.ozen:11:5-11:44 args=["plate"]: The time to plate is a provisional value
 --> allergy-unmatched.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

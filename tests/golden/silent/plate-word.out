@@ -1,8 +1,8 @@
-info SCH009 criticalPath plate-word.ozen:2:8-2:13 args=["360 s"]: critical path
+info SCH009 criticalPath plate-word.ozen:2:8-2:13 args=["360 s"]: The critical path is 360 s
 --> plate-word.ozen:2
  | recipe salad {
  |        ^~~~~
-error TYP013 axisValue plate-word.ozen:8:11-8:17 args=["plate", "banana"]: axis value
+error TYP013 axisValue plate-word.ozen:8:11-8:17 args=["plate", "banana"]: plate has no value banana
 --> plate-word.ozen:8
  |     plate banana on Bowl { item }
  |           ^~~~~~

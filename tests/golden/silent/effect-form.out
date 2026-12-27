@@ -1,12 +1,12 @@
-error TYP028 effectForm effect-form.ozen:2:29-2:45 args=["finish", "doneness >= done"]: effect form
+error TYP028 effectForm effect-form.ozen:2:29-2:45 args=["finish", "doneness >= done"]: doneness >= done cannot be written in finish; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> effect-form.ozen:2
  | action finish(x: Food) -> x<doneness >= done> {
  |                             ^~~~~~~~~~~~~~~~
-error TYP028 effectForm effect-form.ozen:5:27-5:61 args=["brown", "<doneness: done | browning: light>"]: effect form
+error TYP028 effectForm effect-form.ozen:5:27-5:61 args=["brown", "<doneness: done | browning: light>"]: <doneness: done | browning: light> cannot be written in brown; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> effect-form.ozen:5
  | action brown(x: Food) -> x<doneness: done | browning: light> {
  |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath effect-form.ozen:8:8-8:12 args=["300 s"]: critical path
+info SCH009 criticalPath effect-form.ozen:8:8-8:12 args=["300 s"]: The critical path is 300 s
 --> effect-form.ozen:8
  | recipe dish {
  |        ^~~~

@@ -2,7 +2,7 @@ ir soup
   %1 = in onion : Onion 1 pcs
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-info SCH009 criticalPath qualified-pipe.ozen:3:8-3:12 args=["300 s"]: critical path
+info SCH009 criticalPath qualified-pipe.ozen:3:8-3:12 args=["300 s"]: The critical path is 300 s
 --> qualified-pipe.ozen:3
  | recipe soup {
  |        ^~~~

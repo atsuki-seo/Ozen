@@ -1,8 +1,8 @@
-warning SCH012 durationUnknown time-unknown-off.ozen:8:15-8:56 args=["fry"]: duration unknown
+warning SCH012 durationUnknown time-unknown-off.ozen:8:15-8:56 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> time-unknown-off.ozen:8
  |   let first = fry(crack(egg), [unstated], heat: medium)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM010 estimatedDuration time-unknown-off.ozen:10:15-10:87 args=["simmer", "600..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration time-unknown-off.ozen:10:15-10:87 args=["simmer", "600..900 s", "heating"]: The time of simmer is estimated as 600..900 s by heating
 --> time-unknown-off.ozen:10
  |   let third = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

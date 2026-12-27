@@ -1,4 +1,4 @@
-error PKG004 unknownPackageField package.ozen:3:3-3:38 args=["homepage"]: unknown package field
+error PKG004 unknownPackageField package.ozen:3:3-3:38 args=["homepage"]: homepage is not a known field of package.ozen
 --> package.ozen:3
  |   homepage: "https://example.invalid"
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

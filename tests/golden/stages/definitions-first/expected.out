@@ -1,24 +1,24 @@
-info ASM002 noPlating main.ozen:1:8-1:13 args=["gohan"]: no plating
+info ASM002 noPlating main.ozen:1:8-1:13 args=["gohan"]: gohan has no plating, so it is scheduled only up to cooking
 --> main.ozen:1
  | recipe gohan {
  |        ^~~~~
-info ASM004 unlimitedEquipment main.ozen:1:8-1:13: unlimited equipment
+info ASM004 unlimitedEquipment main.ozen:1:8-1:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> main.ozen:1
  | recipe gohan {
  |        ^~~~~
-info SCH009 criticalPath main.ozen:1:8-1:13 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:1:8-1:13 args=["180 s"]: The critical path is 180 s
 --> main.ozen:1
  | recipe gohan {
  |        ^~~~~
-info ASM007 provisionalValue main.ozen:5:16-5:26 args=["wash"]: provisional value
+info ASM007 provisionalValue main.ozen:5:16-5:26 args=["wash"]: The time to wash is a provisional value
 --> main.ozen:5
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked main.ozen:5:16-5:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked main.ozen:5:16-5:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> main.ozen:5
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error TYP001 dimension pantry/house.ozen:1:38-1:42 args=["Volume", "Time"]: dimension
+error TYP001 dimension pantry/house.ozen:1:38-1:42 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> pantry/house.ozen:1
  | action restFor(x: Food, time: Time = 3 ml) -> x {
  |                                      ^~~~

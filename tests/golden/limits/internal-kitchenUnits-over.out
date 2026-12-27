@@ -2,19 +2,19 @@ schedule salad level=2 cooks=1
   0..60 (60) %2 trim by cook1
   60..90 (66) %3 discard by cook1
   total 90
-error MAC005 internalLimit internal-kitchenUnits-over.ozen:1:1-1:1 args=["kitchenUnits", "99"]: internal limit
+error MAC005 internalLimit internal-kitchenUnits-over.ozen:1:1-1:1 args=["kitchenUnits", "99"]: This input reaches the limit kitchenUnits of 99 inside the checker, so the result is not complete
 --> internal-kitchenUnits-over.ozen:1
  | // args: debug schedule --entry salad --kitchen home
  | ^
-info ASM002 noPlating internal-kitchenUnits-over.ozen:13:8-13:13 args=["salad"]: no plating
+info ASM002 noPlating internal-kitchenUnits-over.ozen:13:8-13:13 args=["salad"]: salad has no plating, so it is scheduled only up to cooking
 --> internal-kitchenUnits-over.ozen:13
  | recipe salad {
  |        ^~~~~
-error KIT002 requiresUnmet internal-kitchenUnits-over.ozen:17:17-17:30 args=["CuttingSurface"]: requires unmet
+error KIT002 requiresUnmet internal-kitchenUnits-over.ozen:17:17-17:30 args=["CuttingSurface"]: The kitchen has no CuttingSurface
 --> internal-kitchenUnits-over.ozen:17
  |   let trimmed = trim(lettuce)
  |                 ^~~~~~~~~~~~~
-info ASM007 provisionalValue internal-kitchenUnits-over.ozen:18:3-18:19 args=["discard"]: provisional value
+info ASM007 provisionalValue internal-kitchenUnits-over.ozen:18:3-18:19 args=["discard"]: The time to discard is a provisional value
 --> internal-kitchenUnits-over.ozen:18
  |   discard(trimmed)
  |   ^~~~~~~~~~~~~~~~

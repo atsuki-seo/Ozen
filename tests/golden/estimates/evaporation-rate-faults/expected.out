@@ -1,39 +1,39 @@
-info EST007 estimatesOverride faults.ozen:1:1-1:120 args=["evaporationRate", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride faults.ozen:1:1-1:120 args=["evaporationRate", "estimates.prelude"]: The estimates of evaporationRate here replace those of estimates.prelude
 --> faults.ozen:1
  | property evaporationRate = { low: 2 min/L, medium: 0..5 ml/min, high: 30..10 ml/min, lowe: 3 ml/min, medium: 6 ml/min }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST004 estimatesFieldType faults.ozen:1:35-1:42 args=["low", "Volume/Time", "Time/Volume"]: estimates field type
+warning EST004 estimatesFieldType faults.ozen:1:35-1:42 args=["low", "Volume/Time", "Time/Volume"]: low in the estimates wants Volume/Time, not Time/Volume, so this ingredient has no estimates
 --> faults.ozen:1
  | property evaporationRate = { low: 2 min/L, medium: 0..5 ml/min, high: 30..10 ml/min, lowe: 3 ml/min, medium: 6 ml/min }
  |                                   ^~~~~~~
-warning EST008 estimatesValueRange faults.ozen:1:52-1:63 args=["medium", "0..5 ml/min"]: estimates value range
+warning EST008 estimatesValueRange faults.ozen:1:52-1:63 args=["medium", "0..5 ml/min"]: medium in the estimates is 0..5 ml/min, which is not above 0, so this ingredient has no estimates
 --> faults.ozen:1
  | property evaporationRate = { low: 2 min/L, medium: 0..5 ml/min, high: 30..10 ml/min, lowe: 3 ml/min, medium: 6 ml/min }
  |                                                    ^~~~~~~~~~~
-warning EST011 reversedData faults.ozen:1:71-1:84 args=["high", "30..10 ml/min"]: reversed data
+warning EST011 reversedData faults.ozen:1:71-1:84 args=["high", "30..10 ml/min"]: The range 30..10 ml/min of high in the estimates runs from high to low, so the estimates do not use it
 --> faults.ozen:1
  | property evaporationRate = { low: 2 min/L, medium: 0..5 ml/min, high: 30..10 ml/min, lowe: 3 ml/min, medium: 6 ml/min }
  |                                                                       ^~~~~~~~~~~~~
-warning EST003 unknownEstimatesField faults.ozen:1:86-1:90 args=["evaporationRate", "lowe"]: unknown estimates field
+warning EST003 unknownEstimatesField faults.ozen:1:86-1:90 args=["evaporationRate", "lowe"]: lowe is not a field of evaporationRate in the estimates, so this ingredient has no estimates
 --> faults.ozen:1
  | property evaporationRate = { low: 2 min/L, medium: 0..5 ml/min, high: 30..10 ml/min, lowe: 3 ml/min, medium: 6 ml/min }
  |                                                                                      ^~~~
-error NAM014 duplicateArgument faults.ozen:1:102-1:118 args=["evaporationRate", "medium"]: duplicate argument
+error NAM014 duplicateArgument faults.ozen:1:102-1:118 args=["evaporationRate", "medium"]: medium of evaporationRate is written twice
 --> faults.ozen:1
  | property evaporationRate = { low: 2 min/L, medium: 0..5 ml/min, high: 30..10 ml/min, lowe: 3 ml/min, medium: 6 ml/min }
  |                                                                                                      ^~~~~~~~~~~~~~~~
-info EST007 estimatesOverride scalar.ozen:1:1-1:36 args=["evaporationRate", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride scalar.ozen:1:1-1:36 args=["evaporationRate", "estimates.prelude"]: The estimates of evaporationRate here replace those of estimates.prelude
 --> scalar.ozen:1
  | property evaporationRate = 5 ml/min
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST004 estimatesFieldType scalar.ozen:1:28-1:36 args=["evaporationRate", "Record", "Quantity"]: estimates field type
+warning EST004 estimatesFieldType scalar.ozen:1:28-1:36 args=["evaporationRate", "Record", "Quantity"]: evaporationRate in the estimates wants Record, not Quantity, so this ingredient has no estimates
 --> scalar.ozen:1
  | property evaporationRate = 5 ml/min
  |                            ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=5 infos=2
 exit 1
-error NAM014 duplicateArgument faults.ozen:1:102-1:118 args=["evaporationRate", "medium"]: duplicate argument
+error NAM014 duplicateArgument faults.ozen:1:102-1:118 args=["evaporationRate", "medium"]: medium of evaporationRate is written twice
 --> faults.ozen:1
  | property evaporationRate = { low: 2 min/L, medium: 0..5 ml/min, high: 30..10 ml/min, lowe: 3 ml/min, medium: 6 ml/min }
  |                                                                                                      ^~~~~~~~~~~~~~~~

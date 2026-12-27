@@ -1,4 +1,4 @@
-info SCH009 criticalPath not-duplicate-uses.ozen:89:8-89:12 args=["960 s"]: critical path
+info SCH009 criticalPath not-duplicate-uses.ozen:89:8-89:12 args=["960 s"]: The critical path is 960 s
 --> not-duplicate-uses.ozen:89
  | recipe soup {
  |        ^~~~

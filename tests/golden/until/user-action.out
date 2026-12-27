@@ -2,7 +2,7 @@ recipe cookedEgg
   egg : Egg 1 pcs
   %1 = crack(egg) : Egg<shell: open> 1 pcs
   %2 = parCook(%1, until: doneness >= done) : Egg<doneness: done, shell: open> 1 pcs
-info SCH009 criticalPath user-action.ozen:5:8-5:17 args=["210 s"]: critical path
+info SCH009 criticalPath user-action.ozen:5:8-5:17 args=["210 s"]: The critical path is 210 s
 --> user-action.ozen:5
  | recipe cookedEgg {
  |        ^~~~~~~~~

@@ -1,4 +1,4 @@
-warning SCH012 durationUnknown whole.ozen:21:15-21:101 args=["fry"]: duration unknown
+warning SCH012 durationUnknown whole.ozen:21:15-21:101 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> whole.ozen:21
  |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

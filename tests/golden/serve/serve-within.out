@@ -5,11 +5,11 @@ schedule dinner level=1 cooks=1
   1860..1920 (1878) %6 plate perPerson by cook1
   serve main at 1920
   total 1920
-info ASM004 unlimitedEquipment serve-within.ozen:17:6-17:12: unlimited equipment
+info ASM004 unlimitedEquipment serve-within.ozen:17:6-17:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> serve-within.ozen:17
  | menu dinner {
  |      ^~~~~~
-info ASM007 provisionalValue serve-within.ozen:21:5-21:65 args=["plate"]: provisional value
+info ASM007 provisionalValue serve-within.ozen:21:5-21:65 args=["plate"]: The time to plate is a provisional value
 --> serve-within.ozen:21
  |     plate perPerson on SoupBowl { soupBowl } @serveWithin(5 min)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

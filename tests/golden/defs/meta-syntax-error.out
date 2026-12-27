@@ -1,4 +1,4 @@
-error SYN003 unexpectedToken meta-syntax-error.ozen:6:25-6:36 args=["\"in autumn\""]: unexpected token
+error SYN003 unexpectedToken meta-syntax-error.ozen:6:25-6:36 args=["\"in autumn\"", "newline or }"]: \"in autumn\" is not expected here; expected newline or }
 --> meta-syntax-error.ozen:6
  |     note: "a wet field" "in autumn"
  |                         ^~~~~~~~~~~

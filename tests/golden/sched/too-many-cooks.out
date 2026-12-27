@@ -1,4 +1,4 @@
-warning SCH101 tooManyCooks too-many-cooks.ozen:7:9-7:14: too many cooks
+warning SCH101 tooManyCooks too-many-cooks.ozen:7:9-7:14: There are more cooks than the kitchen has room for
 --> too-many-cooks.ozen:7
  | options today {
  |         ^~~~~

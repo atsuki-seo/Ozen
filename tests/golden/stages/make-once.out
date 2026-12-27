@@ -1,20 +1,20 @@
-warning TYP003 vagueAmount make-once.ozen:5:11-5:23 args=["miso"]: vague amount
+warning TYP003 vagueAmount make-once.ozen:5:11-5:23 args=["miso"]: The amount of miso is vague
 --> make-once.ozen:5
  |     miso: [any amount]
  |           ^~~~~~~~~~~~
-info EST016 heatingNotJudged make-once.ozen:7:14-7:41 args=["simmer", "Tofu", "done"]: heating not judged
+info EST016 heatingNotJudged make-once.ozen:7:14-7:41 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> make-once.ozen:7
  |   let soup = simmer([tofu, miso], 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment make-once.ozen:10:6-10:12: unlimited equipment
+info ASM004 unlimitedEquipment make-once.ozen:10:6-10:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-once.ozen:10
  | menu dinner(people: 2) {
  |      ^~~~~~
-info SCH009 criticalPath make-once.ozen:10:6-10:12 args=["360 s"]: critical path
+info SCH009 criticalPath make-once.ozen:10:6-10:12 args=["360 s"]: The critical path is 360 s
 --> make-once.ozen:10
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue make-once.ozen:14:5-14:42 args=["plate"]: provisional value
+info ASM007 provisionalValue make-once.ozen:14:5-14:42 args=["plate"]: The time to plate is a provisional value
 --> make-once.ozen:14
  |     plate perPerson on SoupBowl { first }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

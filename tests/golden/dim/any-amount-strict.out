@@ -1,8 +1,8 @@
-info SCH009 criticalPath any-amount-strict.ozen:2:8-2:16 args=["30 s"]: critical path
+info SCH009 criticalPath any-amount-strict.ozen:2:8-2:16 args=["30 s"]: The critical path is 30 s
 --> any-amount-strict.ozen:2
  | recipe misoSoup {
  |        ^~~~~~~~
-error TYP003 vagueAmount any-amount-strict.ozen:4:11-4:23 args=["salt"]: vague amount
+error TYP003 vagueAmount any-amount-strict.ozen:4:11-4:23 args=["salt"]: The amount of salt is vague
 --> any-amount-strict.ozen:4
  |     salt: [any amount]
  |           ^~~~~~~~~~~~

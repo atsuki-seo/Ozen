@@ -1,4 +1,4 @@
-error KIT002 requiresUnmet requires-unmet.ozen:12:15-12:41 args=["Oven"]: requires unmet
+error KIT002 requiresUnmet requires-unmet.ozen:12:15-12:41 args=["Oven"]: The kitchen has no Oven
 --> requires-unmet.ozen:12
  |   let baked = onion |> peel |> gratinate
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~

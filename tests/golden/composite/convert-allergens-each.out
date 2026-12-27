@@ -6,11 +6,11 @@ recipe pancake
   %2 = combine([milk, sugar]) : Mixture<contains Milk, contains Sugar> 122.7..123.5 g with Allergen<milk>, RawEdible
   %3 = mixBatter(%1, %2) : Batter 1 pcs with Allergen<egg>, Allergen<milk>, Hazard
   %4 = fry(%3, 180 s) : Batter<doneness: done> 1 pcs with Allergen<egg>, Allergen<milk>, Hazard
-info SCH009 criticalPath convert-allergens-each.ozen:10:8-10:15 args=["330 s"]: critical path
+info SCH009 criticalPath convert-allergens-each.ozen:10:8-10:15 args=["330 s"]: The critical path is 330 s
 --> convert-allergens-each.ozen:10
  | recipe pancake {
  |        ^~~~~~~
-info EST016 heatingNotJudged convert-allergens-each.ozen:17:16-17:34 args=["fry", "Batter", "done"]: heating not judged
+info EST016 heatingNotJudged convert-allergens-each.ozen:17:16-17:34 args=["fry", "Batter", "done"]: fry is not checked against the estimates for Batter at done, for which they have no heating data; check that it is cooked through
 --> convert-allergens-each.ozen:17
  |   let cooked = fry(batter, 3 min)
  |                ^~~~~~~~~~~~~~~~~~

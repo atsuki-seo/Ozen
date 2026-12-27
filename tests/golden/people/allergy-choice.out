@@ -1,20 +1,20 @@
-info ASM007 provisionalValue allergy-choice.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue allergy-choice.ozen:6:16-6:26 args=["wash"]: The time to wash is a provisional value
 --> allergy-choice.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked allergy-choice.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked allergy-choice.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> allergy-choice.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM004 unlimitedEquipment allergy-choice.ozen:8:6-8:11: unlimited equipment
+info ASM004 unlimitedEquipment allergy-choice.ozen:8:6-8:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> allergy-choice.ozen:8
  | menu lunch(people: 2) {
  |      ^~~~~
-error SAF004 allergen allergy-choice.ozen:9:16-9:72 args=["milk", "buy Naan 2 pcs"]: allergen
+error SAF004 allergen allergy-choice.ozen:9:16-9:72 args=["milk", "buy Naan 2 pcs"]: milk may get mixed in
 --> allergy-choice.ozen:9
  |   let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue allergy-choice.ozen:11:5-11:44 args=["plate"]: provisional value
+info ASM007 provisionalValue allergy-choice.ozen:11:5-11:44 args=["plate"]: The time to plate is a provisional value
 --> allergy-choice.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,20 +1,20 @@
-error TYP029 declarationKind kind-ingredient-parent.ozen:9:30-9:33 args=["Pot", "trait", "kind"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:9:30-9:33 args=["Pot", "trait", "kind"]: Pot (kind) cannot be written here; this position takes: trait
 --> kind-ingredient-parent.ozen:9
  | ingredient Kelp : Vegetable, Pot, starch, Mass, Heat {
  |                              ^~~
-error TYP029 declarationKind kind-ingredient-parent.ozen:9:35-9:41 args=["starch", "trait", "dirt"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:9:35-9:41 args=["starch", "trait", "dirt"]: starch (dirt) cannot be written here; this position takes: trait
 --> kind-ingredient-parent.ozen:9
  | ingredient Kelp : Vegetable, Pot, starch, Mass, Heat {
  |                                   ^~~~~~
-error TYP029 declarationKind kind-ingredient-parent.ozen:9:43-9:47 args=["Mass", "trait", "dimension"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:9:43-9:47 args=["Mass", "trait", "dimension"]: Mass (dimension) cannot be written here; this position takes: trait
 --> kind-ingredient-parent.ozen:9
  | ingredient Kelp : Vegetable, Pot, starch, Mass, Heat {
  |                                           ^~~~
-error TYP029 declarationKind kind-ingredient-parent.ozen:9:49-9:53 args=["Heat", "trait", "enum"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:9:49-9:53 args=["Heat", "trait", "enum"]: Heat (enum) cannot be written here; this position takes: trait
 --> kind-ingredient-parent.ozen:9
  | ingredient Kelp : Vegetable, Pot, starch, Mass, Heat {
  |                                                 ^~~~
-info SCH009 criticalPath kind-ingredient-parent.ozen:13:8-13:13 args=["120 s"]: critical path
+info SCH009 criticalPath kind-ingredient-parent.ozen:13:8-13:13 args=["120 s"]: The critical path is 120 s
 --> kind-ingredient-parent.ozen:13
  | recipe salad {
  |        ^~~~~

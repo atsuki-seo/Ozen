@@ -1,8 +1,8 @@
-error NAM014 duplicateArgument checks.ozen:5:3-5:42 args=["CrewOptions", "crew"]: duplicate argument
+error NAM014 duplicateArgument checks.ozen:5:3-5:42 args=["CrewOptions", "crew"]: crew of CrewOptions is written twice
 --> checks.ozen:5
  |   check OZN902 crew: cooks <= 4 else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument checks.ozen:10:3-10:44 args=["Broth", "big"]: duplicate argument
+error NAM014 duplicateArgument checks.ozen:10:3-10:44 args=["Broth", "big"]: big of Broth is written twice
 --> checks.ozen:10
  |   check OZN904 big: mass <= 900 g else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

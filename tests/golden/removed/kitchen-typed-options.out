@@ -1,12 +1,16 @@
-error SYN018 removedSyntax kitchen-typed-options.ozen:8:1-8:8 args=["kitchen : Options", "options"]: removed syntax
+error SYN018 removedSyntax kitchen-typed-options.ozen:8:1-8:8 args=["kitchen : Options", "options"]: { $arg2 ->
+    [none] kitchen : Options is no longer part of the language, and nothing replaces it
+   *[other] kitchen : Options is no longer part of the language; use options instead
 --> kitchen-typed-options.ozen:8
  | kitchen today : MyOptions {
  | ^~~~~~~
-error SYN018 removedSyntax kitchen-typed-options.ozen:11:7-11:14 args=["kitchen : Options", "options"]: removed syntax
+error SYN018 removedSyntax kitchen-typed-options.ozen:11:7-11:14 args=["kitchen : Options", "options"]: { $arg2 ->
+    [none] kitchen : Options is no longer part of the language, and nothing replaces it
+   *[other] kitchen : Options is no longer part of the language; use options instead
 --> kitchen-typed-options.ozen:11
  | local kitchen later : MoreOptions {
  |       ^~~~~~~
-info SCH009 criticalPath kitchen-typed-options.ozen:17:8-17:13 args=["120 s"]: critical path
+info SCH009 criticalPath kitchen-typed-options.ozen:17:8-17:13 args=["120 s"]: The critical path is 120 s
 --> kitchen-typed-options.ozen:17
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~

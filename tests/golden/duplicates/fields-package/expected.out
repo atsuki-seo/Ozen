@@ -1,24 +1,24 @@
-error NAM014 duplicateArgument package.ozen:3:3-3:19 args=["pantry", "version"]: duplicate argument
+error NAM014 duplicateArgument package.ozen:3:3-3:19 args=["pantry", "version"]: version of pantry is written twice
 --> package.ozen:3
  |   version: "2.0.0"
  |   ^~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument package.ozen:6:5-6:15 args=["pantry", "std"]: duplicate argument
+error NAM014 duplicateArgument package.ozen:6:5-6:15 args=["pantry", "std"]: std of pantry is written twice
 --> package.ozen:6
  |     std: "0.2"
  |     ^~~~~~~~~~
-error NAM014 duplicateArgument package.ozen:8:3-10:4 args=["pantry", "requires"]: duplicate argument
+error NAM014 duplicateArgument package.ozen:8:3-10:4 args=["pantry", "requires"]: requires of pantry is written twice
 --> package.ozen:8
  |   requires: {
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument package.ozen:12:3-12:24 args=["pantry", "license"]: duplicate argument
+error NAM014 duplicateArgument package.ozen:12:3-12:24 args=["pantry", "license"]: license of pantry is written twice
 --> package.ozen:12
  |   license: "Apache-2.0"
  |   ^~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument package.ozen:14:3-14:14 args=["pantry", "record"]: duplicate argument
+error NAM014 duplicateArgument package.ozen:14:3-14:14 args=["pantry", "record"]: record of pantry is written twice
 --> package.ozen:14
  |   record: off
  |   ^~~~~~~~~~~
-info SCH009 criticalPath tea.ozen:1:8-1:11 args=["600 s"]: critical path
+info SCH009 criticalPath tea.ozen:1:8-1:11 args=["600 s"]: The critical path is 600 s
 --> tea.ozen:1
  | recipe tea {
  |        ^~~

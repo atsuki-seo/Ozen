@@ -2,7 +2,7 @@ schedule riceBall level=1 cooks=1
   0..120 (120) %2 knead by cook1
   120..1920 (1920) %3 proof unattended
   total 1920
-error SAF001 undercooked hands-builtin.ozen:14:16-14:38 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked hands-builtin.ozen:14:16-14:38 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> hands-builtin.ozen:14
  |   let shaped = rice |> knead |> proof
  |                ^~~~~~~~~~~~~~~~~~~~~~

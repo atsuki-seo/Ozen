@@ -1,80 +1,80 @@
-info SCH009 criticalPath empty-and-until.ozen:2:8-2:15 args=["360 s"]: critical path
+info SCH009 criticalPath empty-and-until.ozen:2:8-2:15 args=["360 s"]: The critical path is 360 s
 --> empty-and-until.ozen:2
  | recipe coarser {
  |        ^~~~~~~
-error TYP006 stateRequired empty-and-until.ozen:7:19-7:24 args=["cut", "x", "onion"]: state required
+error TYP006 stateRequired empty-and-until.ozen:7:19-7:24 args=["cut", "x", "onion"]: onion is not in the state that cut needs for x
 --> empty-and-until.ozen:7
  |   let first = cut(onion, mince)
  |                   ^~~~~
-error SAF007 soilServed empty-and-until.ozen:10:3-10:20 args=["Carrot"]: soil served
+error SAF007 soilServed empty-and-until.ozen:10:3-10:20 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> empty-and-until.ozen:10
  |   cut(mixed, slice)
  |   ^~~~~~~~~~~~~~~~~
-error TYP007 cutCoarser empty-and-until.ozen:10:3-10:20 args=["mince", "slice"]: cut coarser
+error TYP007 cutCoarser empty-and-until.ozen:10:3-10:20 args=["mince", "slice"]: Something cut into mince cannot be cut coarser into slice
 --> empty-and-until.ozen:10
  |   cut(mixed, slice)
  |   ^~~~~~~~~~~~~~~~~
-info SCH009 criticalPath empty-and-until.ozen:12:8-12:19 args=["360 s"]: critical path
+info SCH009 criticalPath empty-and-until.ozen:12:8-12:19 args=["360 s"]: The critical path is 360 s
 --> empty-and-until.ozen:12
  | recipe coarserList {
  |        ^~~~~~~~~~~
-error TYP006 stateRequired empty-and-until.ozen:17:19-17:24 args=["cut", "x", "onion"]: state required
+error TYP006 stateRequired empty-and-until.ozen:17:19-17:24 args=["cut", "x", "onion"]: onion is not in the state that cut needs for x
 --> empty-and-until.ozen:17
  |   let first = cut(onion, mince)
  |                   ^~~~~
-error SAF007 soilServed empty-and-until.ozen:19:3-19:30 args=["Carrot"]: soil served
+error SAF007 soilServed empty-and-until.ozen:19:3-19:30 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> empty-and-until.ozen:19
  |   cut([first, second], slice)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP007 cutCoarser empty-and-until.ozen:19:3-19:30 args=["mince", "slice"]: cut coarser
+error TYP007 cutCoarser empty-and-until.ozen:19:3-19:30 args=["mince", "slice"]: Something cut into mince cannot be cut coarser into slice
 --> empty-and-until.ozen:19
  |   cut([first, second], slice)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath empty-and-until.ozen:21:8-21:14 args=["300 s"]: critical path
+info SCH009 criticalPath empty-and-until.ozen:21:8-21:14 args=["300 s"]: The critical path is 300 s
 --> empty-and-until.ozen:21
  | recipe nested {
  |        ^~~~~~
-warning EST013 shortHeating empty-and-until.ozen:29:3-29:23 args=["simmer", "Onion", "300 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating empty-and-until.ozen:29:3-29:23 args=["simmer", "Onion", "300 s", "2580..6570 s"]: simmer for 300 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> empty-and-until.ozen:29
  |   simmer(outer, 5 min)
  |   ^~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed empty-and-until.ozen:29:3-29:23 args=["Carrot"]: soil served
+error SAF007 soilServed empty-and-until.ozen:29:3-29:23 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> empty-and-until.ozen:29
  |   simmer(outer, 5 min)
  |   ^~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath empty-and-until.ozen:31:8-31:13 args=["300 s"]: critical path
+info SCH009 criticalPath empty-and-until.ozen:31:8-31:13 args=["300 s"]: The critical path is 300 s
 --> empty-and-until.ozen:31
  | recipe empty {
  |        ^~~~~
-error TYP027 effectLost empty-and-until.ozen:36:10-36:15 args=["simmer", "Mixture"]: effect lost
+error TYP027 effectLost empty-and-until.ozen:36:10-36:15 args=["simmer", "Mixture"]: simmer changes nothing in Mixture: no ingredient in it has an axis that simmer changes
 --> empty-and-until.ozen:36
  |   simmer(fifth, 5 min)
  |          ^~~~~
-error TYP027 effectLost empty-and-until.ozen:37:10-37:12 args=["simmer", "Mixture"]: effect lost
+error TYP027 effectLost empty-and-until.ozen:37:10-37:12 args=["simmer", "Mixture"]: simmer changes nothing in Mixture: no ingredient in it has an axis that simmer changes
 --> empty-and-until.ozen:37
  |   simmer([], 5 min)
  |          ^~
-warning EST013 shortHeating empty-and-until.ozen:38:3-38:23 args=["simmer", "Onion", "180 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating empty-and-until.ozen:38:3-38:23 args=["simmer", "Onion", "180 s", "2580..6570 s"]: simmer for 180 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> empty-and-until.ozen:38
  |   simmer(onion, 3 min)
  |   ^~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath empty-and-until.ozen:40:8-40:19 args=["1200 s"]: critical path
+info SCH009 criticalPath empty-and-until.ozen:40:8-40:19 args=["1200 s"]: The critical path is 1200 s
 --> empty-and-until.ozen:40
  | recipe untilNoAxis {
  |        ^~~~~~~~~~~
-error TYP027 effectLost empty-and-until.ozen:47:10-47:23 args=["simmer", "Mixture<contains Sugar, contains Salt>"]: effect lost
+error TYP027 effectLost empty-and-until.ozen:47:10-47:23 args=["simmer", "Mixture<contains Sugar, contains Salt>"]: simmer changes nothing in Mixture<contains Sugar, contains Salt>: no ingredient in it has an axis that simmer changes
 --> empty-and-until.ozen:47
  |   simmer([sugar, salt], until: doneness >= par)
  |          ^~~~~~~~~~~~~
-info EST016 heatingNotJudged empty-and-until.ozen:48:14-48:58 args=["boil", "Onion", "done"]: heating not judged
+info EST016 heatingNotJudged empty-and-until.ozen:48:14-48:58 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> empty-and-until.ozen:48
  |   let done = boil(onion, boilWater(boilingWater), 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error LIN001 doubleUse empty-and-until.ozen:49:17-49:22 args=["sugar"] firstUse empty-and-until.ozen:47:11-47:16: double use
+error LIN001 doubleUse empty-and-until.ozen:49:17-49:22 args=["sugar"] firstUse empty-and-until.ozen:47:11-47:16: sugar is used twice
 --> empty-and-until.ozen:49
  |   simmer([done, sugar], until: doneness >= par)
  |                 ^~~~~
-error TYP023 untilTarget empty-and-until.ozen:49:32-49:47 args=["simmer", "doneness >= par"]: until target
+error TYP023 untilTarget empty-and-until.ozen:49:32-49:47 args=["simmer", "doneness >= par"]: simmer cannot go on until doneness >= par
 --> empty-and-until.ozen:49
  |   simmer([done, sugar], until: doneness >= par)
  |                                ^~~~~~~~~~~~~~~

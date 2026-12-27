@@ -1,12 +1,12 @@
-error NAM013 unknownArgument ceil-named.ozen:4:27-4:33 args=["ceil", "foo"]: unknown argument
+error NAM013 unknownArgument ceil-named.ozen:4:27-4:33 args=["ceil", "foo"]: ceil has no argument named foo
 --> ceil-named.ozen:4
  |   takes 1 min * ceil(2.5, foo: 1)
  |                           ^~~~~~
-info SCH009 criticalPath ceil-named.ozen:7:8-7:12 args=["0 s"]: critical path
+info SCH009 criticalPath ceil-named.ozen:7:8-7:12 args=["0 s"]: The critical path is 0 s
 --> ceil-named.ozen:7
  | recipe dish {
  |        ^~~~
-error NAM013 unknownArgument ceil-named.ozen:8:22-8:28 args=["ceil", "foo"]: unknown argument
+error NAM013 unknownArgument ceil-named.ozen:8:22-8:28 args=["ceil", "foo"]: ceil has no argument named foo
 --> ceil-named.ozen:8
  |   let up = ceil(2.5, foo: 1)
  |                      ^~~~~~

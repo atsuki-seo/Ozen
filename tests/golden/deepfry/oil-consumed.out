@@ -1,20 +1,20 @@
-info SCH009 criticalPath oil-consumed.ozen:1:8-1:19 args=["210 s"]: critical path
+info SCH009 criticalPath oil-consumed.ozen:1:8-1:19 args=["210 s"]: The critical path is 210 s
 --> oil-consumed.ozen:1
  | recipe friedPotato {
  |        ^~~~~~~~~~~
-info EST016 heatingNotJudged oil-consumed.ozen:6:15-6:46 args=["deepFry", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged oil-consumed.ozen:6:15-6:46 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> oil-consumed.ozen:6
  |   let first = deepFry(potato / 2, oil, 3 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged oil-consumed.ozen:8:16-8:47 args=["deepFry", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged oil-consumed.ozen:8:16-8:47 args=["deepFry", "Potato", "done"]: deepFry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> oil-consumed.ozen:8
  |   let second = deepFry(potato / 2, oil, 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed oil-consumed.ozen:8:16-8:47 args=["Potato"]: soil served
+error SAF007 soilServed oil-consumed.ozen:8:16-8:47 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> oil-consumed.ozen:8
  |   let second = deepFry(potato / 2, oil, 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error LIN001 doubleUse oil-consumed.ozen:8:36-8:39 args=["oil"] firstUse oil-consumed.ozen:6:35-6:38: double use
+error LIN001 doubleUse oil-consumed.ozen:8:36-8:39 args=["oil"] firstUse oil-consumed.ozen:6:35-6:38: oil is used twice
 --> oil-consumed.ozen:8
  |   let second = deepFry(potato / 2, oil, 3 min)
  |                                    ^~~

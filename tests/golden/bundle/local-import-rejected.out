@@ -1,24 +1,24 @@
-error NAM005 importLocal local-import-rejected.ozen:12:16-12:25 args=["HouseSalt", "book.a"]: import local
+error NAM005 importLocal local-import-rejected.ozen:12:16-12:25 args=["HouseSalt", "book.a"]: HouseSalt is local to book.a and cannot be imported
 --> local-import-rejected.ozen:12
  | import book.a.{HouseSalt}
  |                ^~~~~~~~~
-info ASM002 noPlating local-import-rejected.ozen:14:8-14:12 args=["soup"]: no plating
+info ASM002 noPlating local-import-rejected.ozen:14:8-14:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> local-import-rejected.ozen:14
  | recipe soup {
  |        ^~~~
-info ASM004 unlimitedEquipment local-import-rejected.ozen:14:8-14:12: unlimited equipment
+info ASM004 unlimitedEquipment local-import-rejected.ozen:14:8-14:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> local-import-rejected.ozen:14
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath local-import-rejected.ozen:14:8-14:12 args=["300 s"]: critical path
+info SCH009 criticalPath local-import-rejected.ozen:14:8-14:12 args=["300 s"]: The critical path is 300 s
 --> local-import-rejected.ozen:14
  | recipe soup {
  |        ^~~~
-error SAF008 safetyUnknown local-import-rejected.ozen:17:5-17:24 args=["HouseSalt", "NAM001"]: safety unknown
+error SAF008 safetyUnknown local-import-rejected.ozen:17:5-17:24 args=["HouseSalt", "NAM001"]: The safety of HouseSalt cannot be checked because of the error NAM001; fix that error
 --> local-import-rejected.ozen:17
  |     salt: HouseSalt 2 g
  |     ^~~~~~~~~~~~~~~~~~~
-error NAM001 undefined local-import-rejected.ozen:17:11-17:20 args=["HouseSalt"]: undefined
+error NAM001 undefined local-import-rejected.ozen:17:11-17:20 args=["HouseSalt"]: HouseSalt is not defined
 --> local-import-rejected.ozen:17
  |     salt: HouseSalt 2 g
  |           ^~~~~~~~~

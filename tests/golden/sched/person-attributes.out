@@ -4,7 +4,7 @@ schedule teishoku level=1 cooks=2
   120..300 (180) %3 cut by cook1
   300..330 (306) %4 discard by cook1
   total 330
-error SAF001 undercooked person-attributes.ozen:10:16-10:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked person-attributes.ozen:10:16-10:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> person-attributes.ozen:10
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

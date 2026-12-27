@@ -1,4 +1,4 @@
-error TYP012 rangeViolation negative-count.ozen:4:23-4:25 args=["count", "-1", "0.."]: range violation
+error TYP012 rangeViolation negative-count.ozen:4:23-4:25 args=["count", "-1", "0.."]: The value -1 of count is outside 0..
 --> negative-count.ozen:4
  |     pot: Pot { count: -1 }
  |                       ^~

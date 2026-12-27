@@ -1,8 +1,8 @@
-info NAM006 localOverride temperature-negative.ozen:1:1-4:2 args=["freeze", "std.prelude"]: local override
+info NAM006 localOverride temperature-negative.ozen:1:1-4:2 args=["freeze", "std.prelude"]: freeze overrides the definition from std.prelude
 --> temperature-negative.ozen:1
  | action freeze(x: Food, temp: Temperature) -> x {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath temperature-negative.ozen:5:8-5:17 args=["0 s"]: critical path
+info SCH009 criticalPath temperature-negative.ozen:5:8-5:17 args=["0 s"]: The critical path is 0 s
 --> temperature-negative.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~

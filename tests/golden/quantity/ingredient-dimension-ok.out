@@ -11,15 +11,15 @@ recipe onionMilkSoup
   %6 = cut(%5, slice) : Onion<form: pieces(slice, 3 mm), skin: removed> 2 pcs
   %7 = discard(%6)
   %8 = simmer(milk, 300 s) : Milk<doneness: done> 200 ml
-info SCH009 criticalPath ingredient-dimension-ok.ozen:2:8-2:21 args=["3210 s"]: critical path
+info SCH009 criticalPath ingredient-dimension-ok.ozen:2:8-2:21 args=["3210 s"]: The critical path is 3210 s
 --> ingredient-dimension-ok.ozen:2
  | recipe onionMilkSoup {
  |        ^~~~~~~~~~~~~
-info SCH003 variantChosen ingredient-dimension-ok.ozen:11:16-11:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen ingredient-dimension-ok.ozen:11:16-11:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> ingredient-dimension-ok.ozen:11
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged ingredient-dimension-ok.ozen:15:16-15:35 args=["simmer", "Milk", "done"]: heating not judged
+info EST016 heatingNotJudged ingredient-dimension-ok.ozen:15:16-15:35 args=["simmer", "Milk", "done"]: simmer is not checked against the estimates for Milk at done, for which they have no heating data; check that it is cooked through
 --> ingredient-dimension-ok.ozen:15
  |   let warmed = simmer(milk, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~

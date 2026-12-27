@@ -1,60 +1,60 @@
-error NAM024 reservedName deps/butcher/meat.ozen:1:1-4:2 args=["Pork"]: reserved name
+error NAM024 reservedName deps/butcher/meat.ozen:1:1-4:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:1
  | ingredient Pork : Meat {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:28 args=["Pork", "NAM024"]: safety unknown
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:28 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
 --> deps/butcher/meat.ozen:6
  |   ingredients { pork: 200 g }
  |                 ^~~~~~~~~~~
-info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: The critical path is 240 s
 --> dinner.ozen:3
  | menu dinner(people: 1) {
  |      ^~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     butcher: "1.0"
  |     ^~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
-error NAM024 reservedName deps/butcher/meat.ozen:1:1-4:2 args=["Pork"]: reserved name
+error NAM024 reservedName deps/butcher/meat.ozen:1:1-4:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:1
  | ingredient Pork : Meat {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-info SAF002 fixedSeverity deps/butcher/meat.ozen:1:1-1:1 args=["reservedName"]: fixed severity
+info SAF002 fixedSeverity deps/butcher/meat.ozen:1:1-1:1 args=["reservedName"]: The severity of reservedName cannot be changed
 --> deps/butcher/meat.ozen:1
  | ingredient Pork : Meat {
  | ^
-error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:28 args=["Pork", "NAM024"]: safety unknown
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:28 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
 --> deps/butcher/meat.ozen:6
  |   ingredients { pork: 200 g }
  |                 ^~~~~~~~~~~
-info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: The critical path is 240 s
 --> dinner.ozen:3
  | menu dinner(people: 1) {
  |      ^~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     butcher: "1.0"
  |     ^~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=2
 exit 1
-error NAM024 reservedName deps/butcher/meat.ozen:1:1-4:2 args=["Pork"]: reserved name
+error NAM024 reservedName deps/butcher/meat.ozen:1:1-4:2 args=["Pork"]: Pork is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> deps/butcher/meat.ozen:1
  | ingredient Pork : Meat {
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-info SAF002 fixedSeverity deps/butcher/meat.ozen:1:1-1:1 args=["NAM"]: fixed severity
+info SAF002 fixedSeverity deps/butcher/meat.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
 --> deps/butcher/meat.ozen:1
  | ingredient Pork : Meat {
  | ^
-error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:28 args=["Pork", "NAM024"]: safety unknown
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:28 args=["Pork", "NAM024"]: The safety of Pork cannot be checked because of the error NAM024; fix that error
 --> deps/butcher/meat.ozen:6
  |   ingredients { pork: 200 g }
  |                 ^~~~~~~~~~~
-info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: The critical path is 240 s
 --> dinner.ozen:3
  | menu dinner(people: 1) {
  |      ^~~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: The package butcher has 2 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     butcher: "1.0"
  |     ^~~~~~~~~~~~~~

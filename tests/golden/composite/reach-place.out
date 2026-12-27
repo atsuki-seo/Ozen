@@ -1,12 +1,12 @@
-info SCH009 criticalPath reach-place.ozen:2:8-2:13 args=["1380 s"]: critical path
+info SCH009 criticalPath reach-place.ozen:2:8-2:13 args=["1380 s"]: The critical path is 1380 s
 --> reach-place.ozen:2
  | recipe salad {
  |        ^~~~~
-error TYP006 stateRequired reach-place.ozen:8:24-8:68 args=["layer", "x", "egg |> boil(boilWater(boilingWater), 10 min)"]: state required
+error TYP006 stateRequired reach-place.ozen:8:24-8:68 args=["layer", "x", "egg |> boil(boilWater(boilingWater), 10 min)"]: egg |> boil(boilWater(boilingWater), 10 min) is not in the state that layer needs for x
 --> reach-place.ozen:8
  |   let layered = layer([egg |> boil(boilWater(boilingWater), 10 min), lettuce |> tear])
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath reach-place.ozen:10:8-10:19 args=["1500 s"]: critical path
+info SCH009 criticalPath reach-place.ozen:10:8-10:19 args=["1500 s"]: The critical path is 1500 s
 --> reach-place.ozen:10
  | recipe peeledSalad {
  |        ^~~~~~~~~~~

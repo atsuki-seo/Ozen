@@ -1,12 +1,12 @@
-info SCH009 criticalPath error-once.ozen:2:8-2:15 args=["900 s"]: critical path
+info SCH009 criticalPath error-once.ozen:2:8-2:15 args=["900 s"]: The critical path is 900 s
 --> error-once.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-error NAM001 undefined error-once.ozen:8:19-8:25 args=["nosuch"]: undefined
+error NAM001 undefined error-once.ozen:8:19-8:25 args=["nosuch"]: nosuch is not defined
 --> error-once.ozen:8
  |   let first = fry(nosuch, 3 min)
  |                   ^~~~~~
-error TYP015 type error-once.ozen:11:26-11:31 args=["Food", "Quantity"]: type
+error TYP015 type error-once.ozen:11:26-11:31 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> error-once.ozen:11
  |   let fourth = boil(peel(5 min), boilWater(boilingWater2), 5 min)
  |                          ^~~~~

@@ -1,16 +1,16 @@
-error NAM001 undefined name-param-type.ozen:2:17-2:24 args=["Shallot"]: undefined
+error NAM001 undefined name-param-type.ozen:2:17-2:24 args=["Shallot"]: Shallot is not defined
 --> name-param-type.ozen:2
  | action grind(x: Shallot, how: Fineness, to: Mortar) -> x {
  |                 ^~~~~~~
-error NAM001 undefined name-param-type.ozen:2:31-2:39 args=["Fineness", "doneness"]: undefined
+error NAM001 undefined name-param-type.ozen:2:31-2:39 args=["Fineness", "doneness"]: Fineness is not defined; did you mean doneness?
 --> name-param-type.ozen:2
  | action grind(x: Shallot, how: Fineness, to: Mortar) -> x {
  |                               ^~~~~~~~
-error NAM001 undefined name-param-type.ozen:2:45-2:51 args=["Mortar"]: undefined
+error NAM001 undefined name-param-type.ozen:2:45-2:51 args=["Mortar"]: Mortar is not defined
 --> name-param-type.ozen:2
  | action grind(x: Shallot, how: Fineness, to: Mortar) -> x {
  |                                             ^~~~~~
-info SCH009 criticalPath name-param-type.ozen:7:8-7:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-param-type.ozen:7:8-7:13 args=["120 s"]: The critical path is 120 s
 --> name-param-type.ozen:7
  | recipe salad {
  |        ^~~~~

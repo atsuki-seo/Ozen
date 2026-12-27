@@ -48,43 +48,43 @@ record five checks=off
   argument %2 time stated
   argument %2 heat stated
   duration %2 stated
-info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:3
  | recipe one(servings: 2) {
  |        ^~~
-info EST016 heatingNotJudged origin-servings.ozen:5:16-5:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:5:16-5:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:5
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:7
  | recipe two(servings: 2..4) {
  |        ^~~
-info EST016 heatingNotJudged origin-servings.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:9
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:11
  | recipe three(servings: 2) @supplied(servings, reason: "the source does not say") {
  |        ^~~~~
-info EST016 heatingNotJudged origin-servings.ozen:13:16-13:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:13:16-13:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:13
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:15
  | recipe four(servings: [unstated]) {
  |        ^~~~
-info EST016 heatingNotJudged origin-servings.ozen:17:16-17:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:17:16-17:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:17
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:19
  | recipe five {
  |        ^~~~
-info EST016 heatingNotJudged origin-servings.ozen:21:16-21:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:21:16-21:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:21
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -101,43 +101,43 @@ recipe four
   requires HeatSource<stovetop>, Pot
 recipe five
   requires HeatSource<stovetop>, Pot
-info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:3
  | recipe one(servings: 2) {
  |        ^~~
-info EST016 heatingNotJudged origin-servings.ozen:5:16-5:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:5:16-5:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:5
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:7
  | recipe two(servings: 2..4) {
  |        ^~~
-info EST016 heatingNotJudged origin-servings.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:9:16-9:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:9
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:11
  | recipe three(servings: 2) @supplied(servings, reason: "the source does not say") {
  |        ^~~~~
-info EST016 heatingNotJudged origin-servings.ozen:13:16-13:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:13:16-13:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:13
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:15
  | recipe four(servings: [unstated]) {
  |        ^~~~
-info EST016 heatingNotJudged origin-servings.ozen:17:16-17:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:17:16-17:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:17
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: The critical path is 300 s
 --> origin-servings.ozen:19
  | recipe five {
  |        ^~~~
-info EST016 heatingNotJudged origin-servings.ozen:21:16-21:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-servings.ozen:21:16-21:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-servings.ozen:21
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

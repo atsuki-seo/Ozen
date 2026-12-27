@@ -1,4 +1,4 @@
-error NAM014 duplicateArgument concentration.ozen:5:35-5:47 args=["Broth", "Salt"]: duplicate argument
+error NAM014 duplicateArgument concentration.ozen:5:35-5:47 args=["Broth", "Salt"]: Salt of Broth is written twice
 --> concentration.ozen:5
  |   concentration { Salt: 0.5..1 %, Salt: 1..2 % }
  |                                   ^~~~~~~~~~~~

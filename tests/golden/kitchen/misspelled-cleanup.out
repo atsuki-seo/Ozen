@@ -1,8 +1,8 @@
-error TYP013 axisValue misspelled-cleanup.ozen:3:12-3:23 args=["Cleanup", "afterDinner"]: axis value
+error TYP013 axisValue misspelled-cleanup.ozen:3:12-3:23 args=["Cleanup", "afterDinner"]: Cleanup has no value afterDinner
 --> misspelled-cleanup.ozen:3
  |   cleanup: afterDinner
  |            ^~~~~~~~~~~
-warning TYP018 optionLevel misspelled-cleanup.ozen:3:12-3:23 args=["cleanup"]: option level
+warning TYP018 optionLevel misspelled-cleanup.ozen:3:12-3:23 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> misspelled-cleanup.ozen:3
  |   cleanup: afterDinner
  |            ^~~~~~~~~~~

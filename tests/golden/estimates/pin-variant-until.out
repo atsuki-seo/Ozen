@@ -1,24 +1,24 @@
-info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> pin-variant-until.ozen:5
  | property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath pin-variant-until.ozen:16:8-16:17 args=["1500 s"]: critical path
+info SCH009 criticalPath pin-variant-until.ozen:16:8-16:17 args=["1500 s"]: The critical path is 1500 s
 --> pin-variant-until.ozen:16
  | recipe estimated {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration pin-variant-until.ozen:18:14-18:96 args=["simmer", "780..1200 s", "heating"]: estimated duration
+info ASM010 estimatedDuration pin-variant-until.ozen:18:14-18:96 args=["simmer", "780..1200 s", "heating"]: The time of simmer is estimated as 780..1200 s by heating
 --> pin-variant-until.ozen:18
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: critical path
+info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: The critical path is 900 s
 --> pin-variant-until.ozen:20
  | recipe timed {
  |        ^~~~~
-info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: variant chosen
+info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: simmer uses halved ({ $reason })
 --> pin-variant-until.ozen:22
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(20 min, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> pin-variant-until.ozen:26
  |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -45,27 +45,27 @@ ir noData
   %3 = in water : Water 500 ml
   %4 = op combine %2, %3 : Tofu<form: pieces(dice, 15 mm)>, Water -> Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible [0 s]
   %5 = choose simmer %4 heat=low lid=none until=doneness >= done : Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> -> Mixture<contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
-info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> pin-variant-until.ozen:5
  | property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath pin-variant-until.ozen:16:8-16:17 args=["1500 s"]: critical path
+info SCH009 criticalPath pin-variant-until.ozen:16:8-16:17 args=["1500 s"]: The critical path is 1500 s
 --> pin-variant-until.ozen:16
  | recipe estimated {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration pin-variant-until.ozen:18:14-18:96 args=["simmer", "780..1200 s", "heating"]: estimated duration
+info ASM010 estimatedDuration pin-variant-until.ozen:18:14-18:96 args=["simmer", "780..1200 s", "heating"]: The time of simmer is estimated as 780..1200 s by heating
 --> pin-variant-until.ozen:18
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: critical path
+info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: The critical path is 900 s
 --> pin-variant-until.ozen:20
  | recipe timed {
  |        ^~~~~
-info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: variant chosen
+info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: simmer uses halved ({ $reason })
 --> pin-variant-until.ozen:22
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(20 min, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> pin-variant-until.ozen:26
  |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -89,27 +89,27 @@ schedule noData level=0
   180..180 (180) %4 combine
   180..180 (180) %5 simmer/covered
   total 180
-info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> pin-variant-until.ozen:5
  | property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath pin-variant-until.ozen:16:8-16:17 args=["1500 s"]: critical path
+info SCH009 criticalPath pin-variant-until.ozen:16:8-16:17 args=["1500 s"]: The critical path is 1500 s
 --> pin-variant-until.ozen:16
  | recipe estimated {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration pin-variant-until.ozen:18:14-18:96 args=["simmer", "780..1200 s", "heating"]: estimated duration
+info ASM010 estimatedDuration pin-variant-until.ozen:18:14-18:96 args=["simmer", "780..1200 s", "heating"]: The time of simmer is estimated as 780..1200 s by heating
 --> pin-variant-until.ozen:18
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: critical path
+info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: The critical path is 900 s
 --> pin-variant-until.ozen:20
  | recipe timed {
  |        ^~~~~
-info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: variant chosen
+info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: simmer uses halved ({ $reason })
 --> pin-variant-until.ozen:22
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(20 min, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> pin-variant-until.ozen:26
  |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -136,19 +136,19 @@ ir noData
   %3 = in water : Water 500 ml
   %4 = op combine %2, %3 : Tofu<form: pieces(dice, 15 mm)>, Water -> Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible [0 s]
   %5 = choose simmer %4 heat=low lid=none until=doneness >= done : Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> -> Mixture<contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
-warning SCH012 durationUnknown pin-variant-until.ozen:18:14-18:96 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown pin-variant-until.ozen:18:14-18:96 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> pin-variant-until.ozen:18
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: critical path
+info SCH009 criticalPath pin-variant-until.ozen:20:8-20:13 args=["900 s"]: The critical path is 900 s
 --> pin-variant-until.ozen:20
  | recipe timed {
  |        ^~~~~
-info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: variant chosen
+info SCH003 variantChosen pin-variant-until.ozen:22:14-22:104 args=["simmer", "halved", "covered", "earlier"]: simmer uses halved ({ $reason })
 --> pin-variant-until.ozen:22
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(20 min, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown pin-variant-until.ozen:26:14-26:82 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> pin-variant-until.ozen:26
  |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

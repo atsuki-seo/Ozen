@@ -1,8 +1,8 @@
-info SCH009 criticalPath count-param.ozen:5:8-5:17 args=["0 s"]: critical path
+info SCH009 criticalPath count-param.ozen:5:8-5:17 args=["0 s"]: The critical path is 0 s
 --> count-param.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
-error TYP001 dimension count-param.ozen:11:29-11:32 args=["Mass", "Count"]: dimension
+error TYP001 dimension count-param.ozen:11:29-11:32 args=["Mass", "Count"]: The dimensions differ (Mass and Count)
 --> count-param.ozen:11
  |   let third = stack(second, 2 g)
  |                             ^~~

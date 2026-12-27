@@ -1,44 +1,44 @@
-error TYP013 axisValue convert-traits.ozen:2:12-2:16 args=["doneness", "done"]: axis value
+error TYP013 axisValue convert-traits.ozen:2:12-2:16 args=["doneness", "done"]: doneness has no value done
 --> convert-traits.ozen:2
  | ingredient Mayo : Sauce {
  |            ^~~~
-info SCH009 criticalPath convert-traits.ozen:30:8-30:13 args=["60 s"]: critical path
+info SCH009 criticalPath convert-traits.ozen:30:8-30:13 args=["60 s"]: The critical path is 60 s
 --> convert-traits.ozen:30
  | recipe first {
  |        ^~~~~
-error SAF008 safetyUnknown convert-traits.ozen:32:5-32:20 args=["Mayo", "TYP013"]: safety unknown
+error SAF008 safetyUnknown convert-traits.ozen:32:5-32:20 args=["Mayo", "TYP013"]: The safety of Mayo cannot be checked because of the error TYP013; fix that error
 --> convert-traits.ozen:32
  |     mayo: Mayo 10 g
  |     ^~~~~~~~~~~~~~~
-error TYP014 vesselLiquid convert-traits.ozen:36:36-36:40 args=["mayo", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid convert-traits.ozen:36:36-36:40 args=["mayo", "FlatPlate"]: mayo is a liquid and cannot be served on FlatPlate
 --> convert-traits.ozen:36
  |     plate perPerson on FlatPlate { mayo, offal }
  |                                    ^~~~
-error SAF001 undercooked convert-traits.ozen:36:42-36:47 args=["Offal", "raw"]: undercooked
+error SAF001 undercooked convert-traits.ozen:36:42-36:47 args=["Offal", "raw"]: Offal is undercooked (raw)
 --> convert-traits.ozen:36
  |     plate perPerson on FlatPlate { mayo, offal }
  |                                          ^~~~~
-info SCH009 criticalPath convert-traits.ozen:39:8-39:14 args=["780 s"]: critical path
+info SCH009 criticalPath convert-traits.ozen:39:8-39:14 args=["780 s"]: The critical path is 780 s
 --> convert-traits.ozen:39
  | recipe cooked {
  |        ^~~~~~
-error SAF001 undercooked convert-traits.ozen:46:36-46:41 args=["Paste", "raw"]: undercooked
+error SAF001 undercooked convert-traits.ozen:46:36-46:41 args=["Paste", "raw"]: Paste is undercooked (raw)
 --> convert-traits.ozen:46
  |     plate perPerson on FlatPlate { paste }
  |                                    ^~~~~
-info SCH009 criticalPath convert-traits.ozen:49:8-49:12 args=["180 s"]: critical path
+info SCH009 criticalPath convert-traits.ozen:49:8-49:12 args=["180 s"]: The critical path is 180 s
 --> convert-traits.ozen:49
  | recipe buri {
  |        ^~~~
-info SCH009 criticalPath convert-traits.ozen:61:8-61:12 args=["180 s"]: critical path
+info SCH009 criticalPath convert-traits.ozen:61:8-61:12 args=["180 s"]: The critical path is 180 s
 --> convert-traits.ozen:61
  | recipe safe {
  |        ^~~~
-info SCH009 criticalPath convert-traits.ozen:71:8-71:11 args=["210 s"]: critical path
+info SCH009 criticalPath convert-traits.ozen:71:8-71:11 args=["210 s"]: The critical path is 210 s
 --> convert-traits.ozen:71
  | recipe two {
  |        ^~~
-error SAF001 undercooked convert-traits.ozen:79:36-79:41 args=["Paste", "raw"]: undercooked
+error SAF001 undercooked convert-traits.ozen:79:36-79:41 args=["Paste", "raw"]: Paste is undercooked (raw)
 --> convert-traits.ozen:79
  |     plate perPerson on FlatPlate { paste }
  |                                    ^~~~~

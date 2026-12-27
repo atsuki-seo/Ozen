@@ -1,8 +1,8 @@
-info SCH009 criticalPath record-as-value.ozen:2:8-2:13 args=["120 s"]: critical path
+info SCH009 criticalPath record-as-value.ozen:2:8-2:13 args=["120 s"]: The critical path is 120 s
 --> record-as-value.ozen:2
  | recipe salad {
  |        ^~~~~
-error TYP015 type record-as-value.ozen:6:3-6:17 args=["Value", "Record"]: type
+error TYP015 type record-as-value.ozen:6:3-6:17 args=["Value", "Record"]: The types differ (Value and Record)
 --> record-as-value.ozen:6
  |   Onion { a: 1 }
  |   ^~~~~~~~~~~~~~

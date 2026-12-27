@@ -1,209 +1,209 @@
-warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: incomplete model
+warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: The estimates of Yam for simmer have no at, so this ingredient has no estimates
 --> unknown-type.ozen:13
  |       simmer {
  |       ^~~~~~
-error NAM001 undefined unknown-type.ozen:14:34-14:41 args=["nowhere"]: undefined
+error NAM001 undefined unknown-type.ozen:14:34-14:41 args=["nowhere"]: nowhere is not defined
 --> unknown-type.ozen:14
  |         heatUp: 3..5 min @source(nowhere)
  |                                  ^~~~~~~
-info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:19
  | recipe porkStrips {
  |        ^~~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:21
  |     pork: Prok 200 g
  |     ^~~~~~~~~~~~~~~~
-error NAM001 undefined unknown-type.ozen:21:11-21:15 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:21:11-21:15 args=["Prok"]: Prok is not defined
 --> unknown-type.ozen:21
  |     pork: Prok 200 g
  |           ^~~~
-info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: The critical path is 120 s
 --> unknown-type.ozen:25
  | recipe porkCubes {
  |        ^~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:27
  |     pork: Prok 100 g
  |     ^~~~~~~~~~~~~~~~
-error NAM001 undefined unknown-type.ozen:27:11-27:15 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:27:11-27:15 args=["Prok"]: Prok is not defined
 --> unknown-type.ozen:27
  |     pork: Prok 100 g
  |           ^~~~
-error NAM001 undefined unknown-type.ozen:28:5-28:9 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:28:5-28:9 args=["Prok"]: Prok is not defined
 --> unknown-type.ozen:28
  |     prok: 100 g
  |     ^~~~
-error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:28
  |     prok: 100 g
  |     ^~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:32
  | recipe yamSlices {
  |        ^~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:38
  | menu lunch {
  |      ^~~~~
-error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: strips (Prok) never ends: serve it, give it to a step, store it or discard it
 --> unknown-type.ozen:39
  |   let strips = make porkStrips
  |       ^~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:40
  |   let raw = buy Prok 200 g
  |             ^~~~~~~~~~~~~~
-error NAM001 undefined unknown-type.ozen:40:17-40:21 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:40:17-40:21 args=["Prok"]: Prok is not defined
 --> unknown-type.ozen:40
  |   let raw = buy Prok 200 g
  |                 ^~~~
-info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:42
  | menu dinner {
  |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=10 warnings=1 infos=5
 exit 1
-warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: incomplete model
+warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: The estimates of Yam for simmer have no at, so this ingredient has no estimates
 --> unknown-type.ozen:13
  |       simmer {
  |       ^~~~~~
-info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:19
  | recipe porkStrips {
  |        ^~~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:21
  |     pork: Prok 200 g
  |     ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: The critical path is 120 s
 --> unknown-type.ozen:25
  | recipe porkCubes {
  |        ^~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:27
  |     pork: Prok 100 g
  |     ^~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:28
  |     prok: 100 g
  |     ^~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:32
  | recipe yamSlices {
  |        ^~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:38
  | menu lunch {
  |      ^~~~~
-error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: strips (Prok) never ends: serve it, give it to a step, store it or discard it
 --> unknown-type.ozen:39
  |   let strips = make porkStrips
  |       ^~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:40
  |   let raw = buy Prok 200 g
  |             ^~~~~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:42
  | menu dinner {
  |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=5 warnings=1 infos=5
 exit 1
-warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: incomplete model
+warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: The estimates of Yam for simmer have no at, so this ingredient has no estimates
 --> unknown-type.ozen:13
  |       simmer {
  |       ^~~~~~
-info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:19
  | recipe porkStrips {
  |        ^~~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:21
  |     pork: Prok 200 g
  |     ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: The critical path is 120 s
 --> unknown-type.ozen:25
  | recipe porkCubes {
  |        ^~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:27
  |     pork: Prok 100 g
  |     ^~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:28
  |     prok: 100 g
  |     ^~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:32
  | recipe yamSlices {
  |        ^~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:38
  | menu lunch {
  |      ^~~~~
-error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: strips (Prok) never ends: serve it, give it to a step, store it or discard it
 --> unknown-type.ozen:39
  |   let strips = make porkStrips
  |       ^~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:40
  |   let raw = buy Prok 200 g
  |             ^~~~~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:42
  | menu dinner {
  |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=5 warnings=1 infos=5
 exit 1
-info SAF002 fixedSeverity unknown-type.ozen:1:1-1:1 args=["SAF"]: fixed severity
+info SAF002 fixedSeverity unknown-type.ozen:1:1-1:1 args=["SAF"]: The severity of SAF cannot be changed
 --> unknown-type.ozen:1
  | // args: check
  | ^
-warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: incomplete model
+warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: The estimates of Yam for simmer have no at, so this ingredient has no estimates
 --> unknown-type.ozen:13
  |       simmer {
  |       ^~~~~~
-info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:19
  | recipe porkStrips {
  |        ^~~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:21
  |     pork: Prok 200 g
  |     ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: The critical path is 120 s
 --> unknown-type.ozen:25
  | recipe porkCubes {
  |        ^~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:27
  |     pork: Prok 100 g
  |     ^~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:28
  |     prok: 100 g
  |     ^~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:32
  | recipe yamSlices {
  |        ^~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:38
  | menu lunch {
  |      ^~~~~
-error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: strips (Prok) never ends: serve it, give it to a step, store it or discard it
 --> unknown-type.ozen:39
  |   let strips = make porkStrips
  |       ^~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:40
  |   let raw = buy Prok 200 g
  |             ^~~~~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:42
  | menu dinner {
  |      ^~~~~~
@@ -214,63 +214,63 @@ exit 1
 exit 1
 {"$schema":"https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json","version":"2.1.0","runs":[{"tool":{"driver":{"name":"ozen","version":"{{STD_VERSION}}","informationUri":"https://github.com/atsuki-seo/Ozen","rules":[{"id":"EST009","name":"incompleteModel","shortDescription":{"text":"incomplete model"},"defaultConfiguration":{"level":"warning"}},{"id":"NAM001","name":"undefined","shortDescription":{"text":"undefined"},"defaultConfiguration":{"level":"error"}},{"id":"SCH009","name":"criticalPath","shortDescription":{"text":"critical path"},"defaultConfiguration":{"level":"note"}},{"id":"SAF008","name":"safetyUnknown","shortDescription":{"text":"safety unknown"},"defaultConfiguration":{"level":"error"}},{"id":"LIN006","name":"unended","shortDescription":{"text":"unended"},"defaultConfiguration":{"level":"error"}}]}},"artifacts":[{"location":{"uri":"unknown-type.ozen"}}],"results":[{"ruleId":"EST009","ruleIndex":0,"level":"warning","message":{"text":"incomplete model","arguments":["Yam","simmer","at"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":13,"startColumn":7,"endLine":13,"endColumn":13}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["nowhere"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":14,"startColumn":34,"endLine":14,"endColumn":41}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["180 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":19,"startColumn":8,"endLine":19,"endColumn":18}}}]},{"ruleId":"SAF008","ruleIndex":3,"level":"error","message":{"text":"safety unknown","arguments":["Prok","NAM001"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":21,"startColumn":5,"endLine":21,"endColumn":21}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":21,"startColumn":11,"endLine":21,"endColumn":15}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["120 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":25,"startColumn":8,"endLine":25,"endColumn":17}}}]},{"ruleId":"SAF008","ruleIndex":3,"level":"error","message":{"text":"safety unknown","arguments":["Prok","NAM001"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":27,"startColumn":5,"endLine":27,"endColumn":21}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":27,"startColumn":11,"endLine":27,"endColumn":15}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":28,"startColumn":5,"endLine":28,"endColumn":9}}}]},{"ruleId":"SAF008","ruleIndex":3,"level":"error","message":{"text":"safety unknown","arguments":["Prok","NAM001"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":28,"startColumn":5,"endLine":28,"endColumn":16}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["180 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":32,"startColumn":8,"endLine":32,"endColumn":17}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["180 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":38,"startColumn":6,"endLine":38,"endColumn":11}}}]},{"ruleId":"LIN006","ruleIndex":4,"level":"error","message":{"text":"unended","arguments":["strips","Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":39,"startColumn":7,"endLine":39,"endColumn":13}}}]},{"ruleId":"SAF008","ruleIndex":3,"level":"error","message":{"text":"safety unknown","arguments":["Prok","NAM001"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":40,"startColumn":13,"endLine":40,"endColumn":27}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":40,"startColumn":17,"endLine":40,"endColumn":21}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["180 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":42,"startColumn":6,"endLine":42,"endColumn":12}}}]}],"properties":{"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]}}}]}
 exit 1
-error NAM001 undefined unknown-type.ozen:14:34-14:41 args=["nowhere"]: undefined
+error NAM001 undefined unknown-type.ozen:14:34-14:41 args=["nowhere"]: nowhere is not defined
 --> unknown-type.ozen:14
  |         heatUp: 3..5 min @source(nowhere)
  |                                  ^~~~~~~
-info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:19
  | recipe porkStrips {
  |        ^~~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:21
  |     pork: Prok 200 g
  |     ^~~~~~~~~~~~~~~~
-error NAM001 undefined unknown-type.ozen:21:11-21:15 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:21:11-21:15 args=["Prok"]: Prok is not defined
 --> unknown-type.ozen:21
  |     pork: Prok 200 g
  |           ^~~~
-info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: The critical path is 120 s
 --> unknown-type.ozen:25
  | recipe porkCubes {
  |        ^~~~~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:27
  |     pork: Prok 100 g
  |     ^~~~~~~~~~~~~~~~
-error NAM001 undefined unknown-type.ozen:27:11-27:15 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:27:11-27:15 args=["Prok"]: Prok is not defined
 --> unknown-type.ozen:27
  |     pork: Prok 100 g
  |           ^~~~
-error NAM001 undefined unknown-type.ozen:28:5-28:9 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:28:5-28:9 args=["Prok"]: Prok is not defined
 --> unknown-type.ozen:28
  |     prok: 100 g
  |     ^~~~
-error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:28
  |     prok: 100 g
  |     ^~~~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:32
  | recipe yamSlices {
  |        ^~~~~~~~~
-info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:38
  | menu lunch {
  |      ^~~~~
-error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: strips (Prok) never ends: serve it, give it to a step, store it or discard it
 --> unknown-type.ozen:39
  |   let strips = make porkStrips
  |       ^~~~~~
-error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: The safety of Prok cannot be checked because of the error NAM001; fix that error
 --> unknown-type.ozen:40
  |   let raw = buy Prok 200 g
  |             ^~~~~~~~~~~~~~
-error NAM001 undefined unknown-type.ozen:40:17-40:21 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:40:17-40:21 args=["Prok"]: Prok is not defined
 --> unknown-type.ozen:40
  |   let raw = buy Prok 200 g
  |                 ^~~~
-info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: The critical path is 180 s
 --> unknown-type.ozen:42
  | menu dinner {
  |      ^~~~~~

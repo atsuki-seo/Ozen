@@ -1,4 +1,4 @@
-error SYN010 inputTooLarge input-over.ozen:1:1-1:1 args=["55", "54"]: input too large
+error SYN010 inputTooLarge input-over.ozen:1:1-1:1 args=["55", "54"]: The input is too large (55 bytes, limit 54)
 --> input-over.ozen:1
  | // args: check --max-input-bytes 54
  | ^

@@ -1,28 +1,28 @@
-info SCH009 criticalPath order-medium.ozen:2:8-2:18 args=["1200 s"]: critical path
+info SCH009 criticalPath order-medium.ozen:2:8-2:18 args=["1200 s"]: The critical path is 1200 s
 --> order-medium.ozen:2
  | recipe onionFirst {
  |        ^~~~~~~~~~
-warning EST013 shortHeating order-medium.ozen:9:16-9:37 args=["simmer", "Onion", "300 s", "480..900 s"]: short heating
+warning EST013 shortHeating order-medium.ozen:9:16-9:37 args=["simmer", "Onion", "300 s", "480..900 s"]: simmer for 300 s is shorter than the 480..900 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> order-medium.ozen:9
  |   let cooked = simmer(onions, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating order-medium.ozen:10:14-10:47 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
+warning EST013 shortHeating order-medium.ozen:10:14-10:47 args=["simmer", "Carrot", "600 s", "720..1080 s"]: simmer for 600 s is shorter than the 720..1080 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> order-medium.ozen:10
  |   let both = simmer([cooked, carrots], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed order-medium.ozen:10:14-10:47 args=["Carrot"]: soil served
+error SAF007 soilServed order-medium.ozen:10:14-10:47 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-medium.ozen:10
  |   let both = simmer([cooked, carrots], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath order-medium.ozen:12:8-12:19 args=["1080 s"]: critical path
+info SCH009 criticalPath order-medium.ozen:12:8-12:19 args=["1080 s"]: The critical path is 1080 s
 --> order-medium.ozen:12
  | recipe carrotFirst {
  |        ^~~~~~~~~~~
-warning EST013 shortHeating order-medium.ozen:19:16-19:38 args=["simmer", "Carrot", "300 s", "720..1080 s"]: short heating
+warning EST013 shortHeating order-medium.ozen:19:16-19:38 args=["simmer", "Carrot", "300 s", "720..1080 s"]: simmer for 300 s is shorter than the 720..1080 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> order-medium.ozen:19
  |   let cooked = simmer(carrots, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed order-medium.ozen:20:14-20:46 args=["Carrot"]: soil served
+error SAF007 soilServed order-medium.ozen:20:14-20:46 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-medium.ozen:20
  |   let both = simmer([cooked, onions], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

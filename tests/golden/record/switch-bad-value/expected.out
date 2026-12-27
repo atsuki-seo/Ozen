@@ -1,8 +1,18 @@
-info SCH009 criticalPath broth.ozen:1:8-1:13 args=["60 s"]: critical path
+info SCH009 criticalPath broth.ozen:1:8-1:13 args=["60 s"]: The critical path is 60 s
 --> broth.ozen:1
  | recipe broth {
  |        ^~~~~
-error TYP025 recordMark package.ozen:3:11-3:14 args=["record", "value"]: record mark
+error TYP025 recordMark package.ozen:3:11-3:14 args=["record", "value"]: { $arg2 ->
+    [kind] The kind of @record is missing or unknown
+    [reason] @record needs a reason
+    [target] @record cannot be written here
+    [duplicate] @record is written twice
+    [amount] @record needs a written number or range as the amount
+    [split] @record(split) needs another ingredient line with the same position
+    [part] @record names an unknown part of the source
+    [number] @record has a line number that is not valid
+    [range] @record has a range whose first number is larger than its second
+   *[value] The value of record must be on or off
 --> package.ozen:3
  |   record: yes
  |           ^~~

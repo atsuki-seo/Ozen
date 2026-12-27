@@ -1,32 +1,32 @@
-info SCH009 criticalPath made-lints-no-entry.ozen:2:8-2:12 args=["360 s"]: critical path
+info SCH009 criticalPath made-lints-no-entry.ozen:2:8-2:12 args=["360 s"]: The critical path is 360 s
 --> made-lints-no-entry.ozen:2
  | recipe side(servings: Count) {
  |        ^~~~
-error TYP020 servingsUnknown made-lints-no-entry.ozen:4:16-4:33: servings unknown
+error TYP020 servingsUnknown made-lints-no-entry.ozen:4:16-4:33: The servings are not known, so an amount per serving has no total
 --> made-lints-no-entry.ozen:4
  |     rice: Rice 100 g per serving
  |                ^~~~~~~~~~~~~~~~~
-error LIN006 unended made-lints-no-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"]: unended
+error LIN006 unended made-lints-no-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"]: extra (Egg<surface has wet>) never ends: serve it, give it to a step, store it or discard it
 --> made-lints-no-entry.ozen:9
  |   let extra = wash(egg)
  |       ^~~~~
-error SAF001 undercooked made-lints-no-entry.ozen:10:13-10:19 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked made-lints-no-entry.ozen:10:13-10:19 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> made-lints-no-entry.ozen:10
  |   let out = rinsed
  |             ^~~~~~
-info SCH009 criticalPath made-lints-no-entry.ozen:12:8-12:17 args=["180 s"]: critical path
+info SCH009 criticalPath made-lints-no-entry.ozen:12:8-12:17 args=["180 s"]: The critical path is 180 s
 --> made-lints-no-entry.ozen:12
  | recipe plainSide(servings: Count = 2) {
  |        ^~~~~~~~~
-error LIN006 unended made-lints-no-entry.ozen:15:5-15:8 args=["egg", "Egg"]: unended
+error LIN006 unended made-lints-no-entry.ozen:15:5-15:8 args=["egg", "Egg"]: egg (Egg) never ends: serve it, give it to a step, store it or discard it
 --> made-lints-no-entry.ozen:15
  |     egg: 1 pcs
  |     ^~~
-error SAF001 undercooked made-lints-no-entry.ozen:17:16-17:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked made-lints-no-entry.ozen:17:16-17:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> made-lints-no-entry.ozen:17
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info SCH009 criticalPath made-lints-no-entry.ozen:19:6-19:12 args=["420 s"]: critical path
+info SCH009 criticalPath made-lints-no-entry.ozen:19:6-19:12 args=["420 s"]: The critical path is 420 s
 --> made-lints-no-entry.ozen:19
  | menu dinner(people: 2) {
  |      ^~~~~~

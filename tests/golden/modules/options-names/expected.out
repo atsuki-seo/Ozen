@@ -1,18 +1,18 @@
-info SCH009 criticalPath main.ozen:2:8-2:13 args=["120 s"]: critical path
+info SCH009 criticalPath main.ozen:2:8-2:13 args=["120 s"]: The critical path is 120 s
 --> main.ozen:2
  | recipe salad {
  |        ^~~~~
-warning TYP003 vagueAmount main.ozen:3:23-3:35 args=["salt"]: vague amount
+warning TYP003 vagueAmount main.ozen:3:23-3:35 args=["salt"]: The amount of salt is vague
 --> main.ozen:3
  |   ingredients { salt: [any amount] }
  |                       ^~~~~~~~~~~~
-error NAM017 unknownDiagnostic opts.ozen:3:10-3:17 args=["nosuchA"]: unknown diagnostic
+error NAM017 unknownDiagnostic opts.ozen:3:10-3:17 args=["nosuchA"]: There is no diagnostic named nosuchA
 --> opts.ozen:3
  |   warn: [nosuchA]
  |          ^~~~~~~
 result error errors=1 warnings=1 infos=1
 exit 1
-error NAM017 unknownDiagnostic opts.ozen:3:10-3:17 args=["nosuchA"]: unknown diagnostic
+error NAM017 unknownDiagnostic opts.ozen:3:10-3:17 args=["nosuchA"]: There is no diagnostic named nosuchA
 --> opts.ozen:3
  |   warn: [nosuchA]
  |          ^~~~~~~

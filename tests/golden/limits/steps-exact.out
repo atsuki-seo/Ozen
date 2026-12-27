@@ -1,8 +1,8 @@
-info SCH009 criticalPath steps-exact.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath steps-exact.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> steps-exact.ozen:2
  | recipe gohan {
  |        ^~~~~
-error SAF001 undercooked steps-exact.ozen:4:16-4:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked steps-exact.ozen:4:16-4:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> steps-exact.ozen:4
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

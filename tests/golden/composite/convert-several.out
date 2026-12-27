@@ -6,11 +6,11 @@ recipe pancake
   %1 = combine([sugar, milk]) : Mixture<contains Sugar, contains Milk> 112.7..113.5 g with Allergen<milk>, RawEdible
   %2 = mixBatter(rice, %1) : Batter 100 g with Allergen<milk>
   %3 = combine([%2, salt]) : Mixture<contains Batter, contains Salt> 102 g with Allergen<milk>
-info SCH009 criticalPath convert-several.ozen:17:8-17:15 args=["120 s"]: critical path
+info SCH009 criticalPath convert-several.ozen:17:8-17:15 args=["120 s"]: The critical path is 120 s
 --> convert-several.ozen:17
  | recipe pancake {
  |        ^~~~~~~
-error SAF001 undercooked convert-several.ozen:25:14-25:36 args=["Batter", "raw"]: undercooked
+error SAF001 undercooked convert-several.ozen:25:14-25:36 args=["Batter", "raw"]: Batter is undercooked (raw)
 --> convert-several.ozen:25
  |   let bowl = gather([batter, salt])
  |              ^~~~~~~~~~~~~~~~~~~~~~

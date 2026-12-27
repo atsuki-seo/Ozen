@@ -1,20 +1,20 @@
-info SCH009 criticalPath requirement-args.ozen:4:8-4:17 args=["1830 s"]: critical path
+info SCH009 criticalPath requirement-args.ozen:4:8-4:17 args=["1830 s"]: The critical path is 1830 s
 --> requirement-args.ozen:4
  | recipe garnishes {
  |        ^~~~~~~~~
-error TYP006 stateRequired requirement-args.ozen:14:15-14:41 args=["garnish", "x", "coarse |> cut(dice, 30 mm)"]: state required
+error TYP006 stateRequired requirement-args.ozen:14:15-14:41 args=["garnish", "x", "coarse |> cut(dice, 30 mm)"]: coarse |> cut(dice, 30 mm) is not in the state that garnish needs for x
 --> requirement-args.ozen:14
  |   let cubes = coarse |> cut(dice, 30 mm) |> garnish
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired requirement-args.ozen:16:16-16:44 args=["garnish", "x", "thick |> cut(julienne, 5 mm)"]: state required
+error TYP006 stateRequired requirement-args.ozen:16:16-16:44 args=["garnish", "x", "thick |> cut(julienne, 5 mm)"]: thick |> cut(julienne, 5 mm) is not in the state that garnish needs for x
 --> requirement-args.ozen:16
  |   let sticks = thick |> cut(julienne, 5 mm) |> garnish |> anyJulienne
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF001 undercooked requirement-args.ozen:20:16-20:52 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked requirement-args.ozen:20:16-20:52 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> requirement-args.ozen:20
  |   let rinsed = quick |> soak(3 s) |> soakedHalfHour
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired requirement-args.ozen:20:16-20:34 args=["soakedHalfHour", "x", "quick |> soak(3 s)"]: state required
+error TYP006 stateRequired requirement-args.ozen:20:16-20:34 args=["soakedHalfHour", "x", "quick |> soak(3 s)"]: quick |> soak(3 s) is not in the state that soakedHalfHour needs for x
 --> requirement-args.ozen:20
  |   let rinsed = quick |> soak(3 s) |> soakedHalfHour
  |                ^~~~~~~~~~~~~~~~~~

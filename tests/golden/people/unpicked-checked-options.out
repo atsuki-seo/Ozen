@@ -1,60 +1,60 @@
-error SAF001 undercooked unpicked-checked-options.ozen:9:16-9:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked unpicked-checked-options.ozen:9:16-9:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> unpicked-checked-options.ozen:9
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error NAM001 undefined unpicked-checked-options.ozen:13:5-13:10 args=["Flour", "Floor"]: undefined
+error NAM001 undefined unpicked-checked-options.ozen:13:5-13:10 args=["Flour", "Floor"]: Flour is not defined; did you mean Floor?
 --> unpicked-checked-options.ozen:13
  |     flour: 100 g
  |     ^~~~~
-error SAF008 safetyUnknown unpicked-checked-options.ozen:13:5-13:17 args=["Flour", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unpicked-checked-options.ozen:13:5-13:17 args=["Flour", "NAM001"]: The safety of Flour cannot be checked because of the error NAM001; fix that error
 --> unpicked-checked-options.ozen:13
  |     flour: 100 g
  |     ^~~~~~~~~~~~
-error LIN006 unended unpicked-checked-options.ozen:19:7-19:11 args=["base", "Mixture<contains Flour, contains Water>"]: unended
+error LIN006 unended unpicked-checked-options.ozen:19:7-19:11 args=["base", "Mixture<contains Flour, contains Water>"]: base (Mixture<contains Flour, contains Water>) never ends: serve it, give it to a step, store it or discard it
 --> unpicked-checked-options.ozen:19
  |   let base = make dough
  |       ^~~~
-error TYP015 type unpicked-checked-options.ozen:20:55-20:58 args=["Food", "Quantity"]: type
+error TYP015 type unpicked-checked-options.ozen:20:55-20:58 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> unpicked-checked-options.ozen:20
  |   let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
  |                                                       ^~~
-error TYP015 type unpicked-checked-options.ozen:20:60-20:65 args=["Food", "Equipment"]: type
+error TYP015 type unpicked-checked-options.ozen:20:60-20:65 args=["Food", "Equipment"]: The types differ (Food and Equipment)
 --> unpicked-checked-options.ozen:20
  |   let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
  |                                                            ^~~~~
-error SAF008 safetyUnknown unpicked-checked-options.ozen:20:67-20:81 args=["Nann", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unpicked-checked-options.ozen:20:67-20:81 args=["Nann", "NAM001"]: The safety of Nann cannot be checked because of the error NAM001; fix that error
 --> unpicked-checked-options.ozen:20
  |   let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
  |                                                                   ^~~~~~~~~~~~~~
-error NAM001 undefined unpicked-checked-options.ozen:20:71-20:75 args=["Nann", "Naan"]: undefined
+error NAM001 undefined unpicked-checked-options.ozen:20:71-20:75 args=["Nann", "Naan"]: Nann is not defined; did you mean Naan?
 --> unpicked-checked-options.ozen:20
  |   let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
  |                                                                       ^~~~
-error NAM001 undefined unpicked-checked-options.ozen:20:83-20:90 args=["nothing"]: undefined
+error NAM001 undefined unpicked-checked-options.ozen:20:83-20:90 args=["nothing"]: nothing is not defined
 --> unpicked-checked-options.ozen:20
  |   let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
  |                                                                                   ^~~~~~~
-error TYP015 type unpicked-checked-options.ozen:20:97-20:100 args=["Food", "Quantity"]: type
+error TYP015 type unpicked-checked-options.ozen:20:97-20:100 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> unpicked-checked-options.ozen:20
  |   let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
  |                                                                                                 ^~~
-error NAM001 undefined unpicked-checked-options.ozen:20:103-20:107 args=["bake"]: undefined
+error NAM001 undefined unpicked-checked-options.ozen:20:103-20:107 args=["bake"]: bake is not defined
 --> unpicked-checked-options.ozen:20
  |   let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
  |                                                                                                       ^~~~
-error TYP001 dimension unpicked-checked-options.ozen:21:59-21:64 args=["Time", "Count"]: dimension
+error TYP001 dimension unpicked-checked-options.ozen:21:59-21:64 args=["Time", "Count"]: The dimensions differ (Time and Count)
 --> unpicked-checked-options.ozen:21
  |                                       make side(servings: 5 min), make sde, base, buy Rice 1 min }
  |                                                           ^~~~~
-error NAM001 undefined unpicked-checked-options.ozen:21:72-21:75 args=["sde", "side"]: undefined
+error NAM001 undefined unpicked-checked-options.ozen:21:72-21:75 args=["sde", "side"]: sde is not defined; did you mean side?
 --> unpicked-checked-options.ozen:21
  |                                       make side(servings: 5 min), make sde, base, buy Rice 1 min }
  |                                                                        ^~~
-error TYP001 dimension unpicked-checked-options.ozen:21:92-21:97 args=["Time", "Mass"]: dimension
+error TYP001 dimension unpicked-checked-options.ozen:21:92-21:97 args=["Time", "Mass"]: The dimensions differ (Time and Mass)
 --> unpicked-checked-options.ozen:21
  |                                       make side(servings: 5 min), make sde, base, buy Rice 1 min }
  |                                                                                            ^~~~~
-error NAM001 undefined unpicked-checked-options.ozen:23:24-23:29 args=["Plate", "Place"]: undefined
+error NAM001 undefined unpicked-checked-options.ozen:23:24-23:29 args=["Plate", "Place"]: Plate is not defined; did you mean Place?
 --> unpicked-checked-options.ozen:23
  |     plate perPerson on Plate { bread }
  |                        ^~~~~

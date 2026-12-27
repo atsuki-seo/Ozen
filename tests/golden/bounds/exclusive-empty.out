@@ -1,8 +1,8 @@
-info SCH009 criticalPath exclusive-empty.ozen:5:8-5:17 args=["0 s"]: critical path
+info SCH009 criticalPath exclusive-empty.ozen:5:8-5:17 args=["0 s"]: The critical path is 0 s
 --> exclusive-empty.ozen:5
  | recipe hiyayakko {
  |        ^~~~~~~~~
-error TYP012 rangeViolation exclusive-empty.ozen:9:29-9:30 args=["layers", "1", "1<..1"]: range violation
+error TYP012 rangeViolation exclusive-empty.ozen:9:29-9:30 args=["layers", "1", "1<..1"]: The value 1 of layers is outside 1<..1
 --> exclusive-empty.ozen:9
  |   let stacked = stack(tofu, 1)
  |                             ^

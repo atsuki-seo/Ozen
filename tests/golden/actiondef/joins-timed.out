@@ -1,48 +1,48 @@
-info SCH009 criticalPath joins-timed.ozen:37:8-37:21 args=["300 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:37:8-37:21 args=["300 s"]: The critical path is 300 s
 --> joins-timed.ozen:37
  | recipe writtenJoined {
  |        ^~~~~~~~~~~~~
-warning EST013 shortHeating joins-timed.ozen:42:14-42:66 args=["stew", "Taro", "120 s", "660..1020 s"]: short heating
+warning EST013 shortHeating joins-timed.ozen:42:14-42:66 args=["stew", "Taro", "120 s", "660..1020 s"]: stew for 120 s is shorter than the 660..1020 s that the Taro needs by the estimates; heat it longer, or check that it is cooked through
 --> joins-timed.ozen:42
  |   let soft = taro |> cut(dice, 10 mm) |> stew(2 min, into: broth)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:44:8-44:20 args=["300 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:44:8-44:20 args=["300 s"]: The critical path is 300 s
 --> joins-timed.ozen:44
  | recipe writtenAlone {
  |        ^~~~~~~~~~~~
-warning EST013 shortHeating joins-timed.ozen:46:14-46:58 args=["stewAlone", "Taro", "120 s", "660..1020 s"]: short heating
+warning EST013 shortHeating joins-timed.ozen:46:14-46:58 args=["stewAlone", "Taro", "120 s", "660..1020 s"]: stewAlone for 120 s is shorter than the 660..1020 s that the Taro needs by the estimates; heat it longer, or check that it is cooked through
 --> joins-timed.ozen:46
  |   let soft = taro |> cut(dice, 10 mm) |> stewAlone(2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:48:8-48:19 args=["1200 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:48:8-48:19 args=["1200 s"]: The critical path is 1200 s
 --> joins-timed.ozen:48
  | recipe untilJoined {
  |        ^~~~~~~~~~~
-info ASM010 estimatedDuration joins-timed.ozen:53:14-53:84 args=["stew", "660..1020 s", "heating"]: estimated duration
+info ASM010 estimatedDuration joins-timed.ozen:53:14-53:84 args=["stew", "660..1020 s", "heating"]: The time of stew is estimated as 660..1020 s by heating
 --> joins-timed.ozen:53
  |   let soft = taro |> cut(dice, 10 mm) |> stew(into: broth, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:55:8-55:18 args=["1200 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:55:8-55:18 args=["1200 s"]: The critical path is 1200 s
 --> joins-timed.ozen:55
  | recipe untilAlone {
  |        ^~~~~~~~~~
-info ASM010 estimatedDuration joins-timed.ozen:57:14-57:76 args=["stewAlone", "660..1020 s", "heating"]: estimated duration
+info ASM010 estimatedDuration joins-timed.ozen:57:14-57:76 args=["stewAlone", "660..1020 s", "heating"]: The time of stewAlone is estimated as 660..1020 s by heating
 --> joins-timed.ozen:57
  |   let soft = taro |> cut(dice, 10 mm) |> stewAlone(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:59
  | recipe waitJoined {
  |        ^~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:67
  | recipe waitAlone {
  |        ^~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:72
  | recipe waitSubject {
  |        ^~~~~~~~~~~
-warning EST014 hazardWait joins-timed.ozen:77:17-77:48 args=["Pork", "10800 s", "7200 s"]: hazard wait
+warning EST014 hazardWait joins-timed.ozen:77:17-77:48 args=["Pork", "10800 s", "7200 s"]: Pork waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> joins-timed.ozen:77
  |   let steeped = pork |> steep(3 h, into: water)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -81,51 +81,51 @@ ir waitSubject
   %2 = in water : Water 500 ml
   %3 = op steep %1, %2 time=10800 s : Pork, Water -> Mixture<contains Water, contains Pork> 697.825..699.985 g with Hazard [10800 s; unattended]
   %4 = op discard %3 : Mixture<contains Water, contains Pork> [hands; 6..30 s]
-info SCH009 criticalPath joins-timed.ozen:37:8-37:21 args=["300 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:37:8-37:21 args=["300 s"]: The critical path is 300 s
 --> joins-timed.ozen:37
  | recipe writtenJoined {
  |        ^~~~~~~~~~~~~
-warning EST013 shortHeating joins-timed.ozen:42:14-42:66 args=["stew", "Taro", "120 s", "660..1020 s"]: short heating
+warning EST013 shortHeating joins-timed.ozen:42:14-42:66 args=["stew", "Taro", "120 s", "660..1020 s"]: stew for 120 s is shorter than the 660..1020 s that the Taro needs by the estimates; heat it longer, or check that it is cooked through
 --> joins-timed.ozen:42
  |   let soft = taro |> cut(dice, 10 mm) |> stew(2 min, into: broth)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:44:8-44:20 args=["300 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:44:8-44:20 args=["300 s"]: The critical path is 300 s
 --> joins-timed.ozen:44
  | recipe writtenAlone {
  |        ^~~~~~~~~~~~
-warning EST013 shortHeating joins-timed.ozen:46:14-46:58 args=["stewAlone", "Taro", "120 s", "660..1020 s"]: short heating
+warning EST013 shortHeating joins-timed.ozen:46:14-46:58 args=["stewAlone", "Taro", "120 s", "660..1020 s"]: stewAlone for 120 s is shorter than the 660..1020 s that the Taro needs by the estimates; heat it longer, or check that it is cooked through
 --> joins-timed.ozen:46
  |   let soft = taro |> cut(dice, 10 mm) |> stewAlone(2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:48:8-48:19 args=["1200 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:48:8-48:19 args=["1200 s"]: The critical path is 1200 s
 --> joins-timed.ozen:48
  | recipe untilJoined {
  |        ^~~~~~~~~~~
-info ASM010 estimatedDuration joins-timed.ozen:53:14-53:84 args=["stew", "660..1020 s", "heating"]: estimated duration
+info ASM010 estimatedDuration joins-timed.ozen:53:14-53:84 args=["stew", "660..1020 s", "heating"]: The time of stew is estimated as 660..1020 s by heating
 --> joins-timed.ozen:53
  |   let soft = taro |> cut(dice, 10 mm) |> stew(into: broth, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:55:8-55:18 args=["1200 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:55:8-55:18 args=["1200 s"]: The critical path is 1200 s
 --> joins-timed.ozen:55
  | recipe untilAlone {
  |        ^~~~~~~~~~
-info ASM010 estimatedDuration joins-timed.ozen:57:14-57:76 args=["stewAlone", "660..1020 s", "heating"]: estimated duration
+info ASM010 estimatedDuration joins-timed.ozen:57:14-57:76 args=["stewAlone", "660..1020 s", "heating"]: The time of stewAlone is estimated as 660..1020 s by heating
 --> joins-timed.ozen:57
  |   let soft = taro |> cut(dice, 10 mm) |> stewAlone(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:59
  | recipe waitJoined {
  |        ^~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:67
  | recipe waitAlone {
  |        ^~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:72
  | recipe waitSubject {
  |        ^~~~~~~~~~~
-warning EST014 hazardWait joins-timed.ozen:77:17-77:48 args=["Pork", "10800 s", "7200 s"]: hazard wait
+warning EST014 hazardWait joins-timed.ozen:77:17-77:48 args=["Pork", "10800 s", "7200 s"]: Pork waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> joins-timed.ozen:77
  |   let steeped = pork |> steep(3 h, into: water)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -160,82 +160,82 @@ schedule waitSubject level=0
   0..10800 (10800) %3 steep
   10800..10830 (10806) %4 discard
   total 10830
-info SCH009 criticalPath joins-timed.ozen:37:8-37:21 args=["300 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:37:8-37:21 args=["300 s"]: The critical path is 300 s
 --> joins-timed.ozen:37
  | recipe writtenJoined {
  |        ^~~~~~~~~~~~~
-warning EST013 shortHeating joins-timed.ozen:42:14-42:66 args=["stew", "Taro", "120 s", "660..1020 s"]: short heating
+warning EST013 shortHeating joins-timed.ozen:42:14-42:66 args=["stew", "Taro", "120 s", "660..1020 s"]: stew for 120 s is shorter than the 660..1020 s that the Taro needs by the estimates; heat it longer, or check that it is cooked through
 --> joins-timed.ozen:42
  |   let soft = taro |> cut(dice, 10 mm) |> stew(2 min, into: broth)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:44:8-44:20 args=["300 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:44:8-44:20 args=["300 s"]: The critical path is 300 s
 --> joins-timed.ozen:44
  | recipe writtenAlone {
  |        ^~~~~~~~~~~~
-warning EST013 shortHeating joins-timed.ozen:46:14-46:58 args=["stewAlone", "Taro", "120 s", "660..1020 s"]: short heating
+warning EST013 shortHeating joins-timed.ozen:46:14-46:58 args=["stewAlone", "Taro", "120 s", "660..1020 s"]: stewAlone for 120 s is shorter than the 660..1020 s that the Taro needs by the estimates; heat it longer, or check that it is cooked through
 --> joins-timed.ozen:46
  |   let soft = taro |> cut(dice, 10 mm) |> stewAlone(2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:48:8-48:19 args=["1200 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:48:8-48:19 args=["1200 s"]: The critical path is 1200 s
 --> joins-timed.ozen:48
  | recipe untilJoined {
  |        ^~~~~~~~~~~
-info ASM010 estimatedDuration joins-timed.ozen:53:14-53:84 args=["stew", "660..1020 s", "heating"]: estimated duration
+info ASM010 estimatedDuration joins-timed.ozen:53:14-53:84 args=["stew", "660..1020 s", "heating"]: The time of stew is estimated as 660..1020 s by heating
 --> joins-timed.ozen:53
  |   let soft = taro |> cut(dice, 10 mm) |> stew(into: broth, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:55:8-55:18 args=["1200 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:55:8-55:18 args=["1200 s"]: The critical path is 1200 s
 --> joins-timed.ozen:55
  | recipe untilAlone {
  |        ^~~~~~~~~~
-info ASM010 estimatedDuration joins-timed.ozen:57:14-57:76 args=["stewAlone", "660..1020 s", "heating"]: estimated duration
+info ASM010 estimatedDuration joins-timed.ozen:57:14-57:76 args=["stewAlone", "660..1020 s", "heating"]: The time of stewAlone is estimated as 660..1020 s by heating
 --> joins-timed.ozen:57
  |   let soft = taro |> cut(dice, 10 mm) |> stewAlone(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:59
  | recipe waitJoined {
  |        ^~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:67
  | recipe waitAlone {
  |        ^~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:72
  | recipe waitSubject {
  |        ^~~~~~~~~~~
-warning EST014 hazardWait joins-timed.ozen:77:17-77:48 args=["Pork", "10800 s", "7200 s"]: hazard wait
+warning EST014 hazardWait joins-timed.ozen:77:17-77:48 args=["Pork", "10800 s", "7200 s"]: Pork waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> joins-timed.ozen:77
  |   let steeped = pork |> steep(3 h, into: water)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,unsourced
 result ok errors=0 warnings=3 infos=9
 exit 0
-info SCH009 criticalPath joins-timed.ozen:37:8-37:21 args=["300 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:37:8-37:21 args=["300 s"]: The critical path is 300 s
 --> joins-timed.ozen:37
  | recipe writtenJoined {
  |        ^~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:44:8-44:20 args=["300 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:44:8-44:20 args=["300 s"]: The critical path is 300 s
 --> joins-timed.ozen:44
  | recipe writtenAlone {
  |        ^~~~~~~~~~~~
-warning SCH012 durationUnknown joins-timed.ozen:53:14-53:84 args=["stew"]: duration unknown
+warning SCH012 durationUnknown joins-timed.ozen:53:14-53:84 args=["stew"]: the time of stew is not known, so the schedule counts it as no time
 --> joins-timed.ozen:53
  |   let soft = taro |> cut(dice, 10 mm) |> stew(into: broth, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown joins-timed.ozen:57:14-57:76 args=["stewAlone"]: duration unknown
+warning SCH012 durationUnknown joins-timed.ozen:57:14-57:76 args=["stewAlone"]: the time of stewAlone is not known, so the schedule counts it as no time
 --> joins-timed.ozen:57
  |   let soft = taro |> cut(dice, 10 mm) |> stewAlone(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:59:8-59:18 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:59
  | recipe waitJoined {
  |        ^~~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:67:8-67:17 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:67
  | recipe waitAlone {
  |        ^~~~~~~~~
-info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: critical path
+info SCH009 criticalPath joins-timed.ozen:72:8-72:19 args=["10830 s"]: The critical path is 10830 s
 --> joins-timed.ozen:72
  | recipe waitSubject {
  |        ^~~~~~~~~~~

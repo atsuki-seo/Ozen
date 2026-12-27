@@ -1,8 +1,8 @@
-error TYP001 dimension derived-unit-field.ozen:6:23-6:30 args=["Time", "Mass/Count"]: dimension
+error TYP001 dimension derived-unit-field.ozen:6:23-6:30 args=["Time", "Mass/Count"]: The dimensions differ (Time and Mass/Count)
 --> derived-unit-field.ozen:6
  |   props { unitWeight: 2 stick }
  |                       ^~~~~~~
-error TYP001 dimension derived-unit-field.ozen:11:23-11:29 args=["Time", "Mass/Count"]: dimension
+error TYP001 dimension derived-unit-field.ozen:11:23-11:29 args=["Time", "Mass/Count"]: The dimensions differ (Time and Mass/Count)
 --> derived-unit-field.ozen:11
  |   props { unitWeight: 2 tick }
  |                       ^~~~~~

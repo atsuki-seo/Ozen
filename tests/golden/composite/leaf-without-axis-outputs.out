@@ -1,112 +1,112 @@
-error NAM001 undefined leaf-without-axis-outputs.ozen:2:29-2:30 args=["x", "g"]: undefined
+error NAM001 undefined leaf-without-axis-outputs.ozen:2:29-2:30 args=["x", "g"]: x is not defined; did you mean g?
 --> leaf-without-axis-outputs.ozen:2
  | action meatOnly(x: Meat) -> x {
  |                             ^
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:21:8-21:17 args=["180 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:21:8-21:17 args=["180 s"]: The critical path is 180 s
 --> leaf-without-axis-outputs.ozen:21
  | recipe traitType {
  |        ^~~~~~~~~
-error TYP015 type leaf-without-axis-outputs.ozen:27:24-27:44 args=["Equipment", "List"]: type
+error TYP015 type leaf-without-axis-outputs.ozen:27:24-27:44 args=["Equipment", "List"]: The types differ (Equipment and List)
 --> leaf-without-axis-outputs.ozen:27
  |   let first = meatOnly([pork / 2, beef / 2])
  |                        ^~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired leaf-without-axis-outputs.ozen:28:35-28:44 args=["meatArg", "x", "onion / 2"]: state required
+error TYP006 stateRequired leaf-without-axis-outputs.ozen:28:35-28:44 args=["meatArg", "x", "onion / 2"]: onion / 2 is not in the state that meatArg needs for x
 --> leaf-without-axis-outputs.ozen:28
  |   let second = meatArg([pork / 2, onion / 2])
  |                                   ^~~~~~~~~
-error TYP015 type leaf-without-axis-outputs.ozen:30:12-30:17 args=["Equipment", "Food"]: type
+error TYP015 type leaf-without-axis-outputs.ozen:30:12-30:17 args=["Equipment", "Food"]: The types differ (Equipment and Food)
 --> leaf-without-axis-outputs.ozen:30
  |   meatOnly(mixed)
  |            ^~~~~
-error SAF001 undercooked leaf-without-axis-outputs.ozen:32:3-32:14 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked leaf-without-axis-outputs.ozen:32:3-32:14 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> leaf-without-axis-outputs.ozen:32
  |   mix(second)
  |   ^~~~~~~~~~~
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:34:8-34:19 args=["540 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:34:8-34:19 args=["540 s"]: The critical path is 540 s
 --> leaf-without-axis-outputs.ozen:34
  | recipe containsReq {
  |        ^~~~~~~~~~~
-warning EST013 shortHeating leaf-without-axis-outputs.ozen:43:16-43:48 args=["simmer", "Onion", "300 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating leaf-without-axis-outputs.ozen:43:16-43:48 args=["simmer", "Onion", "300 s", "2580..6570 s"]: simmer for 300 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> leaf-without-axis-outputs.ozen:43
  |   let stewed = simmer([halfPart, dashi], 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:43:16-43:48 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:43:16-43:48 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis-outputs.ozen:43
  |   let stewed = simmer([halfPart, dashi], 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed leaf-without-axis-outputs.ozen:44:3-44:19 args=["Carrot"]: soil served
+error SAF007 soilServed leaf-without-axis-outputs.ozen:44:3-44:19 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> leaf-without-axis-outputs.ozen:44
  |   hasOnion(stewed)
  |   ^~~~~~~~~~~~~~~~
-error TYP006 stateRequired leaf-without-axis-outputs.ozen:44:12-44:18 args=["hasOnion", "x", "stewed"]: state required
+error TYP006 stateRequired leaf-without-axis-outputs.ozen:44:12-44:18 args=["hasOnion", "x", "stewed"]: stewed is not in the state that hasOnion needs for x
 --> leaf-without-axis-outputs.ozen:44
  |   hasOnion(stewed)
  |            ^~~~~~
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:46:8-46:14 args=["420 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:46:8-46:14 args=["420 s"]: The critical path is 420 s
 --> leaf-without-axis-outputs.ozen:46
  | recipe halves {
  |        ^~~~~~
-warning EST013 shortHeating leaf-without-axis-outputs.ozen:52:15-52:39 args=["simmer", "Onion", "300 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating leaf-without-axis-outputs.ozen:52:15-52:39 args=["simmer", "Onion", "300 s", "2580..6570 s"]: simmer for 300 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> leaf-without-axis-outputs.ozen:52
  |   let first = simmer(mixed / 2, 5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:56:8-56:15 args=["960 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:56:8-56:15 args=["960 s"]: The critical path is 960 s
 --> leaf-without-axis-outputs.ozen:56
  | recipe convert {
  |        ^~~~~~~
-info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:62:15-62:68 args=["boil", "Carrot", "done"]: heating not judged
+info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:62:15-62:68 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis-outputs.ozen:62
  |   let mixed = boil([onion, carrot], boilWater(boilingWater), 5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:62:15-62:68 args=["boil", "Onion", "done"]: heating not judged
+info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:62:15-62:68 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis-outputs.ozen:62
  |   let mixed = boil([onion, carrot], boilWater(boilingWater), 5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed leaf-without-axis-outputs.ozen:63:3-63:16 args=["Carrot"]: soil served
+error SAF007 soilServed leaf-without-axis-outputs.ozen:63:3-63:16 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> leaf-without-axis-outputs.ozen:63
  |   toRice(mixed)
  |   ^~~~~~~~~~~~~
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:65:8-65:13 args=["300 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:65:8-65:13 args=["300 s"]: The critical path is 300 s
 --> leaf-without-axis-outputs.ozen:65
  | recipe stock {
  |        ^~~~~
-warning EST013 shortHeating leaf-without-axis-outputs.ozen:70:12-70:41 args=["simmer", "Onion", "300 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating leaf-without-axis-outputs.ozen:70:12-70:41 args=["simmer", "Onion", "300 s", "2580..6570 s"]: simmer for 300 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> leaf-without-axis-outputs.ozen:70
  |   let ok = simmer([onion, dashi], 5 min)
  |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:70:12-70:41 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:70:12-70:41 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis-outputs.ozen:70
  |   let ok = simmer([onion, dashi], 5 min)
  |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:72:8-72:13 args=["900 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:72:8-72:13 args=["900 s"]: The critical path is 900 s
 --> leaf-without-axis-outputs.ozen:72
  | recipe sweet {
  |        ^~~~~
-info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:78:14-78:57 args=["boil", "Onion", "done"]: heating not judged
+info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:78:14-78:57 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis-outputs.ozen:78
  |   let done = boil(onion, boilWater(boilingWater), 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:81:8-81:12 args=["30 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:81:8-81:12 args=["30 s"]: The critical path is 30 s
 --> leaf-without-axis-outputs.ozen:81
  | recipe soup(base: Food<doneness: done>) -> Food<doneness: done> {
  |        ^~~~
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:87:8-87:16 args=["900 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:87:8-87:16 args=["900 s"]: The critical path is 900 s
 --> leaf-without-axis-outputs.ozen:87
  | recipe sweetOut -> Food<doneness: done> {
  |        ^~~~~~~~
-error TYP019 outputMismatch leaf-without-axis-outputs.ozen:87:20-87:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: output mismatch
+error TYP019 outputMismatch leaf-without-axis-outputs.ozen:87:20-87:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: The output type of sweetOut differs from its result (Mixture<contains Onion<doneness: done>, contains Sugar>)
 --> leaf-without-axis-outputs.ozen:87
  | recipe sweetOut -> Food<doneness: done> {
  |                    ^~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:93:14-93:57 args=["boil", "Onion", "done"]: heating not judged
+info EST016 heatingNotJudged leaf-without-axis-outputs.ozen:93:14-93:57 args=["boil", "Onion", "done"]: boil is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> leaf-without-axis-outputs.ozen:93
  |   let done = boil(onion, boilWater(boilingWater), 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:96:6-96:11 args=["960 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:96:6-96:11 args=["960 s"]: The critical path is 960 s
 --> leaf-without-axis-outputs.ozen:96
  | menu lunch {
  |      ^~~~~
-error TYP006 stateRequired leaf-without-axis-outputs.ozen:101:28-101:34 args=["soup", "base", "second"]: state required
+error TYP006 stateRequired leaf-without-axis-outputs.ozen:101:28-101:34 args=["soup", "base", "second"]: second is not in the state that soup needs for base
 --> leaf-without-axis-outputs.ozen:101
  |   let s2 = make soup(base: second)
  |                            ^~~~~~

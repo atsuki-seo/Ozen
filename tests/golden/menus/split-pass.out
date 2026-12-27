@@ -13,23 +13,23 @@ menu lunch
   %5 = make friedRice(topping: %2.2) : Pork<doneness: done, form: pieces(dice, 3 mm)> 250 g
   %6 = discard(%5)
   %7 = make ramen(topping: %1) : Pork<doneness: done, form: pieces(slice, 3 mm)> 400 g
-info SCH009 criticalPath split-pass.ozen:2:8-2:14 args=["3600 s"]: critical path
+info SCH009 criticalPath split-pass.ozen:2:8-2:14 args=["3600 s"]: The critical path is 3600 s
 --> split-pass.ozen:2
  | recipe chashu -> Pork {
  |        ^~~~~~
-info SCH009 criticalPath split-pass.ozen:6:8-6:13 args=["180 s"]: critical path
+info SCH009 criticalPath split-pass.ozen:6:8-6:13 args=["180 s"]: The critical path is 180 s
 --> split-pass.ozen:6
  | recipe ramen(topping: Pork<doneness: done>) {
  |        ^~~~~
-info SCH009 criticalPath split-pass.ozen:9:8-9:17 args=["180 s"]: critical path
+info SCH009 criticalPath split-pass.ozen:9:8-9:17 args=["180 s"]: The critical path is 180 s
 --> split-pass.ozen:9
  | recipe friedRice(topping: Pork<doneness: done>) {
  |        ^~~~~~~~~
-info SCH009 criticalPath split-pass.ozen:12:6-12:11 args=["3810 s"]: critical path
+info SCH009 criticalPath split-pass.ozen:12:6-12:11 args=["3810 s"]: The critical path is 3810 s
 --> split-pass.ozen:12
  | menu lunch {
  |      ^~~~~
-error LIN001 doubleUse split-pass.ozen:19:35-19:46 args=["chashuBlock"] firstUse split-pass.ozen:14:39-14:50: double use
+error LIN001 doubleUse split-pass.ozen:19:35-19:46 args=["chashuBlock"] firstUse split-pass.ozen:14:39-14:50: chashuBlock is used twice
 --> split-pass.ozen:19
  |   let again = make ramen(topping: chashuBlock)
  |                                   ^~~~~~~~~~~

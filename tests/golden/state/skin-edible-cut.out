@@ -6,15 +6,15 @@ recipe peeledSticks
   carrot : Carrot<surface has soil> 1 pcs
   %1 = peel(carrot) : Carrot<skin: removed> 1 pcs
   %2 = cut(%1, julienne, 2 mm) : Carrot<form: pieces(julienne, 2 mm), skin: removed> 1 pcs
-info SCH009 criticalPath skin-edible-cut.ozen:2:8-2:14 args=["360 s"]: critical path
+info SCH009 criticalPath skin-edible-cut.ozen:2:8-2:14 args=["360 s"]: The critical path is 360 s
 --> skin-edible-cut.ozen:2
  | recipe sticks {
  |        ^~~~~~
-error SAF007 soilServed skin-edible-cut.ozen:5:16-5:45 args=["Carrot"]: soil served
+error SAF007 soilServed skin-edible-cut.ozen:5:16-5:45 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> skin-edible-cut.ozen:5
  |   let sticks = sliced |> cut(julienne, 2 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath skin-edible-cut.ozen:7:8-7:20 args=["300 s"]: critical path
+info SCH009 criticalPath skin-edible-cut.ozen:7:8-7:20 args=["300 s"]: The critical path is 300 s
 --> skin-edible-cut.ozen:7
  | recipe peeledSticks {
  |        ^~~~~~~~~~~~

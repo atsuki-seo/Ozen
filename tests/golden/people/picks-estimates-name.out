@@ -1,42 +1,42 @@
-info ASM004 unlimitedEquipment picks-estimates-name.ozen:3:6-3:11: unlimited equipment
+info ASM004 unlimitedEquipment picks-estimates-name.ozen:3:6-3:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> picks-estimates-name.ozen:3
  | menu lunch(people: 2) {
  |      ^~~~~
-info ASM007 provisionalValue picks-estimates-name.ozen:6:5-6:38 args=["plate"]: provisional value
+info ASM007 provisionalValue picks-estimates-name.ozen:6:5-6:38 args=["plate"]: The time to plate is a provisional value
 --> picks-estimates-name.ozen:6
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown picks-estimates-name.ozen:9:9-9:14 args=["diners", "NAM001"]: safety unknown
+error SAF008 safetyUnknown picks-estimates-name.ozen:9:9-9:14 args=["diners", "NAM001"]: The safety of diners cannot be checked because of the error NAM001; fix that error
 --> picks-estimates-name.ozen:9
  | options today {
  |         ^~~~~
-error NAM001 undefined picks-estimates-name.ozen:10:28-10:37 args=["waitLimit"]: undefined
+error NAM001 undefined picks-estimates-name.ozen:10:28-10:37 args=["waitLimit"]: waitLimit is not defined
 --> picks-estimates-name.ozen:10
  |   diners: [Diner { picks: [waitLimit] }, Diner { picks: [riseTime, Naan] }]
  |                            ^~~~~~~~~
-error NAM001 undefined picks-estimates-name.ozen:10:58-10:66 args=["riseTime"]: undefined
+error NAM001 undefined picks-estimates-name.ozen:10:58-10:66 args=["riseTime"]: riseTime is not defined
 --> picks-estimates-name.ozen:10
  |   diners: [Diner { picks: [waitLimit] }, Diner { picks: [riseTime, Naan] }]
  |                                                          ^~~~~~~~
 result error errors=3 warnings=0 infos=2
 exit 1
-info ASM004 unlimitedEquipment picks-estimates-name.ozen:3:6-3:11: unlimited equipment
+info ASM004 unlimitedEquipment picks-estimates-name.ozen:3:6-3:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> picks-estimates-name.ozen:3
  | menu lunch(people: 2) {
  |      ^~~~~
-info ASM007 provisionalValue picks-estimates-name.ozen:6:5-6:38 args=["plate"]: provisional value
+info ASM007 provisionalValue picks-estimates-name.ozen:6:5-6:38 args=["plate"]: The time to plate is a provisional value
 --> picks-estimates-name.ozen:6
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown picks-estimates-name.ozen:9:9-9:14 args=["diners", "NAM001"]: safety unknown
+error SAF008 safetyUnknown picks-estimates-name.ozen:9:9-9:14 args=["diners", "NAM001"]: The safety of diners cannot be checked because of the error NAM001; fix that error
 --> picks-estimates-name.ozen:9
  | options today {
  |         ^~~~~
-error NAM001 undefined picks-estimates-name.ozen:10:28-10:37 args=["waitLimit"]: undefined
+error NAM001 undefined picks-estimates-name.ozen:10:28-10:37 args=["waitLimit"]: waitLimit is not defined
 --> picks-estimates-name.ozen:10
  |   diners: [Diner { picks: [waitLimit] }, Diner { picks: [riseTime, Naan] }]
  |                            ^~~~~~~~~
-error NAM001 undefined picks-estimates-name.ozen:10:58-10:66 args=["riseTime"]: undefined
+error NAM001 undefined picks-estimates-name.ozen:10:58-10:66 args=["riseTime"]: riseTime is not defined
 --> picks-estimates-name.ozen:10
  |   diners: [Diner { picks: [waitLimit] }, Diner { picks: [riseTime, Naan] }]
  |                                                          ^~~~~~~~

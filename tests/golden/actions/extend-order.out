@@ -1,6 +1,6 @@
 recipe naanPlate
   variants warm: microwave | toaster | pan | oven
-info SCH009 criticalPath extend-order.ozen:7:8-7:17 args=["60 s"]: critical path
+info SCH009 criticalPath extend-order.ozen:7:8-7:17 args=["60 s"]: The critical path is 60 s
 --> extend-order.ozen:7
  | recipe naanPlate {
  |        ^~~~~~~~~

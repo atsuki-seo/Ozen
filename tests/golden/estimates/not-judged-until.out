@@ -1,4 +1,4 @@
-warning SCH012 durationUnknown not-judged-until.ozen:4:14-4:82 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown not-judged-until.ozen:4:14-4:82 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> not-judged-until.ozen:4
  |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

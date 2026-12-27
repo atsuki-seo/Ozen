@@ -1,32 +1,32 @@
-info SCH009 criticalPath whole-size-not-pieces.ozen:6:8-6:15 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size-not-pieces.ozen:6:8-6:15 args=["180 s"]: The critical path is 180 s
 --> whole-size-not-pieces.ozen:6
  | recipe chopped {
  |        ^~~~~~~
-warning TYP040 cutLarger whole-size-not-pieces.ozen:8:15-8:44 args=["Onion", "300 mm", "70..110 mm"]: cut larger
+warning TYP040 cutLarger whole-size-not-pieces.ozen:8:15-8:44 args=["Onion", "300 mm", "70..110 mm"]: The Onion is cut to 300 mm, larger than the whole food (70..110 mm); check the size of the cut
 --> whole-size-not-pieces.ozen:8
  |   let cubes = onion |> peel |> chop(300 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath whole-size-not-pieces.ozen:10:8-10:20 args=["390 s"]: critical path
+info SCH009 criticalPath whole-size-not-pieces.ozen:10:8-10:20 args=["390 s"]: The critical path is 390 s
 --> whole-size-not-pieces.ozen:10
  | recipe blendThenCut {
  |        ^~~~~~~~~~~~
-error TYP006 stateRequired whole-size-not-pieces.ozen:12:15-12:37 args=["cut", "x", "onion |> peel |> blend"]: state required
+error TYP006 stateRequired whole-size-not-pieces.ozen:12:15-12:37 args=["cut", "x", "onion |> peel |> blend"]: onion |> peel |> blend is not in the state that cut needs for x
 --> whole-size-not-pieces.ozen:12
  |   let cubes = onion |> peel |> blend |> cut(dice, 300 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~
-error TYP007 cutCoarser whole-size-not-pieces.ozen:12:15-12:58 args=["blended", "dice"]: cut coarser
+error TYP007 cutCoarser whole-size-not-pieces.ozen:12:15-12:58 args=["blended", "dice"]: Something cut into blended cannot be cut coarser into dice
 --> whole-size-not-pieces.ozen:12
  |   let cubes = onion |> peel |> blend |> cut(dice, 300 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning TYP040 cutLarger whole-size-not-pieces.ozen:12:15-12:58 args=["Onion", "300 mm", "70..110 mm"]: cut larger
+warning TYP040 cutLarger whole-size-not-pieces.ozen:12:15-12:58 args=["Onion", "300 mm", "70..110 mm"]: The Onion is cut to 300 mm, larger than the whole food (70..110 mm); check the size of the cut
 --> whole-size-not-pieces.ozen:12
  |   let cubes = onion |> peel |> blend |> cut(dice, 300 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath whole-size-not-pieces.ozen:14:8-14:16 args=["480 s"]: critical path
+info SCH009 criticalPath whole-size-not-pieces.ozen:14:8-14:16 args=["480 s"]: The critical path is 480 s
 --> whole-size-not-pieces.ozen:14
  | recipe cutTwice {
  |        ^~~~~~~~
-error TYP007 cutCoarser whole-size-not-pieces.ozen:16:15-16:70 args=["slice", "dice"]: cut coarser
+error TYP007 cutCoarser whole-size-not-pieces.ozen:16:15-16:70 args=["slice", "dice"]: Something cut into slice cannot be cut coarser into dice
 --> whole-size-not-pieces.ozen:16
  |   let cubes = onion |> peel |> cut(slice, 50 mm) |> cut(dice, 300 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

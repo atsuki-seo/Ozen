@@ -1,8 +1,8 @@
-error NAM017 unknownDiagnostic main.ozen:6:10-6:20 args=["nosuchHere"]: unknown diagnostic
+error NAM017 unknownDiagnostic main.ozen:6:10-6:20 args=["nosuchHere"]: There is no diagnostic named nosuchHere
 --> main.ozen:6
  |   warn: [nosuchHere]
  |          ^~~~~~~~~~
-error NAM017 unknownDiagnostic <options>:3:10-3:21 args=["nosuchThere"]: unknown diagnostic
+error NAM017 unknownDiagnostic <options>:3:10-3:21 args=["nosuchThere"]: There is no diagnostic named nosuchThere
 --> <options>:3
  |   warn: [nosuchThere]
  |          ^~~~~~~~~~~

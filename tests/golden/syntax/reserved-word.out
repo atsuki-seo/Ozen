@@ -1,4 +1,4 @@
-error SYN009 reservedWord reserved-word.ozen:2:7-2:10 args=["for"]: reserved word
+error SYN009 reservedWord reserved-word.ozen:2:7-2:10 args=["for", "a name"]: for is a reserved word and cannot be a name
 --> reserved-word.ozen:2
  |   let for = 1
  |       ^~~

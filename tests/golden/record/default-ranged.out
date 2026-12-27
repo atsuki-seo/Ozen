@@ -1,40 +1,40 @@
-error REC004 positionMissing default-ranged.ozen:5:8-5:14 args=["servings"]: position missing
+error REC004 positionMissing default-ranged.ozen:5:8-5:14 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> default-ranged.ozen:5
  | recipe sliced(servings: 2) {
  |        ^~~~~~
-error REC005 sourceMissing default-ranged.ozen:5:8-5:14 args=["sliced"]: source missing
+error REC005 sourceMissing default-ranged.ozen:5:8-5:14 args=["sliced"]: sliced has no source or no declared lines; write @source with the source and @lines on the header
 --> default-ranged.ozen:5
  | recipe sliced(servings: 2) {
  |        ^~~~~~
-info SCH009 criticalPath default-ranged.ozen:5:8-5:14 args=["330 s"]: critical path
+info SCH009 criticalPath default-ranged.ozen:5:8-5:14 args=["330 s"]: The critical path is 330 s
 --> default-ranged.ozen:5
  | recipe sliced(servings: 2) {
  |        ^~~~~~
-error REC004 positionMissing default-ranged.ozen:7:5-7:17 args=["onion"]: position missing
+error REC004 positionMissing default-ranged.ozen:7:5-7:17 args=["onion"]: onion has no position in the source; write @source, or @supplied when the source does not have it
 --> default-ranged.ozen:7
  |     onion: 1 pcs
  |     ^~~~~~~~~~~~
-error REC004 positionMissing default-ranged.ozen:8:5-8:17 args=["milk"]: position missing
+error REC004 positionMissing default-ranged.ozen:8:5-8:17 args=["milk"]: milk has no position in the source; write @source, or @supplied when the source does not have it
 --> default-ranged.ozen:8
  |     milk: 200 ml
  |     ^~~~~~~~~~~~
-error REC004 positionMissing default-ranged.ozen:10:3-10:36 args=["peel"]: position missing
+error REC004 positionMissing default-ranged.ozen:10:3-10:36 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> default-ranged.ozen:10
  |   let cut = cut(peel(onion), slice)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument default-ranged.ozen:10:13-10:36 args=["cut", "size", "3 mm"]: default argument
+error REC002 defaultArgument default-ranged.ozen:10:13-10:36 args=["cut", "size", "3 mm"]: cut takes size from its definition (3 mm); write the value, [any amount] or [unstated]
 --> default-ranged.ozen:10
  |   let cut = cut(peel(onion), slice)
  |             ^~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing default-ranged.ozen:11:3-11:15 args=["discard"]: position missing
+error REC004 positionMissing default-ranged.ozen:11:3-11:15 args=["discard"]: discard has no position in the source; write @source, or @supplied when the source does not have it
 --> default-ranged.ozen:11
  |   discard(cut)
  |   ^~~~~~~~~~~~
-error REC004 positionMissing default-ranged.ozen:12:3-12:29 args=["warmMaybe"]: position missing
+error REC004 positionMissing default-ranged.ozen:12:3-12:29 args=["warmMaybe"]: warmMaybe has no position in the source; write @source, or @supplied when the source does not have it
 --> default-ranged.ozen:12
  |   let warm = warmMaybe(milk)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument default-ranged.ozen:12:14-12:29 args=["warmMaybe", "time", "1 min"]: default argument
+error REC002 defaultArgument default-ranged.ozen:12:14-12:29 args=["warmMaybe", "time", "1 min"]: warmMaybe takes time from its definition (1 min); write the value, [any amount] or [unstated]
 --> default-ranged.ozen:12
  |   let warm = warmMaybe(milk)
  |              ^~~~~~~~~~~~~~~

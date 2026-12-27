@@ -1,30 +1,30 @@
-error NAM024 reservedName dirt-allergen-reserved.ozen:3:1-3:25 args=["allergen"]: reserved name
+error NAM024 reservedName dirt-allergen-reserved.ozen:3:1-3:25 args=["allergen"]: allergen is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> dirt-allergen-reserved.ozen:3
  | dirt allergen : Allergen
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error NAM024 reservedName dirt-allergen-reserved.ozen:4:1-9:2 args=["allergen"]: reserved name
+error NAM024 reservedName dirt-allergen-reserved.ozen:4:1-9:2 args=["allergen"]: allergen is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> dirt-allergen-reserved.ozen:4
  | recipe allergen {
  | ^~~~~~~~~~~~~~~~~
-error NAM024 reservedName dirt-allergen-reserved.ozen:10:1-12:2 args=["allergen"]: reserved name
+error NAM024 reservedName dirt-allergen-reserved.ozen:10:1-12:2 args=["allergen"]: allergen is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> dirt-allergen-reserved.ozen:10
  | options allergen {
  | ^~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity dirt-allergen-reserved.ozen:1:1-1:1 args=["reservedName"]: fixed severity
+info SAF002 fixedSeverity dirt-allergen-reserved.ozen:1:1-1:1 args=["reservedName"]: The severity of reservedName cannot be changed
 --> dirt-allergen-reserved.ozen:1
  | // args: check
  | ^
-error NAM024 reservedName dirt-allergen-reserved.ozen:3:1-3:25 args=["allergen"]: reserved name
+error NAM024 reservedName dirt-allergen-reserved.ozen:3:1-3:25 args=["allergen"]: allergen is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> dirt-allergen-reserved.ozen:3
  | dirt allergen : Allergen
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-error NAM024 reservedName dirt-allergen-reserved.ozen:4:1-9:2 args=["allergen"]: reserved name
+error NAM024 reservedName dirt-allergen-reserved.ozen:4:1-9:2 args=["allergen"]: allergen is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> dirt-allergen-reserved.ozen:4
  | recipe allergen {
  | ^~~~~~~~~~~~~~~~~
-error NAM024 reservedName dirt-allergen-reserved.ozen:10:1-12:2 args=["allergen"]: reserved name
+error NAM024 reservedName dirt-allergen-reserved.ozen:10:1-12:2 args=["allergen"]: allergen is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 --> dirt-allergen-reserved.ozen:10
  | options allergen {
  | ^~~~~~~~~~~~~~~~~~

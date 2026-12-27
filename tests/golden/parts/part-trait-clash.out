@@ -1,4 +1,4 @@
-error NAM015 partTraitClash part-trait-clash.ozen:6:5-6:10 args=["Fatty"]: part trait clash
+error NAM015 partTraitClash part-trait-clash.ozen:6:5-6:10 args=["Fatty"]: Fatty is both a part and a trait
 --> part-trait-clash.ozen:6
  |     Fatty
  |     ^~~~~

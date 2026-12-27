@@ -1,12 +1,12 @@
-error TYP029 declarationKind kind-follow-uses.ozen:16:8-16:13 args=["Onion", "trait, kind, hands", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-follow-uses.ozen:16:8-16:13 args=["Onion", "trait, kind, hands", "ingredient"]: Onion (ingredient) cannot be written here; this position takes: trait, kind, hands
 --> kind-follow-uses.ozen:16
  |   uses Onion, Pot
  |        ^~~~~
-error NAM001 undefined kind-follow-uses.ozen:21:19-21:27 args=["stovetpo"]: undefined
+error NAM001 undefined kind-follow-uses.ozen:21:19-21:27 args=["stovetpo"]: stovetpo is not defined
 --> kind-follow-uses.ozen:21
  |   uses HeatSource<stovetpo>, Pot<heatd: medium>
  |                   ^~~~~~~~
-error NAM013 unknownArgument kind-follow-uses.ozen:21:34-21:47 args=["Pot", "heatd"]: unknown argument
+error NAM013 unknownArgument kind-follow-uses.ozen:21:34-21:47 args=["Pot", "heatd"]: Pot has no argument named heatd
 --> kind-follow-uses.ozen:21
  |   uses HeatSource<stovetpo>, Pot<heatd: medium>
  |                                  ^~~~~~~~~~~~~

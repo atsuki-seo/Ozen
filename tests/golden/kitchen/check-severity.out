@@ -1,4 +1,4 @@
-warning SCH101 tooManyCooks check-severity.ozen:7:9-7:14: too many cooks
+warning SCH101 tooManyCooks check-severity.ozen:7:9-7:14: There are more cooks than the kitchen has room for
 --> check-severity.ozen:7
  | options today {
  |         ^~~~~

@@ -1,56 +1,56 @@
-info EST007 estimatesOverride wait-sum.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride wait-sum.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: The estimates of waitLimit here replace those of estimates.prelude
 --> wait-sum.ozen:2
  | property waitLimit = 2 h
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath wait-sum.ozen:3:8-3:16 args=["9480 s"]: critical path
+info SCH009 criticalPath wait-sum.ozen:3:8-3:16 args=["9480 s"]: The critical path is 9480 s
 --> wait-sum.ozen:3
  | recipe twoRests {
  |        ^~~~~~~~
-warning EST014 hazardWait wait-sum.ozen:7:16-7:34 args=["Chicken", "9000 s", "7200 s"]: hazard wait
+warning EST014 hazardWait wait-sum.ozen:7:16-7:34 args=["Chicken", "9000 s", "7200 s"]: Chicken waits 9000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:7
  |   let second = rest(first, 1.5 h)
  |                ^~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath wait-sum.ozen:9:8-9:18 args=["9480 s"]: critical path
+info SCH009 criticalPath wait-sum.ozen:9:8-9:18 args=["9480 s"]: The critical path is 9480 s
 --> wait-sum.ozen:9
  | recipe threeRests {
  |        ^~~~~~~~~~
-warning EST014 hazardWait wait-sum.ozen:14:15-14:35 args=["Chicken", "9000 s", "7200 s"]: hazard wait
+warning EST014 hazardWait wait-sum.ozen:14:15-14:35 args=["Chicken", "9000 s", "7200 s"]: Chicken waits 9000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:14
  |   let third = rest(second, 30 min)
  |               ^~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath wait-sum.ozen:16:8-16:14 args=["18480 s"]: critical path
+info SCH009 criticalPath wait-sum.ozen:16:8-16:14 args=["18480 s"]: The critical path is 18480 s
 --> wait-sum.ozen:16
  | recipe ranged {
  |        ^~~~~~
-warning EST014 hazardWait wait-sum.ozen:20:16-20:37 args=["Chicken", "9000..18000 s", "7200 s"]: hazard wait
+warning EST014 hazardWait wait-sum.ozen:20:16-20:37 args=["Chicken", "9000..18000 s", "7200 s"]: Chicken waits 9000..18000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:20
  |   let second = rest(first, 1.5..3 h)
  |                ^~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath wait-sum.ozen:22:8-22:16 args=["14880 s"]: critical path
+info SCH009 criticalPath wait-sum.ozen:22:8-22:16 args=["14880 s"]: The critical path is 14880 s
 --> wait-sum.ozen:22
  | recipe bothOver {
  |        ^~~~~~~~
-warning EST014 hazardWait wait-sum.ozen:26:16-26:32 args=["Chicken", "14400 s", "7200 s"]: hazard wait
+warning EST014 hazardWait wait-sum.ozen:26:16-26:32 args=["Chicken", "14400 s", "7200 s"]: Chicken waits 14400 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:26
  |   let second = rest(first, 1 h)
  |                ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath wait-sum.ozen:28:8-28:15 args=["22680 s"]: critical path
+info SCH009 criticalPath wait-sum.ozen:28:8-28:15 args=["22680 s"]: The critical path is 22680 s
 --> wait-sum.ozen:28
  | recipe twoRuns {
  |        ^~~~~~~
-warning EST014 hazardWait wait-sum.ozen:31:15-31:31 args=["Chicken", "10800 s", "7200 s"]: hazard wait
+warning EST014 hazardWait wait-sum.ozen:31:15-31:31 args=["Chicken", "10800 s", "7200 s"]: Chicken waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:31
  |   let first = rest(fried, 3 h)
  |               ^~~~~~~~~~~~~~~~
-warning EST014 hazardWait wait-sum.ozen:33:16-33:31 args=["Chicken", "10800 s", "7200 s"]: hazard wait
+warning EST014 hazardWait wait-sum.ozen:33:16-33:31 args=["Chicken", "10800 s", "7200 s"]: Chicken waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:33
  |   let second = rest(cold, 3 h)
  |                ^~~~~~~~~~~~~~~
-info SCH009 criticalPath wait-sum.ozen:35:8-35:18 args=["11430 s"]: critical path
+info SCH009 criticalPath wait-sum.ozen:35:8-35:18 args=["11430 s"]: The critical path is 11430 s
 --> wait-sum.ozen:35
  | recipe twoHazards {
  |        ^~~~~~~~~~
-warning EST014 hazardWait wait-sum.ozen:39:14-39:42 args=["Egg", "10800 s", "7200 s"]: hazard wait
+warning EST014 hazardWait wait-sum.ozen:39:14-39:42 args=["Egg", "10800 s", "7200 s"]: Egg waits 10800 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> wait-sum.ozen:39
  |   let both = [boiled, fried] |> rest(3 h)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~

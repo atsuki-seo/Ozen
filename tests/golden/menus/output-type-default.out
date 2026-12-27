@@ -3,11 +3,11 @@ recipe tomatoSalad
   %1 = cut(tomato, style: dice) : Tomato<form: pieces(dice, 3 mm)> 2 pcs
 menu dinner
   %1 = make tomatoSalad() : Tomato<form: pieces(dice, 3 mm)> 2 pcs
-info SCH009 criticalPath output-type-default.ozen:2:8-2:19 args=["180 s"]: critical path
+info SCH009 criticalPath output-type-default.ozen:2:8-2:19 args=["180 s"]: The critical path is 180 s
 --> output-type-default.ozen:2
  | recipe tomatoSalad {
  |        ^~~~~~~~~~~
-info SCH009 criticalPath output-type-default.ozen:6:6-6:12 args=["180 s"]: critical path
+info SCH009 criticalPath output-type-default.ozen:6:6-6:12 args=["180 s"]: The critical path is 180 s
 --> output-type-default.ozen:6
  | menu dinner {
  |      ^~~~~~

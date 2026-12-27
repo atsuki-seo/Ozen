@@ -1,56 +1,56 @@
-error REC004 positionMissing default-every-dimension.ozen:10:8-10:16 args=["servings"]: position missing
+error REC004 positionMissing default-every-dimension.ozen:10:8-10:16 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> default-every-dimension.ozen:10
  | recipe prepared(servings: 1) {
  |        ^~~~~~~~
-error REC005 sourceMissing default-every-dimension.ozen:10:8-10:16 args=["prepared"]: source missing
+error REC005 sourceMissing default-every-dimension.ozen:10:8-10:16 args=["prepared"]: prepared has no source or no declared lines; write @source with the source and @lines on the header
 --> default-every-dimension.ozen:10
  | recipe prepared(servings: 1) {
  |        ^~~~~~~~
-info SCH009 criticalPath default-every-dimension.ozen:10:8-10:16 args=["60 s"]: critical path
+info SCH009 criticalPath default-every-dimension.ozen:10:8-10:16 args=["60 s"]: The critical path is 60 s
 --> default-every-dimension.ozen:10
  | recipe prepared(servings: 1) {
  |        ^~~~~~~~
-error REC004 positionMissing default-every-dimension.ozen:11:17-11:30 args=["carrot"]: position missing
+error REC004 positionMissing default-every-dimension.ozen:11:17-11:30 args=["carrot"]: carrot has no position in the source; write @source, or @supplied when the source does not have it
 --> default-every-dimension.ozen:11
  |   ingredients { carrot: 1 pcs }
  |                 ^~~~~~~~~~~~~
-error REC004 positionMissing default-every-dimension.ozen:12:3-12:29 args=["prepare"]: position missing
+error REC004 positionMissing default-every-dimension.ozen:12:3-12:29 args=["prepare"]: prepare has no position in the source; write @source, or @supplied when the source does not have it
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "count", "2"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "count", "2"]: prepare takes count from its definition (2); write the value, [any amount] or [unstated]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~
-error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "firmness", "3 fm"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "firmness", "3 fm"]: prepare takes firmness from its definition (3 fm); write the value, [any amount] or [unstated]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~
-error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "flame", "weak"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "flame", "weak"]: prepare takes flame from its definition (weak); write the value, [any amount] or [unstated]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~
-error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "length", "1 cm"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "length", "1 cm"]: prepare takes length from its definition (1 cm); write the value, [any amount] or [unstated]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~
-error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "temp", "60 degC"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "temp", "60 degC"]: prepare takes temp from its definition (60 degC); write the value, [any amount] or [unstated]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~
-error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "time", "1 min"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "time", "1 min"]: prepare takes time from its definition (1 min); write the value, [any amount] or [unstated]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~
-error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "volume", "50 ml"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "volume", "50 ml"]: prepare takes volume from its definition (50 ml); write the value, [any amount] or [unstated]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~
-error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "weight", "10 g"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "weight", "10 g"]: prepare takes weight from its definition (10 g); write the value, [any amount] or [unstated]
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~
-error SAF007 soilServed default-every-dimension.ozen:12:14-12:29 args=["Carrot"]: soil served
+error SAF007 soilServed default-every-dimension.ozen:12:14-12:29 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> default-every-dimension.ozen:12
  |   let done = prepare(carrot)
  |              ^~~~~~~~~~~~~~~

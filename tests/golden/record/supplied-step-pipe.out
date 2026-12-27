@@ -10,7 +10,7 @@ record crackedEgg checks=off
   argument %3 time stated
   argument %3 heat stated
   duration %3 stated
-info SCH009 criticalPath supplied-step-pipe.ozen:2:8-2:18 args=["150 s"]: critical path
+info SCH009 criticalPath supplied-step-pipe.ozen:2:8-2:18 args=["150 s"]: The critical path is 150 s
 --> supplied-step-pipe.ozen:2
  | recipe crackedEgg(servings: 1) {
  |        ^~~~~~~~~~

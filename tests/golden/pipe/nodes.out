@@ -1,4 +1,4 @@
-error MAC003 nodeLimit nodes.ozen:2:20-2:20 args=["6"]: node limit
+error MAC003 nodeLimit nodes.ozen:2:20-2:20 args=["6"]: The node limit (6) was reached
 --> nodes.ozen:2
  | property batches = 5 / 2 |> ceil
  |                    ^

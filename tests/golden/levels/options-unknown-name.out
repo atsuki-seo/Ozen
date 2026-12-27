@@ -1,38 +1,38 @@
-info SCH009 criticalPath options-unknown-name.ozen:3:8-3:13 args=["120 s"]: critical path
+info SCH009 criticalPath options-unknown-name.ozen:3:8-3:13 args=["120 s"]: The critical path is 120 s
 --> options-unknown-name.ozen:3
  | recipe salad {
  |        ^~~~~
-warning TYP003 vagueAmount options-unknown-name.ozen:4:23-4:35 args=["salt"]: vague amount
+warning TYP003 vagueAmount options-unknown-name.ozen:4:23-4:35 args=["salt"]: The amount of salt is vague
 --> options-unknown-name.ozen:4
  |   ingredients { salt: [any amount] }
  |                       ^~~~~~~~~~~~
-error NAM017 unknownDiagnostic options-unknown-name.ozen:8:11-8:21 args=["vagueAmout"]: unknown diagnostic
+error NAM017 unknownDiagnostic options-unknown-name.ozen:8:11-8:21 args=["vagueAmout"]: There is no diagnostic named vagueAmout
 --> options-unknown-name.ozen:8
  |   allow: [vagueAmout]
  |           ^~~~~~~~~~
-error NAM017 unknownDiagnostic options-unknown-name.ozen:9:23-9:33 args=["unusedValu"]: unknown diagnostic
+error NAM017 unknownDiagnostic options-unknown-name.ozen:9:23-9:33 args=["unusedValu"]: There is no diagnostic named unusedValu
 --> options-unknown-name.ozen:9
  |   warn: [vagueAmount, unusedValu]
  |                       ^~~~~~~~~~
-error NAM017 unknownDiagnostic options-unknown-name.ozen:12:10-12:20 args=["nosuchName"]: unknown diagnostic
+error NAM017 unknownDiagnostic options-unknown-name.ozen:12:10-12:20 args=["nosuchName"]: There is no diagnostic named nosuchName
 --> options-unknown-name.ozen:12
  |   deny: [nosuchName]
  |          ^~~~~~~~~~
 result error errors=3 warnings=1 infos=1
 exit 1
-warning TYP003 vagueAmount options-unknown-name.ozen:4:23-4:35 args=["salt"]: vague amount
+warning TYP003 vagueAmount options-unknown-name.ozen:4:23-4:35 args=["salt"]: The amount of salt is vague
 --> options-unknown-name.ozen:4
  |   ingredients { salt: [any amount] }
  |                       ^~~~~~~~~~~~
-error NAM017 unknownDiagnostic options-unknown-name.ozen:8:11-8:21 args=["vagueAmout"]: unknown diagnostic
+error NAM017 unknownDiagnostic options-unknown-name.ozen:8:11-8:21 args=["vagueAmout"]: There is no diagnostic named vagueAmout
 --> options-unknown-name.ozen:8
  |   allow: [vagueAmout]
  |           ^~~~~~~~~~
-error NAM017 unknownDiagnostic options-unknown-name.ozen:9:23-9:33 args=["unusedValu"]: unknown diagnostic
+error NAM017 unknownDiagnostic options-unknown-name.ozen:9:23-9:33 args=["unusedValu"]: There is no diagnostic named unusedValu
 --> options-unknown-name.ozen:9
  |   warn: [vagueAmount, unusedValu]
  |                       ^~~~~~~~~~
-error NAM017 unknownDiagnostic options-unknown-name.ozen:12:10-12:20 args=["nosuchName"]: unknown diagnostic
+error NAM017 unknownDiagnostic options-unknown-name.ozen:12:10-12:20 args=["nosuchName"]: There is no diagnostic named nosuchName
 --> options-unknown-name.ozen:12
  |   deny: [nosuchName]
  |          ^~~~~~~~~~

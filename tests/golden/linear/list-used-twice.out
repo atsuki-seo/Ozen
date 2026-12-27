@@ -1,16 +1,16 @@
-info SCH009 criticalPath list-used-twice.ozen:2:8-2:12 args=["300 s"]: critical path
+info SCH009 criticalPath list-used-twice.ozen:2:8-2:12 args=["300 s"]: The critical path is 300 s
 --> list-used-twice.ozen:2
  | recipe stew(servings: 1) {
  |        ^~~~
-error LIN006 unended list-used-twice.ozen:9:7-9:11 args=["stew", "Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>"]: unended
+error LIN006 unended list-used-twice.ozen:9:7-9:11 args=["stew", "Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>"]: stew (Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>) never ends: serve it, give it to a step, store it or discard it
 --> list-used-twice.ozen:9
  |   let stew = combine(both)
  |       ^~~~
-error SAF001 undercooked list-used-twice.ozen:10:15-10:28 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked list-used-twice.ozen:10:15-10:28 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> list-used-twice.ozen:10
  |   let again = combine(both)
  |               ^~~~~~~~~~~~~
-error LIN001 doubleUse list-used-twice.ozen:10:23-10:27 args=["diced"] firstUse list-used-twice.ozen:9:22-9:26: double use
+error LIN001 doubleUse list-used-twice.ozen:10:23-10:27 args=["diced"] firstUse list-used-twice.ozen:9:22-9:26: diced is used twice
 --> list-used-twice.ozen:10
  |   let again = combine(both)
  |                       ^~~~

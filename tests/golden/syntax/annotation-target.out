@@ -1,16 +1,16 @@
-info SCH009 criticalPath annotation-target.ozen:1:8-1:13 args=["1800 s"]: critical path
+info SCH009 criticalPath annotation-target.ozen:1:8-1:13 args=["1800 s"]: The critical path is 1800 s
 --> annotation-target.ozen:1
  | recipe gohan {
  |        ^~~~~
-error TYP017 annotationTarget annotation-target.ozen:3:24-3:35 args=["unattended"]: annotation target
+error TYP017 annotationTarget annotation-target.ozen:3:24-3:35 args=["unattended"]: @unattended cannot be attached here
 --> annotation-target.ozen:3
  |   let saltAmount = 5 g @unattended
  |                        ^~~~~~~~~~~
-error SAF001 undercooked annotation-target.ozen:4:16-4:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked annotation-target.ozen:4:16-4:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> annotation-target.ozen:4
  |   let soaked = soak(rice) @unattended
  |                ^~~~~~~~~~
-error TYP017 annotationTarget annotation-target.ozen:4:27-4:38 args=["unattended"]: annotation target
+error TYP017 annotationTarget annotation-target.ozen:4:27-4:38 args=["unattended"]: @unattended cannot be attached here
 --> annotation-target.ozen:4
  |   let soaked = soak(rice) @unattended
  |                           ^~~~~~~~~~~

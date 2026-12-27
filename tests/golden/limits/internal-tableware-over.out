@@ -1,12 +1,12 @@
-error MAC005 internalLimit internal-tableware-over.ozen:1:1-1:1 args=["tableware", "9999"]: internal limit
+error MAC005 internalLimit internal-tableware-over.ozen:1:1-1:1 args=["tableware", "9999"]: This input reaches the limit tableware of 9999 inside the checker, so the result is not complete
 --> internal-tableware-over.ozen:1
  | // args: check --entry dinner --kitchen home
  | ^
-info ASM007 provisionalValue internal-tableware-over.ozen:5:5-5:43 args=["plate"]: provisional value
+info ASM007 provisionalValue internal-tableware-over.ozen:5:5-5:43 args=["plate"]: The time to plate is a provisional value
 --> internal-tableware-over.ozen:5
  |     plate perPerson on FlatPlate { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error KIT003 vesselShortage internal-tableware-over.ozen:5:5-5:43 args=["FlatPlate", "2", "0"]: vessel shortage
+error KIT003 vesselShortage internal-tableware-over.ozen:5:5-5:43 args=["FlatPlate", "2", "0"]: Not enough FlatPlate (needs 2, has 0)
 --> internal-tableware-over.ozen:5
  |     plate perPerson on FlatPlate { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

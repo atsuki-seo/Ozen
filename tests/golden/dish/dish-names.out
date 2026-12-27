@@ -1,20 +1,20 @@
-error TYP029 declarationKind dish-names.ozen:8:9-8:13 args=["Soup", "ingredient, alias", "dish"]: declaration kind
+error TYP029 declarationKind dish-names.ozen:8:9-8:13 args=["Soup", "ingredient, alias", "dish"]: Soup (dish) cannot be written here; this position takes: ingredient, alias
 --> dish-names.ozen:8
  |   food: Soup
  |         ^~~~
-error TYP029 declarationKind dish-names.ozen:9:19-9:23 args=["Soup", "ingredient, alias, trait", "dish"]: declaration kind
+error TYP029 declarationKind dish-names.ozen:9:19-9:23 args=["Soup", "ingredient, alias, trait", "dish"]: Soup (dish) cannot be written here; this position takes: ingredient, alias, trait
 --> dish-names.ozen:9
  |   concentration { Soup: 1..2 % }
  |                   ^~~~
-error TYP029 declarationKind dish-names.ozen:10:29-10:33 args=["Soup", "ingredient, alias, trait", "dish"]: declaration kind
+error TYP029 declarationKind dish-names.ozen:10:29-10:33 args=["Soup", "ingredient, alias, trait", "dish"]: Soup (dish) cannot be written here; this position takes: ingredient, alias, trait
 --> dish-names.ozen:10
  |   check OZN901 little: mass(Soup) <= 1 g
  |                             ^~~~
-info SCH009 criticalPath dish-names.ozen:15:8-15:12 args=["0 s"]: critical path
+info SCH009 criticalPath dish-names.ozen:15:8-15:12 args=["0 s"]: The critical path is 0 s
 --> dish-names.ozen:15
  | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
  |        ^~~~
-info ASM012 massUnknown dish-names.ozen:15:42-15:46 args=["Buri", "pair"]: mass unknown
+info ASM012 massUnknown dish-names.ozen:15:42-15:46 args=["Buri", "pair"]: The mass of Buri is not known, so the shares by mass of pair and the checks of its dish that read a mass are not judged; write its amount by weight, or give it a weight per piece
 --> dish-names.ozen:15
  | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
  |                                          ^~~~
@@ -22,19 +22,21 @@ warning OZN902 forMany dish-names.ozen:15:42-15:46: for many
 --> dish-names.ozen:15
  | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
  |                                          ^~~~
-error TYP019 outputMismatch dish-names.ozen:15:42-15:46 args=["pair", "Buri<back>"]: output mismatch
+error TYP019 outputMismatch dish-names.ozen:15:42-15:46 args=["pair", "Buri<back>"]: The output type of pair differs from its result (Buri<back>)
 --> dish-names.ozen:15
  | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
  |                                          ^~~~
-error TYP026 containsMismatch dish-names.ozen:15:42-15:46 args=["pair", "contains Onion", "Buri<back>"]: contains mismatch
+error TYP026 containsMismatch dish-names.ozen:15:42-15:46 args=["pair", "contains Onion", "Buri<back>"]: The result of pair does not match contains Onion (Buri<back>)
 --> dish-names.ozen:15
  | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
  |                                          ^~~~
-error TYP041 concentrationMismatch dish-names.ozen:15:42-15:46 args=["pair", "Salt", "0.5..1.2 %", "0 %", "definite"] via dish-names.ozen:20:30-20:51: concentration mismatch
+error TYP041 concentrationMismatch dish-names.ozen:15:42-15:46 args=["pair", "Salt", "0.5..1.2 %", "0 %", "definite"] via dish-names.ozen:20:30-20:51: { $arg5 ->
+    [possible] In pair, the share of Salt by mass is 0 %, which may fall outside the dish's 0.5..1.2 %; narrow the amounts, or widen the range
+   *[definite] In pair, the share of Salt by mass is 0 %, not within the dish's 0.5..1.2 %; change the amounts or the range
 --> dish-names.ozen:15
  | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
  |                                          ^~~~
-info SCH009 criticalPath dish-names.ozen:18:6-18:12 args=["0 s"]: critical path
+info SCH009 criticalPath dish-names.ozen:18:6-18:12 args=["0 s"]: The critical path is 0 s
 --> dish-names.ozen:18
  | menu dinner {
  |      ^~~~~~

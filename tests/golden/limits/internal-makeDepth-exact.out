@@ -1,76 +1,76 @@
-info SCH009 criticalPath internal-makeDepth-exact.ozen:2:8-2:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:2:8-2:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:2
  | recipe r0(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:5:8-5:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:5:8-5:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:5
  | recipe r1(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:8:8-8:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:8:8-8:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:8
  | recipe r2(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:11:8-11:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:11:8-11:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:11
  | recipe r3(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:14:8-14:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:14:8-14:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:14
  | recipe r4(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:17:8-17:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:17:8-17:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:17
  | recipe r5(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:20:8-20:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:20:8-20:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:20
  | recipe r6(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:23:8-23:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:23:8-23:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:23
  | recipe r7(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:26:8-26:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:26:8-26:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:26
  | recipe r8(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:29:8-29:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:29:8-29:10 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:29
  | recipe r9(servings: 1) {
  |        ^~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:32:8-32:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:32:8-32:11 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:32
  | recipe r10(servings: 1) {
  |        ^~~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:35:8-35:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:35:8-35:11 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:35
  | recipe r11(servings: 1) {
  |        ^~~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:38:8-38:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:38:8-38:11 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:38
  | recipe r12(servings: 1) {
  |        ^~~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:41:8-41:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:41:8-41:11 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:41
  | recipe r13(servings: 1) {
  |        ^~~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:44:8-44:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:44:8-44:11 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:44
  | recipe r14(servings: 1) {
  |        ^~~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:47:8-47:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:47:8-47:11 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:47
  | recipe r15(servings: 1) {
  |        ^~~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:50:8-50:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:50:8-50:11 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:50
  | recipe r16(servings: 1) {
  |        ^~~
-info SCH009 criticalPath internal-makeDepth-exact.ozen:53:8-53:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:53:8-53:11 args=["60 s"]: The critical path is 60 s
 --> internal-makeDepth-exact.ozen:53
  | recipe r17(servings: 1) {
  |        ^~~
-info EST016 heatingNotJudged internal-makeDepth-exact.ozen:55:14-55:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged internal-makeDepth-exact.ozen:55:14-55:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> internal-makeDepth-exact.ozen:55
  |   let done = simmer(dashi, 1 min)
  |              ^~~~~~~~~~~~~~~~~~~~

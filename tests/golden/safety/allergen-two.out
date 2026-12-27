@@ -10,11 +10,11 @@ ir lunch
   %4 = op mix %3 : Mixture<contains Chapati, contains Water> -> Mixture<contains Chapati, contains Water> 150 g with Allergen<milk>, Allergen<wheat>, RawEdible [hands, MixingBowl; 30..120 s]
   wave 1
   %5 = plate perPerson %4 dish=wrap on Bowl [hands, Vessel; 18..60 s]
-error SAF004 allergen allergen-two.ozen:16:16-16:48 args=["milk", "dish"]: allergen
+error SAF004 allergen allergen-two.ozen:16:16-16:48 args=["milk", "dish"]: milk may get mixed in
 --> allergen-two.ozen:16
  |   serve main { plate perPerson on Bowl { dish } }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-two.ozen:16:16-16:48 args=["wheat", "dish"]: allergen
+error SAF004 allergen allergen-two.ozen:16:16-16:48 args=["wheat", "dish"]: wheat may get mixed in
 --> allergen-two.ozen:16
  |   serve main { plate perPerson on Bowl { dish } }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,8 +1,8 @@
-error TYP013 axisValue hazard-no-doneness.ozen:1:12-1:17 args=["doneness", "done"]: axis value
+error TYP013 axisValue hazard-no-doneness.ozen:1:12-1:17 args=["doneness", "done"]: doneness has no value done
 --> hazard-no-doneness.ozen:1
  | ingredient Offal : Hazard {
  |            ^~~~~
-info SCH009 criticalPath hazard-no-doneness.ozen:12:8-12:11 args=["60 s"]: critical path
+info SCH009 criticalPath hazard-no-doneness.ozen:12:8-12:11 args=["60 s"]: The critical path is 60 s
 --> hazard-no-doneness.ozen:12
  | recipe roe {
  |        ^~~

@@ -1,8 +1,8 @@
-info EST016 heatingNotJudged allergen-angle.ozen:9:16-9:63 args=["boil", "UdonB", "done"]: heating not judged
+info EST016 heatingNotJudged allergen-angle.ozen:9:16-9:63 args=["boil", "UdonB", "done"]: boil is not checked against the estimates for UdonB at done, for which they have no heating data; check that it is cooked through
 --> allergen-angle.ozen:9
  |   let boiled = noodles |> boil(boilWater(boilingWater), 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-angle.ozen:13:16-13:48 args=["wheat", "bowl"]: allergen
+error SAF004 allergen allergen-angle.ozen:13:16-13:48 args=["wheat", "bowl"]: wheat may get mixed in
 --> allergen-angle.ozen:13
  |   serve main { plate perPerson on Bowl { bowl } }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

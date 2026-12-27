@@ -1,8 +1,8 @@
-error TYP013 axisValue options-field-type.ozen:3:14-3:19 args=["EstimatesMode", "maybe"]: axis value
+error TYP013 axisValue options-field-type.ozen:3:14-3:19 args=["EstimatesMode", "maybe"]: EstimatesMode has no value maybe
 --> options-field-type.ozen:3
  |   estimates: maybe
  |              ^~~~~
-error SAF001 undercooked options-field-type.ozen:9:16-9:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked options-field-type.ozen:9:16-9:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> options-field-type.ozen:9
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

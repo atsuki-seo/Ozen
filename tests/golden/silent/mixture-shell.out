@@ -1,8 +1,8 @@
-info SCH009 criticalPath mixture-shell.ozen:2:8-2:16 args=["180 s"]: critical path
+info SCH009 criticalPath mixture-shell.ozen:2:8-2:16 args=["180 s"]: The critical path is 180 s
 --> mixture-shell.ozen:2
  | recipe friedEgg {
  |        ^~~~~~~~
-error TYP006 stateRequired mixture-shell.ozen:7:7-7:26 args=["fry", "x", "combine([egg, oil])"]: state required
+error TYP006 stateRequired mixture-shell.ozen:7:7-7:26 args=["fry", "x", "combine([egg, oil])"]: combine([egg, oil]) is not in the state that fry needs for x
 --> mixture-shell.ozen:7
  |   fry(combine([egg, oil]), 3 min)
  |       ^~~~~~~~~~~~~~~~~~~

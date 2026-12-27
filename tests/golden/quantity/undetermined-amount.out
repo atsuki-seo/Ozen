@@ -1,16 +1,16 @@
-info SCH009 criticalPath undetermined-amount.ozen:2:8-2:12 args=["300 s"]: critical path
+info SCH009 criticalPath undetermined-amount.ozen:2:8-2:12 args=["300 s"]: The critical path is 300 s
 --> undetermined-amount.ozen:2
  | recipe soup {
  |        ^~~~
-error TYP034 undeterminedValue undetermined-amount.ozen:4:12-4:19 args=["1/0 pcs"]: undetermined value
+error TYP034 undeterminedValue undetermined-amount.ozen:4:12-4:19 args=["1/0 pcs"]: The value of 1/0 pcs cannot be determined (a division by zero, or a unit whose size is not above 0)
 --> undetermined-amount.ozen:4
  |     onion: 1/0 pcs
  |            ^~~~~~~
-error TYP034 undeterminedValue undetermined-amount.ozen:5:12-5:18 args=["1/0 ml"]: undetermined value
+error TYP034 undeterminedValue undetermined-amount.ozen:5:12-5:18 args=["1/0 ml"]: The value of 1/0 ml cannot be determined (a division by zero, or a unit whose size is not above 0)
 --> undetermined-amount.ozen:5
  |     dashi: 1/0 ml
  |            ^~~~~~
-info EST016 heatingNotJudged undetermined-amount.ozen:9:16-9:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged undetermined-amount.ozen:9:16-9:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> undetermined-amount.ozen:9
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~

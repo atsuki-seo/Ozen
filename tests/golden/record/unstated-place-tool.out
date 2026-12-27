@@ -1,24 +1,24 @@
-error REC004 positionMissing unstated-place-tool.ozen:5:8-5:13 args=["servings"]: position missing
+error REC004 positionMissing unstated-place-tool.ozen:5:8-5:13 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place-tool.ozen:5
  | recipe broth(servings: 1) {
  |        ^~~~~
-error REC005 sourceMissing unstated-place-tool.ozen:5:8-5:13 args=["broth"]: source missing
+error REC005 sourceMissing unstated-place-tool.ozen:5:8-5:13 args=["broth"]: broth has no source or no declared lines; write @source with the source and @lines on the header
 --> unstated-place-tool.ozen:5
  | recipe broth(servings: 1) {
  |        ^~~~~
-info SCH009 criticalPath unstated-place-tool.ozen:5:8-5:13 args=["60 s"]: critical path
+info SCH009 criticalPath unstated-place-tool.ozen:5:8-5:13 args=["60 s"]: The critical path is 60 s
 --> unstated-place-tool.ozen:5
  | recipe broth(servings: 1) {
  |        ^~~~~
-error REC004 positionMissing unstated-place-tool.ozen:6:17-6:30 args=["dashi"]: position missing
+error REC004 positionMissing unstated-place-tool.ozen:6:17-6:30 args=["dashi"]: dashi has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place-tool.ozen:6
  |   ingredients { dashi: 200 ml }
  |                 ^~~~~~~~~~~~~
-error REC004 positionMissing unstated-place-tool.ozen:7:3-7:48 args=["warmIn"]: position missing
+error REC004 positionMissing unstated-place-tool.ozen:7:3-7:48 args=["warmIn"]: warmIn has no position in the source; write @source, or @supplied when the source does not have it
 --> unstated-place-tool.ozen:7
  |   let warmed = warmIn(dashi, [unstated], 1 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace unstated-place-tool.ozen:7:30-7:40: unstated place
+error TYP024 unstatedPlace unstated-place-tool.ozen:7:30-7:40: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> unstated-place-tool.ozen:7
  |   let warmed = warmIn(dashi, [unstated], 1 min)
  |                              ^~~~~~~~~~

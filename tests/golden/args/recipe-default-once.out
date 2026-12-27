@@ -1,8 +1,8 @@
-info SCH009 criticalPath recipe-default-once.ozen:1:8-1:12 args=["0 s"]: critical path
+info SCH009 criticalPath recipe-default-once.ozen:1:8-1:12 args=["0 s"]: The critical path is 0 s
 --> recipe-default-once.ozen:1
  | recipe soup(t: Time = 3 ml) {
  |        ^~~~
-error TYP001 dimension recipe-default-once.ozen:1:23-1:27 args=["Volume", "Time"]: dimension
+error TYP001 dimension recipe-default-once.ozen:1:23-1:27 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> recipe-default-once.ozen:1
  | recipe soup(t: Time = 3 ml) {
  |                       ^~~~

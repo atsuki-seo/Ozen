@@ -1,4 +1,4 @@
-error PKG007 requiresIncompatible package.ozen:4:5-4:15 args=["std", "1.0", "{{STD_VERSION}}"]: requires incompatible
+error PKG007 requiresIncompatible package.ozen:4:5-4:15 args=["std", "1.0", "{{STD_VERSION}}"]: std 1.0 is not compatible with {{STD_VERSION}}
 --> package.ozen:4
  |     std: "1.0"
  |     ^~~~~~~~~~

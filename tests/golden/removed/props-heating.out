@@ -1,4 +1,6 @@
-error SYN018 removedSyntax props-heating.ozen:6:5-6:12 args=["props.heating", "estimates"]: removed syntax
+error SYN018 removedSyntax props-heating.ozen:6:5-6:12 args=["props.heating", "estimates"]: { $arg2 ->
+    [none] props.heating is no longer part of the language, and nothing replaces it
+   *[other] props.heating is no longer part of the language; use estimates instead
 --> props-heating.ozen:6
  |     heating {
  |     ^~~~~~~

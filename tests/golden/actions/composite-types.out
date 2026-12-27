@@ -1,8 +1,8 @@
-info SCH009 criticalPath composite-types.ozen:6:8-6:17 args=["120 s"]: critical path
+info SCH009 criticalPath composite-types.ozen:6:8-6:17 args=["120 s"]: The critical path is 120 s
 --> composite-types.ozen:6
  | recipe onionPrep {
  |        ^~~~~~~~~
-error TYP019 outputMismatch composite-types.ozen:8:17-8:32 args=["halfPrep", "Onion<skin: removed>"]: output mismatch
+error TYP019 outputMismatch composite-types.ozen:8:17-8:32 args=["halfPrep", "Onion<skin: removed>"]: The output type of halfPrep differs from its result (Onion<skin: removed>)
 --> composite-types.ozen:8
  |   let prepped = halfPrep(onion)
  |                 ^~~~~~~~~~~~~~~

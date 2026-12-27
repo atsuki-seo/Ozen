@@ -1,16 +1,16 @@
-info SCH009 criticalPath supplied-twice.ozen:5:8-5:13 args=["420 s"]: critical path
+info SCH009 criticalPath supplied-twice.ozen:5:8-5:13 args=["420 s"]: The critical path is 420 s
 --> supplied-twice.ozen:5
  | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) {
  |        ^~~~~
-error REC004 positionMissing supplied-twice.ozen:8:5-8:100 args=["salt"]: position missing
+error REC004 positionMissing supplied-twice.ozen:8:5-8:100 args=["salt"]: salt has no position in the source; write @source, or @supplied when the source does not have it
 --> supplied-twice.ozen:8
  |     salt: Salt 1 g @supplied(ingredient, reason: "not listed") @supplied(amount, reason: "a pinch")
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument supplied-twice.ozen:8:64-8:100 args=["salt", "supplied"]: duplicate argument
+error NAM014 duplicateArgument supplied-twice.ozen:8:64-8:100 args=["salt", "supplied"]: supplied of salt is written twice
 --> supplied-twice.ozen:8
  |     salt: Salt 1 g @supplied(ingredient, reason: "not listed") @supplied(amount, reason: "a pinch")
  |                                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged supplied-twice.ozen:10:16-10:60 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged supplied-twice.ozen:10:16-10:60 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> supplied-twice.ozen:10
  |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

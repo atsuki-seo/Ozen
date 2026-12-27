@@ -1,60 +1,60 @@
-error NAM001 undefined annotation-args.ozen:4:23-4:34 args=["nosuchNotes"]: undefined
+error NAM001 undefined annotation-args.ozen:4:23-4:34 args=["nosuchNotes"]: nosuchNotes is not defined
 --> annotation-args.ozen:4
  |   takes 2 min @source(nosuchNotes)
  |                       ^~~~~~~~~~~
-info SCH009 criticalPath annotation-args.ozen:7:8-7:12 args=["360 s"]: critical path
+info SCH009 criticalPath annotation-args.ozen:7:8-7:12 args=["360 s"]: The critical path is 360 s
 --> annotation-args.ozen:7
  | recipe soup(servings: Count = 2) {
  |        ^~~~
-error TYP001 dimension annotation-args.ozen:12:41-12:45 args=["Mass", "Time"]: dimension
+error TYP001 dimension annotation-args.ozen:12:41-12:45 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> annotation-args.ozen:12
  |   let whipped = fluff(cream) @useWithin(10 g)
  |                                         ^~~~
-info EST016 heatingNotJudged annotation-args.ozen:13:16-13:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-args.ozen:13:16-13:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-args.ozen:13
  |   let boiled = simmer(dashi, 5 min) @useWithin
  |                ^~~~~~~~~~~~~~~~~~~~
-error NAM012 arity annotation-args.ozen:13:37-13:47 args=["useWithin", "time"]: arity
+error NAM012 arity annotation-args.ozen:13:37-13:47 args=["useWithin", "time"]: useWithin is missing the argument time
 --> annotation-args.ozen:13
  |   let boiled = simmer(dashi, 5 min) @useWithin
  |                                     ^~~~~~~~~~
-warning SCH010 serveWithinMissed annotation-args.ozen:16:35-16:75 args=["both @keepWarm(on: Stove, until: 30 min)", "60 s", "5 s"]: serve within missed
+warning SCH010 serveWithinMissed annotation-args.ozen:16:35-16:75 args=["both @keepWarm(on: Stove, until: 30 min)", "60 s", "5 s"]: both @keepWarm(on: Stove, until: 30 min) waits 60 s before serving, over its limit of 5 s
 --> annotation-args.ozen:16
  |     plate perPerson on SoupBowl { both @keepWarm(on: Stove, until: 30 min) } @serveWithin(5 ml)
  |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM013 unknownArgument annotation-args.ozen:16:61-16:74 args=["keepWarm", "until"]: unknown argument
+error NAM013 unknownArgument annotation-args.ozen:16:61-16:74 args=["keepWarm", "until"]: keepWarm has no argument named until
 --> annotation-args.ozen:16
  |     plate perPerson on SoupBowl { both @keepWarm(on: Stove, until: 30 min) } @serveWithin(5 ml)
  |                                                             ^~~~~~~~~~~~~
-error TYP001 dimension annotation-args.ozen:16:91-16:95 args=["Volume", "Time"]: dimension
+error TYP001 dimension annotation-args.ozen:16:91-16:95 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> annotation-args.ozen:16
  |     plate perPerson on SoupBowl { both @keepWarm(on: Stove, until: 30 min) } @serveWithin(5 ml)
  |                                                                                           ^~~~
-info SCH009 criticalPath annotation-args.ozen:19:8-19:12 args=["360 s"]: critical path
+info SCH009 criticalPath annotation-args.ozen:19:8-19:12 args=["360 s"]: The critical path is 360 s
 --> annotation-args.ozen:19
  | recipe stew(servings: Count = 2) {
  |        ^~~~
-info EST016 heatingNotJudged annotation-args.ozen:23:16-23:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-args.ozen:23:16-23:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-args.ozen:23
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~
-error NAM012 arity annotation-args.ozen:25:42-25:64 args=["keepWarm", "on"]: arity
+error NAM012 arity annotation-args.ozen:25:42-25:64 args=["keepWarm", "on"]: keepWarm is missing the argument on
 --> annotation-args.ozen:25
  |     plate perPerson on SoupBowl { boiled @keepWarm(max: 30 min) }
  |                                          ^~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath annotation-args.ozen:28:8-28:13 args=["360 s"]: critical path
+info SCH009 criticalPath annotation-args.ozen:28:8-28:13 args=["360 s"]: The critical path is 360 s
 --> annotation-args.ozen:28
  | recipe broth(servings: Count = 2) {
  |        ^~~~~
-info EST016 heatingNotJudged annotation-args.ozen:32:16-32:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-args.ozen:32:16-32:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-args.ozen:32
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~
-warning SCH010 serveWithinMissed annotation-args.ozen:34:35-34:41 args=["boiled", "60 s", "30 s"]: serve within missed
+warning SCH010 serveWithinMissed annotation-args.ozen:34:35-34:41 args=["boiled", "60 s", "30 s"]: boiled waits 60 s before serving, over its limit of 30 s
 --> annotation-args.ozen:34
  |     plate perPerson on SoupBowl { boiled } @keepWarm(on: Stove, max: 30 g)
  |                                   ^~~~~~
-error TYP001 dimension annotation-args.ozen:34:70-34:74 args=["Mass", "Time"]: dimension
+error TYP001 dimension annotation-args.ozen:34:70-34:74 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> annotation-args.ozen:34
  |     plate perPerson on SoupBowl { boiled } @keepWarm(on: Stove, max: 30 g)
  |                                                                      ^~~~

@@ -2,7 +2,7 @@ recipe glazed
   salt : Salt 2 g
   onion : Onion 1 pcs
   %1 = glaze(salt, onion) : Onion<browning: light> 1 pcs
-info SCH009 criticalPath out-second-param.ozen:5:8-5:14 args=["60 s"]: critical path
+info SCH009 criticalPath out-second-param.ozen:5:8-5:14 args=["60 s"]: The critical path is 60 s
 --> out-second-param.ozen:5
  | recipe glazed {
  |        ^~~~~~

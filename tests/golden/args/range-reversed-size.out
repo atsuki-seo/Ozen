@@ -1,12 +1,12 @@
-info SCH009 criticalPath range-reversed-size.ozen:2:8-2:13 args=["300 s"]: critical path
+info SCH009 criticalPath range-reversed-size.ozen:2:8-2:13 args=["300 s"]: The critical path is 300 s
 --> range-reversed-size.ozen:2
  | recipe salad {
  |        ^~~~~
-error TYP033 reversedRange range-reversed-size.ozen:7:41-7:51 args=["5 mm..3 mm"]: reversed range
+error TYP033 reversedRange range-reversed-size.ozen:7:41-7:51 args=["5 mm..3 mm"]: The range 5 mm..3 mm runs from high to low; write the smaller end first
 --> range-reversed-size.ozen:7
  |   let diced = cut(cucumber, dice, size: 5 mm..3 mm)
  |                                         ^~~~~~~~~~
-error TYP043 foodArithmetic range-reversed-size.ozen:10:19-10:37 args=["+", "Food"]: food arithmetic
+error TYP043 foodArithmetic range-reversed-size.ozen:10:19-10:37 args=["+", "Food"]: + does not combine foods; use mix([a, b]) or another action
 --> range-reversed-size.ozen:10
  |   let mixed = mix(diced + carrotDice)
  |                   ^~~~~~~~~~~~~~~~~~

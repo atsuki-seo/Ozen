@@ -1,4 +1,4 @@
-info ASM007 provisionalValue level-2.ozen:2:35-2:53 args=["plate"]: provisional value
+info ASM007 provisionalValue level-2.ozen:2:35-2:53 args=["plate"]: The time to plate is a provisional value
 --> level-2.ozen:2
  | recipe curry(servings: Count = 4) @vessel(DeepPlate) {
  |                                   ^~~~~~~~~~~~~~~~~~

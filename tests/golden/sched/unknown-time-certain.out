@@ -1,46 +1,46 @@
-info ASM007 provisionalValue unknown-time-certain.ozen:5:16-5:29 args=["wash"]: provisional value
+info ASM007 provisionalValue unknown-time-certain.ozen:5:16-5:29 args=["wash"]: The time to wash is a provisional value
 --> unknown-time-certain.ozen:5
  |   let washed = wash(lettuce)
  |                ^~~~~~~~~~~~~
-info ASM007 provisionalValue unknown-time-certain.ozen:9:14-9:27 args=["peel"]: provisional value
+info ASM007 provisionalValue unknown-time-certain.ozen:9:14-9:27 args=["peel"]: The time to peel is a provisional value
 --> unknown-time-certain.ozen:9
  |   let soft = onion |> peel |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~
-warning SCH012 durationUnknown unknown-time-certain.ozen:9:14-9:62 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown unknown-time-certain.ozen:9:14-9:62 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> unknown-time-certain.ozen:9
  |   let soft = onion |> peel |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue unknown-time-certain.ozen:15:5-15:51 args=["plate"]: provisional value
+info ASM007 provisionalValue unknown-time-certain.ozen:15:5-15:51 args=["plate"]: The time to plate is a provisional value
 --> unknown-time-certain.ozen:15
  |     plate perPerson on SmallBowl { cold } @chilled
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SCH005 capacityShortage unknown-time-certain.ozen:15:5-15:51 args=["Fridge", "1", "0"]: capacity shortage
+error SCH005 capacityShortage unknown-time-certain.ozen:15:5-15:51 args=["Fridge", "1", "0"]: Not enough Fridge (needs 1, has 0)
 --> unknown-time-certain.ozen:15
  |     plate perPerson on SmallBowl { cold } @chilled
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=1 infos=3
 exit 1
-info ASM007 provisionalValue unknown-time-certain.ozen:5:16-5:29 args=["wash"]: provisional value
+info ASM007 provisionalValue unknown-time-certain.ozen:5:16-5:29 args=["wash"]: The time to wash is a provisional value
 --> unknown-time-certain.ozen:5
  |   let washed = wash(lettuce)
  |                ^~~~~~~~~~~~~
-info ASM007 provisionalValue unknown-time-certain.ozen:9:14-9:27 args=["peel"]: provisional value
+info ASM007 provisionalValue unknown-time-certain.ozen:9:14-9:27 args=["peel"]: The time to peel is a provisional value
 --> unknown-time-certain.ozen:9
  |   let soft = onion |> peel |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~
-info ASM010 estimatedDuration unknown-time-certain.ozen:9:14-9:62 args=["simmer", "2580..6570 s", "heating"]: estimated duration
+info ASM010 estimatedDuration unknown-time-certain.ozen:9:14-9:62 args=["simmer", "2580..6570 s", "heating"]: The time of simmer is estimated as 2580..6570 s by heating
 --> unknown-time-certain.ozen:9
  |   let soft = onion |> peel |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue unknown-time-certain.ozen:15:5-15:51 args=["plate"]: provisional value
+info ASM007 provisionalValue unknown-time-certain.ozen:15:5-15:51 args=["plate"]: The time to plate is a provisional value
 --> unknown-time-certain.ozen:15
  |     plate perPerson on SmallBowl { cold } @chilled
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SCH005 capacityShortage unknown-time-certain.ozen:15:5-15:51 args=["Fridge", "1", "0"]: capacity shortage
+error SCH005 capacityShortage unknown-time-certain.ozen:15:5-15:51 args=["Fridge", "1", "0"]: Not enough Fridge (needs 1, has 0)
 --> unknown-time-certain.ozen:15
  |     plate perPerson on SmallBowl { cold } @chilled
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH008 longWait unknown-time-certain.ozen:16:36-16:39 args=["hot", "4290 s"]: long wait
+info SCH008 longWait unknown-time-certain.ozen:16:36-16:39 args=["hot", "4290 s"]: hot waits 4290 s before serving
 --> unknown-time-certain.ozen:16
  |     plate perPerson on DeepPlate { hot }
  |                                    ^~~

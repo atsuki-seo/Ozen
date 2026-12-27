@@ -1,4 +1,4 @@
-error MAC005 internalLimit chain.ozen:1:1-1:1 args=["containsDepth", "8"]: internal limit
+error MAC005 internalLimit chain.ozen:1:1-1:1 args=["containsDepth", "8"]: This input reaches the limit containsDepth of 8 inside the checker, so the result is not complete
 --> chain.ozen:1
  | ingredient C0 : Meat, Hazard {
  | ^

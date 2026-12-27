@@ -1,12 +1,12 @@
-info SCH009 criticalPath until-mixture-hull.ozen:2:8-2:21 args=["1380 s"]: critical path
+info SCH009 criticalPath until-mixture-hull.ozen:2:8-2:21 args=["1380 s"]: The critical path is 1380 s
 --> until-mixture-hull.ozen:2
  | recipe vegetableSoup {
  |        ^~~~~~~~~~~~~
-info ASM010 estimatedDuration until-mixture-hull.ozen:9:14-9:64 args=["simmer", "480..1080 s", "heating"]: estimated duration
+info ASM010 estimatedDuration until-mixture-hull.ozen:9:14-9:64 args=["simmer", "480..1080 s", "heating"]: The time of simmer is estimated as 480..1080 s by heating
 --> until-mixture-hull.ozen:9
  |   let soup = simmer([onions, carrots], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed until-mixture-hull.ozen:9:14-9:64 args=["Carrot"]: soil served
+error SAF007 soilServed until-mixture-hull.ozen:9:14-9:64 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> until-mixture-hull.ozen:9
  |   let soup = simmer([onions, carrots], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,60 +1,60 @@
-error NAM014 duplicateArgument constructs.ozen:7:34-7:44 args=["IHStove", "burners"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:7:34-7:44 args=["IHStove", "burners"]: burners of IHStove is written twice
 --> constructs.ozen:7
  |     stove: IHStove { burners: 2, burners: 3 }
  |                                  ^~~~~~~~~~
-error NAM014 duplicateArgument constructs.ozen:10:26-10:34 args=["Pot", "count"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:10:26-10:34 args=["Pot", "count"]: count of Pot is written twice
 --> constructs.ozen:10
  |     pot: Pot { count: 1, count: 3 }
  |                          ^~~~~~~~
-error NAM014 duplicateArgument constructs.ozen:14:51-14:64 args=["Diner", "allergies"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:14:51-14:64 args=["Diner", "allergies"]: allergies of Diner is written twice
 --> constructs.ozen:14
  |   diners: [Diner { allergies: [wheat], picks: [], allergies: [], picks: [] }]
  |                                                   ^~~~~~~~~~~~~
-error NAM014 duplicateArgument constructs.ozen:14:66-14:75 args=["Diner", "picks"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:14:66-14:75 args=["Diner", "picks"]: picks of Diner is written twice
 --> constructs.ozen:14
  |   diners: [Diner { allergies: [wheat], picks: [], allergies: [], picks: [] }]
  |                                                                  ^~~~~~~~~
-info SCH009 criticalPath constructs.ozen:16:8-16:11 args=["600 s"]: critical path
+info SCH009 criticalPath constructs.ozen:16:8-16:11 args=["600 s"]: The critical path is 600 s
 --> constructs.ozen:16
  | recipe tea {
  |        ^~~
 result error errors=4 warnings=0 infos=1
 exit 1
-error NAM014 duplicateArgument constructs.ozen:7:34-7:44 args=["IHStove", "burners"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:7:34-7:44 args=["IHStove", "burners"]: burners of IHStove is written twice
 --> constructs.ozen:7
  |     stove: IHStove { burners: 2, burners: 3 }
  |                                  ^~~~~~~~~~
-error NAM014 duplicateArgument constructs.ozen:10:26-10:34 args=["Pot", "count"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:10:26-10:34 args=["Pot", "count"]: count of Pot is written twice
 --> constructs.ozen:10
  |     pot: Pot { count: 1, count: 3 }
  |                          ^~~~~~~~
-error NAM014 duplicateArgument constructs.ozen:14:51-14:64 args=["Diner", "allergies"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:14:51-14:64 args=["Diner", "allergies"]: allergies of Diner is written twice
 --> constructs.ozen:14
  |   diners: [Diner { allergies: [wheat], picks: [], allergies: [], picks: [] }]
  |                                                   ^~~~~~~~~~~~~
-error NAM014 duplicateArgument constructs.ozen:14:66-14:75 args=["Diner", "picks"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:14:66-14:75 args=["Diner", "picks"]: picks of Diner is written twice
 --> constructs.ozen:14
  |   diners: [Diner { allergies: [wheat], picks: [], allergies: [], picks: [] }]
  |                                                                  ^~~~~~~~~
 result error errors=4 warnings=0 infos=0
 exit 1
-error NAM014 duplicateArgument constructs.ozen:7:34-7:44 args=["IHStove", "burners"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:7:34-7:44 args=["IHStove", "burners"]: burners of IHStove is written twice
 --> constructs.ozen:7
  |     stove: IHStove { burners: 2, burners: 3 }
  |                                  ^~~~~~~~~~
-error NAM014 duplicateArgument constructs.ozen:10:26-10:34 args=["Pot", "count"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:10:26-10:34 args=["Pot", "count"]: count of Pot is written twice
 --> constructs.ozen:10
  |     pot: Pot { count: 1, count: 3 }
  |                          ^~~~~~~~
-error SAF008 safetyUnknown constructs.ozen:13:9-13:14 args=["diners", "NAM014"]: safety unknown
+error SAF008 safetyUnknown constructs.ozen:13:9-13:14 args=["diners", "NAM014"]: The safety of diners cannot be checked because of the error NAM014; fix that error
 --> constructs.ozen:13
  | options lunch {
  |         ^~~~~
-error NAM014 duplicateArgument constructs.ozen:14:51-14:64 args=["Diner", "allergies"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:14:51-14:64 args=["Diner", "allergies"]: allergies of Diner is written twice
 --> constructs.ozen:14
  |   diners: [Diner { allergies: [wheat], picks: [], allergies: [], picks: [] }]
  |                                                   ^~~~~~~~~~~~~
-error NAM014 duplicateArgument constructs.ozen:14:66-14:75 args=["Diner", "picks"]: duplicate argument
+error NAM014 duplicateArgument constructs.ozen:14:66-14:75 args=["Diner", "picks"]: picks of Diner is written twice
 --> constructs.ozen:14
  |   diners: [Diner { allergies: [wheat], picks: [], allergies: [], picks: [] }]
  |                                                                  ^~~~~~~~~

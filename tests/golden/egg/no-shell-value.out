@@ -4,11 +4,11 @@ recipe poachedEgg
   %1 = crack(egg) : Egg<shell: open> 1 pcs
   %2 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
   %3 = boil(%1, %2, 180 s) : Egg<doneness: done, shell: open> 1 pcs
-info SCH009 criticalPath no-shell-value.ozen:2:8-2:18 args=["780 s"]: critical path
+info SCH009 criticalPath no-shell-value.ozen:2:8-2:18 args=["780 s"]: The critical path is 780 s
 --> no-shell-value.ozen:2
  | recipe poachedEgg {
  |        ^~~~~~~~~~
-warning EST013 shortHeating no-shell-value.ozen:5:17-5:64 args=["boil", "Egg", "180 s", "600..720 s"]: short heating
+warning EST013 shortHeating no-shell-value.ozen:5:17-5:64 args=["boil", "Egg", "180 s", "600..720 s"]: boil for 180 s is shorter than the 600..720 s that the Egg needs by the estimates; heat it longer, or check that it is cooked through
 --> no-shell-value.ozen:5
  |   let poached = cracked |> boil(boilWater(boilingWater), 3 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

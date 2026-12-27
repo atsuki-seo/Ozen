@@ -1,4 +1,4 @@
-info NAM006 localOverride local-overrides-import.ozen:2:1-2:27 args=["cup", "std.units.jp"]: local override
+info NAM006 localOverride local-overrides-import.ozen:2:1-2:27 args=["cup", "std.units.jp"]: cup overrides the definition from std.units.jp
 --> local-overrides-import.ozen:2
  | unit cup : Volume = 250 ml
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~

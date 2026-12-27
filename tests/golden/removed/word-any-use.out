@@ -1,8 +1,10 @@
-error SYN018 removedSyntax word-any-use.ozen:2:35-2:41 args=["before any use", "wash"]: removed syntax
+error SYN018 removedSyntax word-any-use.ozen:2:35-2:41 args=["before any use", "wash"]: { $arg2 ->
+    [none] before any use is no longer part of the language, and nothing replaces it
+   *[other] before any use is no longer part of the language; use wash instead
 --> word-any-use.ozen:2
  | rule afterMeat after Hazard: wash before any use, none before sameFoodSameState
  |                                   ^~~~~~
-error SYN003 unexpectedToken word-any-use.ozen:7:7-7:8 args=["="]: unexpected token
+error SYN003 unexpectedToken word-any-use.ozen:7:7-7:8 args=["=", "a name"]: = is not expected here; expected a name
 --> word-any-use.ozen:7
  |   let = onion
  |       ^

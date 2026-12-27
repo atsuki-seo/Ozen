@@ -1,8 +1,10 @@
-error SYN018 removedSyntax word-where.ozen:2:40-2:45 args=["where", "Food<Trait>"]: removed syntax
+error SYN018 removedSyntax word-where.ozen:2:40-2:45 args=["where", "Food<Trait>"]: { $arg2 ->
+    [none] where is no longer part of the language, and nothing replaces it
+   *[other] where is no longer part of the language; use Food<Trait> instead
 --> word-where.ozen:2
  | action stew(x: T) -> T<doneness: done> where T: Vegetable {
  |                                        ^~~~~
-error SYN003 unexpectedToken word-where.ozen:9:7-9:8 args=["="]: unexpected token
+error SYN003 unexpectedToken word-where.ozen:9:7-9:8 args=["=", "a name"]: = is not expected here; expected a name
 --> word-where.ozen:9
  |   let = onion
  |       ^

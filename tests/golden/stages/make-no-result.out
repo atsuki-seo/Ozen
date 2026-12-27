@@ -1,48 +1,48 @@
-info SCH009 criticalPath make-no-result.ozen:7:8-7:13 args=["30 s"]: critical path
+info SCH009 criticalPath make-no-result.ozen:7:8-7:13 args=["30 s"]: The critical path is 30 s
 --> make-no-result.ozen:7
  | recipe plain {
  |        ^~~~~
-info SCH009 criticalPath make-no-result.ozen:16:8-16:13 args=["180 s"]: critical path
+info SCH009 criticalPath make-no-result.ozen:16:8-16:13 args=["180 s"]: The critical path is 180 s
 --> make-no-result.ozen:16
  | recipe apple {
  |        ^~~~~
-error TYP043 foodArithmetic make-no-result.ozen:21:21-21:34 args=["/", "Food"]: food arithmetic
+error TYP043 foodArithmetic make-no-result.ozen:21:21-21:34 args=["/", "Food"]: / does not combine foods; use mix([a, b]) or another action
 --> make-no-result.ozen:21
  |   let second = wash(rice / result)
  |                     ^~~~~~~~~~~~~
-info SCH009 criticalPath make-no-result.ozen:23:8-23:12 args=["180 s"]: critical path
+info SCH009 criticalPath make-no-result.ozen:23:8-23:12 args=["180 s"]: The critical path is 180 s
 --> make-no-result.ozen:23
  | recipe bean {
  |        ^~~~
-error TYP043 foodArithmetic make-no-result.ozen:28:21-28:32 args=["/", "Food"]: food arithmetic
+error TYP043 foodArithmetic make-no-result.ozen:28:21-28:32 args=["/", "Food"]: / does not combine foods; use mix([a, b]) or another action
 --> make-no-result.ozen:28
  |   let second = wash(rice / nope)
  |                     ^~~~~~~~~~~
-error NAM001 undefined make-no-result.ozen:28:28-28:32 args=["nope", "none"]: undefined
+error NAM001 undefined make-no-result.ozen:28:28-28:32 args=["nope", "none"]: nope is not defined; did you mean none?
 --> make-no-result.ozen:28
  |   let second = wash(rice / nope)
  |                            ^~~~
-info SCH009 criticalPath make-no-result.ozen:30:8-30:12 args=["180 s"]: critical path
+info SCH009 criticalPath make-no-result.ozen:30:8-30:12 args=["180 s"]: The critical path is 180 s
 --> make-no-result.ozen:30
  | recipe corn {
  |        ^~~~
-error TYP015 type make-no-result.ozen:36:21-36:27 args=["Food", "Nothing"]: type
+error TYP015 type make-no-result.ozen:36:21-36:27 args=["Food", "Nothing"]: The types differ (Food and Nothing)
 --> make-no-result.ozen:36
  |   let second = wash(result)
  |                     ^~~~~~
-info SCH009 criticalPath make-no-result.ozen:38:8-38:12 args=["180 s"]: critical path
+info SCH009 criticalPath make-no-result.ozen:38:8-38:12 args=["180 s"]: The critical path is 180 s
 --> make-no-result.ozen:38
  | recipe date {
  |        ^~~~
-error TYP015 type make-no-result.ozen:43:16-43:20 args=["Value", "Definition"]: type
+error TYP015 type make-no-result.ozen:43:16-43:20 args=["Value", "Definition"]: The types differ (Value and Definition)
 --> make-no-result.ozen:43
  |   let result = wash
  |                ^~~~
-info SCH009 criticalPath make-no-result.ozen:46:8-46:16 args=["180 s"]: critical path
+info SCH009 criticalPath make-no-result.ozen:46:8-46:16 args=["180 s"]: The critical path is 180 s
 --> make-no-result.ozen:46
  | recipe eggplant {
  |        ^~~~~~~~
-error TYP024 unstatedPlace make-no-result.ozen:51:16-51:26: unstated place
+error TYP024 unstatedPlace make-no-result.ozen:51:16-51:26: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> make-no-result.ozen:51
  |   let result = [unstated]
  |                ^~~~~~~~~~

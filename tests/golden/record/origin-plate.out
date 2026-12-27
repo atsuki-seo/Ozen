@@ -7,31 +7,31 @@ record salad checks=on
   step %2 tear stated
   duration %2 definition
   step %3 plate stated
-error REC004 positionMissing origin-plate.ozen:2:8-2:13 args=["servings"]: position missing
+error REC004 positionMissing origin-plate.ozen:2:8-2:13 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-plate.ozen:2
  | recipe salad(servings: 1) {
  |        ^~~~~
-error REC005 sourceMissing origin-plate.ozen:2:8-2:13 args=["salad"]: source missing
+error REC005 sourceMissing origin-plate.ozen:2:8-2:13 args=["salad"]: salad has no source or no declared lines; write @source with the source and @lines on the header
 --> origin-plate.ozen:2
  | recipe salad(servings: 1) {
  |        ^~~~~
-info SCH009 criticalPath origin-plate.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath origin-plate.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> origin-plate.ozen:2
  | recipe salad(servings: 1) {
  |        ^~~~~
-error REC004 positionMissing origin-plate.ozen:3:17-3:31 args=["lettuce"]: position missing
+error REC004 positionMissing origin-plate.ozen:3:17-3:31 args=["lettuce"]: lettuce has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-plate.ozen:3
  |   ingredients { lettuce: 1 pcs }
  |                 ^~~~~~~~~~~~~~
-error REC004 positionMissing origin-plate.ozen:4:3-4:27 args=["tear"]: position missing
+error REC004 positionMissing origin-plate.ozen:4:3-4:27 args=["tear"]: tear has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-plate.ozen:4
  |   let torn = tear(lettuce)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~
-error KIT005 vesselMissing origin-plate.ozen:6:5-6:29: vessel missing
+error KIT005 vesselMissing origin-plate.ozen:6:5-6:29: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 --> origin-plate.ozen:6
  |     plate perPerson { torn }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing origin-plate.ozen:6:5-6:29 args=["plate"]: position missing
+error REC004 positionMissing origin-plate.ozen:6:5-6:29 args=["plate"]: plate has no position in the source; write @source, or @supplied when the source does not have it
 --> origin-plate.ozen:6
  |     plate perPerson { torn }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~

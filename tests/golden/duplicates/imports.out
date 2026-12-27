@@ -1,12 +1,12 @@
-error NAM014 duplicateArgument imports.ozen:3:27-3:30 args=["std.units.jp", "cup"]: duplicate argument
+error NAM014 duplicateArgument imports.ozen:3:27-3:30 args=["std.units.jp", "cup"]: cup of std.units.jp is written twice
 --> imports.ozen:3
  | import std.units.jp.{cup, cup}
  |                           ^~~
-info SCH009 criticalPath imports.ozen:4:8-4:12 args=["180 s"]: critical path
+info SCH009 criticalPath imports.ozen:4:8-4:12 args=["180 s"]: The critical path is 180 s
 --> imports.ozen:4
  | recipe rice {
  |        ^~~~
-error SAF001 undercooked imports.ozen:8:16-8:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked imports.ozen:8:16-8:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> imports.ozen:8
  |   let washed = rice |> wash
  |                ^~~~~~~~~~~~

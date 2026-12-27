@@ -1,12 +1,12 @@
-info ASM004 unlimitedEquipment people-mismatch.ozen:2:6-2:12: unlimited equipment
+info ASM004 unlimitedEquipment people-mismatch.ozen:2:6-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> people-mismatch.ozen:2
  | menu dinner(people: 9) {
  |      ^~~~~~
-info ASM007 provisionalValue people-mismatch.ozen:5:5-5:38 args=["plate"]: provisional value
+info ASM007 provisionalValue people-mismatch.ozen:5:5-5:38 args=["plate"]: The time to plate is a provisional value
 --> people-mismatch.ozen:5
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP030 peopleCount people-mismatch.ozen:9:11-9:51 args=["4", "9"]: people count
+error TYP030 peopleCount people-mismatch.ozen:9:11-9:51 args=["4", "9"]: There are 4 diners, but the number of people is 9
 --> people-mismatch.ozen:9
  |   diners: [Diner {}, Diner {}, Diner {}, Diner {}]
  |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

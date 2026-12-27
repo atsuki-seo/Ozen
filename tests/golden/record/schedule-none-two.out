@@ -6,39 +6,39 @@ schedule twoEggs level=0
   30..30 (30) %7 combine
   30..150 (60) %8 mix
   total 150
-error REC004 positionMissing schedule-none-two.ozen:2:8-2:15 args=["servings"]: position missing
+error REC004 positionMissing schedule-none-two.ozen:2:8-2:15 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-two.ozen:2
  | recipe twoEggs(servings: 2) {
  |        ^~~~~~~
-error REC005 sourceMissing schedule-none-two.ozen:2:8-2:15 args=["twoEggs"]: source missing
+error REC005 sourceMissing schedule-none-two.ozen:2:8-2:15 args=["twoEggs"]: twoEggs has no source or no declared lines; write @source with the source and @lines on the header
 --> schedule-none-two.ozen:2
  | recipe twoEggs(servings: 2) {
  |        ^~~~~~~
-error REC004 positionMissing schedule-none-two.ozen:4:5-4:15 args=["egg"]: position missing
+error REC004 positionMissing schedule-none-two.ozen:4:5-4:15 args=["egg"]: egg has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-two.ozen:4
  |     egg: 1 pcs
  |     ^~~~~~~~~~
-error REC004 positionMissing schedule-none-two.ozen:5:5-5:21 args=["other"]: position missing
+error REC004 positionMissing schedule-none-two.ozen:5:5-5:21 args=["other"]: other has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-two.ozen:5
  |     other: Egg 1 pcs
  |     ^~~~~~~~~~~~~~~~
-error REC004 positionMissing schedule-none-two.ozen:7:3-7:56 args=["crack"]: position missing
+error REC004 positionMissing schedule-none-two.ozen:7:3-7:56 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-two.ozen:7
  |   let first = fry(crack(egg), [unstated], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown schedule-none-two.ozen:7:15-7:56 args=["fry"]: duration unknown
+warning SCH012 durationUnknown schedule-none-two.ozen:7:15-7:56 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> schedule-none-two.ozen:7
  |   let first = fry(crack(egg), [unstated], heat: medium)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing schedule-none-two.ozen:8:3-8:61 args=["crack"]: position missing
+error REC004 positionMissing schedule-none-two.ozen:8:3-8:61 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-two.ozen:8
  |   let second = fry(crack(other), [any amount], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown schedule-none-two.ozen:8:16-8:61 args=["fry"]: duration unknown
+warning SCH012 durationUnknown schedule-none-two.ozen:8:16-8:61 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> schedule-none-two.ozen:8
  |   let second = fry(crack(other), [any amount], heat: medium)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing schedule-none-two.ozen:9:3-9:34 args=["mix"]: position missing
+error REC004 positionMissing schedule-none-two.ozen:9:3-9:34 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> schedule-none-two.ozen:9
  |   let dish = mix([first, second])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

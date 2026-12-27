@@ -1,4 +1,4 @@
-error SYN004 unexpectedCharacter unexpected-character.ozen:1:29-1:30 args=["#"]: unexpected character
+error SYN004 unexpectedCharacter unexpected-character.ozen:1:29-1:30 args=["#"]: The character # is not expected here
 --> unexpected-character.ozen:1
  | recipe misoSoup { stir(pot) # }
  |                             ^

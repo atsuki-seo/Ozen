@@ -1,16 +1,16 @@
-error NAM011 unknownUnit unit-unknown-value.ozen:1:20-1:26 args=["zork", "Pork"]: unknown unit
+error NAM011 unknownUnit unit-unknown-value.ozen:1:20-1:26 args=["zork", "Pork"]: The unit zork is not defined
 --> unit-unknown-value.ozen:1
  | unit lump : Mass = 2 zork
  |                    ^~~~~~
-error NAM011 unknownUnit unit-unknown-value.ozen:2:13-2:19 args=["zork", "Pork"]: unknown unit
+error NAM011 unknownUnit unit-unknown-value.ozen:2:13-2:19 args=["zork", "Pork"]: The unit zork is not defined
 --> unit-unknown-value.ozen:2
  | unit heap = 3 zork
  |             ^~~~~~
-error TYP001 dimension unit-unknown-value.ozen:4:14-4:23 args=["Mass", "Time"]: dimension
+error TYP001 dimension unit-unknown-value.ozen:4:14-4:23 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> unit-unknown-value.ozen:4
  | unit mixed = 1 g 2 min
  |              ^~~~~~~~~
-info SCH009 criticalPath unit-unknown-value.ozen:5:8-5:11 args=["60 s"]: critical path
+info SCH009 criticalPath unit-unknown-value.ozen:5:8-5:11 args=["60 s"]: The critical path is 60 s
 --> unit-unknown-value.ozen:5
  | recipe tea {
  |        ^~~

@@ -1,12 +1,12 @@
-error NAM014 duplicateArgument rule-cases.ozen:9:59-9:80 args=["afterMuddy", "RawEdible"]: duplicate argument
+error NAM014 duplicateArgument rule-cases.ozen:9:59-9:80 args=["afterMuddy", "RawEdible"]: RawEdible of afterMuddy is written twice
 --> rule-cases.ozen:9
  | rule afterMuddy after Muddy: none, none before RawEdible, wash before RawEdible
  |                                                           ^~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument rule-cases.ozen:10:37-10:41 args=["afterSandy", "Sandy"]: duplicate argument
+error NAM014 duplicateArgument rule-cases.ozen:10:37-10:41 args=["afterSandy", "Sandy"]: Sandy of afterSandy is written twice
 --> rule-cases.ozen:10
  | rule afterSandy after Sandy: rinse, wash
  |                                     ^~~~
-error NAM014 duplicateArgument rule-cases.ozen:11:47-11:68 args=["rule", "sameTool"]: duplicate argument
+error NAM014 duplicateArgument rule-cases.ozen:11:47-11:68 args=["rule", "sameTool"]: sameTool of rule is written twice
 --> rule-cases.ozen:11
  | rule after Dusty: none, wash before sameTool, wash before  sameTool
  |                                               ^~~~~~~~~~~~~~~~~~~~~

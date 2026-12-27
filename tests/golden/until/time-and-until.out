@@ -3,11 +3,11 @@ ir softEgg
   %2 = op crack %1 : Egg -> Egg<shell: open> 1 pcs [hands, MixingBowl; 12..30 s]
   %3 = op beat %2 : Egg<shell: open> -> Egg<form: blended, shell: open> 1 pcs [hands, MixingBowl; 30..60 s]
   %4 = op simmer %3 time=300 s heat=low lid=none until=doneness >= par : Egg<form: blended, shell: open> -> Egg<doneness: par, form: blended, shell: open> 1 pcs [HeatSource<stovetop>, Pot; 300 s]
-info SCH009 criticalPath time-and-until.ozen:2:8-2:15 args=["390 s"]: critical path
+info SCH009 criticalPath time-and-until.ozen:2:8-2:15 args=["390 s"]: The critical path is 390 s
 --> time-and-until.ozen:2
  | recipe softEgg {
  |        ^~~~~~~
-warning SAF006 lightlyCooked time-and-until.ozen:4:16-4:77 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked time-and-until.ozen:4:16-4:77 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> time-and-until.ozen:4
  |   let cooked = egg |> crack |> beat |> simmer(5 min, until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-info SCH009 criticalPath let-names.ozen:3:8-3:12 args=["30 s"]: critical path
+info SCH009 criticalPath let-names.ozen:3:8-3:12 args=["30 s"]: The critical path is 30 s
 --> let-names.ozen:3
  | recipe eggs {
  |        ^~~~
-error NAM014 duplicateArgument let-names.ozen:7:14-7:18 args=["eggs", "yolk"]: duplicate argument
+error NAM014 duplicateArgument let-names.ozen:7:14-7:18 args=["eggs", "yolk"]: yolk of eggs is written twice
 --> let-names.ozen:7
  |   let (yolk, yolk, white) = egg |> crack |> separateEgg
  |              ^~~~
-error NAM001 undefined let-names.ozen:7:45-7:56 args=["separateEgg"]: undefined
+error NAM001 undefined let-names.ozen:7:45-7:56 args=["separateEgg"]: separateEgg is not defined
 --> let-names.ozen:7
  |   let (yolk, yolk, white) = egg |> crack |> separateEgg
  |                                             ^~~~~~~~~~~

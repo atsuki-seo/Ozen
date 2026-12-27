@@ -1,16 +1,16 @@
-warning EST015 liquidBoilsAway evaporation-composite.ozen:4:19-4:52 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-composite.ozen:4:19-4:52 args=["simmer", "15480 s", "3960..15480 s"]: simmer uncovered for 15480 s boils its liquid away, which lasts 3960..15480 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-composite.ozen:4
  |     let reduced = x |> simmer(time, lid: uncovered)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath evaporation-composite.ozen:11:8-11:20 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-composite.ozen:11:8-11:20 args=["15780 s"]: The critical path is 15780 s
 --> evaporation-composite.ozen:11
  | recipe viaComposite {
  |        ^~~~~~~~~~~~
-info SCH009 criticalPath evaporation-composite.ozen:15:8-15:19 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-composite.ozen:15:8-15:19 args=["15780 s"]: The critical path is 15780 s
 --> evaporation-composite.ozen:15
  | recipe noHeatParam {
  |        ^~~~~~~~~~~
-info EST016 heatingNotJudged evaporation-composite.ozen:17:14-17:91 args=["dryPot", "Onion", "done"]: heating not judged
+info EST016 heatingNotJudged evaporation-composite.ozen:17:14-17:91 args=["dryPot", "Onion", "done"]: dryPot is not checked against the estimates for Onion at done, for which they have no heating data; check that it is cooked through
 --> evaporation-composite.ozen:17
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> dryPot(258 min, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

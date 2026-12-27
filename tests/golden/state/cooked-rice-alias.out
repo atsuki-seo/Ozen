@@ -21,47 +21,47 @@ recipe cookedDone
 recipe rawRice
   rice : Rice 300 g
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-info SCH009 criticalPath cooked-rice-alias.ozen:2:8-2:19 args=["1800 s"]: critical path
+info SCH009 criticalPath cooked-rice-alias.ozen:2:8-2:19 args=["1800 s"]: The critical path is 1800 s
 --> cooked-rice-alias.ozen:2
  | recipe boiledAlias -> CookedRice {
  |        ^~~~~~~~~~~
-info EST016 heatingNotJudged cooked-rice-alias.ozen:4:16-4:61 args=["boil", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged cooked-rice-alias.ozen:4:16-4:61 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> cooked-rice-alias.ozen:4
  |   let boiled = rice |> boil(boilWater(boilingWater), 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath cooked-rice-alias.ozen:6:8-6:18 args=["1800 s"]: critical path
+info SCH009 criticalPath cooked-rice-alias.ozen:6:8-6:18 args=["1800 s"]: The critical path is 1800 s
 --> cooked-rice-alias.ozen:6
  | recipe boiledDone -> Rice<doneness: done> {
  |        ^~~~~~~~~~
-info EST016 heatingNotJudged cooked-rice-alias.ozen:8:16-8:61 args=["boil", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged cooked-rice-alias.ozen:8:16-8:61 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> cooked-rice-alias.ozen:8
  |   let boiled = rice |> boil(boilWater(boilingWater), 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath cooked-rice-alias.ozen:10:8-10:19 args=["3000 s"]: critical path
+info SCH009 criticalPath cooked-rice-alias.ozen:10:8-10:19 args=["3000 s"]: The critical path is 3000 s
 --> cooked-rice-alias.ozen:10
  | recipe cookedAlias -> CookedRice {
  |        ^~~~~~~~~~~
-info SCH003 variantChosen cooked-rice-alias.ozen:12:16-12:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen cooked-rice-alias.ozen:12:16-12:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> cooked-rice-alias.ozen:12
  |   let cooked = rice |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath cooked-rice-alias.ozen:14:8-14:18 args=["3000 s"]: critical path
+info SCH009 criticalPath cooked-rice-alias.ozen:14:8-14:18 args=["3000 s"]: The critical path is 3000 s
 --> cooked-rice-alias.ozen:14
  | recipe cookedDone -> Rice<doneness: done> {
  |        ^~~~~~~~~~
-info SCH003 variantChosen cooked-rice-alias.ozen:16:16-16:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen cooked-rice-alias.ozen:16:16-16:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> cooked-rice-alias.ozen:16
  |   let cooked = rice |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath cooked-rice-alias.ozen:18:8-18:15 args=["1800 s"]: critical path
+info SCH009 criticalPath cooked-rice-alias.ozen:18:8-18:15 args=["1800 s"]: The critical path is 1800 s
 --> cooked-rice-alias.ozen:18
  | recipe rawRice -> CookedRice {
  |        ^~~~~~~
-error TYP019 outputMismatch cooked-rice-alias.ozen:18:19-18:29 args=["rawRice", "Rice<surface has wet, hydration: soaked(1800 s)>"]: output mismatch
+error TYP019 outputMismatch cooked-rice-alias.ozen:18:19-18:29 args=["rawRice", "Rice<surface has wet, hydration: soaked(1800 s)>"]: The output type of rawRice differs from its result (Rice<surface has wet, hydration: soaked(1800 s)>)
 --> cooked-rice-alias.ozen:18
  | recipe rawRice -> CookedRice {
  |                   ^~~~~~~~~~
-error SAF001 undercooked cooked-rice-alias.ozen:20:16-20:36 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked cooked-rice-alias.ozen:20:16-20:36 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> cooked-rice-alias.ozen:20
  |   let soaked = rice |> soak(30 min)
  |                ^~~~~~~~~~~~~~~~~~~~

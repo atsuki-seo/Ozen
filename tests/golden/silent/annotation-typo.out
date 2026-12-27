@@ -1,16 +1,16 @@
-error NAM022 unknownAnnotation annotation-typo.ozen:4:15-4:25 args=["unatended"]: unknown annotation
+error NAM022 unknownAnnotation annotation-typo.ozen:4:15-4:25 args=["unatended"]: @unatended is neither a built-in annotation nor a property that names one
 --> annotation-typo.ozen:4
  |   takes 2 min @unatended
  |               ^~~~~~~~~~
-info SCH009 criticalPath annotation-typo.ozen:7:8-7:12 args=["120 s"]: critical path
+info SCH009 criticalPath annotation-typo.ozen:7:8-7:12 args=["120 s"]: The critical path is 120 s
 --> annotation-typo.ozen:7
  | recipe soup(servings: Count = 2) @vesel(SoupBowl) {
  |        ^~~~
-error NAM022 unknownAnnotation annotation-typo.ozen:7:34-7:50 args=["vesel"]: unknown annotation
+error NAM022 unknownAnnotation annotation-typo.ozen:7:34-7:50 args=["vesel"]: @vesel is neither a built-in annotation nor a property that names one
 --> annotation-typo.ozen:7
  | recipe soup(servings: Count = 2) @vesel(SoupBowl) {
  |                                  ^~~~~~~~~~~~~~~~
-error NAM022 unknownAnnotation annotation-typo.ozen:11:30-11:46 args=["useWithn"]: unknown annotation
+error NAM022 unknownAnnotation annotation-typo.ozen:11:30-11:46 args=["useWithn"]: @useWithn is neither a built-in annotation nor a property that names one
 --> annotation-typo.ozen:11
  |   let whipped = fluff(cream) @useWithn(5 min)
  |                              ^~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-info SCH009 criticalPath coated-twice.ozen:5:8-5:13 args=["150 s"]: critical path
+info SCH009 criticalPath coated-twice.ozen:5:8-5:13 args=["150 s"]: The critical path is 150 s
 --> coated-twice.ozen:5
  | recipe twice {
  |        ^~~~~
-error SAF007 soilServed coated-twice.ozen:28:14-28:30 args=["Carrot"]: soil served
+error SAF007 soilServed coated-twice.ozen:28:14-28:30 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> coated-twice.ozen:28
  |   let left = partly |> salted
  |              ^~~~~~~~~~~~~~~~
-error TYP006 stateRequired coated-twice.ozen:28:14-28:20 args=["salted", "x", "partly"]: state required
+error TYP006 stateRequired coated-twice.ozen:28:14-28:20 args=["salted", "x", "partly"]: partly is not in the state that salted needs for x
 --> coated-twice.ozen:28
  |   let left = partly |> salted
  |              ^~~~~~

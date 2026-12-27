@@ -1,116 +1,116 @@
-error NAM014 duplicateArgument set-lists.ozen:4:28-4:37 args=["Pungent", "Vegetable"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:4:28-4:37 args=["Pungent", "Vegetable"]: Vegetable of Pungent is written twice
 --> set-lists.ozen:4
  | trait Pungent : Vegetable, Vegetable {
  |                            ^~~~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:5:20-5:28 args=["modes", "stovetop"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:5:20-5:28 args=["modes", "stovetop"]: stovetop of modes is written twice
 --> set-lists.ozen:5
  |   modes: stovetop, stovetop
  |                    ^~~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:7:22-7:26 args=["Skillet", "Tool"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:7:22-7:26 args=["Skillet", "Tool"]: Tool of Skillet is written twice
 --> set-lists.ozen:7
  | kind Skillet : Tool, Tool
  |                      ^~~~
-error NAM014 duplicateArgument set-lists.ozen:8:28-8:37 args=["Saucer", "FlatPlate"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:8:28-8:37 args=["Saucer", "FlatPlate"]: FlatPlate of Saucer is written twice
 --> set-lists.ozen:8
  | vessel Saucer : FlatPlate, FlatPlate
  |                            ^~~~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:9:23-9:29 args=["grease", "Soiled"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:9:23-9:29 args=["grease", "Soiled"]: Soiled of grease is written twice
 --> set-lists.ozen:9
  | dirt grease : Soiled, Soiled
  |                       ^~~~~~
-error NAM014 duplicateArgument set-lists.ozen:10:48-10:63 args=["Shallot", "Allergen< egg >"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:10:48-10:63 args=["Shallot", "Allergen< egg >"]: Allergen< egg > of Shallot is written twice
 --> set-lists.ozen:10
  | ingredient Shallot : Vegetable, Allergen<egg>, Allergen< egg > {
  |                                                ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:11:25-11:33 args=["axes", "doneness"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:11:25-11:33 args=["axes", "doneness"]: doneness of axes is written twice
 --> set-lists.ozen:11
  |   axes: doneness, form, doneness, surface, temp
  |                         ^~~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:13:17-13:21 args=["leaves", "soil"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:13:17-13:21 args=["leaves", "soil"]: soil of leaves is written twice
 --> set-lists.ozen:13
  |   leaves: soil, soil
  |                 ^~~~
-error NAM014 duplicateArgument set-lists.ozen:17:22-17:26 args=["extends", "skin"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:17:22-17:26 args=["extends", "skin"]: skin of extends is written twice
 --> set-lists.ozen:17
  |       extends: skin, skin
  |                      ^~~~
-error NAM014 duplicateArgument set-lists.ozen:18:22-18:27 args=["traits", "Hairy"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:18:22-18:27 args=["traits", "Hairy"]: Hairy of traits is written twice
 --> set-lists.ozen:18
  |       traits: Hairy, Hairy
  |                      ^~~~~
-error TYP028 effectForm set-lists.ozen:25:14-25:17 args=["render", "oil"]: effect form
+error TYP028 effectForm set-lists.ozen:25:14-25:17 args=["render", "oil"]: oil cannot be written in render; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> set-lists.ozen:25
  |   separates: oil, oil
  |              ^~~
-error NAM014 duplicateArgument set-lists.ozen:25:19-25:22 args=["separates", "oil"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:25:19-25:22 args=["separates", "oil"]: oil of separates is written twice
 --> set-lists.ozen:25
  |   separates: oil, oil
  |                   ^~~
-error TYP028 effectForm set-lists.ozen:26:12-26:17 args=["render", "water"]: effect form
+error TYP028 effectForm set-lists.ozen:26:12-26:17 args=["render", "water"]: water cannot be written in render; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> set-lists.ozen:26
  |   absorbs: water, water
  |            ^~~~~
-error NAM014 duplicateArgument set-lists.ozen:26:19-26:24 args=["absorbs", "water"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:26:19-26:24 args=["absorbs", "water"]: water of absorbs is written twice
 --> set-lists.ozen:26
  |   absorbs: water, water
  |                   ^~~~~
-error NAM014 duplicateArgument set-lists.ozen:32:31-32:37 args=["home", "Peeler"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:32:31-32:37 args=["home", "Peeler"]: Peeler of home is written twice
 --> set-lists.ozen:32
  |   smallTools: [Peeler, Whisk, Peeler]
  |                               ^~~~~~
-error NAM014 duplicateArgument set-lists.ozen:35:44-35:49 args=["allergies", "wheat"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:35:44-35:49 args=["allergies", "wheat"]: wheat of allergies is written twice
 --> set-lists.ozen:35
  |   diners: [Diner { allergies: [wheat, egg, wheat], picks: [soup, soup] }]
  |                                            ^~~~~
-error NAM014 duplicateArgument set-lists.ozen:35:66-35:70 args=["picks", "soup"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:35:66-35:70 args=["picks", "soup"]: soup of picks is written twice
 --> set-lists.ozen:35
  |   diners: [Diner { allergies: [wheat, egg, wheat], picks: [soup, soup] }]
  |                                                                  ^~~~
-error NAM014 duplicateArgument set-lists.ozen:36:20-36:27 args=["Options", "unended"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:36:20-36:27 args=["Options", "unended"]: unended of Options is written twice
 --> set-lists.ozen:36
  |   allow: [unended, unended]
  |                    ^~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:37:23-37:34 args=["Options", "vagueAmount"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:37:23-37:34 args=["Options", "vagueAmount"]: vagueAmount of Options is written twice
 --> set-lists.ozen:37
  |   warn: [vagueAmount, vagueAmount]
  |                       ^~~~~~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:38:21-38:30 args=["Options", "doubleUse"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:38:21-38:30 args=["Options", "doubleUse"]: doubleUse of Options is written twice
 --> set-lists.ozen:38
  |   deny: [doubleUse, doubleUse]
  |                     ^~~~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:39:25-39:36 args=["Options", "fewerWashes"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:39:25-39:36 args=["Options", "fewerWashes"]: fewerWashes of Options is written twice
 --> set-lists.ozen:39
  |   prefer: [fewerWashes, fewerWashes]
  |                         ^~~~~~~~~~~
-info SCH009 criticalPath set-lists.ozen:41:8-41:16 args=["300 s"]: critical path
+info SCH009 criticalPath set-lists.ozen:41:8-41:16 args=["300 s"]: The critical path is 300 s
 --> set-lists.ozen:41
  | recipe shallots {
  |        ^~~~~~~~
-error SAF008 safetyUnknown set-lists.ozen:43:5-43:27 args=["Shallot", "NAM014"]: safety unknown
+error SAF008 safetyUnknown set-lists.ozen:43:5-43:27 args=["Shallot", "NAM014"]: The safety of Shallot cannot be checked because of the error NAM014; fix that error
 --> set-lists.ozen:43
  |     shallot: Shallot 2 pcs
  |     ^~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired set-lists.ozen:45:16-45:23 args=["peel", "x", "shallot"]: state required
+error TYP006 stateRequired set-lists.ozen:45:16-45:23 args=["peel", "x", "shallot"]: shallot is not in the state that peel needs for x
 --> set-lists.ozen:45
  |   let peeled = shallot |> peel @allow(unended, unended) @warn(vagueAmount, vagueAmount)
  |                ^~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:45:48-45:55 args=["allow", "unended"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:45:48-45:55 args=["allow", "unended"]: unended of allow is written twice
 --> set-lists.ozen:45
  |   let peeled = shallot |> peel @allow(unended, unended) @warn(vagueAmount, vagueAmount)
  |                                                ^~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:45:76-45:87 args=["warn", "vagueAmount"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:45:76-45:87 args=["warn", "vagueAmount"]: vagueAmount of warn is written twice
 --> set-lists.ozen:45
  |   let peeled = shallot |> peel @allow(unended, unended) @warn(vagueAmount, vagueAmount)
  |                                                                            ^~~~~~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:46:60-46:69 args=["deny", "doubleUse"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:46:60-46:69 args=["deny", "doubleUse"]: doubleUse of deny is written twice
 --> set-lists.ozen:46
  |   let sliced = peeled |> cut(slice, 2 mm) @deny(doubleUse, doubleUse) @expect(unended, unended)
  |                                                            ^~~~~~~~~
-warning NAM018 expectUnfulfilled set-lists.ozen:46:71-46:96 args=["unended"]: expect unfulfilled
+warning NAM018 expectUnfulfilled set-lists.ozen:46:71-46:96 args=["unended"]: The expected diagnostic unended did not occur
 --> set-lists.ozen:46
  |   let sliced = peeled |> cut(slice, 2 mm) @deny(doubleUse, doubleUse) @expect(unended, unended)
  |                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument set-lists.ozen:46:88-46:95 args=["expect", "unended"]: duplicate argument
+error NAM014 duplicateArgument set-lists.ozen:46:88-46:95 args=["expect", "unended"]: unended of expect is written twice
 --> set-lists.ozen:46
  |   let sliced = peeled |> cut(slice, 2 mm) @deny(doubleUse, doubleUse) @expect(unended, unended)
  |                                                                                        ^~~~~~~

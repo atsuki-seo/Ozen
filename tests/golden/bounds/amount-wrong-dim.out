@@ -1,8 +1,8 @@
-info SCH009 criticalPath amount-wrong-dim.ozen:1:8-1:17 args=["120 s"]: critical path
+info SCH009 criticalPath amount-wrong-dim.ozen:1:8-1:17 args=["120 s"]: The critical path is 120 s
 --> amount-wrong-dim.ozen:1
  | recipe seasoning {
  |        ^~~~~~~~~
-error TYP001 dimension amount-wrong-dim.ozen:3:11-3:17 args=["Time", "Mass"]: dimension
+error TYP001 dimension amount-wrong-dim.ozen:3:11-3:17 args=["Time", "Mass"]: The dimensions differ (Time and Mass)
 --> amount-wrong-dim.ozen:3
  |     salt: -1 min
  |           ^~~~~~

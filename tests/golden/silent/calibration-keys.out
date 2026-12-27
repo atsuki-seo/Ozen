@@ -1,8 +1,8 @@
-error NAM001 undefined calibration-keys.ozen:7:5-7:9 args=["ovne"]: undefined
+error NAM001 undefined calibration-keys.ozen:7:5-7:9 args=["ovne"]: ovne is not defined
 --> calibration-keys.ozen:7
  |     ovne: 1.1
  |     ^~~~
-error TYP001 dimension calibration-keys.ozen:8:11-8:14 args=["Mass", "Dimensionless"]: dimension
+error TYP001 dimension calibration-keys.ozen:8:11-8:14 args=["Mass", "Dimensionless"]: The dimensions differ (Mass and Dimensionless)
 --> calibration-keys.ozen:8
  |     oven: 3 g
  |           ^~~

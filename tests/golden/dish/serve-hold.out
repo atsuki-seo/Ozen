@@ -18,15 +18,15 @@ schedule dinner level=2 cooks=1
   3780..3840 hold cucumbers [fridge#1]
   serve main at 3840
   total 3840
-info ASM007 provisionalValue serve-hold.ozen:10:15-10:29 args=["wash"]: provisional value
+info ASM007 provisionalValue serve-hold.ozen:10:15-10:29 args=["wash"]: The time to wash is a provisional value
 --> serve-hold.ozen:10
  |   let salad = tomato |> wash |> chill(30 min)
  |               ^~~~~~~~~~~~~~
-error SCH005 capacityShortage serve-hold.ozen:33:5-33:47 args=["Fridge", "2", "1"]: capacity shortage
+error SCH005 capacityShortage serve-hold.ozen:33:5-33:47 args=["Fridge", "2", "1"]: Not enough Fridge (needs 2, has 1)
 --> serve-hold.ozen:33
  |     plate perPerson on SmallBowl { cucumbers }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue serve-hold.ozen:34:5-34:45 args=["plate"]: provisional value
+info ASM007 provisionalValue serve-hold.ozen:34:5-34:45 args=["plate"]: The time to plate is a provisional value
 --> serve-hold.ozen:34
  |     plate perPerson on SmallBowl { dessert }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

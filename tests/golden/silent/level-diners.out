@@ -1,7 +1,7 @@
 schedule dish level=1 cooks=1
   0..180 (60) %2 wash by cook1
   total 180
-error SAF001 undercooked level-diners.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked level-diners.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> level-diners.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

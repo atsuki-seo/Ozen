@@ -1,7 +1,7 @@
 schedule dish level=1 cooks=1
   0..300 (300) %2 sit by cook1
   total 300
-error SAF001 undercooked time-name.ozen:11:13-11:31 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked time-name.ozen:11:13-11:31 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> time-name.ozen:11
  |   let sat = rice |> sit(9 min)
  |             ^~~~~~~~~~~~~~~~~~

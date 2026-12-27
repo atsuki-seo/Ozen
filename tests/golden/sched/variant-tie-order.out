@@ -1,7 +1,7 @@
 schedule gohan level=2 cooks=1
   0..600 (600) %2 steam/basket unattended [stove#1, pot#1]
   total 600
-error SAF007 soilServed variant-tie-order.ozen:21:16-21:29 args=["Potato"]: soil served
+error SAF007 soilServed variant-tie-order.ozen:21:16-21:29 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> variant-tie-order.ozen:21
  |   let soaked = steam(potato)
  |                ^~~~~~~~~~~~~

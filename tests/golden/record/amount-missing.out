@@ -1,44 +1,44 @@
-error REC004 positionMissing amount-missing.ozen:2:8-2:15 args=["servings"]: position missing
+error REC004 positionMissing amount-missing.ozen:2:8-2:15 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> amount-missing.ozen:2
  | recipe stirFry(servings: 2) {
  |        ^~~~~~~
-error REC005 sourceMissing amount-missing.ozen:2:8-2:15 args=["stirFry"]: source missing
+error REC005 sourceMissing amount-missing.ozen:2:8-2:15 args=["stirFry"]: stirFry has no source or no declared lines; write @source with the source and @lines on the header
 --> amount-missing.ozen:2
  | recipe stirFry(servings: 2) {
  |        ^~~~~~~
-info SCH009 criticalPath amount-missing.ozen:2:8-2:15 args=["480 s"]: critical path
+info SCH009 criticalPath amount-missing.ozen:2:8-2:15 args=["480 s"]: The critical path is 480 s
 --> amount-missing.ozen:2
  | recipe stirFry(servings: 2) {
  |        ^~~~~~~
-error REC004 positionMissing amount-missing.ozen:4:5-4:19 args=["cabbage"]: position missing
+error REC004 positionMissing amount-missing.ozen:4:5-4:19 args=["cabbage"]: cabbage has no position in the source; write @source, or @supplied when the source does not have it
 --> amount-missing.ozen:4
  |     cabbage: 200 g
  |     ^~~~~~~~~~~~~~
-error REC001 amountMissing amount-missing.ozen:5:5-5:15 args=["salt"]: amount missing
+error REC001 amountMissing amount-missing.ozen:5:5-5:15 args=["salt"]: salt has no amount; write the amount, [any amount] or [unstated]
 --> amount-missing.ozen:5
  |     salt: Salt
  |     ^~~~~~~~~~
-error REC004 positionMissing amount-missing.ozen:5:5-5:15 args=["salt"]: position missing
+error REC004 positionMissing amount-missing.ozen:5:5-5:15 args=["salt"]: salt has no position in the source; write @source, or @supplied when the source does not have it
 --> amount-missing.ozen:5
  |     salt: Salt
  |     ^~~~~~~~~~
-error REC004 positionMissing amount-missing.ozen:6:5-6:32 args=["pepper"]: position missing
+error REC004 positionMissing amount-missing.ozen:6:5-6:32 args=["pepper"]: pepper has no position in the source; write @source, or @supplied when the source does not have it
 --> amount-missing.ozen:6
  |     pepper: Pepper [any amount]
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing amount-missing.ozen:7:5-7:24 args=["oil"]: position missing
+error REC004 positionMissing amount-missing.ozen:7:5-7:24 args=["oil"]: oil has no position in the source; write @source, or @supplied when the source does not have it
 --> amount-missing.ozen:7
  |     oil: Oil [unstated]
  |     ^~~~~~~~~~~~~~~~~~~
-error REC001 amountMissing amount-missing.ozen:8:5-8:17 args=["sugar"]: amount missing
+error REC001 amountMissing amount-missing.ozen:8:5-8:17 args=["sugar"]: sugar has no amount; write the amount, [any amount] or [unstated]
 --> amount-missing.ozen:8
  |     sugar: Sugar
  |     ^~~~~~~~~~~~
-error REC004 positionMissing amount-missing.ozen:8:5-8:17 args=["sugar"]: position missing
+error REC004 positionMissing amount-missing.ozen:8:5-8:17 args=["sugar"]: sugar has no position in the source; write @source, or @supplied when the source does not have it
 --> amount-missing.ozen:8
  |     sugar: Sugar
  |     ^~~~~~~~~~~~
-error REC004 positionMissing amount-missing.ozen:10:3-10:104 args=["cut"]: position missing
+error REC004 positionMissing amount-missing.ozen:10:3-10:104 args=["cut"]: cut has no position in the source; write @source, or @supplied when the source does not have it
 --> amount-missing.ozen:10
  |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]), 3 min, heat: high)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

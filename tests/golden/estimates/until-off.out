@@ -3,11 +3,11 @@ schedule onionSoup level=0
   120..300 (180) %3 cut
   300..1200 (780) %4 simmer
   total 1200
-info SCH009 criticalPath until-off.ozen:3:8-3:17 args=["1200 s"]: critical path
+info SCH009 criticalPath until-off.ozen:3:8-3:17 args=["1200 s"]: The critical path is 1200 s
 --> until-off.ozen:3
  | recipe onionSoup {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration until-off.ozen:7:14-7:82 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration until-off.ozen:7:14-7:82 args=["simmer", "480..900 s", "heating"]: The time of simmer is estimated as 480..900 s by heating
 --> until-off.ozen:7
  |   let soup = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -19,7 +19,7 @@ schedule onionSoup level=0
   120..300 (180) %3 cut
   300..300 (300) %4 simmer
   total 300
-warning SCH012 durationUnknown until-off.ozen:7:14-7:82 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown until-off.ozen:7:14-7:82 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> until-off.ozen:7
  |   let soup = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

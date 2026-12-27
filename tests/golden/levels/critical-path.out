@@ -4,7 +4,7 @@ schedule gohanPrep level=0
   180..1980 (1980) %3 soak
   1980..2010 (1986) %4 discard
   total 2010
-info SCH009 criticalPath critical-path.ozen:2:8-2:17 args=["2010 s"]: critical path
+info SCH009 criticalPath critical-path.ozen:2:8-2:17 args=["2010 s"]: The critical path is 2010 s
 --> critical-path.ozen:2
  | recipe gohanPrep {
  |        ^~~~~~~~~

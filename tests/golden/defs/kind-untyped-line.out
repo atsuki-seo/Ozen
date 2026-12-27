@@ -1,20 +1,20 @@
-info SCH009 criticalPath kind-untyped-line.ozen:2:8-2:12 args=["120 s"]: critical path
+info SCH009 criticalPath kind-untyped-line.ozen:2:8-2:12 args=["120 s"]: The critical path is 120 s
 --> kind-untyped-line.ozen:2
  | recipe stew {
  |        ^~~~
-error SAF008 safetyUnknown kind-untyped-line.ozen:4:5-4:15 args=["Pot", "TYP029"]: safety unknown
+error SAF008 safetyUnknown kind-untyped-line.ozen:4:5-4:15 args=["Pot", "TYP029"]: The safety of Pot cannot be checked because of the error TYP029; fix that error
 --> kind-untyped-line.ozen:4
  |     pot: 2 pcs
  |     ^~~~~~~~~~
-error TYP029 declarationKind kind-untyped-line.ozen:4:5-4:8 args=["Pot", "ingredient, alias", "kind"]: declaration kind
+error TYP029 declarationKind kind-untyped-line.ozen:4:5-4:8 args=["Pot", "ingredient, alias", "kind"]: Pot (kind) cannot be written here; this position takes: ingredient, alias
 --> kind-untyped-line.ozen:4
  |     pot: 2 pcs
  |     ^~~
-error SAF008 safetyUnknown kind-untyped-line.ozen:5:5-5:21 args=["Vegetable", "TYP029"]: safety unknown
+error SAF008 safetyUnknown kind-untyped-line.ozen:5:5-5:21 args=["Vegetable", "TYP029"]: The safety of Vegetable cannot be checked because of the error TYP029; fix that error
 --> kind-untyped-line.ozen:5
  |     vegetable: 100 g
  |     ^~~~~~~~~~~~~~~~
-error TYP029 declarationKind kind-untyped-line.ozen:5:5-5:14 args=["Vegetable", "ingredient, alias", "trait"]: declaration kind
+error TYP029 declarationKind kind-untyped-line.ozen:5:5-5:14 args=["Vegetable", "ingredient, alias", "trait"]: Vegetable (trait) cannot be written here; this position takes: ingredient, alias
 --> kind-untyped-line.ozen:5
  |     vegetable: 100 g
  |     ^~~~~~~~~

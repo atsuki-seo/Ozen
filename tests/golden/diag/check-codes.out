@@ -1,12 +1,12 @@
-error PKG013 checkCodeRange check-codes.ozen:5:3-5:44 args=["TYP899"]: check code range
+error PKG013 checkCodeRange check-codes.ozen:5:3-5:44 args=["TYP899"]: The check code TYP899 must be in the 900 to 999 range
 --> check-codes.ozen:5
  |   check TYP899 tooLow: cooks >= 1 else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG014 checkCodeDuplicate check-codes.ozen:6:3-6:43 args=["TYP900"]: check code duplicate
+error PKG014 checkCodeDuplicate check-codes.ozen:6:3-6:43 args=["TYP900"]: The check code TYP900 is already used
 --> check-codes.ozen:6
  |   check TYP900 again: cooks >= 1 else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG014 checkCodeDuplicate check-codes.ozen:7:3-7:43 args=["SCH101"]: check code duplicate
+error PKG014 checkCodeDuplicate check-codes.ozen:7:3-7:43 args=["SCH101"]: The check code SCH101 is already used
 --> check-codes.ozen:7
  |   check SCH101 clash: cooks >= 1 else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

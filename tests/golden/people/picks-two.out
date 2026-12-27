@@ -1,20 +1,20 @@
-info ASM007 provisionalValue picks-two.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue picks-two.ozen:6:16-6:26 args=["wash"]: The time to wash is a provisional value
 --> picks-two.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked picks-two.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked picks-two.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> picks-two.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM004 unlimitedEquipment picks-two.ozen:14:6-14:11: unlimited equipment
+info ASM004 unlimitedEquipment picks-two.ozen:14:6-14:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> picks-two.ozen:14
  | menu lunch(people: 2) {
  |      ^~~~~
-error TYP031 pickUnmatched picks-two.ozen:15:16-15:72 args=["2", "plainRice", "dicedTofu"]: pick unmatched
+error TYP031 pickUnmatched picks-two.ozen:15:16-15:72 args=["2", "plainRice", "dicedTofu"]: The picks of diner 2 must name exactly one alternative of this choice
 --> picks-two.ozen:15
  |   let staple = choose perPerson from { make plainRice, make dicedTofu }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue picks-two.ozen:17:5-17:42 args=["plate"]: provisional value
+info ASM007 provisionalValue picks-two.ozen:17:5-17:42 args=["plate"]: The time to plate is a provisional value
 --> picks-two.ozen:17
  |     plate perPerson on Donburi { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

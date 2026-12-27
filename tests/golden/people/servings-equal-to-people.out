@@ -1,20 +1,20 @@
-info ASM007 provisionalValue servings-equal-to-people.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue servings-equal-to-people.ozen:6:16-6:26 args=["wash"]: The time to wash is a provisional value
 --> servings-equal-to-people.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked servings-equal-to-people.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked servings-equal-to-people.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> servings-equal-to-people.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM004 unlimitedEquipment servings-equal-to-people.ozen:8:6-8:11: unlimited equipment
+info ASM004 unlimitedEquipment servings-equal-to-people.ozen:8:6-8:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> servings-equal-to-people.ozen:8
  | menu lunch(people: 3) {
  |      ^~~~~
-error TYP030 peopleCount servings-equal-to-people.ozen:9:65-9:66 args=["2", "3"]: people count
+error TYP030 peopleCount servings-equal-to-people.ozen:9:65-9:66 args=["2", "3"]: There are 2 diners, but the number of people is 3
 --> servings-equal-to-people.ozen:9
  |   let staple = choose perPerson from { make plainRice(servings: 3), buy Naan 2 pcs }
  |                                                                 ^
-info ASM007 provisionalValue servings-equal-to-people.ozen:11:5-11:44 args=["plate"]: provisional value
+info ASM007 provisionalValue servings-equal-to-people.ozen:11:5-11:44 args=["plate"]: The time to plate is a provisional value
 --> servings-equal-to-people.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

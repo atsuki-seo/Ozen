@@ -2,11 +2,11 @@ recipe carrotSalad
   carrot : Carrot<surface has soil> 1 pcs
   %1 = cut(carrot, style: slice) : Carrot<form: pieces(slice, 3 mm), surface has soil> 1 pcs
   %2 = cut(%1, style: julienne) : Carrot<form: pieces(julienne, 3 mm), surface has soil> 1 pcs
-info SCH009 criticalPath cut-finer.ozen:2:8-2:19 args=["360 s"]: critical path
+info SCH009 criticalPath cut-finer.ozen:2:8-2:19 args=["360 s"]: The critical path is 360 s
 --> cut-finer.ozen:2
  | recipe carrotSalad {
  |        ^~~~~~~~~~~
-error SAF007 soilServed cut-finer.ozen:4:19-4:70 args=["Carrot"]: soil served
+error SAF007 soilServed cut-finer.ozen:4:19-4:70 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> cut-finer.ozen:4
  |   let julienned = carrot |> cut(style: slice) |> cut(style: julienne)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

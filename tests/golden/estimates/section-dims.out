@@ -1,16 +1,16 @@
-warning EST004 estimatesFieldType section-dims.ozen:8:17-8:22 args=["heatUp", "Time", "Length"]: estimates field type
+warning EST004 estimatesFieldType section-dims.ozen:8:17-8:22 args=["heatUp", "Time", "Length"]: heatUp in the estimates wants Time, not Length, so this ingredient has no estimates
 --> section-dims.ozen:8
  |         heatUp: 10 mm
  |                 ^~~~~
-warning EST004 estimatesFieldType section-dims.ozen:9:13-9:18 args=["at", "Length", "Time"]: estimates field type
+warning EST004 estimatesFieldType section-dims.ozen:9:13-9:18 args=["at", "Length", "Time"]: at in the estimates wants Length, not Time, so this ingredient has no estimates
 --> section-dims.ozen:9
  |         at: 5 min
  |             ^~~~~
-warning EST004 estimatesFieldType section-dims.ozen:10:17-10:20 args=["soften", "Time", "Mass"]: estimates field type
+warning EST004 estimatesFieldType section-dims.ozen:10:17-10:20 args=["soften", "Time", "Mass"]: soften in the estimates wants Time, not Mass, so this ingredient has no estimates
 --> section-dims.ozen:10
  |         soften: 3 g
  |                 ^~~
-warning EST004 estimatesFieldType section-dims.ozen:11:15-11:19 args=["done", "Time", "Volume"]: estimates field type
+warning EST004 estimatesFieldType section-dims.ozen:11:15-11:19 args=["done", "Time", "Volume"]: done in the estimates wants Time, not Volume, so this ingredient has no estimates
 --> section-dims.ozen:11
  |         done: 2 ml
  |               ^~~~

@@ -1,16 +1,16 @@
-info SCH009 criticalPath read-first-lines.ozen:2:8-2:17 args=["120 s"]: critical path
+info SCH009 criticalPath read-first-lines.ozen:2:8-2:17 args=["120 s"]: The critical path is 120 s
 --> read-first-lines.ozen:2
  | recipe onionStew {
  |        ^~~~~~~~~
-error LIN006 unended read-first-lines.ozen:6:5-6:10 args=["onion", "Onion"]: unended
+error LIN006 unended read-first-lines.ozen:6:5-6:10 args=["onion", "Onion"]: onion (Onion) never ends: serve it, give it to a step, store it or discard it
 --> read-first-lines.ozen:6
  |     onion: 1 pcs
  |     ^~~~~
-error NAM014 duplicateArgument read-first-lines.ozen:6:5-6:17 args=["onionStew", "onion"]: duplicate argument
+error NAM014 duplicateArgument read-first-lines.ozen:6:5-6:17 args=["onionStew", "onion"]: onion of onionStew is written twice
 --> read-first-lines.ozen:6
  |     onion: 1 pcs
  |     ^~~~~~~~~~~~
-error SAF007 soilServed read-first-lines.ozen:8:15-8:35 args=["Carrot"]: soil served
+error SAF007 soilServed read-first-lines.ozen:8:15-8:35 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> read-first-lines.ozen:8
  |   let mixed = mix([onion, carrot])
  |               ^~~~~~~~~~~~~~~~~~~~

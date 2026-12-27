@@ -1,24 +1,28 @@
-error SYN018 removedSyntax allergen-paren.ozen:2:28-2:43 args=["Trait(...)", "Trait<...>"]: removed syntax
+error SYN018 removedSyntax allergen-paren.ozen:2:28-2:43 args=["Trait(...)", "Trait<...>"]: { $arg2 ->
+    [none] Trait(...) is no longer part of the language, and nothing replaces it
+   *[other] Trait(...) is no longer part of the language; use Trait<...> instead
 --> allergen-paren.ozen:2
  | ingredient UdonC : Noodle, Allergen(wheat) {
  |                            ^~~~~~~~~~~~~~~
-error SYN018 removedSyntax allergen-paren.ozen:6:19-6:34 args=["Trait(...)", "Trait<...>"]: removed syntax
+error SYN018 removedSyntax allergen-paren.ozen:6:19-6:34 args=["Trait(...)", "Trait<...>"]: { $arg2 ->
+    [none] Trait(...) is no longer part of the language, and nothing replaces it
+   *[other] Trait(...) is no longer part of the language; use Trait<...> instead
 --> allergen-paren.ozen:6
  | trait WheatFood : Allergen(wheat)
  |                   ^~~~~~~~~~~~~~~
-info SCH009 criticalPath allergen-paren.ozen:11:8-11:12 args=["840 s"]: critical path
+info SCH009 criticalPath allergen-paren.ozen:11:8-11:12 args=["840 s"]: The critical path is 840 s
 --> allergen-paren.ozen:11
  | recipe udon {
  |        ^~~~
-error SAF008 safetyUnknown allergen-paren.ozen:13:5-13:22 args=["UdonC", "SYN018"]: safety unknown
+error SAF008 safetyUnknown allergen-paren.ozen:13:5-13:22 args=["UdonC", "SYN018"]: The safety of UdonC cannot be checked because of the error SYN018; fix that error
 --> allergen-paren.ozen:13
  |     udon: UdonC 200 g
  |     ^~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown allergen-paren.ozen:14:5-14:15 args=["Fu", "SYN018"]: safety unknown
+error SAF008 safetyUnknown allergen-paren.ozen:14:5-14:15 args=["Fu", "SYN018"]: The safety of Fu cannot be checked because of the error SYN018; fix that error
 --> allergen-paren.ozen:14
  |     fu: Fu 5 g
  |     ^~~~~~~~~~
-info EST016 heatingNotJudged allergen-paren.ozen:17:16-17:58 args=["boil", "UdonC", "done"]: heating not judged
+info EST016 heatingNotJudged allergen-paren.ozen:17:16-17:58 args=["boil", "UdonC", "done"]: boil is not checked against the estimates for UdonC at done, for which they have no heating data; check that it is cooked through
 --> allergen-paren.ozen:17
  |   let cooked = boil(udon, boilWater(boilingWater), 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

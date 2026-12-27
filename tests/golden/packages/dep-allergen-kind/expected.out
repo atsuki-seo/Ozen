@@ -1,88 +1,88 @@
-error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> deps/bakery/bread.ozen:1
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     bakery: "1.2"
  |     ^~~~~~~~~~~~~
-info SCH009 criticalPath snack.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath snack.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> snack.ozen:2
  | recipe snack(servings: 1) {
  |        ^~~~~
-error SAF008 safetyUnknown snack.ozen:3:17-3:31 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown snack.ozen:3:17-3:31 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> snack.ozen:3
  |   ingredients { bar: Bar 1 pcs }
  |                 ^~~~~~~~~~~~~~
-info SCH009 criticalPath snack.ozen:6:6-6:11 args=["240 s"]: critical path
+info SCH009 criticalPath snack.ozen:6:6-6:11 args=["240 s"]: The critical path is 240 s
 --> snack.ozen:6
  | menu lunch(people: 1) {
  |      ^~~~~
 result error errors=3 warnings=0 infos=2
 exit 1
-error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> deps/bakery/bread.ozen:1
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     bakery: "1.2"
  |     ^~~~~~~~~~~~~
-info SCH009 criticalPath snack.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath snack.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> snack.ozen:2
  | recipe snack(servings: 1) {
  |        ^~~~~
-error SAF008 safetyUnknown snack.ozen:3:17-3:31 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown snack.ozen:3:17-3:31 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> snack.ozen:3
  |   ingredients { bar: Bar 1 pcs }
  |                 ^~~~~~~~~~~~~~
-info SCH009 criticalPath snack.ozen:6:6-6:11 args=["240 s"]: critical path
+info SCH009 criticalPath snack.ozen:6:6-6:11 args=["240 s"]: The critical path is 240 s
 --> snack.ozen:6
  | menu lunch(people: 1) {
  |      ^~~~~
 result error errors=3 warnings=0 infos=2
 exit 1
-error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> deps/bakery/bread.ozen:1
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     bakery: "1.2"
  |     ^~~~~~~~~~~~~
-error SAF008 safetyUnknown snack.ozen:3:17-3:31 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown snack.ozen:3:17-3:31 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> snack.ozen:3
  |   ingredients { bar: Bar 1 pcs }
  |                 ^~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> deps/bakery/bread.ozen:1
  | ingredient Bar : Grain, Allergen<wheet> {
  | ^
-error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> deps/bakery/bread.ozen:1
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     bakery: "1.2"
  |     ^~~~~~~~~~~~~
-error SAF008 safetyUnknown snack.ozen:3:17-3:31 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown snack.ozen:3:17-3:31 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> snack.ozen:3
  |   ingredients { bar: Bar 1 pcs }
  |                 ^~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
-error NAM010 noEntry deps/bakery/bread.ozen:1:1-1:1 args=["deps/bakery/bread.ozen"]: no entry
+error NAM010 noEntry deps/bakery/bread.ozen:1:1-1:1 args=["deps/bakery/bread.ozen"]: There is no menu or recipe to use as the entry
 --> deps/bakery/bread.ozen:1
  | ingredient Bar : Grain, Allergen<wheet> {
  | ^
-error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> deps/bakery/bread.ozen:1
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "1"]: The package bakery has 1 errors; check it on its own (ozen check in its folder)
 --> package.ozen:5
  |     bakery: "1.2"
  |     ^~~~~~~~~~~~~

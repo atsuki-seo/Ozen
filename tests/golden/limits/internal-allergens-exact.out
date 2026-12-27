@@ -1,76 +1,76 @@
-error TYP013 axisValue internal-allergens-exact.ozen:2:34-2:36 args=["AllergenKind", "k1"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:34-2:36 args=["AllergenKind", "k1"]: AllergenKind has no value k1
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                  ^~
-error TYP013 axisValue internal-allergens-exact.ozen:2:48-2:50 args=["AllergenKind", "k2"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:48-2:50 args=["AllergenKind", "k2"]: AllergenKind has no value k2
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                ^~
-error TYP013 axisValue internal-allergens-exact.ozen:2:62-2:64 args=["AllergenKind", "k3"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:62-2:64 args=["AllergenKind", "k3"]: AllergenKind has no value k3
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                              ^~
-error TYP013 axisValue internal-allergens-exact.ozen:2:76-2:78 args=["AllergenKind", "k4"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:76-2:78 args=["AllergenKind", "k4"]: AllergenKind has no value k4
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                            ^~
-error TYP013 axisValue internal-allergens-exact.ozen:2:90-2:92 args=["AllergenKind", "k5"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:90-2:92 args=["AllergenKind", "k5"]: AllergenKind has no value k5
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                          ^~
-error TYP013 axisValue internal-allergens-exact.ozen:2:104-2:106 args=["AllergenKind", "k6"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:104-2:106 args=["AllergenKind", "k6"]: AllergenKind has no value k6
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                        ^~
-error TYP013 axisValue internal-allergens-exact.ozen:2:118-2:120 args=["AllergenKind", "k7"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:118-2:120 args=["AllergenKind", "k7"]: AllergenKind has no value k7
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                      ^~
-error TYP013 axisValue internal-allergens-exact.ozen:2:132-2:134 args=["AllergenKind", "k8"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:132-2:134 args=["AllergenKind", "k8"]: AllergenKind has no value k8
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                                    ^~
-error TYP013 axisValue internal-allergens-exact.ozen:2:146-2:148 args=["AllergenKind", "k9"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:146-2:148 args=["AllergenKind", "k9"]: AllergenKind has no value k9
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                                                  ^~
-error TYP013 axisValue internal-allergens-exact.ozen:2:160-2:163 args=["AllergenKind", "k10"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:160-2:163 args=["AllergenKind", "k10"]: AllergenKind has no value k10
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                                                                ^~~
-error TYP013 axisValue internal-allergens-exact.ozen:2:175-2:178 args=["AllergenKind", "k11"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:175-2:178 args=["AllergenKind", "k11"]: AllergenKind has no value k11
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                                                                               ^~~
-error TYP013 axisValue internal-allergens-exact.ozen:2:190-2:193 args=["AllergenKind", "k12"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:190-2:193 args=["AllergenKind", "k12"]: AllergenKind has no value k12
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                                                                                              ^~~
-error TYP013 axisValue internal-allergens-exact.ozen:2:205-2:208 args=["AllergenKind", "k13"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:205-2:208 args=["AllergenKind", "k13"]: AllergenKind has no value k13
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                                                                                                             ^~~
-error TYP013 axisValue internal-allergens-exact.ozen:2:220-2:223 args=["AllergenKind", "k14"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:220-2:223 args=["AllergenKind", "k14"]: AllergenKind has no value k14
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                                                                                                                            ^~~
-error TYP013 axisValue internal-allergens-exact.ozen:2:235-2:238 args=["AllergenKind", "k15"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:235-2:238 args=["AllergenKind", "k15"]: AllergenKind has no value k15
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                                                                                                                                           ^~~
-error TYP013 axisValue internal-allergens-exact.ozen:2:250-2:253 args=["AllergenKind", "k16"]: axis value
+error TYP013 axisValue internal-allergens-exact.ozen:2:250-2:253 args=["AllergenKind", "k16"]: AllergenKind has no value k16
 --> internal-allergens-exact.ozen:2
  | ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
  |                                                                                                                                                                                                                                                          ^~~
-info SCH009 criticalPath internal-allergens-exact.ozen:6:8-6:12 args=["780 s"]: critical path
+info SCH009 criticalPath internal-allergens-exact.ozen:6:8-6:12 args=["780 s"]: The critical path is 780 s
 --> internal-allergens-exact.ozen:6
  | recipe dish(servings: 1) {
  |        ^~~~
-error SAF008 safetyUnknown internal-allergens-exact.ozen:7:17-7:31 args=["Odd", "TYP013"]: safety unknown
+error SAF008 safetyUnknown internal-allergens-exact.ozen:7:17-7:31 args=["Odd", "TYP013"]: The safety of Odd cannot be checked because of the error TYP013; fix that error
 --> internal-allergens-exact.ozen:7
  |   ingredients { odd: Odd 100 g, boilingWater: Water 1 L }
  |                 ^~~~~~~~~~~~~~
-info EST016 heatingNotJudged internal-allergens-exact.ozen:8:14-8:57 args=["boil", "Odd", "done"]: heating not judged
+info EST016 heatingNotJudged internal-allergens-exact.ozen:8:14-8:57 args=["boil", "Odd", "done"]: boil is not checked against the estimates for Odd at done, for which they have no heating data; check that it is cooked through
 --> internal-allergens-exact.ozen:8
  |   let done = odd |> boil(boilWater(boilingWater), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

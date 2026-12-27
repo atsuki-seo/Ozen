@@ -1,8 +1,8 @@
-info SCH009 criticalPath range-units-mixed.ozen:1:8-1:18 args=["30 s"]: critical path
+info SCH009 criticalPath range-units-mixed.ozen:1:8-1:18 args=["30 s"]: The critical path is 30 s
 --> range-units-mixed.ozen:1
  | recipe tamagoyaki {
  |        ^~~~~~~~~~
-error TYP001 dimension range-units-mixed.ozen:5:33-5:42 args=["Volume", "Mass"]: dimension
+error TYP001 dimension range-units-mixed.ozen:5:33-5:42 args=["Volume", "Mass"]: The dimensions differ (Volume and Mass)
 --> range-units-mixed.ozen:5
  |   let fried = fry(egg |> crack, 3 ml..5 g)
  |                                 ^~~~~~~~~

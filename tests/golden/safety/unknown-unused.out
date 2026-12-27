@@ -1,36 +1,36 @@
-info NAM006 localOverride unknown-unused.ozen:2:1-2:12 args=["Fatty", "std.prelude"]: local override
+info NAM006 localOverride unknown-unused.ozen:2:1-2:12 args=["Fatty", "std.prelude"]: Fatty overrides the definition from std.prelude
 --> unknown-unused.ozen:2
  | trait Fatty
  | ^~~~~~~~~~~
-error NAM001 undefined unknown-unused.ozen:3:27-3:41 args=["Alergen", "Allergen"]: undefined
+error NAM001 undefined unknown-unused.ozen:3:27-3:41 args=["Alergen", "Allergen"]: Alergen is not defined; did you mean Allergen?
 --> unknown-unused.ozen:3
  | ingredient Bread : Grain, Alergen<wheat> {
  |                           ^~~~~~~~~~~~~~
-error TYP035 traitArgumentIgnored unknown-unused.ozen:3:34-3:41 args=["Alergen", "<wheat>"]: trait argument ignored
+error TYP035 traitArgumentIgnored unknown-unused.ozen:3:34-3:41 args=["Alergen", "<wheat>"]: The arguments <wheat> of Alergen are not read, since Alergen declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…>
 --> unknown-unused.ozen:3
  | ingredient Bread : Grain, Alergen<wheat> {
  |                                  ^~~~~~~
-warning NAM018 expectUnfulfilled unknown-unused.ozen:12:23-12:41 args=["undefined"]: expect unfulfilled
+warning NAM018 expectUnfulfilled unknown-unused.ozen:12:23-12:41 args=["undefined"]: The expected diagnostic undefined did not occur
 --> unknown-unused.ozen:12
  |     minDoneness: done @expect(undefined)
  |                       ^~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath unknown-unused.ozen:19:8-19:18 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-unused.ozen:19:8-19:18 args=["180 s"]: The critical path is 180 s
 --> unknown-unused.ozen:19
  | recipe chopSlices {
  |        ^~~~~~~~~~
-error SAF001 undercooked unknown-unused.ozen:24:16-24:39 args=["Chop", "raw"]: undercooked
+error SAF001 undercooked unknown-unused.ozen:24:16-24:39 args=["Chop", "raw"]: Chop is undercooked (raw)
 --> unknown-unused.ozen:24
  |   let sliced = cut(chop, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-error TYP015 type unknown-unused.ozen:25:25-25:30 args=["CutStyle", "Quantity"]: type
+error TYP015 type unknown-unused.ozen:25:25-25:30 args=["CutStyle", "Quantity"]: The types differ (CutStyle and Quantity)
 --> unknown-unused.ozen:25
  |   let fried = cut(lard, 5 min)
  |                         ^~~~~
-info SCH009 criticalPath unknown-unused.ozen:28:8-28:17 args=["0 s"]: critical path
+info SCH009 criticalPath unknown-unused.ozen:28:8-28:17 args=["0 s"]: The critical path is 0 s
 --> unknown-unused.ozen:28
  | recipe lardCubes {
  |        ^~~~~~~~~
-error NAM001 undefined unknown-unused.ozen:32:15-32:19 args=["dise", "dice"]: undefined
+error NAM001 undefined unknown-unused.ozen:32:15-32:19 args=["dise", "dice"]: dise is not defined; did you mean dice?
 --> unknown-unused.ozen:32
  |   let cubed = dise(lard)
  |               ^~~~

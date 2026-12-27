@@ -1,12 +1,12 @@
-info SCH009 criticalPath unstated-servings-per.ozen:1:8-1:17 args=["1800 s"]: critical path
+info SCH009 criticalPath unstated-servings-per.ozen:1:8-1:17 args=["1800 s"]: The critical path is 1800 s
 --> unstated-servings-per.ozen:1
  | recipe plainRice(servings: [unstated]) {
  |        ^~~~~~~~~
-error TYP020 servingsUnknown unstated-servings-per.ozen:3:11-3:27: servings unknown
+error TYP020 servingsUnknown unstated-servings-per.ozen:3:11-3:27: The servings are not known, so an amount per serving has no total
 --> unstated-servings-per.ozen:3
  |     rice: 75 g per serving
  |           ^~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged unstated-servings-per.ozen:7:16-7:74 args=["boil", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged unstated-servings-per.ozen:7:16-7:74 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> unstated-servings-per.ozen:7
  |   let cooked = boil([wash(rice), water], boilWater(boilingWater), 20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

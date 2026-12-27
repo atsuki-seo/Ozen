@@ -1,22 +1,22 @@
 recipe porkGinger
   pork : Pork 600 g
-info ASM002 noPlating argument-no-kitchen.ozen:2:8-2:18 args=["porkGinger"]: no plating
+info ASM002 noPlating argument-no-kitchen.ozen:2:8-2:18 args=["porkGinger"]: porkGinger has no plating, so it is scheduled only up to cooking
 --> argument-no-kitchen.ozen:2
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM004 unlimitedEquipment argument-no-kitchen.ozen:2:8-2:18: unlimited equipment
+info ASM004 unlimitedEquipment argument-no-kitchen.ozen:2:8-2:18: Without a kitchen, equipment and cooks were treated as unlimited
 --> argument-no-kitchen.ozen:2
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info SCH009 criticalPath argument-no-kitchen.ozen:2:8-2:18 args=["0 s"]: critical path
+info SCH009 criticalPath argument-no-kitchen.ozen:2:8-2:18 args=["0 s"]: The critical path is 0 s
 --> argument-no-kitchen.ozen:2
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM009 notEvaluated argument-no-kitchen.ozen:6:3-6:55 args=["kitchen.stove.burners"]: not evaluated
+info ASM009 notEvaluated argument-no-kitchen.ozen:6:3-6:55 args=["kitchen.stove.burners"]: Without a kitchen, kitchen.stove.burners has no value, so this statement was not evaluated
 --> argument-no-kitchen.ozen:6
  |   let fried = fry(pork / kitchen.stove.burners, 8 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent argument-no-kitchen.ozen:6:26-6:47 args=["kitchen.stove.burners"]: kitchen dependent
+info SCH002 kitchenDependent argument-no-kitchen.ozen:6:26-6:47 args=["kitchen.stove.burners"]: kitchen.stove.burners depends on the kitchen
 --> argument-no-kitchen.ozen:6
  |   let fried = fry(pork / kitchen.stove.burners, 8 min)
  |                          ^~~~~~~~~~~~~~~~~~~~~

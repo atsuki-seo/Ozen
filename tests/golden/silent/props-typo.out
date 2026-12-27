@@ -1,12 +1,12 @@
-error NAM023 unknownField props-typo.ozen:6:5-6:11 args=["ingredient.props", "densty"]: unknown field
+error NAM023 unknownField props-typo.ozen:6:5-6:11 args=["ingredient.props", "densty"]: densty is not a field or a section of ingredient.props
 --> props-typo.ozen:6
  |     densty: 0.6 g/ml
  |     ^~~~~~
-error NAM023 unknownField props-typo.ozen:11:9-11:14 args=["part.props", "yeild"]: unknown field
+error NAM023 unknownField props-typo.ozen:11:9-11:14 args=["part.props", "yeild"]: yeild is not a field or a section of part.props
 --> props-typo.ozen:11
  |         yeild: 10..15 %
  |         ^~~~~
-error NAM023 unknownField props-typo.ozen:18:5-18:12 args=["kind.props", "washTim"]: unknown field
+error NAM023 unknownField props-typo.ozen:18:5-18:12 args=["kind.props", "washTim"]: washTim is not a field or a section of kind.props
 --> props-typo.ozen:18
  |     washTim: 1..2 min
  |     ^~~~~~~

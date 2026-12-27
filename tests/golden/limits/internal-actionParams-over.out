@@ -1,16 +1,16 @@
-error MAC005 internalLimit internal-actionParams-over.ozen:1:1-1:1 args=["actionParams", "32"]: internal limit
+error MAC005 internalLimit internal-actionParams-over.ozen:1:1-1:1 args=["actionParams", "32"]: This input reaches the limit actionParams of 32 inside the checker, so the result is not complete
 --> internal-actionParams-over.ozen:1
  | // args: check
  | ^
-info NAM006 localOverride internal-actionParams-over.ozen:2:1-6:2 args=["blend", "std.prelude"]: local override
+info NAM006 localOverride internal-actionParams-over.ozen:2:1-6:2 args=["blend", "std.prelude"]: blend overrides the definition from std.prelude
 --> internal-actionParams-over.ozen:2
  | action blend(x: Food, p1: Count = 1, p2: Count = 1, p3: Count = 1, p4: Count = 1, p5: Count = 1, p6: Count = 1, p7: Count = 1, p8: Count = 1, p9: Count = 1, p10: Count = 1, p11: Count = 1, p12: Count = 1, p13: Count = 1, p14: Count = 1, p15: Count = 1, p16: Count = 1, p17: Count = 1, p18: Count = 1, p19: Count = 1, p20: Count = 1, p21: Count = 1, p22: Count = 1, p23: Count = 1, p24: Count = 1, p25: Count = 1, p26: Count = 1, p27: Count = 1, p28: Count = 1, p29: Count = 1, p30: Count = 1, p31: Count = 1, p32: Count = 1) -> x {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath internal-actionParams-over.ozen:7:8-7:12 args=["60 s"]: critical path
+info SCH009 criticalPath internal-actionParams-over.ozen:7:8-7:12 args=["60 s"]: The critical path is 60 s
 --> internal-actionParams-over.ozen:7
  | recipe dish(servings: 1) {
  |        ^~~~
-error SAF001 undercooked internal-actionParams-over.ozen:9:14-9:25 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked internal-actionParams-over.ozen:9:14-9:25 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> internal-actionParams-over.ozen:9
  |   let done = blend(rice)
  |              ^~~~~~~~~~~

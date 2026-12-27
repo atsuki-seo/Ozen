@@ -1,18 +1,18 @@
-error TYP013 axisValue trait-arg-not-enum.ozen:9:18-9:23 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue trait-arg-not-enum.ozen:9:18-9:23 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> trait-arg-not-enum.ozen:9
  |   food: Allergen<wheet>
  |                  ^~~~~
-info SCH009 criticalPath trait-arg-not-enum.ozen:11:8-11:11 args=["180 s"]: critical path
+info SCH009 criticalPath trait-arg-not-enum.ozen:11:8-11:11 args=["180 s"]: The critical path is 180 s
 --> trait-arg-not-enum.ozen:11
  | recipe bun(servings: 1) -> NoWheat {
  |        ^~~
 result error errors=1 warnings=0 infos=1
 exit 1
-error TYP013 axisValue trait-arg-not-enum.ozen:9:18-9:23 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue trait-arg-not-enum.ozen:9:18-9:23 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> trait-arg-not-enum.ozen:9
  |   food: Allergen<wheet>
  |                  ^~~~~
-info SCH009 criticalPath trait-arg-not-enum.ozen:11:8-11:11 args=["180 s"]: critical path
+info SCH009 criticalPath trait-arg-not-enum.ozen:11:8-11:11 args=["180 s"]: The critical path is 180 s
 --> trait-arg-not-enum.ozen:11
  | recipe bun(servings: 1) -> NoWheat {
  |        ^~~

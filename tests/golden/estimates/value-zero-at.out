@@ -1,24 +1,24 @@
-warning EST008 estimatesValueRange value-zero-at.ozen:9:13-9:17 args=["at", "0 mm"]: estimates value range
+warning EST008 estimatesValueRange value-zero-at.ozen:9:13-9:17 args=["at", "0 mm"]: at in the estimates is 0 mm, which is not above 0, so this ingredient has no estimates
 --> value-zero-at.ozen:9
  |         at: 0 mm
  |             ^~~~
-warning EST008 estimatesValueRange value-zero-at.ozen:35:13-35:20 args=["at", "0..5 mm"]: estimates value range
+warning EST008 estimatesValueRange value-zero-at.ozen:35:13-35:20 args=["at", "0..5 mm"]: at in the estimates is 0..5 mm, which is not above 0, so this ingredient has no estimates
 --> value-zero-at.ozen:35
  |         at: 0..5 mm
  |             ^~~~~~~
-warning SCH012 durationUnknown value-zero-at.ozen:43:14-43:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown value-zero-at.ozen:43:14-43:73 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> value-zero-at.ozen:43
  |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath value-zero-at.ozen:45:8-45:15 args=["96300 s"]: critical path
+info SCH009 criticalPath value-zero-at.ozen:45:8-45:15 args=["96300 s"]: The critical path is 96300 s
 --> value-zero-at.ozen:45
  | recipe smallAt {
  |        ^~~~~~~
-info ASM010 estimatedDuration value-zero-at.ozen:47:14-47:72 args=["simmer", "48060..96120 s", "heating"]: estimated duration
+info ASM010 estimatedDuration value-zero-at.ozen:47:14-47:72 args=["simmer", "48060..96120 s", "heating"]: The time of simmer is estimated as 48060..96120 s by heating
 --> value-zero-at.ozen:47
  |   let soft = yam |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown value-zero-at.ozen:51:14-51:74 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown value-zero-at.ozen:51:14-51:74 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> value-zero-at.ozen:51
  |   let soft = lotus |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

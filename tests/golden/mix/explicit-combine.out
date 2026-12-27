@@ -5,7 +5,7 @@ ir juice
   %4 = op blend %3 : Strawberry -> Strawberry<form: blended> 150 g [Blending; 30..90 s]
   %5 = op combine %2, %4 : Strawberry<form: blended>, Strawberry<form: blended> -> Mixture<contains Strawberry<form: blended>> 300 g with RawEdible [0 s]
   %6 = op blend %5 : Mixture<contains Strawberry<form: blended>> -> Mixture<contains Strawberry<form: blended>> 300 g with RawEdible [Blending; 30..90 s]
-info SCH009 criticalPath explicit-combine.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath explicit-combine.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> explicit-combine.ozen:2
  | recipe juice {
  |        ^~~~~

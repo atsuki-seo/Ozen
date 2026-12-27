@@ -1,12 +1,12 @@
-info ASM002 noPlating small-tools-assumed.ozen:2:8-2:18 args=["greenSalad"]: no plating
+info ASM002 noPlating small-tools-assumed.ozen:2:8-2:18 args=["greenSalad"]: greenSalad has no plating, so it is scheduled only up to cooking
 --> small-tools-assumed.ozen:2
  | recipe greenSalad {
  |        ^~~~~~~~~~
-info ASM008 smallToolsAssumed small-tools-assumed.ozen:2:8-2:18 args=["MixingBowl"]: small tools assumed
+info ASM008 smallToolsAssumed small-tools-assumed.ozen:2:8-2:18 args=["MixingBowl"]: MixingBowl is a small tool and is assumed to be in the kitchen
 --> small-tools-assumed.ozen:2
  | recipe greenSalad {
  |        ^~~~~~~~~~
-info ASM007 provisionalValue small-tools-assumed.ozen:6:16-6:28 args=["mix"]: provisional value
+info ASM007 provisionalValue small-tools-assumed.ozen:6:16-6:28 args=["mix"]: The time to mix is a provisional value
 --> small-tools-assumed.ozen:6
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~

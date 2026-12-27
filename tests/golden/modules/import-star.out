@@ -1,4 +1,4 @@
-error SYN015 importStar import-star.ozen:1:17-1:19: import star
+error SYN015 importStar import-star.ozen:1:17-1:19: import * is not allowed; list the names instead
 --> import-star.ozen:1
  | import std.units.*
  |                 ^~

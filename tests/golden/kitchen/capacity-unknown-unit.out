@@ -1,36 +1,36 @@
-error NAM011 unknownUnit capacity-unknown-unit.ozen:4:31-4:36 args=["brn"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:4:31-4:36 args=["brn"]: The unit brn is not defined
 --> capacity-unknown-unit.ozen:4
  |     stove: IHStove { burners: 2 brn, soakTime: 10 mn }
  |                               ^~~~~
-error NAM011 unknownUnit capacity-unknown-unit.ozen:4:48-4:53 args=["mn", "ml"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:4:48-4:53 args=["mn", "ml"]: The unit mn is not defined
 --> capacity-unknown-unit.ozen:4
  |     stove: IHStove { burners: 2 brn, soakTime: 10 mn }
  |                                                ^~~~~
-error NAM011 unknownUnit capacity-unknown-unit.ozen:5:27-5:35 args=["degc", "degC"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:5:27-5:35 args=["degc", "degC"]: The unit degc is not defined
 --> capacity-unknown-unit.ozen:5
  |     oven: Oven { maxTemp: 250 degc }
  |                           ^~~~~~~~
-error NAM011 unknownUnit capacity-unknown-unit.ozen:8:26-8:29 args=["l", "g"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:8:26-8:29 args=["l", "g"]: The unit l is not defined
 --> capacity-unknown-unit.ozen:8
  |     pot: Pot { capacity: 1 l, count: 2 pc }
  |                          ^~~
-error NAM011 unknownUnit capacity-unknown-unit.ozen:8:38-8:42 args=["pc", "pcs"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:8:38-8:42 args=["pc", "pcs"]: The unit pc is not defined
 --> capacity-unknown-unit.ozen:8
  |     pot: Pot { capacity: 1 l, count: 2 pc }
  |                                      ^~~~
-error NAM011 unknownUnit capacity-unknown-unit.ozen:9:32-9:38 args=["gr", "g"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:9:32-9:38 args=["gr", "g"]: The unit gr is not defined
 --> capacity-unknown-unit.ozen:9
  |     pan: FryingPan { capacity: 300 gr }
  |                                ^~~~~~
-error NAM011 unknownUnit capacity-unknown-unit.ozen:12:42-12:47 args=["cl", "ml"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:12:42-12:47 args=["cl", "ml"]: The unit cl is not defined
 --> capacity-unknown-unit.ozen:12
  |     bowl: SoupBowl { count: 4, capacity: 30 cl, washTime: 1 mn }
  |                                          ^~~~~
-error NAM011 unknownUnit capacity-unknown-unit.ozen:12:59-12:63 args=["mn", "ml"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:12:59-12:63 args=["mn", "ml"]: The unit mn is not defined
 --> capacity-unknown-unit.ozen:12
  |     bowl: SoupBowl { count: 4, capacity: 30 cl, washTime: 1 mn }
  |                                                           ^~~~
-info EST016 heatingNotJudged capacity-unknown-unit.ozen:18:13-18:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged capacity-unknown-unit.ozen:18:13-18:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> capacity-unknown-unit.ozen:18
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~

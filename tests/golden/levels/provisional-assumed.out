@@ -3,23 +3,23 @@ schedule gohan level=0
   180..240 (198) %3 plate perPerson
   serve main at 240
   total 240
-info ASM004 unlimitedEquipment provisional-assumed.ozen:2:8-2:13: unlimited equipment
+info ASM004 unlimitedEquipment provisional-assumed.ozen:2:8-2:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> provisional-assumed.ozen:2
  | recipe gohan @vessel(Bowl) {
  |        ^~~~~
-info SCH009 criticalPath provisional-assumed.ozen:2:8-2:13 args=["240 s"]: critical path
+info SCH009 criticalPath provisional-assumed.ozen:2:8-2:13 args=["240 s"]: The critical path is 240 s
 --> provisional-assumed.ozen:2
  | recipe gohan @vessel(Bowl) {
  |        ^~~~~
-info ASM007 provisionalValue provisional-assumed.ozen:2:14-2:27 args=["plate"]: provisional value
+info ASM007 provisionalValue provisional-assumed.ozen:2:14-2:27 args=["plate"]: The time to plate is a provisional value
 --> provisional-assumed.ozen:2
  | recipe gohan @vessel(Bowl) {
  |              ^~~~~~~~~~~~~
-info ASM007 provisionalValue provisional-assumed.ozen:4:16-4:26 args=["wash"]: provisional value
+info ASM007 provisionalValue provisional-assumed.ozen:4:16-4:26 args=["wash"]: The time to wash is a provisional value
 --> provisional-assumed.ozen:4
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked provisional-assumed.ozen:4:16-4:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked provisional-assumed.ozen:4:16-4:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> provisional-assumed.ozen:4
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

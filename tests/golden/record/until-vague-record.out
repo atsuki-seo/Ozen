@@ -13,23 +13,23 @@ record stewedPork checks=on
   argument %3 heat stated
   argument %3 until statedVague
   duration %3 unstated
-error REC004 positionMissing until-vague-record.ozen:2:8-2:18 args=["servings"]: position missing
+error REC004 positionMissing until-vague-record.ozen:2:8-2:18 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> until-vague-record.ozen:2
  | recipe stewedPork(servings: 2) {
  |        ^~~~~~~~~~
-error REC005 sourceMissing until-vague-record.ozen:2:8-2:18 args=["stewedPork"]: source missing
+error REC005 sourceMissing until-vague-record.ozen:2:8-2:18 args=["stewedPork"]: stewedPork has no source or no declared lines; write @source with the source and @lines on the header
 --> until-vague-record.ozen:2
  | recipe stewedPork(servings: 2) {
  |        ^~~~~~~~~~
-error REC004 positionMissing until-vague-record.ozen:3:17-3:28 args=["pork"]: position missing
+error REC004 positionMissing until-vague-record.ozen:3:17-3:28 args=["pork"]: pork has no position in the source; write @source, or @supplied when the source does not have it
 --> until-vague-record.ozen:3
  |   ingredients { pork: 200 g }
  |                 ^~~~~~~~~~~
-error REC004 positionMissing until-vague-record.ozen:4:3-4:84 args=["cut"]: position missing
+error REC004 positionMissing until-vague-record.ozen:4:3-4:84 args=["cut"]: cut has no position in the source; write @source, or @supplied when the source does not have it
 --> until-vague-record.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown until-vague-record.ozen:4:16-4:84 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown until-vague-record.ozen:4:16-4:84 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> until-vague-record.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

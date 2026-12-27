@@ -1,24 +1,24 @@
-info NAM006 localOverride untaken-default-argument.ozen:2:1-6:2 args=["rest", "std.prelude"]: local override
+info NAM006 localOverride untaken-default-argument.ozen:2:1-6:2 args=["rest", "std.prelude"]: rest overrides the definition from std.prelude
 --> untaken-default-argument.ozen:2
  | action rest(x: Food, time: Time = 5 min, depth: Length = 3 nope) -> x {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM011 unknownUnit untaken-default-argument.ozen:2:58-2:64 args=["nope", "none"]: unknown unit
+error NAM011 unknownUnit untaken-default-argument.ozen:2:58-2:64 args=["nope", "none"]: The unit nope is not defined
 --> untaken-default-argument.ozen:2
  | action rest(x: Food, time: Time = 5 min, depth: Length = 3 nope) -> x {
  |                                                          ^~~~~~
-info ASM002 noPlating untaken-default-argument.ozen:7:8-7:12 args=["main"]: no plating
+info ASM002 noPlating untaken-default-argument.ozen:7:8-7:12 args=["main"]: main has no plating, so it is scheduled only up to cooking
 --> untaken-default-argument.ozen:7
  | recipe main {
  |        ^~~~
-info ASM004 unlimitedEquipment untaken-default-argument.ozen:7:8-7:12: unlimited equipment
+info ASM004 unlimitedEquipment untaken-default-argument.ozen:7:8-7:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> untaken-default-argument.ozen:7
  | recipe main {
  |        ^~~~
-info SCH009 criticalPath untaken-default-argument.ozen:7:8-7:12 args=["300 s"]: critical path
+info SCH009 criticalPath untaken-default-argument.ozen:7:8-7:12 args=["300 s"]: The critical path is 300 s
 --> untaken-default-argument.ozen:7
  | recipe main {
  |        ^~~~
-error SAF001 undercooked untaken-default-argument.ozen:14:14-14:24 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked untaken-default-argument.ozen:14:14-14:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> untaken-default-argument.ozen:14
  |   let bean = rest(rice)
  |              ^~~~~~~~~~

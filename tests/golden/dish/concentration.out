@@ -1,42 +1,46 @@
-info SCH009 criticalPath concentration.ozen:6:8-6:13 args=["900 s"]: critical path
+info SCH009 criticalPath concentration.ozen:6:8-6:13 args=["900 s"]: The critical path is 900 s
 --> concentration.ozen:6
  | recipe right -> OnionSoup {
  |        ^~~~~
-info TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: concentration mismatch
+info TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: In { $arg1 
 --> concentration.ozen:6
  | recipe right -> OnionSoup {
  |                 ^~~~~~~~~
-info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: critical path
+info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: The critical path is 900 s
 --> concentration.ozen:14
  | recipe salty -> OnionSoup {
  |        ^~~~~
-error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "31.579..35.367 %", "definite"]: concentration mismatch
+error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "31.579..35.367 %", "definite"]: { $arg5 ->
+    [possible] In salty, the share of Salt by mass is 31.579..35.367 %, which may fall outside the dish's 0.5..1.2 %; narrow the amounts, or widen the range
+   *[definite] In salty, the share of Salt by mass is 31.579..35.367 %, not within the dish's 0.5..1.2 %; change the amounts or the range
 --> concentration.ozen:14
  | recipe salty -> OnionSoup {
  |                 ^~~~~~~~~
-info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: critical path
+info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: The critical path is 960 s
 --> concentration.ozen:22
  | menu dinner {
  |      ^~~~~~
 result error errors=1 warnings=0 infos=4
 exit 1
-info SCH009 criticalPath concentration.ozen:6:8-6:13 args=["900 s"]: critical path
+info SCH009 criticalPath concentration.ozen:6:8-6:13 args=["900 s"]: The critical path is 900 s
 --> concentration.ozen:6
  | recipe right -> OnionSoup {
  |        ^~~~~
-warning TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: concentration mismatch
+warning TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: In { $arg1 
 --> concentration.ozen:6
  | recipe right -> OnionSoup {
  |                 ^~~~~~~~~
-info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: critical path
+info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: The critical path is 900 s
 --> concentration.ozen:14
  | recipe salty -> OnionSoup {
  |        ^~~~~
-error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "31.579..35.367 %", "definite"]: concentration mismatch
+error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "31.579..35.367 %", "definite"]: { $arg5 ->
+    [possible] In salty, the share of Salt by mass is 31.579..35.367 %, which may fall outside the dish's 0.5..1.2 %; narrow the amounts, or widen the range
+   *[definite] In salty, the share of Salt by mass is 31.579..35.367 %, not within the dish's 0.5..1.2 %; change the amounts or the range
 --> concentration.ozen:14
  | recipe salty -> OnionSoup {
  |                 ^~~~~~~~~
-info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: critical path
+info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: The critical path is 960 s
 --> concentration.ozen:22
  | menu dinner {
  |      ^~~~~~

@@ -1,24 +1,24 @@
-warning TYP003 vagueAmount options-names.ozen:6:11-6:23 args=["salt"]: vague amount
+warning TYP003 vagueAmount options-names.ozen:6:11-6:23 args=["salt"]: The amount of salt is vague
 --> options-names.ozen:6
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
-error PKG012 deprecated options-names.ozen:7:12-7:18 args=["cc"]: deprecated
+error PKG012 deprecated options-names.ozen:7:12-7:18 args=["cc"]: cc is deprecated
 --> options-names.ozen:7
  |     water: 100 cc
  |            ^~~~~~
-error LIN006 unended options-names.ozen:9:18-9:27 args=["spareRice", "Rice"]: unended
+error LIN006 unended options-names.ozen:9:18-9:27 args=["spareRice", "Rice"]: spareRice (Rice) never ends: serve it, give it to a step, store it or discard it
 --> options-names.ozen:9
  |   let (bowlRice, spareRice) = split(rice, 100 g)
  |                  ^~~~~~~~~
-error LIN006 unended options-names.ozen:10:7-10:17 args=["washedRice", "Rice<surface has wet>"]: unended
+error LIN006 unended options-names.ozen:10:7-10:17 args=["washedRice", "Rice<surface has wet>"]: washedRice (Rice<surface has wet>) never ends: serve it, give it to a step, store it or discard it
 --> options-names.ozen:10
  |   let washedRice = wash(bowlRice)
  |       ^~~~~~~~~~
-error SAF001 undercooked options-names.ozen:11:17-11:42 args=["BeanSprouts", "raw"]: undercooked
+error SAF001 undercooked options-names.ozen:11:17-11:42 args=["BeanSprouts", "raw"]: BeanSprouts is undercooked (raw)
 --> options-names.ozen:11
  |   let sprouts = mix([beans, salt, water])
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument options-names.ozen:16:22-16:29 args=["Options", "unended"]: duplicate argument
+error NAM014 duplicateArgument options-names.ozen:16:22-16:29 args=["Options", "unended"]: unended of Options is written twice
 --> options-names.ozen:16
  |   deny: [deprecated, unended]
  |                      ^~~~~~~

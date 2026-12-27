@@ -1,8 +1,8 @@
-info SCH009 criticalPath amount-range-units.ozen:1:8-1:17 args=["120 s"]: critical path
+info SCH009 criticalPath amount-range-units.ozen:1:8-1:17 args=["120 s"]: The critical path is 120 s
 --> amount-range-units.ozen:1
  | recipe seasoning {
  |        ^~~~~~~~~
-error TYP021 nonPositiveAmount amount-range-units.ozen:3:12-3:24 args=["sugar", "-5 ml..-1 ml"]: non positive amount
+error TYP021 nonPositiveAmount amount-range-units.ozen:3:12-3:24 args=["sugar", "-5 ml..-1 ml"]: The amount -5 ml..-1 ml of sugar must be more than zero
 --> amount-range-units.ozen:3
  |     sugar: -5 ml..-1 ml
  |            ^~~~~~~~~~~~

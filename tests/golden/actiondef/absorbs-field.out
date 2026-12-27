@@ -1,28 +1,28 @@
-error TYP028 effectForm absorbs-field.ozen:11:12-11:13 args=["plumpSelf", "x"]: effect form
+error TYP028 effectForm absorbs-field.ozen:11:12-11:13 args=["plumpSelf", "x"]: x cannot be written in plumpSelf; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> absorbs-field.ozen:11
  |   absorbs: x
  |            ^
-error TYP028 effectForm absorbs-field.ozen:16:12-16:16 args=["plumpTime", "time"]: effect form
+error TYP028 effectForm absorbs-field.ozen:16:12-16:16 args=["plumpTime", "time"]: time cannot be written in plumpTime; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> absorbs-field.ozen:16
  |   absorbs: time
  |            ^~~~
-error TYP039 duplicateAction absorbs-field.ozen:27:8-27:18 args=["plumpAgain", "plump"] via absorbs-field.ozen:3:8-3:13: duplicate action
+error TYP039 duplicateAction absorbs-field.ozen:27:8-27:18 args=["plumpAgain", "plump"] via absorbs-field.ozen:3:8-3:13: plumpAgain declares what plump declares: the same parameters, output, uses, leaves, marks and variants; call plump, or take the time as a parameter
 --> absorbs-field.ozen:27
  | action plumpAgain(x: Rice, water: Water, time: Time) -> x<doneness: done> {
  |        ^~~~~~~~~~
-error TYP028 effectForm absorbs-field.ozen:40:19-40:20 args=["plumpSecondSelf", "x"]: effect form
+error TYP028 effectForm absorbs-field.ozen:40:19-40:20 args=["plumpSecondSelf", "x"]: x cannot be written in plumpSecondSelf; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> absorbs-field.ozen:40
  |   absorbs: water, x
  |                   ^
-info SCH009 criticalPath absorbs-field.ozen:42:8-42:14 args=["1200 s"]: critical path
+info SCH009 criticalPath absorbs-field.ozen:42:8-42:14 args=["1200 s"]: The critical path is 1200 s
 --> absorbs-field.ozen:42
  | recipe cooked {
  |        ^~~~~~
-info EST016 heatingNotJudged absorbs-field.ozen:47:17-47:43 args=["plump", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged absorbs-field.ozen:47:17-47:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-field.ozen:47
  |   let plumped = plump(rice, water, 20 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath absorbs-field.ozen:49:8-49:18 args=["60 s"]: critical path
+info SCH009 criticalPath absorbs-field.ozen:49:8-49:18 args=["60 s"]: The critical path is 60 s
 --> absorbs-field.ozen:49
  | recipe cookedBoth {
  |        ^~~~~~~~~~
@@ -38,31 +38,31 @@ ir cookedBoth
   %2 = in water : Water 400 ml
   %3 = in stock : Dashi 100 ml
   %4 = op plumpBoth %1, %2, %3 : Rice, Water, Dashi -> Rice<doneness: done> 798.26..800.988 g [HeatSource<stovetop>, Pot; 60 s]
-error TYP028 effectForm absorbs-field.ozen:11:12-11:13 args=["plumpSelf", "x"]: effect form
+error TYP028 effectForm absorbs-field.ozen:11:12-11:13 args=["plumpSelf", "x"]: x cannot be written in plumpSelf; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> absorbs-field.ozen:11
  |   absorbs: x
  |            ^
-error TYP028 effectForm absorbs-field.ozen:16:12-16:16 args=["plumpTime", "time"]: effect form
+error TYP028 effectForm absorbs-field.ozen:16:12-16:16 args=["plumpTime", "time"]: time cannot be written in plumpTime; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> absorbs-field.ozen:16
  |   absorbs: time
  |            ^~~~
-error TYP039 duplicateAction absorbs-field.ozen:27:8-27:18 args=["plumpAgain", "plump"] via absorbs-field.ozen:3:8-3:13: duplicate action
+error TYP039 duplicateAction absorbs-field.ozen:27:8-27:18 args=["plumpAgain", "plump"] via absorbs-field.ozen:3:8-3:13: plumpAgain declares what plump declares: the same parameters, output, uses, leaves, marks and variants; call plump, or take the time as a parameter
 --> absorbs-field.ozen:27
  | action plumpAgain(x: Rice, water: Water, time: Time) -> x<doneness: done> {
  |        ^~~~~~~~~~
-error TYP028 effectForm absorbs-field.ozen:40:19-40:20 args=["plumpSecondSelf", "x"]: effect form
+error TYP028 effectForm absorbs-field.ozen:40:19-40:20 args=["plumpSecondSelf", "x"]: x cannot be written in plumpSecondSelf; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> absorbs-field.ozen:40
  |   absorbs: water, x
  |                   ^
-info SCH009 criticalPath absorbs-field.ozen:42:8-42:14 args=["1200 s"]: critical path
+info SCH009 criticalPath absorbs-field.ozen:42:8-42:14 args=["1200 s"]: The critical path is 1200 s
 --> absorbs-field.ozen:42
  | recipe cooked {
  |        ^~~~~~
-info EST016 heatingNotJudged absorbs-field.ozen:47:17-47:43 args=["plump", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged absorbs-field.ozen:47:17-47:43 args=["plump", "Rice", "done"]: plump is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> absorbs-field.ozen:47
  |   let plumped = plump(rice, water, 20 min)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath absorbs-field.ozen:49:8-49:18 args=["60 s"]: critical path
+info SCH009 criticalPath absorbs-field.ozen:49:8-49:18 args=["60 s"]: The critical path is 60 s
 --> absorbs-field.ozen:49
  | recipe cookedBoth {
  |        ^~~~~~~~~~

@@ -1,8 +1,8 @@
-info SCH009 criticalPath enum-other.ozen:2:8-2:15 args=["180 s"]: critical path
+info SCH009 criticalPath enum-other.ozen:2:8-2:15 args=["180 s"]: The critical path is 180 s
 --> enum-other.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-error TYP013 axisValue enum-other.ozen:6:26-6:33 args=["Heat", "charred"]: axis value
+error TYP013 axisValue enum-other.ozen:6:26-6:33 args=["Heat", "charred"]: Heat has no value charred
 --> enum-other.ozen:6
  |   fry(pork, 3 min, heat: charred)
  |                          ^~~~~~~

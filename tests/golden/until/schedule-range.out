@@ -3,26 +3,26 @@ schedule softEgg level=0
   30..90 (60) %3 beat
   90..210 (150) %4 simmer
   total 210
-info SCH009 criticalPath schedule-range.ozen:3:8-3:15 args=["210 s"]: critical path
+info SCH009 criticalPath schedule-range.ozen:3:8-3:15 args=["210 s"]: The critical path is 210 s
 --> schedule-range.ozen:3
  | recipe softEgg {
  |        ^~~~~~~
-info ASM010 estimatedDuration schedule-range.ozen:5:16-5:70 args=["simmer", "60..120 s", "heating"]: estimated duration
+info ASM010 estimatedDuration schedule-range.ozen:5:16-5:70 args=["simmer", "60..120 s", "heating"]: The time of simmer is estimated as 60..120 s by heating
 --> schedule-range.ozen:5
  |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked schedule-range.ozen:5:16-5:70 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked schedule-range.ozen:5:16-5:70 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> schedule-range.ozen:5
  |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0
-warning SAF006 lightlyCooked schedule-range.ozen:5:16-5:70 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked schedule-range.ozen:5:16-5:70 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> schedule-range.ozen:5
  |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown schedule-range.ozen:5:16-5:70 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown schedule-range.ozen:5:16-5:70 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> schedule-range.ozen:5
  |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

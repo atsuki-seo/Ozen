@@ -1,8 +1,8 @@
-info SCH009 criticalPath skip-without-entry.ozen:11:8-11:18 args=["0 s"]: critical path
+info SCH009 criticalPath skip-without-entry.ozen:11:8-11:18 args=["0 s"]: The critical path is 0 s
 --> skip-without-entry.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info SCH002 kitchenDependent skip-without-entry.ozen:13:29-13:49 args=["kitchen.pan.capacity"]: kitchen dependent
+info SCH002 kitchenDependent skip-without-entry.ozen:13:29-13:49 args=["kitchen.pan.capacity"]: kitchen.pan.capacity depends on the kitchen
 --> skip-without-entry.ozen:13
  |   let batches = ceil(pork / kitchen.pan.capacity)
  |                             ^~~~~~~~~~~~~~~~~~~~

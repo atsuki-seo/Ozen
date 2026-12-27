@@ -1,8 +1,8 @@
-info SCH009 criticalPath list-non-food.ozen:2:8-2:15 args=["180 s"]: critical path
+info SCH009 criticalPath list-non-food.ozen:2:8-2:15 args=["180 s"]: The critical path is 180 s
 --> list-non-food.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-error TYP015 type list-non-food.ozen:6:17-6:21 args=["Food", "Value"]: type
+error TYP015 type list-non-food.ozen:6:17-6:21 args=["Food", "Value"]: The types differ (Food and Value)
 --> list-non-food.ozen:6
  |   fry([cabbage, done], 3 min)
  |                 ^~~~

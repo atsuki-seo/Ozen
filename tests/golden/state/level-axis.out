@@ -1,8 +1,8 @@
-info NAM006 localOverride level-axis.ozen:9:1-9:58 args=["freeze", "std.prelude"]: local override
+info NAM006 localOverride level-axis.ozen:9:1-9:58 args=["freeze", "std.prelude"]: freeze overrides the definition from std.prelude
 --> level-axis.ozen:9
  | action freeze(x: Food) -> x<heat: frozen> { takes 1 min }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath level-axis.ozen:11:8-11:13 args=["60 s"]: critical path
+info SCH009 criticalPath level-axis.ozen:11:8-11:13 args=["60 s"]: The critical path is 60 s
 --> level-axis.ozen:11
  | recipe stock(servings: 1) {
  |        ^~~~~

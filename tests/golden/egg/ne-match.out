@@ -1,8 +1,8 @@
-info SCH009 criticalPath ne-match.ozen:5:8-5:16 args=["180 s"]: critical path
+info SCH009 criticalPath ne-match.ozen:5:8-5:16 args=["180 s"]: The critical path is 180 s
 --> ne-match.ozen:5
  | recipe onionCup {
  |        ^~~~~~~~
-error TYP006 stateRequired ne-match.ozen:8:16-8:22 args=["fill", "x", "peeled"]: state required
+error TYP006 stateRequired ne-match.ozen:8:16-8:22 args=["fill", "x", "peeled"]: peeled is not in the state that fill needs for x
 --> ne-match.ozen:8
  |   let filled = peeled |> fill
  |                ^~~~~~

@@ -1,8 +1,10 @@
-error SYN018 removedSyntax word-parallel.ozen:7:3-7:11 args=["parallel", "data flow"]: removed syntax
+error SYN018 removedSyntax word-parallel.ozen:7:3-7:11 args=["parallel", "data flow"]: { $arg2 ->
+    [none] parallel is no longer part of the language, and nothing replaces it
+   *[other] parallel is no longer part of the language; use data flow instead
 --> word-parallel.ozen:7
  |   parallel {
  |   ^~~~~~~~
-error SYN003 unexpectedToken word-parallel.ozen:15:7-15:8 args=["="]: unexpected token
+error SYN003 unexpectedToken word-parallel.ozen:15:7-15:8 args=["=", "a name"]: = is not expected here; expected a name
 --> word-parallel.ozen:15
  |   let = carrot
  |       ^

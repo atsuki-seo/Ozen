@@ -1,28 +1,28 @@
-info SCH009 criticalPath order-deny.ozen:2:8-2:14 args=["1080 s"]: critical path
+info SCH009 criticalPath order-deny.ozen:2:8-2:14 args=["1080 s"]: The critical path is 1080 s
 --> order-deny.ozen:2
  | recipe denied {
  |        ^~~~~~
-error EST001 unevenAddition order-deny.ozen:10:16-10:48 args=["Cabbage", "Carrot"]: uneven addition
+error EST001 unevenAddition order-deny.ozen:10:16-10:48 args=["Cabbage", "Carrot"]: Carrot is added raw after Cabbage is heated, so they cook unevenly
 --> order-deny.ozen:10
  |   let second = simmer([first, carrots], 10 min) @deny(unevenAddition)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating order-deny.ozen:10:16-10:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
+warning EST013 shortHeating order-deny.ozen:10:16-10:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: simmer for 600 s is shorter than the 720..1080 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> order-deny.ozen:10
  |   let second = simmer([first, carrots], 10 min) @deny(unevenAddition)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed order-deny.ozen:10:16-10:48 args=["Carrot"]: soil served
+error SAF007 soilServed order-deny.ozen:10:16-10:48 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-deny.ozen:10
  |   let second = simmer([first, carrots], 10 min) @deny(unevenAddition)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath order-deny.ozen:12:8-12:15 args=["1080 s"]: critical path
+info SCH009 criticalPath order-deny.ozen:12:8-12:15 args=["1080 s"]: The critical path is 1080 s
 --> order-deny.ozen:12
  | recipe allowed {
  |        ^~~~~~~
-warning EST013 shortHeating order-deny.ozen:20:16-20:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
+warning EST013 shortHeating order-deny.ozen:20:16-20:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: simmer for 600 s is shorter than the 720..1080 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> order-deny.ozen:20
  |   let second = simmer([first, carrots], 10 min) @allow(unevenAddition)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed order-deny.ozen:20:16-20:48 args=["Carrot"]: soil served
+error SAF007 soilServed order-deny.ozen:20:16-20:48 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-deny.ozen:20
  |   let second = simmer([first, carrots], 10 min) @allow(unevenAddition)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

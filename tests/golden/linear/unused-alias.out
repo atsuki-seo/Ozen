@@ -1,8 +1,8 @@
-info SCH009 criticalPath unused-alias.ozen:1:8-1:18 args=["300 s"]: critical path
+info SCH009 criticalPath unused-alias.ozen:1:8-1:18 args=["300 s"]: The critical path is 300 s
 --> unused-alias.ozen:1
  | recipe onionSalad {
  |        ^~~~~~~~~~
-error LIN006 unended unused-alias.ozen:6:7-6:13 args=["peeled", "Onion<skin: removed>"]: unended
+error LIN006 unended unused-alias.ozen:6:7-6:13 args=["peeled", "Onion<skin: removed>"]: peeled (Onion<skin: removed>) never ends: serve it, give it to a step, store it or discard it
 --> unused-alias.ozen:6
  |   let peeled = peel(onion)
  |       ^~~~~~

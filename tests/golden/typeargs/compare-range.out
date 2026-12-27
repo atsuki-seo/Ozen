@@ -1,28 +1,28 @@
-info SCH009 criticalPath compare-range.ozen:6:8-6:14 args=["2730 s"]: critical path
+info SCH009 criticalPath compare-range.ozen:6:8-6:14 args=["2730 s"]: The critical path is 2730 s
 --> compare-range.ozen:6
  | recipe soaked {
  |        ^~~~~~
-error TYP006 stateRequired compare-range.ozen:16:15-16:43 args=["atMost", "x", "b |> soak(45 min) |> atLeast"]: state required
+error TYP006 stateRequired compare-range.ozen:16:15-16:43 args=["atMost", "x", "b |> soak(45 min) |> atLeast"]: b |> soak(45 min) |> atLeast is not in the state that atMost needs for x
 --> compare-range.ozen:16
  |   let upper = b |> soak(45 min) |> atLeast |> atMost
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired compare-range.ozen:18:14-18:31 args=["over", "x", "c |> soak(30 min)"]: state required
+error TYP006 stateRequired compare-range.ozen:18:14-18:31 args=["over", "x", "c |> soak(30 min)"]: c |> soak(30 min) is not in the state that over needs for x
 --> compare-range.ozen:18
  |   let edge = c |> soak(30 min) |> over
  |              ^~~~~~~~~~~~~~~~~
-error SAF001 undercooked compare-range.ozen:22:15-22:41 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked compare-range.ozen:22:15-22:41 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> compare-range.ozen:22
  |   let below = e |> soak(30 min) |> under
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired compare-range.ozen:22:15-22:32 args=["under", "x", "e |> soak(30 min)"]: state required
+error TYP006 stateRequired compare-range.ozen:22:15-22:32 args=["under", "x", "e |> soak(30 min)"]: e |> soak(30 min) is not in the state that under needs for x
 --> compare-range.ozen:22
  |   let below = e |> soak(30 min) |> under
  |               ^~~~~~~~~~~~~~~~~
-info SCH009 criticalPath compare-range.ozen:24:8-24:12 args=["120 s"]: critical path
+info SCH009 criticalPath compare-range.ozen:24:8-24:12 args=["120 s"]: The critical path is 120 s
 --> compare-range.ozen:24
  | recipe torn {
  |        ^~~~
-info TYP006 stateRequired compare-range.ozen:28:16-28:31 args=["fine", "x", "lettuce |> tear"]: state required
+info TYP006 stateRequired compare-range.ozen:28:16-28:31 args=["fine", "x", "lettuce |> tear"]: lettuce |> tear is not in the state that fine needs for x
 --> compare-range.ozen:28
  |   let leaves = lettuce |> tear |> fine
  |                ^~~~~~~~~~~~~~~

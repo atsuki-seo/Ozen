@@ -1,12 +1,12 @@
-error TYP017 annotationTarget unattended-uses.ozen:3:27-3:38 args=["unattended"]: annotation target
+error TYP017 annotationTarget unattended-uses.ozen:3:27-3:38 args=["unattended"]: @unattended cannot be attached here
 --> unattended-uses.ozen:3
  |   uses WorkSurface, hands @unattended
  |                           ^~~~~~~~~~~
-info SCH009 criticalPath unattended-uses.ozen:7:8-7:12 args=["1800 s"]: critical path
+info SCH009 criticalPath unattended-uses.ozen:7:8-7:12 args=["1800 s"]: The critical path is 1800 s
 --> unattended-uses.ozen:7
  | recipe dish {
  |        ^~~~
-error SAF001 undercooked unattended-uses.ozen:11:17-11:30 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked unattended-uses.ozen:11:17-11:30 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> unattended-uses.ozen:11
  |   let proofed = rice |> proof
  |                 ^~~~~~~~~~~~~

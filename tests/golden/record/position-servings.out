@@ -11,11 +11,11 @@ record broth checks=off
   coverage heading 1 referred refs=1
   coverage note 1 uncovered refs=0
   coverage note 2 referred refs=1
-info SCH009 criticalPath position-servings.ozen:5:8-5:13 args=["300 s"]: critical path
+info SCH009 criticalPath position-servings.ozen:5:8-5:13 args=["300 s"]: The critical path is 300 s
 --> position-servings.ozen:5
  | recipe broth(servings: 2..3) @source(homeNotes, heading: 1, note: 2) @lines(heading: 1, note: 2) {
  |        ^~~~~
-info EST016 heatingNotJudged position-servings.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged position-servings.ozen:7:16-7:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> position-servings.ozen:7
  |   let warmed = simmer(dashi, 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

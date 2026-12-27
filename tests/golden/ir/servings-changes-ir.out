@@ -3,7 +3,7 @@ ir gohan
   %2 = op wash %1/3 : Rice -> Rice<surface has wet> 100 g [hands, Washing; 60..180 s]
   %3 = op wash %1/3 : Rice -> Rice<surface has wet> 100 g [hands, Washing; 60..180 s]
   %4 = op wash %1/3 : Rice -> Rice<surface has wet> 100 g [hands, Washing; 60..180 s]
-error SAF001 undercooked servings-changes-ir.ozen:5:18-5:39 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked servings-changes-ir.ozen:5:18-5:39 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> servings-changes-ir.ozen:5
  |     let washed = wash(rice / servings)
  |                  ^~~~~~~~~~~~~~~~~~~~~

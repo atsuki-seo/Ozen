@@ -1,20 +1,20 @@
-error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:27-2:43 args=["Vegetable", "<whatever: 3 kg>"]: trait argument ignored
+error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:27-2:43 args=["Vegetable", "<whatever: 3 kg>"]: The arguments <whatever: 3 kg> of Vegetable are not read, since Vegetable declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…>
 --> trait-angle-other.ozen:2
  | ingredient Yam : Vegetable<whatever: 3 kg>, Peelable<x> {
  |                           ^~~~~~~~~~~~~~~~
-error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:53-2:56 args=["Peelable", "<x>"]: trait argument ignored
+error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:53-2:56 args=["Peelable", "<x>"]: The arguments <x> of Peelable are not read, since Peelable declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…>
 --> trait-angle-other.ozen:2
  | ingredient Yam : Vegetable<whatever: 3 kg>, Peelable<x> {
  |                                                     ^~~
-info SCH009 criticalPath trait-angle-other.ozen:6:8-6:17 args=["780 s"]: critical path
+info SCH009 criticalPath trait-angle-other.ozen:6:8-6:17 args=["780 s"]: The critical path is 780 s
 --> trait-angle-other.ozen:6
  | recipe boiledYam(servings: 1) {
  |        ^~~~~~~~~
-error SAF008 safetyUnknown trait-angle-other.ozen:7:17-7:31 args=["Yam", "TYP035"]: safety unknown
+error SAF008 safetyUnknown trait-angle-other.ozen:7:17-7:31 args=["Yam", "TYP035"]: The safety of Yam cannot be checked because of the error TYP035; fix that error
 --> trait-angle-other.ozen:7
  |   ingredients { yam: Yam 100 g, boilingWater: Water 1 L }
  |                 ^~~~~~~~~~~~~~
-info EST016 heatingNotJudged trait-angle-other.ozen:8:16-8:59 args=["boil", "Yam", "done"]: heating not judged
+info EST016 heatingNotJudged trait-angle-other.ozen:8:16-8:59 args=["boil", "Yam", "done"]: boil is not checked against the estimates for Yam at done, for which they have no heating data; check that it is cooked through
 --> trait-angle-other.ozen:8
  |   let boiled = yam |> boil(boilWater(boilingWater), 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

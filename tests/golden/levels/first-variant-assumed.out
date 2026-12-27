@@ -1,24 +1,24 @@
-info ASM004 unlimitedEquipment first-variant-assumed.ozen:2:8-2:12: unlimited equipment
+info ASM004 unlimitedEquipment first-variant-assumed.ozen:2:8-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> first-variant-assumed.ozen:2
  | recipe rice @vessel(RiceBowl) {
  |        ^~~~
-info SCH009 criticalPath first-variant-assumed.ozen:2:8-2:12 args=["3060 s"]: critical path
+info SCH009 criticalPath first-variant-assumed.ozen:2:8-2:12 args=["3060 s"]: The critical path is 3060 s
 --> first-variant-assumed.ozen:2
  | recipe rice @vessel(RiceBowl) {
  |        ^~~~
-info ASM007 provisionalValue first-variant-assumed.ozen:2:13-2:30 args=["plate"]: provisional value
+info ASM007 provisionalValue first-variant-assumed.ozen:2:13-2:30 args=["plate"]: The time to plate is a provisional value
 --> first-variant-assumed.ozen:2
  | recipe rice @vessel(RiceBowl) {
  |             ^~~~~~~~~~~~~~~~~
-info ASM006 firstVariant first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "cooker", "pot, microwave"]: first variant
+info ASM006 firstVariant first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "cooker", "pot, microwave"]: cookRice used the first candidate cooker (others: pot, microwave)
 --> first-variant-assumed.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue first-variant-assumed.ozen:5:16-5:43 args=["cookRice"]: provisional value
+info ASM007 provisionalValue first-variant-assumed.ozen:5:16-5:43 args=["cookRice"]: The time to cookRice is a provisional value
 --> first-variant-assumed.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> first-variant-assumed.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

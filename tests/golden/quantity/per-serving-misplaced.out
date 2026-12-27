@@ -1,4 +1,4 @@
-error SYN003 unexpectedToken per-serving-misplaced.ozen:2:35-2:38 args=["per"]: unexpected token
+error SYN003 unexpectedToken per-serving-misplaced.ozen:2:35-2:38 args=["per", ")"]: per is not expected here; expected )
 --> per-serving-misplaced.ozen:2
  | recipe gohan(portion: Mass = 75 g per serving) {
  |                                   ^~~

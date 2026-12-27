@@ -1,24 +1,26 @@
-info SCH009 criticalPath serve-leaves.ozen:8:8-8:17 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-leaves.ozen:8:8-8:17 args=["2160 s"]: The critical path is 2160 s
 --> serve-leaves.ozen:8
  | recipe withJelly -> ColdSalad {
  |        ^~~~~~~~~
-info SCH009 criticalPath serve-leaves.ozen:15:8-15:14 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-leaves.ozen:15:8-15:14 args=["2160 s"]: The critical path is 2160 s
 --> serve-leaves.ozen:15
  | recipe salted -> ColdSalad {
  |        ^~~~~~
-info SCH009 criticalPath serve-leaves.ozen:23:8-23:15 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-leaves.ozen:23:8-23:15 args=["2160 s"]: The critical path is 2160 s
 --> serve-leaves.ozen:23
  | recipe crunchy -> ColdSalad {
  |        ^~~~~~~
-info SCH009 criticalPath serve-leaves.ozen:30:8-30:14 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-leaves.ozen:30:8-30:14 args=["2160 s"]: The critical path is 2160 s
 --> serve-leaves.ozen:30
  | recipe brothy -> ColdSalad {
  |        ^~~~~~
-info SCH009 criticalPath serve-leaves.ozen:38:6-38:11 args=["2220 s"]: critical path
+info SCH009 criticalPath serve-leaves.ozen:38:6-38:11 args=["2220 s"]: The critical path is 2220 s
 --> serve-leaves.ozen:38
  | menu lunch {
  |      ^~~~~
-error TYP042 serveTemperature serve-leaves.ozen:46:36-46:42 args=["topped", "chilled", "room", "food"]: serve temperature
+error TYP042 serveTemperature serve-leaves.ozen:46:36-46:42 args=["topped", "chilled", "room", "food"]: { $arg4 ->
+    [annotation] topped is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
+   *[food] topped is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
 --> serve-leaves.ozen:46
  |     plate perPerson on FlatPlate { topped }
  |                                    ^~~~~~

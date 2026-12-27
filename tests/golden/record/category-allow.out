@@ -1,4 +1,4 @@
-info SCH009 criticalPath category-allow.ozen:2:8-2:15 args=["480 s"]: critical path
+info SCH009 criticalPath category-allow.ozen:2:8-2:15 args=["480 s"]: The critical path is 480 s
 --> category-allow.ozen:2
  | recipe stirFry(servings: 1) {
  |        ^~~~~~~

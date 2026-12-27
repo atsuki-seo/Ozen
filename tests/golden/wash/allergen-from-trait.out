@@ -5,19 +5,19 @@ schedule breadLunch level=2 cooks=1
   420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
   480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 660
-info ASM007 provisionalValue allergen-from-trait.ozen:29:16-29:40 args=["cut"]: provisional value
+info ASM007 provisionalValue allergen-from-trait.ozen:29:16-29:40 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:29
  |   let sliced = cut(bread, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: A wash of board#1 was inserted (dirt: allergen(wheat))
 --> allergen-from-trait.ozen:49
  |   let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: A wash of knife#1 was inserted (dirt: allergen(wheat))
 --> allergen-from-trait.ozen:49
  |   let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating allergen-from-trait.ozen:51:6-51:16 args=["breadLunch"]: no plating
+info ASM002 noPlating allergen-from-trait.ozen:51:6-51:16 args=["breadLunch"]: breadLunch has no plating, so it is scheduled only up to cooking
 --> allergen-from-trait.ozen:51
  | menu breadLunch(people: 2) {
  |      ^~~~~~~~~~
@@ -30,19 +30,19 @@ schedule glutenLunch level=2 cooks=1
   420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
   480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 660
-info ASM007 provisionalValue allergen-from-trait.ozen:33:16-33:41 args=["cut"]: provisional value
+info ASM007 provisionalValue allergen-from-trait.ozen:33:16-33:41 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:33
  |   let sliced = cut(seitan, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: A wash of board#1 was inserted (dirt: allergen(wheat))
 --> allergen-from-trait.ozen:49
  |   let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: A wash of knife#1 was inserted (dirt: allergen(wheat))
 --> allergen-from-trait.ozen:49
  |   let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating allergen-from-trait.ozen:54:6-54:17 args=["glutenLunch"]: no plating
+info ASM002 noPlating allergen-from-trait.ozen:54:6-54:17 args=["glutenLunch"]: glutenLunch has no plating, so it is scheduled only up to cooking
 --> allergen-from-trait.ozen:54
  | menu glutenLunch(people: 2) {
  |      ^~~~~~~~~~~
@@ -55,19 +55,19 @@ schedule crustLunch level=2 cooks=1
   420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
   480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 660
-info ASM007 provisionalValue allergen-from-trait.ozen:37:16-37:40 args=["cut"]: provisional value
+info ASM007 provisionalValue allergen-from-trait.ozen:37:16-37:40 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:37
  |   let sliced = cut(crust, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: A wash of board#1 was inserted (dirt: allergen(wheat))
 --> allergen-from-trait.ozen:49
  |   let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: A wash of knife#1 was inserted (dirt: allergen(wheat))
 --> allergen-from-trait.ozen:49
  |   let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating allergen-from-trait.ozen:57:6-57:16 args=["crustLunch"]: no plating
+info ASM002 noPlating allergen-from-trait.ozen:57:6-57:16 args=["crustLunch"]: crustLunch has no plating, so it is scheduled only up to cooking
 --> allergen-from-trait.ozen:57
  | menu crustLunch(people: 2) {
  |      ^~~~~~~~~~
@@ -80,19 +80,19 @@ schedule wrapLunch level=2 cooks=1
   420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
   480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 660
-info ASM007 provisionalValue allergen-from-trait.ozen:41:16-41:39 args=["cut"]: provisional value
+info ASM007 provisionalValue allergen-from-trait.ozen:41:16-41:39 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:41
  |   let sliced = cut(wrap, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: A wash of board#1 was inserted (dirt: allergen(wheat))
 --> allergen-from-trait.ozen:49
  |   let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: A wash of knife#1 was inserted (dirt: allergen(wheat))
 --> allergen-from-trait.ozen:49
  |   let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating allergen-from-trait.ozen:60:6-60:15 args=["wrapLunch"]: no plating
+info ASM002 noPlating allergen-from-trait.ozen:60:6-60:15 args=["wrapLunch"]: wrapLunch has no plating, so it is scheduled only up to cooking
 --> allergen-from-trait.ozen:60
  | menu wrapLunch(people: 2) {
  |      ^~~~~~~~~
@@ -103,11 +103,11 @@ schedule tofuLunch level=2 cooks=1
   0..300 (300) %4 rest unattended
   300..480 (360) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 480
-info ASM007 provisionalValue allergen-from-trait.ozen:45:16-45:39 args=["cut"]: provisional value
+info ASM007 provisionalValue allergen-from-trait.ozen:45:16-45:39 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:45
  |   let sliced = cut(tofu, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating allergen-from-trait.ozen:63:6-63:15 args=["tofuLunch"]: no plating
+info ASM002 noPlating allergen-from-trait.ozen:63:6-63:15 args=["tofuLunch"]: tofuLunch has no plating, so it is scheduled only up to cooking
 --> allergen-from-trait.ozen:63
  | menu tofuLunch(people: 2) {
  |      ^~~~~~~~~

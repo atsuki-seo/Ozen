@@ -1,8 +1,8 @@
-info SCH009 criticalPath sources-many.ozen:153:8-153:12 args=["240 s"]: critical path
+info SCH009 criticalPath sources-many.ozen:153:8-153:12 args=["240 s"]: The critical path is 240 s
 --> sources-many.ozen:153
  | recipe eggs {
  |        ^~~~
-info ASM010 estimatedDuration sources-many.ozen:166:16-166:89 args=["simmer", "120..240 s", "heating"]: estimated duration
+info ASM010 estimatedDuration sources-many.ozen:166:16-166:89 args=["simmer", "120..240 s", "heating"]: The time of simmer is estimated as 120..240 s by heating
 --> sources-many.ozen:166
  |   let cooked = simmer([e1, e2, e3, e4, e5, e6, e7, e8, e9, e10], until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

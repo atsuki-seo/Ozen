@@ -1,4 +1,4 @@
-error PKG009 twoVersions deps/dashiOld/package.ozen:1:1-3:2 args=["dashi", "1.1.0", "1.2.0"]: two versions
+error PKG009 twoVersions deps/dashiOld/package.ozen:1:1-3:2 args=["dashi", "1.1.0", "1.2.0"]: Two versions of dashi (1.1.0 and 1.2.0) are in use
 --> deps/dashiOld/package.ozen:1
  | package dashi {
  | ^~~~~~~~~~~~~~~

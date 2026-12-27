@@ -1,12 +1,12 @@
-error EST001 unevenAddition order-deny-options.ozen:13:16-13:48 args=["Cabbage", "Carrot"]: uneven addition
+error EST001 unevenAddition order-deny-options.ozen:13:16-13:48 args=["Cabbage", "Carrot"]: Carrot is added raw after Cabbage is heated, so they cook unevenly
 --> order-deny-options.ozen:13
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating order-deny-options.ozen:13:16-13:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
+warning EST013 shortHeating order-deny-options.ozen:13:16-13:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: simmer for 600 s is shorter than the 720..1080 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> order-deny-options.ozen:13
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed order-deny-options.ozen:13:16-13:48 args=["Carrot"]: soil served
+error SAF007 soilServed order-deny-options.ozen:13:16-13:48 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-deny-options.ozen:13
  |   let second = simmer([first, carrots], 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

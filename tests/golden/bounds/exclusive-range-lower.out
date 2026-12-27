@@ -1,4 +1,4 @@
-error SYN003 unexpectedToken exclusive-range-lower.ozen:1:45-1:46 args=["<"]: unexpected token
+error SYN003 unexpectedToken exclusive-range-lower.ozen:1:45-1:46 args=["<", ")"]: < is not expected here; expected )
 --> exclusive-range-lower.ozen:1
  | action steam(x: Food, time: Time in 0..1 min<..) -> x {
  |                                             ^

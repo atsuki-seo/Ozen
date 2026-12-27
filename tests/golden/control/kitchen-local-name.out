@@ -3,35 +3,35 @@ recipe gohan
   pork : Pork 100 g
   %1 = discard(pork)
   %2 = wash(rice) : Rice<surface has wet> 300 g
-info ASM002 noPlating kitchen-local-name.ozen:2:8-2:13 args=["gohan"]: no plating
+info ASM002 noPlating kitchen-local-name.ozen:2:8-2:13 args=["gohan"]: gohan has no plating, so it is scheduled only up to cooking
 --> kitchen-local-name.ozen:2
  | recipe gohan {
  |        ^~~~~
-info ASM004 unlimitedEquipment kitchen-local-name.ozen:2:8-2:13: unlimited equipment
+info ASM004 unlimitedEquipment kitchen-local-name.ozen:2:8-2:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> kitchen-local-name.ozen:2
  | recipe gohan {
  |        ^~~~~
-info SCH009 criticalPath kitchen-local-name.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath kitchen-local-name.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> kitchen-local-name.ozen:2
  | recipe gohan {
  |        ^~~~~
-info ASM007 provisionalValue kitchen-local-name.ozen:7:3-7:16 args=["discard"]: provisional value
+info ASM007 provisionalValue kitchen-local-name.ozen:7:3-7:16 args=["discard"]: The time to discard is a provisional value
 --> kitchen-local-name.ozen:7
  |   discard(pork)
  |   ^~~~~~~~~~~~~
-info ASM007 provisionalValue kitchen-local-name.ozen:8:17-8:27 args=["wash"]: provisional value
+info ASM007 provisionalValue kitchen-local-name.ozen:8:17-8:27 args=["wash"]: The time to wash is a provisional value
 --> kitchen-local-name.ozen:8
  |   let kitchen = wash(rice)
  |                 ^~~~~~~~~~
-error SAF001 undercooked kitchen-local-name.ozen:8:17-8:27 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked kitchen-local-name.ozen:8:17-8:27 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> kitchen-local-name.ozen:8
  |   let kitchen = wash(rice)
  |                 ^~~~~~~~~~
-error NAM021 valueField kitchen-local-name.ozen:9:15-9:26 args=["kitchen", "pan"]: value field
+error NAM021 valueField kitchen-local-name.ozen:9:15-9:26 args=["kitchen", "pan"]: kitchen has no field pan
 --> kitchen-local-name.ozen:9
  |   let first = kitchen.pan.capacity
  |               ^~~~~~~~~~~
-error NAM019 methodCall kitchen-local-name.ozen:10:6-10:17 args=["kitchen", "has"]: method call
+error NAM019 methodCall kitchen-local-name.ozen:10:6-10:17 args=["kitchen", "has"]: kitchen.has is not allowed; chain actions with |> as in kitchen |> has
 --> kitchen-local-name.ozen:10
  |   if kitchen.has(Oven) {
  |      ^~~~~~~~~~~

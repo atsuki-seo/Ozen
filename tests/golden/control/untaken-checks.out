@@ -1,68 +1,68 @@
-info SCH009 criticalPath untaken-checks.ozen:3:8-3:13 args=["330 s"]: critical path
+info SCH009 criticalPath untaken-checks.ozen:3:8-3:13 args=["330 s"]: The critical path is 330 s
 --> untaken-checks.ozen:3
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-error NAM011 unknownUnit untaken-checks.ozen:10:27-10:32 args=["foo"]: unknown unit
+error NAM011 unknownUnit untaken-checks.ozen:10:27-10:32 args=["foo"]: The unit foo is not defined
 --> untaken-checks.ozen:10
  |     let apple = fry(rice, 5 foo)
  |                           ^~~~~
-error NAM012 arity untaken-checks.ozen:11:24-11:25 args=["ceil"]: arity
+error NAM012 arity untaken-checks.ozen:11:24-11:25 args=["ceil"]: ceil is missing the argument { $arg2 }
 --> untaken-checks.ozen:11
  |     let bean = ceil(1, 2)
  |                        ^
-error TYP013 axisValue untaken-checks.ozen:12:39-12:43 args=["Heat", "done"]: axis value
+error TYP013 axisValue untaken-checks.ozen:12:39-12:43 args=["Heat", "done"]: Heat has no value done
 --> untaken-checks.ozen:12
  |     let corn = fry(pork, 5 min, heat: done)
  |                                       ^~~~
-error TYP015 type untaken-checks.ozen:13:21-13:29 args=["Food", "Quantity"]: type
+error TYP015 type untaken-checks.ozen:13:21-13:29 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> untaken-checks.ozen:13
  |     let date = wash(servings)
  |                     ^~~~~~~~
-error NAM003 rebind untaken-checks.ozen:15:9-15:13 args=["rice"]: rebind
+error NAM003 rebind untaken-checks.ozen:15:9-15:13 args=["rice"]: rice is already bound
 --> untaken-checks.ozen:15
  |     let rice = wash(onion)
  |         ^~~~
-error TYP001 dimension untaken-checks.ozen:16:25-16:28 args=["Mass", "Time"]: dimension
+error TYP001 dimension untaken-checks.ozen:16:25-16:28 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> untaken-checks.ozen:16
  |     let fig = fry(rice, 5 g, 3)
  |                         ^~~
-error TYP015 type untaken-checks.ozen:16:30-16:31 args=["Heat", "Quantity"]: type
+error TYP015 type untaken-checks.ozen:16:30-16:31 args=["Heat", "Quantity"]: The types differ (Heat and Quantity)
 --> untaken-checks.ozen:16
  |     let fig = fry(rice, 5 g, 3)
  |                              ^
-error TYP015 type untaken-checks.ozen:18:24-18:27 args=["Food", "Quantity"]: type
+error TYP015 type untaken-checks.ozen:18:24-18:27 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> untaken-checks.ozen:18
  |       let grape = wash(1 g, extra: 2)
  |                        ^~~
-error NAM013 unknownArgument untaken-checks.ozen:18:29-18:37 args=["wash", "extra"]: unknown argument
+error NAM013 unknownArgument untaken-checks.ozen:18:29-18:37 args=["wash", "extra"]: wash has no argument named extra
 --> untaken-checks.ozen:18
  |       let grape = wash(1 g, extra: 2)
  |                             ^~~~~~~~
-error NAM012 arity untaken-checks.ozen:20:18-20:27 args=["fry", "time"]: arity
+error NAM012 arity untaken-checks.ozen:20:18-20:27 args=["fry", "time"]: fry is missing the argument time
 --> untaken-checks.ozen:20
  |       let herb = fry(pork)
  |                  ^~~~~~~~~
-error NAM014 duplicateArgument untaken-checks.ozen:23:42-23:53 args=["fry", "time"]: duplicate argument
+error NAM014 duplicateArgument untaken-checks.ozen:23:42-23:53 args=["fry", "time"]: time of fry is written twice
 --> untaken-checks.ozen:23
  |       let item = fry(onion, time: 5 min, time: 3 min)
  |                                          ^~~~~~~~~~~
-error NAM012 arity untaken-checks.ozen:25:29-25:30 args=["gohan"]: arity
+error NAM012 arity untaken-checks.ozen:25:29-25:30 args=["gohan"]: gohan is missing the argument { $arg2 }
 --> untaken-checks.ozen:25
  |     let jam = make gohan(1, 2, 3)
  |                             ^
-error NAM012 arity untaken-checks.ozen:25:32-25:33 args=["gohan"]: arity
+error NAM012 arity untaken-checks.ozen:25:32-25:33 args=["gohan"]: gohan is missing the argument { $arg2 }
 --> untaken-checks.ozen:25
  |     let jam = make gohan(1, 2, 3)
  |                                ^
-error TYP015 type untaken-checks.ozen:26:28-26:31 args=["Food", "Quantity"]: type
+error TYP015 type untaken-checks.ozen:26:28-26:31 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> untaken-checks.ozen:26
  |     let kale = wash([rice, 3 g])
  |                            ^~~
-error TYP001 dimension untaken-checks.ozen:27:28-27:32 args=["Mass", "Time"]: dimension
+error TYP001 dimension untaken-checks.ozen:27:28-27:32 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> untaken-checks.ozen:27
  |     let leek = rice |> fry(5 kg)
  |                            ^~~~
-error NAM012 arity untaken-checks.ozen:29:17-29:26 args=["fry", "time"]: arity
+error NAM012 arity untaken-checks.ozen:29:17-29:26 args=["fry", "time"]: fry is missing the argument time
 --> untaken-checks.ozen:29
  |     let melon = fry(pork)
  |                 ^~~~~~~~~

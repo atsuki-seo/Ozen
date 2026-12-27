@@ -1,8 +1,8 @@
-info SCH009 criticalPath internal-dimensions-exact.ozen:12:8-12:12 args=["180 s"]: critical path
+info SCH009 criticalPath internal-dimensions-exact.ozen:12:8-12:12 args=["180 s"]: The critical path is 180 s
 --> internal-dimensions-exact.ozen:12
  | recipe dish(servings: 1) {
  |        ^~~~
-error SAF001 undercooked internal-dimensions-exact.ozen:14:14-14:24 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked internal-dimensions-exact.ozen:14:14-14:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> internal-dimensions-exact.ozen:14
  |   let done = wash(rice)
  |              ^~~~~~~~~~

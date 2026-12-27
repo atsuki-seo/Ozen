@@ -1,8 +1,8 @@
-info EST016 heatingNotJudged capacity-over-warn.ozen:15:16-15:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged capacity-over-warn.ozen:15:16-15:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> capacity-over-warn.ozen:15
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~
-warning SCH001 vesselOverflow capacity-over-warn.ozen:17:35-17:41 args=["SoupBowl", "300 ml", "200 ml"]: vessel overflow
+warning SCH001 vesselOverflow capacity-over-warn.ozen:17:35-17:41 args=["SoupBowl", "300 ml", "200 ml"]: It does not fit in SoupBowl (300 ml for 200 ml)
 --> capacity-over-warn.ozen:17
  |     plate perPerson on SoupBowl { boiled }
  |                                   ^~~~~~

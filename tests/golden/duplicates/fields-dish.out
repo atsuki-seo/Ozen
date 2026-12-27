@@ -1,24 +1,24 @@
-error NAM014 duplicateArgument fields-dish.ozen:5:3-5:31 args=["Broth", "food"]: duplicate argument
+error NAM014 duplicateArgument fields-dish.ozen:5:3-5:31 args=["Broth", "food"]: food of Broth is written twice
 --> fields-dish.ozen:5
  |   food: Mixture<contains Leek>
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM001 undefined fields-dish.ozen:5:26-5:30 args=["Leek"]: undefined
+error NAM001 undefined fields-dish.ozen:5:26-5:30 args=["Leek"]: Leek is not defined
 --> fields-dish.ozen:5
  |   food: Mixture<contains Leek>
  |                          ^~~~
-error NAM014 duplicateArgument fields-dish.ozen:7:3-7:16 args=["Broth", "liquid"]: duplicate argument
+error NAM014 duplicateArgument fields-dish.ozen:7:3-7:16 args=["Broth", "liquid"]: liquid of Broth is written twice
 --> fields-dish.ozen:7
  |   liquid: false
  |   ^~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-dish.ozen:9:3-9:33 args=["Broth", "concentration"]: duplicate argument
+error NAM014 duplicateArgument fields-dish.ozen:9:3-9:33 args=["Broth", "concentration"]: concentration of Broth is written twice
 --> fields-dish.ozen:9
  |   concentration { Salt: 1..2 % }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-dish.ozen:11:3-11:17 args=["Broth", "serve"]: duplicate argument
+error NAM014 duplicateArgument fields-dish.ozen:11:3-11:17 args=["Broth", "serve"]: serve of Broth is written twice
 --> fields-dish.ozen:11
  |   serve: chilled
  |   ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-dish.ozen:13:3-13:26 args=["Broth", "meta"]: duplicate argument
+error NAM014 duplicateArgument fields-dish.ozen:13:3-13:26 args=["Broth", "meta"]: meta of Broth is written twice
 --> fields-dish.ozen:13
  |   meta { note: "second" }
  |   ^~~~~~~~~~~~~~~~~~~~~~~

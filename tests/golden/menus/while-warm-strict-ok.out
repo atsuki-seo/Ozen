@@ -1,12 +1,12 @@
-info SCH009 criticalPath while-warm-strict-ok.ozen:2:8-2:12 args=["300 s"]: critical path
+info SCH009 criticalPath while-warm-strict-ok.ozen:2:8-2:12 args=["300 s"]: The critical path is 300 s
 --> while-warm-strict-ok.ozen:2
  | recipe soup {
  |        ^~~~
-info EST016 heatingNotJudged while-warm-strict-ok.ozen:4:18-4:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged while-warm-strict-ok.ozen:4:18-4:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> while-warm-strict-ok.ozen:4
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath while-warm-strict-ok.ozen:6:6-6:12 args=["360 s"]: critical path
+info SCH009 criticalPath while-warm-strict-ok.ozen:6:6-6:12 args=["360 s"]: The critical path is 360 s
 --> while-warm-strict-ok.ozen:6
  | menu dinner {
  |      ^~~~~~

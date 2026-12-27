@@ -1,8 +1,8 @@
-info SCH009 criticalPath user-dimension.ozen:7:8-7:17 args=["0 s"]: critical path
+info SCH009 criticalPath user-dimension.ozen:7:8-7:17 args=["0 s"]: The critical path is 0 s
 --> user-dimension.ozen:7
  | recipe hiyayakko {
  |        ^~~~~~~~~
-error TYP001 dimension user-dimension.ozen:11:27-11:32 args=["Time", "Angle"]: dimension
+error TYP001 dimension user-dimension.ozen:11:27-11:32 args=["Time", "Angle"]: The dimensions differ (Time and Angle)
 --> user-dimension.ozen:11
  |   let tilted = tilt(tofu, 3 min)
  |                           ^~~~~

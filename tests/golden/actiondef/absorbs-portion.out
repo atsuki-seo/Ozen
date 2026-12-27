@@ -11,21 +11,21 @@ ir splitWater
   %4 = in rice : Rice 300 g
   %5 = op wash %4 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
   %6 = op plump %5, %2.1 : Rice<surface has wet>, Water -> Rice<doneness: done, surface has wet> 748.0425..749.9865 g [hands; 60 s]
-info SCH009 criticalPath absorbs-portion.ozen:8:8-8:17 args=["240 s"]: critical path
+info SCH009 criticalPath absorbs-portion.ozen:8:8-8:17 args=["240 s"]: The critical path is 240 s
 --> absorbs-portion.ozen:8
  | recipe halfWater {
  |        ^~~~~~~~~
-info SCH009 criticalPath absorbs-portion.ozen:17:8-17:18 args=["240 s"]: critical path
+info SCH009 criticalPath absorbs-portion.ozen:17:8-17:18 args=["240 s"]: The critical path is 240 s
 --> absorbs-portion.ozen:17
  | recipe splitWater {
  |        ^~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0
-info SCH009 criticalPath absorbs-portion.ozen:8:8-8:17 args=["240 s"]: critical path
+info SCH009 criticalPath absorbs-portion.ozen:8:8-8:17 args=["240 s"]: The critical path is 240 s
 --> absorbs-portion.ozen:8
  | recipe halfWater {
  |        ^~~~~~~~~
-info SCH009 criticalPath absorbs-portion.ozen:17:8-17:18 args=["240 s"]: critical path
+info SCH009 criticalPath absorbs-portion.ozen:17:8-17:18 args=["240 s"]: The critical path is 240 s
 --> absorbs-portion.ozen:17
  | recipe splitWater {
  |        ^~~~~~~~~~

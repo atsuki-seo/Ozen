@@ -1,8 +1,8 @@
-error NAM001 undefined check-undefined.ozen:3:31-3:37 args=["guests"]: undefined
+error NAM001 undefined check-undefined.ozen:3:31-3:37 args=["guests"]: guests is not defined
 --> check-undefined.ozen:3
  |   check SCH901 tooManyGuests: guests <= limit else warn
  |                               ^~~~~~
-error NAM001 undefined check-undefined.ozen:3:41-3:46 args=["limit", "light"]: undefined
+error NAM001 undefined check-undefined.ozen:3:41-3:46 args=["limit", "light"]: limit is not defined; did you mean light?
 --> check-undefined.ozen:3
  |   check SCH901 tooManyGuests: guests <= limit else warn
  |                                         ^~~~~

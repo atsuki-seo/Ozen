@@ -11,7 +11,7 @@ schedule washes level=2 cooks=2
   180..240 (240) %4 touch by cook2 [board#2]
   240..270 (246) %5 discard by cook2
   total 300
-info SCH006 washInserted wait-or-wash.ozen:40:17-40:34 args=["board#2", "rawMeat"]: wash inserted
+info SCH006 washInserted wait-or-wash.ozen:40:17-40:34 args=["board#2", "rawMeat"]: A wash of board#2 was inserted (dirt: rawMeat)
 --> wait-or-wash.ozen:40
  |   let touched = touch(c1, marked)
  |                 ^~~~~~~~~~~~~~~~~

@@ -6,15 +6,15 @@ recipe potatoes
   %2 = boil(potato, %1, 1200 s) : Potato<doneness: done, surface has soil> 1 pcs
   %3 = boilWater(boilingWater2) : Water<temp: boiling> 1000 ml
   %4 = parboil(%2, %3, 300 s) : Potato<doneness: done, surface has soil> 1 pcs
-info SCH009 criticalPath ordered-no-regress.ozen:2:8-2:16 args=["2100 s"]: critical path
+info SCH009 criticalPath ordered-no-regress.ozen:2:8-2:16 args=["2100 s"]: The critical path is 2100 s
 --> ordered-no-regress.ozen:2
  | recipe potatoes {
  |        ^~~~~~~~
-info EST016 heatingNotJudged ordered-no-regress.ozen:4:19-4:66 args=["boil", "Potato", "done"]: heating not judged
+info EST016 heatingNotJudged ordered-no-regress.ozen:4:19-4:66 args=["boil", "Potato", "done"]: boil is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> ordered-no-regress.ozen:4
  |   let parboiled = potato |> boil(boilWater(boilingWater), 20 min) |> parboil(boilWater(boilingWater2), 5 min)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed ordered-no-regress.ozen:4:19-4:110 args=["Potato"]: soil served
+error SAF007 soilServed ordered-no-regress.ozen:4:19-4:110 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> ordered-no-regress.ozen:4
  |   let parboiled = potato |> boil(boilWater(boilingWater), 20 min) |> parboil(boilWater(boilingWater2), 5 min)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

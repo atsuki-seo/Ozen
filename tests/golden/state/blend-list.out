@@ -3,7 +3,7 @@ recipe strawberryMilk
   milk : Milk 200 ml
   %1 = combine([strawberry, milk]) : Mixture<contains Strawberry, contains Milk> 305.4..307 g with Allergen<milk>, RawEdible
   %2 = blend(%1) : Mixture<contains Strawberry<form: blended>, contains Milk<form: blended>> 305.4..307 g with Allergen<milk>, RawEdible
-info SCH009 criticalPath blend-list.ozen:2:8-2:22 args=["90 s"]: critical path
+info SCH009 criticalPath blend-list.ozen:2:8-2:22 args=["90 s"]: The critical path is 90 s
 --> blend-list.ozen:2
  | recipe strawberryMilk {
  |        ^~~~~~~~~~~~~~

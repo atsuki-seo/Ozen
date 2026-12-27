@@ -1,16 +1,16 @@
-error MAC005 internalLimit internal-actionVariants-over.ozen:1:1-1:1 args=["actionVariants", "32"]: internal limit
+error MAC005 internalLimit internal-actionVariants-over.ozen:1:1-1:1 args=["actionVariants", "32"]: This input reaches the limit actionVariants of 32 inside the checker, so the result is not complete
 --> internal-actionVariants-over.ozen:1
  | // args: check
  | ^
-info NAM006 localOverride internal-actionVariants-over.ozen:2:1-136:2 args=["blend", "std.prelude"]: local override
+info NAM006 localOverride internal-actionVariants-over.ozen:2:1-136:2 args=["blend", "std.prelude"]: blend overrides the definition from std.prelude
 --> internal-actionVariants-over.ozen:2
  | action blend(x: Food) -> x {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath internal-actionVariants-over.ozen:137:8-137:12 args=["60 s"]: critical path
+info SCH009 criticalPath internal-actionVariants-over.ozen:137:8-137:12 args=["60 s"]: The critical path is 60 s
 --> internal-actionVariants-over.ozen:137
  | recipe dish(servings: 1) {
  |        ^~~~
-error SAF001 undercooked internal-actionVariants-over.ozen:139:14-139:25 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked internal-actionVariants-over.ozen:139:14-139:25 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> internal-actionVariants-over.ozen:139
  |   let done = blend(rice)
  |              ^~~~~~~~~~~

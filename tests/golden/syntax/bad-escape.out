@@ -1,4 +1,4 @@
-error SYN007 badEscape bad-escape.ozen:1:23-1:25 args=["\\q"]: bad escape
+error SYN007 badEscape bad-escape.ozen:1:23-1:25 args=["\\q"]: \\q is not a valid escape
 --> bad-escape.ozen:1
  | property label = "miso\qsoup"
  |                       ^~

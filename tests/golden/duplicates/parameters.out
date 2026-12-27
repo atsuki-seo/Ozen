@@ -1,32 +1,32 @@
-error TYP008 axisDefinition parameters.ozen:3:22-3:52 args=["unreachable", "crisp", "coated"]: axis definition
+error TYP008 axisDefinition parameters.ozen:3:22-3:52 args=["unreachable", "crisp", "coated"]: The axis crisp is not consistent (unreachable: coated)
 --> parameters.ozen:3
  | axis crisp : { soft, coated(with: Food, with: Food) }
  |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument parameters.ozen:3:41-3:51 args=["coated", "with"]: duplicate argument
+error NAM014 duplicateArgument parameters.ozen:3:41-3:51 args=["coated", "with"]: with of coated is written twice
 --> parameters.ozen:3
  | axis crisp : { soft, coated(with: Food, with: Food) }
  |                                         ^~~~~~~~~~
-error NAM014 duplicateArgument parameters.ozen:4:36-4:54 args=["Seasoned", "kind"]: duplicate argument
+error NAM014 duplicateArgument parameters.ozen:4:36-4:54 args=["Seasoned", "kind"]: kind of Seasoned is written twice
 --> parameters.ozen:4
  | trait Seasoned<kind: AllergenKind, kind: AllergenKind>
  |                                    ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument parameters.ozen:5:23-5:30 args=["dress", "x"]: duplicate argument
+error NAM014 duplicateArgument parameters.ozen:5:23-5:30 args=["dress", "x"]: x of dress is written twice
 --> parameters.ozen:5
  | action dress(x: Food, x: Food) -> x {
  |                       ^~~~~~~
-info SCH009 criticalPath parameters.ozen:9:8-9:13 args=["180 s"]: critical path
+info SCH009 criticalPath parameters.ozen:9:8-9:13 args=["180 s"]: The critical path is 180 s
 --> parameters.ozen:9
  | recipe salad(servings: Count = 2, servings: Count = 3) {
  |        ^~~~~
-error NAM014 duplicateArgument parameters.ozen:9:35-9:54 args=["salad", "servings"]: duplicate argument
+error NAM014 duplicateArgument parameters.ozen:9:35-9:54 args=["salad", "servings"]: servings of salad is written twice
 --> parameters.ozen:9
  | recipe salad(servings: Count = 2, servings: Count = 3) {
  |                                   ^~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath parameters.ozen:15:6-15:12 args=["240 s"]: critical path
+info SCH009 criticalPath parameters.ozen:15:6-15:12 args=["240 s"]: The critical path is 240 s
 --> parameters.ozen:15
  | menu dinner(people: 2, people: 3) {
  |      ^~~~~~
-error NAM014 duplicateArgument parameters.ozen:15:24-15:33 args=["dinner", "people"]: duplicate argument
+error NAM014 duplicateArgument parameters.ozen:15:24-15:33 args=["dinner", "people"]: people of dinner is written twice
 --> parameters.ozen:15
  | menu dinner(people: 2, people: 3) {
  |                        ^~~~~~~~~

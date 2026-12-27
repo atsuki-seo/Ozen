@@ -1,12 +1,12 @@
-error NAM001 undefined name-leaves-dirt.ozen:5:11-5:14 args=["dye"]: undefined
+error NAM001 undefined name-leaves-dirt.ozen:5:11-5:14 args=["dye"]: dye is not defined
 --> name-leaves-dirt.ozen:5
  |   leaves: dye
  |           ^~~
-error NAM001 undefined name-leaves-dirt.ozen:10:11-10:15 args=["dust"]: undefined
+error NAM001 undefined name-leaves-dirt.ozen:10:11-10:15 args=["dust"]: dust is not defined
 --> name-leaves-dirt.ozen:10
  |   leaves: dust on Pot
  |           ^~~~
-info SCH009 criticalPath name-leaves-dirt.ozen:13:8-13:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-leaves-dirt.ozen:13:8-13:13 args=["120 s"]: The critical path is 120 s
 --> name-leaves-dirt.ozen:13
  | recipe salad {
  |        ^~~~~

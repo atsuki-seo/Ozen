@@ -1,20 +1,20 @@
-error TYP033 reversedRange range-reversed-takes.ozen:4:9-4:21 args=["5 min..3 min"]: reversed range
+error TYP033 reversedRange range-reversed-takes.ozen:4:9-4:21 args=["5 min..3 min"]: The range 5 min..3 min runs from high to low; write the smaller end first
 --> range-reversed-takes.ozen:4
  |   takes 5 min..3 min
  |         ^~~~~~~~~~~~
-error TYP033 reversedRange range-reversed-takes.ozen:7:30-7:39 args=["15..5 min"]: reversed range
+error TYP033 reversedRange range-reversed-takes.ozen:7:30-7:39 args=["15..5 min"]: The range 15..5 min runs from high to low; write the smaller end first
 --> range-reversed-takes.ozen:7
  | property quick = serveWithin(15..5 min)
  |                              ^~~~~~~~~
-error TYP033 reversedRange range-reversed-takes.ozen:9:19-9:23 args=["5..1"]: reversed range
+error TYP033 reversedRange range-reversed-takes.ozen:9:19-9:23 args=["5..1"]: The range 5..1 runs from high to low; write the smaller end first
 --> range-reversed-takes.ozen:9
  |   extra: Count in 5..1
  |                   ^~~~
-info SCH009 criticalPath range-reversed-takes.ozen:11:8-11:12 args=["0 s"]: critical path
+info SCH009 criticalPath range-reversed-takes.ozen:11:8-11:12 args=["0 s"]: The critical path is 0 s
 --> range-reversed-takes.ozen:11
  | recipe soup(servings: 3..1) {
  |        ^~~~
-error TYP033 reversedRange range-reversed-takes.ozen:11:23-11:27 args=["3..1"]: reversed range
+error TYP033 reversedRange range-reversed-takes.ozen:11:23-11:27 args=["3..1"]: The range 3..1 runs from high to low; write the smaller end first
 --> range-reversed-takes.ozen:11
  | recipe soup(servings: 3..1) {
  |                       ^~~~

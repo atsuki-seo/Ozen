@@ -1,24 +1,24 @@
-info EST016 heatingNotJudged alternative-capacity.ozen:12:13-12:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged alternative-capacity.ozen:12:13-12:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> alternative-capacity.ozen:12
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
-warning SCH001 vesselOverflow alternative-capacity.ozen:14:43-14:46 args=["SoupBowl", "300 ml", "100 ml"]: vessel overflow
+warning SCH001 vesselOverflow alternative-capacity.ozen:14:43-14:46 args=["SoupBowl", "300 ml", "100 ml"]: It does not fit in SoupBowl (300 ml for 100 ml)
 --> alternative-capacity.ozen:14
  |     plate perPerson on SoupBowl or Bowl { hot }
  |                                           ^~~
-info EST016 heatingNotJudged alternative-capacity.ozen:19:13-19:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged alternative-capacity.ozen:19:13-19:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> alternative-capacity.ozen:19
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~
-info KIT004 vesselSubstituted alternative-capacity.ozen:21:5-21:48 args=["SoupBowl", "1"]: vessel substituted
+info KIT004 vesselSubstituted alternative-capacity.ozen:21:5-21:48 args=["SoupBowl", "1"]: 1 of SoupBowl are replaced by other vessels
 --> alternative-capacity.ozen:21
  |     plate perPerson on Bowl or SoupBowl { hot }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH001 vesselOverflow alternative-capacity.ozen:21:43-21:46 args=["SoupBowl", "300 ml", "100 ml"]: vessel overflow
+warning SCH001 vesselOverflow alternative-capacity.ozen:21:43-21:46 args=["SoupBowl", "300 ml", "100 ml"]: It does not fit in SoupBowl (300 ml for 100 ml)
 --> alternative-capacity.ozen:21
  |     plate perPerson on Bowl or SoupBowl { hot }
  |                                           ^~~
-info EST016 heatingNotJudged alternative-capacity.ozen:26:13-26:34 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged alternative-capacity.ozen:26:13-26:34 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> alternative-capacity.ozen:26
  |   let hot = simmer(dashi, 10 min)
  |             ^~~~~~~~~~~~~~~~~~~~~

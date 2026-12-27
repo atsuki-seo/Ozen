@@ -1,4 +1,4 @@
-error SYN003 unexpectedToken code-and-name.ozen:2:12-2:13 args=[")"]: unexpected token
+error SYN003 unexpectedToken code-and-name.ozen:2:12-2:13 args=[")", "an expression"]: ) is not expected here; expected an expression
 --> code-and-name.ozen:2
  |   stir(pot,)
  |            ^

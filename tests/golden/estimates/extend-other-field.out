@@ -1,20 +1,20 @@
-info EST007 estimatesOverride extend-other-field.ozen:2:1-11:2 args=["Onion", "estimates.ingredients"]: estimates override
+info EST007 estimatesOverride extend-other-field.ozen:2:1-11:2 args=["Onion", "estimates.ingredients"]: The estimates of Onion here replace those of estimates.ingredients
 --> extend-other-field.ozen:2
  | extend ingredient Onion {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM023 unknownField extend-other-field.ozen:3:3-3:8 args=["extend ingredient", "props"]: unknown field
+error NAM023 unknownField extend-other-field.ozen:3:3-3:8 args=["extend ingredient", "props"]: props is not a field or a section of extend ingredient
 --> extend-other-field.ozen:3
  |   props {
  |   ^~~~~
-error NAM023 unknownField extend-other-field.ozen:6:3-6:7 args=["extend ingredient", "axes"]: unknown field
+error NAM023 unknownField extend-other-field.ozen:6:3-6:7 args=["extend ingredient", "axes"]: axes is not a field or a section of extend ingredient
 --> extend-other-field.ozen:6
  |   axes: doneness
  |   ^~~~
-error NAM023 unknownField extend-other-field.ozen:7:3-7:13 args=["extend ingredient", "structural"]: unknown field
+error NAM023 unknownField extend-other-field.ozen:7:3-7:13 args=["extend ingredient", "structural"]: structural is not a field or a section of extend ingredient
 --> extend-other-field.ozen:7
  |   structural
  |   ^~~~~~~~~~
-warning EST003 unknownEstimatesField extend-other-field.ozen:9:5-9:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+warning EST003 unknownEstimatesField extend-other-field.ozen:9:5-9:13 args=["ingredient.estimates", "hardness"]: hardness is not a field of ingredient.estimates in the estimates, so this ingredient has no estimates
 --> extend-other-field.ozen:9
  |     hardness: soft
  |     ^~~~~~~~

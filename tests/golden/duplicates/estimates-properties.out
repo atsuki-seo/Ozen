@@ -1,35 +1,35 @@
-info EST007 estimatesOverride estimates-properties.ozen:4:1-4:70 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride estimates-properties.ozen:4:1-4:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> estimates-properties.ozen:4
  | property riseTime = { low: 10 min/L, medium: 6 min/L, low: 20 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument estimates-properties.ozen:4:55-4:68 args=["riseTime", "low"]: duplicate argument
+error NAM014 duplicateArgument estimates-properties.ozen:4:55-4:68 args=["riseTime", "low"]: low of riseTime is written twice
 --> estimates-properties.ozen:4
  | property riseTime = { low: 10 min/L, medium: 6 min/L, low: 20 min/L }
  |                                                       ^~~~~~~~~~~~~
-info EST007 estimatesOverride estimates-properties.ozen:5:1-5:95 args=["evaporationRate", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride estimates-properties.ozen:5:1-5:95 args=["evaporationRate", "estimates.prelude"]: The estimates of evaporationRate here replace those of estimates.prelude
 --> estimates-properties.ozen:5
  | property evaporationRate = { low: 2..8 ml/min, medium: 50..100 ml/min, medium: 60..90 ml/min }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument estimates-properties.ozen:5:72-5:93 args=["evaporationRate", "medium"]: duplicate argument
+error NAM014 duplicateArgument estimates-properties.ozen:5:72-5:93 args=["evaporationRate", "medium"]: medium of evaporationRate is written twice
 --> estimates-properties.ozen:5
  | property evaporationRate = { low: 2..8 ml/min, medium: 50..100 ml/min, medium: 60..90 ml/min }
  |                                                                        ^~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath estimates-properties.ozen:6:8-6:12 args=["3900 s"]: critical path
+info SCH009 criticalPath estimates-properties.ozen:6:8-6:12 args=["3900 s"]: The critical path is 3900 s
 --> estimates-properties.ozen:6
  | recipe soup {
  |        ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=0 infos=3
 exit 1
-error NAM014 duplicateArgument estimates-properties.ozen:4:55-4:68 args=["riseTime", "low"]: duplicate argument
+error NAM014 duplicateArgument estimates-properties.ozen:4:55-4:68 args=["riseTime", "low"]: low of riseTime is written twice
 --> estimates-properties.ozen:4
  | property riseTime = { low: 10 min/L, medium: 6 min/L, low: 20 min/L }
  |                                                       ^~~~~~~~~~~~~
-error NAM014 duplicateArgument estimates-properties.ozen:5:72-5:93 args=["evaporationRate", "medium"]: duplicate argument
+error NAM014 duplicateArgument estimates-properties.ozen:5:72-5:93 args=["evaporationRate", "medium"]: medium of evaporationRate is written twice
 --> estimates-properties.ozen:5
  | property evaporationRate = { low: 2..8 ml/min, medium: 50..100 ml/min, medium: 60..90 ml/min }
  |                                                                        ^~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath estimates-properties.ozen:6:8-6:12 args=["3900 s"]: critical path
+info SCH009 criticalPath estimates-properties.ozen:6:8-6:12 args=["3900 s"]: The critical path is 3900 s
 --> estimates-properties.ozen:6
  | recipe soup {
  |        ^~~~

@@ -1,12 +1,12 @@
-info SCH009 criticalPath written-default.ozen:17:8-17:19 args=["181 s"]: critical path
+info SCH009 criticalPath written-default.ozen:17:8-17:19 args=["181 s"]: The critical path is 181 s
 --> written-default.ozen:17
  | recipe defaultTime {
  |        ^~~~~~~~~~~
-info SCH009 criticalPath written-default.ozen:21:8-21:19 args=["181 s"]: critical path
+info SCH009 criticalPath written-default.ozen:21:8-21:19 args=["181 s"]: The critical path is 181 s
 --> written-default.ozen:21
  | recipe writtenTime {
  |        ^~~~~~~~~~~
-warning EST013 shortHeating written-default.ozen:23:14-23:56 args=["quickBoil", "Taro", "1 s", "660..1020 s"]: short heating
+warning EST013 shortHeating written-default.ozen:23:14-23:56 args=["quickBoil", "Taro", "1 s", "660..1020 s"]: quickBoil for 1 s is shorter than the 660..1020 s that the Taro needs by the estimates; heat it longer, or check that it is cooked through
 --> written-default.ozen:23
  |   let soft = taro |> cut(dice, 10 mm) |> quickBoil(1 s)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,4 +1,4 @@
-error SYN003 unexpectedToken bad-target-quantity.ozen:4:24-4:26 args=["20"]: unexpected token
+error SYN003 unexpectedToken bad-target-quantity.ozen:4:24-4:26 args=["20"]: 20 is not expected here; expected { $arg2 }
 --> bad-target-quantity.ozen:4
  |   let soaked = rice |> 20 min
  |                        ^~

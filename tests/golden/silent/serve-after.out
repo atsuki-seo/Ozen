@@ -1,16 +1,16 @@
-info SCH009 criticalPath serve-after.ozen:2:6-2:12 args=["60 s"]: critical path
+info SCH009 criticalPath serve-after.ozen:2:6-2:12 args=["60 s"]: The critical path is 60 s
 --> serve-after.ozen:2
  | menu dinner {
  |      ^~~~~~
-error NAM001 undefined serve-after.ozen:6:17-6:23 args=["nosuch"]: undefined
+error NAM001 undefined serve-after.ozen:6:17-6:23 args=["nosuch"]: nosuch is not defined
 --> serve-after.ozen:6
  |   serve b after nosuch + 10 min {
  |                 ^~~~~~
-error TYP001 dimension serve-after.ozen:9:21-9:26 args=["Volume", "Time"]: dimension
+error TYP001 dimension serve-after.ozen:9:21-9:26 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> serve-after.ozen:9
  |   serve c after a + 40 ml {
  |                     ^~~~~
-error NAM001 undefined serve-after.ozen:12:17-12:18 args=["e", "g"]: undefined
+error NAM001 undefined serve-after.ozen:12:17-12:18 args=["e", "g"]: e is not defined; did you mean g?
 --> serve-after.ozen:12
  |   serve d after e + 10 min {
  |                 ^

@@ -3,11 +3,11 @@ recipe botanNabe
   salt : Salt 2 g
   %1 = combine([boar, salt]) : Mixture<contains BoarCut, contains Salt> 92..112 g with Hazard
   %2 = fry(%1, 300 s) : Mixture<contains BoarCut<doneness: done>, contains Salt> 92..112 g with Hazard
-info SCH009 criticalPath alias-widest-range.ozen:22:8-22:17 args=["300 s"]: critical path
+info SCH009 criticalPath alias-widest-range.ozen:22:8-22:17 args=["300 s"]: The critical path is 300 s
 --> alias-widest-range.ozen:22
  | recipe botanNabe {
  |        ^~~~~~~~~
-info EST016 heatingNotJudged alias-widest-range.ozen:27:15-27:39 args=["fry", "BoarCut", "done"]: heating not judged
+info EST016 heatingNotJudged alias-widest-range.ozen:27:15-27:39 args=["fry", "BoarCut", "done"]: fry is not checked against the estimates for BoarCut at done, for which they have no heating data; check that it is cooked through
 --> alias-widest-range.ozen:27
  |   let fried = fry([boar, salt], 5 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~

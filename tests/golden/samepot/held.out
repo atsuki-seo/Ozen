@@ -8,15 +8,15 @@ schedule porkSoup level=2 cooks=1
   1200..1500 (1500) %7 simmer unattended [stove#1, pot#1]
   1500..1530 (1506) %8 discard by cook1
   total 1530
-warning EST013 shortHeating held.ozen:21:16-21:55 args=["simmer", "Carrot", "300 s", "1020..2160 s"]: short heating
+warning EST013 shortHeating held.ozen:21:16-21:55 args=["simmer", "Carrot", "300 s", "1020..2160 s"]: simmer for 300 s is shorter than the 1020..2160 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> held.ozen:21
  |   let stewed = carrot |> rest(10 min) |> simmer(5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST001 unevenAddition held.ozen:23:14-23:59 args=["Pork", "Onion"]: uneven addition
+warning EST001 unevenAddition held.ozen:23:14-23:59 args=["Pork", "Onion"]: Onion is added raw after Pork is heated, so they cook unevenly
 --> held.ozen:23
  |   let soup = simmer([stock, onion |> rest(15 min)], 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating held.ozen:23:14-23:59 args=["simmer", "Onion", "300 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating held.ozen:23:14-23:59 args=["simmer", "Onion", "300 s", "2580..6570 s"]: simmer for 300 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> held.ozen:23
  |   let soup = simmer([stock, onion |> rest(15 min)], 5 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,42 +1,42 @@
-error TYP013 axisValue foods.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue foods.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> foods.ozen:1
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-info SCH009 criticalPath main.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> main.ozen:2
  | recipe snack(servings: 1) {
  |        ^~~~~
-error SAF008 safetyUnknown main.ozen:3:17-3:31 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:3:17-3:31 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> main.ozen:3
  |   ingredients { bar: Bar 1 pcs }
  |                 ^~~~~~~~~~~~~~
-info SCH009 criticalPath main.ozen:6:8-6:12 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:6:8-6:12 args=["180 s"]: The critical path is 180 s
 --> main.ozen:6
  | recipe more(servings: 1) {
  |        ^~~~
-error SAF008 safetyUnknown main.ozen:7:17-7:31 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:7:17-7:31 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> main.ozen:7
  |   ingredients { bar: Bar 2 pcs }
  |                 ^~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=2
 exit 1
-error TYP013 axisValue foods.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue foods.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> foods.ozen:1
  | ingredient Bar : Grain, Allergen<wheet> {
  |                                  ^~~~~
-info SCH009 criticalPath main.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> main.ozen:2
  | recipe snack(servings: 1) {
  |        ^~~~~
-error SAF008 safetyUnknown main.ozen:3:17-3:31 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:3:17-3:31 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> main.ozen:3
  |   ingredients { bar: Bar 1 pcs }
  |                 ^~~~~~~~~~~~~~
-info SCH009 criticalPath main.ozen:6:8-6:12 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:6:8-6:12 args=["180 s"]: The critical path is 180 s
 --> main.ozen:6
  | recipe more(servings: 1) {
  |        ^~~~
-error SAF008 safetyUnknown main.ozen:7:17-7:31 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:7:17-7:31 args=["Bar", "TYP013"]: The safety of Bar cannot be checked because of the error TYP013; fix that error
 --> main.ozen:7
  |   ingredients { bar: Bar 2 pcs }
  |                 ^~~~~~~~~~~~~~

@@ -2,11 +2,11 @@ schedule boilingCarrot level=1 cooks=1
   0..180 (60) %2 cut by cook1
   180..480 (480) %3 simmer by cook1
   total 480
-warning EST013 shortHeating attended.ozen:7:18-7:77 args=["simmer", "Carrot", "300 s", "485..729 s"]: short heating
+warning EST013 shortHeating attended.ozen:7:18-7:77 args=["simmer", "Carrot", "300 s", "485..729 s"]: simmer for 300 s is shorter than the 485..729 s that the Carrot needs by the estimates; heat it longer, or check that it is cooked through
 --> attended.ozen:7
  |   let simmered = carrot |> cut(slice, 3 mm) |> simmer(5 min, until: boiling)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed attended.ozen:7:18-7:77 args=["Carrot"]: soil served
+error SAF007 soilServed attended.ozen:7:18-7:77 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> attended.ozen:7
  |   let simmered = carrot |> cut(slice, 3 mm) |> simmer(5 min, until: boiling)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-info SCH009 criticalPath servings-invalid-amounts.ozen:1:8-1:17 args=["0 s"]: critical path
+info SCH009 criticalPath servings-invalid-amounts.ozen:1:8-1:17 args=["0 s"]: The critical path is 0 s
 --> servings-invalid-amounts.ozen:1
  | recipe seasoning(servings: 0) {
  |        ^~~~~~~~~
-error TYP012 rangeViolation servings-invalid-amounts.ozen:1:28-1:29 args=["servings", "0", "1.."]: range violation
+error TYP012 rangeViolation servings-invalid-amounts.ozen:1:28-1:29 args=["servings", "0", "1.."]: The value 0 of servings is outside 1..
 --> servings-invalid-amounts.ozen:1
  | recipe seasoning(servings: 0) {
  |                            ^
-error TYP021 nonPositiveAmount servings-invalid-amounts.ozen:5:11-5:26 args=["salt", "0 g per serving"]: non positive amount
+error TYP021 nonPositiveAmount servings-invalid-amounts.ozen:5:11-5:26 args=["salt", "0 g per serving"]: The amount 0 g per serving of salt must be more than zero
 --> servings-invalid-amounts.ozen:5
  |     salt: 0 g per serving
  |           ^~~~~~~~~~~~~~~

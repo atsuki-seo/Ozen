@@ -1,8 +1,8 @@
-info SCH009 criticalPath line-sorted.ozen:36:8-36:12 args=["840 s"]: critical path
+info SCH009 criticalPath line-sorted.ozen:36:8-36:12 args=["840 s"]: The critical path is 840 s
 --> line-sorted.ozen:36
  | recipe stew {
  |        ^~~~
-info ASM010 estimatedDuration line-sorted.ozen:41:16-41:60 args=["simmer", "480..840 s", "heating"]: estimated duration
+info ASM010 estimatedDuration line-sorted.ozen:41:16-41:60 args=["simmer", "480..840 s", "heating"]: The time of simmer is estimated as 480..840 s by heating
 --> line-sorted.ozen:41
  |   let cooked = simmer([taro, yam], until: doneness >= done)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,40 +1,40 @@
-error TYP001 dimension props-dim.ozen:6:14-6:17 args=["Mass", "Mass/Volume"]: dimension
+error TYP001 dimension props-dim.ozen:6:14-6:17 args=["Mass", "Mass/Volume"]: The dimensions differ (Mass and Mass/Volume)
 --> props-dim.ozen:6
  |     density: 5 g
  |              ^~~
-error TYP001 dimension props-dim.ozen:7:17-7:24 args=["Time", "Mass/Count"]: dimension
+error TYP001 dimension props-dim.ozen:7:17-7:24 args=["Time", "Mass/Count"]: The dimensions differ (Time and Mass/Count)
 --> props-dim.ozen:7
  |     unitWeight: 800 min
  |                 ^~~~~~~
-error TYP001 dimension props-dim.ozen:8:13-8:17 args=["Volume", "Dimensionless"]: dimension
+error TYP001 dimension props-dim.ozen:8:13-8:17 args=["Volume", "Dimensionless"]: The dimensions differ (Volume and Dimensionless)
 --> props-dim.ozen:8
  |     refuse: 3 ml
  |             ^~~~
-warning EST009 incompleteModel props-dim.ozen:12:7-12:13 args=["Taro", "simmer", "soften"]: incomplete model
+warning EST009 incompleteModel props-dim.ozen:12:7-12:13 args=["Taro", "simmer", "soften"]: The estimates of Taro for simmer have no soften, so this ingredient has no estimates
 --> props-dim.ozen:12
  |       simmer {
  |       ^~~~~~
-warning EST004 estimatesFieldType props-dim.ozen:13:17-13:20 args=["heatUp", "Time", "Mass"]: estimates field type
+warning EST004 estimatesFieldType props-dim.ozen:13:17-13:20 args=["heatUp", "Time", "Mass"]: heatUp in the estimates wants Time, not Mass, so this ingredient has no estimates
 --> props-dim.ozen:13
  |         heatUp: 3 g
  |                 ^~~
-warning EST004 estimatesFieldType props-dim.ozen:14:13-14:18 args=["at", "Length", "Time"]: estimates field type
+warning EST004 estimatesFieldType props-dim.ozen:14:13-14:18 args=["at", "Length", "Time"]: at in the estimates wants Length, not Time, so this ingredient has no estimates
 --> props-dim.ozen:14
  |         at: 5 min
  |             ^~~~~
-warning EST004 estimatesFieldType props-dim.ozen:15:15-15:19 args=["done", "Time", "Length"]: estimates field type
+warning EST004 estimatesFieldType props-dim.ozen:15:15-15:19 args=["done", "Time", "Length"]: done in the estimates wants Time, not Length, so this ingredient has no estimates
 --> props-dim.ozen:15
  |         done: 2 mm
  |               ^~~~
-error TYP001 dimension props-dim.ozen:22:16-22:21 args=["Time", "Dimensionless"]: dimension
+error TYP001 dimension props-dim.ozen:22:16-22:21 args=["Time", "Dimensionless"]: The dimensions differ (Time and Dimensionless)
 --> props-dim.ozen:22
  |         yield: 4 min
  |                ^~~~~
-error TYP001 dimension props-dim.ozen:29:15-29:18 args=["Mass", "Time"]: dimension
+error TYP001 dimension props-dim.ozen:29:15-29:18 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> props-dim.ozen:29
  |     washTime: 6 g
  |               ^~~
-error TYP001 dimension props-dim.ozen:30:18-30:24 args=["Volume", "Time"]: dimension
+error TYP001 dimension props-dim.ozen:30:18-30:24 args=["Volume", "Time"]: The dimensions differ (Volume and Time)
 --> props-dim.ozen:30
  |     preheatTime: 1..2 L
  |                  ^~~~~~

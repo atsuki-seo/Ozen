@@ -8,7 +8,7 @@ schedule vegetableTempura level=1 cooks=2
   1620..1620 (1620) %11 combine unattended
   1620..2220 (2220) %12 fryBattered by cook1
   total 2220
-error SAF007 soilServed use-within-two-consumers.ozen:24:15-24:55 args=["Potato"]: soil served
+error SAF007 soilServed use-within-two-consumers.ozen:24:15-24:55 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> use-within-two-consumers.ozen:24
  |   let fried = fryBattered([coatedPotato, coatedOnion])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

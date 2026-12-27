@@ -1,70 +1,70 @@
-info SCH009 criticalPath levels.ozen:4:8-4:20 args=["301 s"]: critical path
+info SCH009 criticalPath levels.ozen:4:8-4:20 args=["301 s"]: The critical path is 301 s
 --> levels.ozen:4
  | recipe shownHeating {
  |        ^~~~~~~~~~~~
-warning EST013 shortHeating levels.ozen:6:14-6:67 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
+warning EST013 shortHeating levels.ozen:6:14-6:67 args=["simmer", "Onion", "1 s", "480..900 s"]: simmer for 1 s is shorter than the 480..900 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> levels.ozen:6
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath levels.ozen:8:8-8:17 args=["18480 s"]: critical path
+info SCH009 criticalPath levels.ozen:8:8-8:17 args=["18480 s"]: The critical path is 18480 s
 --> levels.ozen:8
  | recipe shownWait {
  |        ^~~~~~~~~
-warning EST014 hazardWait levels.ozen:11:16-11:32 args=["Chicken", "18000 s", "7200 s"]: hazard wait
+warning EST014 hazardWait levels.ozen:11:16-11:32 args=["Chicken", "18000 s", "7200 s"]: Chicken waits 18000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> levels.ozen:11
  |   let cooled = rest(fried, 5 h)
  |                ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath levels.ozen:13:8-13:21 args=["301 s"]: critical path
+info SCH009 criticalPath levels.ozen:13:8-13:21 args=["301 s"]: The critical path is 301 s
 --> levels.ozen:13
  | recipe hiddenHeating {
  |        ^~~~~~~~~~~~~
-info SCH009 criticalPath levels.ozen:17:8-17:18 args=["18480 s"]: critical path
+info SCH009 criticalPath levels.ozen:17:8-17:18 args=["18480 s"]: The critical path is 18480 s
 --> levels.ozen:17
  | recipe hiddenWait {
  |        ^~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,provisional
 result ok errors=0 warnings=2 infos=4
 exit 0
-info SCH009 criticalPath levels.ozen:4:8-4:20 args=["301 s"]: critical path
+info SCH009 criticalPath levels.ozen:4:8-4:20 args=["301 s"]: The critical path is 301 s
 --> levels.ozen:4
  | recipe shownHeating {
  |        ^~~~~~~~~~~~
-error EST013 shortHeating levels.ozen:6:14-6:67 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
+error EST013 shortHeating levels.ozen:6:14-6:67 args=["simmer", "Onion", "1 s", "480..900 s"]: simmer for 1 s is shorter than the 480..900 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> levels.ozen:6
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath levels.ozen:8:8-8:17 args=["18480 s"]: critical path
+info SCH009 criticalPath levels.ozen:8:8-8:17 args=["18480 s"]: The critical path is 18480 s
 --> levels.ozen:8
  | recipe shownWait {
  |        ^~~~~~~~~
-error EST014 hazardWait levels.ozen:11:16-11:32 args=["Chicken", "18000 s", "7200 s"]: hazard wait
+error EST014 hazardWait levels.ozen:11:16-11:32 args=["Chicken", "18000 s", "7200 s"]: Chicken waits 18000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> levels.ozen:11
  |   let cooled = rest(fried, 5 h)
  |                ^~~~~~~~~~~~~~~~
-info SCH009 criticalPath levels.ozen:13:8-13:21 args=["301 s"]: critical path
+info SCH009 criticalPath levels.ozen:13:8-13:21 args=["301 s"]: The critical path is 301 s
 --> levels.ozen:13
  | recipe hiddenHeating {
  |        ^~~~~~~~~~~~~
-info SCH009 criticalPath levels.ozen:17:8-17:18 args=["18480 s"]: critical path
+info SCH009 criticalPath levels.ozen:17:8-17:18 args=["18480 s"]: The critical path is 18480 s
 --> levels.ozen:17
  | recipe hiddenWait {
  |        ^~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,provisional
 result error errors=2 warnings=0 infos=4
 exit 1
-info SCH009 criticalPath levels.ozen:4:8-4:20 args=["301 s"]: critical path
+info SCH009 criticalPath levels.ozen:4:8-4:20 args=["301 s"]: The critical path is 301 s
 --> levels.ozen:4
  | recipe shownHeating {
  |        ^~~~~~~~~~~~
-info SCH009 criticalPath levels.ozen:8:8-8:17 args=["18480 s"]: critical path
+info SCH009 criticalPath levels.ozen:8:8-8:17 args=["18480 s"]: The critical path is 18480 s
 --> levels.ozen:8
  | recipe shownWait {
  |        ^~~~~~~~~
-info SCH009 criticalPath levels.ozen:13:8-13:21 args=["301 s"]: critical path
+info SCH009 criticalPath levels.ozen:13:8-13:21 args=["301 s"]: The critical path is 301 s
 --> levels.ozen:13
  | recipe hiddenHeating {
  |        ^~~~~~~~~~~~~
-info SCH009 criticalPath levels.ozen:17:8-17:18 args=["18480 s"]: critical path
+info SCH009 criticalPath levels.ozen:17:8-17:18 args=["18480 s"]: The critical path is 18480 s
 --> levels.ozen:17
  | recipe hiddenWait {
  |        ^~~~~~~~~~

@@ -6,7 +6,7 @@ schedule teishoku level=1 cooks=1
   240..270 (246) %5 discard by cook1
   270..300 (276) %8 discard by cook1
   total 300
-error SAF007 soilServed store-discard-in-schedule.ozen:11:37-11:57 args=["Carrot"]: soil served
+error SAF007 soilServed store-discard-in-schedule.ozen:11:37-11:57 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> store-discard-in-schedule.ozen:11
  |   let (carrotPortion, carrotRest) = split(carrot, 1 pcs)
  |                                     ^~~~~~~~~~~~~~~~~~~~

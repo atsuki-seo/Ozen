@@ -3,27 +3,27 @@ recipe porkGinger
   rice : Rice 300 g
   onion : Onion 1 pcs
   %1 = wash(rice) : Rice<surface has wet> 300 g
-info ASM002 noPlating skip-chain.ozen:11:8-11:18 args=["porkGinger"]: no plating
+info ASM002 noPlating skip-chain.ozen:11:8-11:18 args=["porkGinger"]: porkGinger has no plating, so it is scheduled only up to cooking
 --> skip-chain.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM004 unlimitedEquipment skip-chain.ozen:11:8-11:18: unlimited equipment
+info ASM004 unlimitedEquipment skip-chain.ozen:11:8-11:18: Without a kitchen, equipment and cooks were treated as unlimited
 --> skip-chain.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info SCH009 criticalPath skip-chain.ozen:11:8-11:18 args=["180 s"]: critical path
+info SCH009 criticalPath skip-chain.ozen:11:8-11:18 args=["180 s"]: The critical path is 180 s
 --> skip-chain.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM009 notEvaluated skip-chain.ozen:17:3-17:50 args=["kitchen.pan.capacity"]: not evaluated
+info ASM009 notEvaluated skip-chain.ozen:17:3-17:50 args=["kitchen.pan.capacity"]: Without a kitchen, kitchen.pan.capacity has no value, so this statement was not evaluated
 --> skip-chain.ozen:17
  |   let batches = ceil(pork / kitchen.pan.capacity)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent skip-chain.ozen:17:29-17:49 args=["kitchen.pan.capacity"]: kitchen dependent
+info SCH002 kitchenDependent skip-chain.ozen:17:29-17:49 args=["kitchen.pan.capacity"]: kitchen.pan.capacity depends on the kitchen
 --> skip-chain.ozen:17
  |   let batches = ceil(pork / kitchen.pan.capacity)
  |                             ^~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue skip-chain.ozen:19:16-19:26 args=["wash"]: provisional value
+info ASM007 provisionalValue skip-chain.ozen:19:16-19:26 args=["wash"]: The time to wash is a provisional value
 --> skip-chain.ozen:19
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

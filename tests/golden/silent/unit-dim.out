@@ -1,12 +1,12 @@
-error TYP001 dimension unit-dim.ozen:2:18-2:24 args=["Mass", "Time"]: dimension
+error TYP001 dimension unit-dim.ozen:2:18-2:24 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> unit-dim.ozen:2
  | unit k4 : Time = 1000 g
  |                  ^~~~~~
-error TYP029 declarationKind unit-dim.ozen:3:14-3:19 args=["Onion", "dimension", "ingredient"]: declaration kind
+error TYP029 declarationKind unit-dim.ozen:3:14-3:19 args=["Onion", "dimension", "ingredient"]: Onion (ingredient) cannot be written here; this position takes: dimension
 --> unit-dim.ozen:3
  | unit weird : Onion = base
  |              ^~~~~
-info SCH009 criticalPath unit-dim.ozen:4:8-4:13 args=["120 s"]: critical path
+info SCH009 criticalPath unit-dim.ozen:4:8-4:13 args=["120 s"]: The critical path is 120 s
 --> unit-dim.ozen:4
  | recipe salad {
  |        ^~~~~

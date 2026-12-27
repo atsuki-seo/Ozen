@@ -1,12 +1,14 @@
-info SCH009 criticalPath concentration-alias.ozen:9:8-9:12 args=["180 s"]: critical path
+info SCH009 criticalPath concentration-alias.ozen:9:8-9:12 args=["180 s"]: The critical path is 180 s
 --> concentration-alias.ozen:9
  | recipe bowl -> MeatOnRice {
  |        ^~~~
-error TYP041 concentrationMismatch concentration-alias.ozen:9:16-9:26 args=["bowl", "CookedRice", "50..55 %", "57.143 %", "definite"]: concentration mismatch
+error TYP041 concentrationMismatch concentration-alias.ozen:9:16-9:26 args=["bowl", "CookedRice", "50..55 %", "57.143 %", "definite"]: { $arg5 ->
+    [possible] In bowl, the share of CookedRice by mass is 57.143 %, which may fall outside the dish's 50..55 %; narrow the amounts, or widen the range
+   *[definite] In bowl, the share of CookedRice by mass is 57.143 %, not within the dish's 50..55 %; change the amounts or the range
 --> concentration-alias.ozen:9
  | recipe bowl -> MeatOnRice {
  |                ^~~~~~~~~~
-error SAF001 undercooked concentration-alias.ozen:16:14-16:72 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked concentration-alias.ozen:16:14-16:72 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> concentration-alias.ozen:16
  |   let both = combine([cooked, raw, fry(pork, 3 min), fry(beef, 3 min)])
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

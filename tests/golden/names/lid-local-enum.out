@@ -1,16 +1,16 @@
-info NAM006 localOverride lid-local-enum.ozen:2:1-2:24 args=["Lid", "std.prelude"]: local override
+info NAM006 localOverride lid-local-enum.ozen:2:1-2:24 args=["Lid", "std.prelude"]: Lid overrides the definition from std.prelude
 --> lid-local-enum.ozen:2
  | enum Lid { open, shut }
  | ^~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath lid-local-enum.ozen:3:8-3:12 args=["900 s"]: critical path
+info SCH009 criticalPath lid-local-enum.ozen:3:8-3:12 args=["900 s"]: The critical path is 900 s
 --> lid-local-enum.ozen:3
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath lid-local-enum.ozen:10:8-10:18 args=["900 s"]: critical path
+info SCH009 criticalPath lid-local-enum.ozen:10:8-10:18 args=["900 s"]: The critical path is 900 s
 --> lid-local-enum.ozen:10
  | recipe localValue {
  |        ^~~~~~~~~~
-error TYP013 axisValue lid-local-enum.ozen:15:74-15:78 args=["Lid", "shut"]: axis value
+error TYP013 axisValue lid-local-enum.ozen:15:74-15:78 args=["Lid", "shut"]: Lid has no value shut
 --> lid-local-enum.ozen:15
  |   let shut = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: shut)
  |                                                                          ^~~~

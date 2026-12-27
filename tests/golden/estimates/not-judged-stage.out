@@ -1,24 +1,24 @@
-info EST007 estimatesOverride not-judged-stage.ozen:2:1-10:2 args=["Chicken", "estimates.ingredients"]: estimates override
+info EST007 estimatesOverride not-judged-stage.ozen:2:1-10:2 args=["Chicken", "estimates.ingredients"]: The estimates of Chicken here replace those of estimates.ingredients
 --> not-judged-stage.ozen:2
  | extend ingredient Chicken {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath not-judged-stage.ozen:11:8-11:17 args=["720 s"]: critical path
+info SCH009 criticalPath not-judged-stage.ozen:11:8-11:17 args=["720 s"]: The critical path is 720 s
 --> not-judged-stage.ozen:11
  | recipe parboiled {
  |        ^~~~~~~~~
-info EST016 heatingNotJudged not-judged-stage.ozen:14:14-14:68 args=["parboil", "Chicken", "par"]: heating not judged
+info EST016 heatingNotJudged not-judged-stage.ozen:14:14-14:68 args=["parboil", "Chicken", "par"]: parboil is not checked against the estimates for Chicken at par, for which they have no heating data; check that it is cooked through
 --> not-judged-stage.ozen:14
  |   let meat = chicken |> cut(biteSize, 30 mm) |> parboil(hot, 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF001 undercooked not-judged-stage.ozen:14:14-14:68 args=["Chicken", "par"]: undercooked
+error SAF001 undercooked not-judged-stage.ozen:14:14-14:68 args=["Chicken", "par"]: Chicken is undercooked (par)
 --> not-judged-stage.ozen:14
  |   let meat = chicken |> cut(biteSize, 30 mm) |> parboil(hot, 2 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath not-judged-stage.ozen:16:8-16:21 args=["720 s"]: critical path
+info SCH009 criticalPath not-judged-stage.ozen:16:8-16:21 args=["720 s"]: The critical path is 720 s
 --> not-judged-stage.ozen:16
  | recipe boiledThrough {
  |        ^~~~~~~~~~~~~
-warning EST013 shortHeating not-judged-stage.ozen:19:14-19:93 args=["parboil", "Chicken", "120 s", "600..720 s"]: short heating
+warning EST013 shortHeating not-judged-stage.ozen:19:14-19:93 args=["parboil", "Chicken", "120 s", "600..720 s"]: parboil for 120 s is shorter than the 600..720 s that the Chicken needs by the estimates; heat it longer, or check that it is cooked through
 --> not-judged-stage.ozen:19
  |   let meat = chicken |> cut(biteSize, 30 mm) |> parboil(hot, 2 min, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

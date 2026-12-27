@@ -1,43 +1,43 @@
-info SCH009 criticalPath not-liquid.ozen:7:8-7:16 args=["900 s"]: critical path
+info SCH009 criticalPath not-liquid.ozen:7:8-7:16 args=["900 s"]: The critical path is 900 s
 --> not-liquid.ozen:7
  | recipe declared -> Declared {
  |        ^~~~~~~~
-info EST016 heatingNotJudged not-liquid.ozen:12:14-12:73 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged not-liquid.ozen:12:14-12:73 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> not-liquid.ozen:12
  |   let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath not-liquid.ozen:14:8-14:14 args=["900 s"]: critical path
+info SCH009 criticalPath not-liquid.ozen:14:8-14:14 args=["900 s"]: The critical path is 900 s
 --> not-liquid.ozen:14
  | recipe silent -> Silent {
  |        ^~~~~~
-info EST016 heatingNotJudged not-liquid.ozen:19:14-19:73 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged not-liquid.ozen:19:14-19:73 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> not-liquid.ozen:19
  |   let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath not-liquid.ozen:21:6-21:12 args=["960 s"]: critical path
+info SCH009 criticalPath not-liquid.ozen:21:6-21:12 args=["960 s"]: The critical path is 960 s
 --> not-liquid.ozen:21
  | menu dinner {
  |      ^~~~~~
-info EST002 liquidOnDryVessel not-liquid.ozen:25:36-25:41 args=["first", "FlatPlate"]: liquid on dry vessel
+info EST002 liquidOnDryVessel not-liquid.ozen:25:36-25:41 args=["first", "FlatPlate"]: first holds much liquid and may spill from FlatPlate
 --> not-liquid.ozen:25
  |     plate perPerson on FlatPlate { first }
  |                                    ^~~~~
-info EST002 liquidOnDryVessel not-liquid.ozen:26:36-26:42 args=["second", "FlatPlate"]: liquid on dry vessel
+info EST002 liquidOnDryVessel not-liquid.ozen:26:36-26:42 args=["second", "FlatPlate"]: second holds much liquid and may spill from FlatPlate
 --> not-liquid.ozen:26
  |     plate perPerson on FlatPlate { second }
  |                                    ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=7
 exit 0
-info SCH009 criticalPath not-liquid.ozen:7:8-7:16 args=["900 s"]: critical path
+info SCH009 criticalPath not-liquid.ozen:7:8-7:16 args=["900 s"]: The critical path is 900 s
 --> not-liquid.ozen:7
  | recipe declared -> Declared {
  |        ^~~~~~~~
-info SCH009 criticalPath not-liquid.ozen:14:8-14:14 args=["900 s"]: critical path
+info SCH009 criticalPath not-liquid.ozen:14:8-14:14 args=["900 s"]: The critical path is 900 s
 --> not-liquid.ozen:14
  | recipe silent -> Silent {
  |        ^~~~~~
-info SCH009 criticalPath not-liquid.ozen:21:6-21:12 args=["960 s"]: critical path
+info SCH009 criticalPath not-liquid.ozen:21:6-21:12 args=["960 s"]: The critical path is 960 s
 --> not-liquid.ozen:21
  | menu dinner {
  |      ^~~~~~

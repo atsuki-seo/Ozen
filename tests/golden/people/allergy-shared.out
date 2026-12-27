@@ -1,12 +1,12 @@
-info ASM004 unlimitedEquipment allergy-shared.ozen:2:6-2:12: unlimited equipment
+info ASM004 unlimitedEquipment allergy-shared.ozen:2:6-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> allergy-shared.ozen:2
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue allergy-shared.ozen:5:5-5:38 args=["plate"]: provisional value
+info ASM007 provisionalValue allergy-shared.ozen:5:5-5:38 args=["plate"]: The time to plate is a provisional value
 --> allergy-shared.ozen:5
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergy-shared.ozen:5:5-5:38 args=["wheat", "bread"]: allergen
+error SAF004 allergen allergy-shared.ozen:5:5-5:38 args=["wheat", "bread"]: wheat may get mixed in
 --> allergy-shared.ozen:5
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

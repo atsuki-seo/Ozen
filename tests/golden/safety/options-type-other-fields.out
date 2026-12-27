@@ -1,22 +1,22 @@
-info ASM004 unlimitedEquipment options-type-other-fields.ozen:16:6-16:12: unlimited equipment
+info ASM004 unlimitedEquipment options-type-other-fields.ozen:16:6-16:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-type-other-fields.ozen:16
  | menu dinner(people: 1) {
  |      ^~~~~~
-info ASM007 provisionalValue options-type-other-fields.ozen:19:5-19:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-type-other-fields.ozen:19:5-19:38 args=["plate"]: The time to plate is a provisional value
 --> options-type-other-fields.ozen:19
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen options-type-other-fields.ozen:19:5-19:38 args=["wheat", "bread"]: allergen
+error SAF004 allergen options-type-other-fields.ozen:19:5-19:38 args=["wheat", "bread"]: wheat may get mixed in
 --> options-type-other-fields.ozen:19
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1
-info ASM004 unlimitedEquipment options-type-other-fields.ozen:16:6-16:12: unlimited equipment
+info ASM004 unlimitedEquipment options-type-other-fields.ozen:16:6-16:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-type-other-fields.ozen:16
  | menu dinner(people: 1) {
  |      ^~~~~~
-info ASM007 provisionalValue options-type-other-fields.ozen:19:5-19:38 args=["plate"]: provisional value
+info ASM007 provisionalValue options-type-other-fields.ozen:19:5-19:38 args=["plate"]: The time to plate is a provisional value
 --> options-type-other-fields.ozen:19
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

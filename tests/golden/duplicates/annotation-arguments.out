@@ -1,12 +1,12 @@
-info SCH009 criticalPath annotation-arguments.ozen:3:8-3:12 args=["600 s"]: critical path
+info SCH009 criticalPath annotation-arguments.ozen:3:8-3:12 args=["600 s"]: The critical path is 600 s
 --> annotation-arguments.ozen:3
  | recipe soup @keepWarm(on: Stove, on: Stove, max: 10 min, max: 20 min) {
  |        ^~~~
-error NAM014 duplicateArgument annotation-arguments.ozen:3:34-3:43 args=["keepWarm", "on"]: duplicate argument
+error NAM014 duplicateArgument annotation-arguments.ozen:3:34-3:43 args=["keepWarm", "on"]: on of keepWarm is written twice
 --> annotation-arguments.ozen:3
  | recipe soup @keepWarm(on: Stove, on: Stove, max: 10 min, max: 20 min) {
  |                                  ^~~~~~~~~
-error NAM014 duplicateArgument annotation-arguments.ozen:3:58-3:69 args=["keepWarm", "max"]: duplicate argument
+error NAM014 duplicateArgument annotation-arguments.ozen:3:58-3:69 args=["keepWarm", "max"]: max of keepWarm is written twice
 --> annotation-arguments.ozen:3
  | recipe soup @keepWarm(on: Stove, on: Stove, max: 10 min, max: 20 min) {
  |                                                          ^~~~~~~~~~~

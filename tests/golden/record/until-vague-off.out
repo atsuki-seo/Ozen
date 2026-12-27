@@ -1,4 +1,4 @@
-warning SCH012 durationUnknown until-vague-off.ozen:7:16-7:84 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown until-vague-off.ozen:7:16-7:84 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> until-vague-off.ozen:7
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

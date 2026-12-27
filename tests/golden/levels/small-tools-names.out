@@ -1,74 +1,74 @@
-info ASM002 noPlating small-tools-names.ozen:3:8-3:18 args=["greenSalad"]: no plating
+info ASM002 noPlating small-tools-names.ozen:3:8-3:18 args=["greenSalad"]: greenSalad has no plating, so it is scheduled only up to cooking
 --> small-tools-names.ozen:3
  | recipe greenSalad {
  |        ^~~~~~~~~~
-info ASM008 smallToolsAssumed small-tools-names.ozen:3:8-3:18 args=["MixingBowl"]: small tools assumed
+info ASM008 smallToolsAssumed small-tools-names.ozen:3:8-3:18 args=["MixingBowl"]: MixingBowl is a small tool and is assumed to be in the kitchen
 --> small-tools-names.ozen:3
  | recipe greenSalad {
  |        ^~~~~~~~~~
-info ASM007 provisionalValue small-tools-names.ozen:7:16-7:28 args=["mix"]: provisional value
+info ASM007 provisionalValue small-tools-names.ozen:7:16-7:28 args=["mix"]: The time to mix is a provisional value
 --> small-tools-names.ozen:7
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~
-error NAM001 undefined small-tools-names.ozen:19:16-19:22 args=["Nosuch"]: undefined
+error NAM001 undefined small-tools-names.ozen:19:16-19:22 args=["Nosuch"]: Nosuch is not defined
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                ^~~~~~
-error TYP015 type small-tools-names.ozen:19:24-19:29 args=["Tool", "Onion"]: type
+error TYP015 type small-tools-names.ozen:19:24-19:29 args=["Tool", "Onion"]: The types differ (Tool and Onion)
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                        ^~~~~
-error TYP015 type small-tools-names.ozen:19:31-19:35 args=["Tool", "Sink"]: type
+error TYP015 type small-tools-names.ozen:19:31-19:35 args=["Tool", "Sink"]: The types differ (Tool and Sink)
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                               ^~~~
-error TYP015 type small-tools-names.ozen:19:37-19:41 args=["Tool", "Tool"]: type
+error TYP015 type small-tools-names.ozen:19:37-19:41 args=["Tool", "Tool"]: The types differ (Tool and Tool)
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                                     ^~~~
-error TYP015 type small-tools-names.ozen:19:43-19:47 args=["Tool", "Quantity"]: type
+error TYP015 type small-tools-names.ozen:19:43-19:47 args=["Tool", "Quantity"]: The types differ (Tool and Quantity)
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                                           ^~~~
-error TYP015 type small-tools-names.ozen:25:15-25:21 args=["[Tool]", "Value"]: type
+error TYP015 type small-tools-names.ozen:25:15-25:21 args=["[Tool]", "Value"]: The types differ ([Tool] and Value)
 --> small-tools-names.ozen:25
  |   smallTools: Peeler, Whisk
  |               ^~~~~~
 result error errors=6 warnings=0 infos=3
 exit 1
-info ASM002 noPlating small-tools-names.ozen:3:8-3:18 args=["greenSalad"]: no plating
+info ASM002 noPlating small-tools-names.ozen:3:8-3:18 args=["greenSalad"]: greenSalad has no plating, so it is scheduled only up to cooking
 --> small-tools-names.ozen:3
  | recipe greenSalad {
  |        ^~~~~~~~~~
-info ASM007 provisionalValue small-tools-names.ozen:7:16-7:28 args=["mix"]: provisional value
+info ASM007 provisionalValue small-tools-names.ozen:7:16-7:28 args=["mix"]: The time to mix is a provisional value
 --> small-tools-names.ozen:7
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~
-error KIT002 requiresUnmet small-tools-names.ozen:7:16-7:28 args=["MixingBowl"]: requires unmet
+error KIT002 requiresUnmet small-tools-names.ozen:7:16-7:28 args=["MixingBowl"]: The kitchen has no MixingBowl
 --> small-tools-names.ozen:7
  |   let tossed = mix(lettuce)
  |                ^~~~~~~~~~~~
-error NAM001 undefined small-tools-names.ozen:19:16-19:22 args=["Nosuch"]: undefined
+error NAM001 undefined small-tools-names.ozen:19:16-19:22 args=["Nosuch"]: Nosuch is not defined
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                ^~~~~~
-error TYP015 type small-tools-names.ozen:19:24-19:29 args=["Tool", "Onion"]: type
+error TYP015 type small-tools-names.ozen:19:24-19:29 args=["Tool", "Onion"]: The types differ (Tool and Onion)
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                        ^~~~~
-error TYP015 type small-tools-names.ozen:19:31-19:35 args=["Tool", "Sink"]: type
+error TYP015 type small-tools-names.ozen:19:31-19:35 args=["Tool", "Sink"]: The types differ (Tool and Sink)
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                               ^~~~
-error TYP015 type small-tools-names.ozen:19:37-19:41 args=["Tool", "Tool"]: type
+error TYP015 type small-tools-names.ozen:19:37-19:41 args=["Tool", "Tool"]: The types differ (Tool and Tool)
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                                     ^~~~
-error TYP015 type small-tools-names.ozen:19:43-19:47 args=["Tool", "Quantity"]: type
+error TYP015 type small-tools-names.ozen:19:43-19:47 args=["Tool", "Quantity"]: The types differ (Tool and Quantity)
 --> small-tools-names.ozen:19
  |   smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
  |                                           ^~~~
-error TYP015 type small-tools-names.ozen:25:15-25:21 args=["[Tool]", "Value"]: type
+error TYP015 type small-tools-names.ozen:25:15-25:21 args=["[Tool]", "Value"]: The types differ ([Tool] and Value)
 --> small-tools-names.ozen:25
  |   smallTools: Peeler, Whisk
  |               ^~~~~~

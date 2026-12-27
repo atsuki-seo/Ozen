@@ -1,12 +1,12 @@
-error TYP039 duplicateAction duplicate.ozen:2:8-2:12 args=["stir", "mix"] via std/prelude.ozen:781:8-781:11: duplicate action
+error TYP039 duplicateAction duplicate.ozen:2:8-2:12 args=["stir", "mix"] via std/prelude.ozen:781:8-781:11: stir declares what mix declares: the same parameters, output, uses, leaves, marks and variants; call mix, or take the time as a parameter
 --> duplicate.ozen:2
  | action stir(x: Food<shell != intact>) -> x {
  |        ^~~~
-error TYP039 duplicateAction duplicate.ozen:12:8-12:11 args=["pat", "dab"] via duplicate.ozen:8:8-8:11: duplicate action
+error TYP039 duplicateAction duplicate.ozen:12:8-12:11 args=["pat", "dab"] via duplicate.ozen:8:8-8:11: pat declares what dab declares: the same parameters, output, uses, leaves, marks and variants; call dab, or take the time as a parameter
 --> duplicate.ozen:12
  | action pat(x: Food) -> x<surface has wet> {
  |        ^~~
-info SCH009 criticalPath duplicate.ozen:16:8-16:13 args=["300 s"]: critical path
+info SCH009 criticalPath duplicate.ozen:16:8-16:13 args=["300 s"]: The critical path is 300 s
 --> duplicate.ozen:16
  | recipe salad {
  |        ^~~~~

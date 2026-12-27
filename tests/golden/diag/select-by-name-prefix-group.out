@@ -1,12 +1,12 @@
-info SCH009 criticalPath select-by-name-prefix-group.ozen:2:8-2:15 args=["180 s"]: critical path
+info SCH009 criticalPath select-by-name-prefix-group.ozen:2:8-2:15 args=["180 s"]: The critical path is 180 s
 --> select-by-name-prefix-group.ozen:2
  | recipe onigiri {
  |        ^~~~~~~
-error TYP003 vagueAmount select-by-name-prefix-group.ozen:5:11-5:23 args=["salt"]: vague amount
+error TYP003 vagueAmount select-by-name-prefix-group.ozen:5:11-5:23 args=["salt"]: The amount of salt is vague
 --> select-by-name-prefix-group.ozen:5
  |     salt: [any amount]
  |           ^~~~~~~~~~~~
-error SAF001 undercooked select-by-name-prefix-group.ozen:10:16-10:29 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked select-by-name-prefix-group.ozen:10:16-10:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> select-by-name-prefix-group.ozen:10
  |   let washed = wash(portion)
  |                ^~~~~~~~~~~~~

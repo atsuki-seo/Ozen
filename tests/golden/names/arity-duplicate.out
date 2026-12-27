@@ -1,12 +1,12 @@
-info SCH009 criticalPath arity-duplicate.ozen:1:8-1:21 args=["300 s"]: critical path
+info SCH009 criticalPath arity-duplicate.ozen:1:8-1:21 args=["300 s"]: The critical path is 300 s
 --> arity-duplicate.ozen:1
  | recipe tamanegiItame {
  |        ^~~~~~~~~~~~~
-warning EST013 shortHeating arity-duplicate.ozen:3:15-3:55 args=["fry", "Onion", "300 s", "340..7532 s"]: short heating
+warning EST013 shortHeating arity-duplicate.ozen:3:15-3:55 args=["fry", "Onion", "300 s", "340..7532 s"]: fry for 300 s is shorter than the 340..7532 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> arity-duplicate.ozen:3
  |   let fried = fry(onion, 5 min, heat: low, heat: high)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument arity-duplicate.ozen:3:44-3:54 args=["fry", "heat"]: duplicate argument
+error NAM014 duplicateArgument arity-duplicate.ozen:3:44-3:54 args=["fry", "heat"]: heat of fry is written twice
 --> arity-duplicate.ozen:3
  |   let fried = fry(onion, 5 min, heat: low, heat: high)
  |                                            ^~~~~~~~~~

@@ -1,8 +1,8 @@
-info SCH009 criticalPath evaporation-until-timed.ozen:2:8-2:18 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-until-timed.ozen:2:8-2:18 args=["15780 s"]: The critical path is 15780 s
 --> evaporation-until-timed.ozen:2
  | recipe timedUntil {
  |        ^~~~~~~~~~
-warning EST015 liquidBoilsAway evaporation-until-timed.ozen:4:14-4:116 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+warning EST015 liquidBoilsAway evaporation-until-timed.ozen:4:14-4:116 args=["simmer", "15480 s", "3960..15480 s"]: simmer uncovered for 15480 s boils its liquid away, which lasts 3960..15480 s by the estimates; cover the pot, add liquid, or shorten the time
 --> evaporation-until-timed.ozen:4
  |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, until: doneness >= done, lid: uncovered)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

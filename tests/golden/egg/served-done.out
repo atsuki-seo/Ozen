@@ -1,4 +1,4 @@
-info SCH009 criticalPath served-done.ozen:1:8-1:17 args=["1200 s"]: critical path
+info SCH009 criticalPath served-done.ozen:1:8-1:17 args=["1200 s"]: The critical path is 1200 s
 --> served-done.ozen:1
  | recipe boiledEgg {
  |        ^~~~~~~~~

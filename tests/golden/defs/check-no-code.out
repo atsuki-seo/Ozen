@@ -1,16 +1,16 @@
-error TYP036 checkCode check-no-code.ozen:4:3-4:38 args=["MyOptions", "none"]: check code
+error TYP036 checkCode check-no-code.ozen:4:3-4:38 args=["MyOptions", "none"]: The check in MyOptions names no diagnostic (none); a check needs a name, which --allow, --warn, --deny and @allow select, and a code: one of 900 to 999 in your own types, or a code of the registry in the std
 --> check-no-code.ozen:4
  |   check bigCrew: cooks <= 2 else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP037 checkForm check-no-code.ozen:5:3-5:47 args=["smallCrew", "MyOptions"]: check form
+error TYP037 checkForm check-no-code.ozen:5:3-5:47 args=["smallCrew", "MyOptions"]: The check smallCrew cannot use MyOptions; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 --> check-no-code.ozen:5
  |   check TYP902 smallCrew: cooks >= 1 else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath check-no-code.ozen:7:8-7:13 args=["180 s"]: critical path
+info SCH009 criticalPath check-no-code.ozen:7:8-7:13 args=["180 s"]: The critical path is 180 s
 --> check-no-code.ozen:7
  | recipe gohan(servings: 1) {
  |        ^~~~~
-error SAF001 undercooked check-no-code.ozen:9:16-9:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked check-no-code.ozen:9:16-9:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> check-no-code.ozen:9
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

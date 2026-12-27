@@ -1,24 +1,24 @@
-info SCH009 criticalPath alias-type.ozen:4:8-4:16 args=["600 s"]: critical path
+info SCH009 criticalPath alias-type.ozen:4:8-4:16 args=["600 s"]: The critical path is 600 s
 --> alias-type.ozen:4
  | recipe porkDish -> Red {
  |        ^~~~~~~~
-info SCH009 criticalPath alias-type.ozen:10:8-10:19 args=["180 s"]: critical path
+info SCH009 criticalPath alias-type.ozen:10:8-10:19 args=["180 s"]: The critical path is 180 s
 --> alias-type.ozen:10
  | recipe lettuceDish -> Greens {
  |        ^~~~~~~~~~~
-info SCH009 criticalPath alias-type.ozen:16:8-16:18 args=["180 s"]: critical path
+info SCH009 criticalPath alias-type.ozen:16:8-16:18 args=["180 s"]: The critical path is 180 s
 --> alias-type.ozen:16
  | recipe carrotDish -> Red {
  |        ^~~~~~~~~~
-error TYP019 outputMismatch alias-type.ozen:16:22-16:25 args=["carrotDish", "Carrot<surface has wet>"]: output mismatch
+error TYP019 outputMismatch alias-type.ozen:16:22-16:25 args=["carrotDish", "Carrot<surface has wet>"]: The output type of carrotDish differs from its result (Carrot<surface has wet>)
 --> alias-type.ozen:16
  | recipe carrotDish -> Red {
  |                      ^~~
-info SCH009 criticalPath alias-type.ozen:22:8-22:18 args=["1860 s"]: critical path
+info SCH009 criticalPath alias-type.ozen:22:8-22:18 args=["1860 s"]: The critical path is 1860 s
 --> alias-type.ozen:22
  | recipe soakedDish -> Greens {
  |        ^~~~~~~~~~
-error TYP019 outputMismatch alias-type.ozen:22:22-22:28 args=["soakedDish", "Lettuce<hydration: soaked(1800 s)>"]: output mismatch
+error TYP019 outputMismatch alias-type.ozen:22:22-22:28 args=["soakedDish", "Lettuce<hydration: soaked(1800 s)>"]: The output type of soakedDish differs from its result (Lettuce<hydration: soaked(1800 s)>)
 --> alias-type.ozen:22
  | recipe soakedDish -> Greens {
  |                      ^~~~~~

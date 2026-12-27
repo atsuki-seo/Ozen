@@ -1,4 +1,4 @@
-error NAM014 duplicateArgument clams.ozen:6:5-6:21 args=["Clam", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument clams.ozen:6:5-6:21 args=["Clam", "minDoneness"]: minDoneness of Clam is written twice
 --> clams.ozen:6
  |     minDoneness: par
  |     ^~~~~~~~~~~~~~~~

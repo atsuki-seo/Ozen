@@ -1,32 +1,32 @@
-info EST007 estimatesOverride rise-not-heat.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride rise-not-heat.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> rise-not-heat.ozen:2
  | property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM001 undefined rise-not-heat.ozen:9:56-9:65 args=["waitLimit"]: undefined
+error NAM001 undefined rise-not-heat.ozen:9:56-9:65 args=["waitLimit"]: waitLimit is not defined
 --> rise-not-heat.ozen:9
  | action braise(x: Food, time: Time in 0 s<.., firmness: waitLimit = medium) -> x<doneness: done> {
  |                                                        ^~~~~~~~~
-info SCH009 criticalPath rise-not-heat.ozen:35:8-35:17 args=["1200 s"]: critical path
+info SCH009 criticalPath rise-not-heat.ozen:35:8-35:17 args=["1200 s"]: The critical path is 1200 s
 --> rise-not-heat.ozen:35
  | recipe otherEnum {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration rise-not-heat.ozen:37:14-37:81 args=["poach", "660..1020 s", "heating"]: estimated duration
+info ASM010 estimatedDuration rise-not-heat.ozen:37:14-37:81 args=["poach", "660..1020 s", "heating"]: The time of poach is estimated as 660..1020 s by heating
 --> rise-not-heat.ozen:37
  |   let soft = [taro |> cut(dice, 10 mm), water] |> poach(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath rise-not-heat.ozen:39:8-39:16 args=["1200 s"]: critical path
+info SCH009 criticalPath rise-not-heat.ozen:39:8-39:16 args=["1200 s"]: The critical path is 1200 s
 --> rise-not-heat.ozen:39
  | recipe hardness {
  |        ^~~~~~~~
-info ASM010 estimatedDuration rise-not-heat.ozen:41:14-41:82 args=["braise", "660..1020 s", "heating"]: estimated duration
+info ASM010 estimatedDuration rise-not-heat.ozen:41:14-41:82 args=["braise", "660..1020 s", "heating"]: The time of braise is estimated as 660..1020 s by heating
 --> rise-not-heat.ozen:41
  |   let soft = [taro |> cut(dice, 10 mm), water] |> braise(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath rise-not-heat.ozen:43:8-43:17 args=["1500 s"]: critical path
+info SCH009 criticalPath rise-not-heat.ozen:43:8-43:17 args=["1500 s"]: The critical path is 1500 s
 --> rise-not-heat.ozen:43
  | recipe otherAxis {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration rise-not-heat.ozen:45:14-45:81 args=["simmer", "960..1320 s", "heating"]: estimated duration
+info ASM010 estimatedDuration rise-not-heat.ozen:45:14-45:81 args=["simmer", "960..1320 s", "heating"]: The time of simmer is estimated as 960..1320 s by heating
 --> rise-not-heat.ozen:45
  |   let soft = [taro |> cut(dice, 10 mm), soda] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

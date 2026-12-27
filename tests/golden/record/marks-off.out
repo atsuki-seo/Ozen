@@ -1,20 +1,20 @@
-info SCH009 criticalPath marks-off.ozen:3:8-3:13 args=["420 s"]: critical path
+info SCH009 criticalPath marks-off.ozen:3:8-3:13 args=["420 s"]: The critical path is 420 s
 --> marks-off.ozen:3
  | recipe broth(servings: 1)
  |        ^~~~~
-error NAM014 duplicateArgument marks-off.ozen:6:3-6:18 args=["broth", "lines"]: duplicate argument
+error NAM014 duplicateArgument marks-off.ozen:6:3-6:18 args=["broth", "lines"]: lines of broth is written twice
 --> marks-off.ozen:6
  |   @lines(note: 1)
  |   ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument marks-off.ozen:11:42-11:72 args=["salt", "supplied"]: duplicate argument
+error NAM014 duplicateArgument marks-off.ozen:11:42-11:72 args=["salt", "supplied"]: supplied of salt is written twice
 --> marks-off.ozen:11
  |     salt: Salt 1 g @supplied(ingredient) @supplied(amount, reason: "r")
  |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged marks-off.ozen:15:16-15:75 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged marks-off.ozen:15:16-15:75 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> marks-off.ozen:15
  |   let warmed = simmer(mix([dashi, salt, pepper, sugar]), 5 min, heat: low) @source(step: 3..1) @lines(step: 1) @cue
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath marks-off.ozen:18:6-18:12 args=["420 s"]: critical path
+info SCH009 criticalPath marks-off.ozen:18:6-18:12 args=["420 s"]: The critical path is 420 s
 --> marks-off.ozen:18
  | menu supper @supplied(other, reason: "r") {
  |      ^~~~~~

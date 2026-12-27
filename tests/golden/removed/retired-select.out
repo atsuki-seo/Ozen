@@ -1,44 +1,44 @@
-error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["parallelConsume"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["parallelConsume"]: There is no diagnostic named parallelConsume
 --> retired-select.ozen:1
  | // args: check --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime
  | ^
-error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["quotePlacement"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["quotePlacement"]: There is no diagnostic named quotePlacement
 --> retired-select.ozen:1
  | // args: check --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime
  | ^
-error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["untilTime"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["untilTime"]: There is no diagnostic named untilTime
 --> retired-select.ozen:1
  | // args: check --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime
  | ^
-error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["whereUnsatisfied"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["whereUnsatisfied"]: There is no diagnostic named whereUnsatisfied
 --> retired-select.ozen:1
  | // args: check --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime
  | ^
-info SCH009 criticalPath retired-select.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath retired-select.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> retired-select.ozen:2
  | recipe gohan @allow(spliceOutsideQuote) @warn(macroBody) @deny(undefinedInMacro) {
  |        ^~~~~
-error NAM017 unknownDiagnostic retired-select.ozen:2:21-2:39 args=["spliceOutsideQuote"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-select.ozen:2:21-2:39 args=["spliceOutsideQuote"]: There is no diagnostic named spliceOutsideQuote
 --> retired-select.ozen:2
  | recipe gohan @allow(spliceOutsideQuote) @warn(macroBody) @deny(undefinedInMacro) {
  |                     ^~~~~~~~~~~~~~~~~~
-error NAM017 unknownDiagnostic retired-select.ozen:2:47-2:56 args=["macroBody"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-select.ozen:2:47-2:56 args=["macroBody"]: There is no diagnostic named macroBody
 --> retired-select.ozen:2
  | recipe gohan @allow(spliceOutsideQuote) @warn(macroBody) @deny(undefinedInMacro) {
  |                                               ^~~~~~~~~
-error NAM017 unknownDiagnostic retired-select.ozen:2:64-2:80 args=["undefinedInMacro"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-select.ozen:2:64-2:80 args=["undefinedInMacro"]: There is no diagnostic named undefinedInMacro
 --> retired-select.ozen:2
  | recipe gohan @allow(spliceOutsideQuote) @warn(macroBody) @deny(undefinedInMacro) {
  |                                                                ^~~~~~~~~~~~~~~~
-error NAM017 unknownDiagnostic retired-select.ozen:4:24-4:37 args=["spliceNotName"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-select.ozen:4:24-4:37 args=["spliceNotName"]: There is no diagnostic named spliceNotName
 --> retired-select.ozen:4
  |     rice: 300 g @allow(spliceNotName)
  |                        ^~~~~~~~~~~~~
-error NAM017 unknownDiagnostic retired-select.ozen:5:21-5:35 args=["softBeforeHard"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-select.ozen:5:21-5:35 args=["softBeforeHard"]: There is no diagnostic named softBeforeHard
 --> retired-select.ozen:5
  |     salt: 1 g @warn(softBeforeHard)
  |                     ^~~~~~~~~~~~~~
-error SAF001 undercooked retired-select.ozen:8:16-8:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked retired-select.ozen:8:16-8:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> retired-select.ozen:8
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

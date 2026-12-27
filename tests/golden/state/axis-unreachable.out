@@ -1,4 +1,4 @@
-error TYP008 axisDefinition axis-unreachable.ozen:1:40-1:48 args=["unreachable", "ripeness", "overripe"]: axis definition
+error TYP008 axisDefinition axis-unreachable.ozen:1:40-1:48 args=["unreachable", "ripeness", "overripe"]: The axis ripeness is not consistent (unreachable: overripe)
 --> axis-unreachable.ozen:1
  | axis ripeness : ordered { green, ripe, overripe }
  |                                        ^~~~~~~~

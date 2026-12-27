@@ -1,8 +1,8 @@
-info SCH009 criticalPath unknown-diagnostic.ozen:1:8-1:13 args=["30 s"]: critical path
+info SCH009 criticalPath unknown-diagnostic.ozen:1:8-1:13 args=["30 s"]: The critical path is 30 s
 --> unknown-diagnostic.ozen:1
  | recipe gohan @allow(nosuchThing) {
  |        ^~~~~
-error NAM017 unknownDiagnostic unknown-diagnostic.ozen:1:21-1:32 args=["nosuchThing"]: unknown diagnostic
+error NAM017 unknownDiagnostic unknown-diagnostic.ozen:1:21-1:32 args=["nosuchThing"]: There is no diagnostic named nosuchThing
 --> unknown-diagnostic.ozen:1
  | recipe gohan @allow(nosuchThing) {
  |                     ^~~~~~~~~~~

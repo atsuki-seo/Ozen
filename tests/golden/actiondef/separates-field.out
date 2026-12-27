@@ -1,36 +1,36 @@
-error TYP028 effectForm separates-field.ozen:10:14-10:15 args=["drainSelf", "x"]: effect form
+error TYP028 effectForm separates-field.ozen:10:14-10:15 args=["drainSelf", "x"]: x cannot be written in drainSelf; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> separates-field.ozen:10
  |   separates: x
  |              ^
-error TYP028 effectForm separates-field.ozen:15:14-15:18 args=["drainTime", "time"]: effect form
+error TYP028 effectForm separates-field.ozen:15:14-15:18 args=["drainTime", "time"]: time cannot be written in drainTime; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> separates-field.ozen:15
  |   separates: time
  |              ^~~~
-error TYP028 effectForm separates-field.ozen:20:14-20:19 args=["drainUnknown", "broth"]: effect form
+error TYP028 effectForm separates-field.ozen:20:14-20:19 args=["drainUnknown", "broth"]: broth cannot be written in drainUnknown; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> separates-field.ozen:20
  |   separates: broth
  |              ^~~~~
-error TYP015 type separates-field.ozen:25:14-25:15 args=["Name", "Quantity"]: type
+error TYP015 type separates-field.ozen:25:14-25:15 args=["Name", "Quantity"]: The types differ (Name and Quantity)
 --> separates-field.ozen:25
  |   separates: 3
  |              ^
-error TYP028 effectForm separates-field.ozen:35:21-35:25 args=["drainSecondTime", "time"]: effect form
+error TYP028 effectForm separates-field.ozen:35:21-35:25 args=["drainSecondTime", "time"]: time cannot be written in drainSecondTime; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> separates-field.ozen:35
  |   separates: water, time
  |                     ^~~~
-info SCH009 criticalPath separates-field.ozen:37:8-37:15 args=["600 s"]: critical path
+info SCH009 criticalPath separates-field.ozen:37:8-37:15 args=["600 s"]: The critical path is 600 s
 --> separates-field.ozen:37
  | recipe poached {
  |        ^~~~~~~
-info EST016 heatingNotJudged separates-field.ozen:42:16-42:42 args=["poach", "Pork", "done"]: heating not judged
+info EST016 heatingNotJudged separates-field.ozen:42:16-42:42 args=["poach", "Pork", "done"]: poach is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> separates-field.ozen:42
  |   let cooked = poach(pork, water, 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath separates-field.ozen:44:8-44:15 args=["300 s"]: critical path
+info SCH009 criticalPath separates-field.ozen:44:8-44:15 args=["300 s"]: The critical path is 300 s
 --> separates-field.ozen:44
  | recipe drained {
  |        ^~~~~~~
-info EST016 heatingNotJudged separates-field.ozen:50:16-50:50 args=["drainBoth", "Tofu", "done"]: heating not judged
+info EST016 heatingNotJudged separates-field.ozen:50:16-50:50 args=["drainBoth", "Tofu", "done"]: drainBoth is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> separates-field.ozen:50
  |   let cooked = drainBoth(tofu, water, oil, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -3,15 +3,15 @@ recipe softEgg
   %1 = crack(egg) : Egg<shell: open> 1 pcs
   %2 = beat(%1) : Egg<form: blended, shell: open> 1 pcs
   %3 = fry(%2, until: doneness >= par) : Egg<doneness: par, form: blended, shell: open> 1 pcs
-info SCH009 criticalPath pipe.ozen:2:8-2:15 args=["210 s"]: critical path
+info SCH009 criticalPath pipe.ozen:2:8-2:15 args=["210 s"]: The critical path is 210 s
 --> pipe.ozen:2
  | recipe softEgg {
  |        ^~~~~~~
-info ASM010 estimatedDuration pipe.ozen:4:16-4:67 args=["fry", "60..120 s", "heating"]: estimated duration
+info ASM010 estimatedDuration pipe.ozen:4:16-4:67 args=["fry", "60..120 s", "heating"]: The time of fry is estimated as 60..120 s by heating
 --> pipe.ozen:4
  |   let cooked = egg |> crack |> beat |> fry(until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked pipe.ozen:4:16-4:67 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked pipe.ozen:4:16-4:67 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> pipe.ozen:4
  |   let cooked = egg |> crack |> beat |> fry(until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -4,27 +4,27 @@ ir lunch
   %3 = buy Naan : Naan 2 pcs
   wave 1
   %4 = plate perPerson choice { %2 dish=plainRice: 2, %3: 1 } on FlatPlate [hands, Vessel; 18..60 s]
-info ASM007 provisionalValue even-split-servings.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue even-split-servings.ozen:6:16-6:26 args=["wash"]: The time to wash is a provisional value
 --> even-split-servings.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked even-split-servings.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked even-split-servings.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> even-split-servings.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM004 unlimitedEquipment even-split-servings.ozen:8:6-8:11: unlimited equipment
+info ASM004 unlimitedEquipment even-split-servings.ozen:8:6-8:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> even-split-servings.ozen:8
  | menu lunch(people: 3) {
  |      ^~~~~
-info SCH009 criticalPath even-split-servings.ozen:8:6-8:11 args=["240 s"]: critical path
+info SCH009 criticalPath even-split-servings.ozen:8:6-8:11 args=["240 s"]: The critical path is 240 s
 --> even-split-servings.ozen:8
  | menu lunch(people: 3) {
  |      ^~~~~
-info ASM001 evenChoice even-split-servings.ozen:9:16-9:72 args=["perPerson", "3"]: even choice
+info ASM001 evenChoice even-split-servings.ozen:9:16-9:72 args=["perPerson", "3"]: No breakdown was given for the choice (perPerson), so 3 people were split evenly
 --> even-split-servings.ozen:9
  |   let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue even-split-servings.ozen:11:5-11:44 args=["plate"]: provisional value
+info ASM007 provisionalValue even-split-servings.ozen:11:5-11:44 args=["plate"]: The time to plate is a provisional value
 --> even-split-servings.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

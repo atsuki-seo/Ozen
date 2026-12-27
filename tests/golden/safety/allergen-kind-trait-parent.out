@@ -1,34 +1,34 @@
-error SAF004 allergen allergen-kind-trait-parent.ozen:32:5-32:39 args=["wheat", "bar"]: allergen
+error SAF004 allergen allergen-kind-trait-parent.ozen:32:5-32:39 args=["wheat", "bar"]: wheat may get mixed in
 --> allergen-kind-trait-parent.ozen:32
  |     plate perPerson on Platter { bar }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-trait-parent.ozen:33:5-33:40 args=["wheat", "roll"]: allergen
+error SAF004 allergen allergen-kind-trait-parent.ozen:33:5-33:40 args=["wheat", "roll"]: wheat may get mixed in
 --> allergen-kind-trait-parent.ozen:33
  |     plate perPerson on Platter { roll }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-trait-parent.ozen:34:5-34:42 args=["wheat", "filled"]: allergen
+error SAF004 allergen allergen-kind-trait-parent.ozen:34:5-34:42 args=["wheat", "filled"]: wheat may get mixed in
 --> allergen-kind-trait-parent.ozen:34
  |     plate perPerson on Platter { filled }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-trait-parent.ozen:35:5-35:38 args=["wheat", "mixed"]: allergen
+error SAF004 allergen allergen-kind-trait-parent.ozen:35:5-35:38 args=["wheat", "mixed"]: wheat may get mixed in
 --> allergen-kind-trait-parent.ozen:35
  |     plate perPerson on Bowl { mixed }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=0
 exit 1
-error SAF004 allergen allergen-kind-trait-parent.ozen:32:5-32:39 args=["wheat", "bar"]: allergen
+error SAF004 allergen allergen-kind-trait-parent.ozen:32:5-32:39 args=["wheat", "bar"]: wheat may get mixed in
 --> allergen-kind-trait-parent.ozen:32
  |     plate perPerson on Platter { bar }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-trait-parent.ozen:33:5-33:40 args=["wheat", "roll"]: allergen
+error SAF004 allergen allergen-kind-trait-parent.ozen:33:5-33:40 args=["wheat", "roll"]: wheat may get mixed in
 --> allergen-kind-trait-parent.ozen:33
  |     plate perPerson on Platter { roll }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-trait-parent.ozen:34:5-34:42 args=["wheat", "filled"]: allergen
+error SAF004 allergen allergen-kind-trait-parent.ozen:34:5-34:42 args=["wheat", "filled"]: wheat may get mixed in
 --> allergen-kind-trait-parent.ozen:34
  |     plate perPerson on Platter { filled }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-kind-trait-parent.ozen:35:5-35:38 args=["wheat", "mixed"]: allergen
+error SAF004 allergen allergen-kind-trait-parent.ozen:35:5-35:38 args=["wheat", "mixed"]: wheat may get mixed in
 --> allergen-kind-trait-parent.ozen:35
  |     plate perPerson on Bowl { mixed }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-error NAM001 undefined name-output.ozen:2:26-2:27 args=["y", "g"]: undefined
+error NAM001 undefined name-output.ozen:2:26-2:27 args=["y", "g"]: y is not defined; did you mean g?
 --> name-output.ozen:2
  | action grind(x: Food) -> y {
  |                          ^
-error NAM001 undefined name-output.ozen:6:26-6:32 args=["Butter"]: undefined
+error NAM001 undefined name-output.ozen:6:26-6:32 args=["Butter"]: Butter is not defined
 --> name-output.ozen:6
  | action churn(x: Food) -> Butter {
  |                          ^~~~~~
-info SCH009 criticalPath name-output.ozen:10:8-10:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-output.ozen:10:8-10:13 args=["120 s"]: The critical path is 120 s
 --> name-output.ozen:10
  | recipe salad {
  |        ^~~~~

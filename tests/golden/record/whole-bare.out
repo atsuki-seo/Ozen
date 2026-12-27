@@ -1,40 +1,40 @@
-error REC005 sourceMissing whole-bare.ozen:6:8-6:19 args=["sweetOmelet"]: source missing
+error REC005 sourceMissing whole-bare.ozen:6:8-6:19 args=["sweetOmelet"]: sweetOmelet has no source or no declared lines; write @source with the source and @lines on the header
 --> whole-bare.ozen:6
  | recipe sweetOmelet(servings: [unstated]) {
  |        ^~~~~~~~~~~
-error REC004 positionMissing whole-bare.ozen:8:5-8:19 args=["egg"]: position missing
+error REC004 positionMissing whole-bare.ozen:8:5-8:19 args=["egg"]: egg has no position in the source; write @source, or @supplied when the source does not have it
 --> whole-bare.ozen:8
  |     egg: Egg 3 pcs
  |     ^~~~~~~~~~~~~~
-error REC004 positionMissing whole-bare.ozen:9:5-9:30 args=["sugar"]: position missing
+error REC004 positionMissing whole-bare.ozen:9:5-9:30 args=["sugar"]: sugar has no position in the source; write @source, or @supplied when the source does not have it
 --> whole-bare.ozen:9
  |     sugar: Sugar 2 tbsp 1 tsp
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing whole-bare.ozen:10:5-10:28 args=["salt"]: position missing
+error REC004 positionMissing whole-bare.ozen:10:5-10:28 args=["salt"]: salt has no position in the source; write @source, or @supplied when the source does not have it
 --> whole-bare.ozen:10
  |     salt: Salt [any amount]
  |     ^~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing whole-bare.ozen:11:5-11:24 args=["oil"]: position missing
+error REC004 positionMissing whole-bare.ozen:11:5-11:24 args=["oil"]: oil has no position in the source; write @source, or @supplied when the source does not have it
 --> whole-bare.ozen:11
  |     oil: Oil [unstated]
  |     ^~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing whole-bare.ozen:13:3-13:29 args=["crack"]: position missing
+error REC004 positionMissing whole-bare.ozen:13:3-13:29 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> whole-bare.ozen:13
  |   let cracked = egg |> crack
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing whole-bare.ozen:14:3-14:31 args=["beat"]: position missing
+error REC004 positionMissing whole-bare.ozen:14:3-14:31 args=["beat"]: beat has no position in the source; write @source, or @supplied when the source does not have it
 --> whole-bare.ozen:14
  |   let beaten = cracked |> beat
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing whole-bare.ozen:15:3-15:41 args=["mix"]: position missing
+error REC004 positionMissing whole-bare.ozen:15:3-15:41 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> whole-bare.ozen:15
  |   let mixed = mix([beaten, sugar, salt])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing whole-bare.ozen:16:3-16:101 args=["season"]: position missing
+error REC004 positionMissing whole-bare.ozen:16:3-16:101 args=["season"]: season has no position in the source; write @source, or @supplied when the source does not have it
 --> whole-bare.ozen:16
  |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown whole-bare.ozen:16:15-16:101 args=["fry"]: duration unknown
+warning SCH012 durationUnknown whole-bare.ozen:16:15-16:101 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> whole-bare.ozen:16
  |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

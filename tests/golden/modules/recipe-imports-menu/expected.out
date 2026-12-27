@@ -1,12 +1,12 @@
-info SCH009 criticalPath menus/dinner.ozen:1:6-1:12 args=["0 s"]: critical path
+info SCH009 criticalPath menus/dinner.ozen:1:6-1:12 args=["0 s"]: The critical path is 0 s
 --> menus/dinner.ozen:1
  | menu dinner {
  |      ^~~~~~
-error PKG002 recipeImportsMenu recipes/curry.ozen:1:1-1:20 args=["book.recipes.curry", "book.menus.dinner"]: recipe imports menu
+error PKG002 recipeImportsMenu recipes/curry.ozen:1:1-1:20 args=["book.recipes.curry", "book.menus.dinner"]: The recipe module book.recipes.curry cannot import the menu module book.menus.dinner
 --> recipes/curry.ozen:1
  | import menus.dinner
  | ^~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath recipes/curry.ozen:2:8-2:13 args=["0 s"]: critical path
+info SCH009 criticalPath recipes/curry.ozen:2:8-2:13 args=["0 s"]: The critical path is 0 s
 --> recipes/curry.ozen:2
  | recipe curry {
  |        ^~~~~

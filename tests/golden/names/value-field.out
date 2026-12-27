@@ -1,8 +1,8 @@
-info SCH009 criticalPath value-field.ozen:1:8-1:13 args=["300 s"]: critical path
+info SCH009 criticalPath value-field.ozen:1:8-1:13 args=["300 s"]: The critical path is 300 s
 --> value-field.ozen:1
  | recipe salad {
  |        ^~~~~
-error NAM021 valueField value-field.ozen:4:14-4:25 args=["sliced", "size"]: value field
+error NAM021 valueField value-field.ozen:4:14-4:25 args=["sliced", "size"]: sliced has no field size
 --> value-field.ozen:4
  |   let size = sliced.size
  |              ^~~~~~~~~~~

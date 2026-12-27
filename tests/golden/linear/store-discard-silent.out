@@ -3,11 +3,11 @@ recipe gohan
   %1 = split(rice, 200 g) : (Rice 200 g, Rice 100 g)
   %2 = store(%1.2)
   %3 = wash(%1.1) : Rice<surface has wet> 200 g
-info SCH009 criticalPath store-discard-silent.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath store-discard-silent.ozen:2:8-2:13 args=["180 s"]: The critical path is 180 s
 --> store-discard-silent.ozen:2
  | recipe gohan {
  |        ^~~~~
-error SAF001 undercooked store-discard-silent.ozen:6:16-6:29 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked store-discard-silent.ozen:6:16-6:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> store-discard-silent.ozen:6
  |   let washed = wash(portion)
  |                ^~~~~~~~~~~~~

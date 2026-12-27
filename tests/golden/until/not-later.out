@@ -1,8 +1,8 @@
-info SCH009 criticalPath not-later.ozen:1:8-1:17 args=["1440 s"]: critical path
+info SCH009 criticalPath not-later.ozen:1:8-1:17 args=["1440 s"]: The critical path is 1440 s
 --> not-later.ozen:1
  | recipe boiledEgg {
  |        ^~~~~~~~~
-error TYP023 untilTarget not-later.ozen:4:47-4:62 args=["simmer", "doneness >= par"]: until target
+error TYP023 untilTarget not-later.ozen:4:47-4:62 args=["simmer", "doneness >= par"]: simmer cannot go on until doneness >= par
 --> not-later.ozen:4
  |   let warmed = boiled |> simmer(2 min, until: doneness >= par)
  |                                               ^~~~~~~~~~~~~~~

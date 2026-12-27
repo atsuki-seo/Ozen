@@ -13,29 +13,29 @@ ir separated
   %3 = in water : Water 500 ml
   %4 = in dressing : Dressing 30 ml
   %5 = op rinseOff %2, %3, %4 : Lettuce<form: pieces(biteSize)>, Water, Dressing -> Mixture<contains Dressing, contains Lettuce<form: pieces(biteSize), surface has wet>> 130..134 g with RawEdible [hands, MixingBowl; 60 s]
-info SCH009 criticalPath joins-second-food.ozen:20:8-20:14 args=["60 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:20:8-20:14 args=["60 s"]: The critical path is 60 s
 --> joins-second-food.ozen:20
  | recipe folded {
  |        ^~~~~~
-info SCH009 criticalPath joins-second-food.ozen:27:8-27:16 args=["60 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:27:8-27:16 args=["60 s"]: The critical path is 60 s
 --> joins-second-food.ozen:27
  | recipe absorbed {
  |        ^~~~~~~~
-info SCH009 criticalPath joins-second-food.ozen:35:8-35:17 args=["180 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:35:8-35:17 args=["180 s"]: The critical path is 180 s
 --> joins-second-food.ozen:35
  | recipe separated {
  |        ^~~~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0
-info SCH009 criticalPath joins-second-food.ozen:20:8-20:14 args=["60 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:20:8-20:14 args=["60 s"]: The critical path is 60 s
 --> joins-second-food.ozen:20
  | recipe folded {
  |        ^~~~~~
-info SCH009 criticalPath joins-second-food.ozen:27:8-27:16 args=["60 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:27:8-27:16 args=["60 s"]: The critical path is 60 s
 --> joins-second-food.ozen:27
  | recipe absorbed {
  |        ^~~~~~~~
-info SCH009 criticalPath joins-second-food.ozen:35:8-35:17 args=["180 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:35:8-35:17 args=["180 s"]: The critical path is 180 s
 --> joins-second-food.ozen:35
  | recipe separated {
  |        ^~~~~~~~~

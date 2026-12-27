@@ -10,27 +10,27 @@ schedule soupB level=0
   1020..1080 (1038) %4 plate perPerson
   serve main at 1080
   total 1080
-info SCH009 criticalPath schedule-per-dish.ozen:3:8-3:13 args=["6750 s"]: critical path
+info SCH009 criticalPath schedule-per-dish.ozen:3:8-3:13 args=["6750 s"]: The critical path is 6750 s
 --> schedule-per-dish.ozen:3
  | recipe soupA {
  |        ^~~~~
-info ASM010 estimatedDuration schedule-per-dish.ozen:7:14-7:62 args=["simmer", "2580..6570 s", "heating"]: estimated duration
+info ASM010 estimatedDuration schedule-per-dish.ozen:7:14-7:62 args=["simmer", "2580..6570 s", "heating"]: The time of simmer is estimated as 2580..6570 s by heating
 --> schedule-per-dish.ozen:7
  |   let soup = onion |> peel |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH010 serveWithinMissed schedule-per-dish.ozen:9:36-9:40 args=["soup", "60 s", "30 s"]: serve within missed
+info SCH010 serveWithinMissed schedule-per-dish.ozen:9:36-9:40 args=["soup", "60 s", "30 s"]: soup waits 60 s before serving, over its limit of 30 s
 --> schedule-per-dish.ozen:9
  |     plate perPerson on DeepPlate { soup } @serveWithin(30 s)
  |                                    ^~~~
-info SCH009 criticalPath schedule-per-dish.ozen:13:8-13:13 args=["1080 s"]: critical path
+info SCH009 criticalPath schedule-per-dish.ozen:13:8-13:13 args=["1080 s"]: The critical path is 1080 s
 --> schedule-per-dish.ozen:13
  | recipe soupB {
  |        ^~~~~
-warning EST013 shortHeating schedule-per-dish.ozen:17:14-17:45 args=["simmer", "Onion", "900 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating schedule-per-dish.ozen:17:14-17:45 args=["simmer", "Onion", "900 s", "2580..6570 s"]: simmer for 900 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> schedule-per-dish.ozen:17
  |   let soup = onion |> peel |> simmer(15 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH010 serveWithinMissed schedule-per-dish.ozen:19:36-19:40 args=["soup", "60 s", "30 s"]: serve within missed
+warning SCH010 serveWithinMissed schedule-per-dish.ozen:19:36-19:40 args=["soup", "60 s", "30 s"]: soup waits 60 s before serving, over its limit of 30 s
 --> schedule-per-dish.ozen:19
  |     plate perPerson on DeepPlate { soup } @serveWithin(30 s)
  |                                    ^~~~
@@ -49,19 +49,19 @@ schedule soupB level=0
   1020..1080 (1038) %4 plate perPerson
   serve main at 1080
   total 1080
-warning SCH012 durationUnknown schedule-per-dish.ozen:7:14-7:62 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown schedule-per-dish.ozen:7:14-7:62 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> schedule-per-dish.ozen:7
  |   let soup = onion |> peel |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH010 serveWithinMissed schedule-per-dish.ozen:9:36-9:40 args=["soup", "60 s", "30 s"]: serve within missed
+warning SCH010 serveWithinMissed schedule-per-dish.ozen:9:36-9:40 args=["soup", "60 s", "30 s"]: soup waits 60 s before serving, over its limit of 30 s
 --> schedule-per-dish.ozen:9
  |     plate perPerson on DeepPlate { soup } @serveWithin(30 s)
  |                                    ^~~~
-info SCH009 criticalPath schedule-per-dish.ozen:13:8-13:13 args=["1080 s"]: critical path
+info SCH009 criticalPath schedule-per-dish.ozen:13:8-13:13 args=["1080 s"]: The critical path is 1080 s
 --> schedule-per-dish.ozen:13
  | recipe soupB {
  |        ^~~~~
-warning SCH010 serveWithinMissed schedule-per-dish.ozen:19:36-19:40 args=["soup", "60 s", "30 s"]: serve within missed
+warning SCH010 serveWithinMissed schedule-per-dish.ozen:19:36-19:40 args=["soup", "60 s", "30 s"]: soup waits 60 s before serving, over its limit of 30 s
 --> schedule-per-dish.ozen:19
  |     plate perPerson on DeepPlate { soup } @serveWithin(30 s)
  |                                    ^~~~

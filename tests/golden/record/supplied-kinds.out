@@ -29,11 +29,11 @@ record omelet checks=on
   coverage ingredient 2 referred refs=2
   coverage step 1 referred refs=1
   coverage step 2 referred refs=2
-info SCH009 criticalPath supplied-kinds.ozen:6:8-6:14 args=["360 s"]: critical path
+info SCH009 criticalPath supplied-kinds.ozen:6:8-6:14 args=["360 s"]: The critical path is 360 s
 --> supplied-kinds.ozen:6
  | recipe omelet(servings: 2)
  |        ^~~~~~
-info EST016 heatingNotJudged supplied-kinds.ozen:19:15-19:66 args=["fry", "Milk", "done"]: heating not judged
+info EST016 heatingNotJudged supplied-kinds.ozen:19:15-19:66 args=["fry", "Milk", "done"]: fry is not checked against the estimates for Milk at done, for which they have no heating data; check that it is cooked through
 --> supplied-kinds.ozen:19
  |   let fried = fry(season(beaten, with: oil), 2 min, heat: medium) @source(step: 2)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

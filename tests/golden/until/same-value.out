@@ -1,16 +1,16 @@
-info SCH009 criticalPath same-value.ozen:1:8-1:15 args=["900 s"]: critical path
+info SCH009 criticalPath same-value.ozen:1:8-1:15 args=["900 s"]: The critical path is 900 s
 --> same-value.ozen:1
  | recipe softEgg {
  |        ^~~~~~~
-info EST016 heatingNotJudged same-value.ozen:3:14-3:60 args=["parboil", "Egg", "par"]: heating not judged
+info EST016 heatingNotJudged same-value.ozen:3:14-3:60 args=["parboil", "Egg", "par"]: parboil is not checked against the estimates for Egg at par, for which they have no heating data; check that it is cooked through
 --> same-value.ozen:3
  |   let soft = egg |> parboil(boilWater(boilingWater), 3 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating same-value.ozen:4:16-4:61 args=["simmer", "Egg", "120 s", "180..300 s"]: short heating
+warning EST013 shortHeating same-value.ozen:4:16-4:61 args=["simmer", "Egg", "120 s", "180..300 s"]: simmer for 120 s is shorter than the 180..300 s that the Egg needs by the estimates; heat it longer, or check that it is cooked through
 --> same-value.ozen:4
  |   let warmed = soft |> simmer(2 min, until: doneness >= par)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP023 untilTarget same-value.ozen:4:45-4:60 args=["simmer", "doneness >= par"]: until target
+error TYP023 untilTarget same-value.ozen:4:45-4:60 args=["simmer", "doneness >= par"]: simmer cannot go on until doneness >= par
 --> same-value.ozen:4
  |   let warmed = soft |> simmer(2 min, until: doneness >= par)
  |                                             ^~~~~~~~~~~~~~~

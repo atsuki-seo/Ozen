@@ -1,16 +1,16 @@
-info SCH009 criticalPath entry-whole-project.ozen:2:8-2:12 args=["300 s"]: critical path
+info SCH009 criticalPath entry-whole-project.ozen:2:8-2:12 args=["300 s"]: The critical path is 300 s
 --> entry-whole-project.ozen:2
  | recipe soup {
  |        ^~~~
-info EST016 heatingNotJudged entry-whole-project.ozen:6:18-6:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged entry-whole-project.ozen:6:18-6:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> entry-whole-project.ozen:6
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath entry-whole-project.ozen:9:8-9:12 args=["180 s"]: critical path
+info SCH009 criticalPath entry-whole-project.ozen:9:8-9:12 args=["180 s"]: The critical path is 180 s
 --> entry-whole-project.ozen:9
  | recipe rice {
  |        ^~~~
-error SAF001 undercooked entry-whole-project.ozen:13:16-13:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked entry-whole-project.ozen:13:16-13:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> entry-whole-project.ozen:13
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

@@ -1,8 +1,8 @@
-info SCH009 criticalPath level-flag-order-allow.ozen:2:8-2:15 args=["120 s"]: critical path
+info SCH009 criticalPath level-flag-order-allow.ozen:2:8-2:15 args=["120 s"]: The critical path is 120 s
 --> level-flag-order-allow.ozen:2
  | recipe onigiri {
  |        ^~~~~~~
-error SAF001 undercooked level-flag-order-allow.ozen:7:18-7:35 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked level-flag-order-allow.ozen:7:18-7:35 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> level-flag-order-allow.ozen:7
  |   let seasoned = mix([rice, salt])
  |                  ^~~~~~~~~~~~~~~~~

@@ -7,7 +7,7 @@ recipe buriSashimi
   %5 = store(%1.4)
   %6 = store(%1.5)
   %7 = store(%1.6)
-info SCH009 criticalPath round-fish-fillet.ozen:2:8-2:19 args=["1980 s"]: critical path
+info SCH009 criticalPath round-fish-fillet.ozen:2:8-2:19 args=["1980 s"]: The critical path is 1980 s
 --> round-fish-fillet.ozen:2
  | recipe buriSashimi {
  |        ^~~~~~~~~~~

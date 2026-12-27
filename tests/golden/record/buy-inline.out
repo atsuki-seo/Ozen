@@ -1,48 +1,48 @@
-error REC004 positionMissing buy-inline.ozen:2:8-2:16 args=["servings"]: position missing
+error REC004 positionMissing buy-inline.ozen:2:8-2:16 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> buy-inline.ozen:2
  | recipe riceBall(servings: 1) {
  |        ^~~~~~~~
-error REC005 sourceMissing buy-inline.ozen:2:8-2:16 args=["riceBall"]: source missing
+error REC005 sourceMissing buy-inline.ozen:2:8-2:16 args=["riceBall"]: riceBall has no source or no declared lines; write @source with the source and @lines on the header
 --> buy-inline.ozen:2
  | recipe riceBall(servings: 1) {
  |        ^~~~~~~~
-info SCH009 criticalPath buy-inline.ozen:2:8-2:16 args=["1380 s"]: critical path
+info SCH009 criticalPath buy-inline.ozen:2:8-2:16 args=["1380 s"]: The critical path is 1380 s
 --> buy-inline.ozen:2
  | recipe riceBall(servings: 1) {
  |        ^~~~~~~~
-error REC004 positionMissing buy-inline.ozen:3:17-3:28 args=["rice"]: position missing
+error REC004 positionMissing buy-inline.ozen:3:17-3:28 args=["rice"]: rice has no position in the source; write @source, or @supplied when the source does not have it
 --> buy-inline.ozen:3
  |   ingredients { rice: 150 g, boilingWater: Water 1 L }
  |                 ^~~~~~~~~~~
-error REC004 positionMissing buy-inline.ozen:3:30-3:53 args=["boilingWater"]: position missing
+error REC004 positionMissing buy-inline.ozen:3:30-3:53 args=["boilingWater"]: boilingWater has no position in the source; write @source, or @supplied when the source does not have it
 --> buy-inline.ozen:3
  |   ingredients { rice: 150 g, boilingWater: Water 1 L }
  |                              ^~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing buy-inline.ozen:4:3-4:65 args=["wash"]: position missing
+error REC004 positionMissing buy-inline.ozen:4:3-4:65 args=["wash"]: wash has no position in the source; write @source, or @supplied when the source does not have it
 --> buy-inline.ozen:4
  |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged buy-inline.ozen:4:16-4:65 args=["boil", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged buy-inline.ozen:4:16-4:65 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> buy-inline.ozen:4
  |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing buy-inline.ozen:5:3-5:45 args=["mix"]: position missing
+error REC004 positionMissing buy-inline.ozen:5:3-5:45 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> buy-inline.ozen:5
  |   let seasoned = mix([cooked, buy Salt 1 g])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC008 inlineIngredient buy-inline.ozen:5:31-5:43 args=["Salt"]: inline ingredient
+error REC008 inlineIngredient buy-inline.ozen:5:31-5:43 args=["Salt"]: Salt is bought inside the steps; declare it in ingredients
 --> buy-inline.ozen:5
  |   let seasoned = mix([cooked, buy Salt 1 g])
  |                               ^~~~~~~~~~~~
-error KIT005 vesselMissing buy-inline.ozen:7:5-7:49: vessel missing
+error KIT005 vesselMissing buy-inline.ozen:7:5-7:49: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 --> buy-inline.ozen:7
  |     plate perPerson { seasoned, buy Wakame 2 g }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing buy-inline.ozen:7:5-7:49 args=["plate"]: position missing
+error REC004 positionMissing buy-inline.ozen:7:5-7:49 args=["plate"]: plate has no position in the source; write @source, or @supplied when the source does not have it
 --> buy-inline.ozen:7
  |     plate perPerson { seasoned, buy Wakame 2 g }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC008 inlineIngredient buy-inline.ozen:7:33-7:47 args=["Wakame"]: inline ingredient
+error REC008 inlineIngredient buy-inline.ozen:7:33-7:47 args=["Wakame"]: Wakame is bought inside the steps; declare it in ingredients
 --> buy-inline.ozen:7
  |     plate perPerson { seasoned, buy Wakame 2 g }
  |                                 ^~~~~~~~~~~~~~

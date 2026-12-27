@@ -1,8 +1,8 @@
-info KIT004 vesselSubstituted liquid-substituted.ozen:12:5-12:53 args=["FlatPlate", "1"]: vessel substituted
+info KIT004 vesselSubstituted liquid-substituted.ozen:12:5-12:53 args=["FlatPlate", "1"]: 1 of FlatPlate are replaced by other vessels
 --> liquid-substituted.ozen:12
  |     plate perPerson on SoupBowl or FlatPlate { cup }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST002 liquidOnDryVessel liquid-substituted.ozen:12:48-12:51 args=["cup", "FlatPlate"]: liquid on dry vessel
+warning EST002 liquidOnDryVessel liquid-substituted.ozen:12:48-12:51 args=["cup", "FlatPlate"]: cup holds much liquid and may spill from FlatPlate
 --> liquid-substituted.ozen:12
  |     plate perPerson on SoupBowl or FlatPlate { cup }
  |                                                ^~~

@@ -1,98 +1,98 @@
-error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: milk may get mixed in
 --> diner-list-bad-item.ozen:10
  |     plate perPerson on Bowl { milk }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown diner-list-bad-item.ozen:13:9-13:14 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-list-bad-item.ozen:13:9-13:14 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-list-bad-item.ozen:13
  | options named {
  |         ^~~~~
-error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: type
+error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: The types differ (Record and Value)
 --> diner-list-bad-item.ozen:14
  |   diners: [Diner { allergies: [milk] }, milk]
  |                                         ^~~~
 result error errors=3 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: fixed severity
+info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: The severity of type cannot be changed
 --> diner-list-bad-item.ozen:1
  | // args: check --options named
  | ^
-error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: milk may get mixed in
 --> diner-list-bad-item.ozen:10
  |     plate perPerson on Bowl { milk }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown diner-list-bad-item.ozen:13:9-13:14 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-list-bad-item.ozen:13:9-13:14 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-list-bad-item.ozen:13
  | options named {
  |         ^~~~~
-error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: type
+error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: The types differ (Record and Value)
 --> diner-list-bad-item.ozen:14
  |   diners: [Diner { allergies: [milk] }, milk]
  |                                         ^~~~
 result error errors=3 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["TYP"]: fixed severity
+info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["TYP"]: The severity of TYP cannot be changed
 --> diner-list-bad-item.ozen:1
  | // args: check --options named
  | ^
-error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: milk may get mixed in
 --> diner-list-bad-item.ozen:10
  |     plate perPerson on Bowl { milk }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown diner-list-bad-item.ozen:16:9-16:16 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-list-bad-item.ozen:16:9-16:16 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-list-bad-item.ozen:16
  | options counted {
  |         ^~~~~~~
-error TYP015 type diner-list-bad-item.ozen:17:41-17:42 args=["Record", "Quantity"]: type
+error TYP015 type diner-list-bad-item.ozen:17:41-17:42 args=["Record", "Quantity"]: The types differ (Record and Quantity)
 --> diner-list-bad-item.ozen:17
  |   diners: [Diner { allergies: [milk] }, 3]
  |                                         ^
 result error errors=3 warnings=0 infos=1
 exit 1
-error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: milk may get mixed in
 --> diner-list-bad-item.ozen:10
  |     plate perPerson on Bowl { milk }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown diner-list-bad-item.ozen:19:9-19:15 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-list-bad-item.ozen:19:9-19:15 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-list-bad-item.ozen:19
  | options single {
  |         ^~~~~~
-error TYP015 type diner-list-bad-item.ozen:20:11-20:38 args=["List", "Record"]: type
+error TYP015 type diner-list-bad-item.ozen:20:11-20:38 args=["List", "Record"]: The types differ (List and Record)
 --> diner-list-bad-item.ozen:20
  |   diners: Diner { allergies: [milk] }
  |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: fixed severity
+info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: The severity of type cannot be changed
 --> diner-list-bad-item.ozen:1
  | // args: check --options named
  | ^
-error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: milk may get mixed in
 --> diner-list-bad-item.ozen:10
  |     plate perPerson on Bowl { milk }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown diner-list-bad-item.ozen:19:9-19:15 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-list-bad-item.ozen:19:9-19:15 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-list-bad-item.ozen:19
  | options single {
  |         ^~~~~~
-error TYP015 type diner-list-bad-item.ozen:20:11-20:38 args=["List", "Record"]: type
+error TYP015 type diner-list-bad-item.ozen:20:11-20:38 args=["List", "Record"]: The types differ (List and Record)
 --> diner-list-bad-item.ozen:20
  |   diners: Diner { allergies: [milk] }
  |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: fixed severity
+info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: The severity of type cannot be changed
 --> diner-list-bad-item.ozen:1
  | // args: check --options named
  | ^
-error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: milk may get mixed in
 --> diner-list-bad-item.ozen:10
  |     plate perPerson on Bowl { milk }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown diner-list-bad-item.ozen:13:9-13:14 args=["diners", "TYP015"]: safety unknown
+error SAF008 safetyUnknown diner-list-bad-item.ozen:13:9-13:14 args=["diners", "TYP015"]: The safety of diners cannot be checked because of the error TYP015; fix that error
 --> diner-list-bad-item.ozen:13
  | options named {
  |         ^~~~~
-error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: type
+error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: The types differ (Record and Value)
 --> diner-list-bad-item.ozen:14
  |   diners: [Diner { allergies: [milk] }, milk]
  |                                         ^~~~

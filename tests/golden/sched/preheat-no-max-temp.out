@@ -1,4 +1,4 @@
-error SAF007 soilServed preheat-no-max-temp.ozen:14:17-14:30 args=["Potato"]: soil served
+error SAF007 soilServed preheat-no-max-temp.ozen:14:17-14:30 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> preheat-no-max-temp.ozen:14
  |   let roasted = roast(potato)
  |                 ^~~~~~~~~~~~~

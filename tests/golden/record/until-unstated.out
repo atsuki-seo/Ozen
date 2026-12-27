@@ -1,24 +1,24 @@
-error REC004 positionMissing until-unstated.ozen:2:8-2:18 args=["servings"]: position missing
+error REC004 positionMissing until-unstated.ozen:2:8-2:18 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> until-unstated.ozen:2
  | recipe stewedPork(servings: 2) {
  |        ^~~~~~~~~~
-error REC005 sourceMissing until-unstated.ozen:2:8-2:18 args=["stewedPork"]: source missing
+error REC005 sourceMissing until-unstated.ozen:2:8-2:18 args=["stewedPork"]: stewedPork has no source or no declared lines; write @source with the source and @lines on the header
 --> until-unstated.ozen:2
  | recipe stewedPork(servings: 2) {
  |        ^~~~~~~~~~
-info SCH009 criticalPath until-unstated.ozen:2:8-2:18 args=["1380 s"]: critical path
+info SCH009 criticalPath until-unstated.ozen:2:8-2:18 args=["1380 s"]: The critical path is 1380 s
 --> until-unstated.ozen:2
  | recipe stewedPork(servings: 2) {
  |        ^~~~~~~~~~
-error REC004 positionMissing until-unstated.ozen:3:17-3:28 args=["pork"]: position missing
+error REC004 positionMissing until-unstated.ozen:3:17-3:28 args=["pork"]: pork has no position in the source; write @source, or @supplied when the source does not have it
 --> until-unstated.ozen:3
  |   ingredients { pork: 200 g }
  |                 ^~~~~~~~~~~
-error REC004 positionMissing until-unstated.ozen:4:3-4:90 args=["cut"]: position missing
+error REC004 positionMissing until-unstated.ozen:4:3-4:90 args=["cut"]: cut has no position in the source; write @source, or @supplied when the source does not have it
 --> until-unstated.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP024 unstatedPlace until-unstated.ozen:4:79-4:89: unstated place
+error TYP024 unstatedPlace until-unstated.ozen:4:79-4:89: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 --> until-unstated.ozen:4
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])
  |                                                                               ^~~~~~~~~~

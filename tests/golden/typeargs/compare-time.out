@@ -1,32 +1,32 @@
-info SCH009 criticalPath compare-time.ozen:4:8-4:18 args=["3630 s"]: critical path
+info SCH009 criticalPath compare-time.ozen:4:8-4:18 args=["3630 s"]: The critical path is 3630 s
 --> compare-time.ozen:4
  | recipe soakedRice {
  |        ^~~~~~~~~~
-error TYP006 stateRequired compare-time.ozen:13:18-13:36 args=["steamed", "x", "brief |> soak(3 s)"]: state required
+error TYP006 stateRequired compare-time.ozen:13:18-13:36 args=["steamed", "x", "brief |> soak(3 s)"]: brief |> soak(3 s) is not in the state that steamed needs for x
 --> compare-time.ozen:13
  |   let tooShort = brief |> soak(3 s) |> steamed
  |                  ^~~~~~~~~~~~~~~~~~
-info TYP006 stateRequired compare-time.ozen:19:16-19:41 args=["steamed", "x", "vague |> soak(20..40 min)"]: state required
+info TYP006 stateRequired compare-time.ozen:19:16-19:41 args=["steamed", "x", "vague |> soak(20..40 min)"]: vague |> soak(20..40 min) is not in the state that steamed needs for x
 --> compare-time.ozen:19
  |   let around = vague |> soak(20..40 min) |> steamed
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF001 undercooked compare-time.ozen:23:17-23:53 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked compare-time.ozen:23:17-23:53 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> compare-time.ozen:23
  |   let tooLong = steeped |> soak(1 min) |> quickRinse
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired compare-time.ozen:23:17-23:39 args=["quickRinse", "x", "steeped |> soak(1 min)"]: state required
+error TYP006 stateRequired compare-time.ozen:23:17-23:39 args=["quickRinse", "x", "steeped |> soak(1 min)"]: steeped |> soak(1 min) is not in the state that quickRinse needs for x
 --> compare-time.ozen:23
  |   let tooLong = steeped |> soak(1 min) |> quickRinse
  |                 ^~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath compare-time.ozen:25:8-25:14 args=["210 s"]: critical path
+info SCH009 criticalPath compare-time.ozen:25:8-25:14 args=["210 s"]: The critical path is 210 s
 --> compare-time.ozen:25
  | recipe minced {
  |        ^~~~~~
-error SAF007 soilServed compare-time.ozen:32:15-32:54 args=["Carrot"]: soil served
+error SAF007 soilServed compare-time.ozen:32:15-32:54 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> compare-time.ozen:32
  |   let large = coarse |> cut(mince, 8 mm) |> fineMince
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired compare-time.ozen:32:15-32:41 args=["fineMince", "x", "coarse |> cut(mince, 8 mm)"]: state required
+error TYP006 stateRequired compare-time.ozen:32:15-32:41 args=["fineMince", "x", "coarse |> cut(mince, 8 mm)"]: coarse |> cut(mince, 8 mm) is not in the state that fineMince needs for x
 --> compare-time.ozen:32
  |   let large = coarse |> cut(mince, 8 mm) |> fineMince
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~

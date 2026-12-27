@@ -1,56 +1,56 @@
-info SCH009 criticalPath sorts.ozen:6:8-6:13 args=["480 s"]: critical path
+info SCH009 criticalPath sorts.ozen:6:8-6:13 args=["480 s"]: The critical path is 480 s
 --> sorts.ozen:6
  | recipe salad {
  |        ^~~~~
-error TYP015 type sorts.ozen:13:8-13:11 args=["Food", "Quantity"]: type
+error TYP015 type sorts.ozen:13:8-13:11 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> sorts.ozen:13
  |   wash(5 g)
  |        ^~~
-error TYP015 type sorts.ozen:14:8-14:12 args=["Food", "Value"]: type
+error TYP015 type sorts.ozen:14:8-14:12 args=["Food", "Value"]: The types differ (Food and Value)
 --> sorts.ozen:14
  |   wash(high)
  |        ^~~~
-error TYP015 type sorts.ozen:15:8-15:13 args=["Food", "Equipment"]: type
+error TYP015 type sorts.ozen:15:8-15:13 args=["Food", "Equipment"]: The types differ (Food and Equipment)
 --> sorts.ozen:15
  |   wash(Knife)
  |        ^~~~~
-error TYP015 type sorts.ozen:16:8-16:15 args=["Food", "Definition"]: type
+error TYP015 type sorts.ozen:16:8-16:15 args=["Food", "Definition"]: The types differ (Food and Definition)
 --> sorts.ozen:16
  |   wash(Cabbage)
  |        ^~~~~~~
-error TYP015 type sorts.ozen:17:19-17:24 args=["Quantity", "Food"]: type
+error TYP015 type sorts.ozen:17:19-17:24 args=["Quantity", "Food"]: The types differ (Quantity and Food)
 --> sorts.ozen:17
  |   warmTool(Knife, onion, low)
  |                   ^~~~~
-error TYP015 type sorts.ozen:18:19-18:23 args=["Quantity", "Value"]: type
+error TYP015 type sorts.ozen:18:19-18:23 args=["Quantity", "Value"]: The types differ (Quantity and Value)
 --> sorts.ozen:18
  |   warmTool(Knife, high, low)
  |                   ^~~~
-error TYP015 type sorts.ozen:19:19-19:25 args=["Quantity", "Equipment"]: type
+error TYP015 type sorts.ozen:19:19-19:25 args=["Quantity", "Equipment"]: The types differ (Quantity and Equipment)
 --> sorts.ozen:19
  |   warmTool(Knife, Peeler, low)
  |                   ^~~~~~
-error TYP015 type sorts.ozen:20:26-20:32 args=["Heat", "Food"]: type
+error TYP015 type sorts.ozen:20:26-20:32 args=["Heat", "Food"]: The types differ (Heat and Food)
 --> sorts.ozen:20
  |   warmTool(Knife, 1 min, carrot)
  |                          ^~~~~~
-error TYP015 type sorts.ozen:21:26-21:29 args=["Heat", "Quantity"]: type
+error TYP015 type sorts.ozen:21:26-21:29 args=["Heat", "Quantity"]: The types differ (Heat and Quantity)
 --> sorts.ozen:21
  |   warmTool(Knife, 2 min, 5 g)
  |                          ^~~
-error TYP015 type sorts.ozen:22:26-22:32 args=["Heat", "Equipment"]: type
+error TYP015 type sorts.ozen:22:26-22:32 args=["Heat", "Equipment"]: The types differ (Heat and Equipment)
 --> sorts.ozen:22
  |   warmTool(Knife, 3 min, Peeler)
  |                          ^~~~~~
-error TYP015 type sorts.ozen:23:12-23:18 args=["Equipment", "Food"]: type
+error TYP015 type sorts.ozen:23:12-23:18 args=["Equipment", "Food"]: The types differ (Equipment and Food)
 --> sorts.ozen:23
  |   warmTool(potato, 4 min, low)
  |            ^~~~~~
-error TYP015 type sorts.ozen:24:12-24:17 args=["Equipment", "Quantity"]: type
+error TYP015 type sorts.ozen:24:12-24:17 args=["Equipment", "Quantity"]: The types differ (Equipment and Quantity)
 --> sorts.ozen:24
  |   warmTool(6 min, 5 min, low)
  |            ^~~~~
-error TYP015 type sorts.ozen:25:12-25:16 args=["Equipment", "Value"]: type
+error TYP015 type sorts.ozen:25:12-25:16 args=["Equipment", "Value"]: The types differ (Equipment and Value)
 --> sorts.ozen:25
  |   warmTool(high, 7 min, low)
  |            ^~~~

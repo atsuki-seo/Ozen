@@ -1,4 +1,4 @@
-error NAM007 unknownModule unknown-module.ozen:1:1-1:22 args=["pantry.missing"]: unknown module
+error NAM007 unknownModule unknown-module.ozen:1:1-1:22 args=["pantry.missing"]: The module pantry.missing was not found
 --> unknown-module.ozen:1
  | import pantry.missing
  | ^~~~~~~~~~~~~~~~~~~~~

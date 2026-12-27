@@ -1,16 +1,16 @@
-error TYP015 type internal-typeDepth-exact.ozen:3:10-3:13 args=["Section", "Value"]: type
+error TYP015 type internal-typeDepth-exact.ozen:3:10-3:13 args=["Section", "Value"]: The types differ (Section and Value)
 --> internal-typeDepth-exact.ozen:3
  |   parts: tip
  |          ^~~
-info SCH009 criticalPath internal-typeDepth-exact.ozen:40:8-40:12 args=["780 s"]: critical path
+info SCH009 criticalPath internal-typeDepth-exact.ozen:40:8-40:12 args=["780 s"]: The critical path is 780 s
 --> internal-typeDepth-exact.ozen:40
  | recipe dish(servings: 1) {
  |        ^~~~
-error SAF008 safetyUnknown internal-typeDepth-exact.ozen:41:17-41:33 args=["Leaf", "TYP015"]: safety unknown
+error SAF008 safetyUnknown internal-typeDepth-exact.ozen:41:17-41:33 args=["Leaf", "TYP015"]: The safety of Leaf cannot be checked because of the error TYP015; fix that error
 --> internal-typeDepth-exact.ozen:41
  |   ingredients { leaf: Leaf 100 g, boilingWater: Water 1 L }
  |                 ^~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged internal-typeDepth-exact.ozen:42:13-42:57 args=["boil", "Leaf", "done"]: heating not judged
+info EST016 heatingNotJudged internal-typeDepth-exact.ozen:42:13-42:57 args=["boil", "Leaf", "done"]: boil is not checked against the estimates for Leaf at done, for which they have no heating data; check that it is cooked through
 --> internal-typeDepth-exact.ozen:42
  |   let tip = leaf |> boil(boilWater(boilingWater), 3 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

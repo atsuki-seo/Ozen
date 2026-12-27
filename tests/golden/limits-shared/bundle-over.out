@@ -1,4 +1,4 @@
-error SYN010 inputTooLarge bundle-over.ozen:1:1-1:1 args=["212", "211"]: input too large
+error SYN010 inputTooLarge bundle-over.ozen:1:1-1:1 args=["212", "211"]: The input is too large (212 bytes, limit 211)
 --> bundle-over.ozen:1
  | // args: check --max-input-bytes 211
  | ^

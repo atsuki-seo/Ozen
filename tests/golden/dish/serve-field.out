@@ -1,16 +1,16 @@
-error TYP013 axisValue serve-field.ozen:9:10-9:13 args=["ServeTemp", "hot"]: axis value
+error TYP013 axisValue serve-field.ozen:9:10-9:13 args=["ServeTemp", "hot"]: ServeTemp has no value hot
 --> serve-field.ozen:9
  |   serve: hot
  |          ^~~
-error TYP013 axisValue serve-field.ozen:12:10-12:14 args=["ServeTemp", "warm"]: axis value
+error TYP013 axisValue serve-field.ozen:12:10-12:14 args=["ServeTemp", "warm"]: ServeTemp has no value warm
 --> serve-field.ozen:12
  |   serve: warm
  |          ^~~~
-error TYP013 axisValue serve-field.ozen:15:10-15:14 args=["ServeTemp", "cold"]: axis value
+error TYP013 axisValue serve-field.ozen:15:10-15:14 args=["ServeTemp", "cold"]: ServeTemp has no value cold
 --> serve-field.ozen:15
  |   serve: cold
  |          ^~~~
-info SCH009 criticalPath serve-field.ozen:17:8-17:13 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-field.ozen:17:8-17:13 args=["2160 s"]: The critical path is 2160 s
 --> serve-field.ozen:17
  | recipe salad -> ColdSalad {
  |        ^~~~~

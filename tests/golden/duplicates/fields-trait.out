@@ -1,12 +1,12 @@
-error NAM014 duplicateArgument fields-trait.ozen:7:3-9:4 args=["Bulbous", "parts"]: duplicate argument
+error NAM014 duplicateArgument fields-trait.ozen:7:3-9:4 args=["Bulbous", "parts"]: parts of Bulbous is written twice
 --> fields-trait.ozen:7
  |   parts {
  |   ^~~~~~~
-error NAM014 duplicateArgument fields-trait.ozen:11:3-11:14 args=["Bulbous", "modes"]: duplicate argument
+error NAM014 duplicateArgument fields-trait.ozen:11:3-11:14 args=["Bulbous", "modes"]: modes of Bulbous is written twice
 --> fields-trait.ozen:11
  |   modes: oven
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument fields-trait.ozen:13:3-13:26 args=["Bulbous", "meta"]: duplicate argument
+error NAM014 duplicateArgument fields-trait.ozen:13:3-13:26 args=["Bulbous", "meta"]: meta of Bulbous is written twice
 --> fields-trait.ozen:13
  |   meta { note: "second" }
  |   ^~~~~~~~~~~~~~~~~~~~~~~

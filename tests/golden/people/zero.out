@@ -1,20 +1,20 @@
-info SCH009 criticalPath zero.ozen:2:8-2:12 args=["300 s"]: critical path
+info SCH009 criticalPath zero.ozen:2:8-2:12 args=["300 s"]: The critical path is 300 s
 --> zero.ozen:2
  | recipe soup {
  |        ^~~~
-info EST016 heatingNotJudged zero.ozen:4:16-4:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged zero.ozen:4:16-4:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> zero.ozen:4
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath zero.ozen:6:6-6:11 args=["360 s"]: critical path
+info SCH009 criticalPath zero.ozen:6:6-6:11 args=["360 s"]: The critical path is 360 s
 --> zero.ozen:6
  | menu noOne(people: 0) {
  |      ^~~~~
-error TYP012 rangeViolation zero.ozen:6:20-6:21 args=["people", "0", "1.."]: range violation
+error TYP012 rangeViolation zero.ozen:6:20-6:21 args=["people", "0", "1.."]: The value 0 of people is outside 1..
 --> zero.ozen:6
  | menu noOne(people: 0) {
  |                    ^
-info SCH009 criticalPath zero.ozen:12:6-12:9 args=["360 s"]: critical path
+info SCH009 criticalPath zero.ozen:12:6-12:9 args=["360 s"]: The critical path is 360 s
 --> zero.ozen:12
  | menu one(people: 1) {
  |      ^~~

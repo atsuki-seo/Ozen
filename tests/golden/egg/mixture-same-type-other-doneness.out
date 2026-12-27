@@ -1,8 +1,8 @@
-info SCH009 criticalPath mixture-same-type-other-doneness.ozen:1:8-1:15 args=["720 s"]: critical path
+info SCH009 criticalPath mixture-same-type-other-doneness.ozen:1:8-1:15 args=["720 s"]: The critical path is 720 s
 --> mixture-same-type-other-doneness.ozen:1
  | recipe porkMix {
  |        ^~~~~~~
-error SAF001 undercooked mixture-same-type-other-doneness.ozen:4:15-4:38 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked mixture-same-type-other-doneness.ozen:4:15-4:38 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> mixture-same-type-other-doneness.ozen:4
  |   let mixed = mix([cooked, pork / 2])
  |               ^~~~~~~~~~~~~~~~~~~~~~~

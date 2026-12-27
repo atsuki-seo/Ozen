@@ -2,7 +2,7 @@ recipe buriSashimi
   buri : Buri 2000 g
   %1 = gut(buri) : (Buri<back> 500..600 g, Buri<guts> 160..240 g, Buri<scales> 20..40 g)
   %2 = cut(%1.1, style: slice) : Buri<back, form: pieces(slice, 3 mm)> 500..600 g
-info SCH009 criticalPath auto-discard.ozen:3:8-3:19 args=["180 s"]: critical path
+info SCH009 criticalPath auto-discard.ozen:3:8-3:19 args=["180 s"]: The critical path is 180 s
 --> auto-discard.ozen:3
  | recipe buriSashimi {
  |        ^~~~~~~~~~~

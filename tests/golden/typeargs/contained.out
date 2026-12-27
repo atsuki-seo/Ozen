@@ -1,44 +1,44 @@
-info SCH009 criticalPath contained.ozen:1:8-1:13 args=["180 s"]: critical path
+info SCH009 criticalPath contained.ozen:1:8-1:13 args=["180 s"]: The critical path is 180 s
 --> contained.ozen:1
  | recipe atLow -> Carrot<form: pieces(dice, 20..40 mm)> {
  |        ^~~~~
-error SAF007 soilServed contained.ozen:3:16-3:40 args=["Carrot"]: soil served
+error SAF007 soilServed contained.ozen:3:16-3:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> contained.ozen:3
  |   let pieces = cut(carrot, dice, 20 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath contained.ozen:5:8-5:14 args=["180 s"]: critical path
+info SCH009 criticalPath contained.ozen:5:8-5:14 args=["180 s"]: The critical path is 180 s
 --> contained.ozen:5
  | recipe inside -> Carrot<form: pieces(dice, 20..40 mm)> {
  |        ^~~~~~
-error SAF007 soilServed contained.ozen:7:16-7:40 args=["Carrot"]: soil served
+error SAF007 soilServed contained.ozen:7:16-7:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> contained.ozen:7
  |   let pieces = cut(carrot, dice, 30 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath contained.ozen:9:8-9:14 args=["180 s"]: critical path
+info SCH009 criticalPath contained.ozen:9:8-9:14 args=["180 s"]: The critical path is 180 s
 --> contained.ozen:9
  | recipe atHigh -> Carrot<form: pieces(dice, 20..40 mm)> {
  |        ^~~~~~
-error SAF007 soilServed contained.ozen:11:16-11:40 args=["Carrot"]: soil served
+error SAF007 soilServed contained.ozen:11:16-11:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> contained.ozen:11
  |   let pieces = cut(carrot, dice, 40 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath contained.ozen:13:8-13:13 args=["180 s"]: critical path
+info SCH009 criticalPath contained.ozen:13:8-13:13 args=["180 s"]: The critical path is 180 s
 --> contained.ozen:13
  | recipe above -> Carrot<form: pieces(dice, 20..40 mm)> {
  |        ^~~~~
-error TYP019 outputMismatch contained.ozen:13:17-13:54 args=["above", "Carrot<form: pieces(dice, 41 mm), surface has soil>"]: output mismatch
+error TYP019 outputMismatch contained.ozen:13:17-13:54 args=["above", "Carrot<form: pieces(dice, 41 mm), surface has soil>"]: The output type of above differs from its result (Carrot<form: pieces(dice, 41 mm), surface has soil>)
 --> contained.ozen:13
  | recipe above -> Carrot<form: pieces(dice, 20..40 mm)> {
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed contained.ozen:15:16-15:40 args=["Carrot"]: soil served
+error SAF007 soilServed contained.ozen:15:16-15:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> contained.ozen:15
  |   let pieces = cut(carrot, dice, 41 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath contained.ozen:17:8-17:13 args=["180 s"]: critical path
+info SCH009 criticalPath contained.ozen:17:8-17:13 args=["180 s"]: The critical path is 180 s
 --> contained.ozen:17
  | recipe point -> Carrot<form: pieces(dice, 30 mm)> {
  |        ^~~~~
-error SAF007 soilServed contained.ozen:19:16-19:39 args=["Carrot"]: soil served
+error SAF007 soilServed contained.ozen:19:16-19:39 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> contained.ozen:19
  |   let pieces = cut(carrot, dice, 3 cm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~

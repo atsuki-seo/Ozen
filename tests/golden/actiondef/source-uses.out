@@ -1,12 +1,12 @@
-error TYP017 annotationTarget source-uses.ozen:3:14-3:34 args=["source"]: annotation target
+error TYP017 annotationTarget source-uses.ozen:3:14-3:34 args=["source"]: @source cannot be attached here
 --> source-uses.ozen:3
  |   uses hands @source(provisional)
  |              ^~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath source-uses.ozen:7:8-7:12 args=["180 s"]: critical path
+info SCH009 criticalPath source-uses.ozen:7:8-7:12 args=["180 s"]: The critical path is 180 s
 --> source-uses.ozen:7
  | recipe dish {
  |        ^~~~
-error SAF001 undercooked source-uses.ozen:11:17-11:30 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked source-uses.ozen:11:17-11:30 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> source-uses.ozen:11
  |   let kneaded = rice |> knead
  |                 ^~~~~~~~~~~~~

@@ -1,4 +1,4 @@
-error PKG008 requiresRange package.ozen:4:5-4:17 args=["std", ">=0.1"]: requires range
+error PKG008 requiresRange package.ozen:4:5-4:17 args=["std", ">=0.1"]: The version range >=0.1 for std is not allowed
 --> package.ozen:4
  |     std: ">=0.1"
  |     ^~~~~~~~~~~~

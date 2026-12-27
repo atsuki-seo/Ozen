@@ -1,88 +1,88 @@
-error TYP001 dimension annotation-forms.ozen:3:29-3:32 args=["Mass", "Time"]: dimension
+error TYP001 dimension annotation-forms.ozen:3:29-3:32 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> annotation-forms.ozen:3
  | property soon = serveWithin(5 g)
  |                             ^~~
-error NAM017 unknownDiagnostic annotation-forms.ozen:4:29-4:35 args=["nosuch"]: unknown diagnostic
+error NAM017 unknownDiagnostic annotation-forms.ozen:4:29-4:35 args=["nosuch"]: There is no diagnostic named nosuch
 --> annotation-forms.ozen:4
  | property mine = diagnostics(nosuch, strict, LIN)
  |                             ^~~~~~
-error TYP017 annotationTarget annotation-forms.ozen:7:39-7:59 args=["source"]: annotation target
+error TYP017 annotationTarget annotation-forms.ozen:7:39-7:59 args=["source"]: @source cannot be attached here
 --> annotation-forms.ozen:7
  |   axes: doneness, form, surface, temp @source(provisional)
  |                                       ^~~~~~~~~~~~~~~~~~~~
-error NAM001 undefined annotation-forms.ozen:14:28-14:34 args=["kitcen", "Kitchen"]: undefined
+error NAM001 undefined annotation-forms.ozen:14:28-14:34 args=["kitcen", "Kitchen"]: kitcen is not defined; did you mean Kitchen?
 --> annotation-forms.ozen:14
  |   nights: Count = 1 @needs(kitcen)
  |                            ^~~~~~
-info SCH009 criticalPath annotation-forms.ozen:21:8-21:12 args=["900 s"]: critical path
+info SCH009 criticalPath annotation-forms.ozen:21:8-21:12 args=["900 s"]: The critical path is 900 s
 --> annotation-forms.ozen:21
  | recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
  |        ^~~~
-error NAM022 unknownAnnotation annotation-forms.ozen:21:34-21:41 args=["inBowl"]: unknown annotation
+error NAM022 unknownAnnotation annotation-forms.ozen:21:34-21:41 args=["inBowl"]: @inBowl is neither a built-in annotation nor a property that names one
 --> annotation-forms.ozen:21
  | recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
  |                                  ^~~~~~~
-error NAM001 undefined annotation-forms.ozen:21:50-21:54 args=["Nope"]: undefined
+error NAM001 undefined annotation-forms.ozen:21:50-21:54 args=["Nope"]: Nope is not defined
 --> annotation-forms.ozen:21
  | recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
  |                                                  ^~~~
-error NAM014 duplicateArgument annotation-forms.ozen:21:56-21:79 args=["soup", "vessel"]: duplicate argument
+error NAM014 duplicateArgument annotation-forms.ozen:21:56-21:79 args=["soup", "vessel"]: vessel of soup is written twice
 --> annotation-forms.ozen:21
  | recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
  |                                                        ^~~~~~~~~~~~~~~~~~~~~~~
-error TYP015 type annotation-forms.ozen:21:64-21:78 args=["Name", "Value"]: type
+error TYP015 type annotation-forms.ozen:21:64-21:78 args=["Name", "Value"]: The types differ (Name and Value)
 --> annotation-forms.ozen:21
  | recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
  |                                                                ^~~~~~~~~~~~~~
-error NAM017 unknownDiagnostic annotation-forms.ozen:23:32-23:41 args=["\"unended\""]: unknown diagnostic
+error NAM017 unknownDiagnostic annotation-forms.ozen:23:32-23:41 args=["\"unended\""]: There is no diagnostic named \"unended\"
 --> annotation-forms.ozen:23
  |     dashi: Dashi 400 ml @allow("unended")
  |                                ^~~~~~~~~
-error SAF008 safetyUnknown annotation-forms.ozen:24:5-24:34 args=["Taro", "TYP017"]: safety unknown
+error SAF008 safetyUnknown annotation-forms.ozen:24:5-24:34 args=["Taro", "TYP017"]: The safety of Taro cannot be checked because of the error TYP017; fix that error
 --> annotation-forms.ozen:24
  |     taro: Taro 300 g @allow(mine)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged annotation-forms.ozen:27:16-27:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-forms.ozen:27:16-27:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-forms.ozen:27
  |   let boiled = simmer(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
  |                ^~~~~~~~~~~~~~~~~~~~
-error NAM001 undefined annotation-forms.ozen:27:48-27:54 args=["nosuch"]: undefined
+error NAM001 undefined annotation-forms.ozen:27:48-27:54 args=["nosuch"]: nosuch is not defined
 --> annotation-forms.ozen:27
  |   let boiled = simmer(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
  |                                                ^~~~~~
-error NAM014 duplicateArgument annotation-forms.ozen:27:56-27:80 args=["boiled", "useWithin"]: duplicate argument
+error NAM014 duplicateArgument annotation-forms.ozen:27:56-27:80 args=["boiled", "useWithin"]: useWithin of boiled is written twice
 --> annotation-forms.ozen:27
  |   let boiled = simmer(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
  |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~
-error NAM012 arity annotation-forms.ozen:27:74-27:79 args=["useWithin"]: arity
+error NAM012 arity annotation-forms.ozen:27:74-27:79 args=["useWithin"]: useWithin is missing the argument { $arg2 }
 --> annotation-forms.ozen:27
  |   let boiled = simmer(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
  |                                                                          ^~~~~
-info EST016 heatingNotJudged annotation-forms.ozen:28:28-28:70 args=["boil", "Taro", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-forms.ozen:28:28-28:70 args=["boil", "Taro", "done"]: boil is not checked against the estimates for Taro at done, for which they have no heating data; check that it is cooked through
 --> annotation-forms.ozen:28
  |   let (half, rest) = split(boil(taro, boilWater(boilingWater), 5 min), 2) @group(prep)
  |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP015 type annotation-forms.ozen:30:58-30:71 args=["Name", "Value"]: type
+error TYP015 type annotation-forms.ozen:30:58-30:71 args=["Name", "Value"]: The types differ (Name and Value)
 --> annotation-forms.ozen:30
  |     plate perPerson on SoupBowl { boiled } @keepWarm(on: Stove or Oven)
  |                                                          ^~~~~~~~~~~~~
-error NAM014 duplicateArgument annotation-forms.ozen:31:64-31:72 args=["keepWarm", "on"]: duplicate argument
+error NAM014 duplicateArgument annotation-forms.ozen:31:64-31:72 args=["keepWarm", "on"]: on of keepWarm is written twice
 --> annotation-forms.ozen:31
  |     plate perPerson on SmallBowl { half } @keepWarm(on: Stove, on: Oven)
  |                                                                ^~~~~~~~
-error NAM012 arity annotation-forms.ozen:32:48-32:53 args=["whileHot"]: arity
+error NAM012 arity annotation-forms.ozen:32:48-32:53 args=["whileHot"]: whileHot is missing the argument { $arg2 }
 --> annotation-forms.ozen:32
  |     plate perPerson on Bowl { rest } @whileHot(3 min)
  |                                                ^~~~~
-info SCH009 criticalPath annotation-forms.ozen:35:8-35:13 args=["60 s"]: critical path
+info SCH009 criticalPath annotation-forms.ozen:35:8-35:13 args=["60 s"]: The critical path is 60 s
 --> annotation-forms.ozen:35
  | recipe salad(servings: Count = 2) @chilled {
  |        ^~~~~
-error NAM012 arity annotation-forms.ozen:40:48-40:49 args=["frozen"]: arity
+error NAM012 arity annotation-forms.ozen:40:48-40:49 args=["frozen"]: frozen is missing the argument { $arg2 }
 --> annotation-forms.ozen:40
  |     plate perPerson on Glass { dashi } @frozen(3)
  |                                                ^
-info SCH009 criticalPath annotation-forms.ozen:43:8-43:11 args=["60 s"]: critical path
+info SCH009 criticalPath annotation-forms.ozen:43:8-43:11 args=["60 s"]: The critical path is 60 s
 --> annotation-forms.ozen:43
  | recipe ice(servings: Count = 2) @frozen {
  |        ^~~

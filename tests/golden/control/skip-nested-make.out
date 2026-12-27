@@ -1,20 +1,20 @@
-info ASM009 notEvaluated skip-nested-make.ozen:15:3-15:37 args=["kitchen.stove.burners"] via skip-nested-make.ozen:19:3-19:14, skip-nested-make.ozen:25:15-25:26: not evaluated
+info ASM009 notEvaluated skip-nested-make.ozen:15:3-15:37 args=["kitchen.stove.burners"] via skip-nested-make.ozen:19:3-19:14, skip-nested-make.ozen:25:15-25:26: Without a kitchen, kitchen.stove.burners has no value, so this statement was not evaluated
 --> skip-nested-make.ozen:15
  |   let number = kitchen.stove.burners
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent skip-nested-make.ozen:15:16-15:37 args=["kitchen.stove.burners"]: kitchen dependent
+info SCH002 kitchenDependent skip-nested-make.ozen:15:16-15:37 args=["kitchen.stove.burners"]: kitchen.stove.burners depends on the kitchen
 --> skip-nested-make.ozen:15
  |   let number = kitchen.stove.burners
  |                ^~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating skip-nested-make.ozen:21:8-21:12 args=["main"]: no plating
+info ASM002 noPlating skip-nested-make.ozen:21:8-21:12 args=["main"]: main has no plating, so it is scheduled only up to cooking
 --> skip-nested-make.ozen:21
  | recipe main {
  |        ^~~~
-info ASM004 unlimitedEquipment skip-nested-make.ozen:21:8-21:12: unlimited equipment
+info ASM004 unlimitedEquipment skip-nested-make.ozen:21:8-21:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> skip-nested-make.ozen:21
  | recipe main {
  |        ^~~~
-info SCH009 criticalPath skip-nested-make.ozen:21:8-21:12 args=["0 s"]: critical path
+info SCH009 criticalPath skip-nested-make.ozen:21:8-21:12 args=["0 s"]: The critical path is 0 s
 --> skip-nested-make.ozen:21
  | recipe main {
  |        ^~~~

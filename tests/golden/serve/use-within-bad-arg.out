@@ -1,8 +1,8 @@
-info SCH009 criticalPath use-within-bad-arg.ozen:5:8-5:20 args=["300 s"]: critical path
+info SCH009 criticalPath use-within-bad-arg.ozen:5:8-5:20 args=["300 s"]: The critical path is 300 s
 --> use-within-bad-arg.ozen:5
  | recipe whippedCream {
  |        ^~~~~~~~~~~~
-error TYP001 dimension use-within-bad-arg.ozen:10:50-10:54 args=["Mass", "Time"]: dimension
+error TYP001 dimension use-within-bad-arg.ozen:10:50-10:54 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> use-within-bad-arg.ozen:10
  |   let whipped = whisk([cream, sugar]) @useWithin(10 g)
  |                                                  ^~~~

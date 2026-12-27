@@ -1,12 +1,12 @@
-error TYP028 effectForm list-param.ozen:2:15-2:25 args=["spread", "xs: [Food]"]: effect form
+error TYP028 effectForm list-param.ozen:2:15-2:25 args=["spread", "xs: [Food]"]: xs: [Food] cannot be written in spread; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> list-param.ozen:2
  | action spread(xs: [Food], base: Food) -> base {
  |               ^~~~~~~~~~
-error TYP028 effectForm list-param.ozen:7:13-7:39 args=["pile", "xs: [Food<doneness: done>]"]: effect form
+error TYP028 effectForm list-param.ozen:7:13-7:39 args=["pile", "xs: [Food<doneness: done>]"]: xs: [Food<doneness: done>] cannot be written in pile; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> list-param.ozen:7
  | action pile(xs: [Food<doneness: done>]) -> Mixture {
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath list-param.ozen:14:8-14:13 args=["180 s"]: critical path
+info SCH009 criticalPath list-param.ozen:14:8-14:13 args=["180 s"]: The critical path is 180 s
 --> list-param.ozen:14
  | recipe salad {
  |        ^~~~~

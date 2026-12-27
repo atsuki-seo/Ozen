@@ -1,7 +1,7 @@
 schedule dish level=1 cooks=1
   0..1800 (1800) %2 proof unattended
   total 1800
-error SAF001 undercooked unattended-action.ozen:11:17-11:30 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked unattended-action.ozen:11:17-11:30 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> unattended-action.ozen:11
  |   let proofed = rice |> proof
  |                 ^~~~~~~~~~~~~

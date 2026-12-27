@@ -1,8 +1,8 @@
-info SCH009 criticalPath mixture-par.ozen:4:8-4:20 args=["900 s"]: critical path
+info SCH009 criticalPath mixture-par.ozen:4:8-4:20 args=["900 s"]: The critical path is 900 s
 --> mixture-par.ozen:4
  | recipe oyakoTopping {
  |        ^~~~~~~~~~~~
-warning SAF006 lightlyCooked mixture-par.ozen:11:17-11:41 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked mixture-par.ozen:11:17-11:41 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> mixture-par.ozen:11
  |   let topping = coddle([cooked, beaten])
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~

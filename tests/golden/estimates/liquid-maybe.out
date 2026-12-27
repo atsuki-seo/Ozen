@@ -1,8 +1,8 @@
-info SCH009 criticalPath liquid-maybe.ozen:2:8-2:16 args=["960 s"]: critical path
+info SCH009 criticalPath liquid-maybe.ozen:2:8-2:16 args=["960 s"]: The critical path is 960 s
 --> liquid-maybe.ozen:2
  | recipe thinSoup {
  |        ^~~~~~~~
-info EST002 liquidOnDryVessel liquid-maybe.ozen:10:36-10:40 args=["soup", "FlatPlate"]: liquid on dry vessel
+info EST002 liquidOnDryVessel liquid-maybe.ozen:10:36-10:40 args=["soup", "FlatPlate"]: soup holds much liquid and may spill from FlatPlate
 --> liquid-maybe.ozen:10
  |     plate perPerson on FlatPlate { soup }
  |                                    ^~~~

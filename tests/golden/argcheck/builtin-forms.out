@@ -1,52 +1,52 @@
-info SCH009 criticalPath builtin-forms.ozen:2:8-2:18 args=["0 s"]: critical path
+info SCH009 criticalPath builtin-forms.ozen:2:8-2:18 args=["0 s"]: The critical path is 0 s
 --> builtin-forms.ozen:2
  | recipe splitSorts {
  |        ^~~~~~~~~~
-error TYP015 type builtin-forms.ozen:7:31-7:34 args=["Food", "Quantity"]: type
+error TYP015 type builtin-forms.ozen:7:31-7:34 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> builtin-forms.ozen:7
  |   let (first, second) = split(5 g, 100 g)
  |                               ^~~
-error TYP015 type builtin-forms.ozen:8:38-8:44 args=["Quantity", "Food"]: type
+error TYP015 type builtin-forms.ozen:8:38-8:44 args=["Quantity", "Food"]: The types differ (Quantity and Food)
 --> builtin-forms.ozen:8
  |   let (third, fourth) = split(onion, carrot)
  |                                      ^~~~~~
-info SCH009 criticalPath builtin-forms.ozen:10:8-10:17 args=["0 s"]: critical path
+info SCH009 criticalPath builtin-forms.ozen:10:8-10:17 args=["0 s"]: The critical path is 0 s
 --> builtin-forms.ozen:10
  | recipe readSorts {
  |        ^~~~~~~~~
-error TYP015 type builtin-forms.ozen:11:25-11:28 args=["Food", "Quantity"]: type
+error TYP015 type builtin-forms.ozen:11:25-11:28 args=["Food", "Quantity"]: The types differ (Food and Quantity)
 --> builtin-forms.ozen:11
  |   let valueOne = volume(5 g)
  |                         ^~~
-info SCH009 criticalPath builtin-forms.ozen:13:8-13:14 args=["0 s"]: critical path
+info SCH009 criticalPath builtin-forms.ozen:13:8-13:14 args=["0 s"]: The critical path is 0 s
 --> builtin-forms.ozen:13
  | recipe counts {
  |        ^~~~~~
-error NAM012 arity builtin-forms.ozen:17:15-17:21 args=["ceil"]: arity
+error NAM012 arity builtin-forms.ozen:17:15-17:21 args=["ceil"]: ceil is missing the argument { $arg2 }
 --> builtin-forms.ozen:17
  |   let first = ceil()
  |               ^~~~~~
-error NAM012 arity builtin-forms.ozen:18:29-18:30 args=["len"]: arity
+error NAM012 arity builtin-forms.ozen:18:29-18:30 args=["len"]: len is missing the argument { $arg2 }
 --> builtin-forms.ozen:18
  |   let second = len([onion], 3)
  |                             ^
-error NAM012 arity builtin-forms.ozen:19:15-19:23 args=["min"]: arity
+error NAM012 arity builtin-forms.ozen:19:15-19:23 args=["min"]: min is missing the argument { $arg2 }
 --> builtin-forms.ozen:19
  |   let third = min(1 g)
  |               ^~~~~~~~
-error NAM013 unknownArgument builtin-forms.ozen:20:21-20:27 args=["ceil", "x"]: unknown argument
+error NAM013 unknownArgument builtin-forms.ozen:20:21-20:27 args=["ceil", "x"]: ceil has no argument named x
 --> builtin-forms.ozen:20
  |   let fourth = ceil(x: 1.5)
  |                     ^~~~~~
-error TYP001 dimension builtin-forms.ozen:21:24-21:29 args=["Time", "Mass"]: dimension
+error TYP001 dimension builtin-forms.ozen:21:24-21:29 args=["Time", "Mass"]: The dimensions differ (Time and Mass)
 --> builtin-forms.ozen:21
  |   let fifth = min(1 g, 2 min)
  |                        ^~~~~
-info SCH009 criticalPath builtin-forms.ozen:24:8-24:12 args=["0 s"]: critical path
+info SCH009 criticalPath builtin-forms.ozen:24:8-24:12 args=["0 s"]: The critical path is 0 s
 --> builtin-forms.ozen:24
  | recipe fine {
  |        ^~~~
-error SAF001 undercooked builtin-forms.ozen:29:3-29:24 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked builtin-forms.ozen:29:3-29:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> builtin-forms.ozen:29
  |   combine([most, rest])
  |   ^~~~~~~~~~~~~~~~~~~~~

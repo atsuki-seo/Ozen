@@ -3,11 +3,11 @@ recipe fragrantOnion
   %1 = peel(onion) : Onion<skin: removed> 1 pcs
   %2 = cut(%1, mince, 2 mm) : Onion<form: pieces(mince, 2 mm), skin: removed> 1 pcs
   %3 = fry(%2, 60 s, until: fragrant) : Onion<doneness: done, browning: light, form: pieces(mince, 2 mm), skin: removed> 1 pcs
-info SCH009 criticalPath fragrant.ozen:2:8-2:21 args=["360 s"]: critical path
+info SCH009 criticalPath fragrant.ozen:2:8-2:21 args=["360 s"]: The critical path is 360 s
 --> fragrant.ozen:2
  | recipe fragrantOnion {
  |        ^~~~~~~~~~~~~
-warning EST013 shortHeating fragrant.ozen:5:15-5:52 args=["fry", "Onion", "60 s", "300..425 s"]: short heating
+warning EST013 shortHeating fragrant.ozen:5:15-5:52 args=["fry", "Onion", "60 s", "300..425 s"]: fry for 60 s is shorter than the 300..425 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> fragrant.ozen:5
  |   let fried = minced |> fry(1 min, until: fragrant)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

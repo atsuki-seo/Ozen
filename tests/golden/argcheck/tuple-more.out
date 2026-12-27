@@ -1,20 +1,20 @@
-info SCH009 criticalPath tuple-more.ozen:2:8-2:13 args=["1800 s"]: critical path
+info SCH009 criticalPath tuple-more.ozen:2:8-2:13 args=["1800 s"]: The critical path is 1800 s
 --> tuple-more.ozen:2
  | recipe exact {
  |        ^~~~~
-info SCH009 criticalPath tuple-more.ozen:8:8-8:15 args=["1800 s"]: critical path
+info SCH009 criticalPath tuple-more.ozen:8:8-8:15 args=["1800 s"]: The critical path is 1800 s
 --> tuple-more.ozen:8
  | recipe sashimi {
  |        ^~~~~~~
-error TYP015 type tuple-more.ozen:12:7-12:67 args=["8", "9"]: type
+error TYP015 type tuple-more.ozen:12:7-12:67 args=["8", "9"]: The types differ (8 and 9)
 --> tuple-more.ozen:12
  |   let (head, collar, back, belly, frame, skin, guts, scales, tail) = fish |> fillet
  |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath tuple-more.ozen:14:8-14:14 args=["0 s"]: critical path
+info SCH009 criticalPath tuple-more.ozen:14:8-14:14 args=["0 s"]: The critical path is 0 s
 --> tuple-more.ozen:14
  | recipe halves {
  |        ^~~~~~
-error TYP015 type tuple-more.ozen:18:7-18:34 args=["2", "3"]: type
+error TYP015 type tuple-more.ozen:18:7-18:34 args=["2", "3"]: The types differ (2 and 3)
 --> tuple-more.ozen:18
  |   let (item, otherItem, lastItem) = split(water, 50 ml)
  |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~

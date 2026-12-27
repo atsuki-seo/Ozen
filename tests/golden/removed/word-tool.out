@@ -1,8 +1,10 @@
-error SYN018 removedSyntax word-tool.ozen:2:1-2:5 args=["tool", "kind"]: removed syntax
+error SYN018 removedSyntax word-tool.ozen:2:1-2:5 args=["tool", "kind"]: { $arg2 ->
+    [none] tool is no longer part of the language, and nothing replaces it
+   *[other] tool is no longer part of the language; use kind instead
 --> word-tool.ozen:2
  | tool cuttingBoard : CuttingSurface {
  | ^~~~
-error SYN003 unexpectedToken word-tool.ozen:9:7-9:8 args=["="]: unexpected token
+error SYN003 unexpectedToken word-tool.ozen:9:7-9:8 args=["=", "a name"]: = is not expected here; expected a name
 --> word-tool.ozen:9
  |   let = onion
  |       ^

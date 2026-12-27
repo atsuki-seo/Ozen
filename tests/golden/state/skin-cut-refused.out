@@ -5,15 +5,15 @@ recipe peeled
   onion : Onion 1 pcs
   %1 = peel(onion) : Onion<skin: removed> 1 pcs
   %2 = cut(%1, slice) : Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs
-info SCH009 criticalPath skin-cut-refused.ozen:2:8-2:16 args=["180 s"]: critical path
+info SCH009 criticalPath skin-cut-refused.ozen:2:8-2:16 args=["180 s"]: The critical path is 180 s
 --> skin-cut-refused.ozen:2
  | recipe unpeeled {
  |        ^~~~~~~~
-error TYP006 stateRequired skin-cut-refused.ozen:4:16-4:21 args=["cut", "x", "onion"]: state required
+error TYP006 stateRequired skin-cut-refused.ozen:4:16-4:21 args=["cut", "x", "onion"]: onion is not in the state that cut needs for x
 --> skin-cut-refused.ozen:4
  |   let sliced = onion |> cut(slice)
  |                ^~~~~
-info SCH009 criticalPath skin-cut-refused.ozen:6:8-6:14 args=["300 s"]: critical path
+info SCH009 criticalPath skin-cut-refused.ozen:6:8-6:14 args=["300 s"]: The critical path is 300 s
 --> skin-cut-refused.ozen:6
  | recipe peeled {
  |        ^~~~~~

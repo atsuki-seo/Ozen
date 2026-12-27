@@ -4,7 +4,7 @@ recipe simesaba
   %2 = cut(%1.1, style: slice) : Saba<fillet, form: pieces(slice, 3 mm)> 500..600 g
   %3 = store(%1.2)
   %4 = discard(%1.3)
-info SCH009 criticalPath fillet-yield.ozen:23:8-23:16 args=["180 s"]: critical path
+info SCH009 criticalPath fillet-yield.ozen:23:8-23:16 args=["180 s"]: The critical path is 180 s
 --> fillet-yield.ozen:23
  | recipe simesaba {
  |        ^~~~~~~~

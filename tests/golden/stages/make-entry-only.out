@@ -1,28 +1,28 @@
-error TYP006 stateRequired make-entry-only.ozen:3:19-3:24 args=["peel", "x", "onion"] via make-entry-only.ozen:10:14-10:43: state required
+error TYP006 stateRequired make-entry-only.ozen:3:19-3:24 args=["peel", "x", "onion"] via make-entry-only.ozen:10:14-10:43: onion is not in the state that peel needs for x
 --> make-entry-only.ozen:3
  |   let bare = peel(onion)
  |                   ^~~~~
-warning EST013 shortHeating make-entry-only.ozen:4:14-4:43 args=["simmer", "Onion", "1200 s", "2580..6570 s"] via make-entry-only.ozen:10:14-10:43: short heating
+warning EST013 shortHeating make-entry-only.ozen:4:14-4:43 args=["simmer", "Onion", "1200 s", "2580..6570 s"] via make-entry-only.ozen:10:14-10:43: simmer for 1200 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> make-entry-only.ozen:4
  |   let soup = simmer([bare, stock], 20 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged make-entry-only.ozen:4:14-4:43 args=["simmer", "Dashi", "done"] via make-entry-only.ozen:10:14-10:43: heating not judged
+info EST016 heatingNotJudged make-entry-only.ozen:4:14-4:43 args=["simmer", "Dashi", "done"] via make-entry-only.ozen:10:14-10:43: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> make-entry-only.ozen:4
  |   let soup = simmer([bare, stock], 20 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment make-entry-only.ozen:7:6-7:12: unlimited equipment
+info ASM004 unlimitedEquipment make-entry-only.ozen:7:6-7:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-entry-only.ozen:7
  | menu dinner {
  |      ^~~~~~
-info SCH009 criticalPath make-entry-only.ozen:7:6-7:12 args=["1500 s"]: critical path
+info SCH009 criticalPath make-entry-only.ozen:7:6-7:12 args=["1500 s"]: The critical path is 1500 s
 --> make-entry-only.ozen:7
  | menu dinner {
  |      ^~~~~~
-info ASM007 provisionalValue make-entry-only.ozen:9:16-9:27 args=["peel"]: provisional value
+info ASM007 provisionalValue make-entry-only.ozen:9:16-9:27 args=["peel"]: The time to peel is a provisional value
 --> make-entry-only.ozen:9
  |   let peeled = peel(onion)
  |                ^~~~~~~~~~~
-info ASM007 provisionalValue make-entry-only.ozen:12:5-12:41 args=["plate"]: provisional value
+info ASM007 provisionalValue make-entry-only.ozen:12:5-12:41 args=["plate"]: The time to plate is a provisional value
 --> make-entry-only.ozen:12
  |     plate perPerson on SoupBowl { soup }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

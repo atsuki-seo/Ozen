@@ -1,48 +1,48 @@
-info SCH009 criticalPath entry-unplated.ozen:7:8-7:13 args=["360 s"]: critical path
+info SCH009 criticalPath entry-unplated.ozen:7:8-7:13 args=["360 s"]: The critical path is 360 s
 --> entry-unplated.ozen:7
  | recipe salad -> ColdSalad {
  |        ^~~~~
-info SCH009 criticalPath entry-unplated.ozen:16:8-16:12 args=["780 s"]: critical path
+info SCH009 criticalPath entry-unplated.ozen:16:8-16:12 args=["780 s"]: The critical path is 780 s
 --> entry-unplated.ozen:16
  | recipe soup -> Soup {
  |        ^~~~
 result ok errors=0 warnings=0 infos=2
 exit 0
-info ASM002 noPlating entry-unplated.ozen:7:8-7:13 args=["salad"]: no plating
+info ASM002 noPlating entry-unplated.ozen:7:8-7:13 args=["salad"]: salad has no plating, so it is scheduled only up to cooking
 --> entry-unplated.ozen:7
  | recipe salad -> ColdSalad {
  |        ^~~~~
-info ASM004 unlimitedEquipment entry-unplated.ozen:7:8-7:13: unlimited equipment
+info ASM004 unlimitedEquipment entry-unplated.ozen:7:8-7:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> entry-unplated.ozen:7
  | recipe salad -> ColdSalad {
  |        ^~~~~
-info SCH009 criticalPath entry-unplated.ozen:7:8-7:13 args=["360 s"]: critical path
+info SCH009 criticalPath entry-unplated.ozen:7:8-7:13 args=["360 s"]: The critical path is 360 s
 --> entry-unplated.ozen:7
  | recipe salad -> ColdSalad {
  |        ^~~~~
-info ASM007 provisionalValue entry-unplated.ozen:11:16-11:51 args=["cut"]: provisional value
+info ASM007 provisionalValue entry-unplated.ozen:11:16-11:51 args=["cut"]: The time to cut is a provisional value
 --> entry-unplated.ozen:11
  |   let sliced = tomato |> wash |> cut(style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue entry-unplated.ozen:11:16-11:30 args=["wash"]: provisional value
+info ASM007 provisionalValue entry-unplated.ozen:11:16-11:30 args=["wash"]: The time to wash is a provisional value
 --> entry-unplated.ozen:11
  |   let sliced = tomato |> wash |> cut(style: slice)
  |                ^~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=5
 exit 0
-info ASM002 noPlating entry-unplated.ozen:16:8-16:12 args=["soup"]: no plating
+info ASM002 noPlating entry-unplated.ozen:16:8-16:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> entry-unplated.ozen:16
  | recipe soup -> Soup {
  |        ^~~~
-info ASM004 unlimitedEquipment entry-unplated.ozen:16:8-16:12: unlimited equipment
+info ASM004 unlimitedEquipment entry-unplated.ozen:16:8-16:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> entry-unplated.ozen:16
  | recipe soup -> Soup {
  |        ^~~~
-info SCH009 criticalPath entry-unplated.ozen:16:8-16:12 args=["780 s"]: critical path
+info SCH009 criticalPath entry-unplated.ozen:16:8-16:12 args=["780 s"]: The critical path is 780 s
 --> entry-unplated.ozen:16
  | recipe soup -> Soup {
  |        ^~~~
-info ASM007 provisionalValue entry-unplated.ozen:21:26-21:58 args=["cut"]: provisional value
+info ASM007 provisionalValue entry-unplated.ozen:21:26-21:58 args=["cut"]: The time to cut is a provisional value
 --> entry-unplated.ozen:21
  |   let simmered = simmer([cabbage |> cut(style: roughChop), water], 10 min)
  |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

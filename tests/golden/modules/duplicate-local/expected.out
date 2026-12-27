@@ -1,4 +1,4 @@
-info SCH009 criticalPath main.ozen:5:8-5:13 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:5:8-5:13 args=["180 s"]: The critical path is 180 s
 --> main.ozen:5
  | recipe salad {
  |        ^~~~~

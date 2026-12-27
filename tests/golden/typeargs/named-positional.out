@@ -1,28 +1,28 @@
-info SCH009 criticalPath named-positional.ozen:4:8-4:13 args=["180 s"]: critical path
+info SCH009 criticalPath named-positional.ozen:4:8-4:13 args=["180 s"]: The critical path is 180 s
 --> named-positional.ozen:4
  | recipe named -> Carrot<form: pieces(style: dice, size: 20..40 mm)> {
  |        ^~~~~
-error SAF007 soilServed named-positional.ozen:6:16-6:53 args=["Carrot"]: soil served
+error SAF007 soilServed named-positional.ozen:6:16-6:53 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> named-positional.ozen:6
  |   let pieces = cut(carrot, size: 30 mm, style: dice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath named-positional.ozen:8:8-8:16 args=["210 s"]: critical path
+info SCH009 criticalPath named-positional.ozen:8:8-8:16 args=["210 s"]: The critical path is 210 s
 --> named-positional.ozen:8
  | recipe required {
  |        ^~~~~~~~
-error TYP006 stateRequired named-positional.ozen:21:23-21:48 args=["byPosition", "x", "third |> cut(dice, 50 mm)"]: state required
+error TYP006 stateRequired named-positional.ozen:21:23-21:48 args=["byPosition", "x", "third |> cut(dice, 50 mm)"]: third |> cut(dice, 50 mm) is not in the state that byPosition needs for x
 --> named-positional.ozen:21
  |   let largePosition = third |> cut(dice, 50 mm) |> byPosition
  |                       ^~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired named-positional.ozen:23:19-23:45 args=["byName", "x", "fourth |> cut(dice, 50 mm)"]: state required
+error TYP006 stateRequired named-positional.ozen:23:19-23:45 args=["byName", "x", "fourth |> cut(dice, 50 mm)"]: fourth |> cut(dice, 50 mm) is not in the state that byName needs for x
 --> named-positional.ozen:23
  |   let largeName = fourth |> cut(dice, 50 mm) |> byName
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired named-positional.ozen:25:20-25:46 args=["byName", "x", "fifth |> cut(slice, 30 mm)"]: state required
+error TYP006 stateRequired named-positional.ozen:25:20-25:46 args=["byName", "x", "fifth |> cut(slice, 30 mm)"]: fifth |> cut(slice, 30 mm) is not in the state that byName needs for x
 --> named-positional.ozen:25
  |   let otherStyle = fifth |> cut(slice, 30 mm) |> byName
  |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed named-positional.ozen:27:18-27:56 args=["Carrot"]: soil served
+error SAF007 soilServed named-positional.ozen:27:18-27:56 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> named-positional.ozen:27
  |   let anyStyle = sixth |> cut(slice, 30 mm) |> sizeOnly
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

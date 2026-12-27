@@ -2,11 +2,11 @@ ir beatenEgg
   %1 = in egg : Egg 1 pcs
   %2 = op crack %1 : Egg -> Egg<shell: open> 1 pcs [hands, MixingBowl; 12..30 s]
   %3 = op beat %2 : Egg<shell: open> -> Egg<form: blended, shell: open> 1 pcs [hands, MixingBowl; 30..60 s]
-info SCH009 criticalPath beat.ozen:2:8-2:17 args=["90 s"]: critical path
+info SCH009 criticalPath beat.ozen:2:8-2:17 args=["90 s"]: The critical path is 90 s
 --> beat.ozen:2
  | recipe beatenEgg {
  |        ^~~~~~~~~
-error SAF001 undercooked beat.ozen:4:16-4:36 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked beat.ozen:4:16-4:36 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> beat.ozen:4
  |   let beaten = egg |> crack |> beat
  |                ^~~~~~~~~~~~~~~~~~~~

@@ -1,4 +1,4 @@
-info SCH009 criticalPath buy-states-valid.ozen:3:6-3:12 args=["60 s"]: critical path
+info SCH009 criticalPath buy-states-valid.ozen:3:6-3:12 args=["60 s"]: The critical path is 60 s
 --> buy-states-valid.ozen:3
  | menu dinner {
  |      ^~~~~~
@@ -8,7 +8,7 @@ ir dinner
   %1 = buy Carrot<form: pieces(dice, 10 mm), surface lacks soil> : Carrot<form: pieces(dice, 10 mm)> 1 pcs
   wave 1
   %2 = plate perPerson %1 on FlatPlate [hands, Vessel; 18..60 s]
-info SCH009 criticalPath buy-states-valid.ozen:3:6-3:12 args=["60 s"]: critical path
+info SCH009 criticalPath buy-states-valid.ozen:3:6-3:12 args=["60 s"]: The critical path is 60 s
 --> buy-states-valid.ozen:3
  | menu dinner {
  |      ^~~~~~

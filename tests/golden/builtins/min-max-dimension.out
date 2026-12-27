@@ -1,20 +1,20 @@
-error TYP001 dimension min-max-dimension.ozen:4:19-4:22 args=["Mass", "Time"]: dimension
+error TYP001 dimension min-max-dimension.ozen:4:19-4:22 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> min-max-dimension.ozen:4
  |   takes min(wait, 2 g)
  |                   ^~~
-error TYP001 dimension min-max-dimension.ozen:9:18-9:22 args=["Time", "Mass"]: dimension
+error TYP001 dimension min-max-dimension.ozen:9:18-9:22 args=["Time", "Mass"]: The dimensions differ (Time and Mass)
 --> min-max-dimension.ozen:9
  |   takes max(2 g, wait)
  |                  ^~~~
-info SCH009 criticalPath min-max-dimension.ozen:12:8-12:12 args=["0 s"]: critical path
+info SCH009 criticalPath min-max-dimension.ozen:12:8-12:12 args=["0 s"]: The critical path is 0 s
 --> min-max-dimension.ozen:12
  | recipe dish {
  |        ^~~~
-error TYP001 dimension min-max-dimension.ozen:13:24-13:27 args=["Mass", "Time"]: dimension
+error TYP001 dimension min-max-dimension.ozen:13:24-13:27 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> min-max-dimension.ozen:13
  |   let low = min(2 min, 2 g)
  |                        ^~~
-error TYP001 dimension min-max-dimension.ozen:14:23-14:28 args=["Time", "Mass"]: dimension
+error TYP001 dimension min-max-dimension.ozen:14:23-14:28 args=["Time", "Mass"]: The dimensions differ (Time and Mass)
 --> min-max-dimension.ozen:14
  |   let high = max(2 g, 2 min)
  |                       ^~~~~

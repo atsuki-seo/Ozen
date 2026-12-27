@@ -1,48 +1,48 @@
-error REC004 positionMissing time-unknown.ozen:2:8-2:17 args=["servings"]: position missing
+error REC004 positionMissing time-unknown.ozen:2:8-2:17 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown.ozen:2
  | recipe threeWays(servings: 3) {
  |        ^~~~~~~~~
-error REC005 sourceMissing time-unknown.ozen:2:8-2:17 args=["threeWays"]: source missing
+error REC005 sourceMissing time-unknown.ozen:2:8-2:17 args=["threeWays"]: threeWays has no source or no declared lines; write @source with the source and @lines on the header
 --> time-unknown.ozen:2
  | recipe threeWays(servings: 3) {
  |        ^~~~~~~~~
-error REC004 positionMissing time-unknown.ozen:4:5-4:15 args=["egg"]: position missing
+error REC004 positionMissing time-unknown.ozen:4:5-4:15 args=["egg"]: egg has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown.ozen:4
  |     egg: 1 pcs
  |     ^~~~~~~~~~
-error REC004 positionMissing time-unknown.ozen:5:5-5:21 args=["other"]: position missing
+error REC004 positionMissing time-unknown.ozen:5:5-5:21 args=["other"]: other has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown.ozen:5
  |     other: Egg 1 pcs
  |     ^~~~~~~~~~~~~~~~
-error REC004 positionMissing time-unknown.ozen:6:5-6:16 args=["pork"]: position missing
+error REC004 positionMissing time-unknown.ozen:6:5-6:16 args=["pork"]: pork has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown.ozen:6
  |     pork: 200 g
  |     ^~~~~~~~~~~
-error REC004 positionMissing time-unknown.ozen:8:3-8:56 args=["crack"]: position missing
+error REC004 positionMissing time-unknown.ozen:8:3-8:56 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown.ozen:8
  |   let first = fry(crack(egg), [unstated], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown time-unknown.ozen:8:15-8:56 args=["fry"]: duration unknown
+warning SCH012 durationUnknown time-unknown.ozen:8:15-8:56 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> time-unknown.ozen:8
  |   let first = fry(crack(egg), [unstated], heat: medium)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing time-unknown.ozen:9:3-9:61 args=["crack"]: position missing
+error REC004 positionMissing time-unknown.ozen:9:3-9:61 args=["crack"]: crack has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown.ozen:9
  |   let second = fry(crack(other), [any amount], heat: medium)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown time-unknown.ozen:9:16-9:61 args=["fry"]: duration unknown
+warning SCH012 durationUnknown time-unknown.ozen:9:16-9:61 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> time-unknown.ozen:9
  |   let second = fry(crack(other), [any amount], heat: medium)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing time-unknown.ozen:10:3-10:87 args=["cut"]: position missing
+error REC004 positionMissing time-unknown.ozen:10:3-10:87 args=["cut"]: cut has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown.ozen:10
  |   let third = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown time-unknown.ozen:10:15-10:87 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown time-unknown.ozen:10:15-10:87 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> time-unknown.ozen:10
  |   let third = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing time-unknown.ozen:11:3-11:41 args=["mix"]: position missing
+error REC004 positionMissing time-unknown.ozen:11:3-11:41 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> time-unknown.ozen:11
  |   let dish = mix([first, second, third])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-info SCH009 criticalPath until-nested.ozen:2:8-2:15 args=["1500 s"]: critical path
+info SCH009 criticalPath until-nested.ozen:2:8-2:15 args=["1500 s"]: The critical path is 1500 s
 --> until-nested.ozen:2
  | recipe eggSoup {
  |        ^~~~~~~
-info ASM010 estimatedDuration until-nested.ozen:9:14-9:73 args=["simmer", "180..1080 s", "heating"]: estimated duration
+info ASM010 estimatedDuration until-nested.ozen:9:14-9:73 args=["simmer", "180..1080 s", "heating"]: The time of simmer is estimated as 180..1080 s by heating
 --> until-nested.ozen:9
  |   let soup = simmer([vegetables, egg |> crack], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed until-nested.ozen:9:14-9:73 args=["Carrot"]: soil served
+error SAF007 soilServed until-nested.ozen:9:14-9:73 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> until-nested.ozen:9
  |   let soup = simmer([vegetables, egg |> crack], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

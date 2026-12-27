@@ -1,476 +1,476 @@
-error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:12
  | options today {
  |         ^~~~~
-error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:13
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=0
 exit 1
-info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:1
  | ingredient Bar : Grain, Allergen<wheat> {
  | ^
-error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:12
  | options today {
  |         ^~~~~
-error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:13
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:1
  | ingredient Bar : Grain, Allergen<wheat> {
  | ^
-error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:12
  | options today {
  |         ^~~~~
-error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:13
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["TYP"]: fixed severity
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["TYP"]: The severity of TYP cannot be changed
 --> main.ozen:1
  | ingredient Bar : Grain, Allergen<wheat> {
  | ^
-error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:12
  | options today {
  |         ^~~~~
-error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:13
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["hush"]: fixed severity
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["hush"]: The severity of hush cannot be changed
 --> main.ozen:1
  | ingredient Bar : Grain, Allergen<wheat> {
  | ^
-error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:12
  | options today {
  |         ^~~~~
-error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:13
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:1
  | ingredient Bar : Grain, Allergen<wheat> {
  | ^
-error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:12
  | options today {
  |         ^~~~~
-error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:13
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:1
  | ingredient Bar : Grain, Allergen<wheat> {
  | ^
-error SAF008 safetyUnknown main.ozen:15:9-15:17 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:15:9-15:17 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:15
  | options laxAllow {
  |         ^~~~~~~~
-error TYP013 axisValue main.ozen:17:32-17:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:17:32-17:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:17
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:1
  | ingredient Bar : Grain, Allergen<wheat> {
  | ^
-error SAF008 safetyUnknown main.ozen:19:9-19:16 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:19:9-19:16 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:19
  | options laxWarn {
  |         ^~~~~~~
-error TYP013 axisValue main.ozen:21:32-21:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:21:32-21:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:21
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-error SAF008 safetyUnknown main.ozen:23:9-23:19 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:23:9-23:19 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:23
  | options blockAllow @allow(axisValue) {
  |         ^~~~~~~~~~
-info SAF002 fixedSeverity main.ozen:23:20-23:37 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:23:20-23:37 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:23
  | options blockAllow @allow(axisValue) {
  |                    ^~~~~~~~~~~~~~~~~
-error TYP013 axisValue main.ozen:24:32-24:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:24:32-24:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:24
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-error SAF008 safetyUnknown main.ozen:26:9-26:18 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:26:9-26:18 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:26
  | options blockWarn @warn(axisValue) {
  |         ^~~~~~~~~
-info SAF002 fixedSeverity main.ozen:26:19-26:35 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:26:19-26:35 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:26
  | options blockWarn @warn(axisValue) {
  |                   ^~~~~~~~~~~~~~~~
-error TYP013 axisValue main.ozen:27:32-27:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:27:32-27:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:27
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-error SAF008 safetyUnknown main.ozen:29:9-29:20 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:29:9-29:20 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |         ^~~~~~~~~~~
-info SAF002 fixedSeverity main.ozen:29:21-29:39 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:29:21-29:39 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-error TYP013 axisValue main.ozen:30:32-30:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:30:32-30:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:30
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=2 infos=1
 exit 1
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown main.ozen:32:9-32:19 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:32:9-32:19 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:32
  | options fieldAllow {
  |         ^~~~~~~~~~
-error TYP013 axisValue main.ozen:33:32-33:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:33:32-33:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:33
  |   diners: [Diner { allergies: [wheet] }] @allow(axisValue)
  |                                ^~~~~
-info SAF002 fixedSeverity main.ozen:33:42-33:59 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:33:42-33:59 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:33
  |   diners: [Diner { allergies: [wheet] }] @allow(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown main.ozen:35:9-35:18 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:35:9-35:18 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:35
  | options fieldWarn {
  |         ^~~~~~~~~
-error TYP013 axisValue main.ozen:36:32-36:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:36:32-36:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:36
  |   diners: [Diner { allergies: [wheet] }] @warn(axisValue)
  |                                ^~~~~
-info SAF002 fixedSeverity main.ozen:36:42-36:58 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:36:42-36:58 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:36
  |   diners: [Diner { allergies: [wheet] }] @warn(axisValue)
  |                                          ^~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown main.ozen:38:9-38:20 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:38:9-38:20 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:38
  | options fieldExpect {
  |         ^~~~~~~~~~~
-error TYP013 axisValue main.ozen:39:32-39:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:39:32-39:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                ^~~~~
-info SAF002 fixedSeverity main.ozen:39:42-39:60 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:39:42-39:60 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=2 infos=1
 exit 1
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown main.ozen:41:9-41:18 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:41:9-41:18 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:41
  | options itemAllow {
  |         ^~~~~~~~~
-error TYP013 axisValue main.ozen:42:32-42:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:42:32-42:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:42
  |   diners: [Diner { allergies: [wheet] } @allow(axisValue)]
  |                                ^~~~~
-info SAF002 fixedSeverity main.ozen:42:41-42:58 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:42:41-42:58 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:42
  |   diners: [Diner { allergies: [wheet] } @allow(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown main.ozen:44:9-44:17 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:44:9-44:17 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:44
  | options itemWarn {
  |         ^~~~~~~~
-error TYP013 axisValue main.ozen:45:32-45:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:45:32-45:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:45
  |   diners: [Diner { allergies: [wheet] } @warn(axisValue)]
  |                                ^~~~~
-info SAF002 fixedSeverity main.ozen:45:41-45:57 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:45:41-45:57 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:45
  |   diners: [Diner { allergies: [wheet] } @warn(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown main.ozen:47:9-47:19 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown main.ozen:47:9-47:19 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> main.ozen:47
  | options itemExpect {
  |         ^~~~~~~~~~
-error TYP013 axisValue main.ozen:48:32-48:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue main.ozen:48:32-48:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                ^~~~~
-info SAF002 fixedSeverity main.ozen:48:41-48:59 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:48:41-48:59 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=2 infos=1
 exit 1
-info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:1
  | ingredient Bar : Grain, Allergen<wheat> {
  | ^
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown <options>:1:9-1:16 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown <options>:1:9-1:16 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> <options>:1
  | options fileLax {
  |         ^~~~~~~
-error TYP013 axisValue <options>:3:32-3:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue <options>:3:32-3:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> <options>:3
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
-info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> main.ozen:1
  | ingredient Bar : Grain, Allergen<wheat> {
  | ^
-warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:29
  | options blockExpect @expect(axisValue) {
  |                     ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:39
  |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
  |                                          ^~~~~~~~~~~~~~~~~~
-warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: The expected diagnostic axisValue did not occur
 --> main.ozen:48
  |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
  |                                         ^~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown <options>:1:9-1:16 args=["diners", "TYP013"]: safety unknown
+error SAF008 safetyUnknown <options>:1:9-1:16 args=["diners", "TYP013"]: The safety of diners cannot be checked because of the error TYP013; fix that error
 --> <options>:1
  | options fileLax {
  |         ^~~~~~~
-error TYP013 axisValue <options>:3:32-3:37 args=["AllergenKind", "wheet"]: axis value
+error TYP013 axisValue <options>:3:32-3:37 args=["AllergenKind", "wheet"]: AllergenKind has no value wheet
 --> <options>:3
  |   diners: [Diner { allergies: [wheet] }]
  |                                ^~~~~

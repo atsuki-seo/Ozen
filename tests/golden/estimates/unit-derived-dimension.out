@@ -1,15 +1,15 @@
-warning EST004 estimatesFieldType unit-derived-dimension.ozen:10:17-10:26 args=["heatUp", "Time", "Mass"]: estimates field type
+warning EST004 estimatesFieldType unit-derived-dimension.ozen:10:17-10:26 args=["heatUp", "Time", "Mass"]: heatUp in the estimates wants Time, not Mass, so this ingredient has no estimates
 --> unit-derived-dimension.ozen:10
  |         heatUp: 2..4 lump
  |                 ^~~~~~~~~
-warning SCH012 durationUnknown unit-derived-dimension.ozen:19:14-19:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown unit-derived-dimension.ozen:19:14-19:73 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> unit-derived-dimension.ozen:19
  |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=2 infos=0
 exit 0
-warning SCH012 durationUnknown unit-derived-dimension.ozen:19:14-19:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown unit-derived-dimension.ozen:19:14-19:73 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> unit-derived-dimension.ozen:19
  |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

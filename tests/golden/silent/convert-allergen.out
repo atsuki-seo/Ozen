@@ -3,7 +3,7 @@ menu dessert
   %2 = whip(%1) : Cream<form: foam> 200 ml
   serve main
     plate perPerson on Glass { %2 }
-error SAF004 allergen convert-allergen.ozen:5:5-5:39 args=["milk", "cream"]: allergen
+error SAF004 allergen convert-allergen.ozen:5:5-5:39 args=["milk", "cream"]: milk may get mixed in
 --> convert-allergen.ozen:5
  |     plate perPerson on Glass { cream }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

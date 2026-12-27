@@ -1,16 +1,16 @@
-info EST007 estimatesOverride written-no-rise.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride written-no-rise.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> written-no-rise.ozen:2
  | property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath written-no-rise.ozen:3:8-3:13 args=["720 s"]: critical path
+info SCH009 criticalPath written-no-rise.ozen:3:8-3:13 args=["720 s"]: The critical path is 720 s
 --> written-no-rise.ozen:3
  | recipe short {
  |        ^~~~~
-warning EST013 shortHeating written-no-rise.ozen:5:14-5:78 args=["simmer", "Onion", "420 s", "480..900 s"]: short heating
+warning EST013 shortHeating written-no-rise.ozen:5:14-5:78 args=["simmer", "Onion", "420 s", "480..900 s"]: simmer for 420 s is shorter than the 480..900 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> written-no-rise.ozen:5
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(7 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath written-no-rise.ozen:7:8-7:25 args=["840 s"]: critical path
+info SCH009 criticalPath written-no-rise.ozen:7:8-7:25 args=["840 s"]: The critical path is 840 s
 --> written-no-rise.ozen:7
  | recipe enoughWithoutRise {
  |        ^~~~~~~~~~~~~~~~~

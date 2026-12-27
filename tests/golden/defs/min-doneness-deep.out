@@ -1,82 +1,82 @@
-error MAC005 internalLimit min-doneness-deep.ozen:1:1-1:1 args=["containsDepth", "8"]: internal limit
+error MAC005 internalLimit min-doneness-deep.ozen:1:1-1:1 args=["containsDepth", "8"]: This input reaches the limit containsDepth of 8 inside the checker, so the result is not complete
 --> min-doneness-deep.ozen:1
  | // args: check
  | ^
-error TYP013 axisValue min-doneness-deep.ozen:7:12-7:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:7:12-7:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:7
  | ingredient C1 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:12:12-12:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:12:12-12:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:12
  | ingredient C2 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:17:12-17:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:17:12-17:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:17
  | ingredient C3 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:22:12-22:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:22:12-22:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:22
  | ingredient C4 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:27:12-27:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:27:12-27:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:27
  | ingredient C5 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:32:12-32:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:32:12-32:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:32
  | ingredient C6 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:37:12-37:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:37:12-37:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:37
  | ingredient C7 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:42:12-42:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:42:12-42:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:42
  | ingredient C8 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:47:12-47:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:47:12-47:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:47
  | ingredient C9 {
  |            ^~
 result error errors=10 warnings=0 infos=0
 exit 1
-error MAC005 internalLimit min-doneness-deep.ozen:1:1-1:1 args=["containsDepth", "8"]: internal limit
+error MAC005 internalLimit min-doneness-deep.ozen:1:1-1:1 args=["containsDepth", "8"]: This input reaches the limit containsDepth of 8 inside the checker, so the result is not complete
 --> min-doneness-deep.ozen:1
  | // args: check
  | ^
-error TYP013 axisValue min-doneness-deep.ozen:7:12-7:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:7:12-7:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:7
  | ingredient C1 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:12:12-12:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:12:12-12:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:12
  | ingredient C2 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:17:12-17:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:17:12-17:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:17
  | ingredient C3 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:22:12-22:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:22:12-22:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:22
  | ingredient C4 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:27:12-27:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:27:12-27:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:27
  | ingredient C5 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:32:12-32:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:32:12-32:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:32
  | ingredient C6 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:37:12-37:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:37:12-37:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:37
  | ingredient C7 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:42:12-42:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:42:12-42:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:42
  | ingredient C8 {
  |            ^~
-error TYP013 axisValue min-doneness-deep.ozen:47:12-47:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:47:12-47:14 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-deep.ozen:47
  | ingredient C9 {
  |            ^~

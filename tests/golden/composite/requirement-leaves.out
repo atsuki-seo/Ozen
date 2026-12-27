@@ -1,16 +1,16 @@
-info SCH009 criticalPath requirement-leaves.ozen:2:8-2:17 args=["360 s"]: critical path
+info SCH009 criticalPath requirement-leaves.ozen:2:8-2:17 args=["360 s"]: The critical path is 360 s
 --> requirement-leaves.ozen:2
  | recipe allWashed {
  |        ^~~~~~~~~
-info SCH009 criticalPath requirement-leaves.ozen:10:8-10:23 args=["780 s"]: critical path
+info SCH009 criticalPath requirement-leaves.ozen:10:8-10:23 args=["780 s"]: The critical path is 780 s
 --> requirement-leaves.ozen:10
  | recipe washedAndSoaked {
  |        ^~~~~~~~~~~~~~~
-info SCH009 criticalPath requirement-leaves.ozen:18:8-18:19 args=["360 s"]: critical path
+info SCH009 criticalPath requirement-leaves.ozen:18:8-18:19 args=["360 s"]: The critical path is 360 s
 --> requirement-leaves.ozen:18
  | recipe oneUnwashed {
  |        ^~~~~~~~~~~
-error TYP006 stateRequired requirement-leaves.ozen:24:9-24:15 args=["drain", "x", "tossed"]: state required
+error TYP006 stateRequired requirement-leaves.ozen:24:9-24:15 args=["drain", "x", "tossed"]: tossed is not in the state that drain needs for x
 --> requirement-leaves.ozen:24
  |   drain(tossed)
  |         ^~~~~~

@@ -1,4 +1,4 @@
-error NAM009 ambiguousEntry entry-multiple.ozen:1:1-1:1 args=["dinner", "lunch"]: ambiguous entry
+error NAM009 ambiguousEntry entry-multiple.ozen:1:1-1:1 args=["dinner", "lunch"]: There are several entries (dinner, lunch); choose one with --entry
 --> entry-multiple.ozen:1
  | // args: debug entry
  | ^

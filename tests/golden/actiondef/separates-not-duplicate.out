@@ -1,12 +1,12 @@
-error TYP039 duplicateAction separates-not-duplicate.ozen:11:8-11:18 args=["poachAgain", "poach"] via separates-not-duplicate.ozen:2:8-2:13: duplicate action
+error TYP039 duplicateAction separates-not-duplicate.ozen:11:8-11:18 args=["poachAgain", "poach"] via separates-not-duplicate.ozen:2:8-2:13: poachAgain declares what poach declares: the same parameters, output, uses, leaves, marks and variants; call poach, or take the time as a parameter
 --> separates-not-duplicate.ozen:11
  | action poachAgain(x: Food, water: Water, time: Time) -> x<doneness: done> {
  |        ^~~~~~~~~~
-info SCH009 criticalPath separates-not-duplicate.ozen:16:8-16:15 args=["900 s"]: critical path
+info SCH009 criticalPath separates-not-duplicate.ozen:16:8-16:15 args=["900 s"]: The critical path is 900 s
 --> separates-not-duplicate.ozen:16
  | recipe poached {
  |        ^~~~~~~
-info EST016 heatingNotJudged separates-not-duplicate.ozen:22:16-22:42 args=["poach", "Pork", "done"]: heating not judged
+info EST016 heatingNotJudged separates-not-duplicate.ozen:22:16-22:42 args=["poach", "Pork", "done"]: poach is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> separates-not-duplicate.ozen:22
  |   let cooked = poach(pork, water, 10 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~

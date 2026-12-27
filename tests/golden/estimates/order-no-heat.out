@@ -1,8 +1,8 @@
-info SCH009 criticalPath order-no-heat.ozen:2:8-2:12 args=["600 s"]: critical path
+info SCH009 criticalPath order-no-heat.ozen:2:8-2:12 args=["600 s"]: The critical path is 600 s
 --> order-no-heat.ozen:2
  | recipe slaw {
  |        ^~~~
-error SAF007 soilServed order-no-heat.ozen:10:15-10:44 args=["Carrot"]: soil served
+error SAF007 soilServed order-no-heat.ozen:10:15-10:44 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> order-no-heat.ozen:10
  |   let mixed = mix([cookedCabbage, carrots])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~

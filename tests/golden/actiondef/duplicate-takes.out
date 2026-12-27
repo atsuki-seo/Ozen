@@ -1,8 +1,8 @@
-error TYP039 duplicateAction duplicate-takes.ozen:7:8-7:18 args=["settleLong", "settleShort"] via duplicate-takes.ozen:2:8-2:19: duplicate action
+error TYP039 duplicateAction duplicate-takes.ozen:7:8-7:18 args=["settleLong", "settleShort"] via duplicate-takes.ozen:2:8-2:19: settleLong declares what settleShort declares: the same parameters, output, uses, leaves, marks and variants; call settleShort, or take the time as a parameter
 --> duplicate-takes.ozen:7
  | action settleLong(x: Food) -> x {
  |        ^~~~~~~~~~
-info SCH009 criticalPath duplicate-takes.ozen:17:8-17:13 args=["1740 s"]: critical path
+info SCH009 criticalPath duplicate-takes.ozen:17:8-17:13 args=["1740 s"]: The critical path is 1740 s
 --> duplicate-takes.ozen:17
  | recipe salad {
  |        ^~~~~

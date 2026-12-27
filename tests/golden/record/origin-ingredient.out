@@ -14,11 +14,11 @@ record broth checks=off
   argument %6 time stated
   argument %6 heat stated
   duration %6 stated
-info SCH009 criticalPath origin-ingredient.ozen:2:8-2:13 args=["420 s"]: critical path
+info SCH009 criticalPath origin-ingredient.ozen:2:8-2:13 args=["420 s"]: The critical path is 420 s
 --> origin-ingredient.ozen:2
  | recipe broth(servings: 1) {
  |        ^~~~~
-info EST016 heatingNotJudged origin-ingredient.ozen:8:16-8:68 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged origin-ingredient.ozen:8:16-8:68 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> origin-ingredient.ozen:8
  |   let warmed = simmer(mix([dashi, salt, pepper]), 5 min, heat: low)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

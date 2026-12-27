@@ -1,28 +1,28 @@
-error TYP028 effectForm effect-form.ozen:2:25-2:41 args=["a1", "doneness >= done"]: effect form
+error TYP028 effectForm effect-form.ozen:2:25-2:41 args=["a1", "doneness >= done"]: doneness >= done cannot be written in a1; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> effect-form.ozen:2
  | action a1(x: Food) -> x<doneness >= done> {
  |                         ^~~~~~~~~~~~~~~~
-error TYP028 effectForm effect-form.ozen:5:25-5:41 args=["a2", "doneness <= done"]: effect form
+error TYP028 effectForm effect-form.ozen:5:25-5:41 args=["a2", "doneness <= done"]: doneness <= done cannot be written in a2; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> effect-form.ozen:5
  | action a2(x: Food) -> x<doneness <= done> {
  |                         ^~~~~~~~~~~~~~~~
-error TYP028 effectForm effect-form.ozen:8:25-8:40 args=["a3", "shell != intact"]: effect form
+error TYP028 effectForm effect-form.ozen:8:25-8:40 args=["a3", "shell != intact"]: shell != intact cannot be written in a3; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> effect-form.ozen:8
  | action a3(x: Food) -> x<shell != intact> {
  |                         ^~~~~~~~~~~~~~~
-error TYP028 effectForm effect-form.ozen:11:24-11:58 args=["a4", "<doneness: done | browning: light>"]: effect form
+error TYP028 effectForm effect-form.ozen:11:24-11:58 args=["a4", "<doneness: done | browning: light>"]: <doneness: done | browning: light> cannot be written in a4; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> effect-form.ozen:11
  | action a4(x: Food) -> x<doneness: done | browning: light> {
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP028 effectForm effect-form.ozen:14:25-14:39 args=["a5", "contains Onion"]: effect form
+error TYP028 effectForm effect-form.ozen:14:25-14:39 args=["a5", "contains Onion"]: contains Onion cannot be written in a5; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> effect-form.ozen:14
  | action a5(x: Food) -> x<contains Onion> {
  |                         ^~~~~~~~~~~~~~
-error TYP028 effectForm effect-form.ozen:17:25-17:34 args=["a6", "Vegetable"]: effect form
+error TYP028 effectForm effect-form.ozen:17:25-17:34 args=["a6", "Vegetable"]: Vegetable cannot be written in a6; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> effect-form.ozen:17
  | action a6(x: Food) -> x<Vegetable> {
  |                         ^~~~~~~~~
-info SCH009 criticalPath effect-form.ozen:20:8-20:12 args=["120 s"]: critical path
+info SCH009 criticalPath effect-form.ozen:20:8-20:12 args=["120 s"]: The critical path is 120 s
 --> effect-form.ozen:20
  | recipe dish {
  |        ^~~~

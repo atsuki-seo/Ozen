@@ -1,45 +1,45 @@
-info SCH009 criticalPath written-short.ozen:5:8-5:13 args=["301 s"]: critical path
+info SCH009 criticalPath written-short.ozen:5:8-5:13 args=["301 s"]: The critical path is 301 s
 --> written-short.ozen:5
  | recipe short {
  |        ^~~~~
-warning EST013 shortHeating written-short.ozen:7:14-7:67 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
+warning EST013 shortHeating written-short.ozen:7:14-7:67 args=["simmer", "Onion", "1 s", "480..900 s"]: simmer for 1 s is shorter than the 480..900 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> written-short.ozen:7
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=1
 exit 0
-info SCH009 criticalPath written-short.ozen:5:8-5:13 args=["301 s"]: critical path
+info SCH009 criticalPath written-short.ozen:5:8-5:13 args=["301 s"]: The critical path is 301 s
 --> written-short.ozen:5
  | recipe short {
  |        ^~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0
-error REC003 servingsMissing written-short.ozen:5:8-5:13 args=["short"]: servings missing
+error REC003 servingsMissing written-short.ozen:5:8-5:13 args=["short"]: short has no servings; write the servings, or servings: [unstated]
 --> written-short.ozen:5
  | recipe short {
  |        ^~~~~
-error REC005 sourceMissing written-short.ozen:5:8-5:13 args=["short"]: source missing
+error REC005 sourceMissing written-short.ozen:5:8-5:13 args=["short"]: short has no source or no declared lines; write @source with the source and @lines on the header
 --> written-short.ozen:5
  | recipe short {
  |        ^~~~~
-info SCH009 criticalPath written-short.ozen:5:8-5:13 args=["301 s"]: critical path
+info SCH009 criticalPath written-short.ozen:5:8-5:13 args=["301 s"]: The critical path is 301 s
 --> written-short.ozen:5
  | recipe short {
  |        ^~~~~
-error REC004 positionMissing written-short.ozen:6:17-6:29 args=["onion"]: position missing
+error REC004 positionMissing written-short.ozen:6:17-6:29 args=["onion"]: onion has no position in the source; write @source, or @supplied when the source does not have it
 --> written-short.ozen:6
  |   ingredients { onion: 1 pcs }
  |                 ^~~~~~~~~~~~
-error REC004 positionMissing written-short.ozen:7:3-7:67 args=["peel"]: position missing
+error REC004 positionMissing written-short.ozen:7:3-7:67 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> written-short.ozen:7
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning EST013 shortHeating written-short.ozen:7:14-7:67 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
+warning EST013 shortHeating written-short.ozen:7:14-7:67 args=["simmer", "Onion", "1 s", "480..900 s"]: simmer for 1 s is shorter than the 480..900 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> written-short.ozen:7
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument written-short.ozen:7:14-7:67 args=["simmer", "heat", "low"]: default argument
+error REC002 defaultArgument written-short.ozen:7:14-7:67 args=["simmer", "heat", "low"]: simmer takes heat from its definition (low); write the value, [any amount] or [unstated]
 --> written-short.ozen:7
  |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,32 +1,32 @@
-error LIN006 unended annotation-scope.ozen:14:7-14:13 args=["boiled", "Rice<surface has wet>"]: unended
+error LIN006 unended annotation-scope.ozen:14:7-14:13 args=["boiled", "Rice<surface has wet>"]: boiled (Rice<surface has wet>) never ends: serve it, give it to a step, store it or discard it
 --> annotation-scope.ozen:14
  |   let boiled = wash(sliced)
  |       ^~~~~~
-info ASM007 provisionalValue annotation-scope.ozen:14:16-14:28 args=["wash"]: provisional value
+info ASM007 provisionalValue annotation-scope.ozen:14:16-14:28 args=["wash"]: The time to wash is a provisional value
 --> annotation-scope.ozen:14
  |   let boiled = wash(sliced)
  |                ^~~~~~~~~~~~
-info EST016 heatingNotJudged annotation-scope.ozen:15:18-15:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-scope.ozen:15:18-15:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-scope.ozen:15
  |   let simmered = simmer(dashi, 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~
-warning PKG012 deprecated annotation-scope.ozen:22:12-22:18 args=["cc"]: deprecated
+warning PKG012 deprecated annotation-scope.ozen:22:12-22:18 args=["cc"]: cc is deprecated
 --> annotation-scope.ozen:22
  |     dashi: 200 cc
  |            ^~~~~~
-info EST016 heatingNotJudged annotation-scope.ozen:24:18-24:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-scope.ozen:24:18-24:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-scope.ozen:24
  |   let simmered = simmer(dashi, 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~
-info ASM004 unlimitedEquipment annotation-scope.ozen:32:6-32:12: unlimited equipment
+info ASM004 unlimitedEquipment annotation-scope.ozen:32:6-32:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> annotation-scope.ozen:32
  | menu dinner(people: 2) {
  |      ^~~~~~
-info SCH009 criticalPath annotation-scope.ozen:32:6-32:12 args=["240 s"]: critical path
+info SCH009 criticalPath annotation-scope.ozen:32:6-32:12 args=["240 s"]: The critical path is 240 s
 --> annotation-scope.ozen:32
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue annotation-scope.ozen:36:5-36:46 args=["plate"]: provisional value
+info ASM007 provisionalValue annotation-scope.ozen:36:5-36:46 args=["plate"]: The time to plate is a provisional value
 --> annotation-scope.ozen:36
  |     plate perPerson on SoupBowl { firstBowl }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

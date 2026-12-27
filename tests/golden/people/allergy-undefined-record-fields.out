@@ -1,16 +1,16 @@
-info ASM004 unlimitedEquipment allergy-undefined-record-fields.ozen:2:6-2:12: unlimited equipment
+info ASM004 unlimitedEquipment allergy-undefined-record-fields.ozen:2:6-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> allergy-undefined-record-fields.ozen:2
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue allergy-undefined-record-fields.ozen:5:5-5:38 args=["plate"]: provisional value
+info ASM007 provisionalValue allergy-undefined-record-fields.ozen:5:5-5:38 args=["plate"]: The time to plate is a provisional value
 --> allergy-undefined-record-fields.ozen:5
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown allergy-undefined-record-fields.ozen:8:9-8:14 args=["diners", "NAM001"]: safety unknown
+error SAF008 safetyUnknown allergy-undefined-record-fields.ozen:8:9-8:14 args=["diners", "NAM001"]: The safety of diners cannot be checked because of the error NAM001; fix that error
 --> allergy-undefined-record-fields.ozen:8
  | options today {
  |         ^~~~~
-error NAM001 undefined allergy-undefined-record-fields.ozen:9:22-9:28 args=["Person", "season"]: undefined
+error NAM001 undefined allergy-undefined-record-fields.ozen:9:22-9:28 args=["Person", "season"]: Person is not defined; did you mean season?
 --> allergy-undefined-record-fields.ozen:9
  |   diners: [Diner {}, Person { avoids: [Knife], allergies: [nothing] }]
  |                      ^~~~~~

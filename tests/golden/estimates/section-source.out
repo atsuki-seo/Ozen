@@ -1,4 +1,4 @@
-warning EST003 unknownEstimatesField section-source.ozen:10:5-10:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+warning EST003 unknownEstimatesField section-source.ozen:10:5-10:13 args=["ingredient.estimates", "hardness"]: hardness is not a field of ingredient.estimates in the estimates, so this ingredient has no estimates
 --> section-source.ozen:10
  |     hardness: soft @source(kitchenNotes)
  |     ^~~~~~~~

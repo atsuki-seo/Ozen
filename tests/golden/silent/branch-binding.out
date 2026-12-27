@@ -1,4 +1,6 @@
-error SYN018 removedSyntax branch-binding.ozen:7:3-7:11 args=["parallel", "data flow"]: removed syntax
+error SYN018 removedSyntax branch-binding.ozen:7:3-7:11 args=["parallel", "data flow"]: { $arg2 ->
+    [none] parallel is no longer part of the language, and nothing replaces it
+   *[other] parallel is no longer part of the language; use data flow instead
 --> branch-binding.ozen:7
  |   parallel {
  |   ^~~~~~~~

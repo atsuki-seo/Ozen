@@ -1,8 +1,8 @@
-warning EST003 unknownEstimatesField fields-known.ozen:36:5-36:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+warning EST003 unknownEstimatesField fields-known.ozen:36:5-36:13 args=["ingredient.estimates", "hardness"]: hardness is not a field of ingredient.estimates in the estimates, so this ingredient has no estimates
 --> fields-known.ozen:36
  |     hardness: hard
  |     ^~~~~~~~
-warning EST003 unknownEstimatesField fields-known.ozen:46:9-46:15 args=["ingredient.heating", "direct"]: unknown estimates field
+warning EST003 unknownEstimatesField fields-known.ozen:46:9-46:15 args=["ingredient.heating", "direct"]: direct is not a field of ingredient.heating in the estimates, so this ingredient has no estimates
 --> fields-known.ozen:46
  |         direct: 4..6 min
  |         ^~~~~~

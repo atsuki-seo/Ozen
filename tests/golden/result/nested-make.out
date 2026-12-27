@@ -1,16 +1,16 @@
-info SCH009 criticalPath nested-make.ozen:2:8-2:13 args=["360 s"]: critical path
+info SCH009 criticalPath nested-make.ozen:2:8-2:13 args=["360 s"]: The critical path is 360 s
 --> nested-make.ozen:2
  | recipe outer(size: Length = 3 mm) {
  |        ^~~~~
-info SCH009 criticalPath nested-make.ozen:6:8-6:13 args=["180 s"]: critical path
+info SCH009 criticalPath nested-make.ozen:6:8-6:13 args=["180 s"]: The critical path is 180 s
 --> nested-make.ozen:6
  | recipe inner(size: Length = 3 mm) -> Tomato<form: pieces(slice, 3 mm)> {
  |        ^~~~~
-error TYP019 outputMismatch nested-make.ozen:6:38-6:71 args=["inner", "Tomato<form: pieces(slice, 10 mm)>"] via nested-make.ozen:3:14-3:36, nested-make.ozen:13:14-13:37: output mismatch
+error TYP019 outputMismatch nested-make.ozen:6:38-6:71 args=["inner", "Tomato<form: pieces(slice, 10 mm)>"] via nested-make.ozen:3:14-3:36, nested-make.ozen:13:14-13:37: The output type of inner differs from its result (Tomato<form: pieces(slice, 10 mm)>)
 --> nested-make.ozen:6
  | recipe inner(size: Length = 3 mm) -> Tomato<form: pieces(slice, 3 mm)> {
  |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath nested-make.ozen:12:6-12:12 args=["420 s"]: critical path
+info SCH009 criticalPath nested-make.ozen:12:6-12:12 args=["420 s"]: The critical path is 420 s
 --> nested-make.ozen:12
  | menu dinner(people: 2) {
  |      ^~~~~~

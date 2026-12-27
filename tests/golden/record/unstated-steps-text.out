@@ -5,7 +5,7 @@ recipe friedEgg
   %2 = combine([%1, oil]) : Mixture<contains Egg<shell: open>, contains Oil> with Allergen<egg>, Hazard
   %3 = mix(%2) : Mixture<contains Egg<shell: open>, contains Oil> with Allergen<egg>, Hazard
   %4 = fry(%3, [unstated], heat: [unstated]) : Mixture<contains Egg<doneness: done, shell: open>, contains Oil> with Allergen<egg>, Hazard
-warning SCH012 durationUnknown unstated-steps-text.ozen:7:15-7:72 args=["fry"]: duration unknown
+warning SCH012 durationUnknown unstated-steps-text.ozen:7:15-7:72 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> unstated-steps-text.ozen:7
  |   let fried = fry(mix([crack(egg), oil]), [unstated], heat: [unstated])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

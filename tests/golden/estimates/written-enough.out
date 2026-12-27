@@ -1,8 +1,8 @@
-info SCH009 criticalPath written-enough.ozen:2:8-2:12 args=["6300 s"]: critical path
+info SCH009 criticalPath written-enough.ozen:2:8-2:12 args=["6300 s"]: The critical path is 6300 s
 --> written-enough.ozen:2
  | recipe long {
  |        ^~~~
-info SCH009 criticalPath written-enough.ozen:6:8-6:18 args=["780 s"]: critical path
+info SCH009 criticalPath written-enough.ozen:6:8-6:18 args=["780 s"]: The critical path is 780 s
 --> written-enough.ozen:6
  | recipe atLowerEnd {
  |        ^~~~~~~~~~

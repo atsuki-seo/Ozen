@@ -1,24 +1,24 @@
-info EST007 estimatesOverride estimates-properties-bundled.ozen:10:1-10:25 args=["waitLimit", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride estimates-properties-bundled.ozen:10:1-10:25 args=["waitLimit", "estimates.prelude"]: The estimates of waitLimit here replace those of estimates.prelude
 --> estimates-properties-bundled.ozen:10
  | property waitLimit = 1 h
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating estimates-properties-bundled.ozen:12:8-12:15 args=["karaage"]: no plating
+info ASM002 noPlating estimates-properties-bundled.ozen:12:8-12:15 args=["karaage"]: karaage has no plating, so it is scheduled only up to cooking
 --> estimates-properties-bundled.ozen:12
  | recipe karaage {
  |        ^~~~~~~
-info ASM004 unlimitedEquipment estimates-properties-bundled.ozen:12:8-12:15: unlimited equipment
+info ASM004 unlimitedEquipment estimates-properties-bundled.ozen:12:8-12:15: Without a kitchen, equipment and cooks were treated as unlimited
 --> estimates-properties-bundled.ozen:12
  | recipe karaage {
  |        ^~~~~~~
-info SCH009 criticalPath estimates-properties-bundled.ozen:12:8-12:15 args=["5880 s"]: critical path
+info SCH009 criticalPath estimates-properties-bundled.ozen:12:8-12:15 args=["5880 s"]: The critical path is 5880 s
 --> estimates-properties-bundled.ozen:12
  | recipe karaage {
  |        ^~~~~~~
-info ASM007 provisionalValue estimates-properties-bundled.ozen:17:23-17:47 args=["cut"]: provisional value
+info ASM007 provisionalValue estimates-properties-bundled.ozen:17:23-17:47 args=["cut"]: The time to cut is a provisional value
 --> estimates-properties-bundled.ozen:17
  |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
  |                       ^~~~~~~~~~~~~~~~~~~~~~~~
-warning EST014 hazardWait estimates-properties-bundled.ozen:18:16-18:34 args=["Chicken", "5400 s", "3600 s"]: hazard wait
+warning EST014 hazardWait estimates-properties-bundled.ozen:18:16-18:34 args=["Chicken", "5400 s", "3600 s"]: Chicken waits 5400 s in a row, longer than the 3600 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> estimates-properties-bundled.ozen:18
  |   let cooled = rest(fried, 1.5 h)
  |                ^~~~~~~~~~~~~~~~~~

@@ -1,46 +1,46 @@
-error TYP013 axisValue diner-allergy-options-type.ozen:16:12-16:15 args=["AllergenKind", "mlk"]: axis value
+error TYP013 axisValue diner-allergy-options-type.ozen:16:12-16:15 args=["AllergenKind", "mlk"]: AllergenKind has no value mlk
 --> diner-allergy-options-type.ozen:16
  |   guests: [mlk]
  |            ^~~
-error TYP013 axisValue diner-allergy-options-type.ozen:17:9-17:11 args=["AllergenKind", "eg"]: axis value
+error TYP013 axisValue diner-allergy-options-type.ozen:17:9-17:11 args=["AllergenKind", "eg"]: AllergenKind has no value eg
 --> diner-allergy-options-type.ozen:17
  |   host: eg
  |         ^~
 result error errors=2 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity diner-allergy-options-type.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity diner-allergy-options-type.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> diner-allergy-options-type.ozen:1
  | // args: check --options today
  | ^
-error TYP013 axisValue diner-allergy-options-type.ozen:16:12-16:15 args=["AllergenKind", "mlk"]: axis value
+error TYP013 axisValue diner-allergy-options-type.ozen:16:12-16:15 args=["AllergenKind", "mlk"]: AllergenKind has no value mlk
 --> diner-allergy-options-type.ozen:16
  |   guests: [mlk]
  |            ^~~
-error TYP013 axisValue diner-allergy-options-type.ozen:17:9-17:11 args=["AllergenKind", "eg"]: axis value
+error TYP013 axisValue diner-allergy-options-type.ozen:17:9-17:11 args=["AllergenKind", "eg"]: AllergenKind has no value eg
 --> diner-allergy-options-type.ozen:17
  |   host: eg
  |         ^~
 result error errors=2 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity diner-allergy-options-type.ozen:1:1-1:1 args=["type"]: fixed severity
+info SAF002 fixedSeverity diner-allergy-options-type.ozen:1:1-1:1 args=["type"]: The severity of type cannot be changed
 --> diner-allergy-options-type.ozen:1
  | // args: check --options today
  | ^
-error TYP015 type diner-allergy-options-type.ozen:20:11-20:15 args=["List", "Value"]: type
+error TYP015 type diner-allergy-options-type.ozen:20:11-20:15 args=["List", "Value"]: The types differ (List and Value)
 --> diner-allergy-options-type.ozen:20
  |   guests: milk
  |           ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity diner-allergy-options-type.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+info SAF002 fixedSeverity diner-allergy-options-type.ozen:1:1-1:1 args=["axisValue"]: The severity of axisValue cannot be changed
 --> diner-allergy-options-type.ozen:1
  | // args: check --options today
  | ^
-error TYP013 axisValue diner-allergy-options-type.ozen:16:12-16:15 args=["AllergenKind", "mlk"]: axis value
+error TYP013 axisValue diner-allergy-options-type.ozen:16:12-16:15 args=["AllergenKind", "mlk"]: AllergenKind has no value mlk
 --> diner-allergy-options-type.ozen:16
  |   guests: [mlk]
  |            ^~~
-error TYP013 axisValue diner-allergy-options-type.ozen:17:9-17:11 args=["AllergenKind", "eg"]: axis value
+error TYP013 axisValue diner-allergy-options-type.ozen:17:9-17:11 args=["AllergenKind", "eg"]: AllergenKind has no value eg
 --> diner-allergy-options-type.ozen:17
  |   host: eg
  |         ^~

@@ -1,112 +1,112 @@
-info SCH009 criticalPath list-as-whole.ozen:17:8-17:17 args=["360 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:17:8-17:17 args=["360 s"]: The critical path is 360 s
 --> list-as-whole.ozen:17
  | recipe listTyped {
  |        ^~~~~~~~~
-info SCH009 criticalPath list-as-whole.ozen:24:8-24:20 args=["180 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:24:8-24:20 args=["180 s"]: The critical path is 180 s
 --> list-as-whole.ozen:24
  | recipe listTypedBad {
  |        ^~~~~~~~~~~~
-error TYP006 stateRequired list-as-whole.ozen:29:14-29:27 args=["pourBroth", "soup", "onion |> peel"]: state required
+error TYP006 stateRequired list-as-whole.ozen:29:14-29:27 args=["pourBroth", "soup", "onion |> peel"]: onion |> peel is not in the state that pourBroth needs for soup
 --> list-as-whole.ozen:29
  |   pourBroth([onion |> peel, dashi])
  |              ^~~~~~~~~~~~~
-error TYP006 stateRequired list-as-whole.ozen:29:29-29:34 args=["pourBroth", "soup", "dashi"]: state required
+error TYP006 stateRequired list-as-whole.ozen:29:29-29:34 args=["pourBroth", "soup", "dashi"]: dashi is not in the state that pourBroth needs for soup
 --> list-as-whole.ozen:29
  |   pourBroth([onion |> peel, dashi])
  |                             ^~~~~
-info SCH009 criticalPath list-as-whole.ozen:31:8-31:21 args=["180 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:31:8-31:21 args=["180 s"]: The critical path is 180 s
 --> list-as-whole.ozen:31
  | recipe boundTypedBad {
  |        ^~~~~~~~~~~~~
-error TYP006 stateRequired list-as-whole.ozen:37:13-37:18 args=["pourBroth", "soup", "mixed"]: state required
+error TYP006 stateRequired list-as-whole.ozen:37:13-37:18 args=["pourBroth", "soup", "mixed"]: mixed is not in the state that pourBroth needs for soup
 --> list-as-whole.ozen:37
  |   pourBroth(mixed)
  |             ^~~~~
-info SCH009 criticalPath list-as-whole.ozen:39:8-39:20 args=["180 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:39:8-39:20 args=["180 s"]: The critical path is 180 s
 --> list-as-whole.ozen:39
  | recipe listContains {
  |        ^~~~~~~~~~~~
-error SAF001 undercooked list-as-whole.ozen:45:3-45:40 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked list-as-whole.ozen:45:3-45:40 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> list-as-whole.ozen:45
  |   withOnion([peel(onion), egg, carrot])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed list-as-whole.ozen:45:3-45:40 args=["Carrot"]: soil served
+error SAF007 soilServed list-as-whole.ozen:45:3-45:40 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-as-whole.ozen:45
  |   withOnion([peel(onion), egg, carrot])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired list-as-whole.ozen:45:27-45:30 args=["withOnion", "x", "egg"]: state required
+error TYP006 stateRequired list-as-whole.ozen:45:27-45:30 args=["withOnion", "x", "egg"]: egg is not in the state that withOnion needs for x
 --> list-as-whole.ozen:45
  |   withOnion([peel(onion), egg, carrot])
  |                           ^~~
-info SCH009 criticalPath list-as-whole.ozen:47:8-47:21 args=["180 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:47:8-47:21 args=["180 s"]: The critical path is 180 s
 --> list-as-whole.ozen:47
  | recipe boundContains {
  |        ^~~~~~~~~~~~~
-error SAF001 undercooked list-as-whole.ozen:54:3-54:19 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked list-as-whole.ozen:54:3-54:19 args=["Egg", "raw"]: Egg is undercooked (raw)
 --> list-as-whole.ozen:54
  |   withOnion(mixed)
  |   ^~~~~~~~~~~~~~~~
-error SAF007 soilServed list-as-whole.ozen:54:3-54:19 args=["Carrot"]: soil served
+error SAF007 soilServed list-as-whole.ozen:54:3-54:19 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-as-whole.ozen:54
  |   withOnion(mixed)
  |   ^~~~~~~~~~~~~~~~
-error TYP006 stateRequired list-as-whole.ozen:54:13-54:18 args=["withOnion", "x", "mixed"]: state required
+error TYP006 stateRequired list-as-whole.ozen:54:13-54:18 args=["withOnion", "x", "mixed"]: mixed is not in the state that withOnion needs for x
 --> list-as-whole.ozen:54
  |   withOnion(mixed)
  |             ^~~~~
-info SCH009 criticalPath list-as-whole.ozen:56:8-56:19 args=["60 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:56:8-56:19 args=["60 s"]: The critical path is 60 s
 --> list-as-whole.ozen:56
  | recipe noOnionList {
  |        ^~~~~~~~~~~
-error SAF007 soilServed list-as-whole.ozen:61:3-61:29 args=["Carrot"]: soil served
+error SAF007 soilServed list-as-whole.ozen:61:3-61:29 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-as-whole.ozen:61
  |   withOnion([carrot, dashi])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired list-as-whole.ozen:61:14-61:20 args=["withOnion", "x", "carrot"]: state required
+error TYP006 stateRequired list-as-whole.ozen:61:14-61:20 args=["withOnion", "x", "carrot"]: carrot is not in the state that withOnion needs for x
 --> list-as-whole.ozen:61
  |   withOnion([carrot, dashi])
  |              ^~~~~~
-error TYP006 stateRequired list-as-whole.ozen:61:22-61:27 args=["withOnion", "x", "dashi"]: state required
+error TYP006 stateRequired list-as-whole.ozen:61:22-61:27 args=["withOnion", "x", "dashi"]: dashi is not in the state that withOnion needs for x
 --> list-as-whole.ozen:61
  |   withOnion([carrot, dashi])
  |                      ^~~~~
-info SCH009 criticalPath list-as-whole.ozen:63:8-63:20 args=["60 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:63:8-63:20 args=["60 s"]: The critical path is 60 s
 --> list-as-whole.ozen:63
  | recipe noOnionBound {
  |        ^~~~~~~~~~~~
-error SAF007 soilServed list-as-whole.ozen:69:3-69:19 args=["Carrot"]: soil served
+error SAF007 soilServed list-as-whole.ozen:69:3-69:19 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-as-whole.ozen:69
  |   withOnion(mixed)
  |   ^~~~~~~~~~~~~~~~
-error TYP006 stateRequired list-as-whole.ozen:69:13-69:18 args=["withOnion", "x", "mixed"]: state required
+error TYP006 stateRequired list-as-whole.ozen:69:13-69:18 args=["withOnion", "x", "mixed"]: mixed is not in the state that withOnion needs for x
 --> list-as-whole.ozen:69
  |   withOnion(mixed)
  |             ^~~~~
-info SCH009 criticalPath list-as-whole.ozen:71:8-71:17 args=["60 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:71:8-71:17 args=["60 s"]: The critical path is 60 s
 --> list-as-whole.ozen:71
  | recipe emptyList {
  |        ^~~~~~~~~
-info SCH009 criticalPath list-as-whole.ozen:74:8-74:18 args=["60 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:74:8-74:18 args=["60 s"]: The critical path is 60 s
 --> list-as-whole.ozen:74
  | recipe emptyBound {
  |        ^~~~~~~~~~
-info SCH009 criticalPath list-as-whole.ozen:78:8-78:18 args=["960 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:78:8-78:18 args=["960 s"]: The critical path is 960 s
 --> list-as-whole.ozen:78
  | recipe nestedItem {
  |        ^~~~~~~~~~
-info EST016 heatingNotJudged list-as-whole.ozen:85:24-85:68 args=["boil", "Carrot", "done"]: heating not judged
+info EST016 heatingNotJudged list-as-whole.ozen:85:24-85:68 args=["boil", "Carrot", "done"]: boil is not checked against the estimates for Carrot at done, for which they have no heating data; check that it is cooked through
 --> list-as-whole.ozen:85
  |   let inner = combine([boil(carrot, boilWater(boilingWater), 5 min), onion])
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF007 soilServed list-as-whole.ozen:86:3-86:42 args=["Carrot"]: soil served
+error SAF007 soilServed list-as-whole.ozen:86:3-86:42 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-as-whole.ozen:86
  |   doneOnly([inner, simmer(dashi, 3 min)])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired list-as-whole.ozen:86:13-86:18 args=["doneOnly", "x", "inner"]: state required
+error TYP006 stateRequired list-as-whole.ozen:86:13-86:18 args=["doneOnly", "x", "inner"]: inner is not in the state that doneOnly needs for x
 --> list-as-whole.ozen:86
  |   doneOnly([inner, simmer(dashi, 3 min)])
  |             ^~~~~
-info EST016 heatingNotJudged list-as-whole.ozen:86:20-86:40 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged list-as-whole.ozen:86:20-86:40 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> list-as-whole.ozen:86
  |   doneOnly([inner, simmer(dashi, 3 min)])
  |                    ^~~~~~~~~~~~~~~~~~~~

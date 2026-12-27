@@ -1,8 +1,8 @@
-error NAM001 undefined name-initial-value.ozen:4:24-4:30 args=["stewed"]: undefined
+error NAM001 undefined name-initial-value.ozen:4:24-4:30 args=["stewed"]: stewed is not defined
 --> name-initial-value.ozen:4
  |   initial: { doneness: stewed, temp: room }
  |                        ^~~~~~
-info SCH009 criticalPath name-initial-value.ozen:6:8-6:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-initial-value.ozen:6:8-6:13 args=["120 s"]: The critical path is 120 s
 --> name-initial-value.ozen:6
  | recipe salad {
  |        ^~~~~

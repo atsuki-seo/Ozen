@@ -1,4 +1,4 @@
-error SYN003 unexpectedToken continuation-block-first.ozen:2:3-2:4 args=["@"]: unexpected token
+error SYN003 unexpectedToken continuation-block-first.ozen:2:3-2:4 args=["@", "an expression"]: @ is not expected here; expected an expression
 --> continuation-block-first.ozen:2
  |   @unattended
  |   ^

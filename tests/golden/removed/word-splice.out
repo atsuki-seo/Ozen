@@ -1,8 +1,10 @@
-error SYN018 removedSyntax word-splice.ozen:6:20-6:21 args=["$", "action with steps"]: removed syntax
+error SYN018 removedSyntax word-splice.ozen:6:20-6:21 args=["$", "action with steps"]: { $arg2 ->
+    [none] $ is no longer part of the language, and nothing replaces it
+   *[other] $ is no longer part of the language; use action with steps instead
 --> word-splice.ozen:6
  |   let clean = wash($rice)
  |                    ^
-error SYN003 unexpectedToken word-splice.ozen:7:7-7:8 args=["="]: unexpected token
+error SYN003 unexpectedToken word-splice.ozen:7:7-7:8 args=["=", "a name"]: = is not expected here; expected a name
 --> word-splice.ozen:7
  |   let = rice
  |       ^

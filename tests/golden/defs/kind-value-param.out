@@ -1,12 +1,12 @@
-error TYP029 declarationKind kind-value-param.ozen:2:102-2:105 args=["Pot", "dimension, enum, trait, ingredient", "kind"]: declaration kind
+error TYP029 declarationKind kind-value-param.ozen:2:102-2:105 args=["Pot", "dimension, enum, trait, ingredient", "kind"]: Pot (kind) cannot be written here; this position takes: dimension, enum, trait, ingredient
 --> kind-value-param.ozen:2
  | axis glaze : { plain, coated(with: Sauce, depth: Length, style: CutStyle, over: Onion), dusted(from: Pot, by: starch) }
  |                                                                                                      ^~~
-error TYP029 declarationKind kind-value-param.ozen:2:111-2:117 args=["starch", "dimension, enum, trait, ingredient", "dirt"]: declaration kind
+error TYP029 declarationKind kind-value-param.ozen:2:111-2:117 args=["starch", "dimension, enum, trait, ingredient", "dirt"]: starch (dirt) cannot be written here; this position takes: dimension, enum, trait, ingredient
 --> kind-value-param.ozen:2
  | axis glaze : { plain, coated(with: Sauce, depth: Length, style: CutStyle, over: Onion), dusted(from: Pot, by: starch) }
  |                                                                                                               ^~~~~~
-info SCH009 criticalPath kind-value-param.ozen:11:8-11:13 args=["120 s"]: critical path
+info SCH009 criticalPath kind-value-param.ozen:11:8-11:13 args=["120 s"]: The critical path is 120 s
 --> kind-value-param.ozen:11
  | recipe salad {
  |        ^~~~~

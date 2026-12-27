@@ -1,12 +1,12 @@
-info SCH009 criticalPath ingredient-dimension.ozen:2:8-2:13 args=["3180 s"]: critical path
+info SCH009 criticalPath ingredient-dimension.ozen:2:8-2:13 args=["3180 s"]: The critical path is 3180 s
 --> ingredient-dimension.ozen:2
  | recipe gohan {
  |        ^~~~~
-error TYP001 dimension ingredient-dimension.ozen:4:11-4:16 args=["Time", "Mass"]: dimension
+error TYP001 dimension ingredient-dimension.ozen:4:11-4:16 args=["Time", "Mass"]: The dimensions differ (Time and Mass)
 --> ingredient-dimension.ozen:4
  |     rice: 3 min
  |           ^~~~~
-info SCH003 variantChosen ingredient-dimension.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen ingredient-dimension.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> ingredient-dimension.ozen:9
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

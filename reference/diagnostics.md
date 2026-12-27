@@ -24,7 +24,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: SYN
 - Severity: error
 - Fixed: yes
-- Message: <arg1> is not expected here
+- Message: <arg1> is not expected here; expected <arg2>
 
 ## SYN004 `unexpectedCharacter`
 

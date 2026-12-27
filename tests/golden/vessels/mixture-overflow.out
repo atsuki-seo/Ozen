@@ -1,20 +1,20 @@
-info EST016 heatingNotJudged mixture-overflow.ozen:15:13-15:33 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged mixture-overflow.ozen:15:13-15:33 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> mixture-overflow.ozen:15
  |   let hot = simmer(dashi, 5 min)
  |             ^~~~~~~~~~~~~~~~~~~~
-warning SCH001 vesselOverflow mixture-overflow.ozen:17:35-17:38 args=["SoupBowl", "300 ml", "100 ml"]: vessel overflow
+warning SCH001 vesselOverflow mixture-overflow.ozen:17:35-17:38 args=["SoupBowl", "300 ml", "100 ml"]: It does not fit in SoupBowl (300 ml for 100 ml)
 --> mixture-overflow.ozen:17
  |     plate perPerson on SoupBowl { hot }
  |                                   ^~~
-warning EST013 shortHeating mixture-overflow.ozen:25:14-25:50 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+warning EST013 shortHeating mixture-overflow.ozen:25:14-25:50 args=["simmer", "Onion", "600 s", "2580..6570 s"]: simmer for 600 s is shorter than the 2580..6570 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> mixture-overflow.ozen:25
  |   let soup = simmer([dashi, peel(onion)], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged mixture-overflow.ozen:25:14-25:50 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged mixture-overflow.ozen:25:14-25:50 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> mixture-overflow.ozen:25
  |   let soup = simmer([dashi, peel(onion)], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH001 vesselOverflow mixture-overflow.ozen:27:35-27:39 args=["SoupBowl", "514.3..800 ml", "100 ml"]: vessel overflow
+warning SCH001 vesselOverflow mixture-overflow.ozen:27:35-27:39 args=["SoupBowl", "514.3..800 ml", "100 ml"]: It does not fit in SoupBowl (514.3..800 ml for 100 ml)
 --> mixture-overflow.ozen:27
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~

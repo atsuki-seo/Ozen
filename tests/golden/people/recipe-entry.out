@@ -1,24 +1,24 @@
-info ASM002 noPlating recipe-entry.ozen:2:8-2:17 args=["plainRice"]: no plating
+info ASM002 noPlating recipe-entry.ozen:2:8-2:17 args=["plainRice"]: plainRice has no plating, so it is scheduled only up to cooking
 --> recipe-entry.ozen:2
  | recipe plainRice(servings: Count = 2) {
  |        ^~~~~~~~~
-info ASM004 unlimitedEquipment recipe-entry.ozen:2:8-2:17: unlimited equipment
+info ASM004 unlimitedEquipment recipe-entry.ozen:2:8-2:17: Without a kitchen, equipment and cooks were treated as unlimited
 --> recipe-entry.ozen:2
  | recipe plainRice(servings: Count = 2) {
  |        ^~~~~~~~~
-info ASM005 defaultServings recipe-entry.ozen:2:8-2:17 args=["2"]: default servings
+info ASM005 defaultServings recipe-entry.ozen:2:8-2:17 args=["2"]: No servings were given, so 2 were assumed
 --> recipe-entry.ozen:2
  | recipe plainRice(servings: Count = 2) {
  |        ^~~~~~~~~
-info ASM007 provisionalValue recipe-entry.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue recipe-entry.ozen:6:16-6:26 args=["wash"]: The time to wash is a provisional value
 --> recipe-entry.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked recipe-entry.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked recipe-entry.ozen:6:16-6:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> recipe-entry.ozen:6
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error TYP030 peopleCount recipe-entry.ozen:9:11-9:41 args=["3", "2"]: people count
+error TYP030 peopleCount recipe-entry.ozen:9:11-9:41 args=["3", "2"]: There are 3 diners, but the number of people is 2
 --> recipe-entry.ozen:9
  |   diners: [Diner {}, Diner {}, Diner {}]
  |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,212 +1,212 @@
-info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: fixed severity
+info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: The severity of SYN cannot be changed
 --> syntax.ozen:1
  | options home {
  | ^
-error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2", "newline or }"]: 2 is not expected here; expected newline or }
 --> syntax.ozen:2
  |   cooks: 1 2
  |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["unexpectedToken"]: fixed severity
+info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["unexpectedToken"]: The severity of unexpectedToken cannot be changed
 --> syntax.ozen:1
  | options home {
  | ^
-error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2", "newline or }"]: 2 is not expected here; expected newline or }
 --> syntax.ozen:2
  |   cooks: 1 2
  |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["unexpectedToken"]: fixed severity
+info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["unexpectedToken"]: The severity of unexpectedToken cannot be changed
 --> syntax.ozen:1
  | options home {
  | ^
-error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2", "newline or }"]: 2 is not expected here; expected newline or }
 --> syntax.ozen:2
  |   cooks: 1 2
  |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["syntax.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":1},"diagnostics":[{"code":"SAF002","name":"fixedSeverity","category":"SAF","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":1},"end":{"line":1,"column":1}},"args":["SYN"],"related":[],"fixes":[]},{"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":2,"column":12},"end":{"line":2,"column":13}},"args":["2"],"related":[],"fixes":[]}]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["syntax.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":1},"diagnostics":[{"code":"SAF002","name":"fixedSeverity","category":"SAF","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":1},"end":{"line":1,"column":1}},"args":["SYN"],"related":[],"fixes":[]},{"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":2,"column":12},"end":{"line":2,"column":13}},"args":["2","newline or }"],"related":[],"fixes":[]}]}
 exit 1
-{"$schema":"https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json","version":"2.1.0","runs":[{"tool":{"driver":{"name":"ozen","version":"{{STD_VERSION}}","informationUri":"https://github.com/atsuki-seo/Ozen","rules":[{"id":"SAF002","name":"fixedSeverity","shortDescription":{"text":"fixed severity"},"defaultConfiguration":{"level":"note"}},{"id":"SYN003","name":"unexpectedToken","shortDescription":{"text":"unexpected token"},"defaultConfiguration":{"level":"error"}}]}},"artifacts":[{"location":{"uri":"syntax.ozen"}}],"results":[{"ruleId":"SAF002","ruleIndex":0,"level":"note","message":{"text":"fixed severity","arguments":["SYN"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"syntax.ozen","index":0},"region":{"startLine":1,"startColumn":1,"endLine":1,"endColumn":1}}}]},{"ruleId":"SYN003","ruleIndex":1,"level":"error","message":{"text":"unexpected token","arguments":["2"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"syntax.ozen","index":0},"region":{"startLine":2,"startColumn":12,"endLine":2,"endColumn":13}}}]}],"properties":{"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]}}}]}
+{"$schema":"https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json","version":"2.1.0","runs":[{"tool":{"driver":{"name":"ozen","version":"{{STD_VERSION}}","informationUri":"https://github.com/atsuki-seo/Ozen","rules":[{"id":"SAF002","name":"fixedSeverity","shortDescription":{"text":"fixed severity"},"defaultConfiguration":{"level":"note"}},{"id":"SYN003","name":"unexpectedToken","shortDescription":{"text":"unexpected token"},"defaultConfiguration":{"level":"error"}}]}},"artifacts":[{"location":{"uri":"syntax.ozen"}}],"results":[{"ruleId":"SAF002","ruleIndex":0,"level":"note","message":{"text":"fixed severity","arguments":["SYN"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"syntax.ozen","index":0},"region":{"startLine":1,"startColumn":1,"endLine":1,"endColumn":1}}}]},{"ruleId":"SYN003","ruleIndex":1,"level":"error","message":{"text":"unexpected token","arguments":["2","newline or }"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"syntax.ozen","index":0},"region":{"startLine":2,"startColumn":12,"endLine":2,"endColumn":13}}}]}],"properties":{"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]}}}]}
 exit 1
-info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: fixed severity
+info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: The severity of SYN cannot be changed
 --> syntax.ozen:1
  | options home {
  | ^
-error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2", "newline or }"]: 2 is not expected here; expected newline or }
 --> syntax.ozen:2
  |   cooks: 1 2
  |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: fixed severity
+info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: The severity of SYN cannot be changed
 --> syntax.ozen:1
  | options home {
  | ^
-error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2", "newline or }"]: 2 is not expected here; expected newline or }
 --> syntax.ozen:2
  |   cooks: 1 2
  |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: fixed severity
+info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: The severity of SYN cannot be changed
 --> syntax.ozen:1
  | options home {
  | ^
-error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2", "newline or }"]: 2 is not expected here; expected newline or }
 --> syntax.ozen:2
  |   cooks: 1 2
  |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
-error MAC003 nodeLimit limits.ozen:2:23-2:23 args=["5"]: node limit
+error MAC003 nodeLimit limits.ozen:2:23-2:23 args=["5"]: The node limit (5) was reached
 --> limits.ozen:2
  |   ingredients { pork: 200 g }
  |                       ^
 result error errors=1 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["nodeLimit"]: fixed severity
+info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["nodeLimit"]: The severity of nodeLimit cannot be changed
 --> limits.ozen:1
  | recipe porkSlices {
  | ^
-error MAC003 nodeLimit limits.ozen:2:23-2:23 args=["5"]: node limit
+error MAC003 nodeLimit limits.ozen:2:23-2:23 args=["5"]: The node limit (5) was reached
 --> limits.ozen:2
  |   ingredients { pork: 200 g }
  |                       ^
 result error errors=1 warnings=0 infos=1
 exit 1
-error MAC002 depthExceeded limits.ozen:3:33-3:38 args=["2"]: depth exceeded
+error MAC002 depthExceeded limits.ozen:3:33-3:38 args=["2"]: Evaluation reached its depth limit (2)
 --> limits.ozen:3
  |   let sliced = cut(pork, style: slice)
  |                                 ^~~~~
 result error errors=1 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["MAC"]: fixed severity
+info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["MAC"]: The severity of MAC cannot be changed
 --> limits.ozen:1
  | recipe porkSlices {
  | ^
-error MAC002 depthExceeded limits.ozen:3:33-3:38 args=["2"]: depth exceeded
+error MAC002 depthExceeded limits.ozen:3:33-3:38 args=["2"]: Evaluation reached its depth limit (2)
 --> limits.ozen:3
  |   let sliced = cut(pork, style: slice)
  |                                 ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1
-error MAC001 fuelExhausted limits.ozen:3:16-3:19 args=["1"]: fuel exhausted
+error MAC001 fuelExhausted limits.ozen:3:16-3:19 args=["1"]: Evaluation reached its step limit (1)
 --> limits.ozen:3
  |   let sliced = cut(pork, style: slice)
  |                ^~~
 result error errors=1 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["MAC"]: fixed severity
+info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["MAC"]: The severity of MAC cannot be changed
 --> limits.ozen:1
  | recipe porkSlices {
  | ^
-error MAC001 fuelExhausted limits.ozen:3:16-3:19 args=["1"]: fuel exhausted
+error MAC001 fuelExhausted limits.ozen:3:16-3:19 args=["1"]: Evaluation reached its step limit (1)
 --> limits.ozen:3
  |   let sliced = cut(pork, style: slice)
  |                ^~~
 result error errors=1 warnings=0 infos=1
 exit 1
-error SYN010 inputTooLarge limits.ozen:1:1-1:1 args=["91", "20"]: input too large
+error SYN010 inputTooLarge limits.ozen:1:1-1:1 args=["91", "20"]: The input is too large (91 bytes, limit 20)
 --> limits.ozen:1
  | recipe porkSlices {
  | ^
 result error errors=1 warnings=0 infos=0
 exit 1
-info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["SYN"]: fixed severity
+info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["SYN"]: The severity of SYN cannot be changed
 --> limits.ozen:1
  | recipe porkSlices {
  | ^
-error SYN010 inputTooLarge limits.ozen:1:1-1:1 args=["91", "20"]: input too large
+error SYN010 inputTooLarge limits.ozen:1:1-1:1 args=["91", "20"]: The input is too large (91 bytes, limit 20)
 --> limits.ozen:1
  | recipe porkSlices {
  | ^
 result error errors=1 warnings=0 infos=1
 exit 1
-error TYP044 kindCycle cycle.ozen:1:1-1:19 args=["Husk", "Chaff", "Husk"]: kind cycle
+error TYP044 kindCycle cycle.ozen:1:1-1:19 args=["Husk", "Chaff", "Husk"]: The parents of Husk lead back to Husk; a trait, kind or type cannot descend from itself
 --> cycle.ozen:1
  | trait Husk : Chaff
  | ^~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: critical path
+info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: The critical path is 180 s
 --> cycle.ozen:7
  | recipe speltSlices {
  |        ^~~~~~~~~~~
-error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: safety unknown
+error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: The safety of Spelt cannot be checked because of the error TYP044; fix that error
 --> cycle.ozen:8
  |   ingredients { spelt: Spelt 200 g }
  |                 ^~~~~~~~~~~~~~~~~~
-error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: undercooked
+error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: Spelt is undercooked (raw)
 --> cycle.ozen:9
  |   let sliced = cut(spelt, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
-error TYP044 kindCycle cycle.ozen:1:1-1:19 args=["Husk", "Chaff", "Husk"]: kind cycle
+error TYP044 kindCycle cycle.ozen:1:1-1:19 args=["Husk", "Chaff", "Husk"]: The parents of Husk lead back to Husk; a trait, kind or type cannot descend from itself
 --> cycle.ozen:1
  | trait Husk : Chaff
  | ^~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: critical path
+info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: The critical path is 180 s
 --> cycle.ozen:7
  | recipe speltSlices {
  |        ^~~~~~~~~~~
-error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: safety unknown
+error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: The safety of Spelt cannot be checked because of the error TYP044; fix that error
 --> cycle.ozen:8
  |   ingredients { spelt: Spelt 200 g }
  |                 ^~~~~~~~~~~~~~~~~~
-error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: undercooked
+error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: Spelt is undercooked (raw)
 --> cycle.ozen:9
  |   let sliced = cut(spelt, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
-error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: This input reaches the limit typeDepth of 32 inside the checker, so the result is not complete
 --> deep.ozen:1
  | trait Rind0
  | ^
-info SAF002 fixedSeverity deep.ozen:1:1-1:1 args=["internalLimit"]: fixed severity
+info SAF002 fixedSeverity deep.ozen:1:1-1:1 args=["internalLimit"]: The severity of internalLimit cannot be changed
 --> deep.ozen:1
  | trait Rind0
  | ^
-info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: critical path
+info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: The critical path is 180 s
 --> deep.ozen:38
  | recipe speltSlices {
  |        ^~~~~~~~~~~
-error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: undercooked
+error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: Spelt is undercooked (raw)
 --> deep.ozen:40
  |   let sliced = cut(spelt, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1
-error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: This input reaches the limit typeDepth of 32 inside the checker, so the result is not complete
 --> deep.ozen:1
  | trait Rind0
  | ^
-info SAF002 fixedSeverity deep.ozen:1:1-1:1 args=["MAC"]: fixed severity
+info SAF002 fixedSeverity deep.ozen:1:1-1:1 args=["MAC"]: The severity of MAC cannot be changed
 --> deep.ozen:1
  | trait Rind0
  | ^
-info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: critical path
+info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: The critical path is 180 s
 --> deep.ozen:38
  | recipe speltSlices {
  |        ^~~~~~~~~~~
-error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: undercooked
+error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: Spelt is undercooked (raw)
 --> deep.ozen:40
  |   let sliced = cut(spelt, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1
-info SAF002 fixedSeverity twice.ozen:1:1-1:1 args=["SYN"]: fixed severity
+info SAF002 fixedSeverity twice.ozen:1:1-1:1 args=["SYN"]: The severity of SYN cannot be changed
 --> twice.ozen:1
  | options home {
  | ^
-error SYN003 unexpectedToken twice.ozen:2:12-2:13 args=["2"]: unexpected token
+error SYN003 unexpectedToken twice.ozen:2:12-2:13 args=["2", "newline or }"]: 2 is not expected here; expected newline or }
 --> twice.ozen:2
  |   cooks: 1 2
  |            ^
-error SYN003 unexpectedToken twice.ozen:6:40-6:41 args=["3"]: unexpected token
+error SYN003 unexpectedToken twice.ozen:6:40-6:41 args=["3", "newline or }"]: 3 is not expected here; expected newline or }
 --> twice.ozen:6
  |   let sliced = cut(pork, style: slice) 3
  |                                        ^

@@ -1,12 +1,12 @@
-info SCH009 criticalPath expect-unfulfilled.ozen:1:8-1:13 args=["180 s"]: critical path
+info SCH009 criticalPath expect-unfulfilled.ozen:1:8-1:13 args=["180 s"]: The critical path is 180 s
 --> expect-unfulfilled.ozen:1
  | recipe gohan {
  |        ^~~~~
-warning NAM018 expectUnfulfilled expect-unfulfilled.ozen:3:44-3:60 args=["unended"]: expect unfulfilled
+warning NAM018 expectUnfulfilled expect-unfulfilled.ozen:3:44-3:60 args=["unended"]: The expected diagnostic unended did not occur
 --> expect-unfulfilled.ozen:3
  |   let (portion, rest) = split(rice, 100 g) @expect(unended)
  |                                            ^~~~~~~~~~~~~~~~
-error SAF001 undercooked expect-unfulfilled.ozen:4:16-4:29 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked expect-unfulfilled.ozen:4:16-4:29 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> expect-unfulfilled.ozen:4
  |   let washed = wash(portion)
  |                ^~~~~~~~~~~~~

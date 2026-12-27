@@ -1,12 +1,12 @@
-warning EST011 reversedData data-reversed.ozen:8:17-8:25 args=["heatUp", "4..2 min"]: reversed data
+warning EST011 reversedData data-reversed.ozen:8:17-8:25 args=["heatUp", "4..2 min"]: The range 4..2 min of heatUp in the estimates runs from high to low, so the estimates do not use it
 --> data-reversed.ozen:8
  |         heatUp: 4..2 min
  |                 ^~~~~~~~
-warning EST011 reversedData data-reversed.ozen:23:17-23:25 args=["soften", "2..1 min"]: reversed data
+warning EST011 reversedData data-reversed.ozen:23:17-23:25 args=["soften", "2..1 min"]: The range 2..1 min of soften in the estimates runs from high to low, so the estimates do not use it
 --> data-reversed.ozen:23
  |         soften: 2..1 min
  |                 ^~~~~~~~
-warning SCH012 durationUnknown data-reversed.ozen:33:14-33:58 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown data-reversed.ozen:33:14-33:58 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> data-reversed.ozen:33
  |   let soft = simmer([taro, yam], until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

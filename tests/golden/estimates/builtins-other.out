@@ -9,11 +9,11 @@ ir measured
   %8 = in boilingWater : Water 1000 ml
   %9 = op boilWater %8 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
   %10 = op boil %7, %9 time=780 s : Mixture<contains Rice>, Water<temp: boiling> -> Mixture<contains Rice<doneness: done>> 300 g [HeatSource<stovetop>, Pot; 780 s; unattended]
-info SCH009 criticalPath builtins-other.ozen:7:8-7:16 args=["1380 s"]: critical path
+info SCH009 criticalPath builtins-other.ozen:7:8-7:16 args=["1380 s"]: The critical path is 1380 s
 --> builtins-other.ozen:7
  | recipe measured {
  |        ^~~~~~~~
-info EST016 heatingNotJudged builtins-other.ozen:18:16-18:98 args=["boil", "Rice", "done"]: heating not judged
+info EST016 heatingNotJudged builtins-other.ozen:18:16-18:98 args=["boil", "Rice", "done"]: boil is not checked against the estimates for Rice at done, for which they have no heating data; check that it is cooked through
 --> builtins-other.ozen:18
  |   let cooked = boil(soaked, boilWater(boilingWater), floor(12.5) * 1 min + len([peeled]) * 1 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

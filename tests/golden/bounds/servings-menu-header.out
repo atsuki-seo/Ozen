@@ -1,12 +1,12 @@
-info SCH009 criticalPath servings-menu-header.ozen:1:8-1:12 args=["60 s"]: critical path
+info SCH009 criticalPath servings-menu-header.ozen:1:8-1:12 args=["60 s"]: The critical path is 60 s
 --> servings-menu-header.ozen:1
  | recipe soup(servings: Count = 2) {
  |        ^~~~
-info SCH009 criticalPath servings-menu-header.ozen:7:6-7:12 args=["60 s"]: critical path
+info SCH009 criticalPath servings-menu-header.ozen:7:6-7:12 args=["60 s"]: The critical path is 60 s
 --> servings-menu-header.ozen:7
  | menu dinner(servings: 0) {
  |      ^~~~~~
-error TYP012 rangeViolation servings-menu-header.ozen:7:23-7:24 args=["servings", "0", "1.."]: range violation
+error TYP012 rangeViolation servings-menu-header.ozen:7:23-7:24 args=["servings", "0", "1.."]: The value 0 of servings is outside 1..
 --> servings-menu-header.ozen:7
  | menu dinner(servings: 0) {
  |                       ^

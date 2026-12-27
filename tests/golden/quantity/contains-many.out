@@ -7,7 +7,7 @@ recipe salad
   %2 = combine([seventeen, extraB]) : Mixture<contains Mix17, contains Part1> 150..200 g with RawEdible
   %3 = discard(%1)
   %4 = discard(%2)
-info SCH009 criticalPath contains-many.ozen:112:8-112:13 args=["30 s"]: critical path
+info SCH009 criticalPath contains-many.ozen:112:8-112:13 args=["30 s"]: The critical path is 30 s
 --> contains-many.ozen:112
  | recipe salad {
  |        ^~~~~

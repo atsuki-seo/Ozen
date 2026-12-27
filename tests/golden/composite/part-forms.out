@@ -59,151 +59,151 @@ recipe caseI
   tomato : Tomato 3 pcs
   %1 = store(tomato/2)
   %2 = wash(tomato) : Tomato<surface has wet> 3 pcs
-info SCH009 criticalPath part-forms.ozen:3:8-3:13 args=["180 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:3:8-3:13 args=["180 s"]: The critical path is 180 s
 --> part-forms.ozen:3
  | recipe caseA {
  |        ^~~~~
-error LIN002 insufficient part-forms.ozen:9:9-9:17 args=["rice", "600 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:9:9-9:17 args=["rice", "600 g", "0 g"]: Not enough rice (needs 600 g, has 0 g)
 --> part-forms.ozen:9
  |   store(rice / 2)
  |         ^~~~~~~~
-error SAF001 undercooked part-forms.ozen:10:3-10:13 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-forms.ozen:10:3-10:13 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-forms.ozen:10
  |   wash(rice)
  |   ^~~~~~~~~~
-error LIN002 insufficient part-forms.ozen:10:8-10:12 args=["rice", "1200 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:10:8-10:12 args=["rice", "1200 g", "0 g"]: Not enough rice (needs 1200 g, has 0 g)
 --> part-forms.ozen:10
  |   wash(rice)
  |        ^~~~
-info SCH009 criticalPath part-forms.ozen:12:8-12:13 args=["180 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:12:8-12:13 args=["180 s"]: The critical path is 180 s
 --> part-forms.ozen:12
  | recipe caseB {
  |        ^~~~~
-error SAF001 undercooked part-forms.ozen:16:3-16:13 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-forms.ozen:16:3-16:13 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-forms.ozen:16
  |   wash(rice)
  |   ^~~~~~~~~~
-error LIN001 doubleUse part-forms.ozen:17:9-17:13 args=["rice"] firstUse part-forms.ozen:16:8-16:12: double use
+error LIN001 doubleUse part-forms.ozen:17:9-17:13 args=["rice"] firstUse part-forms.ozen:16:8-16:12: rice is used twice
 --> part-forms.ozen:17
  |   store(rice / 2)
  |         ^~~~
-info SCH009 criticalPath part-forms.ozen:19:8-19:13 args=["60 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:19:8-19:13 args=["60 s"]: The critical path is 60 s
 --> part-forms.ozen:19
  | recipe caseC {
  |        ^~~~~
-error LIN001 doubleUse part-forms.ozen:26:9-26:13 args=["rice"] firstUse part-forms.ozen:23:28-23:32: double use
+error LIN001 doubleUse part-forms.ozen:26:9-26:13 args=["rice"] firstUse part-forms.ozen:23:28-23:32: rice is used twice
 --> part-forms.ozen:26
  |   store(rice / 2)
  |         ^~~~
-error SAF001 undercooked part-forms.ozen:27:31-27:49 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-forms.ozen:27:31-27:49 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-forms.ozen:27
  |   let (otherItem, lastItem) = split(rice, 100 g)
  |                               ^~~~~~~~~~~~~~~~~~
-error LIN001 doubleUse part-forms.ozen:27:37-27:41 args=["rice"] firstUse part-forms.ozen:23:28-23:32: double use
+error LIN001 doubleUse part-forms.ozen:27:37-27:41 args=["rice"] firstUse part-forms.ozen:23:28-23:32: rice is used twice
 --> part-forms.ozen:27
  |   let (otherItem, lastItem) = split(rice, 100 g)
  |                                     ^~~~
-info SCH009 criticalPath part-forms.ozen:29:8-29:13 args=["180 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:29:8-29:13 args=["180 s"]: The critical path is 180 s
 --> part-forms.ozen:29
  | recipe caseD {
  |        ^~~~~
-error SAF001 undercooked part-forms.ozen:37:3-37:13 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-forms.ozen:37:3-37:13 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-forms.ozen:37
  |   wash(rice)
  |   ^~~~~~~~~~
-error LIN002 insufficient part-forms.ozen:37:8-37:12 args=["rice", "1200 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:37:8-37:12 args=["rice", "1200 g", "0 g"]: Not enough rice (needs 1200 g, has 0 g)
 --> part-forms.ozen:37
  |   wash(rice)
  |        ^~~~
-info SCH009 criticalPath part-forms.ozen:39:8-39:13 args=["60 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:39:8-39:13 args=["60 s"]: The critical path is 60 s
 --> part-forms.ozen:39
  | recipe caseE {
  |        ^~~~~
-error LIN002 insufficient part-forms.ozen:44:22-44:40 args=["rice", "900 g", "800 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:44:22-44:40 args=["rice", "900 g", "800 g"]: Not enough rice (needs 900 g, has 800 g)
 --> part-forms.ozen:44
  |   let (item, rest) = split(rice, 900 g)
  |                      ^~~~~~~~~~~~~~~~~~
-error LIN002 insufficient part-forms.ozen:45:9-45:17 args=["rice", "400 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:45:9-45:17 args=["rice", "400 g", "0 g"]: Not enough rice (needs 400 g, has 0 g)
 --> part-forms.ozen:45
  |   store(rice / 3)
  |         ^~~~~~~~
-info SCH009 criticalPath part-forms.ozen:47:8-47:13 args=["60 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:47:8-47:13 args=["60 s"]: The critical path is 60 s
 --> part-forms.ozen:47
  | recipe caseF {
  |        ^~~~~
-error LIN002 insufficient part-forms.ozen:54:9-54:21 args=["halfPart", "300 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:54:9-54:21 args=["halfPart", "300 g", "0 g"]: Not enough halfPart (needs 300 g, has 0 g)
 --> part-forms.ozen:54
  |   store(halfPart / 2)
  |         ^~~~~~~~~~~~
-info SCH009 criticalPath part-forms.ozen:57:8-57:13 args=["60 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:57:8-57:13 args=["60 s"]: The critical path is 60 s
 --> part-forms.ozen:57
  | recipe caseG {
  |        ^~~~~
-error LIN006 unended part-forms.ozen:59:5-59:9 args=["rice", "Rice"]: unended
+error LIN006 unended part-forms.ozen:59:5-59:9 args=["rice", "Rice"]: rice (Rice) never ends: serve it, give it to a step, store it or discard it
 --> part-forms.ozen:59
  |     rice: 1200 g
  |     ^~~~
-info SCH009 criticalPath part-forms.ozen:63:8-63:13 args=["60 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:63:8-63:13 args=["60 s"]: The critical path is 60 s
 --> part-forms.ozen:63
  | recipe caseH {
  |        ^~~~~
-error SAF001 undercooked part-forms.ozen:68:3-68:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-forms.ozen:68:3-68:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-forms.ozen:68
  |   combine([rice / 2, rice])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~
-error LIN002 insufficient part-forms.ozen:68:22-68:26 args=["rice", "1200 g", "600 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:68:22-68:26 args=["rice", "1200 g", "600 g"]: Not enough rice (needs 1200 g, has 600 g)
 --> part-forms.ozen:68
  |   combine([rice / 2, rice])
  |                      ^~~~
-error LIN002 insufficient part-forms.ozen:72:9-72:16 args=["egg", "1 pcs", "0 pcs"]: insufficient
+error LIN002 insufficient part-forms.ozen:72:9-72:16 args=["egg", "1 pcs", "0 pcs"]: Not enough egg (needs 1 pcs, has 0 pcs)
 --> part-forms.ozen:72
  |   store(egg / 3)
  |         ^~~~~~~
-info SCH009 criticalPath part-forms.ozen:74:8-74:14 args=["0 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:74:8-74:14 args=["0 s"]: The critical path is 0 s
 --> part-forms.ozen:74
  | recipe boundC {
  |        ^~~~~~
-error LIN002 insufficient part-forms.ozen:78:33-78:41 args=["rice", "300 g", "200 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:78:33-78:41 args=["rice", "300 g", "200 g"]: Not enough rice (needs 300 g, has 200 g)
 --> part-forms.ozen:78
  |   let xs = [rice / 2, rice / 3, rice / 4]
  |                                 ^~~~~~~~
-error SAF001 undercooked part-forms.ozen:79:3-79:14 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-forms.ozen:79:3-79:14 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-forms.ozen:79
  |   combine(xs)
  |   ^~~~~~~~~~~
-info SCH009 criticalPath part-forms.ozen:81:8-81:14 args=["60 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:81:8-81:14 args=["60 s"]: The critical path is 60 s
 --> part-forms.ozen:81
  | recipe boundD {
  |        ^~~~~~
-error LIN002 insufficient part-forms.ozen:87:35-87:39 args=["rice", "1200 g", "600 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:87:35-87:39 args=["rice", "1200 g", "600 g"]: Not enough rice (needs 1200 g, has 600 g)
 --> part-forms.ozen:87
  |     plate perPerson on RiceBowl { rice }
  |                                   ^~~~
-error SAF001 undercooked part-forms.ozen:87:35-87:39 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-forms.ozen:87:35-87:39 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-forms.ozen:87
  |     plate perPerson on RiceBowl { rice }
  |                                   ^~~~
-info SCH009 criticalPath part-forms.ozen:90:8-90:14 args=["180 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:90:8-90:14 args=["180 s"]: The critical path is 180 s
 --> part-forms.ozen:90
  | recipe boundE {
  |        ^~~~~~
-error SAF001 undercooked part-forms.ozen:95:3-95:30 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked part-forms.ozen:95:3-95:30 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> part-forms.ozen:95
  |   assemble { rice, rice / 2 }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-error LIN002 insufficient part-forms.ozen:95:14-95:18 args=["rice", "1200 g", "600 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:95:14-95:18 args=["rice", "1200 g", "600 g"]: Not enough rice (needs 1200 g, has 600 g)
 --> part-forms.ozen:95
  |   assemble { rice, rice / 2 }
  |              ^~~~
-error LIN002 insufficient part-forms.ozen:95:20-95:28 args=["rice", "600 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:95:20-95:28 args=["rice", "600 g", "0 g"]: Not enough rice (needs 600 g, has 0 g)
 --> part-forms.ozen:95
  |   assemble { rice, rice / 2 }
  |                    ^~~~~~~~
-info SCH009 criticalPath part-forms.ozen:97:8-97:13 args=["180 s"]: critical path
+info SCH009 criticalPath part-forms.ozen:97:8-97:13 args=["180 s"]: The critical path is 180 s
 --> part-forms.ozen:97
  | recipe caseI {
  |        ^~~~~
-error LIN002 insufficient part-forms.ozen:102:8-102:14 args=["tomato", "3 pcs", "1.5 pcs"]: insufficient
+error LIN002 insufficient part-forms.ozen:102:8-102:14 args=["tomato", "3 pcs", "1.5 pcs"]: Not enough tomato (needs 3 pcs, has 1.5 pcs)
 --> part-forms.ozen:102
  |   wash(tomato)
  |        ^~~~~~

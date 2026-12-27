@@ -1,4 +1,4 @@
-error TYP012 rangeViolation exclusive-kitchen.ozen:8:29-8:32 args=["maxLoad", "0 g", "0 g<.."]: range violation
+error TYP012 rangeViolation exclusive-kitchen.ozen:8:29-8:32 args=["maxLoad", "0 g", "0 g<.."]: The value 0 g of maxLoad is outside 0 g<..
 --> exclusive-kitchen.ozen:8
  |     scale: Scale { maxLoad: 0 g }
  |                             ^~~

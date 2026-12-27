@@ -1,8 +1,8 @@
-info SAF002 fixedSeverity severity-saf-block.ozen:1:1-1:1 args=["SAF"]: fixed severity
+info SAF002 fixedSeverity severity-saf-block.ozen:1:1-1:1 args=["SAF"]: The severity of SAF cannot be changed
 --> severity-saf-block.ozen:1
  | // args: check --options lax
  | ^
-error SAF001 undercooked severity-saf-block.ozen:7:36-7:40 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked severity-saf-block.ozen:7:36-7:40 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> severity-saf-block.ozen:7
  |     plate perPerson on FlatPlate { pork }
  |                                    ^~~~

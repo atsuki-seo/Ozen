@@ -1,12 +1,12 @@
-error NAM001 undefined name-takes.ozen:4:9-4:18 args=["grindTime"]: undefined
+error NAM001 undefined name-takes.ozen:4:9-4:18 args=["grindTime"]: grindTime is not defined
 --> name-takes.ozen:4
  |   takes grindTime
  |         ^~~~~~~~~
-error NAM001 undefined name-takes.ozen:10:21-10:30 args=["pressTime"]: undefined
+error NAM001 undefined name-takes.ozen:10:21-10:30 args=["pressTime"]: pressTime is not defined
 --> name-takes.ozen:10
  |     takes minutes + pressTime
  |                     ^~~~~~~~~
-info SCH009 criticalPath name-takes.ozen:14:8-14:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-takes.ozen:14:8-14:13 args=["120 s"]: The critical path is 120 s
 --> name-takes.ozen:14
  | recipe salad {
  |        ^~~~~

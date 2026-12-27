@@ -1,4 +1,4 @@
-warning SCH012 durationUnknown no-time.ozen:6:15-6:45 args=["fry"]: duration unknown
+warning SCH012 durationUnknown no-time.ozen:6:15-6:45 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> no-time.ozen:6
  |   let fried = minced |> fry(until: fragrant)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

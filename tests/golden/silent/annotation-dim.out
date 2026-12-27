@@ -1,12 +1,12 @@
-info SCH009 criticalPath annotation-dim.ozen:2:8-2:12 args=["360 s"]: critical path
+info SCH009 criticalPath annotation-dim.ozen:2:8-2:12 args=["360 s"]: The critical path is 360 s
 --> annotation-dim.ozen:2
  | recipe soup(servings: Count = 2) {
  |        ^~~~
-info EST016 heatingNotJudged annotation-dim.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-dim.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-dim.ozen:6
  |   let boiled = simmer(dashi, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~~
-error TYP001 dimension annotation-dim.ozen:8:57-8:61 args=["Mass", "Time"]: dimension
+error TYP001 dimension annotation-dim.ozen:8:57-8:61 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> annotation-dim.ozen:8
  |     plate perPerson on SoupBowl { boiled } @serveWithin(60 g)
  |                                                         ^~~~

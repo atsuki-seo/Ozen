@@ -1,4 +1,4 @@
-error PKG003 topFolderClash package.ozen:4:5-4:17 args=["dashi"]: top folder clash
+error PKG003 topFolderClash package.ozen:4:5-4:17 args=["dashi"]: The folder dashi clashes with a dependency's package name
 --> package.ozen:4
  |     dashi: "1.0"
  |     ^~~~~~~~~~~~

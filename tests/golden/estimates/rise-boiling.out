@@ -1,20 +1,20 @@
-info EST007 estimatesOverride rise-boiling.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride rise-boiling.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> rise-boiling.ozen:2
  | property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath rise-boiling.ozen:3:8-3:19 args=["1500 s"]: critical path
+info SCH009 criticalPath rise-boiling.ozen:3:8-3:19 args=["1500 s"]: The critical path is 1500 s
 --> rise-boiling.ozen:3
  | recipe boiledWater {
  |        ^~~~~~~~~~~
-info ASM010 estimatedDuration rise-boiling.ozen:5:14-5:109 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration rise-boiling.ozen:5:14-5:109 args=["simmer", "480..900 s", "heating"]: The time of simmer is estimated as 480..900 s by heating
 --> rise-boiling.ozen:5
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water |> boilWater] |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath rise-boiling.ozen:7:8-7:25 args=["570 s"]: critical path
+info SCH009 criticalPath rise-boiling.ozen:7:8-7:25 args=["570 s"]: The critical path is 570 s
 --> rise-boiling.ozen:7
  | recipe absorbedSeasoning {
  |        ^~~~~~~~~~~~~~~~~
-info ASM010 estimatedDuration rise-boiling.ozen:9:14-9:97 args=["simmer", "180..360 s", "heating"]: estimated duration
+info ASM010 estimatedDuration rise-boiling.ozen:9:14-9:97 args=["simmer", "180..360 s", "heating"]: The time of simmer is estimated as 180..360 s by heating
 --> rise-boiling.ozen:9
  |   let soft = cabbage |> cut(roughChop) |> season(with: dashi) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

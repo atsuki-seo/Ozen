@@ -1,12 +1,12 @@
-info SCH009 criticalPath not-judged-timed-until.ozen:2:8-2:18 args=["360 s"]: critical path
+info SCH009 criticalPath not-judged-timed-until.ozen:2:8-2:18 args=["360 s"]: The critical path is 360 s
 --> not-judged-timed-until.ozen:2
  | recipe timedUntil {
  |        ^~~~~~~~~~
-warning EST013 shortHeating not-judged-timed-until.ozen:4:14-4:122 args=["simmer", "Onion", "60 s", "480..900 s"]: short heating
+warning EST013 shortHeating not-judged-timed-until.ozen:4:14-4:122 args=["simmer", "Onion", "60 s", "480..900 s"]: simmer for 60 s is shorter than the 480..900 s that the Onion needs by the estimates; heat it longer, or check that it is cooked through
 --> not-judged-timed-until.ozen:4
  |   let soup = [tofu |> cut(dice, 15 mm), onion |> peel |> cut(roughChop, 10 mm)] |> simmer(1 min, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged not-judged-timed-until.ozen:4:14-4:122 args=["simmer", "Tofu", "done"]: heating not judged
+info EST016 heatingNotJudged not-judged-timed-until.ozen:4:14-4:122 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through
 --> not-judged-timed-until.ozen:4
  |   let soup = [tofu |> cut(dice, 15 mm), onion |> peel |> cut(roughChop, 10 mm)] |> simmer(1 min, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

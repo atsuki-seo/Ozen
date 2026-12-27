@@ -11,15 +11,15 @@ record broth checks=on
   coverage heading 1 referred refs=1
   coverage ingredient 1 referred refs=1
   coverage step 1 uncovered refs=0
-error REC007 uncoveredLine position-other-source-coverage.ozen:8:8-8:13 args=["step", "1"]: uncovered line
+error REC007 uncoveredLine position-other-source-coverage.ozen:8:8-8:13 args=["step", "1"]: step line 1 is neither referred to nor declared with @notRecorded
 --> position-other-source-coverage.ozen:8
  | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) {
  |        ^~~~~
-info SCH009 criticalPath position-other-source-coverage.ozen:8:8-8:13 args=["300 s"]: critical path
+info SCH009 criticalPath position-other-source-coverage.ozen:8:8-8:13 args=["300 s"]: The critical path is 300 s
 --> position-other-source-coverage.ozen:8
  | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) {
  |        ^~~~~
-info EST016 heatingNotJudged position-other-source-coverage.ozen:10:16-10:47 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged position-other-source-coverage.ozen:10:16-10:47 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> position-other-source-coverage.ozen:10
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(otherNotes, step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

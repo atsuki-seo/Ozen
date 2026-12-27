@@ -1,23 +1,23 @@
 ir dinner
   %1 = in cucumber : Cucumber 100 g
   %2 = op cut %1 style=slice size=3 mm : Cucumber -> Cucumber<form: pieces(slice, 3 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-error MAC005 internalLimit make-people-over.ozen:1:1-1:1 args=["people", "9999"]: internal limit
+error MAC005 internalLimit make-people-over.ozen:1:1-1:1 args=["people", "9999"]: This input reaches the limit people of 9999 inside the checker, so the result is not complete
 --> make-people-over.ozen:1
  | // args: debug ir --entry dinner
  | ^
-info ASM007 provisionalValue make-people-over.ozen:6:16-6:43 args=["cut"]: provisional value
+info ASM007 provisionalValue make-people-over.ozen:6:16-6:43 args=["cut"]: The time to cut is a provisional value
 --> make-people-over.ozen:6
  |   let sliced = cut(cucumber, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating make-people-over.ozen:8:6-8:12 args=["dinner"]: no plating
+info ASM002 noPlating make-people-over.ozen:8:6-8:12 args=["dinner"]: dinner has no plating, so it is scheduled only up to cooking
 --> make-people-over.ozen:8
  | menu dinner(people: 10000) {
  |      ^~~~~~
-info ASM004 unlimitedEquipment make-people-over.ozen:8:6-8:12: unlimited equipment
+info ASM004 unlimitedEquipment make-people-over.ozen:8:6-8:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> make-people-over.ozen:8
  | menu dinner(people: 10000) {
  |      ^~~~~~
-info SCH009 criticalPath make-people-over.ozen:8:6-8:12 args=["180 s"]: critical path
+info SCH009 criticalPath make-people-over.ozen:8:6-8:12 args=["180 s"]: The critical path is 180 s
 --> make-people-over.ozen:8
  | menu dinner(people: 10000) {
  |      ^~~~~~

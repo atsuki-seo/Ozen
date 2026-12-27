@@ -1,4 +1,4 @@
-error NAM014 duplicateArgument enum-values.ozen:3:30-3:36 args=["Grind", "coarse"]: duplicate argument
+error NAM014 duplicateArgument enum-values.ozen:3:30-3:36 args=["Grind", "coarse"]: coarse of Grind is written twice
 --> enum-values.ozen:3
  | enum Grind { coarse, medium, coarse, fine }
  |                              ^~~~~~

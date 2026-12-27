@@ -1,8 +1,8 @@
-info SCH009 criticalPath missing-time.ozen:1:8-1:15 args=["30 s"]: critical path
+info SCH009 criticalPath missing-time.ozen:1:8-1:15 args=["30 s"]: The critical path is 30 s
 --> missing-time.ozen:1
  | recipe softEgg {
  |        ^~~~~~~
-error NAM012 arity missing-time.ozen:3:16-3:38 args=["simmer", "time"]: arity
+error NAM012 arity missing-time.ozen:3:16-3:38 args=["simmer", "time"]: simmer is missing the argument time
 --> missing-time.ozen:3
  |   let cooked = egg |> crack |> simmer
  |                ^~~~~~~~~~~~~~~~~~~~~~

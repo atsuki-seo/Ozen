@@ -1,16 +1,16 @@
-info ASM004 unlimitedEquipment pick-undefined.ozen:8:6-8:11: unlimited equipment
+info ASM004 unlimitedEquipment pick-undefined.ozen:8:6-8:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> pick-undefined.ozen:8
  | menu lunch(people: 2) {
  |      ^~~~~
-info ASM007 provisionalValue pick-undefined.ozen:11:5-11:44 args=["plate"]: provisional value
+info ASM007 provisionalValue pick-undefined.ozen:11:5-11:44 args=["plate"]: The time to plate is a provisional value
 --> pick-undefined.ozen:11
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown pick-undefined.ozen:14:9-14:14 args=["diners", "NAM001"]: safety unknown
+error SAF008 safetyUnknown pick-undefined.ozen:14:9-14:14 args=["diners", "NAM001"]: The safety of diners cannot be checked because of the error NAM001; fix that error
 --> pick-undefined.ozen:14
  | options today {
  |         ^~~~~
-error NAM001 undefined pick-undefined.ozen:15:28-15:34 args=["nosuch"]: undefined
+error NAM001 undefined pick-undefined.ozen:15:28-15:34 args=["nosuch"]: nosuch is not defined
 --> pick-undefined.ozen:15
  |   diners: [Diner { picks: [nosuch] }, Diner { picks: [Naan] }]
  |                            ^~~~~~

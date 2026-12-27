@@ -30,55 +30,55 @@ record steeped checks=on
   duration %8 definition
   step %10 mix stated
   duration %10 definition
-error REC004 positionMissing none-default-origin.ozen:10:8-10:15 args=["servings"]: position missing
+error REC004 positionMissing none-default-origin.ozen:10:8-10:15 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> none-default-origin.ozen:10
  | recipe steeped(servings: 2) {
  |        ^~~~~~~
-error REC005 sourceMissing none-default-origin.ozen:10:8-10:15 args=["steeped"]: source missing
+error REC005 sourceMissing none-default-origin.ozen:10:8-10:15 args=["steeped"]: steeped has no source or no declared lines; write @source with the source and @lines on the header
 --> none-default-origin.ozen:10
  | recipe steeped(servings: 2) {
  |        ^~~~~~~
-error REC004 positionMissing none-default-origin.ozen:12:5-12:17 args=["milk"]: position missing
+error REC004 positionMissing none-default-origin.ozen:12:5-12:17 args=["milk"]: milk has no position in the source; write @source, or @supplied when the source does not have it
 --> none-default-origin.ozen:12
  |     milk: 200 ml
  |     ^~~~~~~~~~~~
-error REC004 positionMissing none-default-origin.ozen:13:5-13:16 args=["pork"]: position missing
+error REC004 positionMissing none-default-origin.ozen:13:5-13:16 args=["pork"]: pork has no position in the source; write @source, or @supplied when the source does not have it
 --> none-default-origin.ozen:13
  |     pork: 200 g
  |     ^~~~~~~~~~~
-error REC004 positionMissing none-default-origin.ozen:14:5-14:19 args=["chicken"]: position missing
+error REC004 positionMissing none-default-origin.ozen:14:5-14:19 args=["chicken"]: chicken has no position in the source; write @source, or @supplied when the source does not have it
 --> none-default-origin.ozen:14
  |     chicken: 200 g
  |     ^~~~~~~~~~~~~~
-error REC004 positionMissing none-default-origin.ozen:16:3-16:32 args=["steep"]: position missing
+error REC004 positionMissing none-default-origin.ozen:16:3-16:32 args=["steep"]: steep has no position in the source; write @source, or @supplied when the source does not have it
 --> none-default-origin.ozen:16
  |   let left = steep(milk, 5 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged none-default-origin.ozen:16:14-16:32 args=["steep", "Milk", "done"]: heating not judged
+info EST016 heatingNotJudged none-default-origin.ozen:16:14-16:32 args=["steep", "Milk", "done"]: steep is not checked against the estimates for Milk at done, for which they have no heating data; check that it is cooked through
 --> none-default-origin.ozen:16
  |   let left = steep(milk, 5 min)
  |              ^~~~~~~~~~~~~~~~~~
-error REC004 positionMissing none-default-origin.ozen:17:3-17:72 args=["cut"]: position missing
+error REC004 positionMissing none-default-origin.ozen:17:3-17:72 args=["cut"]: cut has no position in the source; write @source, or @supplied when the source does not have it
 --> none-default-origin.ozen:17
  |   let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged none-default-origin.ozen:17:17-17:72 args=["steep", "Pork", "done"]: heating not judged
+info EST016 heatingNotJudged none-default-origin.ozen:17:17-17:72 args=["steep", "Pork", "done"]: steep is not checked against the estimates for Pork at done, for which they have no heating data; check that it is cooked through
 --> none-default-origin.ozen:17
  |   let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing none-default-origin.ozen:18:3-18:91 args=["cut"]: position missing
+error REC004 positionMissing none-default-origin.ozen:18:3-18:91 args=["cut"]: cut has no position in the source; write @source, or @supplied when the source does not have it
 --> none-default-origin.ozen:18
  |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument none-default-origin.ozen:18:15-18:91 args=["warmFor", "time", "none"]: default argument
+error REC002 defaultArgument none-default-origin.ozen:18:15-18:91 args=["warmFor", "time", "none"]: warmFor takes time from its definition (none); write the value, [any amount] or [unstated]
 --> none-default-origin.ozen:18
  |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown none-default-origin.ozen:18:15-18:91 args=["warmFor"]: duration unknown
+warning SCH012 durationUnknown none-default-origin.ozen:18:15-18:91 args=["warmFor"]: the time of warmFor is not known, so the schedule counts it as no time
 --> none-default-origin.ozen:18
  |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing none-default-origin.ozen:19:3-19:41 args=["mix"]: position missing
+error REC004 positionMissing none-default-origin.ozen:19:3-19:41 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> none-default-origin.ozen:19
  |   let dish = mix([left, written, timed])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

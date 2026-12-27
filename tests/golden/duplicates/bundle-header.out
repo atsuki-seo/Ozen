@@ -1,12 +1,12 @@
-error NAM010 noEntry bundle-header.ozen:1:1-1:1 args=["nosuch"]: no entry
+error NAM010 noEntry bundle-header.ozen:1:1-1:1 args=["nosuch"]: There is no menu or recipe to use as the entry
 --> bundle-header.ozen:1
  | // args: check
  | ^
-error NAM014 duplicateArgument bundle-header.ozen:6:3-6:13 args=["bundle", "entry"]: duplicate argument
+error NAM014 duplicateArgument bundle-header.ozen:6:3-6:13 args=["bundle", "entry"]: entry of bundle is written twice
 --> bundle-header.ozen:6
  |   entry: tea
  |   ^~~~~~~~~~
-error NAM014 duplicateArgument bundle-header.ozen:8:3-8:21 args=["bundle", "book"]: duplicate argument
+error NAM014 duplicateArgument bundle-header.ozen:8:3-8:21 args=["bundle", "book"]: book of bundle is written twice
 --> bundle-header.ozen:8
  |   from: book "1.0.0"
  |   ^~~~~~~~~~~~~~~~~~

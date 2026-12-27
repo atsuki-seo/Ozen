@@ -1,4 +1,4 @@
-error KIT001 noVariant no-variant-left.ozen:9:16-9:26 args=["warm", "microwave, toaster, pan"]: no variant
+error KIT001 noVariant no-variant-left.ozen:9:16-9:26 args=["warm", "microwave, toaster, pan"]: No way to do warm fits the kitchen (candidates: microwave, toaster, pan)
 --> no-variant-left.ozen:9
  |   let washed = warm(naan)
  |                ^~~~~~~~~~

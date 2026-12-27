@@ -1,8 +1,8 @@
-info SCH009 criticalPath runtime-value-in-if.ozen:1:8-1:16 args=["30 s"]: critical path
+info SCH009 criticalPath runtime-value-in-if.ozen:1:8-1:16 args=["30 s"]: The critical path is 30 s
 --> runtime-value-in-if.ozen:1
  | recipe nikujaga {
  |        ^~~~~~~~
-error TYP015 type runtime-value-in-if.ozen:5:6-5:25 args=["Bool", "Range"]: type
+error TYP015 type runtime-value-in-if.ozen:5:6-5:25 args=["Bool", "Range"]: The types differ (Bool and Range)
 --> runtime-value-in-if.ozen:5
  |   if simmerTime > 18 min {
  |      ^~~~~~~~~~~~~~~~~~~

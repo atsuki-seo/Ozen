@@ -1,52 +1,52 @@
-info SCH009 criticalPath trait-as-type.ozen:13:8-13:12 args=["600 s"]: critical path
+info SCH009 criticalPath trait-as-type.ozen:13:8-13:12 args=["600 s"]: The critical path is 600 s
 --> trait-as-type.ozen:13
  | recipe stew(base: Meat) {
  |        ^~~~
-info SCH009 criticalPath trait-as-type.ozen:16:8-16:13 args=["0 s"]: critical path
+info SCH009 criticalPath trait-as-type.ozen:16:8-16:13 args=["0 s"]: The critical path is 0 s
 --> trait-as-type.ozen:16
  | recipe mixed {
  |        ^~~~~
-error SAF001 undercooked trait-as-type.ozen:21:16-21:38 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:21:16-21:38 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> trait-as-type.ozen:21
  |   let mixedX = combine([pork, onion])
  |                ^~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath trait-as-type.ozen:23:8-23:13 args=["0 s"]: critical path
+info SCH009 criticalPath trait-as-type.ozen:23:8-23:13 args=["0 s"]: The critical path is 0 s
 --> trait-as-type.ozen:23
  | recipe meats -> Meat {
  |        ^~~~~
-error SAF001 undercooked trait-as-type.ozen:28:16-28:37 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:28:16-28:37 args=["Beef", "raw"]: Beef is undercooked (raw)
 --> trait-as-type.ozen:28
  |   let mixedX = combine([pork, beef])
  |                ^~~~~~~~~~~~~~~~~~~~~
-error SAF001 undercooked trait-as-type.ozen:28:16-28:37 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:28:16-28:37 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> trait-as-type.ozen:28
  |   let mixedX = combine([pork, beef])
  |                ^~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath trait-as-type.ozen:30:8-30:14 args=["120 s"]: critical path
+info SCH009 criticalPath trait-as-type.ozen:30:8-30:14 args=["120 s"]: The critical path is 120 s
 --> trait-as-type.ozen:30
  | recipe direct {
  |        ^~~~~~
-error TYP006 stateRequired trait-as-type.ozen:38:32-38:34 args=["proteinOnly", "x", "o1"]: state required
+error TYP006 stateRequired trait-as-type.ozen:38:32-38:34 args=["proteinOnly", "x", "o1"]: o1 is not in the state that proteinOnly needs for x
 --> trait-as-type.ozen:38
  |   let first = proteinOnly([p1, o1])
  |                                ^~
-error TYP006 stateRequired trait-as-type.ozen:40:28-40:34 args=["proteinOnly", "x", "mixedX"]: state required
+error TYP006 stateRequired trait-as-type.ozen:40:28-40:34 args=["proteinOnly", "x", "mixedX"]: mixedX is not in the state that proteinOnly needs for x
 --> trait-as-type.ozen:40
  |   let second = proteinOnly(mixedX)
  |                            ^~~~~~
-error SAF001 undercooked trait-as-type.ozen:41:15-41:44 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:41:15-41:44 args=["Beef", "raw"]: Beef is undercooked (raw)
 --> trait-as-type.ozen:41
  |   let third = meatIn([beef, first, second])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF001 undercooked trait-as-type.ozen:41:15-41:44 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:41:15-41:44 args=["Pork", "raw"]: Pork is undercooked (raw)
 --> trait-as-type.ozen:41
  |   let third = meatIn([beef, first, second])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath trait-as-type.ozen:43:6-43:11 args=["630 s"]: critical path
+info SCH009 criticalPath trait-as-type.ozen:43:6-43:11 args=["630 s"]: The critical path is 630 s
 --> trait-as-type.ozen:43
  | menu lunch {
  |      ^~~~~
-error TYP006 stateRequired trait-as-type.ozen:45:32-45:37 args=["stew", "base", "first"]: state required
+error TYP006 stateRequired trait-as-type.ozen:45:32-45:37 args=["stew", "base", "first"]: first is not in the state that stew needs for base
 --> trait-as-type.ozen:45
  |   let second = make stew(base: first)
  |                                ^~~~~

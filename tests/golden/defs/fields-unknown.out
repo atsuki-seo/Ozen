@@ -1,68 +1,68 @@
-error NAM023 unknownField fields-unknown.ozen:4:3-4:9 args=["source", "author"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:4:3-4:9 args=["source", "author"]: author is not a field or a section of source
 --> fields-unknown.ozen:4
  |   author: "The writer"
  |   ^~~~~~
-error NAM023 unknownField fields-unknown.ozen:7:3-7:9 args=["dirt", "colour"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:7:3-7:9 args=["dirt", "colour"]: colour is not a field or a section of dirt
 --> fields-unknown.ozen:7
  |   colour: "white"
  |   ^~~~~~
-error NAM023 unknownField fields-unknown.ozen:10:3-10:9 args=["trait", "season"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:10:3-10:9 args=["trait", "season"]: season is not a field or a section of trait
 --> fields-unknown.ozen:10
  |   season: 9
  |   ^~~~~~
-error NAM023 unknownField fields-unknown.ozen:15:3-15:9 args=["ingredient", "origin"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:15:3-15:9 args=["ingredient", "origin"]: origin is not a field or a section of ingredient
 --> fields-unknown.ozen:15
  |   origin: "a wet field"
  |   ^~~~~~
-error NAM023 unknownField fields-unknown.ozen:16:3-16:12 args=["ingredient", "nutrition"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:16:3-16:12 args=["ingredient", "nutrition"]: nutrition is not a field or a section of ingredient
 --> fields-unknown.ozen:16
  |   nutrition {
  |   ^~~~~~~~~
-error NAM023 unknownField fields-unknown.ozen:20:5-20:15 args=["ingredient.props", "stickiness"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:20:5-20:15 args=["ingredient.props", "stickiness"]: stickiness is not a field or a section of ingredient.props
 --> fields-unknown.ozen:20
  |     stickiness: 3
  |     ^~~~~~~~~~
-error NAM023 unknownField fields-unknown.ozen:21:5-21:9 args=["ingredient.props", "meta"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:21:5-21:9 args=["ingredient.props", "meta"]: meta is not a field or a section of ingredient.props
 --> fields-unknown.ozen:21
  |     meta {
  |     ^~~~
-warning EST003 unknownEstimatesField fields-unknown.ozen:28:9-28:13 args=["ingredient.heating", "rest"]: unknown estimates field
+warning EST003 unknownEstimatesField fields-unknown.ozen:28:9-28:13 args=["ingredient.heating", "rest"]: rest is not a field of ingredient.heating in the estimates, so this ingredient has no estimates
 --> fields-unknown.ozen:28
  |         rest: 2 min
  |         ^~~~
-error NAM023 unknownField fields-unknown.ozen:34:7-34:13 args=["part", "colour"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:34:7-34:13 args=["part", "colour"]: colour is not a field or a section of part
 --> fields-unknown.ozen:34
  |       colour: "brown"
  |       ^~~~~~
-error NAM023 unknownField fields-unknown.ozen:35:7-35:11 args=["part", "meta"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:35:7-35:11 args=["part", "meta"]: meta is not a field or a section of part
 --> fields-unknown.ozen:35
  |       meta {
  |       ^~~~
-error NAM023 unknownField fields-unknown.ozen:39:9-39:18 args=["part.props", "thickness"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:39:9-39:18 args=["part.props", "thickness"]: thickness is not a field or a section of part.props
 --> fields-unknown.ozen:39
  |         thickness: 1 mm
  |         ^~~~~~~~~
-error NAM023 unknownField fields-unknown.ozen:45:3-45:8 args=["kind", "maker"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:45:3-45:8 args=["kind", "maker"]: maker is not a field or a section of kind
 --> fields-unknown.ozen:45
  |   maker: "none"
  |   ^~~~~
-error NAM023 unknownField fields-unknown.ozen:47:5-47:10 args=["kind.props", "tiers"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:47:5-47:10 args=["kind.props", "tiers"]: tiers is not a field or a section of kind.props
 --> fields-unknown.ozen:47
  |     tiers: 2
  |     ^~~~~
-error NAM023 unknownField fields-unknown.ozen:51:3-51:11 args=["vessel", "material"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:51:3-51:11 args=["vessel", "material"]: material is not a field or a section of vessel
 --> fields-unknown.ozen:51
  |   material: "bamboo"
  |   ^~~~~~~~
-error NAM023 unknownField fields-unknown.ozen:56:3-56:9 args=["action", "effort"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:56:3-56:9 args=["action", "effort"]: effort is not a field or a section of action
 --> fields-unknown.ozen:56
  |   effort: 3
  |   ^~~~~~
-error NAM023 unknownField fields-unknown.ozen:63:5-63:11 args=["variant", "effort"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:63:5-63:11 args=["variant", "effort"]: effort is not a field or a section of variant
 --> fields-unknown.ozen:63
  |     effort: 1
  |     ^~~~~~
-error NAM023 unknownField fields-unknown.ozen:64:5-64:9 args=["variant", "meta"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:64:5-64:9 args=["variant", "meta"]: meta is not a field or a section of variant
 --> fields-unknown.ozen:64
  |     meta {
  |     ^~~~

@@ -1,24 +1,24 @@
-info ASM004 unlimitedEquipment diner-type.ozen:2:6-2:12: unlimited equipment
+info ASM004 unlimitedEquipment diner-type.ozen:2:6-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> diner-type.ozen:2
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue diner-type.ozen:5:5-5:38 args=["plate"]: provisional value
+info ASM007 provisionalValue diner-type.ozen:5:5-5:38 args=["plate"]: The time to plate is a provisional value
 --> diner-type.ozen:5
  |     plate shared on Platter { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF008 safetyUnknown diner-type.ozen:8:9-8:14 args=["diners", "NAM013"]: safety unknown
+error SAF008 safetyUnknown diner-type.ozen:8:9-8:14 args=["diners", "NAM013"]: The safety of diners cannot be checked because of the error NAM013; fix that error
 --> diner-type.ozen:8
  | options today {
  |         ^~~~~
-error NAM013 unknownArgument diner-type.ozen:9:3-9:12 args=["Options", "people"]: unknown argument
+error NAM013 unknownArgument diner-type.ozen:9:3-9:12 args=["Options", "people"]: Options has no argument named people
 --> diner-type.ozen:9
  |   people: 2
  |   ^~~~~~~~~
-error NAM013 unknownArgument diner-type.ozen:10:20-10:35 args=["Diner", "avoids"]: unknown argument
+error NAM013 unknownArgument diner-type.ozen:10:20-10:35 args=["Diner", "avoids"]: Diner has no argument named avoids
 --> diner-type.ozen:10
  |   diners: [Diner { avoids: [Knife] }, Person {}]
  |                    ^~~~~~~~~~~~~~~
-error NAM001 undefined diner-type.ozen:10:39-10:45 args=["Person", "season"]: undefined
+error NAM001 undefined diner-type.ozen:10:39-10:45 args=["Person", "season"]: Person is not defined; did you mean season?
 --> diner-type.ozen:10
  |   diners: [Diner { avoids: [Knife] }, Person {}]
  |                                       ^~~~~~

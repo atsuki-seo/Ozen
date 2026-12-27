@@ -25,15 +25,15 @@ menu lunch
   %2 = make twoSlices() : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 698.26..899.988 g with RawEdible
   %3 = store(%1)
   %4 = store(%2)
-info SCH009 criticalPath contents-shown.ozen:3:8-3:17 args=["1020 s"]: critical path
+info SCH009 criticalPath contents-shown.ozen:3:8-3:17 args=["1020 s"]: The critical path is 1020 s
 --> contents-shown.ozen:3
  | recipe onionSoup {
  |        ^~~~~~~~~
-info SCH009 criticalPath contents-shown.ozen:14:8-14:17 args=["900 s"]: critical path
+info SCH009 criticalPath contents-shown.ozen:14:8-14:17 args=["900 s"]: The critical path is 900 s
 --> contents-shown.ozen:14
  | recipe twoSlices {
  |        ^~~~~~~~~
-info SCH009 criticalPath contents-shown.ozen:24:6-24:11 args=["1080 s"]: critical path
+info SCH009 criticalPath contents-shown.ozen:24:6-24:11 args=["1080 s"]: The critical path is 1080 s
 --> contents-shown.ozen:24
  | menu lunch {
  |      ^~~~~

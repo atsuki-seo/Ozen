@@ -1,36 +1,36 @@
-error REC004 positionMissing default-time-with-until.ozen:5:8-5:14 args=["servings"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:5:8-5:14 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> default-time-with-until.ozen:5
  | recipe warmed(servings: 2) {
  |        ^~~~~~
-error REC005 sourceMissing default-time-with-until.ozen:5:8-5:14 args=["warmed"]: source missing
+error REC005 sourceMissing default-time-with-until.ozen:5:8-5:14 args=["warmed"]: warmed has no source or no declared lines; write @source with the source and @lines on the header
 --> default-time-with-until.ozen:5
  | recipe warmed(servings: 2) {
  |        ^~~~~~
-error REC004 positionMissing default-time-with-until.ozen:7:5-7:16 args=["pork"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:7:5-7:16 args=["pork"]: pork has no position in the source; write @source, or @supplied when the source does not have it
 --> default-time-with-until.ozen:7
  |     pork: 200 g
  |     ^~~~~~~~~~~
-error REC004 positionMissing default-time-with-until.ozen:8:5-8:17 args=["milk"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:8:5-8:17 args=["milk"]: milk has no position in the source; write @source, or @supplied when the source does not have it
 --> default-time-with-until.ozen:8
  |     milk: 200 ml
  |     ^~~~~~~~~~~~
-error REC004 positionMissing default-time-with-until.ozen:10:3-10:88 args=["cut"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:10:3-10:88 args=["cut"]: cut has no position in the source; write @source, or @supplied when the source does not have it
 --> default-time-with-until.ozen:10
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown default-time-with-until.ozen:10:16-10:88 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown default-time-with-until.ozen:10:16-10:88 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> default-time-with-until.ozen:10
  |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing default-time-with-until.ozen:11:3-11:65 args=["warmUntil"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:11:3-11:65 args=["warmUntil"]: warmUntil has no position in the source; write @source, or @supplied when the source does not have it
 --> default-time-with-until.ozen:11
  |   let warm = warmUntil(milk, heat: low, until: doneness >= done)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument default-time-with-until.ozen:11:14-11:65 args=["warmUntil", "time", "5 min"]: default argument
+error REC002 defaultArgument default-time-with-until.ozen:11:14-11:65 args=["warmUntil", "time", "5 min"]: warmUntil takes time from its definition (5 min); write the value, [any amount] or [unstated]
 --> default-time-with-until.ozen:11
  |   let warm = warmUntil(milk, heat: low, until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC004 positionMissing default-time-with-until.ozen:12:3-12:33 args=["mix"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:12:3-12:33 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> default-time-with-until.ozen:12
  |   let dish = mix([stewed, warm])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

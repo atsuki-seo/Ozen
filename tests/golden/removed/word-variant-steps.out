@@ -1,8 +1,10 @@
-error SYN018 removedSyntax word-variant-steps.ozen:5:5-5:10 args=["steps in variant", "takes"]: removed syntax
+error SYN018 removedSyntax word-variant-steps.ozen:5:5-5:10 args=["steps in variant", "takes"]: { $arg2 ->
+    [none] steps in variant is no longer part of the language, and nothing replaces it
+   *[other] steps in variant is no longer part of the language; use takes instead
 --> word-variant-steps.ozen:5
  |     steps { boil; simmer }
  |     ^~~~~
-error SYN003 unexpectedToken word-variant-steps.ozen:12:7-12:8 args=["="]: unexpected token
+error SYN003 unexpectedToken word-variant-steps.ozen:12:7-12:8 args=["=", "a name"]: = is not expected here; expected a name
 --> word-variant-steps.ozen:12
  |   let = onion
  |       ^

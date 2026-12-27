@@ -1,38 +1,38 @@
-error TYP038 effectMissing not-duplicates.ozen:33:8-33:12 args=["trim"]: effect missing
+error TYP038 effectMissing not-duplicates.ozen:33:8-33:12 args=["trim"]: trim declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 --> not-duplicates.ozen:33
  | action trim(x: Food<doneness >= raw, doneness <= done>) -> x {
  |        ^~~~
-info SCH009 criticalPath not-duplicates.ozen:37:8-37:13 args=["240 s"]: critical path
+info SCH009 criticalPath not-duplicates.ozen:37:8-37:13 args=["240 s"]: The critical path is 240 s
 --> not-duplicates.ozen:37
  | recipe roots(servings: 1) @source(pantryNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 4, note: 2)
  |        ^~~~~
-info SCH009 criticalPath not-duplicates.ozen:47:6-47:12 args=["300 s"]: critical path
+info SCH009 criticalPath not-duplicates.ozen:47:6-47:12 args=["300 s"]: The critical path is 300 s
 --> not-duplicates.ozen:47
  | menu supper {
  |      ^~~~~~
-error LIN001 doubleUse not-duplicates.ozen:50:37-50:41 args=["dish"] firstUse not-duplicates.ozen:50:31-50:35: double use
+error LIN001 doubleUse not-duplicates.ozen:50:37-50:41 args=["dish"] firstUse not-duplicates.ozen:50:31-50:35: dish is used twice
 --> not-duplicates.ozen:50
  |     plate perPerson on Bowl { dish, dish }
  |                                     ^~~~
 result error errors=2 warnings=0 infos=2
 exit 1
-error TYP038 effectMissing not-duplicates.ozen:33:8-33:12 args=["trim"]: effect missing
+error TYP038 effectMissing not-duplicates.ozen:33:8-33:12 args=["trim"]: trim declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 --> not-duplicates.ozen:33
  | action trim(x: Food<doneness >= raw, doneness <= done>) -> x {
  |        ^~~~
-info SCH009 criticalPath not-duplicates.ozen:37:8-37:13 args=["240 s"]: critical path
+info SCH009 criticalPath not-duplicates.ozen:37:8-37:13 args=["240 s"]: The critical path is 240 s
 --> not-duplicates.ozen:37
  | recipe roots(servings: 1) @source(pantryNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 4, note: 2)
  |        ^~~~~
-error REC004 positionMissing not-duplicates.ozen:45:3-45:37 args=["mix"]: position missing
+error REC004 positionMissing not-duplicates.ozen:45:3-45:37 args=["mix"]: mix has no position in the source; write @source, or @supplied when the source does not have it
 --> not-duplicates.ozen:45
  |   let both = mix([sweated, trimmed])
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath not-duplicates.ozen:47:6-47:12 args=["300 s"]: critical path
+info SCH009 criticalPath not-duplicates.ozen:47:6-47:12 args=["300 s"]: The critical path is 300 s
 --> not-duplicates.ozen:47
  | menu supper {
  |      ^~~~~~
-error LIN001 doubleUse not-duplicates.ozen:50:37-50:41 args=["dish"] firstUse not-duplicates.ozen:50:31-50:35: double use
+error LIN001 doubleUse not-duplicates.ozen:50:37-50:41 args=["dish"] firstUse not-duplicates.ozen:50:31-50:35: dish is used twice
 --> not-duplicates.ozen:50
  |     plate perPerson on Bowl { dish, dish }
  |                                     ^~~~

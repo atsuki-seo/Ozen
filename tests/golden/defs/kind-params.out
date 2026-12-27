@@ -1,16 +1,16 @@
-error TYP029 declarationKind kind-params.ozen:2:19-2:23 args=["soil", "dimension, enum, ingredient, alias, trait, kind", "dirt"]: declaration kind
+error TYP029 declarationKind kind-params.ozen:2:19-2:23 args=["soil", "dimension, enum, ingredient, alias, trait, kind", "dirt"]: soil (dirt) cannot be written here; this position takes: dimension, enum, ingredient, alias, trait, kind
 --> kind-params.ozen:2
  | trait Sized(size: soil)
  |                   ^~~~
-error TYP029 declarationKind kind-params.ozen:3:19-3:25 args=["starch", "dimension, enum, ingredient, alias, trait, kind", "dirt"]: declaration kind
+error TYP029 declarationKind kind-params.ozen:3:19-3:25 args=["starch", "dimension, enum, ingredient, alias, trait, kind", "dirt"]: starch (dirt) cannot be written here; this position takes: dimension, enum, ingredient, alias, trait, kind
 --> kind-params.ozen:3
  | action stack(xs: [starch], tool: Pot?) -> Mixture {
  |                   ^~~~~~
-info SCH009 criticalPath kind-params.ozen:7:8-7:12 args=["120 s"]: critical path
+info SCH009 criticalPath kind-params.ozen:7:8-7:12 args=["120 s"]: The critical path is 120 s
 --> kind-params.ozen:7
  | recipe stew(servings: Count = 2, pot: surface) {
  |        ^~~~
-error TYP029 declarationKind kind-params.ozen:7:39-7:46 args=["surface", "dimension, enum, ingredient, alias, trait, kind", "axis"]: declaration kind
+error TYP029 declarationKind kind-params.ozen:7:39-7:46 args=["surface", "dimension, enum, ingredient, alias, trait, kind", "axis"]: surface (axis) cannot be written here; this position takes: dimension, enum, ingredient, alias, trait, kind
 --> kind-params.ozen:7
  | recipe stew(servings: Count = 2, pot: surface) {
  |                                       ^~~~~~~

@@ -4,7 +4,7 @@ recipe boiledEgg
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
   %2 = boil(egg, %1, 600 s) : Egg<doneness: done> 1 pcs
   %3 = peel(%2) : Egg<doneness: done, shell: open> 1 pcs
-info SCH009 criticalPath peel-boiled.ozen:2:8-2:17 args=["1320 s"]: critical path
+info SCH009 criticalPath peel-boiled.ozen:2:8-2:17 args=["1320 s"]: The critical path is 1320 s
 --> peel-boiled.ozen:2
  | recipe boiledEgg {
  |        ^~~~~~~~~

@@ -1,8 +1,8 @@
-error TYP029 declarationKind kind-leaves-lines.ozen:6:21-6:26 args=["Onion", "trait, kind", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-leaves-lines.ozen:6:21-6:26 args=["Onion", "trait, kind", "ingredient"]: Onion (ingredient) cannot be written here; this position takes: trait, kind
 --> kind-leaves-lines.ozen:6
  |   leaves: starch on Onion
  |                     ^~~~~
-error TYP029 declarationKind kind-leaves-lines.ozen:7:11-7:15 args=["heat", "dirt, a food parameter", "a parameter that is not a food"]: declaration kind
+error TYP029 declarationKind kind-leaves-lines.ozen:7:11-7:15 args=["heat", "dirt, a food parameter", "a parameter that is not a food"]: heat (a parameter that is not a food) cannot be written here; this position takes: dirt, a food parameter
 --> kind-leaves-lines.ozen:7
  |   leaves: heat on Pot
  |           ^~~~

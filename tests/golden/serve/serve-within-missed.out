@@ -3,15 +3,15 @@ schedule dinner level=1 cooks=1
   60..120 (78) %3 plate perPerson by cook1
   serve main at 120
   total 120
-info ASM004 unlimitedEquipment serve-within-missed.ozen:12:6-12:12: unlimited equipment
+info ASM004 unlimitedEquipment serve-within-missed.ozen:12:6-12:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> serve-within-missed.ozen:12
  | menu dinner {
  |      ^~~~~~
-info ASM007 provisionalValue serve-within-missed.ozen:15:5-15:59 args=["plate"]: provisional value
+info ASM007 provisionalValue serve-within-missed.ozen:15:5-15:59 args=["plate"]: The time to plate is a provisional value
 --> serve-within-missed.ozen:15
  |     plate perPerson on Glass { topped } @serveWithin(30 s)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SCH010 serveWithinMissed serve-within-missed.ozen:15:32-15:38 args=["topped", "60 s", "30 s"]: serve within missed
+warning SCH010 serveWithinMissed serve-within-missed.ozen:15:32-15:38 args=["topped", "60 s", "30 s"]: topped waits 60 s before serving, over its limit of 30 s
 --> serve-within-missed.ozen:15
  |     plate perPerson on Glass { topped } @serveWithin(30 s)
  |                                ^~~~~~

@@ -1,12 +1,12 @@
-info SCH009 criticalPath min-doneness-default.ozen:9:8-9:16 args=["60 s"]: critical path
+info SCH009 criticalPath min-doneness-default.ozen:9:8-9:16 args=["60 s"]: The critical path is 60 s
 --> min-doneness-default.ozen:9
  | recipe scallops {
  |        ^~~~~~~~
-error SAF001 undercooked min-doneness-default.ozen:14:36-14:43 args=["Scallop", "raw"]: undercooked
+error SAF001 undercooked min-doneness-default.ozen:14:36-14:43 args=["Scallop", "raw"]: Scallop is undercooked (raw)
 --> min-doneness-default.ozen:14
  |     plate perPerson on FlatPlate { scallop }
  |                                    ^~~~~~~
-info SCH009 criticalPath min-doneness-default.ozen:17:8-17:16 args=["60 s"]: critical path
+info SCH009 criticalPath min-doneness-default.ozen:17:8-17:16 args=["60 s"]: The critical path is 60 s
 --> min-doneness-default.ozen:17
  | recipe radishes {
  |        ^~~~~~~~

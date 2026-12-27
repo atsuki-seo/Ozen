@@ -1,16 +1,16 @@
-info SCH009 criticalPath min-doneness-transition.ozen:29:8-29:15 args=["60 s"]: critical path
+info SCH009 criticalPath min-doneness-transition.ozen:29:8-29:15 args=["60 s"]: The critical path is 60 s
 --> min-doneness-transition.ozen:29
  | recipe written {
  |        ^~~~~~~
-error SAF001 undercooked min-doneness-transition.ozen:35:36-35:43 args=["Scallop", "raw"]: undercooked
+error SAF001 undercooked min-doneness-transition.ozen:35:36-35:43 args=["Scallop", "raw"]: Scallop is undercooked (raw)
 --> min-doneness-transition.ozen:35
  |     plate perPerson on FlatPlate { scallop, hamachi }
  |                                    ^~~~~~~
-info SCH009 criticalPath min-doneness-transition.ozen:38:8-38:12 args=["60 s"]: critical path
+info SCH009 criticalPath min-doneness-transition.ozen:38:8-38:12 args=["60 s"]: The critical path is 60 s
 --> min-doneness-transition.ozen:38
  | recipe both {
  |        ^~~~
-error SAF001 undercooked min-doneness-transition.ozen:44:36-44:44 args=["Kampachi", "raw"]: undercooked
+error SAF001 undercooked min-doneness-transition.ozen:44:36-44:44 args=["Kampachi", "raw"]: Kampachi is undercooked (raw)
 --> min-doneness-transition.ozen:44
  |     plate perPerson on FlatPlate { kampachi, hotate }
  |                                    ^~~~~~~~

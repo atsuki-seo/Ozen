@@ -1,24 +1,24 @@
-error REC004 positionMissing default-composite.ozen:8:8-8:19 args=["servings"]: position missing
+error REC004 positionMissing default-composite.ozen:8:8-8:19 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> default-composite.ozen:8
  | recipe crispPotato(servings: 1) {
  |        ^~~~~~~~~~~
-error REC005 sourceMissing default-composite.ozen:8:8-8:19 args=["crispPotato"]: source missing
+error REC005 sourceMissing default-composite.ozen:8:8-8:19 args=["crispPotato"]: crispPotato has no source or no declared lines; write @source with the source and @lines on the header
 --> default-composite.ozen:8
  | recipe crispPotato(servings: 1) {
  |        ^~~~~~~~~~~
-info SCH009 criticalPath default-composite.ozen:8:8-8:19 args=["540 s"]: critical path
+info SCH009 criticalPath default-composite.ozen:8:8-8:19 args=["540 s"]: The critical path is 540 s
 --> default-composite.ozen:8
  | recipe crispPotato(servings: 1) {
  |        ^~~~~~~~~~~
-error REC004 positionMissing default-composite.ozen:9:17-9:30 args=["potato"]: position missing
+error REC004 positionMissing default-composite.ozen:9:17-9:30 args=["potato"]: potato has no position in the source; write @source, or @supplied when the source does not have it
 --> default-composite.ozen:9
  |   ingredients { potato: 1 pcs }
  |                 ^~~~~~~~~~~~~
-error REC004 positionMissing default-composite.ozen:10:3-10:61 args=["peel"]: position missing
+error REC004 positionMissing default-composite.ozen:10:3-10:61 args=["peel"]: peel has no position in the source; write @source, or @supplied when the source does not have it
 --> default-composite.ozen:10
  |   let fried = fryTwice(cut(peel(potato), slice, size: 5 mm))
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error REC002 defaultArgument default-composite.ozen:10:15-10:61 args=["fryTwice", "time", "2 min"]: default argument
+error REC002 defaultArgument default-composite.ozen:10:15-10:61 args=["fryTwice", "time", "2 min"]: fryTwice takes time from its definition (2 min); write the value, [any amount] or [unstated]
 --> default-composite.ozen:10
  |   let fried = fryTwice(cut(peel(potato), slice, size: 5 mm))
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

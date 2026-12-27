@@ -1,64 +1,64 @@
-info ASM002 noPlating kitchen-nested-member.ozen:11:8-11:18 args=["porkGinger"]: no plating
+info ASM002 noPlating kitchen-nested-member.ozen:11:8-11:18 args=["porkGinger"]: porkGinger has no plating, so it is scheduled only up to cooking
 --> kitchen-nested-member.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM004 unlimitedEquipment kitchen-nested-member.ozen:11:8-11:18: unlimited equipment
+info ASM004 unlimitedEquipment kitchen-nested-member.ozen:11:8-11:18: Without a kitchen, equipment and cooks were treated as unlimited
 --> kitchen-nested-member.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info SCH009 criticalPath kitchen-nested-member.ozen:11:8-11:18 args=["0 s"]: critical path
+info SCH009 criticalPath kitchen-nested-member.ozen:11:8-11:18 args=["0 s"]: The critical path is 0 s
 --> kitchen-nested-member.ozen:11
  | recipe porkGinger {
  |        ^~~~~~~~~~
-info ASM009 notEvaluated kitchen-nested-member.ozen:16:3-16:59 args=["kitchen.wok.capacity"]: not evaluated
+info ASM009 notEvaluated kitchen-nested-member.ozen:16:3-16:59 args=["kitchen.wok.capacity"]: Without a kitchen, kitchen.wok.capacity has no value, so this statement was not evaluated
 --> kitchen-nested-member.ozen:16
  |   if kitchen.wok.capacity > 3 g { let apple = wash(rice) }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-nested-member.ozen:16:6-16:26 args=["kitchen.wok.capacity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-nested-member.ozen:16:6-16:26 args=["kitchen.wok.capacity"]: kitchen.wok.capacity depends on the kitchen
 --> kitchen-nested-member.ozen:16
  |   if kitchen.wok.capacity > 3 g { let apple = wash(rice) }
  |      ^~~~~~~~~~~~~~~~~~~~
-info ASM009 notEvaluated kitchen-nested-member.ozen:17:3-17:58 args=["kitchen.pan.capcity"]: not evaluated
+info ASM009 notEvaluated kitchen-nested-member.ozen:17:3-17:58 args=["kitchen.pan.capcity"]: Without a kitchen, kitchen.pan.capcity has no value, so this statement was not evaluated
 --> kitchen-nested-member.ozen:17
  |   if kitchen.pan.capcity > 3 g { let apple = wash(rice) }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-nested-member.ozen:17:6-17:25 args=["kitchen.pan.capcity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-nested-member.ozen:17:6-17:25 args=["kitchen.pan.capcity"]: kitchen.pan.capcity depends on the kitchen
 --> kitchen-nested-member.ozen:17
  |   if kitchen.pan.capcity > 3 g { let apple = wash(rice) }
  |      ^~~~~~~~~~~~~~~~~~~
-info ASM009 notEvaluated kitchen-nested-member.ozen:18:3-18:59 args=["kitchen.pot.capacity"]: not evaluated
+info ASM009 notEvaluated kitchen-nested-member.ozen:18:3-18:59 args=["kitchen.pot.capacity"]: Without a kitchen, kitchen.pot.capacity has no value, so this statement was not evaluated
 --> kitchen-nested-member.ozen:18
  |   if kitchen.pot.capacity > 3 g { let apple = wash(rice) }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-nested-member.ozen:18:6-18:26 args=["kitchen.pot.capacity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-nested-member.ozen:18:6-18:26 args=["kitchen.pot.capacity"]: kitchen.pot.capacity depends on the kitchen
 --> kitchen-nested-member.ozen:18
  |   if kitchen.pot.capacity > 3 g { let apple = wash(rice) }
  |      ^~~~~~~~~~~~~~~~~~~~
-info ASM009 notEvaluated kitchen-nested-member.ozen:19:3-19:100 args=["kitchen.pan.capacity"]: not evaluated
+info ASM009 notEvaluated kitchen-nested-member.ozen:19:3-19:100 args=["kitchen.pan.capacity"]: Without a kitchen, kitchen.pan.capacity has no value, so this statement was not evaluated
 --> kitchen-nested-member.ozen:19
  |   if kitchen.pan.capacity > 3 g { let bean = wash(rice) } else { let corn = fry(kitchen.wok.size) }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-nested-member.ozen:19:6-19:26 args=["kitchen.pan.capacity"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-nested-member.ozen:19:6-19:26 args=["kitchen.pan.capacity"]: kitchen.pan.capacity depends on the kitchen
 --> kitchen-nested-member.ozen:19
  |   if kitchen.pan.capacity > 3 g { let bean = wash(rice) } else { let corn = fry(kitchen.wok.size) }
  |      ^~~~~~~~~~~~~~~~~~~~
-error NAM012 arity kitchen-nested-member.ozen:19:77-19:98 args=["fry", "time"]: arity
+error NAM012 arity kitchen-nested-member.ozen:19:77-19:98 args=["fry", "time"]: fry is missing the argument time
 --> kitchen-nested-member.ozen:19
  |   if kitchen.pan.capacity > 3 g { let bean = wash(rice) } else { let corn = fry(kitchen.wok.size) }
  |                                                                             ^~~~~~~~~~~~~~~~~~~~~
-info ASM009 notEvaluated kitchen-nested-member.ozen:22:3-22:45 args=["kitchen.pot.count"]: not evaluated
+info ASM009 notEvaluated kitchen-nested-member.ozen:22:3-22:45 args=["kitchen.pot.count"]: Without a kitchen, kitchen.pot.count has no value, so this statement was not evaluated
 --> kitchen-nested-member.ozen:22
  |   repeat kitchen.pot.count { let third = 1 }
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-nested-member.ozen:22:10-22:27 args=["kitchen.pot.count"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-nested-member.ozen:22:10-22:27 args=["kitchen.pot.count"]: kitchen.pot.count depends on the kitchen
 --> kitchen-nested-member.ozen:22
  |   repeat kitchen.pot.count { let third = 1 }
  |          ^~~~~~~~~~~~~~~~~
-info ASM009 notEvaluated kitchen-nested-member.ozen:23:3-23:46 args=["kitchen.stove.speed"]: not evaluated
+info ASM009 notEvaluated kitchen-nested-member.ozen:23:3-23:46 args=["kitchen.stove.speed"]: Without a kitchen, kitchen.stove.speed has no value, so this statement was not evaluated
 --> kitchen-nested-member.ozen:23
  |   let quince = fry(pork, kitchen.stove.speed)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent kitchen-nested-member.ozen:23:26-23:45 args=["kitchen.stove.speed"]: kitchen dependent
+info SCH002 kitchenDependent kitchen-nested-member.ozen:23:26-23:45 args=["kitchen.stove.speed"]: kitchen.stove.speed depends on the kitchen
 --> kitchen-nested-member.ozen:23
  |   let quince = fry(pork, kitchen.stove.speed)
  |                          ^~~~~~~~~~~~~~~~~~~

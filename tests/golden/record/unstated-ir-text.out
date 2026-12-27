@@ -5,7 +5,7 @@ ir friedEgg
   %4 = op combine %2, %3 : Egg<shell: open>, Oil -> Mixture<contains Egg<shell: open>, contains Oil> with Allergen<egg>, Hazard [0 s]
   %5 = op mix %4 : Mixture<contains Egg<shell: open>, contains Oil> -> Mixture<contains Egg<shell: open>, contains Oil> with Allergen<egg>, Hazard [hands, MixingBowl; 30..120 s]
   %6 = op fry %5 time=[unstated] heat=[unstated] : Mixture<contains Egg<shell: open>, contains Oil> -> Mixture<contains Egg<doneness: done, shell: open>, contains Oil> with Allergen<egg>, Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; ?]
-warning SCH012 durationUnknown unstated-ir-text.ozen:7:15-7:72 args=["fry"]: duration unknown
+warning SCH012 durationUnknown unstated-ir-text.ozen:7:15-7:72 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> unstated-ir-text.ozen:7
  |   let fried = fry(mix([crack(egg), oil]), [unstated], heat: [unstated])
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

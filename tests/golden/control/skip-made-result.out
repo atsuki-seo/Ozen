@@ -1,24 +1,24 @@
-info ASM009 notEvaluated skip-made-result.ozen:15:3-15:37 args=["kitchen.stove.burners"] via skip-made-result.ozen:23:3-23:14: not evaluated
+info ASM009 notEvaluated skip-made-result.ozen:15:3-15:37 args=["kitchen.stove.burners"] via skip-made-result.ozen:23:3-23:14: Without a kitchen, kitchen.stove.burners has no value, so this statement was not evaluated
 --> skip-made-result.ozen:15
  |   let number = kitchen.stove.burners
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent skip-made-result.ozen:15:16-15:37 args=["kitchen.stove.burners"]: kitchen dependent
+info SCH002 kitchenDependent skip-made-result.ozen:15:16-15:37 args=["kitchen.stove.burners"]: kitchen.stove.burners depends on the kitchen
 --> skip-made-result.ozen:15
  |   let number = kitchen.stove.burners
  |                ^~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating skip-made-result.ozen:18:8-18:12 args=["main"]: no plating
+info ASM002 noPlating skip-made-result.ozen:18:8-18:12 args=["main"]: main has no plating, so it is scheduled only up to cooking
 --> skip-made-result.ozen:18
  | recipe main {
  |        ^~~~
-info ASM004 unlimitedEquipment skip-made-result.ozen:18:8-18:12: unlimited equipment
+info ASM004 unlimitedEquipment skip-made-result.ozen:18:8-18:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> skip-made-result.ozen:18
  | recipe main {
  |        ^~~~
-info SCH009 criticalPath skip-made-result.ozen:18:8-18:12 args=["180 s"]: critical path
+info SCH009 criticalPath skip-made-result.ozen:18:8-18:12 args=["180 s"]: The critical path is 180 s
 --> skip-made-result.ozen:18
  | recipe main {
  |        ^~~~
-info ASM007 provisionalValue skip-made-result.ozen:22:14-22:24 args=["wash"]: provisional value
+info ASM007 provisionalValue skip-made-result.ozen:22:14-22:24 args=["wash"]: The time to wash is a provisional value
 --> skip-made-result.ozen:22
  |   let pear = wash(pork)
  |              ^~~~~~~~~~

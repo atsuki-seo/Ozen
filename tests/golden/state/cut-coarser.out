@@ -1,12 +1,12 @@
-info SCH009 criticalPath cut-coarser.ozen:1:8-1:15 args=["360 s"]: critical path
+info SCH009 criticalPath cut-coarser.ozen:1:8-1:15 args=["360 s"]: The critical path is 360 s
 --> cut-coarser.ozen:1
  | recipe kinpira {
  |        ^~~~~~~
-error SAF007 soilServed cut-coarser.ozen:4:17-4:45 args=["Carrot"]: soil served
+error SAF007 soilServed cut-coarser.ozen:4:17-4:45 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> cut-coarser.ozen:4
  |   let chopped = cut(diced, style: roughChop)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP007 cutCoarser cut-coarser.ozen:4:17-4:45 args=["dice", "roughChop"]: cut coarser
+error TYP007 cutCoarser cut-coarser.ozen:4:17-4:45 args=["dice", "roughChop"]: Something cut into dice cannot be cut coarser into roughChop
 --> cut-coarser.ozen:4
  |   let chopped = cut(diced, style: roughChop)
  |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~

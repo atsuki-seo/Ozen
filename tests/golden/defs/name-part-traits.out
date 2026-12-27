@@ -1,8 +1,8 @@
-error NAM001 undefined name-part-traits.ozen:7:15-7:22 args=["Pungent"]: undefined
+error NAM001 undefined name-part-traits.ozen:7:15-7:22 args=["Pungent"]: Pungent is not defined
 --> name-part-traits.ozen:7
  |       traits: Pungent
  |               ^~~~~~~
-info SCH009 criticalPath name-part-traits.ozen:11:8-11:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-part-traits.ozen:11:8-11:13 args=["120 s"]: The critical path is 120 s
 --> name-part-traits.ozen:11
  | recipe salad {
  |        ^~~~~

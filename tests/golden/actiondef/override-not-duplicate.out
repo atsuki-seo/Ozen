@@ -1,8 +1,8 @@
-info NAM006 localOverride override-not-duplicate.ozen:2:1-7:2 args=["mix", "std.prelude"]: local override
+info NAM006 localOverride override-not-duplicate.ozen:2:1-7:2 args=["mix", "std.prelude"]: mix overrides the definition from std.prelude
 --> override-not-duplicate.ozen:2
  | action mix(x: Food<shell != intact>) -> x {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath override-not-duplicate.ozen:8:8-8:13 args=["240 s"]: critical path
+info SCH009 criticalPath override-not-duplicate.ozen:8:8-8:13 args=["240 s"]: The critical path is 240 s
 --> override-not-duplicate.ozen:8
  | recipe salad {
  |        ^~~~~

@@ -1,7 +1,7 @@
 recipe waterBowl
   water : Water 200 ml
   %1 = mix(water) : Water 200 ml
-info SCH009 criticalPath water-mix.ozen:2:8-2:17 args=["120 s"]: critical path
+info SCH009 criticalPath water-mix.ozen:2:8-2:17 args=["120 s"]: The critical path is 120 s
 --> water-mix.ozen:2
  | recipe waterBowl {
  |        ^~~~~~~~~

@@ -1,16 +1,18 @@
-info SCH009 criticalPath freeze.ozen:6:8-6:19 args=["7560 s"]: critical path
+info SCH009 criticalPath freeze.ozen:6:8-6:19 args=["7560 s"]: The critical path is 7560 s
 --> freeze.ozen:6
  | recipe frozenCream -> IceDessert {
  |        ^~~~~~~~~~~
-info SCH009 criticalPath freeze.ozen:12:8-12:20 args=["7560 s"]: critical path
+info SCH009 criticalPath freeze.ozen:12:8-12:20 args=["7560 s"]: The critical path is 7560 s
 --> freeze.ozen:12
  | recipe chilledCream -> IceDessert {
  |        ^~~~~~~~~~~~
-info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: critical path
+info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: The critical path is 7620 s
 --> freeze.ozen:18
  | menu dessert {
  |      ^~~~~~~
-error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: serve temperature
+error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: { $arg4 ->
+    [annotation] cooled is to be served frozen by its dish, but an annotation of its plate holds it chilled; remove the annotation, or write the one that agrees with the dish
+   *[food] cooled is to be served frozen by its dish, but a food in it is chilled; chill or freeze it before plating
 --> freeze.ozen:23
  |     plate perPerson on SmallBowl { cooled }
  |                                    ^~~~~~
@@ -34,19 +36,21 @@ ir dessert
   wave 1
   %7 = plate perPerson %3 dish=frozenCream on SmallBowl [hands, Vessel; 18..60 s]
   %8 = plate perPerson %6 dish=chilledCream on SmallBowl [hands, Vessel; 18..60 s]
-info SCH009 criticalPath freeze.ozen:6:8-6:19 args=["7560 s"]: critical path
+info SCH009 criticalPath freeze.ozen:6:8-6:19 args=["7560 s"]: The critical path is 7560 s
 --> freeze.ozen:6
  | recipe frozenCream -> IceDessert {
  |        ^~~~~~~~~~~
-info SCH009 criticalPath freeze.ozen:12:8-12:20 args=["7560 s"]: critical path
+info SCH009 criticalPath freeze.ozen:12:8-12:20 args=["7560 s"]: The critical path is 7560 s
 --> freeze.ozen:12
  | recipe chilledCream -> IceDessert {
  |        ^~~~~~~~~~~~
-info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: critical path
+info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: The critical path is 7620 s
 --> freeze.ozen:18
  | menu dessert {
  |      ^~~~~~~
-error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: serve temperature
+error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: { $arg4 ->
+    [annotation] cooled is to be served frozen by its dish, but an annotation of its plate holds it chilled; remove the annotation, or write the one that agrees with the dish
+   *[food] cooled is to be served frozen by its dish, but a food in it is chilled; chill or freeze it before plating
 --> freeze.ozen:23
  |     plate perPerson on SmallBowl { cooled }
  |                                    ^~~~~~

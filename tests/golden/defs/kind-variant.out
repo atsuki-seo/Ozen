@@ -1,12 +1,12 @@
-error TYP029 declarationKind kind-variant.ozen:4:10-4:15 args=["Onion", "trait, kind, hands", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-variant.ozen:4:10-4:15 args=["Onion", "trait, kind, hands", "ingredient"]: Onion (ingredient) cannot be written here; this position takes: trait, kind, hands
 --> kind-variant.ozen:4
  |     uses Onion
  |          ^~~~~
-error TYP029 declarationKind kind-variant.ozen:6:23-6:29 args=["Carrot", "trait, kind", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-variant.ozen:6:23-6:29 args=["Carrot", "trait, kind", "ingredient"]: Carrot (ingredient) cannot be written here; this position takes: trait, kind
 --> kind-variant.ozen:6
  |     leaves: starch on Carrot
  |                       ^~~~~~
-error TYP029 declarationKind kind-variant.ozen:11:13-11:17 args=["heat", "dirt, a food parameter", "a parameter that is not a food"]: declaration kind
+error TYP029 declarationKind kind-variant.ozen:11:13-11:17 args=["heat", "dirt, a food parameter", "a parameter that is not a food"]: heat (a parameter that is not a food) cannot be written here; this position takes: dirt, a food parameter
 --> kind-variant.ozen:11
  |     leaves: heat on Pot
  |             ^~~~

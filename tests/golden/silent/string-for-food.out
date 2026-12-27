@@ -1,8 +1,8 @@
-info SCH009 criticalPath string-for-food.ozen:2:8-2:15 args=["180 s"]: critical path
+info SCH009 criticalPath string-for-food.ozen:2:8-2:15 args=["180 s"]: The critical path is 180 s
 --> string-for-food.ozen:2
  | recipe stirFry {
  |        ^~~~~~~
-error TYP015 type string-for-food.ozen:6:7-6:10 args=["Food", "String"]: type
+error TYP015 type string-for-food.ozen:6:7-6:10 args=["Food", "String"]: The types differ (Food and String)
 --> string-for-food.ozen:6
  |   fry("x", 3 min)
  |       ^~~

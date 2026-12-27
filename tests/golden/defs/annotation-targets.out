@@ -1,92 +1,92 @@
-error TYP017 annotationTarget annotation-targets.ozen:14:29-14:50 args=["source"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:14:29-14:50 args=["source"]: @source cannot be attached here
 --> annotation-targets.ozen:14
  | unit ladle : Volume = 90 ml @source(kitchenNotes) @fixed
  |                             ^~~~~~~~~~~~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:14:51-14:57 args=["fixed"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:14:51-14:57 args=["fixed"]: @fixed cannot be attached here
 --> annotation-targets.ozen:14
  | unit ladle : Volume = 90 ml @source(kitchenNotes) @fixed
  |                                                   ^~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:15:31-15:42 args=["deprecated"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:15:31-15:42 args=["deprecated"]: @deprecated cannot be attached here
 --> annotation-targets.ozen:15
  | enum Glaze { sticky, glossy } @deprecated
  |                               ^~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:21:36-21:47 args=["unattended"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:21:36-21:47 args=["unattended"]: @unattended cannot be attached here
 --> annotation-targets.ozen:21
  | rule afterGlaze after Sticky: wash @unattended
  |                                    ^~~~~~~~~~~
-info SCH009 criticalPath annotation-targets.ozen:37:8-37:19 args=["1440 s"]: critical path
+info SCH009 criticalPath annotation-targets.ozen:37:8-37:19 args=["1440 s"]: The critical path is 1440 s
 --> annotation-targets.ozen:37
  | recipe steamedTaro(servings: Count = 2) @source(kitchenNotes) @vessel(Bowl) @serveWithin(10 min) {
  |        ^~~~~~~~~~~
-info EST016 heatingNotJudged annotation-targets.ozen:42:17-42:36 args=["steam", "Taro", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-targets.ozen:42:17-42:36 args=["steam", "Taro", "done"]: steam is not checked against the estimates for Taro at done, for which they have no heating data; check that it is cooked through
 --> annotation-targets.ozen:42
  |   let steamed = steam(taro, 15 min) @group(prep) @useWithin(10 min) @newVessel @source(kitchenNotes)
  |                 ^~~~~~~~~~~~~~~~~~~
-info EST016 heatingNotJudged annotation-targets.ozen:43:14-43:45 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-targets.ozen:43:14-43:45 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-targets.ozen:43
  |   let soup = simmer([steamed, dashi], 5 min) @sameVessel
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen annotation-targets.ozen:47:3-47:84 args=["settle", "open", "covered", "earlier"]: variant chosen
+info SCH003 variantChosen annotation-targets.ozen:47:3-47:84 args=["settle", "open", "covered", "earlier"]: settle uses open ({ $reason })
 --> annotation-targets.ozen:47
  |   settle(buy Dashi 100 ml) @useWithin(10 min) @source(kitchenNotes) @allow(unended)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath annotation-targets.ozen:52:8-52:24 args=["960 s"]: critical path
+info SCH009 criticalPath annotation-targets.ozen:52:8-52:24 args=["960 s"]: The critical path is 960 s
 --> annotation-targets.ozen:52
  | recipe steamedTaroAgain(servings: Count = 2) @needs(kitchen) @newVessel @keepWarm(on: Stove, max: 30 min) {
  |        ^~~~~~~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:52:46-52:61 args=["needs"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:52:46-52:61 args=["needs"]: @needs cannot be attached here
 --> annotation-targets.ozen:52
  | recipe steamedTaroAgain(servings: Count = 2) @needs(kitchen) @newVessel @keepWarm(on: Stove, max: 30 min) {
  |                                              ^~~~~~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:52:62-52:72 args=["newVessel"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:52:62-52:72 args=["newVessel"]: @newVessel cannot be attached here
 --> annotation-targets.ozen:52
  | recipe steamedTaroAgain(servings: Count = 2) @needs(kitchen) @newVessel @keepWarm(on: Stove, max: 30 min) {
  |                                                              ^~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:54:22-54:33 args=["sameVessel"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:54:22-54:33 args=["sameVessel"]: @sameVessel cannot be attached here
 --> annotation-targets.ozen:54
  |     taro: Taro 300 g @sameVessel @chilled
  |                      ^~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:54:34-54:42 args=["chilled"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:54:34-54:42 args=["chilled"]: @chilled cannot be attached here
 --> annotation-targets.ozen:54
  |     taro: Taro 300 g @sameVessel @chilled
  |                                  ^~~~~~~~
-info EST016 heatingNotJudged annotation-targets.ozen:57:17-57:36 args=["steam", "Taro", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-targets.ozen:57:17-57:36 args=["steam", "Taro", "done"]: steam is not checked against the estimates for Taro at done, for which they have no heating data; check that it is cooked through
 --> annotation-targets.ozen:57
  |   let steamed = steam(taro, 15 min) @serveWithin(5 min) @frozen
  |                 ^~~~~~~~~~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:57:37-57:56 args=["serveWithin"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:57:37-57:56 args=["serveWithin"]: @serveWithin cannot be attached here
 --> annotation-targets.ozen:57
  |   let steamed = steam(taro, 15 min) @serveWithin(5 min) @frozen
  |                                     ^~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument annotation-targets.ozen:57:57-57:64 args=["steamed", "frozen"]: duplicate argument
+error NAM014 duplicateArgument annotation-targets.ozen:57:57-57:64 args=["steamed", "frozen"]: frozen of steamed is written twice
 --> annotation-targets.ozen:57
  |   let steamed = steam(taro, 15 min) @serveWithin(5 min) @frozen
  |                                                         ^~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:57:57-57:64 args=["frozen"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:57:57-57:64 args=["frozen"]: @frozen cannot be attached here
 --> annotation-targets.ozen:57
  |   let steamed = steam(taro, 15 min) @serveWithin(5 min) @frozen
  |                                                         ^~~~~~~
-info EST016 heatingNotJudged annotation-targets.ozen:58:13-58:32 args=["steam", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged annotation-targets.ozen:58:13-58:32 args=["steam", "Dashi", "done"]: steam is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> annotation-targets.ozen:58
  |   let hot = steam(dashi, 1 min) @keepWarm(on: Stove, max: 30 min)
  |             ^~~~~~~~~~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:58:33-58:66 args=["keepWarm"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:58:33-58:66 args=["keepWarm"]: @keepWarm cannot be attached here
 --> annotation-targets.ozen:58
  |   let hot = steam(dashi, 1 min) @keepWarm(on: Stove, max: 30 min)
  |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:61:38-61:51 args=["vessel"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:61:38-61:51 args=["vessel"]: @vessel cannot be attached here
 --> annotation-targets.ozen:61
  |     plate perPerson on Bowl { both } @vessel(Bowl) @group(prep) @useWithin(5 min) @frozen
  |                                      ^~~~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:61:52-61:64 args=["group"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:61:52-61:64 args=["group"]: @group cannot be attached here
 --> annotation-targets.ozen:61
  |     plate perPerson on Bowl { both } @vessel(Bowl) @group(prep) @useWithin(5 min) @frozen
  |                                                    ^~~~~~~~~~~~
-error TYP017 annotationTarget annotation-targets.ozen:61:65-61:82 args=["useWithin"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:61:65-61:82 args=["useWithin"]: @useWithin cannot be attached here
 --> annotation-targets.ozen:61
  |     plate perPerson on Bowl { both } @vessel(Bowl) @group(prep) @useWithin(5 min) @frozen
  |                                                                 ^~~~~~~~~~~~~~~~~
-info SCH009 criticalPath annotation-targets.ozen:64:8-64:18 args=["0 s"]: critical path
+info SCH009 criticalPath annotation-targets.ozen:64:8-64:18 args=["0 s"]: The critical path is 0 s
 --> annotation-targets.ozen:64
  | recipe plainWater {
  |        ^~~~~~~~~~

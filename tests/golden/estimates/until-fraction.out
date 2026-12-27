@@ -1,8 +1,8 @@
-info SCH009 criticalPath until-fraction.ozen:3:8-3:17 args=["1154.1 s"]: critical path
+info SCH009 criticalPath until-fraction.ozen:3:8-3:17 args=["1154.1 s"]: The critical path is 1154.1 s
 --> until-fraction.ozen:3
  | recipe onionSoup {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration until-fraction.ozen:7:14-7:81 args=["simmer", "449..855 s", "heating"]: estimated duration
+info ASM010 estimatedDuration until-fraction.ozen:7:14-7:81 args=["simmer", "449..855 s", "heating"]: The time of simmer is estimated as 449..855 s by heating
 --> until-fraction.ozen:7
  |   let soup = onion |> peel |> cut(dice, 7 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -14,11 +14,11 @@ ir onionSoup
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=dice size=7 mm : Onion<skin: removed> -> Onion<form: pieces(dice, 7 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = op simmer %3 heat=low lid=none until=doneness >= done : Onion<form: pieces(dice, 7 mm), skin: removed> -> Onion<doneness: done, form: pieces(dice, 7 mm), skin: removed> 1 pcs [HeatSource<stovetop>, Pot; 449.4..854.1 s]
-info SCH009 criticalPath until-fraction.ozen:3:8-3:17 args=["1154.1 s"]: critical path
+info SCH009 criticalPath until-fraction.ozen:3:8-3:17 args=["1154.1 s"]: The critical path is 1154.1 s
 --> until-fraction.ozen:3
  | recipe onionSoup {
  |        ^~~~~~~~~
-info ASM010 estimatedDuration until-fraction.ozen:7:14-7:81 args=["simmer", "449..855 s", "heating"]: estimated duration
+info ASM010 estimatedDuration until-fraction.ozen:7:14-7:81 args=["simmer", "449..855 s", "heating"]: The time of simmer is estimated as 449..855 s by heating
 --> until-fraction.ozen:7
  |   let soup = onion |> peel |> cut(dice, 7 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

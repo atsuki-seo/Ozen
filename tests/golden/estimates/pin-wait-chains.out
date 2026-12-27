@@ -1,20 +1,20 @@
-info EST007 estimatesOverride pin-wait-chains.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride pin-wait-chains.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: The estimates of waitLimit here replace those of estimates.prelude
 --> pin-wait-chains.ozen:2
  | property waitLimit = 2 h
  | ^~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath pin-wait-chains.ozen:3:8-3:20 args=["11880 s"]: critical path
+info SCH009 criticalPath pin-wait-chains.ozen:3:8-3:20 args=["11880 s"]: The critical path is 11880 s
 --> pin-wait-chains.ozen:3
  | recipe brokenByStep {
  |        ^~~~~~~~~~~~
-warning SCH012 durationUnknown pin-wait-chains.ozen:14:16-14:39 args=["rest"]: duration unknown
+warning SCH012 durationUnknown pin-wait-chains.ozen:14:16-14:39 args=["rest"]: the time of rest is not known, so the schedule counts it as no time
 --> pin-wait-chains.ozen:14
  |   let second = rest(first, [unstated])
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-warning EST014 hazardWait pin-wait-chains.ozen:20:15-20:33 args=["Chicken", "9000 s", "7200 s"]: hazard wait
+warning EST014 hazardWait pin-wait-chains.ozen:20:15-20:33 args=["Chicken", "9000 s", "7200 s"]: Chicken waits 9000 s in a row, longer than the 7200 s that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 --> pin-wait-chains.ozen:20
  |   let first = rest(fried, 2.5 h)
  |               ^~~~~~~~~~~~~~~~~~
-warning SCH012 durationUnknown pin-wait-chains.ozen:21:16-21:39 args=["rest"]: duration unknown
+warning SCH012 durationUnknown pin-wait-chains.ozen:21:16-21:39 args=["rest"]: the time of rest is not known, so the schedule counts it as no time
 --> pin-wait-chains.ozen:21
  |   let second = rest(first, [unstated])
  |                ^~~~~~~~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-error TYP001 dimension whole-size-field.ozen:15:11-15:16 args=["Mass", "Length"]: dimension
+error TYP001 dimension whole-size-field.ozen:15:11-15:16 args=["Mass", "Length"]: The dimensions differ (Mass and Length)
 --> whole-size-field.ozen:15
  |     size: 150 g
  |           ^~~~~
-info SCH009 criticalPath whole-size-field.ozen:18:8-18:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size-field.ozen:18:8-18:14 args=["180 s"]: The critical path is 180 s
 --> whole-size-field.ozen:18
  | recipe sticks {
  |        ^~~~~~
-error SAF008 safetyUnknown whole-size-field.ozen:21:5-21:25 args=["Turnip", "TYP001"]: safety unknown
+error SAF008 safetyUnknown whole-size-field.ozen:21:5-21:25 args=["Turnip", "TYP001"]: The safety of Turnip cannot be checked because of the error TYP001; fix that error
 --> whole-size-field.ozen:21
  |     turnip: Turnip 1 pcs
  |     ^~~~~~~~~~~~~~~~~~~~

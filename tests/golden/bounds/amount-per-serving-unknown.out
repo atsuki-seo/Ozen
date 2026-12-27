@@ -1,12 +1,12 @@
-info SCH009 criticalPath amount-per-serving-unknown.ozen:1:8-1:17 args=["120 s"]: critical path
+info SCH009 criticalPath amount-per-serving-unknown.ozen:1:8-1:17 args=["120 s"]: The critical path is 120 s
 --> amount-per-serving-unknown.ozen:1
  | recipe seasoning {
  |        ^~~~~~~~~
-error TYP020 servingsUnknown amount-per-serving-unknown.ozen:3:11-3:26: servings unknown
+error TYP020 servingsUnknown amount-per-serving-unknown.ozen:3:11-3:26: The servings are not known, so an amount per serving has no total
 --> amount-per-serving-unknown.ozen:3
  |     salt: 0 g per serving
  |           ^~~~~~~~~~~~~~~
-error TYP021 nonPositiveAmount amount-per-serving-unknown.ozen:3:11-3:26 args=["salt", "0 g per serving"]: non positive amount
+error TYP021 nonPositiveAmount amount-per-serving-unknown.ozen:3:11-3:26 args=["salt", "0 g per serving"]: The amount 0 g per serving of salt must be more than zero
 --> amount-per-serving-unknown.ozen:3
  |     salt: 0 g per serving
  |           ^~~~~~~~~~~~~~~

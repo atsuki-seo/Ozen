@@ -1,16 +1,16 @@
-info ASM004 unlimitedEquipment pick-unoffered.ozen:14:6-14:11: unlimited equipment
+info ASM004 unlimitedEquipment pick-unoffered.ozen:14:6-14:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> pick-unoffered.ozen:14
  | menu lunch(people: 3) {
  |      ^~~~~
-error TYP031 pickUnmatched pick-unoffered.ozen:15:16-15:68 args=["1", "salad", "Naan"]: pick unmatched
+error TYP031 pickUnmatched pick-unoffered.ozen:15:16-15:68 args=["1", "salad", "Naan"]: The picks of diner 1 must name exactly one alternative of this choice
 --> pick-unoffered.ozen:15
  |   let staple = choose perPerson from { make salad, buy Naan 2 pcs }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP031 pickUnmatched pick-unoffered.ozen:15:16-15:68 args=["2", "salad", "Naan"]: pick unmatched
+error TYP031 pickUnmatched pick-unoffered.ozen:15:16-15:68 args=["2", "salad", "Naan"]: The picks of diner 2 must name exactly one alternative of this choice
 --> pick-unoffered.ozen:15
  |   let staple = choose perPerson from { make salad, buy Naan 2 pcs }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue pick-unoffered.ozen:17:5-17:44 args=["plate"]: provisional value
+info ASM007 provisionalValue pick-unoffered.ozen:17:5-17:44 args=["plate"]: The time to plate is a provisional value
 --> pick-unoffered.ozen:17
  |     plate perPerson on FlatPlate { staple }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,16 +1,18 @@
-info SCH009 criticalPath concentration-bounds.ozen:14:8-14:14 args=["900 s"]: critical path
+info SCH009 criticalPath concentration-bounds.ozen:14:8-14:14 args=["900 s"]: The critical path is 900 s
 --> concentration-bounds.ozen:14
  | recipe inside -> OnionSoup {
  |        ^~~~~~
-info SCH009 criticalPath concentration-bounds.ozen:22:8-22:12 args=["0 s"]: critical path
+info SCH009 criticalPath concentration-bounds.ozen:22:8-22:12 args=["0 s"]: The critical path is 0 s
 --> concentration-bounds.ozen:22
  | recipe ends -> Syrup {
  |        ^~~~
-info SCH009 criticalPath concentration-bounds.ozen:29:8-29:13 args=["900 s"]: critical path
+info SCH009 criticalPath concentration-bounds.ozen:29:8-29:13 args=["900 s"]: The critical path is 900 s
 --> concentration-bounds.ozen:29
  | recipe point -> PointSoup {
  |        ^~~~~
-error TYP041 concentrationMismatch concentration-bounds.ozen:29:17-29:26 args=["point", "Salt", "0.725..1.2 %", "0.307..0.724 %", "definite"]: concentration mismatch
+error TYP041 concentrationMismatch concentration-bounds.ozen:29:17-29:26 args=["point", "Salt", "0.725..1.2 %", "0.307..0.724 %", "definite"]: { $arg5 ->
+    [possible] In point, the share of Salt by mass is 0.307..0.724 %, which may fall outside the dish's 0.725..1.2 %; narrow the amounts, or widen the range
+   *[definite] In point, the share of Salt by mass is 0.307..0.724 %, not within the dish's 0.725..1.2 %; change the amounts or the range
 --> concentration-bounds.ozen:29
  | recipe point -> PointSoup {
  |                 ^~~~~~~~~

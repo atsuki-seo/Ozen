@@ -1,4 +1,4 @@
-error NAM014 duplicateArgument axis-values.ozen:3:37-3:41 args=["crust", "soft"]: duplicate argument
+error NAM014 duplicateArgument axis-values.ozen:3:37-3:41 args=["crust", "soft"]: soft of crust is written twice
 --> axis-values.ozen:3
  | axis crust : ordered { soft, crisp, soft }
  |                                     ^~~~

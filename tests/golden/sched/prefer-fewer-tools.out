@@ -7,7 +7,7 @@ schedule teishoku level=2 cooks=2
   480..840 (840) %9 fold by cook1
   600..720 (720) %11 trim by cook2 [board#2]
   total 840
-error SAF007 soilServed prefer-fewer-tools.ozen:32:13-32:47 args=["Carrot"]: soil served
+error SAF007 soilServed prefer-fewer-tools.ozen:32:13-32:47 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> prefer-fewer-tools.ozen:32
  |   let all = [cabbage1, carrot1, tofu1, onion0]
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

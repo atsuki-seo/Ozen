@@ -1,12 +1,12 @@
-error TYP001 dimension default-dim.ozen:2:46-2:49 args=["Mass", "Time"]: dimension
+error TYP001 dimension default-dim.ozen:2:46-2:49 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> default-dim.ozen:2
  | action steep(x: Food, time: Time in 0 s<.. = 5 g) -> x {
  |                                              ^~~
-info SCH009 criticalPath default-dim.ozen:7:8-7:16 args=["1200 s"]: critical path
+info SCH009 criticalPath default-dim.ozen:7:8-7:16 args=["1200 s"]: The critical path is 1200 s
 --> default-dim.ozen:7
  | recipe coldRice {
  |        ^~~~~~~~
-error SAF001 undercooked default-dim.ozen:11:17-11:36 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked default-dim.ozen:11:17-11:36 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> default-dim.ozen:11
  |   let steeped = steep(rice, 20 min)
  |                 ^~~~~~~~~~~~~~~~~~~

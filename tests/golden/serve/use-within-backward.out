@@ -5,7 +5,7 @@ schedule potatoTempura level=1 cooks=1
   2880..3000 (3000) %7 coat by cook1
   3000..3600 (3600) %8 fryBattered by cook1
   total 3600
-error SAF007 soilServed use-within-backward.ozen:21:15-21:34 args=["Potato"]: soil served
+error SAF007 soilServed use-within-backward.ozen:21:15-21:34 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> use-within-backward.ozen:21
  |   let fried = fryBattered(coated)
  |               ^~~~~~~~~~~~~~~~~~~

@@ -1,4 +1,4 @@
-info SCH009 criticalPath list-mixture-used.ozen:2:8-2:12 args=["900 s"]: critical path
+info SCH009 criticalPath list-mixture-used.ozen:2:8-2:12 args=["900 s"]: The critical path is 900 s
 --> list-mixture-used.ozen:2
  | recipe stew(servings: 1) {
  |        ^~~~

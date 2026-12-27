@@ -1,16 +1,16 @@
-info ASM002 noPlating recipe-arg-external.ozen:2:8-2:20 args=["ramenTopping"]: no plating
+info ASM002 noPlating recipe-arg-external.ozen:2:8-2:20 args=["ramenTopping"]: ramenTopping has no plating, so it is scheduled only up to cooking
 --> recipe-arg-external.ozen:2
  | recipe ramenTopping(pork: Pork<form: pieces>) {
  |        ^~~~~~~~~~~~
-info ASM004 unlimitedEquipment recipe-arg-external.ozen:2:8-2:20: unlimited equipment
+info ASM004 unlimitedEquipment recipe-arg-external.ozen:2:8-2:20: Without a kitchen, equipment and cooks were treated as unlimited
 --> recipe-arg-external.ozen:2
  | recipe ramenTopping(pork: Pork<form: pieces>) {
  |        ^~~~~~~~~~~~
-info SCH009 criticalPath recipe-arg-external.ozen:2:8-2:20 args=["180 s"]: critical path
+info SCH009 criticalPath recipe-arg-external.ozen:2:8-2:20 args=["180 s"]: The critical path is 180 s
 --> recipe-arg-external.ozen:2
  | recipe ramenTopping(pork: Pork<form: pieces>) {
  |        ^~~~~~~~~~~~
-info ASM003 externalIngredient recipe-arg-external.ozen:2:21-2:25 args=["pork", "Pork<form: pieces>"]: external ingredient
+info ASM003 externalIngredient recipe-arg-external.ozen:2:21-2:25 args=["pork", "Pork<form: pieces>"]: pork (Pork<form: pieces>) is treated as an ingredient prepared elsewhere
 --> recipe-arg-external.ozen:2
  | recipe ramenTopping(pork: Pork<form: pieces>) {
  |                     ^~~~

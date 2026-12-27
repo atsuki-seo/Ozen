@@ -1,8 +1,8 @@
-info EST016 heatingNotJudged allergen-paren.ozen:9:16-9:63 args=["boil", "UdonA", "done"]: heating not judged
+info EST016 heatingNotJudged allergen-paren.ozen:9:16-9:63 args=["boil", "UdonA", "done"]: boil is not checked against the estimates for UdonA at done, for which they have no heating data; check that it is cooked through
 --> allergen-paren.ozen:9
  |   let boiled = noodles |> boil(boilWater(boilingWater), 3 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergen-paren.ozen:13:16-13:48 args=["wheat", "bowl"]: allergen
+error SAF004 allergen allergen-paren.ozen:13:16-13:48 args=["wheat", "bowl"]: wheat may get mixed in
 --> allergen-paren.ozen:13
  |   serve main { plate perPerson on Bowl { bowl } }
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

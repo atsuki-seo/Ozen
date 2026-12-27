@@ -1,40 +1,40 @@
-error TYP013 axisValue name-param-requirement-forms.ozen:2:39-2:42 args=["doneness", "dne"]: axis value
+error TYP013 axisValue name-param-requirement-forms.ozen:2:39-2:42 args=["doneness", "dne"]: doneness has no value dne
 --> name-param-requirement-forms.ozen:2
  | local action hidden(x: Food<doneness: dne>) -> x {
  |                                       ^~~
-error TYP013 axisValue name-param-requirement-forms.ozen:7:29-7:34 args=["form", "style"]: axis value
+error TYP013 axisValue name-param-requirement-forms.ozen:7:29-7:34 args=["form", "style"]: form has no value style
 --> name-param-requirement-forms.ozen:7
  | action sliced(x: Food<form: style>, style: CutStyle) -> x {
  |                             ^~~~~
-error TYP013 axisValue name-param-requirement-forms.ozen:12:33-12:36 args=["doneness", "don"]: axis value
+error TYP013 axisValue name-param-requirement-forms.ozen:12:33-12:36 args=["doneness", "don"]: doneness has no value don
 --> name-param-requirement-forms.ozen:12
  | action each(xs: [Food<doneness: don>]) -> Mixture {
  |                                 ^~~
-error TYP029 declarationKind name-param-requirement-forms.ozen:15:25-15:30 args=["Onion", "axis", "ingredient"]: declaration kind
+error TYP029 declarationKind name-param-requirement-forms.ozen:15:25-15:30 args=["Onion", "axis", "ingredient"]: Onion (ingredient) cannot be written here; this position takes: axis
 --> name-param-requirement-forms.ozen:15
  | action labelled(x: Food<Onion: done>, y: Food<peel: done>) -> x {
  |                         ^~~~~
-error TYP029 declarationKind name-param-requirement-forms.ozen:15:47-15:51 args=["peel", "axis", "action"]: declaration kind
+error TYP029 declarationKind name-param-requirement-forms.ozen:15:47-15:51 args=["peel", "axis", "action"]: peel (action) cannot be written here; this position takes: axis
 --> name-param-requirement-forms.ozen:15
  | action labelled(x: Food<Onion: done>, y: Food<peel: done>) -> x {
  |                                               ^~~~
-error TYP013 axisValue name-param-requirement-forms.ozen:19:28-19:32 args=["form", "cutt"]: axis value
+error TYP013 axisValue name-param-requirement-forms.ozen:19:28-19:32 args=["form", "cutt"]: form has no value cutt
 --> name-param-requirement-forms.ozen:19
  | action kinds(x: Food<form: cutt(slice, 3 mm)>, y: Food<form: pieces(slice, 3 mm)>, z: Food<form: pieces>) -> x {
  |                            ^~~~
-info SCH009 criticalPath name-param-requirement-forms.ozen:23:8-23:16 args=["1800 s"]: critical path
+info SCH009 criticalPath name-param-requirement-forms.ozen:23:8-23:16 args=["1800 s"]: The critical path is 1800 s
 --> name-param-requirement-forms.ozen:23
  | recipe porridge(rice: Rice<doneness: dun>) {
  |        ^~~~~~~~
-error TYP013 axisValue name-param-requirement-forms.ozen:23:38-23:41 args=["doneness", "dun"]: axis value
+error TYP013 axisValue name-param-requirement-forms.ozen:23:38-23:41 args=["doneness", "dun"]: doneness has no value dun
 --> name-param-requirement-forms.ozen:23
  | recipe porridge(rice: Rice<doneness: dun>) {
  |                                      ^~~
-error SAF001 undercooked name-param-requirement-forms.ozen:24:16-24:28 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked name-param-requirement-forms.ozen:24:16-24:28 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> name-param-requirement-forms.ozen:24
  |   let soaked = rice |> soak
  |                ^~~~~~~~~~~~
-info SCH009 criticalPath name-param-requirement-forms.ozen:26:8-26:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-param-requirement-forms.ozen:26:8-26:13 args=["120 s"]: The critical path is 120 s
 --> name-param-requirement-forms.ozen:26
  | recipe salad {
  |        ^~~~~

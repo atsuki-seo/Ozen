@@ -1,7 +1,7 @@
 recipe bananaSmoothie
   banana : Banana 1 pcs
   %1 = blend(banana) : Banana<form: blended> 1 pcs
-info SCH009 criticalPath blend-single.ozen:2:8-2:22 args=["90 s"]: critical path
+info SCH009 criticalPath blend-single.ozen:2:8-2:22 args=["90 s"]: The critical path is 90 s
 --> blend-single.ozen:2
  | recipe bananaSmoothie {
  |        ^~~~~~~~~~~~~~

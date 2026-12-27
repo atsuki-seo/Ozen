@@ -12,7 +12,7 @@ record crackedEgg checks=off
   duration %3 stated
   coverage ingredient 1 referred refs=1
   coverage step 1 referred refs=1
-info SCH009 criticalPath position-pipe.ozen:2:8-2:18 args=["150 s"]: critical path
+info SCH009 criticalPath position-pipe.ozen:2:8-2:18 args=["150 s"]: The critical path is 150 s
 --> position-pipe.ozen:2
  | recipe crackedEgg(servings: 1) @lines(ingredient: 1, step: 1) {
  |        ^~~~~~~~~~

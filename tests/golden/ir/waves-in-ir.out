@@ -13,19 +13,19 @@ ir dinner
   %5 = plate perPerson %2 dish=salad on FlatPlate [hands, Vessel; 18..60 s]
   wave 2 after 1 + 2400 s
   %6 = plate perPerson %4 dish=dessert on Glass [hands, Vessel; 18..60 s]
-info SCH009 criticalPath waves-in-ir.ozen:2:8-2:13 args=["120 s"]: critical path
+info SCH009 criticalPath waves-in-ir.ozen:2:8-2:13 args=["120 s"]: The critical path is 120 s
 --> waves-in-ir.ozen:2
  | recipe salad {
  |        ^~~~~
-info SCH009 criticalPath waves-in-ir.ozen:6:8-6:15 args=["180 s"]: critical path
+info SCH009 criticalPath waves-in-ir.ozen:6:8-6:15 args=["180 s"]: The critical path is 180 s
 --> waves-in-ir.ozen:6
  | recipe dessert {
  |        ^~~~~~~
-info SCH009 criticalPath waves-in-ir.ozen:10:6-10:12 args=["240 s"]: critical path
+info SCH009 criticalPath waves-in-ir.ozen:10:6-10:12 args=["240 s"]: The critical path is 240 s
 --> waves-in-ir.ozen:10
  | menu dinner {
  |      ^~~~~~
-info SCH008 longWait waves-in-ir.ozen:17:32-17:44 args=["dessertPlate", "2520 s"]: long wait
+info SCH008 longWait waves-in-ir.ozen:17:32-17:44 args=["dessertPlate", "2520 s"]: dessertPlate waits 2520 s before serving
 --> waves-in-ir.ozen:17
  |     plate perPerson on Glass { dessertPlate }
  |                                ^~~~~~~~~~~~

@@ -1,8 +1,8 @@
-info SCH009 criticalPath small-positive.ozen:1:8-1:13 args=["180 s"]: critical path
+info SCH009 criticalPath small-positive.ozen:1:8-1:13 args=["180 s"]: The critical path is 180 s
 --> small-positive.ozen:1
  | recipe lunch {
  |        ^~~~~
-warning EST013 shortHeating small-positive.ozen:6:15-6:37 args=["fry", "Egg", "1 s", "120..240 s"]: short heating
+warning EST013 shortHeating small-positive.ozen:6:15-6:37 args=["fry", "Egg", "1 s", "120..240 s"]: fry for 1 s is shorter than the 120..240 s that the Egg needs by the estimates; heat it longer, or check that it is cooked through
 --> small-positive.ozen:6
  |   let fried = fry(egg |> crack, 1 s)
  |               ^~~~~~~~~~~~~~~~~~~~~~

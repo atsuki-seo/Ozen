@@ -1,20 +1,20 @@
-error PKG010 badVersion std-version-bad.ozen:2:3-2:13 args=["abc"]: bad version
+error PKG010 badVersion std-version-bad.ozen:2:3-2:13 args=["abc"]: The version abc is not well formed
 --> std-version-bad.ozen:2
  |   std: "abc"
  |   ^~~~~~~~~~
-info ASM002 noPlating std-version-bad.ozen:8:8-8:12 args=["soup"]: no plating
+info ASM002 noPlating std-version-bad.ozen:8:8-8:12 args=["soup"]: soup has no plating, so it is scheduled only up to cooking
 --> std-version-bad.ozen:8
  | recipe soup {
  |        ^~~~
-info ASM004 unlimitedEquipment std-version-bad.ozen:8:8-8:12: unlimited equipment
+info ASM004 unlimitedEquipment std-version-bad.ozen:8:8-8:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> std-version-bad.ozen:8
  | recipe soup {
  |        ^~~~
-info SCH009 criticalPath std-version-bad.ozen:8:8-8:12 args=["300 s"]: critical path
+info SCH009 criticalPath std-version-bad.ozen:8:8-8:12 args=["300 s"]: The critical path is 300 s
 --> std-version-bad.ozen:8
  | recipe soup {
  |        ^~~~
-info EST016 heatingNotJudged std-version-bad.ozen:12:18-12:38 args=["simmer", "Dashi", "done"]: heating not judged
+info EST016 heatingNotJudged std-version-bad.ozen:12:18-12:38 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through
 --> std-version-bad.ozen:12
  |   let simmered = simmer(dashi, 5 min)
  |                  ^~~~~~~~~~~~~~~~~~~~

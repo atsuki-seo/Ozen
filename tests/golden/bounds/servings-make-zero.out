@@ -1,12 +1,12 @@
-info SCH009 criticalPath servings-make-zero.ozen:1:8-1:12 args=["60 s"]: critical path
+info SCH009 criticalPath servings-make-zero.ozen:1:8-1:12 args=["60 s"]: The critical path is 60 s
 --> servings-make-zero.ozen:1
  | recipe soup(servings: Count = 2) {
  |        ^~~~
-info SCH009 criticalPath servings-make-zero.ozen:7:6-7:12 args=["60 s"]: critical path
+info SCH009 criticalPath servings-make-zero.ozen:7:6-7:12 args=["60 s"]: The critical path is 60 s
 --> servings-make-zero.ozen:7
  | menu dinner {
  |      ^~~~~~
-error TYP012 rangeViolation servings-make-zero.ozen:8:34-8:35 args=["servings", "0", "1.."]: range violation
+error TYP012 rangeViolation servings-make-zero.ozen:8:34-8:35 args=["servings", "0", "1.."]: The value 0 of servings is outside 1..
 --> servings-make-zero.ozen:8
  |   let dish = make soup(servings: 0)
  |                                  ^

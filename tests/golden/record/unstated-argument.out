@@ -1,4 +1,4 @@
-warning SCH012 durationUnknown unstated-argument.ozen:3:15-3:54 args=["fry"]: duration unknown
+warning SCH012 durationUnknown unstated-argument.ozen:3:15-3:54 args=["fry"]: the time of fry is not known, so the schedule counts it as no time
 --> unstated-argument.ozen:3
  |   let fried = fry(crack(egg), [unstated], heat: high)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

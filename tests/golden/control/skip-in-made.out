@@ -4,31 +4,31 @@ recipe top
   rice : Rice 300 g
   %1 = make sub()
   %2 = wash(rice) : Rice<surface has wet> 300 g
-info ASM009 notEvaluated skip-in-made.ozen:5:3-5:55 args=["kitchen.stove.burners"] via skip-in-made.ozen:9:15-9:23: not evaluated
+info ASM009 notEvaluated skip-in-made.ozen:5:3-5:55 args=["kitchen.stove.burners"] via skip-in-made.ozen:9:15-9:23: Without a kitchen, kitchen.stove.burners has no value, so this statement was not evaluated
 --> skip-in-made.ozen:5
  |   let fried = fry(pork / kitchen.stove.burners, 8 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH002 kitchenDependent skip-in-made.ozen:5:26-5:47 args=["kitchen.stove.burners"]: kitchen dependent
+info SCH002 kitchenDependent skip-in-made.ozen:5:26-5:47 args=["kitchen.stove.burners"]: kitchen.stove.burners depends on the kitchen
 --> skip-in-made.ozen:5
  |   let fried = fry(pork / kitchen.stove.burners, 8 min)
  |                          ^~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating skip-in-made.ozen:7:8-7:11 args=["top"]: no plating
+info ASM002 noPlating skip-in-made.ozen:7:8-7:11 args=["top"]: top has no plating, so it is scheduled only up to cooking
 --> skip-in-made.ozen:7
  | recipe top {
  |        ^~~
-info ASM004 unlimitedEquipment skip-in-made.ozen:7:8-7:11: unlimited equipment
+info ASM004 unlimitedEquipment skip-in-made.ozen:7:8-7:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> skip-in-made.ozen:7
  | recipe top {
  |        ^~~
-info SCH009 criticalPath skip-in-made.ozen:7:8-7:11 args=["180 s"]: critical path
+info SCH009 criticalPath skip-in-made.ozen:7:8-7:11 args=["180 s"]: The critical path is 180 s
 --> skip-in-made.ozen:7
  | recipe top {
  |        ^~~
-info ASM007 provisionalValue skip-in-made.ozen:11:16-11:26 args=["wash"]: provisional value
+info ASM007 provisionalValue skip-in-made.ozen:11:16-11:26 args=["wash"]: The time to wash is a provisional value
 --> skip-in-made.ozen:11
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error SAF001 undercooked skip-in-made.ozen:11:16-11:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked skip-in-made.ozen:11:16-11:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> skip-in-made.ozen:11
  |   let washed = wash(rice)
  |                ^~~~~~~~~~

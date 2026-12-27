@@ -1,56 +1,56 @@
-error NAM014 duplicateArgument fields-action.ozen:5:3-5:11 args=["braise", "uses"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:5:3-5:11 args=["braise", "uses"]: uses of braise is written twice
 --> fields-action.ozen:5
  |   uses Pot
  |   ^~~~~~~~
-error NAM014 duplicateArgument fields-action.ozen:7:3-7:15 args=["braise", "takes"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:7:3-7:15 args=["braise", "takes"]: takes of braise is written twice
 --> fields-action.ozen:7
  |   takes 20 min
  |   ^~~~~~~~~~~~
-error NAM014 duplicateArgument fields-action.ozen:10:3-10:21 args=["braise", "leaves"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:10:3-10:21 args=["braise", "leaves"]: leaves of braise is written twice
 --> fields-action.ozen:10
  |   leaves: oil on Pot
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-action.ozen:12:3-12:16 args=["braise", "combine"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:12:3-12:16 args=["braise", "combine"]: combine of braise is written twice
 --> fields-action.ozen:12
  |   combine: true
  |   ^~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-action.ozen:14:3-14:19 args=["braise", "structural"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:14:3-14:19 args=["braise", "structural"]: structural of braise is written twice
 --> fields-action.ozen:14
  |   structural: true
  |   ^~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-action.ozen:16:3-16:14 args=["braise", "waits"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:16:3-16:14 args=["braise", "waits"]: waits of braise is written twice
 --> fields-action.ozen:16
  |   waits: true
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument fields-action.ozen:18:3-18:14 args=["braise", "joins"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:18:3-18:14 args=["braise", "joins"]: joins of braise is written twice
 --> fields-action.ozen:18
  |   joins: true
  |   ^~~~~~~~~~~
-error TYP028 effectForm fields-action.ozen:19:14-19:19 args=["braise", "water"]: effect form
+error TYP028 effectForm fields-action.ozen:19:14-19:19 args=["braise", "water"]: water cannot be written in braise; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> fields-action.ozen:19
  |   separates: water
  |              ^~~~~
-error NAM014 duplicateArgument fields-action.ozen:20:3-20:17 args=["braise", "separates"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:20:3-20:17 args=["braise", "separates"]: separates of braise is written twice
 --> fields-action.ozen:20
  |   separates: oil
  |   ^~~~~~~~~~~~~~
-error TYP028 effectForm fields-action.ozen:21:12-21:17 args=["braise", "water"]: effect form
+error TYP028 effectForm fields-action.ozen:21:12-21:17 args=["braise", "water"]: water cannot be written in braise; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first
 --> fields-action.ozen:21
  |   absorbs: water
  |            ^~~~~
-error NAM014 duplicateArgument fields-action.ozen:22:3-22:15 args=["braise", "absorbs"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:22:3-22:15 args=["braise", "absorbs"]: absorbs of braise is written twice
 --> fields-action.ozen:22
  |   absorbs: oil
  |   ^~~~~~~~~~~~
-error NAM014 duplicateArgument fields-action.ozen:24:3-24:26 args=["braise", "meta"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:24:3-24:26 args=["braise", "meta"]: meta of braise is written twice
 --> fields-action.ozen:24
  |   meta { note: "second" }
  |   ^~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-action.ozen:31:3-33:4 args=["braise", "variant"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:31:3-33:4 args=["braise", "variant"]: variant of braise is written twice
 --> fields-action.ozen:31
  |   variant quick {
  |   ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-action.ozen:39:3-41:4 args=["stew", "steps"]: duplicate argument
+error NAM014 duplicateArgument fields-action.ozen:39:3-41:4 args=["stew", "steps"]: steps of stew is written twice
 --> fields-action.ozen:39
  |   steps {
  |   ^~~~~~~

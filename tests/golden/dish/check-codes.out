@@ -1,32 +1,32 @@
-error TYP036 checkCode check-codes.ozen:6:3-6:41 args=["CabbageSoup", "none"]: check code
+error TYP036 checkCode check-codes.ozen:6:3-6:41 args=["CabbageSoup", "none"]: The check in CabbageSoup names no diagnostic (none); a check needs a name, which --allow, --warn, --deny and @allow select, and a code: one of 900 to 999 in your own types, or a code of the registry in the std
 --> check-codes.ozen:6
  |   check portion: mass <= 400 g else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG013 checkCodeRange check-codes.ozen:7:3-7:42 args=["OZN899"]: check code range
+error PKG013 checkCodeRange check-codes.ozen:7:3-7:42 args=["OZN899"]: The check code OZN899 must be in the 900 to 999 range
 --> check-codes.ozen:7
  |   check OZN899 low: mass >= 1 g else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG014 checkCodeDuplicate check-codes.ozen:9:3-9:44 args=["OZN901"]: check code duplicate
+error PKG014 checkCodeDuplicate check-codes.ozen:9:3-9:44 args=["OZN901"]: The check code OZN901 is already used
 --> check-codes.ozen:9
  |   check OZN901 again: mass >= 1 g else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG014 checkCodeDuplicate check-codes.ozen:10:3-10:45 args=["OZN902"]: check code duplicate
+error PKG014 checkCodeDuplicate check-codes.ozen:10:3-10:45 args=["OZN902"]: The check code OZN902 is already used
 --> check-codes.ozen:10
  |   check OZN902 shared: mass >= 1 g else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error PKG014 checkCodeDuplicate check-codes.ozen:11:3-11:47 args=["TYP001"]: check code duplicate
+error PKG014 checkCodeDuplicate check-codes.ozen:11:3-11:47 args=["TYP001"]: The check code TYP001 is already used
 --> check-codes.ozen:11
  |   check TYP001 registry: mass >= 1 g else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP037 checkForm check-codes.ozen:12:3-12:46 args=["exact", "=="]: check form
+error TYP037 checkForm check-codes.ozen:12:3-12:46 args=["exact", "=="]: The check exact cannot use ==; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 --> check-codes.ozen:12
  |   check OZN903 exact: mass == 350 g else warn
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP037 checkForm check-codes.ozen:13:3-13:46 args=["level", "nosuch"]: check form
+error TYP037 checkForm check-codes.ozen:13:3-13:46 args=["level", "nosuch"]: The check level cannot use nosuch; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 --> check-codes.ozen:13
  |   check OZN904 level: mass >= 1 g else nosuch
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath check-codes.ozen:15:8-15:12 args=["960 s"]: critical path
+info SCH009 criticalPath check-codes.ozen:15:8-15:12 args=["960 s"]: The critical path is 960 s
 --> check-codes.ozen:15
  | recipe soup(servings: 2) -> CabbageSoup {
  |        ^~~~

@@ -4,15 +4,15 @@ schedule curry level=0
   1200..1260 (1218) %5 plate perPerson
   serve main at 1260
   total 1260
-info ASM004 unlimitedEquipment single-recipe-schedule.ozen:2:8-2:13: unlimited equipment
+info ASM004 unlimitedEquipment single-recipe-schedule.ozen:2:8-2:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> single-recipe-schedule.ozen:2
  | recipe curry @vessel(DeepPlate or Donburi) {
  |        ^~~~~
-info SCH009 criticalPath single-recipe-schedule.ozen:2:8-2:13 args=["1260 s"]: critical path
+info SCH009 criticalPath single-recipe-schedule.ozen:2:8-2:13 args=["1260 s"]: The critical path is 1260 s
 --> single-recipe-schedule.ozen:2
  | recipe curry @vessel(DeepPlate or Donburi) {
  |        ^~~~~
-info ASM007 provisionalValue single-recipe-schedule.ozen:2:14-2:43 args=["plate"]: provisional value
+info ASM007 provisionalValue single-recipe-schedule.ozen:2:14-2:43 args=["plate"]: The time to plate is a provisional value
 --> single-recipe-schedule.ozen:2
  | recipe curry @vessel(DeepPlate or Donburi) {
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~

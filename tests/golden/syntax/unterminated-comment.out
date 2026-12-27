@@ -1,4 +1,4 @@
-error SYN006 unterminatedComment unterminated-comment.ozen:1:1-2:1: unterminated comment
+error SYN006 unterminatedComment unterminated-comment.ozen:1:1-2:1: The comment is not terminated
 --> unterminated-comment.ozen:1
  | /* never closed
  | ^~~~~~~~~~~~~~~

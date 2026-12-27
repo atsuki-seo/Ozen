@@ -1,8 +1,8 @@
-info SCH009 criticalPath unused-let.ozen:1:8-1:18 args=["300 s"]: critical path
+info SCH009 criticalPath unused-let.ozen:1:8-1:18 args=["300 s"]: The critical path is 300 s
 --> unused-let.ozen:1
  | recipe onionSalad {
  |        ^~~~~~~~~~
-error LIN006 unended unused-let.ozen:7:7-7:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+error LIN006 unended unused-let.ozen:7:7-7:19 args=["carrotPeeled", "Carrot<skin: removed>"]: carrotPeeled (Carrot<skin: removed>) never ends: serve it, give it to a step, store it or discard it
 --> unused-let.ozen:7
  |   let carrotPeeled = peel(carrot)
  |       ^~~~~~~~~~~~

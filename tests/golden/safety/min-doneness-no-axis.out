@@ -1,12 +1,12 @@
-error TYP013 axisValue min-doneness-no-axis.ozen:12:18-12:22 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-no-axis.ozen:12:18-12:22 args=["doneness", "done"]: doneness has no value done
 --> min-doneness-no-axis.ozen:12
  |     minDoneness: done
  |                  ^~~~
-error TYP013 axisValue min-doneness-no-axis.ozen:17:22-17:25 args=["doneness", "par"]: axis value
+error TYP013 axisValue min-doneness-no-axis.ozen:17:22-17:25 args=["doneness", "par"]: doneness has no value par
 --> min-doneness-no-axis.ozen:17
  |         minDoneness: par
  |                      ^~~
-info SCH009 criticalPath min-doneness-no-axis.ozen:22:8-22:15 args=["60 s"]: critical path
+info SCH009 criticalPath min-doneness-no-axis.ozen:22:8-22:15 args=["60 s"]: The critical path is 60 s
 --> min-doneness-no-axis.ozen:22
  | recipe dessert {
  |        ^~~~~~~

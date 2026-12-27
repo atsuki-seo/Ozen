@@ -1,8 +1,8 @@
-info SCH009 criticalPath order-soft-medium.ozen:2:8-2:19 args=["1080 s"]: critical path
+info SCH009 criticalPath order-soft-medium.ozen:2:8-2:19 args=["1080 s"]: The critical path is 1080 s
 --> order-soft-medium.ozen:2
  | recipe cabbageStew {
  |        ^~~~~~~~~~~
-warning EST001 unevenAddition order-soft-medium.ozen:10:14-10:46 args=["Cabbage", "Onion"]: uneven addition
+warning EST001 unevenAddition order-soft-medium.ozen:10:14-10:46 args=["Cabbage", "Onion"]: Onion is added raw after Cabbage is heated, so they cook unevenly
 --> order-soft-medium.ozen:10
  |   let stew = simmer([cooked, onions], 10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

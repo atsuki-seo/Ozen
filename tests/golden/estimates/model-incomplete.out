@@ -1,44 +1,44 @@
-warning EST009 incompleteModel model-incomplete.ozen:7:7-7:13 args=["Taro", "simmer", "at"]: incomplete model
+warning EST009 incompleteModel model-incomplete.ozen:7:7-7:13 args=["Taro", "simmer", "at"]: The estimates of Taro for simmer have no at, so this ingredient has no estimates
 --> model-incomplete.ozen:7
  |       simmer {
  |       ^~~~~~
-warning EST009 incompleteModel model-incomplete.ozen:10:7-10:10 args=["Taro", "fry", "heatUp"]: incomplete model
+warning EST009 incompleteModel model-incomplete.ozen:10:7-10:10 args=["Taro", "fry", "heatUp"]: The estimates of Taro for fry have no heatUp, so this ingredient has no estimates
 --> model-incomplete.ozen:10
  |       fry {
  |       ^~~
-warning EST009 incompleteModel model-incomplete.ozen:14:7-14:11 args=["Taro", "boil", "at"]: incomplete model
+warning EST009 incompleteModel model-incomplete.ozen:14:7-14:11 args=["Taro", "boil", "at"]: The estimates of Taro for boil have no at, so this ingredient has no estimates
 --> model-incomplete.ozen:14
  |       boil {
  |       ^~~~
-warning EST009 incompleteModel model-incomplete.ozen:26:7-26:13 args=["Yam", "simmer", "soften"]: incomplete model
+warning EST009 incompleteModel model-incomplete.ozen:26:7-26:13 args=["Yam", "simmer", "soften"]: The estimates of Yam for simmer have no soften, so this ingredient has no estimates
 --> model-incomplete.ozen:26
  |       simmer {
  |       ^~~~~~
-warning EST004 estimatesFieldType model-incomplete.ozen:27:17-27:20 args=["heatUp", "Time", "Mass"]: estimates field type
+warning EST004 estimatesFieldType model-incomplete.ozen:27:17-27:20 args=["heatUp", "Time", "Mass"]: heatUp in the estimates wants Time, not Mass, so this ingredient has no estimates
 --> model-incomplete.ozen:27
  |         heatUp: 3 g
  |                 ^~~
-warning EST005 unknownEstimatesMethod model-incomplete.ozen:30:7-30:12 args=["simmr"]: unknown estimates method
+warning EST005 unknownEstimatesMethod model-incomplete.ozen:30:7-30:12 args=["simmr"]: No action is named simmr, so this ingredient has no estimates
 --> model-incomplete.ozen:30
  |       simmr {
  |       ^~~~~
-warning SCH012 durationUnknown model-incomplete.ozen:54:14-54:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown model-incomplete.ozen:54:14-54:73 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> model-incomplete.ozen:54
  |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath model-incomplete.ozen:56:8-56:18 args=["480 s"]: critical path
+info SCH009 criticalPath model-incomplete.ozen:56:8-56:18 args=["480 s"]: The critical path is 480 s
 --> model-incomplete.ozen:56
  | recipe stagesOnly {
  |        ^~~~~~~~~~
-info ASM010 estimatedDuration model-incomplete.ozen:58:14-58:74 args=["simmer", "300 s", "heating"]: estimated duration
+info ASM010 estimatedDuration model-incomplete.ozen:58:14-58:74 args=["simmer", "300 s", "heating"]: The time of simmer is estimated as 300 s by heating
 --> model-incomplete.ozen:58
  |   let soft = lotus |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath model-incomplete.ozen:60:8-60:18 args=["281 s"]: critical path
+info SCH009 criticalPath model-incomplete.ozen:60:8-60:18 args=["281 s"]: The critical path is 281 s
 --> model-incomplete.ozen:60
  | recipe smallModel {
  |        ^~~~~~~~~~
-info ASM010 estimatedDuration model-incomplete.ozen:62:15-62:72 args=["fry", "101 s", "heating"]: estimated duration
+info ASM010 estimatedDuration model-incomplete.ozen:62:15-62:72 args=["fry", "101 s", "heating"]: The time of fry is estimated as 101 s by heating
 --> model-incomplete.ozen:62
  |   let fried = lotus |> cut(dice, 10 mm) |> fry(until: doneness >= done)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

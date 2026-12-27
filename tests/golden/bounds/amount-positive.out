@@ -1,4 +1,4 @@
-info SCH009 criticalPath amount-positive.ozen:1:8-1:17 args=["0 s"]: critical path
+info SCH009 criticalPath amount-positive.ozen:1:8-1:17 args=["0 s"]: The critical path is 0 s
 --> amount-positive.ozen:1
  | recipe hiyayakko {
  |        ^~~~~~~~~

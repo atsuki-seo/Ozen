@@ -7,19 +7,19 @@ menu dinner
   %1 = make steamedRice() : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 1, %2: 3 }
-info ASM007 provisionalValue choose-breakdown.ozen:5:16-5:43 args=["cookRice"]: provisional value
+info ASM007 provisionalValue choose-breakdown.ozen:5:16-5:43 args=["cookRice"]: The time to cookRice is a provisional value
 --> choose-breakdown.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen choose-breakdown.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen choose-breakdown.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
 --> choose-breakdown.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM002 noPlating choose-breakdown.ozen:7:6-7:12 args=["dinner"]: no plating
+info ASM002 noPlating choose-breakdown.ozen:7:6-7:12 args=["dinner"]: dinner has no plating, so it is scheduled only up to cooking
 --> choose-breakdown.ozen:7
  | menu dinner(people: 4) {
  |      ^~~~~~
-info ASM004 unlimitedEquipment choose-breakdown.ozen:7:6-7:12: unlimited equipment
+info ASM004 unlimitedEquipment choose-breakdown.ozen:7:6-7:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> choose-breakdown.ozen:7
  | menu dinner(people: 4) {
  |      ^~~~~~

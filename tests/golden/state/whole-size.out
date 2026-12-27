@@ -1,74 +1,74 @@
-info SCH009 criticalPath whole-size.ozen:18:8-18:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:18:8-18:14 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:18
  | recipe larger {
  |        ^~~~~~
-warning TYP040 cutLarger whole-size.ozen:20:15-20:42 args=["Radish", "300 mm", "150..200 mm"]: cut larger
+warning TYP040 cutLarger whole-size.ozen:20:15-20:42 args=["Radish", "300 mm", "150..200 mm"]: The Radish is cut to 300 mm, larger than the whole food (150..200 mm); check the size of the cut
 --> whole-size.ozen:20
  |   let cubes = radish |> cut(dice, 300 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath whole-size.ozen:22:8-22:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:22:8-22:14 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:22
  | recipe across {
  |        ^~~~~~
-info TYP040 cutLarger whole-size.ozen:24:16-24:49 args=["Radish", "180..250 mm", "150..200 mm"]: cut larger
+info TYP040 cutLarger whole-size.ozen:24:16-24:49 args=["Radish", "180..250 mm", "150..200 mm"]: The Radish is cut to 180..250 mm, larger than the whole food (150..200 mm); check the size of the cut
 --> whole-size.ozen:24
  |   let slices = radish |> cut(slice, 180..250 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath whole-size.ozen:26:8-26:15 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:26:8-26:15 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:26
  | recipe atUpper {
  |        ^~~~~~~
-info SCH009 criticalPath whole-size.ozen:30:8-30:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:30:8-30:14 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:30
  | recipe inside {
  |        ^~~~~~
-info SCH009 criticalPath whole-size.ozen:34:8-34:17 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:34:8-34:17 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:34
  | recipe unwritten {
  |        ^~~~~~~~~
-info SCH009 criticalPath whole-size.ozen:38:8-38:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:38:8-38:14 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:38
  | recipe noSize {
  |        ^~~~~~
-info SCH009 criticalPath whole-size.ozen:42:8-42:16 args=["360 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:42:8-42:16 args=["360 s"]: The critical path is 360 s
 --> whole-size.ozen:42
  | recipe inPieces {
  |        ^~~~~~~~
 result ok errors=0 warnings=1 infos=8
 exit 0
-info SCH009 criticalPath whole-size.ozen:18:8-18:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:18:8-18:14 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:18
  | recipe larger {
  |        ^~~~~~
-warning TYP040 cutLarger whole-size.ozen:20:15-20:42 args=["Radish", "300 mm", "150..200 mm"]: cut larger
+warning TYP040 cutLarger whole-size.ozen:20:15-20:42 args=["Radish", "300 mm", "150..200 mm"]: The Radish is cut to 300 mm, larger than the whole food (150..200 mm); check the size of the cut
 --> whole-size.ozen:20
  |   let cubes = radish |> cut(dice, 300 mm)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath whole-size.ozen:22:8-22:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:22:8-22:14 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:22
  | recipe across {
  |        ^~~~~~
-warning TYP040 cutLarger whole-size.ozen:24:16-24:49 args=["Radish", "180..250 mm", "150..200 mm"]: cut larger
+warning TYP040 cutLarger whole-size.ozen:24:16-24:49 args=["Radish", "180..250 mm", "150..200 mm"]: The Radish is cut to 180..250 mm, larger than the whole food (150..200 mm); check the size of the cut
 --> whole-size.ozen:24
  |   let slices = radish |> cut(slice, 180..250 mm)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath whole-size.ozen:26:8-26:15 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:26:8-26:15 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:26
  | recipe atUpper {
  |        ^~~~~~~
-info SCH009 criticalPath whole-size.ozen:30:8-30:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:30:8-30:14 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:30
  | recipe inside {
  |        ^~~~~~
-info SCH009 criticalPath whole-size.ozen:34:8-34:17 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:34:8-34:17 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:34
  | recipe unwritten {
  |        ^~~~~~~~~
-info SCH009 criticalPath whole-size.ozen:38:8-38:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:38:8-38:14 args=["180 s"]: The critical path is 180 s
 --> whole-size.ozen:38
  | recipe noSize {
  |        ^~~~~~
-info SCH009 criticalPath whole-size.ozen:42:8-42:16 args=["360 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:42:8-42:16 args=["360 s"]: The critical path is 360 s
 --> whole-size.ozen:42
  | recipe inPieces {
  |        ^~~~~~~~

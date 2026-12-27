@@ -1,16 +1,16 @@
-info SCH009 criticalPath nested-annotations.ozen:1:8-1:16 args=["180 s"]: critical path
+info SCH009 criticalPath nested-annotations.ozen:1:8-1:16 args=["180 s"]: The critical path is 180 s
 --> nested-annotations.ozen:1
  | recipe bibimbap @deny(unended) {
  |        ^~~~~~~~
-error LIN006 unended nested-annotations.ozen:7:21-7:33 args=["spareSprouts", "BeanSprouts"]: unended
+error LIN006 unended nested-annotations.ozen:7:21-7:33 args=["spareSprouts", "BeanSprouts"]: spareSprouts (BeanSprouts) never ends: serve it, give it to a step, store it or discard it
 --> nested-annotations.ozen:7
  |   let (bowlSprouts, spareSprouts) = split(beans, 100 g)
  |                     ^~~~~~~~~~~~
-error LIN006 unended nested-annotations.ozen:8:7-8:17 args=["washedRice", "Rice<surface has wet>"]: unended
+error LIN006 unended nested-annotations.ozen:8:7-8:17 args=["washedRice", "Rice<surface has wet>"]: washedRice (Rice<surface has wet>) never ends: serve it, give it to a step, store it or discard it
 --> nested-annotations.ozen:8
  |   let washedRice = wash(bowlRice)
  |       ^~~~~~~~~~
-error SAF001 undercooked nested-annotations.ozen:9:23-9:40 args=["BeanSprouts", "raw"]: undercooked
+error SAF001 undercooked nested-annotations.ozen:9:23-9:40 args=["BeanSprouts", "raw"]: BeanSprouts is undercooked (raw)
 --> nested-annotations.ozen:9
  |   let washedSprouts = wash(bowlSprouts)
  |                       ^~~~~~~~~~~~~~~~~

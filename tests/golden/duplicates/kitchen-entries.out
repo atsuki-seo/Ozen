@@ -1,8 +1,8 @@
-error NAM014 duplicateArgument kitchen-entries.ozen:6:5-6:20 args=["home", "stove"]: duplicate argument
+error NAM014 duplicateArgument kitchen-entries.ozen:6:5-6:20 args=["home", "stove"]: stove of home is written twice
 --> kitchen-entries.ozen:6
  |     stove: GasStove
  |     ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument kitchen-entries.ozen:13:5-13:18 args=["home", "pot"]: duplicate argument
+error NAM014 duplicateArgument kitchen-entries.ozen:13:5-13:18 args=["home", "pot"]: pot of home is written twice
 --> kitchen-entries.ozen:13
  |     pot: SoupBowl
  |     ^~~~~~~~~~~~~

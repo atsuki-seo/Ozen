@@ -1,4 +1,4 @@
-error MAC003 nodeLimit nodes-over.ozen:2:21-2:21 args=["3"]: node limit
+error MAC003 nodeLimit nodes-over.ozen:2:21-2:21 args=["3"]: The node limit (3) was reached
 --> nodes-over.ozen:2
  | property cups = 1 + 2
  |                     ^

@@ -1,8 +1,8 @@
-info SCH009 criticalPath unused-non-food.ozen:1:8-1:13 args=["1380 s"]: critical path
+info SCH009 criticalPath unused-non-food.ozen:1:8-1:13 args=["1380 s"]: The critical path is 1380 s
 --> unused-non-food.ozen:1
  | recipe gohan(servings: Count = 2) {
  |        ^~~~~
-error SAF001 undercooked unused-non-food.ozen:8:16-8:44 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked unused-non-food.ozen:8:16-8:44 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> unused-non-food.ozen:8
  |   let soaked = rice |> wash |> soak(20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~

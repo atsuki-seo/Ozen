@@ -1,12 +1,12 @@
-info SCH009 criticalPath definition-member.ozen:4:8-4:13 args=["0 s"]: critical path
+info SCH009 criticalPath definition-member.ozen:4:8-4:13 args=["0 s"]: The critical path is 0 s
 --> definition-member.ozen:4
  | recipe gohan {
  |        ^~~~~
-error TYP015 type definition-member.ozen:5:15-5:21 args=["Value", "Definition"]: type
+error TYP015 type definition-member.ozen:5:15-5:21 args=["Value", "Definition"]: The types differ (Value and Definition)
 --> definition-member.ozen:5
  |   let jpCup = jp.cup
  |               ^~~~~~
-error TYP015 type definition-member.ozen:6:18-6:27 args=["Value", "Definition"]: type
+error TYP015 type definition-member.ozen:6:18-6:27 args=["Value", "Definition"]: The types differ (Value and Definition)
 --> definition-member.ozen:6
  |   let japanCup = japan.cup
  |                  ^~~~~~~~~

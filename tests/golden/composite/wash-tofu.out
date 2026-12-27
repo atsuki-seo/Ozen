@@ -1,12 +1,12 @@
-info SCH009 criticalPath wash-tofu.ozen:2:8-2:18 args=["180 s"]: critical path
+info SCH009 criticalPath wash-tofu.ozen:2:8-2:18 args=["180 s"]: The critical path is 180 s
 --> wash-tofu.ozen:2
  | recipe washedTofu {
  |        ^~~~~~~~~~
-info SCH009 criticalPath wash-tofu.ozen:8:8-8:19 args=["180 s"]: critical path
+info SCH009 criticalPath wash-tofu.ozen:8:8-8:19 args=["180 s"]: The critical path is 180 s
 --> wash-tofu.ozen:8
  | recipe washedWater {
  |        ^~~~~~~~~~~
-error TYP027 effectLost wash-tofu.ozen:12:3-12:8 args=["wash", "Water"]: effect lost
+error TYP027 effectLost wash-tofu.ozen:12:3-12:8 args=["wash", "Water"]: wash changes nothing in Water: no ingredient in it has an axis that wash changes
 --> wash-tofu.ozen:12
  |   water |> wash
  |   ^~~~~

@@ -1,8 +1,8 @@
-error NAM001 undefined name-part-extends.ozen:8:16-8:20 args=["stem"]: undefined
+error NAM001 undefined name-part-extends.ozen:8:16-8:20 args=["stem"]: stem is not defined
 --> name-part-extends.ozen:8
  |       extends: stem
  |                ^~~~
-info SCH009 criticalPath name-part-extends.ozen:12:8-12:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-part-extends.ozen:12:8-12:13 args=["120 s"]: The critical path is 120 s
 --> name-part-extends.ozen:12
  | recipe salad {
  |        ^~~~~

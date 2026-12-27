@@ -3,15 +3,15 @@ recipe softEgg
   %1 = crack(egg) : Egg<shell: open> 1 pcs
   %2 = beat(%1) : Egg<form: blended, shell: open> 1 pcs
   %3 = simmer(%2, until: doneness >= par) : Egg<doneness: par, form: blended, shell: open> 1 pcs
-info ASM010 estimatedDuration composite-until.ozen:4:18-4:51 args=["simmer", "60..120 s", "heating"]: estimated duration
+info ASM010 estimatedDuration composite-until.ozen:4:18-4:51 args=["simmer", "60..120 s", "heating"]: The time of simmer is estimated as 60..120 s by heating
 --> composite-until.ozen:4
  |     let cooked = simmer(x, until: doneness >= par)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath composite-until.ozen:7:8-7:15 args=["210 s"]: critical path
+info SCH009 criticalPath composite-until.ozen:7:8-7:15 args=["210 s"]: The critical path is 210 s
 --> composite-until.ozen:7
  | recipe softEgg {
  |        ^~~~~~~
-warning SAF006 lightlyCooked composite-until.ozen:9:14-9:46 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked composite-until.ozen:9:14-9:46 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> composite-until.ozen:9
  |   let soft = egg |> crack |> beat |> softCook
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

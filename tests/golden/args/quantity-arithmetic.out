@@ -1,20 +1,20 @@
-info SCH009 criticalPath quantity-arithmetic.ozen:3:8-3:14 args=["120 s"]: critical path
+info SCH009 criticalPath quantity-arithmetic.ozen:3:8-3:14 args=["120 s"]: The critical path is 120 s
 --> quantity-arithmetic.ozen:3
  | recipe halves {
  |        ^~~~~~
-info SCH009 criticalPath quantity-arithmetic.ozen:11:8-11:21 args=["120 s"]: critical path
+info SCH009 criticalPath quantity-arithmetic.ozen:11:8-11:21 args=["120 s"]: The critical path is 120 s
 --> quantity-arithmetic.ozen:11
  | recipe ratioOfAmount {
  |        ^~~~~~~~~~~~~
-info SCH009 criticalPath quantity-arithmetic.ozen:18:8-18:18 args=["0 s"]: critical path
+info SCH009 criticalPath quantity-arithmetic.ozen:18:8-18:18 args=["0 s"]: The critical path is 0 s
 --> quantity-arithmetic.ozen:18
  | recipe sumOfTimes {
  |        ^~~~~~~~~~
-info SCH009 criticalPath quantity-arithmetic.ozen:21:8-21:23 args=["0 s"]: critical path
+info SCH009 criticalPath quantity-arithmetic.ozen:21:8-21:23 args=["0 s"]: The critical path is 0 s
 --> quantity-arithmetic.ozen:21
  | recipe sumOfDimensions {
  |        ^~~~~~~~~~~~~~~
-error TYP001 dimension quantity-arithmetic.ozen:22:15-22:26 args=["Time", "Mass"]: dimension
+error TYP001 dimension quantity-arithmetic.ozen:22:15-22:26 args=["Time", "Mass"]: The dimensions differ (Time and Mass)
 --> quantity-arithmetic.ozen:22
  |   let total = 5 min + 3 g
  |               ^~~~~~~~~~~
@@ -24,19 +24,19 @@ ir halves
   %1 = in cabbage : Cabbage 200 g
   %2 = op combine %1/2, %1/2 : Cabbage, Cabbage -> Mixture<contains Cabbage> 200 g with RawEdible [0 s]
   %3 = op mix %2 : Mixture<contains Cabbage> -> Mixture<contains Cabbage> 200 g with RawEdible [hands, MixingBowl; 30..120 s]
-info ASM002 noPlating quantity-arithmetic.ozen:3:8-3:14 args=["halves"]: no plating
+info ASM002 noPlating quantity-arithmetic.ozen:3:8-3:14 args=["halves"]: halves has no plating, so it is scheduled only up to cooking
 --> quantity-arithmetic.ozen:3
  | recipe halves {
  |        ^~~~~~
-info ASM004 unlimitedEquipment quantity-arithmetic.ozen:3:8-3:14: unlimited equipment
+info ASM004 unlimitedEquipment quantity-arithmetic.ozen:3:8-3:14: Without a kitchen, equipment and cooks were treated as unlimited
 --> quantity-arithmetic.ozen:3
  | recipe halves {
  |        ^~~~~~
-info SCH009 criticalPath quantity-arithmetic.ozen:3:8-3:14 args=["120 s"]: critical path
+info SCH009 criticalPath quantity-arithmetic.ozen:3:8-3:14 args=["120 s"]: The critical path is 120 s
 --> quantity-arithmetic.ozen:3
  | recipe halves {
  |        ^~~~~~
-info ASM007 provisionalValue quantity-arithmetic.ozen:9:14-9:32 args=["mix"]: provisional value
+info ASM007 provisionalValue quantity-arithmetic.ozen:9:14-9:32 args=["mix"]: The time to mix is a provisional value
 --> quantity-arithmetic.ozen:9
  |   let both = mix([half, other])
  |              ^~~~~~~~~~~~~~~~~~

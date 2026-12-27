@@ -1,28 +1,28 @@
-info ASM007 provisionalValue made-lints-entry.ozen:7:16-7:26 args=["wash"]: provisional value
+info ASM007 provisionalValue made-lints-entry.ozen:7:16-7:26 args=["wash"]: The time to wash is a provisional value
 --> made-lints-entry.ozen:7
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error LIN006 unended made-lints-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"] via made-lints-entry.ozen:20:15-20:37: unended
+error LIN006 unended made-lints-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"] via made-lints-entry.ozen:20:15-20:37: extra (Egg<surface has wet>) never ends: serve it, give it to a step, store it or discard it
 --> made-lints-entry.ozen:9
  |   let extra = wash(egg)
  |       ^~~~~
-error LIN006 unended made-lints-entry.ozen:15:5-15:8 args=["egg", "Egg"]: unended
+error LIN006 unended made-lints-entry.ozen:15:5-15:8 args=["egg", "Egg"]: egg (Egg) never ends: serve it, give it to a step, store it or discard it
 --> made-lints-entry.ozen:15
  |     egg: 1 pcs
  |     ^~~
-error SAF001 undercooked made-lints-entry.ozen:17:16-17:26 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked made-lints-entry.ozen:17:16-17:26 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> made-lints-entry.ozen:17
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-info ASM004 unlimitedEquipment made-lints-entry.ozen:19:6-19:12: unlimited equipment
+info ASM004 unlimitedEquipment made-lints-entry.ozen:19:6-19:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> made-lints-entry.ozen:19
  | menu dinner(people: 2) {
  |      ^~~~~~
-info SCH009 criticalPath made-lints-entry.ozen:19:6-19:12 args=["420 s"]: critical path
+info SCH009 criticalPath made-lints-entry.ozen:19:6-19:12 args=["420 s"]: The critical path is 420 s
 --> made-lints-entry.ozen:19
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue made-lints-entry.ozen:24:5-24:37 args=["plate"]: provisional value
+info ASM007 provisionalValue made-lints-entry.ozen:24:5-24:37 args=["plate"]: The time to plate is a provisional value
 --> made-lints-entry.ozen:24
  |     plate perPerson on Bowl { bean }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,16 +1,16 @@
-error MAC005 internalLimit internal-unitDepth-over.ozen:1:1-1:1 args=["unitDepth", "256"]: internal limit
+error MAC005 internalLimit internal-unitDepth-over.ozen:1:1-1:1 args=["unitDepth", "256"]: This input reaches the limit unitDepth of 256 inside the checker, so the result is not complete
 --> internal-unitDepth-over.ozen:1
  | // args: check
  | ^
-info SCH009 criticalPath internal-unitDepth-over.ozen:259:8-259:12 args=["180 s"]: critical path
+info SCH009 criticalPath internal-unitDepth-over.ozen:259:8-259:12 args=["180 s"]: The critical path is 180 s
 --> internal-unitDepth-over.ozen:259
  | recipe dish(servings: 1) {
  |        ^~~~
-error TYP034 undeterminedValue internal-unitDepth-over.ozen:260:23-260:29 args=["1 u257"]: undetermined value
+error TYP034 undeterminedValue internal-unitDepth-over.ozen:260:23-260:29 args=["1 u257"]: The value of 1 u257 cannot be determined (a division by zero, or a unit whose size is not above 0)
 --> internal-unitDepth-over.ozen:260
  |   ingredients { rice: 1 u257 }
  |                       ^~~~~~
-error SAF001 undercooked internal-unitDepth-over.ozen:261:14-261:24 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked internal-unitDepth-over.ozen:261:14-261:24 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> internal-unitDepth-over.ozen:261
  |   let done = wash(rice)
  |              ^~~~~~~~~~

@@ -1,12 +1,12 @@
-info ASM004 unlimitedEquipment options-servings.ozen:2:6-2:11: unlimited equipment
+info ASM004 unlimitedEquipment options-servings.ozen:2:6-2:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> options-servings.ozen:2
  | menu plain {
  |      ^~~~~
-info ASM007 provisionalValue options-servings.ozen:5:5-5:40 args=["plate"]: provisional value
+info ASM007 provisionalValue options-servings.ozen:5:5-5:40 args=["plate"]: The time to plate is a provisional value
 --> options-servings.ozen:5
  |     plate shared on FlatPlate { bread }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP030 peopleCount options-servings.ozen:10:11-10:41 args=["3", "4"]: people count
+error TYP030 peopleCount options-servings.ozen:10:11-10:41 args=["3", "4"]: There are 3 diners, but the number of people is 4
 --> options-servings.ozen:10
  |   diners: [Diner {}, Diner {}, Diner {}]
  |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

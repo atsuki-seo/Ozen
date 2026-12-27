@@ -1,8 +1,8 @@
-info SCH009 criticalPath make-no-result-value.ozen:2:8-2:12 args=["180 s"]: critical path
+info SCH009 criticalPath make-no-result-value.ozen:2:8-2:12 args=["180 s"]: The critical path is 180 s
 --> make-no-result-value.ozen:2
  | recipe main {
  |        ^~~~
-error TYP015 type make-no-result-value.ozen:8:16-8:28 args=["Value", "Nothing"]: type
+error TYP015 type make-no-result-value.ozen:8:16-8:28 args=["Value", "Nothing"]: The types differ (Value and Nothing)
 --> make-no-result-value.ozen:8
  |   let result = discard(egg)
  |                ^~~~~~~~~~~~

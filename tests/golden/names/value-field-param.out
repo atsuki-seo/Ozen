@@ -1,8 +1,8 @@
-info SCH009 criticalPath value-field-param.ozen:1:8-1:13 args=["180 s"]: critical path
+info SCH009 criticalPath value-field-param.ozen:1:8-1:13 args=["180 s"]: The critical path is 180 s
 --> value-field-param.ozen:1
  | recipe salad(servings: 2) {
  |        ^~~~~
-error NAM021 valueField value-field-param.ozen:3:15-3:29 args=["servings", "count"]: value field
+error NAM021 valueField value-field-param.ozen:3:15-3:29 args=["servings", "count"]: servings has no field count
 --> value-field-param.ozen:3
  |   let count = servings.count
  |               ^~~~~~~~~~~~~~

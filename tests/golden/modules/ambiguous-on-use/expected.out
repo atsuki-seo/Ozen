@@ -1,8 +1,8 @@
-info SCH009 criticalPath main.ozen:3:8-3:13 args=["30 s"]: critical path
+info SCH009 criticalPath main.ozen:3:8-3:13 args=["30 s"]: The critical path is 30 s
 --> main.ozen:3
  | recipe gohan {
  |        ^~~~~
-error NAM002 ambiguous main.ozen:6:17-6:21 args=["stir", "book.a", "book.b"]: ambiguous
+error NAM002 ambiguous main.ozen:6:17-6:21 args=["stir", "book.a", "book.b"]: stir is defined in both book.a and book.b
 --> main.ozen:6
  |   let stirred = stir(rice)
  |                 ^~~~

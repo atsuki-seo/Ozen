@@ -1,306 +1,306 @@
-error NAM014 duplicateArgument tea.ozen:6:3-6:11 args=["TeaOptions", "sugar"]: duplicate argument
+error NAM014 duplicateArgument tea.ozen:6:3-6:11 args=["TeaOptions", "sugar"]: sugar of TeaOptions is written twice
 --> tea.ozen:6
  |   sugar: 2
  |   ^~~~~~~~
-info SCH009 criticalPath tea.ozen:8:8-8:11 args=["600 s"]: critical path
+info SCH009 criticalPath tea.ozen:8:8-8:11 args=["600 s"]: The critical path is 600 s
 --> tea.ozen:8
  | recipe tea {
  |        ^~~
 result error errors=1 warnings=0 infos=1
 exit 1
-error NAM014 duplicateArgument opts.ozen:3:3-3:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:3:3-3:21 args=["Options", "diners"]: diners of Options is written twice
 --> opts.ozen:3
  |   diners: [Diner {}]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:5:3-5:11 args=["Options", "cooks"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:5:3-5:11 args=["Options", "cooks"]: cooks of Options is written twice
 --> opts.ozen:5
  |   cooks: 2
  |   ^~~~~~~~
-error NAM014 duplicateArgument opts.ozen:7:3-7:14 args=["Options", "servings"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:7:3-7:14 args=["Options", "servings"]: servings of Options is written twice
 --> opts.ozen:7
  |   servings: 3
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:9:3-9:18 args=["Options", "serveAt"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:9:3-9:18 args=["Options", "serveAt"]: serveAt of Options is written twice
 --> opts.ozen:9
  |   serveAt: 90 min
  |   ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:11:3-11:21 args=["Options", "cleanup"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:11:3-11:21 args=["Options", "cleanup"]: cleanup of Options is written twice
 --> opts.ozen:11
  |   cleanup: afterMeal
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:13:3-13:24 args=["Options", "prefer"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:13:3-13:24 args=["Options", "prefer"]: prefer of Options is written twice
 --> opts.ozen:13
  |   prefer: [lessWaiting]
  |   ^~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:15:3-15:13 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:15:3-15:13 args=["Options", "strict"]: strict of Options is written twice
 --> opts.ozen:15
  |   strict: on
  |   ^~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:17:3-17:17 args=["Options", "estimates"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:17:3-17:17 args=["Options", "estimates"]: estimates of Options is written twice
 --> opts.ozen:17
  |   estimates: off
  |   ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:19:3-19:19 args=["Options", "longWait"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:19:3-19:19 args=["Options", "longWait"]: longWait of Options is written twice
 --> opts.ozen:19
  |   longWait: 40 min
  |   ^~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:21:3-21:23 args=["Options", "allow"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:21:3-21:23 args=["Options", "allow"]: allow of Options is written twice
 --> opts.ozen:21
  |   allow: [vagueAmount]
  |   ^~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:23:3-23:21 args=["Options", "warn"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:23:3-23:21 args=["Options", "warn"]: warn of Options is written twice
 --> opts.ozen:23
  |   warn: [effectLost]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:25:3-25:24 args=["Options", "deny"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:25:3-25:24 args=["Options", "deny"]: deny of Options is written twice
 --> opts.ozen:25
  |   deny: [stateRequired]
  |   ^~~~~~~~~~~~~~~~~~~~~
 result error errors=12 warnings=0 infos=0
 exit 1
-error NAM014 duplicateArgument tea.ozen:6:3-6:11 args=["TeaOptions", "sugar"]: duplicate argument
+error NAM014 duplicateArgument tea.ozen:6:3-6:11 args=["TeaOptions", "sugar"]: sugar of TeaOptions is written twice
 --> tea.ozen:6
  |   sugar: 2
  |   ^~~~~~~~
-error SAF008 safetyUnknown <options>:1:9-1:14 args=["diners", "NAM014"]: safety unknown
+error SAF008 safetyUnknown <options>:1:9-1:14 args=["diners", "NAM014"]: The safety of diners cannot be checked because of the error NAM014; fix that error
 --> <options>:1
  | options lunch {
  |         ^~~~~
-error NAM014 duplicateArgument <options>:3:3-3:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument <options>:3:3-3:21 args=["Options", "diners"]: diners of Options is written twice
 --> <options>:3
  |   diners: [Diner {}]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:5:3-5:11 args=["Options", "cooks"]: duplicate argument
+error NAM014 duplicateArgument <options>:5:3-5:11 args=["Options", "cooks"]: cooks of Options is written twice
 --> <options>:5
  |   cooks: 2
  |   ^~~~~~~~
-error NAM014 duplicateArgument <options>:7:3-7:14 args=["Options", "servings"]: duplicate argument
+error NAM014 duplicateArgument <options>:7:3-7:14 args=["Options", "servings"]: servings of Options is written twice
 --> <options>:7
  |   servings: 3
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument <options>:9:3-9:18 args=["Options", "serveAt"]: duplicate argument
+error NAM014 duplicateArgument <options>:9:3-9:18 args=["Options", "serveAt"]: serveAt of Options is written twice
 --> <options>:9
  |   serveAt: 90 min
  |   ^~~~~~~~~~~~~~~
-warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: option level
+warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> <options>:10
  |   cleanup: none
  |            ^~~~
-error NAM014 duplicateArgument <options>:11:3-11:21 args=["Options", "cleanup"]: duplicate argument
+error NAM014 duplicateArgument <options>:11:3-11:21 args=["Options", "cleanup"]: cleanup of Options is written twice
 --> <options>:11
  |   cleanup: afterMeal
  |   ^~~~~~~~~~~~~~~~~~
-warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: option level
+warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> <options>:11
  |   cleanup: afterMeal
  |            ^~~~~~~~~
-error NAM014 duplicateArgument <options>:13:3-13:24 args=["Options", "prefer"]: duplicate argument
+error NAM014 duplicateArgument <options>:13:3-13:24 args=["Options", "prefer"]: prefer of Options is written twice
 --> <options>:13
  |   prefer: [lessWaiting]
  |   ^~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:15:3-15:13 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument <options>:15:3-15:13 args=["Options", "strict"]: strict of Options is written twice
 --> <options>:15
  |   strict: on
  |   ^~~~~~~~~~
-error NAM014 duplicateArgument <options>:17:3-17:17 args=["Options", "estimates"]: duplicate argument
+error NAM014 duplicateArgument <options>:17:3-17:17 args=["Options", "estimates"]: estimates of Options is written twice
 --> <options>:17
  |   estimates: off
  |   ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:19:3-19:19 args=["Options", "longWait"]: duplicate argument
+error NAM014 duplicateArgument <options>:19:3-19:19 args=["Options", "longWait"]: longWait of Options is written twice
 --> <options>:19
  |   longWait: 40 min
  |   ^~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:21:3-21:23 args=["Options", "allow"]: duplicate argument
+error NAM014 duplicateArgument <options>:21:3-21:23 args=["Options", "allow"]: allow of Options is written twice
 --> <options>:21
  |   allow: [vagueAmount]
  |   ^~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:23:3-23:21 args=["Options", "warn"]: duplicate argument
+error NAM014 duplicateArgument <options>:23:3-23:21 args=["Options", "warn"]: warn of Options is written twice
 --> <options>:23
  |   warn: [effectLost]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:25:3-25:24 args=["Options", "deny"]: duplicate argument
+error NAM014 duplicateArgument <options>:25:3-25:24 args=["Options", "deny"]: deny of Options is written twice
 --> <options>:25
  |   deny: [stateRequired]
  |   ^~~~~~~~~~~~~~~~~~~~~
 result error errors=14 warnings=2 infos=0
 exit 1
-error NAM014 duplicateArgument tea.ozen:6:3-6:11 args=["TeaOptions", "sugar"]: duplicate argument
+error NAM014 duplicateArgument tea.ozen:6:3-6:11 args=["TeaOptions", "sugar"]: sugar of TeaOptions is written twice
 --> tea.ozen:6
  |   sugar: 2
  |   ^~~~~~~~
-error SAF008 safetyUnknown <options>:1:9-1:14 args=["diners", "NAM014"]: safety unknown
+error SAF008 safetyUnknown <options>:1:9-1:14 args=["diners", "NAM014"]: The safety of diners cannot be checked because of the error NAM014; fix that error
 --> <options>:1
  | options lunch {
  |         ^~~~~
-error NAM014 duplicateArgument <options>:3:3-3:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument <options>:3:3-3:21 args=["Options", "diners"]: diners of Options is written twice
 --> <options>:3
  |   diners: [Diner {}]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:5:3-5:11 args=["Options", "cooks"]: duplicate argument
+error NAM014 duplicateArgument <options>:5:3-5:11 args=["Options", "cooks"]: cooks of Options is written twice
 --> <options>:5
  |   cooks: 2
  |   ^~~~~~~~
-error NAM014 duplicateArgument <options>:7:3-7:14 args=["Options", "servings"]: duplicate argument
+error NAM014 duplicateArgument <options>:7:3-7:14 args=["Options", "servings"]: servings of Options is written twice
 --> <options>:7
  |   servings: 3
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument <options>:9:3-9:18 args=["Options", "serveAt"]: duplicate argument
+error NAM014 duplicateArgument <options>:9:3-9:18 args=["Options", "serveAt"]: serveAt of Options is written twice
 --> <options>:9
  |   serveAt: 90 min
  |   ^~~~~~~~~~~~~~~
-warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: option level
+warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> <options>:10
  |   cleanup: none
  |            ^~~~
-error NAM014 duplicateArgument <options>:11:3-11:21 args=["Options", "cleanup"]: duplicate argument
+error NAM014 duplicateArgument <options>:11:3-11:21 args=["Options", "cleanup"]: cleanup of Options is written twice
 --> <options>:11
  |   cleanup: afterMeal
  |   ^~~~~~~~~~~~~~~~~~
-warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: option level
+warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> <options>:11
  |   cleanup: afterMeal
  |            ^~~~~~~~~
-error NAM014 duplicateArgument <options>:13:3-13:24 args=["Options", "prefer"]: duplicate argument
+error NAM014 duplicateArgument <options>:13:3-13:24 args=["Options", "prefer"]: prefer of Options is written twice
 --> <options>:13
  |   prefer: [lessWaiting]
  |   ^~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:15:3-15:13 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument <options>:15:3-15:13 args=["Options", "strict"]: strict of Options is written twice
 --> <options>:15
  |   strict: on
  |   ^~~~~~~~~~
-error NAM014 duplicateArgument <options>:17:3-17:17 args=["Options", "estimates"]: duplicate argument
+error NAM014 duplicateArgument <options>:17:3-17:17 args=["Options", "estimates"]: estimates of Options is written twice
 --> <options>:17
  |   estimates: off
  |   ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:19:3-19:19 args=["Options", "longWait"]: duplicate argument
+error NAM014 duplicateArgument <options>:19:3-19:19 args=["Options", "longWait"]: longWait of Options is written twice
 --> <options>:19
  |   longWait: 40 min
  |   ^~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:21:3-21:23 args=["Options", "allow"]: duplicate argument
+error NAM014 duplicateArgument <options>:21:3-21:23 args=["Options", "allow"]: allow of Options is written twice
 --> <options>:21
  |   allow: [vagueAmount]
  |   ^~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:23:3-23:21 args=["Options", "warn"]: duplicate argument
+error NAM014 duplicateArgument <options>:23:3-23:21 args=["Options", "warn"]: warn of Options is written twice
 --> <options>:23
  |   warn: [effectLost]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument <options>:25:3-25:24 args=["Options", "deny"]: duplicate argument
+error NAM014 duplicateArgument <options>:25:3-25:24 args=["Options", "deny"]: deny of Options is written twice
 --> <options>:25
  |   deny: [stateRequired]
  |   ^~~~~~~~~~~~~~~~~~~~~
 result error errors=14 warnings=2 infos=0
 exit 1
-error NAM014 duplicateArgument opts.ozen:3:3-3:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:3:3-3:21 args=["Options", "diners"]: diners of Options is written twice
 --> opts.ozen:3
  |   diners: [Diner {}]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:5:3-5:11 args=["Options", "cooks"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:5:3-5:11 args=["Options", "cooks"]: cooks of Options is written twice
 --> opts.ozen:5
  |   cooks: 2
  |   ^~~~~~~~
-error NAM014 duplicateArgument opts.ozen:7:3-7:14 args=["Options", "servings"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:7:3-7:14 args=["Options", "servings"]: servings of Options is written twice
 --> opts.ozen:7
  |   servings: 3
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:9:3-9:18 args=["Options", "serveAt"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:9:3-9:18 args=["Options", "serveAt"]: serveAt of Options is written twice
 --> opts.ozen:9
  |   serveAt: 90 min
  |   ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:11:3-11:21 args=["Options", "cleanup"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:11:3-11:21 args=["Options", "cleanup"]: cleanup of Options is written twice
 --> opts.ozen:11
  |   cleanup: afterMeal
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:13:3-13:24 args=["Options", "prefer"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:13:3-13:24 args=["Options", "prefer"]: prefer of Options is written twice
 --> opts.ozen:13
  |   prefer: [lessWaiting]
  |   ^~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:15:3-15:13 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:15:3-15:13 args=["Options", "strict"]: strict of Options is written twice
 --> opts.ozen:15
  |   strict: on
  |   ^~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:17:3-17:17 args=["Options", "estimates"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:17:3-17:17 args=["Options", "estimates"]: estimates of Options is written twice
 --> opts.ozen:17
  |   estimates: off
  |   ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:19:3-19:19 args=["Options", "longWait"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:19:3-19:19 args=["Options", "longWait"]: longWait of Options is written twice
 --> opts.ozen:19
  |   longWait: 40 min
  |   ^~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:21:3-21:23 args=["Options", "allow"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:21:3-21:23 args=["Options", "allow"]: allow of Options is written twice
 --> opts.ozen:21
  |   allow: [vagueAmount]
  |   ^~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:23:3-23:21 args=["Options", "warn"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:23:3-23:21 args=["Options", "warn"]: warn of Options is written twice
 --> opts.ozen:23
  |   warn: [effectLost]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:25:3-25:24 args=["Options", "deny"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:25:3-25:24 args=["Options", "deny"]: deny of Options is written twice
 --> opts.ozen:25
  |   deny: [stateRequired]
  |   ^~~~~~~~~~~~~~~~~~~~~
-warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: option level
+warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> <options>:10
  |   cleanup: none
  |            ^~~~
-warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: option level
+warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> <options>:11
  |   cleanup: afterMeal
  |            ^~~~~~~~~
 result error errors=12 warnings=2 infos=0
 exit 1
-error NAM014 duplicateArgument opts.ozen:3:3-3:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:3:3-3:21 args=["Options", "diners"]: diners of Options is written twice
 --> opts.ozen:3
  |   diners: [Diner {}]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:5:3-5:11 args=["Options", "cooks"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:5:3-5:11 args=["Options", "cooks"]: cooks of Options is written twice
 --> opts.ozen:5
  |   cooks: 2
  |   ^~~~~~~~
-error NAM014 duplicateArgument opts.ozen:7:3-7:14 args=["Options", "servings"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:7:3-7:14 args=["Options", "servings"]: servings of Options is written twice
 --> opts.ozen:7
  |   servings: 3
  |   ^~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:9:3-9:18 args=["Options", "serveAt"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:9:3-9:18 args=["Options", "serveAt"]: serveAt of Options is written twice
 --> opts.ozen:9
  |   serveAt: 90 min
  |   ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:11:3-11:21 args=["Options", "cleanup"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:11:3-11:21 args=["Options", "cleanup"]: cleanup of Options is written twice
 --> opts.ozen:11
  |   cleanup: afterMeal
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:13:3-13:24 args=["Options", "prefer"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:13:3-13:24 args=["Options", "prefer"]: prefer of Options is written twice
 --> opts.ozen:13
  |   prefer: [lessWaiting]
  |   ^~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:15:3-15:13 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:15:3-15:13 args=["Options", "strict"]: strict of Options is written twice
 --> opts.ozen:15
  |   strict: on
  |   ^~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:17:3-17:17 args=["Options", "estimates"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:17:3-17:17 args=["Options", "estimates"]: estimates of Options is written twice
 --> opts.ozen:17
  |   estimates: off
  |   ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:19:3-19:19 args=["Options", "longWait"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:19:3-19:19 args=["Options", "longWait"]: longWait of Options is written twice
 --> opts.ozen:19
  |   longWait: 40 min
  |   ^~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:21:3-21:23 args=["Options", "allow"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:21:3-21:23 args=["Options", "allow"]: allow of Options is written twice
 --> opts.ozen:21
  |   allow: [vagueAmount]
  |   ^~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:23:3-23:21 args=["Options", "warn"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:23:3-23:21 args=["Options", "warn"]: warn of Options is written twice
 --> opts.ozen:23
  |   warn: [effectLost]
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument opts.ozen:25:3-25:24 args=["Options", "deny"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:25:3-25:24 args=["Options", "deny"]: deny of Options is written twice
 --> opts.ozen:25
  |   deny: [stateRequired]
  |   ^~~~~~~~~~~~~~~~~~~~~
-warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: option level
+warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> <options>:10
  |   cleanup: none
  |            ^~~~
-warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: option level
+warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: The option cleanup has no effect without a kitchen
 --> <options>:11
  |   cleanup: afterMeal
  |            ^~~~~~~~~

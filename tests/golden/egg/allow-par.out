@@ -1,12 +1,12 @@
-info SCH009 criticalPath allow-par.ozen:4:8-4:18 args=["180 s"]: critical path
+info SCH009 criticalPath allow-par.ozen:4:8-4:18 args=["180 s"]: The critical path is 180 s
 --> allow-par.ozen:4
  | recipe coddledEgg {
  |        ^~~~~~~~~~
-warning SAF006 lightlyCooked allow-par.ozen:6:17-6:30 args=["Egg"]: lightly cooked
+warning SAF006 lightlyCooked allow-par.ozen:6:17-6:30 args=["Egg"]: The Egg is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 --> allow-par.ozen:6
  |   let coddled = egg |> coddle @allow(lightlyCooked)
  |                 ^~~~~~~~~~~~~
-info SAF002 fixedSeverity allow-par.ozen:6:31-6:52 args=["lightlyCooked"]: fixed severity
+info SAF002 fixedSeverity allow-par.ozen:6:31-6:52 args=["lightlyCooked"]: The severity of lightlyCooked cannot be changed
 --> allow-par.ozen:6
  |   let coddled = egg |> coddle @allow(lightlyCooked)
  |                               ^~~~~~~~~~~~~~~~~~~~~

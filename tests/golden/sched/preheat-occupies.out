@@ -7,7 +7,7 @@ schedule gratinAndNaan level=2 cooks=2
   3600..3600 (3600) %7 combine unattended
   3600..3660 (3660) %8 rest unattended
   total 3660
-error SAF007 soilServed preheat-occupies.ozen:28:16-28:45 args=["Potato"]: soil served
+error SAF007 soilServed preheat-occupies.ozen:28:16-28:45 args=["Potato"]: The Potato still has soil on it; wash or peel it before serving
 --> preheat-occupies.ozen:28
  |   let rested = rest([baked, crisped], 1 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-info SCH009 criticalPath list-fail.ozen:5:8-5:20 args=["180 s"]: critical path
+info SCH009 criticalPath list-fail.ozen:5:8-5:20 args=["180 s"]: The critical path is 180 s
 --> list-fail.ozen:5
  | recipe vegetableCup {
  |        ^~~~~~~~~~~~
-error SAF007 soilServed list-fail.ozen:11:16-11:38 args=["Carrot"]: soil served
+error SAF007 soilServed list-fail.ozen:11:16-11:38 args=["Carrot"]: The Carrot still has soil on it; wash or peel it before serving
 --> list-fail.ozen:11
  |   let filled = fill([carrot, peeled])
  |                ^~~~~~~~~~~~~~~~~~~~~~
-error TYP006 stateRequired list-fail.ozen:11:30-11:36 args=["fill", "x", "peeled"]: state required
+error TYP006 stateRequired list-fail.ozen:11:30-11:36 args=["fill", "x", "peeled"]: peeled is not in the state that fill needs for x
 --> list-fail.ozen:11
  |   let filled = fill([carrot, peeled])
  |                              ^~~~~~

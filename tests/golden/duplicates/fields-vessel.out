@@ -1,8 +1,8 @@
-info NAM006 localOverride fields-vessel.ozen:3:1-6:2 args=["Platter", "std.prelude"]: local override
+info NAM006 localOverride fields-vessel.ozen:3:1-6:2 args=["Platter", "std.prelude"]: Platter overrides the definition from std.prelude
 --> fields-vessel.ozen:3
  | vessel Platter : FlatPlate {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-vessel.ozen:5:3-5:26 args=["Platter", "meta"]: duplicate argument
+error NAM014 duplicateArgument fields-vessel.ozen:5:3-5:26 args=["Platter", "meta"]: meta of Platter is written twice
 --> fields-vessel.ozen:5
  |   meta { note: "second" }
  |   ^~~~~~~~~~~~~~~~~~~~~~~

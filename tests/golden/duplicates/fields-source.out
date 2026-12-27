@@ -1,28 +1,28 @@
-error NAM014 duplicateArgument fields-source.ozen:5:3-5:18 args=["fieldNotes", "kind"]: duplicate argument
+error NAM014 duplicateArgument fields-source.ozen:5:3-5:18 args=["fieldNotes", "kind"]: kind of fieldNotes is written twice
 --> fields-source.ozen:5
  |   kind: secondary
  |   ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-source.ozen:7:3-7:22 args=["fieldNotes", "title"]: duplicate argument
+error NAM014 duplicateArgument fields-source.ozen:7:3-7:22 args=["fieldNotes", "title"]: title of fieldNotes is written twice
 --> fields-source.ozen:7
  |   title: "More notes"
  |   ^~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-source.ozen:9:3-9:20 args=["fieldNotes", "publisher"]: duplicate argument
+error NAM014 duplicateArgument fields-source.ozen:9:3-9:20 args=["fieldNotes", "publisher"]: publisher of fieldNotes is written twice
 --> fields-source.ozen:9
  |   publisher: "Away"
  |   ^~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-source.ozen:11:3-11:31 args=["fieldNotes", "url"]: duplicate argument
+error NAM014 duplicateArgument fields-source.ozen:11:3-11:31 args=["fieldNotes", "url"]: url of fieldNotes is written twice
 --> fields-source.ozen:11
  |   url: "https://example.com/b"
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-source.ozen:13:3-13:26 args=["fieldNotes", "retrieved"]: duplicate argument
+error NAM014 duplicateArgument fields-source.ozen:13:3-13:26 args=["fieldNotes", "retrieved"]: retrieved of fieldNotes is written twice
 --> fields-source.ozen:13
  |   retrieved: "2026-02-01"
  |   ^~~~~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-source.ozen:15:3-15:21 args=["fieldNotes", "location"]: duplicate argument
+error NAM014 duplicateArgument fields-source.ozen:15:3-15:21 args=["fieldNotes", "location"]: location of fieldNotes is written twice
 --> fields-source.ozen:15
  |   location: "page 2"
  |   ^~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-source.ozen:17:3-17:18 args=["fieldNotes", "quote"]: duplicate argument
+error NAM014 duplicateArgument fields-source.ozen:17:3-17:18 args=["fieldNotes", "quote"]: quote of fieldNotes is written twice
 --> fields-source.ozen:17
  |   quote: "second"
  |   ^~~~~~~~~~~~~~~

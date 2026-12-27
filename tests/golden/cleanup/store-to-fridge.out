@@ -3,7 +3,7 @@ schedule gohan level=2 cooks=1
   0..600 (600) %4 steep unattended [sink#1]
   600..660 (618) %3 store by cook1 [fridge#1]
   total 660
-error SAF001 undercooked store-to-fridge.ozen:17:17-17:31 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked store-to-fridge.ozen:17:17-17:31 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> store-to-fridge.ozen:17
  |   let steeped = steep(portion)
  |                 ^~~~~~~~~~~~~~

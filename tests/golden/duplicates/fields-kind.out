@@ -1,12 +1,12 @@
-error NAM014 duplicateArgument fields-kind.ozen:5:3-5:17 args=["Griddle", "abstract"]: duplicate argument
+error NAM014 duplicateArgument fields-kind.ozen:5:3-5:17 args=["Griddle", "abstract"]: abstract of Griddle is written twice
 --> fields-kind.ozen:5
  |   abstract: true
  |   ^~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-kind.ozen:9:3-11:4 args=["Griddle", "props"]: duplicate argument
+error NAM014 duplicateArgument fields-kind.ozen:9:3-11:4 args=["Griddle", "props"]: props of Griddle is written twice
 --> fields-kind.ozen:9
  |   props {
  |   ^~~~~~~
-error NAM014 duplicateArgument fields-kind.ozen:13:3-13:26 args=["Griddle", "meta"]: duplicate argument
+error NAM014 duplicateArgument fields-kind.ozen:13:3-13:26 args=["Griddle", "meta"]: meta of Griddle is written twice
 --> fields-kind.ozen:13
  |   meta { note: "second" }
  |   ^~~~~~~~~~~~~~~~~~~~~~~

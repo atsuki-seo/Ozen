@@ -1,4 +1,4 @@
-error TYP001 dimension unitless-capacity.ozen:4:48-4:51 args=["Dimensionless", "Volume"]: dimension
+error TYP001 dimension unitless-capacity.ozen:4:48-4:51 args=["Dimensionless", "Volume"]: The dimensions differ (Dimensionless and Volume)
 --> unitless-capacity.ozen:4
  |     deepPlate: DeepPlate { count: 4, capacity: 500 }
  |                                                ^~~

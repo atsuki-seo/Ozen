@@ -1,83 +1,83 @@
-error NAM001 undefined main.ozen:1:18-1:27 args=["waitLimit"]: undefined
+error NAM001 undefined main.ozen:1:18-1:27 args=["waitLimit"]: waitLimit is not defined
 --> main.ozen:1
  | property limit = waitLimit
  |                  ^~~~~~~~~
-error NAM001 undefined main.ozen:2:17-2:25 args=["riseTime"]: undefined
+error NAM001 undefined main.ozen:2:17-2:25 args=["riseTime"]: riseTime is not defined
 --> main.ozen:2
  | property rise = riseTime
  |                 ^~~~~~~~
-error NAM001 undefined main.ozen:3:17-3:32 args=["evaporationRate"]: undefined
+error NAM001 undefined main.ozen:3:17-3:32 args=["evaporationRate"]: evaporationRate is not defined
 --> main.ozen:3
  | property mine = evaporationRate
  |                 ^~~~~~~~~~~~~~~
-error NAM001 undefined main.ozen:5:13-5:22 args=["waitLimit"]: undefined
+error NAM001 undefined main.ozen:5:13-5:22 args=["waitLimit"]: waitLimit is not defined
 --> main.ozen:5
  |   firmness: waitLimit = hard
  |             ^~~~~~~~~
-error NAM001 undefined main.ozen:10:37-10:63 args=["cdcPreventingFoodPoisoning"]: undefined
+error NAM001 undefined main.ozen:10:37-10:63 args=["cdcPreventingFoodPoisoning"]: cdcPreventingFoodPoisoning is not defined
 --> main.ozen:10
  |   props { density: 1.1 g/ml @source(cdcPreventingFoodPoisoning) }
  |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath main.ozen:12:8-12:12 args=["780 s"]: critical path
+info SCH009 criticalPath main.ozen:12:8-12:12 args=["780 s"]: The critical path is 780 s
 --> main.ozen:12
  | recipe soup {
  |        ^~~~
-error SAF008 safetyUnknown main.ozen:13:17-13:28 args=["Taro", "NAM001"]: safety unknown
+error SAF008 safetyUnknown main.ozen:13:17-13:28 args=["Taro", "NAM001"]: The safety of Taro cannot be checked because of the error NAM001; fix that error
 --> main.ozen:13
  |   ingredients { taro: 300 g }
  |                 ^~~~~~~~~~~
-info EST016 heatingNotJudged main.ozen:14:14-14:56 args=["simmer", "Taro", "done"]: heating not judged
+info EST016 heatingNotJudged main.ozen:14:14-14:56 args=["simmer", "Taro", "done"]: simmer is not checked against the estimates for Taro at done, for which they have no heating data; check that it is cooked through
 --> main.ozen:14
  |   let soft = taro |> cut(dice, 10 mm) |> simmer(10 min)
  |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST007 estimatesOverride own.ozen:1:1-1:38 args=["riseTime", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride own.ozen:1:1-1:38 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> own.ozen:1
  | property riseTime = { low: 10 min/L }
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST007 estimatesOverride own.ozen:2:1-2:61 args=["waitLimit", "estimates.prelude"]: estimates override
+info EST007 estimatesOverride own.ozen:2:1-2:61 args=["waitLimit", "estimates.prelude"]: The estimates of waitLimit here replace those of estimates.prelude
 --> own.ozen:2
  | property waitLimit = 1 h @source(cdcPreventingFoodPoisoning)
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error NAM001 undefined own.ozen:2:34-2:60 args=["cdcPreventingFoodPoisoning"]: undefined
+error NAM001 undefined own.ozen:2:34-2:60 args=["cdcPreventingFoodPoisoning"]: cdcPreventingFoodPoisoning is not defined
 --> own.ozen:2
  | property waitLimit = 1 h @source(cdcPreventingFoodPoisoning)
  |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info EST007 estimatesOverride sources.ozen:1:1-9:2 args=["cdcPreventingFoodPoisoning", "estimates.sources"]: estimates override
+info EST007 estimatesOverride sources.ozen:1:1-9:2 args=["cdcPreventingFoodPoisoning", "estimates.sources"]: The estimates of cdcPreventingFoodPoisoning here replace those of estimates.sources
 --> sources.ozen:1
  | source cdcPreventingFoodPoisoning {
  | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=7 warnings=0 infos=5
 exit 1
-error NAM001 undefined main.ozen:1:18-1:27 args=["waitLimit"]: undefined
+error NAM001 undefined main.ozen:1:18-1:27 args=["waitLimit"]: waitLimit is not defined
 --> main.ozen:1
  | property limit = waitLimit
  |                  ^~~~~~~~~
-error NAM001 undefined main.ozen:2:17-2:25 args=["riseTime"]: undefined
+error NAM001 undefined main.ozen:2:17-2:25 args=["riseTime"]: riseTime is not defined
 --> main.ozen:2
  | property rise = riseTime
  |                 ^~~~~~~~
-error NAM001 undefined main.ozen:3:17-3:32 args=["evaporationRate"]: undefined
+error NAM001 undefined main.ozen:3:17-3:32 args=["evaporationRate"]: evaporationRate is not defined
 --> main.ozen:3
  | property mine = evaporationRate
  |                 ^~~~~~~~~~~~~~~
-error NAM001 undefined main.ozen:5:13-5:22 args=["waitLimit"]: undefined
+error NAM001 undefined main.ozen:5:13-5:22 args=["waitLimit"]: waitLimit is not defined
 --> main.ozen:5
  |   firmness: waitLimit = hard
  |             ^~~~~~~~~
-error NAM001 undefined main.ozen:10:37-10:63 args=["cdcPreventingFoodPoisoning"]: undefined
+error NAM001 undefined main.ozen:10:37-10:63 args=["cdcPreventingFoodPoisoning"]: cdcPreventingFoodPoisoning is not defined
 --> main.ozen:10
  |   props { density: 1.1 g/ml @source(cdcPreventingFoodPoisoning) }
  |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH009 criticalPath main.ozen:12:8-12:12 args=["780 s"]: critical path
+info SCH009 criticalPath main.ozen:12:8-12:12 args=["780 s"]: The critical path is 780 s
 --> main.ozen:12
  | recipe soup {
  |        ^~~~
-error SAF008 safetyUnknown main.ozen:13:17-13:28 args=["Taro", "NAM001"]: safety unknown
+error SAF008 safetyUnknown main.ozen:13:17-13:28 args=["Taro", "NAM001"]: The safety of Taro cannot be checked because of the error NAM001; fix that error
 --> main.ozen:13
  |   ingredients { taro: 300 g }
  |                 ^~~~~~~~~~~
-error NAM001 undefined own.ozen:2:34-2:60 args=["cdcPreventingFoodPoisoning"]: undefined
+error NAM001 undefined own.ozen:2:34-2:60 args=["cdcPreventingFoodPoisoning"]: cdcPreventingFoodPoisoning is not defined
 --> own.ozen:2
  | property waitLimit = 1 h @source(cdcPreventingFoodPoisoning)
  |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,4 +1,4 @@
-info SCH009 criticalPath entry.ozen:8:8-8:13 args=["120 s"]: critical path
+info SCH009 criticalPath entry.ozen:8:8-8:13 args=["120 s"]: The critical path is 120 s
 --> entry.ozen:8
  | recipe whole(servings: 2) -> CutOnion {
  |        ^~~~~
@@ -6,11 +6,11 @@ warning OZN901 forMany entry.ozen:8:30-8:38: for many
 --> entry.ozen:8
  | recipe whole(servings: 2) -> CutOnion {
  |                              ^~~~~~~~
-error TYP019 outputMismatch entry.ozen:8:30-8:38 args=["whole", "Onion<skin: removed>"]: output mismatch
+error TYP019 outputMismatch entry.ozen:8:30-8:38 args=["whole", "Onion<skin: removed>"]: The output type of whole differs from its result (Onion<skin: removed>)
 --> entry.ozen:8
  | recipe whole(servings: 2) -> CutOnion {
  |                              ^~~~~~~~
-info SCH009 criticalPath entry.ozen:12:8-12:14 args=["300 s"]: critical path
+info SCH009 criticalPath entry.ozen:12:8-12:14 args=["300 s"]: The critical path is 300 s
 --> entry.ozen:12
  | recipe sliced(servings: 2) -> CutOnion {
  |        ^~~~~~
@@ -20,19 +20,19 @@ warning OZN901 forMany entry.ozen:12:31-12:39: for many
  |                               ^~~~~~~~
 result error errors=1 warnings=2 infos=2
 exit 1
-info ASM002 noPlating entry.ozen:12:8-12:14 args=["sliced"]: no plating
+info ASM002 noPlating entry.ozen:12:8-12:14 args=["sliced"]: sliced has no plating, so it is scheduled only up to cooking
 --> entry.ozen:12
  | recipe sliced(servings: 2) -> CutOnion {
  |        ^~~~~~
-info ASM004 unlimitedEquipment entry.ozen:12:8-12:14: unlimited equipment
+info ASM004 unlimitedEquipment entry.ozen:12:8-12:14: Without a kitchen, equipment and cooks were treated as unlimited
 --> entry.ozen:12
  | recipe sliced(servings: 2) -> CutOnion {
  |        ^~~~~~
-info ASM005 defaultServings entry.ozen:12:8-12:14 args=["2"]: default servings
+info ASM005 defaultServings entry.ozen:12:8-12:14 args=["2"]: No servings were given, so 2 were assumed
 --> entry.ozen:12
  | recipe sliced(servings: 2) -> CutOnion {
  |        ^~~~~~
-info SCH009 criticalPath entry.ozen:12:8-12:14 args=["300 s"]: critical path
+info SCH009 criticalPath entry.ozen:12:8-12:14 args=["300 s"]: The critical path is 300 s
 --> entry.ozen:12
  | recipe sliced(servings: 2) -> CutOnion {
  |        ^~~~~~
@@ -40,29 +40,29 @@ warning OZN901 forMany entry.ozen:12:31-12:39: for many
 --> entry.ozen:12
  | recipe sliced(servings: 2) -> CutOnion {
  |                               ^~~~~~~~
-info ASM007 provisionalValue entry.ozen:14:13-14:47 args=["cut"]: provisional value
+info ASM007 provisionalValue entry.ozen:14:13-14:47 args=["cut"]: The time to cut is a provisional value
 --> entry.ozen:14
  |   let cut = onion |> peel |> cut(style: slice)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue entry.ozen:14:13-14:26 args=["peel"]: provisional value
+info ASM007 provisionalValue entry.ozen:14:13-14:26 args=["peel"]: The time to peel is a provisional value
 --> entry.ozen:14
  |   let cut = onion |> peel |> cut(style: slice)
  |             ^~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=6
 exit 0
-info ASM002 noPlating entry.ozen:12:8-12:14 args=["sliced"]: no plating
+info ASM002 noPlating entry.ozen:12:8-12:14 args=["sliced"]: sliced has no plating, so it is scheduled only up to cooking
 --> entry.ozen:12
  | recipe sliced(servings: 2) -> CutOnion {
  |        ^~~~~~
-info ASM004 unlimitedEquipment entry.ozen:12:8-12:14: unlimited equipment
+info ASM004 unlimitedEquipment entry.ozen:12:8-12:14: Without a kitchen, equipment and cooks were treated as unlimited
 --> entry.ozen:12
  | recipe sliced(servings: 2) -> CutOnion {
  |        ^~~~~~
-info ASM007 provisionalValue entry.ozen:14:13-14:47 args=["cut"]: provisional value
+info ASM007 provisionalValue entry.ozen:14:13-14:47 args=["cut"]: The time to cut is a provisional value
 --> entry.ozen:14
  |   let cut = onion |> peel |> cut(style: slice)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info ASM007 provisionalValue entry.ozen:14:13-14:26 args=["peel"]: provisional value
+info ASM007 provisionalValue entry.ozen:14:13-14:26 args=["peel"]: The time to peel is a provisional value
 --> entry.ozen:14
  |   let cut = onion |> peel |> cut(style: slice)
  |             ^~~~~~~~~~~~~

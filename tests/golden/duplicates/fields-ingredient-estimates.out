@@ -1,27 +1,27 @@
-error NAM014 duplicateArgument fields-ingredient-estimates.ozen:9:5-9:20 args=["Daikon", "thickness"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-estimates.ozen:9:5-9:20 args=["Daikon", "thickness"]: thickness of Daikon is written twice
 --> fields-ingredient-estimates.ozen:9
  |     thickness: 3 cm
  |     ^~~~~~~~~~~~~~~
-warning EST009 incompleteModel fields-ingredient-estimates.ozen:11:7-11:13 args=["Daikon", "simmer", "heatUp"]: incomplete model
+warning EST009 incompleteModel fields-ingredient-estimates.ozen:11:7-11:13 args=["Daikon", "simmer", "heatUp"]: The estimates of Daikon for simmer have no heatUp, so this ingredient has no estimates
 --> fields-ingredient-estimates.ozen:11
  |       simmer {
  |       ^~~~~~
-error NAM014 duplicateArgument fields-ingredient-estimates.ozen:15:5-19:6 args=["Daikon", "heating"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-estimates.ozen:15:5-19:6 args=["Daikon", "heating"]: heating of Daikon is written twice
 --> fields-ingredient-estimates.ozen:15
  |     heating {
  |     ^~~~~~~~~
-warning EST009 incompleteModel fields-ingredient-estimates.ozen:16:7-16:13 args=["Daikon", "simmer", "heatUp"]: incomplete model
+warning EST009 incompleteModel fields-ingredient-estimates.ozen:16:7-16:13 args=["Daikon", "simmer", "heatUp"]: The estimates of Daikon for simmer have no heatUp, so this ingredient has no estimates
 --> fields-ingredient-estimates.ozen:16
  |       simmer {
  |       ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=2 infos=0
 exit 1
-error NAM014 duplicateArgument fields-ingredient-estimates.ozen:9:5-9:20 args=["Daikon", "thickness"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-estimates.ozen:9:5-9:20 args=["Daikon", "thickness"]: thickness of Daikon is written twice
 --> fields-ingredient-estimates.ozen:9
  |     thickness: 3 cm
  |     ^~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-ingredient-estimates.ozen:15:5-19:6 args=["Daikon", "heating"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-estimates.ozen:15:5-19:6 args=["Daikon", "heating"]: heating of Daikon is written twice
 --> fields-ingredient-estimates.ozen:15
  |     heating {
  |     ^~~~~~~~~

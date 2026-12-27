@@ -1,30 +1,30 @@
-error NAM001 undefined a.ozen:5:23-5:37 args=["Alergen", "Allergen"]: undefined
+error NAM001 undefined a.ozen:5:23-5:37 args=["Alergen", "Allergen"]: Alergen is not defined; did you mean Allergen?
 --> a.ozen:5
  | trait Gluten : Baked, Alergen<wheat>
  |                       ^~~~~~~~~~~~~~
-error TYP035 traitArgumentIgnored a.ozen:5:30-5:37 args=["Alergen", "<wheat>"]: trait argument ignored
+error TYP035 traitArgumentIgnored a.ozen:5:30-5:37 args=["Alergen", "<wheat>"]: The arguments <wheat> of Alergen are not read, since Alergen declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…>
 --> a.ozen:5
  | trait Gluten : Baked, Alergen<wheat>
  |                              ^~~~~~~
-error TYP029 declarationKind b.ozen:3:11-3:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+error TYP029 declarationKind b.ozen:3:11-3:15 args=["Naan", "dirt", "ingredient"]: Naan (ingredient) cannot be written here; this position takes: dirt
 --> b.ozen:3
  |   leaves: Naan
  |           ^~~~
-info SCH009 criticalPath main.ozen:2:8-2:18 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:2:8-2:18 args=["180 s"]: The critical path is 180 s
 --> main.ozen:2
  | recipe rollSlices {
  |        ^~~~~~~~~~
-error SAF008 safetyUnknown main.ozen:4:5-4:21 args=["Roll", "NAM001"]: safety unknown
+error SAF008 safetyUnknown main.ozen:4:5-4:21 args=["Roll", "NAM001"]: The safety of Roll cannot be checked because of the error NAM001; fix that error
 --> main.ozen:4
  |     roll: Roll 1 pcs
  |     ^~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=1
 exit 1
-info SCH009 criticalPath main.ozen:2:8-2:18 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:2:8-2:18 args=["180 s"]: The critical path is 180 s
 --> main.ozen:2
  | recipe rollSlices {
  |        ^~~~~~~~~~
-error SAF008 safetyUnknown main.ozen:4:5-4:21 args=["Roll", "NAM001"]: safety unknown
+error SAF008 safetyUnknown main.ozen:4:5-4:21 args=["Roll", "NAM001"]: The safety of Roll cannot be checked because of the error NAM001; fix that error
 --> main.ozen:4
  |     roll: Roll 1 pcs
  |     ^~~~~~~~~~~~~~~~

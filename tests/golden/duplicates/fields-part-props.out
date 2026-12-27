@@ -1,20 +1,20 @@
-error NAM014 duplicateArgument fields-part-props.ozen:10:9-10:20 args=["Squash", "yield"]: duplicate argument
+error NAM014 duplicateArgument fields-part-props.ozen:10:9-10:20 args=["Squash", "yield"]: yield of Squash is written twice
 --> fields-part-props.ozen:10
  |         yield: 80 %
  |         ^~~~~~~~~~~
-error NAM014 duplicateArgument fields-part-props.ozen:12:9-12:21 args=["Squash", "refuse"]: duplicate argument
+error NAM014 duplicateArgument fields-part-props.ozen:12:9-12:21 args=["Squash", "refuse"]: refuse of Squash is written twice
 --> fields-part-props.ozen:12
  |         refuse: 10 %
  |         ^~~~~~~~~~~~
-error NAM014 duplicateArgument fields-part-props.ozen:14:9-14:26 args=["Squash", "density"]: duplicate argument
+error NAM014 duplicateArgument fields-part-props.ozen:14:9-14:26 args=["Squash", "density"]: density of Squash is written twice
 --> fields-part-props.ozen:14
  |         density: 1.1 g/ml
  |         ^~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-part-props.ozen:16:9-16:29 args=["Squash", "unitWeight"]: duplicate argument
+error NAM014 duplicateArgument fields-part-props.ozen:16:9-16:29 args=["Squash", "unitWeight"]: unitWeight of Squash is written twice
 --> fields-part-props.ozen:16
  |         unitWeight: 60 g/pcs
  |         ^~~~~~~~~~~~~~~~~~~~
-error NAM014 duplicateArgument fields-part-props.ozen:18:9-18:26 args=["Squash", "minDoneness"]: duplicate argument
+error NAM014 duplicateArgument fields-part-props.ozen:18:9-18:26 args=["Squash", "minDoneness"]: minDoneness of Squash is written twice
 --> fields-part-props.ozen:18
  |         minDoneness: done
  |         ^~~~~~~~~~~~~~~~~

@@ -1,12 +1,12 @@
-info ASM004 unlimitedEquipment allergy-plain.ozen:2:6-2:12: unlimited equipment
+info ASM004 unlimitedEquipment allergy-plain.ozen:2:6-2:12: Without a kitchen, equipment and cooks were treated as unlimited
 --> allergy-plain.ozen:2
  | menu dinner(people: 2) {
  |      ^~~~~~
-info ASM007 provisionalValue allergy-plain.ozen:5:5-5:39 args=["plate"]: provisional value
+info ASM007 provisionalValue allergy-plain.ozen:5:5-5:39 args=["plate"]: The time to plate is a provisional value
 --> allergy-plain.ozen:5
  |     plate perPerson on Glass { drink }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error SAF004 allergen allergy-plain.ozen:5:5-5:39 args=["milk", "drink"]: allergen
+error SAF004 allergen allergy-plain.ozen:5:5-5:39 args=["milk", "drink"]: milk may get mixed in
 --> allergy-plain.ozen:5
  |     plate perPerson on Glass { drink }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

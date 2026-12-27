@@ -1,8 +1,8 @@
-error NAM001 undefined name-leaves-target.ozen:5:16-5:22 args=["Mortar"]: undefined
+error NAM001 undefined name-leaves-target.ozen:5:16-5:22 args=["Mortar"]: Mortar is not defined
 --> name-leaves-target.ozen:5
  |   leaves: x on Mortar
  |                ^~~~~~
-info SCH009 criticalPath name-leaves-target.ozen:8:8-8:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-leaves-target.ozen:8:8-8:13 args=["120 s"]: The critical path is 120 s
 --> name-leaves-target.ozen:8
  | recipe salad {
  |        ^~~~~

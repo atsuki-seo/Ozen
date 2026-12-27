@@ -1,16 +1,16 @@
-info ASM004 unlimitedEquipment level-0.ozen:2:8-2:13: unlimited equipment
+info ASM004 unlimitedEquipment level-0.ozen:2:8-2:13: Without a kitchen, equipment and cooks were treated as unlimited
 --> level-0.ozen:2
  | recipe curry(servings: Count = 4) @vessel(DeepPlate) {
  |        ^~~~~
-info ASM005 defaultServings level-0.ozen:2:8-2:13 args=["4"]: default servings
+info ASM005 defaultServings level-0.ozen:2:8-2:13 args=["4"]: No servings were given, so 4 were assumed
 --> level-0.ozen:2
  | recipe curry(servings: Count = 4) @vessel(DeepPlate) {
  |        ^~~~~
-info SCH009 criticalPath level-0.ozen:2:8-2:13 args=["360 s"]: critical path
+info SCH009 criticalPath level-0.ozen:2:8-2:13 args=["360 s"]: The critical path is 360 s
 --> level-0.ozen:2
  | recipe curry(servings: Count = 4) @vessel(DeepPlate) {
  |        ^~~~~
-info ASM007 provisionalValue level-0.ozen:2:35-2:53 args=["plate"]: provisional value
+info ASM007 provisionalValue level-0.ozen:2:35-2:53 args=["plate"]: The time to plate is a provisional value
 --> level-0.ozen:2
  | recipe curry(servings: Count = 4) @vessel(DeepPlate) {
  |                                   ^~~~~~~~~~~~~~~~~~

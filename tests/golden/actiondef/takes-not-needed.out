@@ -1,8 +1,8 @@
-info SCH009 criticalPath takes-not-needed.ozen:11:8-11:12 args=["360 s"]: critical path
+info SCH009 criticalPath takes-not-needed.ozen:11:8-11:12 args=["360 s"]: The critical path is 360 s
 --> takes-not-needed.ozen:11
  | recipe dish {
  |        ^~~~
-error SAF001 undercooked takes-not-needed.ozen:15:16-15:33 args=["Rice", "raw"]: undercooked
+error SAF001 undercooked takes-not-needed.ozen:15:16-15:33 args=["Rice", "raw"]: Rice is undercooked (raw)
 --> takes-not-needed.ozen:15
  |   let washed = rice |> washTwice
  |                ^~~~~~~~~~~~~~~~~
