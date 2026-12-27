@@ -91,6 +91,9 @@ recipe tea {
 <!-- run: ozen check nosuch -->
 ```text
 error NAM010 noEntry menus/meals.ozen:1:1-1:1 args=["nosuch"]: no entry
+--> menus/meals.ozen:1
+ | recipe rice {
+ | ^
 result error errors=1 warnings=0 infos=0
 ```
 
@@ -178,8 +181,17 @@ schedule lunch level=2 cooks=1
   serve main at 1560
   total 1560
 info ASM007 provisionalValue soup.ozen:7:18-7:31 args=["peel"]: provisional value
+--> soup.ozen:7
+ |   let onionCut = onion |> peel |> cut(slice, 3 mm)
+ |                  ^~~~~~~~~~~~~
 info ASM007 provisionalValue soup.ozen:8:19-8:56 args=["cut"]: provisional value
+--> soup.ozen:8
+ |   let carrotCut = carrot |> peel |> cut(rollCut, 20 mm)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: provisional value
+--> soup.ozen:15
+ |     plate perPerson on SoupBowl { soupPot }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=3
 ```
 
@@ -201,10 +213,25 @@ schedule lunch level=0
   serve main at 1260
   total 1260
 info ASM007 provisionalValue soup.ozen:7:18-7:51 args=["cut"]: provisional value
+--> soup.ozen:7
+ |   let onionCut = onion |> peel |> cut(slice, 3 mm)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue soup.ozen:7:18-7:31 args=["peel"]: provisional value
+--> soup.ozen:7
+ |   let onionCut = onion |> peel |> cut(slice, 3 mm)
+ |                  ^~~~~~~~~~~~~
 info ASM004 unlimitedEquipment soup.ozen:12:6-12:11: unlimited equipment
+--> soup.ozen:12
+ | menu lunch(people: 2) {
+ |      ^~~~~
 info SCH009 criticalPath soup.ozen:12:6-12:11 args=["1260 s"]: critical path
+--> soup.ozen:12
+ | menu lunch(people: 2) {
+ |      ^~~~~
 info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: provisional value
+--> soup.ozen:15
+ |     plate perPerson on SoupBowl { soupPot }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=5
 ```
 
@@ -300,8 +327,17 @@ recipe potatoes(servings: 2) {
 <!-- run: ozen check --fixes potatoes.ozen -->
 ```text
 info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
+--> potatoes.ozen:1
+ | recipe potatoes(servings: 2) {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: heating not judged
-error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"] fixes=["boilWater(water)"]: state required
+--> potatoes.ozen:6
+ |   let boiled = potato |> peel |> boil(water, 15 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"] fixes=["water |> boilWater"]: state required
+--> potatoes.ozen:6
+ |   let boiled = potato |> peel |> boil(water, 15 min)
+ |                                       ^~~~~
 estimates version=0.6.0 sources=
 result error errors=1 warnings=0 infos=2
 ```
@@ -400,12 +436,33 @@ recipe potatoes(servings: 2) {
 <!-- run: ozen bundle --entry potatoes -->
 ```text
 info ASM002 noPlating potatoes.ozen:1:8-1:16 args=["potatoes"]: no plating
+--> potatoes.ozen:1
+ | recipe potatoes(servings: 2) {
+ |        ^~~~~~~~
 info ASM004 unlimitedEquipment potatoes.ozen:1:8-1:16: unlimited equipment
+--> potatoes.ozen:1
+ | recipe potatoes(servings: 2) {
+ |        ^~~~~~~~
 info ASM005 defaultServings potatoes.ozen:1:8-1:16 args=["2"]: default servings
+--> potatoes.ozen:1
+ | recipe potatoes(servings: 2) {
+ |        ^~~~~~~~
 info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
+--> potatoes.ozen:1
+ | recipe potatoes(servings: 2) {
+ |        ^~~~~~~~
 info ASM007 provisionalValue potatoes.ozen:6:16-6:30 args=["peel"]: provisional value
+--> potatoes.ozen:6
+ |   let boiled = potato |> peel |> boil(water, 15 min)
+ |                ^~~~~~~~~~~~~~
 info EST016 heatingNotJudged potatoes.ozen:6:16-6:53 args=["boil", "Potato", "done"]: heating not judged
+--> potatoes.ozen:6
+ |   let boiled = potato |> peel |> boil(water, 15 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"]: state required
+--> potatoes.ozen:6
+ |   let boiled = potato |> peel |> boil(water, 15 min)
+ |                                       ^~~~~
 estimates version=0.6.0 sources=
 result error errors=1 warnings=0 infos=6
 ```
@@ -442,8 +499,21 @@ recipe tea {
 <!-- run: ozen check tea-bundle.ozen -->
 ```text
 info ASM002 noPlating tea-bundle.ozen:16:8-16:11 args=["tea"]: no plating
+--> tea-bundle.ozen:16
+ | recipe tea {
+ |        ^~~
 info ASM004 unlimitedEquipment tea-bundle.ozen:16:8-16:11: unlimited equipment
+--> tea-bundle.ozen:16
+ | recipe tea {
+ |        ^~~
 info SCH009 criticalPath tea-bundle.ozen:16:8-16:11 args=["600 s"]: critical path
+--> tea-bundle.ozen:16
+ | recipe tea {
+ |        ^~~
 info ASM007 provisionalValue tea-bundle.ozen:20:13-20:31 args=["boilWater"]: provisional value
+--> tea-bundle.ozen:20
+ |   let tea = water |> boilWater
+ |             ^~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=4
 ```
+

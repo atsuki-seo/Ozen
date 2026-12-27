@@ -105,6 +105,41 @@ static void sort_diags(const ozni_ctx *c, const ozni_diag **v, const ozni_diag *
 
 static void put_text(ozni_buf *b, const ozni_ctx *c, ozni_index text);
 
+static void put_source(ozni_buf *b, const ozni_ctx *c, ozni_span sp) {
+  if (sp.file >= c->nsrcs || sp.end < sp.start) {
+    return;
+  }
+  const ozni_source *src = &c->srcs[sp.file];
+  uint32_t line_start = sp.start;
+  while (line_start > 0 && src->text[line_start - 1] != '\n') {
+    line_start--;
+  }
+  uint32_t line_end = sp.start;
+  while (line_end < src->len && src->text[line_end] != '\n') {
+    line_end++;
+  }
+  pos a = pos_of(c, sp.file, sp.start);
+  ozni_buf_puts(b, "--> ");
+  put_path(b, c, sp.file);
+  ozni_buf_puts(b, ":");
+  ozni_buf_putu(b, a.line);
+  ozni_buf_puts(b, "\n | ");
+  ozni_buf_put(b, src->text + line_start, line_end - line_start);
+  ozni_buf_puts(b, "\n | ");
+  for (uint32_t i = line_start; i < sp.start && i < src->len; i++) {
+    ozni_buf_puts(b, src->text[i] == '\t' ? "\t" : " ");
+  }
+  uint32_t width = sp.end > sp.start ? sp.end - sp.start : 1;
+  if (sp.end > line_end) {
+    width = line_end > sp.start ? line_end - sp.start : 1;
+  }
+  ozni_buf_puts(b, "^");
+  for (uint32_t i = 1; i < width; i++) {
+    ozni_buf_puts(b, "~");
+  }
+  ozni_buf_puts(b, "\n");
+}
+
 static const char *severity_word(ozni_severity s) {
   switch (s) {
   case OZNI_SEV_ERROR:
@@ -165,7 +200,11 @@ bool ozni_render_check(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
       if (e == nullptr) {
         break;
       }
-      ozni_buf_puts(b, t == d->trail ? " via " : ", ");
+      if (t == d->trail) {
+        ozni_buf_puts(b, e->kind == OZNI_REL_FIRST_USE ? " firstUse " : " via ");
+      } else {
+        ozni_buf_puts(b, ", ");
+      }
       put_path(b, c, e->span.file);
       ozni_buf_puts(b, ":");
       put_span(b, c, e->span);
@@ -182,6 +221,7 @@ bool ozni_render_check(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
     put_english(b, d->name_text != 0 ? ozni_intern_get(c->names, d->name_text - 1)
                                      : (ozni_str){name, (uint32_t)strlen(name)});
     ozni_buf_puts(b, "\n");
+    put_source(b, c, d->span);
   }
   *has_errors = counts[OZNI_SEV_ERROR] > 0;
   ozni_estimates_line(c, b);
@@ -305,7 +345,9 @@ bool ozni_render_result_head(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
       if (e == nullptr) {
         break;
       }
-      ozni_buf_puts(b, t == d->trail ? "{\"kind\":\"via\",\"span\":" : ",{\"kind\":\"via\",\"span\":");
+      ozni_buf_puts(b, t == d->trail ? "{\"kind\":\"" : ",{\"kind\":\"");
+      ozni_buf_puts(b, e->kind == OZNI_REL_FIRST_USE ? "firstUse" : "via");
+      ozni_buf_puts(b, "\",\"span\":");
       put_json_span(b, c, e->span);
       ozni_buf_puts(b, "}");
       t = e->prev;

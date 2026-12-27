@@ -113,6 +113,7 @@ food *ozni_sema_food_copy(sema *s, const food *src) {
   }
   *f = *src;
   f->consumed = false;
+  f->used_at = (ozni_span){0, 0, 0};
   f->mentioned = false;
   f->portion = false;
   f->divided = false;

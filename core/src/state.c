@@ -1001,10 +1001,9 @@ static void suggest_fix(sema *s, const food *f, ozni_index afile, ozni_index ano
       }
       ozni_buf b = {.a = s->c->allocator};
       ozni_str name = S(s, nd(s, m->file, e->node)->text);
-      ozni_buf_put(&b, name.p, name.len);
-      ozni_buf_puts(&b, "(");
       ozni_buf_put(&b, arg.p, arg.len);
-      ozni_buf_puts(&b, ")");
+      ozni_buf_puts(&b, " |> ");
+      ozni_buf_put(&b, name.p, name.len);
       uint32_t count = ozni_table_count(s->c->diags);
       if (b.failed) {
         s->c->oom = true;
@@ -1683,7 +1682,8 @@ static void duplicate_of(sema *s, decl_at later, ozni_index upto_mod, ozni_index
       const ozni_node *ln = nd(s, later.file, later.node), *en = nd(s, earlier.file, earlier.node);
       ozni_str args[2] = {S(s, ln->text), S(s, en->text)};
       ozni_index outer = s->eval.trail, via = 0;
-      if (ozni_table_push(s->c->trails, &(ozni_trail){{earlier.file, en->name_start, en->name_end}, 0}, &via)) {
+      if (ozni_table_push(s->c->trails, &(ozni_trail){{earlier.file, en->name_start, en->name_end}, 0, OZNI_REL_VIA},
+                         &via)) {
         s->eval.trail = via + 1;
       } else {
         s->c->oom = true;

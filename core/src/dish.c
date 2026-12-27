@@ -511,7 +511,8 @@ static value eval_recipe_body(sema *s, const ozni_node *mk, ozni_index rfile, oz
   ozni_table *outer_allergens = s->irb.allergens;
   s->irb.allergens = ozni_table_new(s->c->arena, sizeof(ozni_index));
   ozni_index outer_trail = s->eval.trail, via = 0;
-  if (ozni_table_push(s->c->trails, &(ozni_trail){{s->eval.file, mk->span.start, mk->span.end}, s->eval.trail}, &via)) {
+  if (ozni_table_push(s->c->trails,
+                     &(ozni_trail){{s->eval.file, mk->span.start, mk->span.end}, s->eval.trail, OZNI_REL_VIA}, &via)) {
     s->eval.trail = via + 1;
   } else {
     s->c->oom = true;

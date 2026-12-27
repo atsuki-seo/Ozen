@@ -71,6 +71,7 @@ typedef struct food {
   ozni_index soil_from;
   bool altered;
   bool consumed;
+  ozni_span used_at;
   bool mentioned;
   bool portion;
   ozni_index label;

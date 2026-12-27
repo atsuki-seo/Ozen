@@ -206,7 +206,13 @@ recipe onionSoup {
 <!-- run: ozen check soup.ozen -->
 ```text
 info SCH009 criticalPath soup.ozen:1:8-1:17 args=["1200 s"]: critical path
+--> soup.ozen:1
+ | recipe onionSoup {
+ |        ^~~~~~~~~
 info ASM010 estimatedDuration soup.ozen:5:14-5:87 args=["simmer", "480..900 s", "heating"]: estimated duration
+--> soup.ozen:5
+ |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=provisional
 result ok errors=0 warnings=0 infos=2
 ```
@@ -267,7 +273,13 @@ recipe tofuSoup {
 <!-- run: ozen check tofu.ozen -->
 ```text
 info SCH009 criticalPath tofu.ozen:1:8-1:16 args=["900 s"]: critical path
+--> tofu.ozen:1
+ | recipe tofuSoup {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged tofu.ozen:6:14-6:98 args=["simmer", "Tofu", "done"]: heating not judged
+--> tofu.ozen:6
+ |   let soup = [onion |> peel |> cut(roughChop, 10 mm), tofu |> cut(dice, 15 mm)] |> simmer(10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=
 result ok errors=0 warnings=0 infos=2
 ```
@@ -336,7 +348,13 @@ recipe broth {
 <!-- run: ozen check broth.ozen -->
 ```text
 info SCH009 criticalPath broth.ozen:1:8-1:13 args=["15780 s"]: critical path
+--> broth.ozen:1
+ | recipe broth {
+ |        ^~~~~
 warning EST015 liquidBoilsAway broth.ozen:6:15-6:92 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+--> broth.ozen:6
+ |   let broth = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version=0.6.0 sources=provisional
 result ok errors=0 warnings=1 infos=1
 ```
@@ -381,3 +399,4 @@ plate it is this warning, not an error.
 
 `SCH004 softBeforeHard` and `TYP022 untilTime` are retired: the order of adding is `EST001`, and
 `until:` without a time is estimated or is `SCH012`.
+

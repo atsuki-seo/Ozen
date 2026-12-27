@@ -1355,10 +1355,19 @@ bool ozni_sema_use_food(sema *s, const value *v, ozni_index file, const ozni_nod
       return false;
     }
     ozni_str arg = src_text(s, nfile, name);
+    ozni_index outer = s->eval.trail, related = 0;
+    if (f->used_at.end > f->used_at.start &&
+        ozni_table_push(s->c->trails, &(ozni_trail){f->used_at, s->eval.trail, OZNI_REL_FIRST_USE}, &related)) {
+      s->eval.trail = related + 1;
+    }
     diag_node(s, OZNI_D_LIN_doubleUse, file, at, &arg, 1);
+    s->eval.trail = outer;
     return true;
   }
   f->consumed = true;
+  if (at != nullptr) {
+    f->used_at = (ozni_span){file, at->span.start, at->span.end};
+  }
   return false;
 }
 
@@ -1378,7 +1387,14 @@ void ozni_sema_report_ended_items(sema *s, ozni_index list_node, const value *v)
         !item->v.f->divided) {
       const ozni_node *at = nd(s, item->file, item->node);
       ozni_str arg = src_text(s, item->file, at);
+      ozni_index outer = s->eval.trail, related = 0;
+      if (item->v.f->used_at.end > item->v.f->used_at.start &&
+          ozni_table_push(s->c->trails, &(ozni_trail){item->v.f->used_at, s->eval.trail, OZNI_REL_FIRST_USE},
+                          &related)) {
+        s->eval.trail = related + 1;
+      }
       diag_node(s, OZNI_D_LIN_doubleUse, item->file, at, &arg, 1);
+      s->eval.trail = outer;
       item->reported = true;
     }
   }

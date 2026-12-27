@@ -267,7 +267,7 @@ recipe salad(servings: 2) {
 | TYP033 | `reversedRange` | The range <arg1> runs from high to low; write the smaller end first |
 | TYP034 | `undeterminedValue` | The value of <arg1> cannot be determined (a division by zero, or a unit whose size is not above 0) |
 | TYP035 | `traitArgumentIgnored` | The arguments <arg2> of <arg1> are not read, since <arg1> declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…> |
-| TYP036 | `checkCode` | The check in <arg1> names no diagnostic (<arg2>); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std |
+| TYP036 | `checkCode` | The check in <arg1> names no diagnostic (<arg2>); a check needs a name, which --allow, --warn, --deny and @allow select, and a code: one of 900 to 999 in your own types, or a code of the registry in the std |
 | MAC005 | `internalLimit` | This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete |
 | EST011 | `reversedData` | The range <arg2> of <arg1> in the estimates runs from high to low, so the estimates do not use it |
 | TYP037 | `checkForm` | The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options |

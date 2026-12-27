@@ -13,7 +13,7 @@ diags() {
 import json, re, sys
 found = []
 if sys.argv[1] == "text":
-    line = re.compile(r"^(?:error|warning|info) (\S+) \S+ (\S+?)(?: args=(\[.*\]))?(?: via \S+(?:, \S+)*)?: ", re.M)
+    line = re.compile(r"^(?:error|warning|info) (\S+) \S+ (\S+?)(?: args=(\[.*\]))?(?: (?:via|firstUse) \S+(?:, \S+)*)?: ", re.M)
     for m in line.finditer(sys.stdin.read()):
         found.append((m.group(1), m.group(2), json.loads(m.group(3) or "[]")))
 elif sys.argv[1] == "json":
@@ -128,7 +128,10 @@ OZEN
 same check --kitchen home --entry karubiDon
 out=$("$ozen" check --kitchen home --entry karubiDon 2>&1)
 want "$?" 0 "check --kitchen home --entry karubiDon: status"
-want "$out" "$(printf '%s\n%s' 'info ASM007 provisionalValue karubiDon.ozen:5:5-5:43 args=["plate"]: provisional value' \
+want "$out" "$(printf '%s\n%s\n%s\n%s\n%s' 'info ASM007 provisionalValue karubiDon.ozen:5:5-5:43 args=["plate"]: provisional value' \
+  '--> karubiDon.ozen:5' \
+  ' |     plate perPerson on Donburi { topping }' \
+  ' |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~' \
   'result ok errors=0 warnings=0 infos=1')" "check --kitchen home --entry karubiDon"
 same check --kitchen home --entry rawKarubi
 want "$(diags text check --kitchen home --entry rawKarubi | grep -c -e '^KIT003 ' -e '^SAF001 ')" 2 "errors of rawKarubi as its own entry"

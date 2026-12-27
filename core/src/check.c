@@ -6,6 +6,7 @@
 #include "resolve.h"
 #include "sema.h"
 #include "stdembed.h"
+#include "suggest.h"
 #include "text.h"
 
 static bool any_error(const ozni_ctx *c) {
@@ -95,6 +96,9 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   if (loaded && !c.oom && (mode == OZNI_MODE_CHECK || steps) && !ozni_apply_levels(&pr)) {
     c.oom = true;
   }
+  if (loaded && !c.oom) {
+    ozni_suggest_names(&pr);
+  }
   if (!loaded || c.oom || ozni_arena_failures(c.arena) > 0 || c.alloc_failures > 0) {
     c.oom = true;
     ozni_diag_add(&c, OZNI_D_MAC_outOfMemory, (ozni_span){0, 0, 0}, 0, nullptr, 0);
@@ -152,6 +156,9 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   }
   if (loaded && !c.oom && !ozni_apply_levels(&pr)) {
     c.oom = true;
+  }
+  if (loaded && !c.oom) {
+    ozni_suggest_names(&pr);
   }
   if (!loaded || c.oom || ozni_arena_failures(c.arena) > 0 || c.alloc_failures > 0) {
     c.oom = true;

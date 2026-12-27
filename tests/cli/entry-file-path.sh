@@ -31,6 +31,9 @@ done
 want "$(run debug entry "$work/pkg/side/lunch.ozen")" "entry recipe lunch
 exit 0" "ozen debug entry of side/lunch.ozen by its absolute path"
 want "$(run debug entry ../outside/solo.ozen)" 'error NAM010 noEntry package.ozen:1:1-1:1 args=["../outside/solo.ozen"]: no entry
+--> package.ozen:1
+ | package demo {
+ | ^
 result error errors=1 warnings=0 infos=0
 exit 1' "ozen debug entry of a file outside the package"
 exit 0

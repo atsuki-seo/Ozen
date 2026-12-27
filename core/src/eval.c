@@ -64,7 +64,13 @@ static value divide_food(sema *s, const ozni_node *n, value l, value r) {
   const ozni_node *whole = nd(s, s->eval.file, n->first);
   if (f->consumed && !f->divided) {
     ozni_str arg = src_text(s, s->eval.file, whole);
+    ozni_index outer = s->eval.trail, related = 0;
+    if (f->used_at.end > f->used_at.start &&
+        ozni_table_push(s->c->trails, &(ozni_trail){f->used_at, s->eval.trail, OZNI_REL_FIRST_USE}, &related)) {
+      s->eval.trail = related + 1;
+    }
     diag_node(s, OZNI_D_LIN_doubleUse, s->eval.file, whole, &arg, 1);
+    s->eval.trail = outer;
   } else {
     if (!f->divided) {
       f->divided = true;
@@ -81,6 +87,9 @@ static value divide_food(sema *s, const ozni_node *n, value l, value r) {
     }
     f->used = over ? ozni_rat_int(1) : used;
     f->consumed = ozni_rat_cmp(f->used, ozni_rat_int(1)) >= 0;
+    if (f->used_at.end == 0) {
+      f->used_at = (ozni_span){s->eval.file, whole->span.start, whole->span.end};
+    }
   }
   ozni_buf b = {.a = s->c->allocator};
   ozni_str src = S(s, l.ref);
@@ -759,7 +768,8 @@ static value eval_inner(sema *s, ozni_index node, vessel_hint *vh, need_note *ne
       diag_node(s, OZNI_D_NAM_notCallable, s->eval.file, callee, args, 2);
     }
     for (ozni_index c = callee->next; c != 0; c = nd(s, s->eval.file, c)->next) {
-      ozni_sema_eval(s, c, vh, needs);
+      value arg = ozni_sema_eval(s, c, vh, needs);
+      ozni_sema_refuse(s, &arg);
     }
     return unknown();
   }

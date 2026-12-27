@@ -28,7 +28,7 @@ const expected = {
   ja: [
     '範囲 300..100 g は大きい方から書かれています。小さい方を先に書きます',
     '1/0 pcs の値が決まりません（0 で割っているか、大きさが 0 より大きくない単位です）',
-    'MyOptions の check は診断を指していません（none）。check には番号が要ります。自分の型では 900〜999、std では登録された番号を書きます',
+    'MyOptions の check は診断を指していません（none）。check には名前が要ります。--allow・--warn・--deny・@allow はその名前で選びます。番号も要ります。自分の型では 900〜999、std では登録された番号を書きます',
     'この入力は検査の内部の上限 diners（64）に達したため、結果は完全ではありません',
     '推定のデータの heatUp の範囲 4..2 min は大きい方から書かれているため、推定では使いません',
     '切り方ごとの大きさの鍵 dice は、1 度だけ書いた切り方ではありません。この大きさを読む推定はありません',
@@ -37,7 +37,7 @@ const expected = {
   en: [
     'The range 300..100 g runs from high to low; write the smaller end first',
     'The value of 1/0 pcs cannot be determined (a division by zero, or a unit whose size is not above 0)',
-    'The check in MyOptions names no diagnostic (none); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std',
+    'The check in MyOptions names no diagnostic (none); a check needs a name, which --allow, --warn, --deny and @allow select, and a code: one of 900 to 999 in your own types, or a code of the registry in the std',
     'This input reaches the limit diners of 64 inside the checker, so the result is not complete',
     'The range 4..2 min of heatUp in the estimates runs from high to low, so the estimates do not use it',
     'The key dice of the sizes of cut styles is not a cut style written once; no estimate reads these sizes',

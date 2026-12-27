@@ -10,9 +10,12 @@ typedef struct ozni_span {
   uint32_t end;
 } ozni_span;
 
+enum { OZNI_REL_VIA = 0, OZNI_REL_FIRST_USE = 1 };
+
 typedef struct ozni_trail {
   ozni_span span;
   ozni_index prev;
+  uint8_t kind;
 } ozni_trail;
 
 typedef struct ozni_diag {

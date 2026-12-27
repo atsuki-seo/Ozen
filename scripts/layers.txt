@@ -45,6 +45,8 @@ core/src/lex.h	check
 core/src/parse.c	check
 core/src/resolve.c	check
 core/src/resolve.h	check
+core/src/suggest.c	check
+core/src/suggest.h	check
 core/src/safety.c	check
 core/src/safety.h	check
 core/src/rules.def	check

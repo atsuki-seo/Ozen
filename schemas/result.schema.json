@@ -321,7 +321,10 @@
             "additionalProperties": false,
             "properties": {
               "kind": {
-                "const": "via"
+                "enum": [
+                  "via",
+                  "firstUse"
+                ]
               },
               "span": {
                 "$ref": "#/$defs/span"
