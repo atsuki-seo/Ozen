@@ -155,7 +155,7 @@ static void members(const jw *w, ozni_index parent);
 static void member(const jw *w, ozni_index i, bool *first_out) {
   const ozni_node *n = nd(w, i);
   bool first = true;
-  if (n->kind == OZNI_N_Field) {
+  if (n->kind == OZNI_N_Field || n->kind == OZNI_N_TypeField) {
     ozni_buf_puts(w->b, *first_out ? "{" : ",{");
     key(w, "field", &first);
     jid(w, n->text);
@@ -505,7 +505,7 @@ static void definition(const jw *w, ozni_index mod, const ozni_module *m, const 
   }
   ozni_buf_puts(b, "]");
   key(w, "members", &first);
-  if (n->kind == OZNI_N_Dish) {
+  if (n->kind == OZNI_N_Dish || n->kind == OZNI_N_Type) {
     dish_members(w, d->node);
   } else if (n->kind == OZNI_N_Axis) {
     value_slots(w, d->node);

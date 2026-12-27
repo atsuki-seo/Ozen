@@ -97,6 +97,19 @@ def main():
         code, out, err = run(ozen, ["check", "--deny", "TYP901", "a.ozen"], work)
         want("deny code is unknown name", "NAM017" in out and "TYP901" in out, out)
 
+        open(os.path.join(work, "types.ozen"), "w", encoding="utf-8").write(
+            "type HomeOptions : Options {\n  heat: Heat\n  check TYP901 warmEnough: cooks <= 2 else warn\n}\n"
+            "recipe soup {\n  ingredients { water: 400 ml }\n  let soup = simmer(water, 10 min)\n}\n"
+        )
+        code, out, err = run(ozen, ["debug", "definitions", "types.ozen"], work)
+        try:
+            data = json.loads(out)
+        except json.JSONDecodeError:
+            data = {}
+        home = [d for d in data.get("definitions", []) if d.get("name") == "HomeOptions"]
+        members = home[0].get("members") if home else []
+        want("type members", any(m.get("field") == "heat" for m in members) and any(m.get("field") == "check" for m in members), str(members))
+
     print("language-a: %d probes, %d failed" % (n, len(failed)))
     for line in failed:
         print("FAIL", line)

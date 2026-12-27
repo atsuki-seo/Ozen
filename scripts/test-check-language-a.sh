@@ -23,10 +23,14 @@ for ((i = 0; i < ${#args[@]}; i++)); do
     --format) fmt=${args[$((i + 1))]}; i=$((i + 1)) ;;
     --fixes) ;;
     --deny) deny=${args[$((i + 1))]}; i=$((i + 1)) ;;
-    check) ;;
+    check|debug|definitions) ;;
     *) file=${args[$i]} ;;
   esac
 done
+if [ "${args[0]}" = debug ]; then
+  printf '%s\n' '{"definitions":[{"name":"HomeOptions","members":[{"field":"heat"},{"field":"check"}]}]}'
+  exit 0
+fi
 if [ "$fmt" = json ]; then
   if [ "$file" = double.ozen ]; then
     printf '%s\n' '{"diagnostics":[{"code":"LIN001","related":[{"kind":"firstUse"}]}]}'
