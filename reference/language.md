@@ -283,7 +283,7 @@ error TYP020 servingsUnknown rice.ozen:4:18-4:36: The servings are not known, so
 --> rice.ozen:4
  |     water: Water 100 ml per serving
  |                  ^~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen rice.ozen:6:16-6:63 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen rice.ozen:6:16-6:63 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> rice.ozen:6
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -292,7 +292,7 @@ result error errors=2 warnings=0 infos=2
 
 <!-- run: ozen check -s 2 rice.ozen -->
 ```text
-info SCH003 variantChosen rice.ozen:6:16-6:63 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen rice.ozen:6:16-6:63 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> rice.ozen:6
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1098,7 +1098,7 @@ info SCH009 criticalPath soup.ozen:5:8-5:12 args=["900 s"]: The critical path is
 --> soup.ozen:5
  | recipe mild -> OnionSoup {
  |        ^~~~
-warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: In { $arg1 
+warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: In mild, the share of Salt by mass is 0.459..0.544 %, which may fall outside the dish's 0.5..1.2 %; narrow the amounts, or widen the range
 --> soup.ozen:5
  | recipe mild -> OnionSoup {
  |                ^~~~~~~~~
@@ -1110,9 +1110,7 @@ info SCH009 criticalPath soup.ozen:14:8-14:13 args=["900 s"]: The critical path 
 --> soup.ozen:14
  | recipe salty -> OnionSoup {
  |        ^~~~~
-error TYP041 concentrationMismatch soup.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "4.412..5.188 %", "definite"]: { $arg5 ->
-    [possible] In salty, the share of Salt by mass is 4.412..5.188 %, which may fall outside the dish's 0.5..1.2 %; narrow the amounts, or widen the range
-   *[definite] In salty, the share of Salt by mass is 4.412..5.188 %, not within the dish's 0.5..1.2 %; change the amounts or the range
+error TYP041 concentrationMismatch soup.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "4.412..5.188 %", "definite"]: In salty, the share of Salt by mass is 4.412..5.188 %, not within the dish's 0.5..1.2 %; change the amounts or the range
 --> soup.ozen:14
  | recipe salty -> OnionSoup {
  |                 ^~~~~~~~~
@@ -1188,9 +1186,7 @@ info SCH009 criticalPath salad.ozen:21:6-21:11 args=["2250 s"]: The critical pat
 --> salad.ozen:21
  | menu lunch {
  |      ^~~~~
-error TYP042 serveTemperature salad.ozen:26:36-26:40 args=["room", "chilled", "room", "food"]: { $arg4 ->
-    [annotation] room is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
-   *[food] room is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
+error TYP042 serveTemperature salad.ozen:26:36-26:40 args=["room", "chilled", "room", "food"]: room is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
 --> salad.ozen:26
  |     plate perPerson on FlatPlate { room } @chilled
  |                                    ^~~~
@@ -1449,7 +1445,7 @@ info SCH009 criticalPath gohan.ozen:1:8-1:13 args=["3180 s"]: The critical path 
 --> gohan.ozen:1
  | recipe gohan(servings: 2) {
  |        ^~~~~
-info SCH003 variantChosen gohan.ozen:6:16-6:67 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen gohan.ozen:6:16-6:67 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> gohan.ozen:6
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2833,7 +2829,7 @@ info SCH009 criticalPath soup.ozen:5:8-5:12 args=["900 s"]: The critical path is
 --> soup.ozen:5
  | recipe mild -> OnionSoup {
  |        ^~~~
-info TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: In { $arg1 
+info TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: In mild, the share of Salt by mass is 0.459..0.544 %, which may fall outside the dish's 0.5..1.2 %; narrow the amounts, or widen the range
 --> soup.ozen:5
  | recipe mild -> OnionSoup {
  |                ^~~~~~~~~
@@ -2864,7 +2860,7 @@ info SCH009 criticalPath soup.ozen:5:8-5:12 args=["900 s"]: The critical path is
 --> soup.ozen:5
  | recipe mild -> OnionSoup {
  |        ^~~~
-warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: In { $arg1 
+warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: In mild, the share of Salt by mass is 0.459..0.544 %, which may fall outside the dish's 0.5..1.2 %; narrow the amounts, or widen the range
 --> soup.ozen:5
  | recipe mild -> OnionSoup {
  |                ^~~~~~~~~
@@ -3468,7 +3464,7 @@ info EST016 heatingNotJudged steam.ozen:14:5-14:23 args=["steam", "Potato", "don
 --> steam.ozen:14
  |     x |> steam(10 min) |> chill(15 min)
  |     ^~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen steam.ozen:14:5-14:23 args=["steam", "microwave", "pot", "earlier"]: steam uses microwave ({ $reason })
+info SCH003 variantChosen steam.ozen:14:5-14:23 args=["steam", "microwave", "pot", "earlier"]: steam uses microwave (it finishes earlier than pot)
 --> steam.ozen:14
  |     x |> steam(10 min) |> chill(15 min)
  |     ^~~~~~~~~~~~~~~~~~
@@ -4709,15 +4705,11 @@ recipe salad {
 
 <!-- run: ozen check old.ozen -->
 ```text
-error SYN018 removedSyntax old.ozen:1:43-1:48 args=["where", "Food<Trait>"]: { $arg2 ->
-    [none] where is no longer part of the language, and nothing replaces it
-   *[other] where is no longer part of the language; use Food<Trait> instead
+error SYN018 removedSyntax old.ozen:1:43-1:48 args=["where", "Food<Trait>"]: where is no longer part of the language; use Food<Trait> instead
 --> old.ozen:1
  | action stew(x: Food) -> x<doneness: done> where x: Vegetable {
  |                                           ^~~~~
-error SYN018 removedSyntax old.ozen:11:3-11:11 args=["parallel", "data flow"]: { $arg2 ->
-    [none] parallel is no longer part of the language, and nothing replaces it
-   *[other] parallel is no longer part of the language; use data flow instead
+error SYN018 removedSyntax old.ozen:11:3-11:11 args=["parallel", "data flow"]: parallel is no longer part of the language; use data flow instead
 --> old.ozen:11
  |   parallel {
  |   ^~~~~~~~

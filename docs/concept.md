@@ -281,7 +281,7 @@ info SCH009 criticalPath dinner.ozen:1:8-1:14 args=["3180 s"]: The critical path
 --> dinner.ozen:1
  | recipe dinner(servings: 2) {
  |        ^~~~~~
-info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> dinner.ozen:8
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -311,7 +311,7 @@ schedule dinner level=2 cooks=1
   360..960 (960) %10 simmer unattended [stove#1, pot#2]
   1980..4080 (3480) %5 cookRice/pot by cook1 [stove#1, pot#1]
   total 4080
-info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "pot", "cooker", "unavailable"]: cookRice uses pot ({ $reason })
+info SCH003 variantChosen dinner.ozen:8:16-8:67 args=["cookRice", "pot", "cooker", "unavailable"]: cookRice uses pot (cooker is not available)
 --> dinner.ozen:8
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
