@@ -1099,6 +1099,9 @@ static found resolve_name(walker *w, ozni_index name, ozni_index file, const ozn
   if (scope_has(w, name)) {
     return (found){F_LOCAL, NONE, NONE};
   }
+  if (str_eq(str_of(w->pr->c, name), "_")) {
+    return (found){F_NONE, NONE, NONE};
+  }
   found f = lookup_global(w, name, file, at);
   if (f.kind == F_NONE) {
     report_undefined(w, name, file, at, false);

@@ -17,6 +17,8 @@ ozen fix [FILE]                                      # apply each unique non-saf
 ozen explain CODE|NAME                               # a diagnostic with a bad and a fixed example
 ozen doc [NAME]                                      # a std definition, or every name
 ozen fmt FILE                                        # rewrite FILE in subject-first form
+ozen diff FILE1 FILE2                                # the steps that differ between two files
+ozen new recipe|menu|kitchen NAME                    # one recipe, menu or kitchen file
 ozen debug ast [--no-spans] [--rules] FILE           # the syntax tree of one file
 ozen debug modules                                   # each module with its file
 ozen debug definitions [FILE]                        # every definition, as JSON
@@ -318,6 +320,8 @@ row; `schedule` adds `schedules`, the list of every schedule of the entry.
 | `record` | `record` |
 
 `--emit types` also adds `values`, each bound value of the entry with its type and state.
+
+`--watch` repeats `ozen check` when a source file of the project changes.
 
 `--fixes` adds the fixes the compiler proposes to each diagnostic line of the text output, as
 `fixes=[...]` before the message; the result JSON and SARIF always carry them, so

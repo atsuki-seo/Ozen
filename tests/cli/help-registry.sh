@@ -43,7 +43,7 @@ while IFS= read -r line; do
 done < "$def"
 want "$hidden" " --fail-alloc-at" "the hidden rows of cli/src/flags.def"
 grep -qxF '       ozen bundle [ENTRY|DIR] [-o FILE]' <<< "$commands" || fail "the usage of bundle names no folder"
-want "$rows" 31 "flag rows of cli/src/flags.def"
+want "$rows" 32 "flag rows of cli/src/flags.def"
 [ "$options" = "$listed" ] || fail "the option lines of the usage are not the listed rows of cli/src/flags.def in order:
 $(diff <(printf '%s\n' "$listed") <(printf '%s\n' "$options"))"
 

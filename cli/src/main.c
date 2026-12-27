@@ -8,6 +8,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
 
 #include "../../core/include/ozen.h"
@@ -175,6 +176,7 @@ typedef struct cli_options {
   bool strict;
   bool no_spans;
   bool rules;
+  bool watch;
   const char *name;
   strings levels[3];
   unsigned emit;
@@ -194,6 +196,7 @@ typedef enum flag_kind : uint8_t {
   FLAG_STRICT,
   FLAG_RECORD,
   FLAG_FIXES,
+  FLAG_WATCH,
   FLAG_ALLOW,
   FLAG_WARN,
   FLAG_DENY,
@@ -316,6 +319,8 @@ static void put_usage(FILE *f) {
         "       ozen explain CODE|NAME\n"
         "       ozen doc [NAME]\n"
         "       ozen fmt FILE\n"
+        "       ozen diff FILE1 FILE2\n"
+        "       ozen new recipe|menu|kitchen NAME\n"
         "       ozen debug ast [--no-spans] [--rules] FILE\n"
         "       ozen debug modules\n"
         "       ozen debug definitions [FILE]\n"
@@ -619,6 +624,9 @@ static int take_options(int argc, char **argv, heap *h, const scanned *s) {
       break;
     case FLAG_FIXES:
       settings.fixes = true;
+      break;
+    case FLAG_WATCH:
+      opt.watch = true;
       break;
     case FLAG_HELP:
       break;
@@ -1820,6 +1828,29 @@ static int fix_cmd(const ozni_allocator *a, int nargs, char **args) {
   return rc;
 }
 
+static unsigned long project_stamp(const char *target) {
+  project p = {0};
+  unsigned long stamp = 1469598103934665603ul;
+  if (load_project(&p, target, false) != 0) {
+    free_project(&p);
+    return 0;
+  }
+  for (size_t i = 0; i < p.n; i++) {
+    struct stat st;
+    if (stat(p.srcs[i].path, &st) != 0) {
+      continue;
+    }
+    stamp ^= (unsigned long)st.st_mtim.tv_sec;
+    stamp *= 1099511628211ul;
+    stamp ^= (unsigned long)st.st_mtim.tv_nsec;
+    stamp *= 1099511628211ul;
+    stamp ^= (unsigned long)st.st_size;
+    stamp *= 1099511628211ul;
+  }
+  free_project(&p);
+  return stamp;
+}
+
 static int check(const ozni_allocator *a, int nargs, char **args, ozni_mode mode) {
   if (nargs > 1) {
     return usage();
@@ -1866,6 +1897,192 @@ static int check(const ozni_allocator *a, int nargs, char **args, ozni_mode mode
   }
   free_project(&p);
   return rc;
+}
+
+static int check_watch(const ozni_allocator *a, int nargs, char **args) {
+  const char *target = nargs == 1 ? args[0] : nullptr;
+  unsigned long last;
+  struct timespec pause = {.tv_sec = 0, .tv_nsec = 300000000};
+  int rc = check(a, nargs, args, OZNI_MODE_CHECK);
+  if (rc == 2) {
+    return 2;
+  }
+  fflush(stdout);
+  fflush(stderr);
+  last = project_stamp(target);
+  for (;;) {
+    unsigned long now;
+    nanosleep(&pause, nullptr);
+    now = project_stamp(target);
+    if (now == last) {
+      continue;
+    }
+    last = now;
+    rc = check(a, nargs, args, OZNI_MODE_CHECK);
+    fflush(stdout);
+    fflush(stderr);
+  }
+}
+
+static int load_one_file(project *p, const char *file) {
+  size_t len = 0;
+  char *text;
+  if (!stat_file(file)) {
+    fprintf(stderr, "ozen: cannot read %s\n", file);
+    return 2;
+  }
+  if (!push_string(&p->paths, file)) {
+    return 2;
+  }
+  p->srcs = calloc(4, sizeof *p->srcs);
+  if (p->srcs == nullptr) {
+    return 2;
+  }
+  text = read_file(file, &len);
+  if (text == nullptr) {
+    fprintf(stderr, "ozen: cannot read %s\n", file);
+    return 2;
+  }
+  p->srcs[p->n++] = (ozni_source){p->paths.items[0], text, len};
+  return 0;
+}
+
+static char *steps_of(const ozni_allocator *a, const char *file, int *errors) {
+  project p = {0};
+  char *text = nullptr;
+  int rc = load_one_file(&p, file);
+  if (rc != 0) {
+    free_project(&p);
+    return nullptr;
+  }
+  rc = text_run(a, &p, OZNI_MODE_STEPS, nullptr, nullptr, &text, errors);
+  free_project(&p);
+  return rc == -1 ? text : nullptr;
+}
+
+static bool body_line(const char *line, size_t n) {
+  return n >= 2 && line[0] == ' ' && line[1] == ' ';
+}
+
+static void print_diff_lines(const char *left, const char *right) {
+  const char *a = left, *b = right;
+  unsigned step = 0;
+  bool any = false;
+  while ((a != nullptr && *a != '\0') || (b != nullptr && *b != '\0')) {
+    const char *ae = a != nullptr ? strchr(a, '\n') : nullptr;
+    const char *be = b != nullptr ? strchr(b, '\n') : nullptr;
+    size_t an = a == nullptr || *a == '\0' ? 0 : ae != nullptr ? (size_t)(ae - a) : strlen(a);
+    size_t bn = b == nullptr || *b == '\0' ? 0 : be != nullptr ? (size_t)(be - b) : strlen(b);
+    bool a_body = a != nullptr && body_line(a, an);
+    bool b_body = b != nullptr && body_line(b, bn);
+    if (!a_body && a != nullptr && *a != '\0') {
+      a = ae != nullptr ? ae + 1 : a + an;
+      continue;
+    }
+    if (!b_body && b != nullptr && *b != '\0') {
+      b = be != nullptr ? be + 1 : b + bn;
+      continue;
+    }
+    if (!a_body && !b_body) {
+      break;
+    }
+    step++;
+    if (an != bn || (a_body && b_body && memcmp(a, b, an) != 0) || a_body != b_body) {
+      printf("step %u: %.*s → %.*s\n", step, (int)(a_body ? an : 0), a_body ? a : "", (int)(b_body ? bn : 0),
+             b_body ? b : "");
+      any = true;
+    }
+    if (a_body) {
+      a = ae != nullptr ? ae + 1 : a + an;
+    }
+    if (b_body) {
+      b = be != nullptr ? be + 1 : b + bn;
+    }
+  }
+  if (!any) {
+    puts("no difference");
+  }
+}
+
+static int diff_cmd(const ozni_allocator *a, int nargs, char **args) {
+  int err_a = 0, err_b = 0;
+  char *left, *right;
+  if (nargs != 2) {
+    return usage();
+  }
+  left = steps_of(a, args[0], &err_a);
+  right = steps_of(a, args[1], &err_b);
+  if (left == nullptr || right == nullptr) {
+    if (left != nullptr) {
+      ozni_free_text(a, left);
+    }
+    if (right != nullptr) {
+      ozni_free_text(a, right);
+    }
+    return 2;
+  }
+  if (err_a || err_b) {
+    fputs(left, stdout);
+    fputs(right, stdout);
+    ozni_free_text(a, left);
+    ozni_free_text(a, right);
+    return 1;
+  }
+  print_diff_lines(left, right);
+  ozni_free_text(a, left);
+  ozni_free_text(a, right);
+  return 0;
+}
+
+static bool recipe_name(const char *s) {
+  if (s == nullptr || !((*s >= 'a' && *s <= 'z') || (*s >= 'A' && *s <= 'Z'))) {
+    return false;
+  }
+  for (const char *c = s; *c != '\0'; c++) {
+    if (!((*c >= 'a' && *c <= 'z') || (*c >= 'A' && *c <= 'Z') || (*c >= '0' && *c <= '9') || *c == '_')) {
+      return false;
+    }
+  }
+  return true;
+}
+
+static int new_cmd(int nargs, char **args) {
+  char path[4096], body[1024];
+  FILE *f;
+  if (nargs != 2) {
+    return usage();
+  }
+  if (strcmp(args[0], "recipe") != 0 && strcmp(args[0], "menu") != 0 && strcmp(args[0], "kitchen") != 0) {
+    return usage();
+  }
+  if (!recipe_name(args[1])) {
+    fprintf(stderr, "cli: '%s' cannot be a name\n", args[1]);
+    return 2;
+  }
+  snprintf(path, sizeof path, "%s.ozen", args[1]);
+  if (stat_file(path)) {
+    fprintf(stderr, "cli: %s already exists\n", path);
+    return 2;
+  }
+  if (strcmp(args[0], "recipe") == 0) {
+    snprintf(body, sizeof body,
+             "recipe %s {\n  ingredients {\n    water: 400 ml\n  }\n  let cooked = water |> simmer(10 min)\n}\n",
+             args[1]);
+  } else if (strcmp(args[0], "menu") == 0) {
+    snprintf(body, sizeof body, "menu %s(people: 2) {\n}\n", args[1]);
+  } else {
+    snprintf(body, sizeof body, "kitchen %s {\n  places {\n  }\n}\n", args[1]);
+  }
+  f = fopen(path, "wb");
+  if (f == nullptr || fputs(body, f) < 0 || fclose(f) != 0) {
+    if (f != nullptr) {
+      fclose(f);
+    }
+    fprintf(stderr, "ozen: cannot write %s\n", path);
+    return 1;
+  }
+  printf("created %s\n", path);
+  return 0;
 }
 
 static int debug_ast(const ozni_allocator *a, int nargs, char **args) {
@@ -2039,7 +2256,7 @@ int main(int argc, char **argv) {
   ozni_mode mode = OZNI_MODE_CHECK;
   switch (command->bit) {
   case CMD_CHECK:
-    return check(&a, nargs, args, OZNI_MODE_CHECK);
+    return opt.watch ? check_watch(&a, nargs, args) : check(&a, nargs, args, OZNI_MODE_CHECK);
   case CMD_BUILD:
     return build(&a, nargs, args);
   case CMD_RENDER:
@@ -2081,6 +2298,10 @@ int main(int argc, char **argv) {
     ozni_free_text(&a, out);
     return rc;
   }
+  case CMD_DIFF:
+    return diff_cmd(&a, nargs, args);
+  case CMD_NEW:
+    return new_cmd(nargs, args);
   case CMD_VERSION:
     puts("ozen " OZEN_VERSION);
     return 0;

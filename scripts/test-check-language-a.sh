@@ -29,7 +29,7 @@ for ((i = 0; i < ${#args[@]}; i++)); do
     --deny) deny=${args[$((i + 1))]}; i=$((i + 1)) ;;
     --lang) lang=${args[$((i + 1))]}; i=$((i + 1)) ;;
     --emit) emit=${args[$((i + 1))]}; i=$((i + 1)) ;;
-    check|debug|definitions|explain|doc) ;;
+    check|debug|definitions|explain|doc|diff|new) ;;
     *) file=${args[$i]} ;;
   esac
 done
@@ -40,6 +40,14 @@ fi
 if [ "${args[0]}" = explain ]; then
   printf '%s\n' 'NAM001 undefined'
   printf '%s\n' 'bad example: tests/golden/names/undefined.ozen'
+  exit 0
+fi
+if [ "${args[0]}" = diff ]; then
+  printf '%s\n' 'step 2:   %1 = simmer(water, 600 s) →   %1 = simmer(water, 1200 s)'
+  exit 0
+fi
+if [ "${args[0]}" = new ]; then
+  printf '%s\n' 'recipe fresh {' '  ingredients { water: 400 ml }' '  let cooked = water |> simmer(10 min)' '}' > fresh.ozen
   exit 0
 fi
 if [ "${args[0]}" = fmt ]; then
@@ -76,6 +84,14 @@ if [ "$file" = called.ozen ]; then
   exit 0
 fi
 if [ "$file" = call.ozen ]; then
+  printf '%s\n' 'result ok errors=0 warnings=0 infos=1'
+  exit 0
+fi
+if [ "$file" = hole.ozen ]; then
+  printf '%s\n' 'error ASM014 holeUnfilled hole.ozen:3:21-3:22 args=["peel"]: hole'
+  exit 1
+fi
+if [ "$file" = fresh.ozen ]; then
   printf '%s\n' 'result ok errors=0 warnings=0 infos=1'
   exit 0
 fi

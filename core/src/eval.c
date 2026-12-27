@@ -5,6 +5,64 @@
 static value eval_split(sema *s, const ozni_node *call, ozni_index fnode, value fv, value qv);
 static void use_within(sema *s, ozni_index holder, ozni_index name, const value *v);
 
+static void put_hole_choices(sema *s, const value *subj, ozni_buf *b) {
+  uint32_t n = 0;
+  if (subj == nullptr || subj->kind != V_FOOD || subj->f == nullptr) {
+    ozni_buf_puts(b, "a name or a value");
+    return;
+  }
+  s->eval.quiet++;
+  for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules) && n < 16; mi++) {
+    const ozni_module *m = mod_at(s, mi);
+    for (ozni_index d = 0; d < ozni_table_count(m->defs) && n < 16; d++) {
+      const ozni_node *an = nd(s, m->file, def_at(s, mi, d)->node);
+      ozni_index ptype = 0;
+      if (an->kind != OZNI_N_Action) {
+        continue;
+      }
+      for (ozni_index c = an->first; c != 0; c = nd(s, m->file, c)->next) {
+        if (nd(s, m->file, c)->kind == OZNI_N_Param) {
+          ptype = nd(s, m->file, c)->first;
+          break;
+        }
+      }
+      if (ptype == 0 || ozni_sema_matches(s, subj->f, subj->f, m->file, ptype, MATCH_NAME, 0) == MATCH_FAILS) {
+        continue;
+      }
+      match_verdict fits = ozni_sema_matches(s, subj->f, subj->f, m->file, ptype, 0, 0);
+      if (n > 0) {
+        ozni_buf_puts(b, ", ");
+      }
+      ozni_str name = S(s, an->text);
+      ozni_buf_put(b, name.p, name.len);
+      if (fits == MATCH_FAILS) {
+        ozni_str ty = src_text(s, m->file, nd(s, m->file, ptype));
+        ozni_buf_puts(b, " (");
+        ozni_buf_put(b, ty.p, ty.len);
+        ozni_buf_puts(b, ")");
+      }
+      n++;
+    }
+  }
+  s->eval.quiet--;
+  if (n == 0) {
+    ozni_buf_puts(b, "a name or a value");
+  }
+}
+
+static void report_hole(sema *s, ozni_index file, const ozni_node *n, const value *subj) {
+  ozni_buf b = {.a = s->c->allocator};
+  ozni_str args[1];
+  if (s->eval.dry != 0) {
+    return;
+  }
+  put_hole_choices(s, subj, &b);
+  args[0] = (ozni_str){b.p != nullptr ? b.p : "a name or a value",
+                       b.p != nullptr ? (uint32_t)b.len : (uint32_t)strlen("a name or a value")};
+  diag_node(s, OZNI_D_ASM_holeUnfilled, file, n, args, 1);
+  ozni_buf_discard(&b);
+}
+
 static void note_value(sema *s, ozni_index name, const food *f) {
   ozni_buf *b = s->c->values_json;
   if (b == nullptr || f == nullptr) {
@@ -678,6 +736,10 @@ static value eval_inner(sema *s, ozni_index node, vessel_hint *vh, need_note *ne
   }
   if (n->kind == OZNI_N_Name) {
     value v;
+    if (str_is(S(s, n->text), "_")) {
+      report_hole(s, s->eval.file, n, nullptr);
+      return unknown();
+    }
     if (ozni_sema_lookup_local(s, n->text, &v)) {
       if (s->eval.dry == 2) {
         ozni_sema_mention(&v);
@@ -747,6 +809,24 @@ static value eval_inner(sema *s, ozni_index node, vessel_hint *vh, need_note *ne
   if (n->kind == OZNI_N_Call && n->first != 0) {
     const ozni_node *callee = nd(s, s->eval.file, n->first);
     ozni_index afile, anode, cname = ozni_sema_callee_name(s, s->eval.file, n->first);
+    if (callee->kind == OZNI_N_Name && str_is(S(s, callee->text), "_")) {
+      value subj = unknown();
+      bool first = true;
+      for (ozni_index c = callee->next; c != 0; c = nd(s, s->eval.file, c)->next) {
+        value arg;
+        if (nd(s, s->eval.file, c)->kind == OZNI_N_Annotation) {
+          continue;
+        }
+        arg = ozni_sema_eval(s, c, vh, needs);
+        ozni_sema_refuse(s, &arg);
+        if (first) {
+          subj = arg;
+          first = false;
+        }
+      }
+      report_hole(s, s->eval.file, callee, &subj);
+      return unknown();
+    }
     if (cname != 0 && ozni_sema_find_def(s, cname, &afile, &anode) && nd(s, afile, anode)->kind == OZNI_N_Action) {
       if (s->eval.dry == 0 && callee->span.start == n->span.start && callee->next != 0) {
         const ozni_node *subj = nd(s, s->eval.file, callee->next);

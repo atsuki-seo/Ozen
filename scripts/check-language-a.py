@@ -169,6 +169,25 @@ def main():
         formatted = open(os.path.join(work, "called.ozen"), encoding="utf-8").read()
         want("fmt pipe", code == 0 and "onion |> peel |> cut(slice, 3 mm)" in formatted, formatted)
 
+        open(os.path.join(work, "hole.ozen"), "w", encoding="utf-8").write(
+            "recipe soup {\n  ingredients { onion: 1 pcs }\n  let peeled = onion |> _\n}\n"
+        )
+        code, out, err = run(ozen, ["check", "hole.ozen"], work)
+        want("hole diagnostic", "ASM014" in out and "NAM001" not in out and "peel" in out, out)
+        open(os.path.join(work, "before.ozen"), "w", encoding="utf-8").write(
+            "recipe soup {\n  ingredients { water: 400 ml }\n  let soup = water |> simmer(10 min)\n}\n"
+        )
+        open(os.path.join(work, "after.ozen"), "w", encoding="utf-8").write(
+            "recipe soup {\n  ingredients { water: 400 ml }\n  let soup = water |> simmer(20 min)\n}\n"
+        )
+        code, out, err = run(ozen, ["diff", "before.ozen", "after.ozen"], work)
+        want("diff steps", code == 0 and "→" in out, out)
+        code, out, err = run(ozen, ["new", "recipe", "fresh"], work)
+        created = os.path.join(work, "fresh.ozen")
+        want("new recipe", code == 0 and os.path.isfile(created), out + err)
+        code, out, err = run(ozen, ["check", "fresh.ozen"], work)
+        want("new recipe checks", code == 0, out)
+
     print("language-a: %d probes, %d failed" % (n, len(failed)))
     for line in failed:
         print("FAIL", line)

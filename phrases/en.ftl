@@ -470,6 +470,7 @@ diag-diners-unread = The field { $arg2 } of { $arg1 } holds diners, but only the
 diag-whole-count = { $arg1 } counts things and takes a whole number, not { $arg2 }
 diag-heating-not-judged = { $arg1 } is not checked against the estimates for { $arg2 } at { $arg3 }, for which they have no heating data; check that it is cooked through
 diag-call-form = { $arg1 } is written in call form; write { $arg2 }
+diag-hole-unfilled = This hole is not filled; write { $arg1 } in place of _
 
 ## Text parts
 heading-ingredients = Ingredients

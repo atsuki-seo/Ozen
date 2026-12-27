@@ -124,6 +124,10 @@
 --fixes	unread	check --format json --fixes	2	^cli: --fixes applies to text output only$
 --fixes	unread	check --fixes --format sarif	2	^cli: --fixes applies to text output only$
 --fixes	unread	debug options --fixes	2	^cli: --fixes applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule and debug record only$
+--watch	twice	check --watch --watch	2	^cli: --watch given twice$
+--watch	empty	n/a: a switch takes no value
+--watch	unknown	n/a: a switch takes no value
+--watch	unread	build --watch	2	^cli: --watch applies to check only$
 --estimates	twice	check --estimates on --estimates off	2	^cli: --estimates given twice$
 --estimates	empty	check --estimates ""	2	^cli: --estimates names nothing$
 --estimates	unknown	check --estimates maybe	2	^usage: ozen 
