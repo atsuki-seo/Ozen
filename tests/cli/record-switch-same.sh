@@ -8,8 +8,8 @@ recipe soup(servings: 1) {
     salt: Salt [any amount]
   }
   let seasoned = mix([water, salt])
-  let warmed = simmer(seasoned, [any amount], heat: low)
-  let stewed = simmer(warmed, heat: low, until: doneness >= done)
+  let warmed = seasoned |> simmer([any amount], heat: low)
+  let stewed = warmed |> simmer(heat: low, until: doneness >= done)
 }
 OZEN
 on=$("$ozen" debug record --record soup.ozen 2>/dev/null | grep '^  ')

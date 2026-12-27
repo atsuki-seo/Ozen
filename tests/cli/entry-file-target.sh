@@ -10,14 +10,14 @@ recipe soup {
   ingredients {
     dashi: 400 ml
   }
-  let simmered = simmer(dashi, 5 min)
+  let simmered = dashi |> simmer(5 min)
 }
 recipe rice {
   ingredients {
     rice: 300 g
   }
-  let washed = wash(rice)
-  let cooked = simmer(washed, 20 min)
+  let washed = rice |> wash
+  let cooked = washed |> simmer(20 min)
 }
 OZEN
 out=$(cd alone && "$ozen" check two.ozen 2>&1)

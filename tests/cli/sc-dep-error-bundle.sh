@@ -22,7 +22,7 @@ recipe stockBase {
     kombu: Wakame 10 g
     bonito: Katsuobushi 10 g
   }
-  let sliced = cut(bonito, style: slice)
+  let sliced = bonito |> cut(style: slice)
 }
 OZEN
 file dinner.ozen <<'OZEN'

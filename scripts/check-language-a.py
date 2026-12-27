@@ -155,6 +155,20 @@ def main():
         values = data.get("values") or []
         want("value types", any(v.get("name") == "water" and "Water" in (v.get("type") or "") for v in values), str(values))
 
+        open(os.path.join(work, "call.ozen"), "w", encoding="utf-8").write(
+            "recipe soup {\n  ingredients { onion: 1 pcs }\n  let sliced = onion |> peel |> cut(slice, 3 mm)\n}\n"
+        )
+        open(os.path.join(work, "called.ozen"), "w", encoding="utf-8").write(
+            "recipe soup {\n  ingredients { onion: 1 pcs }\n  let sliced = cut(peel(onion), slice, 3 mm)\n}\n"
+        )
+        code, out, err = run(ozen, ["check", "called.ozen"], work)
+        want("call form diagnostic", "ASM013" in out, out)
+        code, out, err = run(ozen, ["check", "call.ozen"], work)
+        want("pipe form silent", "ASM013" not in out, out)
+        code, out, err = run(ozen, ["fmt", "called.ozen"], work)
+        formatted = open(os.path.join(work, "called.ozen"), encoding="utf-8").read()
+        want("fmt pipe", code == 0 and "onion |> peel |> cut(slice, 3 mm)" in formatted, formatted)
+
     print("language-a: %d probes, %d failed" % (n, len(failed)))
     for line in failed:
         print("FAIL", line)

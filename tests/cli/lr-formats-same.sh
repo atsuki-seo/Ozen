@@ -61,7 +61,7 @@ recipe pickles(servings: Count = 2) {
     cucumber: 1 pcs per serving
     salt: [any amount]
   }
-  let sliced = cut(cucumber, slice, 3 mm)
+  let sliced = cucumber |> cut(slice, 3 mm)
   let salted = season(sliced, salt)
 }
 
@@ -97,7 +97,7 @@ package
 file karubiDon.ozen <<'OZEN'
 menu karubiDon(people: 2) {
   let meat = buy Karubi 300 g
-  let topping = fry(meat, 5 min, heat: high)
+  let topping = meat |> fry(5 min, heat: high)
   serve main {
     plate perPerson on Donburi { topping }
   }

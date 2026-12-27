@@ -8,7 +8,7 @@ recipe soup {
     water: 400 ml
   }
   let onionCut = onion |> cut(slice, 3 mm)
-  let soup = simmer([water, onionCut], 10 min)
+  let soup = [water, onionCut] |> simmer(10 min)
 }
 OZEN
 "$ozen" fix soup.ozen

@@ -42,6 +42,10 @@ if [ "${args[0]}" = explain ]; then
   printf '%s\n' 'bad example: tests/golden/names/undefined.ozen'
   exit 0
 fi
+if [ "${args[0]}" = fmt ]; then
+  printf '%s\n' 'recipe soup {' '  ingredients { onion: 1 pcs }' '  let sliced = onion |> peel |> cut(slice, 3 mm)' '}' > "$file"
+  exit 0
+fi
 if [ "${args[0]}" = doc ]; then
   if [ "$fmt" = json ]; then
     printf '%s\n' '{"name":"Onion"}'
@@ -66,6 +70,14 @@ fi
 if [ -n "$deny" ]; then
   printf '%s\n' 'error NAM017 unknownDiagnostic a.ozen:1:1-1:1 args=["TYP901"]: unknown diagnostic'
   exit 1
+fi
+if [ "$file" = called.ozen ]; then
+  printf '%s\n' 'info ASM013 callForm called.ozen:3:16-3:45 args=["cut(peel(onion), slice, 3 mm)", "onion |> peel |> cut(slice, 3 mm)"]: call form'
+  exit 0
+fi
+if [ "$file" = call.ozen ]; then
+  printf '%s\n' 'result ok errors=0 warnings=0 infos=1'
+  exit 0
 fi
 if [ "$file" = a.ozen ]; then
   if [ "${lang:-en}" = ja ]; then

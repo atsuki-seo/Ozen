@@ -8,5 +8,6 @@
 bool ozni_render_check(ozni_ctx *c, ozni_buf *b, bool *has_errors);
 bool ozni_render_result_head(ozni_ctx *c, ozni_buf *b, bool *has_errors);
 bool ozni_render_ast(const ozni_ctx *c, const ozni_ast *ast, unsigned flags, ozni_buf *b);
+bool ozni_format_ast(ozni_ctx *c, const ozni_ast *ast, ozni_buf *b);
 
 #endif

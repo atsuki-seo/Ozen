@@ -464,6 +464,7 @@ diag-kind-cycle = { $arg1 } の親をたどると { $arg1 } に戻ります。�
 diag-diners-unread = { $arg1 } のフィールド { $arg2 } は食べる人を持ちますが、アレルギーを確かめるのはフィールド diners の食べる人だけです。diners に移してください
 diag-whole-count = { $arg1 } は物の数なので、{ $arg2 } ではなく整数で書いてください
 diag-heating-not-judged = { $arg1 }の時間は、推定に{ $arg2 }を「{ $arg3 }」にする加熱のデータがないため、推定と照らし合わせていません。中まで火が通ったかを確かめてください
+diag-call-form = { $arg1 } は呼び出しの形です。{ $arg2 } と書いてください
 
 ## 文章の部品
 heading-ingredients = 材料

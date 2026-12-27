@@ -7,7 +7,7 @@ recipe aemono {
   ingredients {
     rice: 300 g
   }
-  let washed = wash(rice, 2 min)
+  let washed = rice |> wash(2 min)
 }
 OZEN
 recipe recipes/butaJiru.ozen butaJiru

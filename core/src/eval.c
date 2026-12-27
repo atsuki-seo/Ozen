@@ -748,6 +748,34 @@ static value eval_inner(sema *s, ozni_index node, vessel_hint *vh, need_note *ne
     const ozni_node *callee = nd(s, s->eval.file, n->first);
     ozni_index afile, anode, cname = ozni_sema_callee_name(s, s->eval.file, n->first);
     if (cname != 0 && ozni_sema_find_def(s, cname, &afile, &anode) && nd(s, afile, anode)->kind == OZNI_N_Action) {
+      if (s->eval.dry == 0 && callee->span.start == n->span.start && callee->next != 0) {
+        const ozni_node *subj = nd(s, s->eval.file, callee->next);
+        ozni_buf canon = {.a = s->c->allocator};
+        ozni_str sub = src_text(s, s->eval.file, subj);
+        ozni_buf_put(&canon, sub.p, sub.len);
+        ozni_buf_puts(&canon, " |> ");
+        ozni_str cal = src_text(s, s->eval.file, callee);
+        ozni_buf_put(&canon, cal.p, cal.len);
+        if (subj->next != 0) {
+          ozni_buf_puts(&canon, "(");
+          bool first = true;
+          for (ozni_index a = subj->next; a != 0; a = nd(s, s->eval.file, a)->next) {
+            if (nd(s, s->eval.file, a)->kind == OZNI_N_Annotation) {
+              continue;
+            }
+            if (!first) {
+              ozni_buf_puts(&canon, ", ");
+            }
+            first = false;
+            ozni_str at = src_text(s, s->eval.file, nd(s, s->eval.file, a));
+            ozni_buf_put(&canon, at.p, at.len);
+          }
+          ozni_buf_puts(&canon, ")");
+        }
+        ozni_str args[2] = {src_text(s, s->eval.file, n), {canon.p != nullptr ? canon.p : "", (uint32_t)canon.len}};
+        diag_node(s, OZNI_D_ASM_callForm, s->eval.file, n, args, 2);
+        ozni_buf_discard(&canon);
+      }
       return ozni_sema_call_action(s, s->eval.file, node, afile, anode, vh, needs);
     }
     const ozni_builtin *b = callee->kind == OZNI_N_Name ? ozni_builtin_find(S(s, callee->text)) : nullptr;

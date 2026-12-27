@@ -26,7 +26,7 @@ recipe soup {
     dashi: 400 ml
     bonito: Katsuobushi 10 g
   }
-  let simmered = simmer([dashi, bonito], 5 min)
+  let simmered = [dashi, bonito] |> simmer(5 min)
 }
 OZEN
 file phrases/ja.ftl <<'FTL'

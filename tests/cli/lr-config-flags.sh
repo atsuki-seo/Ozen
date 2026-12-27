@@ -8,8 +8,8 @@ recipe gohan(servings: Count = 2) {
     rice: 75 g per serving
     salt: [any amount]
   }
-  let washed = wash(rice)
-  let cooked = simmer(washed, 20 min)
+  let washed = rice |> wash
+  let cooked = washed |> simmer(20 min)
   let seasoned = mix([cooked, salt])
 }
 OZEN

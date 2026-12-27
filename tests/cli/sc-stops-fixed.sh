@@ -10,7 +10,7 @@ recipe soup {
   ingredients {
     dashi: 400 ml
   }
-  let simmered = simmer(dashi, 5 min)
+  let simmered = dashi |> simmer(5 min)
 }
 OZEN
 out=$("$ozen" build --allow SYN 2>&1)

@@ -16,6 +16,7 @@ ozen unbundle FILE [-o DIR]                          # back to module files
 ozen fix [FILE]                                      # apply each unique non-safety fix
 ozen explain CODE|NAME                               # a diagnostic with a bad and a fixed example
 ozen doc [NAME]                                      # a std definition, or every name
+ozen fmt FILE                                        # rewrite FILE in subject-first form
 ozen debug ast [--no-spans] [--rules] FILE           # the syntax tree of one file
 ozen debug modules                                   # each module with its file
 ozen debug definitions [FILE]                        # every definition, as JSON
@@ -191,11 +192,15 @@ info ASM007 provisionalValue soup.ozen:8:19-8:56 args=["cut"]: The time to cut i
 --> soup.ozen:8
  |   let carrotCut = carrot |> peel |> cut(rollCut, 20 mm)
  |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+info ASM013 callForm soup.ozen:9:14-9:58 args=["simmer([water, onionCut, carrotCut], 15 min)", "[water, onionCut, carrotCut] |> simmer(15 min)"]: simmer([water, onionCut, carrotCut], 15 min) is written in call form; write [water, onionCut, carrotCut] |> simmer(15 min)
+--> soup.ozen:9
+ |   let soup = simmer([water, onionCut, carrotCut], 15 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: The time to plate is a provisional value
 --> soup.ozen:15
  |     plate perPerson on SoupBowl { soupPot }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 ```
 
 Times are in seconds. Each step line shows start..end, the earliest end (the start and the
@@ -223,6 +228,10 @@ info ASM007 provisionalValue soup.ozen:7:18-7:31 args=["peel"]: The time to peel
 --> soup.ozen:7
  |   let onionCut = onion |> peel |> cut(slice, 3 mm)
  |                  ^~~~~~~~~~~~~
+info ASM013 callForm soup.ozen:9:14-9:58 args=["simmer([water, onionCut, carrotCut], 15 min)", "[water, onionCut, carrotCut] |> simmer(15 min)"]: simmer([water, onionCut, carrotCut], 15 min) is written in call form; write [water, onionCut, carrotCut] |> simmer(15 min)
+--> soup.ozen:9
+ |   let soup = simmer([water, onionCut, carrotCut], 15 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment soup.ozen:12:6-12:11: Without a kitchen, equipment and cooks were treated as unlimited
 --> soup.ozen:12
  | menu lunch(people: 2) {
@@ -235,7 +244,7 @@ info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: The time to pl
 --> soup.ozen:15
  |     plate perPerson on SoupBowl { soupPot }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=5
+result ok errors=0 warnings=0 infos=6
 ```
 
 `-k NAME` looks for the kitchen of that name among the declarations of the whole package,

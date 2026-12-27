@@ -27,8 +27,8 @@ recipe soup {
   ingredients {
     rice: 300 g
   }
-  let washed = wash(rice)
-  let cooked = simmer(washed, 20 g)
+  let washed = rice |> wash
+  let cooked = washed |> simmer(20 g)
 }
 OZEN
 same_as_check "type error" typed.ozen -- --entry soup typed.ozen

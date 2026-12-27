@@ -8,8 +8,8 @@ recipe soup {
     onion: 2 pcs
     water: 400 ml
   }
-  let sliced = cut(peel(onion), slice, 3 mm)
-  let simmered = simmer([water, sliced], 15 min)
+  let sliced = onion |> peel |> cut(slice, 3 mm)
+  let simmered = [water, sliced] |> simmer(15 min)
 }
 OZEN
 file phrases/ja.ftl <<'FTL'

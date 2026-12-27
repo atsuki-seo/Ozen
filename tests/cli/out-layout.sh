@@ -8,15 +8,15 @@ recipe lunch {
   ingredients {
     rice: 300 g
   }
-  let washed = wash(rice)
-  let cooked = simmer(washed, 20 min)
+  let washed = rice |> wash
+  let cooked = washed |> simmer(20 min)
 }
 recipe brunch {
   ingredients {
     rice: 200 g
   }
-  let washed = wash(rice)
-  let cooked = simmer(washed, 20 min)
+  let washed = rice |> wash
+  let cooked = washed |> simmer(20 min)
 }
 OZEN
 "$ozen" build --format sarif > /dev/null 2>&1

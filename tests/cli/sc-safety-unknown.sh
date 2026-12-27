@@ -6,7 +6,7 @@ recipe porkStrips {
   ingredients {
     pork: Prok 200 g
   }
-  let sliced = cut(pork, style: slice)
+  let sliced = pork |> cut(style: slice)
 }
 OZEN
 out=$("$ozen" build --allow NAM pork.ozen 2>&1)

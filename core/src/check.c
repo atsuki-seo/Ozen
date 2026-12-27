@@ -213,6 +213,28 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   return out;
 }
 
+char *ozni_format_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_source *src, int *has_errors) {
+  ozni_ctx c;
+  *has_errors = 0;
+  if (!ozni_ctx_init(&c, a, lim, src, 1)) {
+    return nullptr;
+  }
+  ozni_ast ast = {0};
+  size_t bad = 0;
+  bool admitted = src->len <= lim->input_bytes && ozni_check_utf8(src->text, src->len, &bad);
+  bool ok = admitted && ozni_parse(&c, 0, &ast);
+  ozni_buf b = {.a = a};
+  char *out = nullptr;
+  if (ok && ozni_format_ast(&c, &ast, &b)) {
+    out = ozni_buf_finish(&b);
+  } else {
+    ozni_buf_discard(&b);
+  }
+  *has_errors = !ok || any_error(&c);
+  ozni_ctx_free(&c);
+  return out;
+}
+
 char *ozni_debug_ast_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_source *src,
                           unsigned flags, int *has_errors) {
   ozni_ctx c;

@@ -315,6 +315,7 @@ static void put_usage(FILE *f) {
         "       ozen fix [FILE]\n"
         "       ozen explain CODE|NAME\n"
         "       ozen doc [NAME]\n"
+        "       ozen fmt FILE\n"
         "       ozen debug ast [--no-spans] [--rules] FILE\n"
         "       ozen debug modules\n"
         "       ozen debug definitions [FILE]\n"
@@ -2053,6 +2054,33 @@ int main(int argc, char **argv) {
     return nargs == 1 ? ozen_explain(&a, args[0], opt.lang) : usage();
   case CMD_DOC:
     return ozen_doc(&a, nargs, args, opt.format);
+  case CMD_FMT: {
+    if (nargs != 1) {
+      return usage();
+    }
+    size_t len = 0;
+    char *src = read_file(args[0], &len);
+    if (src == nullptr) {
+      fprintf(stderr, "ozen: cannot read %s\n", args[0]);
+      return 2;
+    }
+    ozni_source in = {args[0], src, len};
+    int has_errors = 0;
+    char *out = ozni_format_text(&a, &limits, &in, &has_errors);
+    free(src);
+    if (out == nullptr || has_errors) {
+      free(out);
+      fprintf(stderr, "ozen: cannot format %s\n", args[0]);
+      return 1;
+    }
+    FILE *f = fopen(args[0], "wb");
+    int rc = f == nullptr || fputs(out, f) < 0 ? 1 : 0;
+    if (f != nullptr) {
+      fclose(f);
+    }
+    ozni_free_text(&a, out);
+    return rc;
+  }
   case CMD_VERSION:
     puts("ozen " OZEN_VERSION);
     return 0;

@@ -43,6 +43,7 @@ core/src/limits.def	check
 core/src/lex.c	check
 core/src/lex.h	check
 core/src/parse.c	check
+core/src/fmt.c	output
 core/src/resolve.c	check
 core/src/resolve.h	check
 core/src/suggest.c	check

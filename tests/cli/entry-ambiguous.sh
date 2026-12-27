@@ -7,13 +7,13 @@ recipe lunch {
   ingredients {
     rice: 300 g
   }
-  let washed = wash(rice)
+  let washed = rice |> wash
 }
 recipe brunch {
   ingredients {
     rice: 200 g
   }
-  let washed = wash(rice)
+  let washed = rice |> wash
 }
 OZEN
 line='error NAM009 ambiguousEntry menus/meals.ozen:1:1-1:1 args=["menus.meals.brunch", "menus.meals.lunch"]: There are several entries (menus.meals.brunch, menus.meals.lunch); choose one with --entry'

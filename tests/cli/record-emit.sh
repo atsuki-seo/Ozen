@@ -6,14 +6,14 @@ recipe soup(servings: 1) {
   ingredients {
     dashi: 200 ml
   }
-  let warmed = simmer(dashi, 5 min, heat: low)
+  let warmed = dashi |> simmer(5 min, heat: low)
 }
 recipe rice(servings: 1) {
   ingredients {
     rice: 150 g
   }
-  let washed = wash(rice)
-  let cooked = simmer(washed, 20 min, heat: low)
+  let washed = rice |> wash
+  let cooked = washed |> simmer(20 min, heat: low)
 }
 OZEN
 dishes=$("$ozen" check --record --format json --emit record meal.ozen | python3 -c 'import json,sys; print(" ".join(r["dish"] for r in json.load(sys.stdin)["record"]))')

@@ -7,7 +7,7 @@ recipe stew {
     water: 400 ml
     fish: Buri 300 g
   }
-  let simmered = simmer([water, fish], 10 min)
+  let simmered = [water, fish] |> simmer(10 min)
 }
 OZEN
 grep -q 'ブリ 300 g' <<< "$("$ozen" render --kind recipe --lang ja stew.ozen)" || fail "default stage is not the adult name"

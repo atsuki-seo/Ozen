@@ -19,7 +19,7 @@ recipe misoSoup(servings: Count = 4) @vessel(SoupBowl) {
     tofu: 50 g per serving
     stock: Dashi 150 ml per serving
   }
-  let soup = simmer([tofu, stock], 5 min)
+  let soup = [tofu, stock] |> simmer(5 min)
 }
 OZEN
 
@@ -36,8 +36,8 @@ want "$checked" "$(printf '%s\n%s\n%s\n%s\n%s' \
   'info ASM005 defaultServings soup.ozen:13:8-13:16 args=["4"]: No servings were given, so 4 were assumed' \
   'info ASM007 provisionalValue soup.ozen:13:38-13:55 args=["plate"]: The time to plate is a provisional value' \
   'error KIT003 vesselShortage soup.ozen:13:38-13:55 args=["SoupBowl", "4", "2"]: Not enough SoupBowl (needs 4, has 2)' \
-  'info EST016 heatingNotJudged soup.ozen:18:14-18:42 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through' \
-  'info EST016 heatingNotJudged soup.ozen:18:14-18:42 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through')" "check"
+  'info EST016 heatingNotJudged soup.ozen:18:14-18:44 args=["simmer", "Dashi", "done"]: simmer is not checked against the estimates for Dashi at done, for which they have no heating data; check that it is cooked through' \
+  'info EST016 heatingNotJudged soup.ozen:18:14-18:44 args=["simmer", "Tofu", "done"]: simmer is not checked against the estimates for Tofu at done, for which they have no heating data; check that it is cooked through')" "check"
 want "$(lines check --format text)" "$checked" "check --format text against check"
 want "$(lines debug ir)" "$checked" "debug ir against check"
 want "$(lines debug steps)" "$checked" "debug steps against check"
