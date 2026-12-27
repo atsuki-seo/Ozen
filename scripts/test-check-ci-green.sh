@@ -33,7 +33,7 @@ git -C "$repo" -c user.name=t -c user.email=t@example.invalid commit -q --allow-
 base=$(git -C "$repo" rev-parse HEAD)
 git -C "$repo" -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m "Another change"
 
-run() { printf '{"databaseId": %s, "headSha": "sha%s", "status": "completed", "conclusion": "%s", "event": "%s", "displayTitle": "x"}' "$1" "$1" "$2" "${3:-push}"; }
+run() { printf '{"databaseId": %s, "headSha": "sha%s", "status": "%s", "conclusion": "%s", "event": "%s", "displayTitle": "%s"}' "$1" "$1" "${4:-completed}" "$2" "${3:-push}" "${5:-x}"; }
 
 expect() {
   local name=$1 want_status=$2 want_line=$3 out st
@@ -67,6 +67,24 @@ expect cancelled-push 0 "main is green: run 301 of sha301"
 
 printf '[]\n' > "$work/gh/runs.json"
 expect empty-input 1 "unknown: no decisive push run of ci.yml on main"
+
+printf '[%s,%s]\n' "$(run 401 "" push in_progress)" "$(run 400 success push)" > "$work/gh/runs.json"
+expect running-push 1 "unknown: newest push run of ci.yml on main is still running"
+
+printf '[%s,%s,%s]\n' "$(run 501 "" schedule in_progress)" "$(run 500 success workflow_dispatch completed "ci fail_job=none")" "$(run 400 success push)" > "$work/gh/runs.json"
+expect running-schedule 1 "unknown: newest scheduled or hand run of ci.yml on main is still running"
+
+printf '[%s,%s,%s]\n' "$(run 511 "" workflow_dispatch in_progress "ci fail_job=none")" "$(run 510 success schedule)" "$(run 400 success push)" > "$work/gh/runs.json"
+expect running-dispatch 1 "unknown: newest scheduled or hand run of ci.yml on main is still running"
+
+printf '[%s,%s,%s]\n' "$(run 521 "" workflow_dispatch in_progress "ci fail_job=linux")" "$(run 520 success workflow_dispatch completed "ci fail_job=none")" "$(run 400 success push)" > "$work/gh/runs.json"
+expect skip-fail-job-dispatch 0 "main is green: run 520 of sha520 (workflow_dispatch)"
+
+printf '[%s,%s,%s]\n' "$(run 601 failure workflow_dispatch completed "ci fail_job=none")" "$(run 600 success schedule)" "$(run 400 success push)" > "$work/gh/runs.json"
+expect later-failed-dispatch 1 "main is red: run 601 of sha601 (workflow_dispatch) failed: linux"
+
+printf '[%s,%s,%s]\n' "$(run 701 success workflow_dispatch completed "ci fail_job=none")" "$(run 700 failure schedule)" "$(run 400 success push)" > "$work/gh/runs.json"
+expect dispatch-closes-failed-schedule 0 "main is green: run 701 of sha701 (workflow_dispatch)"
 
 echo "test-check-ci-green: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
