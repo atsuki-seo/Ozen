@@ -18,7 +18,7 @@ root=$(git rev-parse --show-toplevel)
 commit=$(git -C "$root" rev-parse --verify -q "$rev^{commit}") || { echo "build-plain: no commit $rev" >&2; exit 2; }
 mkdir -p "$dir"
 dir=$(cd "$dir" && pwd)
-rm -rf "$dir/src" "$dir/obj" "$dir/ozen"
+rm -rf "$dir/src" "$dir/obj" "$dir/ozen" "$dir/phrases"
 mkdir -p "$dir/src" "$dir/obj/core" "$dir/obj/cli"
 # A commit before the template moved to cli/ holds it in reference/, and comparisons still build those.
 template=""
@@ -26,7 +26,11 @@ for t in cli/agents-template.md reference/agents-template.md; do
   if git -C "$root" cat-file -e "$commit:$t" 2>/dev/null; then template=$t; break; fi
 done
 [ -n "$template" ] || { echo "build-plain: no agents-template.md in $rev" >&2; exit 1; }
-git -C "$root" archive "$commit" core cli stdlib estimates "$template" VERSION | tar -x -C "$dir/src"
+archive=(core cli stdlib estimates "$template" VERSION)
+if git -C "$root" cat-file -e "$commit:phrases" 2>/dev/null; then
+  archive+=(phrases)
+fi
+git -C "$root" archive "$commit" "${archive[@]}" | tar -x -C "$dir/src"
 if [ -n "$estimates" ]; then
   rm -rf "$dir/src/estimates"
   mkdir -p "$dir/src/estimates"
@@ -102,4 +106,8 @@ if [ "${failed:-0}" -ne 0 ]; then
 fi
 "$cc" "${flags[@]}" $(LC_ALL=C ls ../obj/cli/*.o) $(LC_ALL=C ls ../obj/core/*.o) -o "$dir/ozen" 2>>"$dir/build.log" \
   || { echo "build-plain: link failed (see $dir/build.log)" >&2; exit 1; }
+if [ -d phrases ]; then
+  mkdir -p "$dir/phrases"
+  cp phrases/*.ftl "$dir/phrases/"
+fi
 echo "build-plain: $dir/ozen ($commit, $cc)"
