@@ -1,7 +1,19 @@
 info EST007 estimatesOverride recipes/dinner.ozen:1:1-9:2 args=["Pork", "estimates.ingredients"]: estimates override
+--> recipes/dinner.ozen:1
+ | extend ingredient Pork {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath recipes/dinner.ozen:11:8-11:14 args=["300 s"]: critical path
+--> recipes/dinner.ozen:11
+ | recipe dinner {
+ |        ^~~~~~
 warning EST013 shortHeating recipes/dinner.ozen:16:14-16:56 args=["fry", "Pork", "1 s", "300..360 s"]: short heating
+--> recipes/dinner.ozen:16
+ |   let meat = pork |> cut(slice, 3 mm) |> fry(time: 1 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged recipes/dinner.ozen:17:14-17:36 args=["simmer", "Dashi", "done"]: heating not judged
+--> recipes/dinner.ozen:17
+ |   let soup = dashi |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=3
 exit 0

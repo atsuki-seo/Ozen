@@ -1,7 +1,22 @@
 error MAC005 internalLimit internal-recipeParams-over.ozen:1:1-1:1 args=["recipeParams", "32"]: internal limit
+--> internal-recipeParams-over.ozen:1
+ | // args: check
+ | ^
 info SCH009 criticalPath internal-recipeParams-over.ozen:2:8-2:12 args=["180 s"]: critical path
+--> internal-recipeParams-over.ozen:2
+ | recipe side(servings: Count = 1, p1: Count = 1, p2: Count = 1, p3: Count = 1, p4: Count = 1, p5: Count = 1, p6: Count = 1, p7: Count = 1, p8: Count = 1, p9: Count = 1, p10: Count = 1, p11: Count = 1, p12: Count = 1, p13: Count = 1, p14: Count = 1, p15: Count = 1, p16: Count = 1, p17: Count = 1, p18: Count = 1, p19: Count = 1, p20: Count = 1, p21: Count = 1, p22: Count = 1, p23: Count = 1, p24: Count = 1, p25: Count = 1, p26: Count = 1, p27: Count = 1, p28: Count = 1, p29: Count = 1, p30: Count = 1, p31: Count = 1, p32: Count = 1) {
+ |        ^~~~
 error SAF001 undercooked internal-recipeParams-over.ozen:4:14-4:24 args=["Rice", "raw"]: undercooked
+--> internal-recipeParams-over.ozen:4
+ |   let done = wash(rice)
+ |              ^~~~~~~~~~
 info SCH009 criticalPath internal-recipeParams-over.ozen:6:8-6:12 args=["180 s"]: critical path
+--> internal-recipeParams-over.ozen:6
+ | recipe dish(servings: 1) {
+ |        ^~~~
 error SAF001 undercooked internal-recipeParams-over.ozen:7:14-7:23 args=["Rice", "raw"]: undercooked
+--> internal-recipeParams-over.ozen:7
+ |   let done = make side
+ |              ^~~~~~~~~
 result error errors=3 warnings=0 infos=2
 exit 1

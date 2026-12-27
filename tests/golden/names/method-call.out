@@ -1,4 +1,10 @@
 info SCH009 criticalPath method-call.ozen:1:8-1:19 args=["30 s"]: critical path
+--> method-call.ozen:1
+ | recipe negiTopping {
+ |        ^~~~~~~~~~~
 error NAM019 methodCall method-call.ozen:4:16-4:24 args=["negi", "cut"]: method call
+--> method-call.ozen:4
+ |   let sliced = negi.cut(slice, 2 mm)
+ |                ^~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

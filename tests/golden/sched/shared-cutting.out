@@ -3,7 +3,16 @@ schedule dinner level=1 cooks=1
   120..150 (126) %3 discard by cook1
   total 150
 info ASM002 noPlating shared-cutting.ozen:18:6-18:12 args=["dinner"]: no plating
+--> shared-cutting.ozen:18
+ | menu dinner {
+ |      ^~~~~~
 info ASM004 unlimitedEquipment shared-cutting.ozen:18:6-18:12: unlimited equipment
+--> shared-cutting.ozen:18
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue shared-cutting.ozen:20:3-20:21 args=["discard"]: provisional value
+--> shared-cutting.ozen:20
+ |   discard(ramenBowl)
+ |   ^~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

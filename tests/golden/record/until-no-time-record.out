@@ -14,9 +14,24 @@ record stewedPork checks=on
   argument %3 until stated
   duration %3 unstated
 error REC004 positionMissing until-no-time-record.ozen:2:8-2:18 args=["servings"]: position missing
+--> until-no-time-record.ozen:2
+ | recipe stewedPork(servings: 1) {
+ |        ^~~~~~~~~~
 error REC005 sourceMissing until-no-time-record.ozen:2:8-2:18 args=["stewedPork"]: source missing
+--> until-no-time-record.ozen:2
+ | recipe stewedPork(servings: 1) {
+ |        ^~~~~~~~~~
 error REC004 positionMissing until-no-time-record.ozen:3:17-3:28 args=["pork"]: position missing
+--> until-no-time-record.ozen:3
+ |   ingredients { pork: 200 g }
+ |                 ^~~~~~~~~~~
 error REC004 positionMissing until-no-time-record.ozen:4:3-4:88 args=["cut"]: position missing
+--> until-no-time-record.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-no-time-record.ozen:4:16-4:88 args=["simmer"]: duration unknown
+--> until-no-time-record.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=1 infos=0
 exit 1

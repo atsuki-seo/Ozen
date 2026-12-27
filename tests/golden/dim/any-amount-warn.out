@@ -1,4 +1,10 @@
 info SCH009 criticalPath any-amount-warn.ozen:1:8-1:16 args=["30 s"]: critical path
+--> any-amount-warn.ozen:1
+ | recipe misoSoup {
+ |        ^~~~~~~~
 warning TYP003 vagueAmount any-amount-warn.ozen:3:11-3:23 args=["salt"]: vague amount
+--> any-amount-warn.ozen:3
+ |     salt: [any amount]
+ |           ^~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=1
 exit 0

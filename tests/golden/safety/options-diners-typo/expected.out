@@ -1,31 +1,76 @@
 error SAF004 allergen main.ozen:7:5-7:37 args=["milk", "milk"]: allergen
+--> main.ozen:7
+ |     plate perPerson on Bowl { milk }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1
 error SAF008 safetyUnknown main.ozen:13:9-13:17 args=["diners", "NAM013"]: safety unknown
+--> main.ozen:13
+ | options misspelt {
+ |         ^~~~~~~~
 error NAM013 unknownArgument main.ozen:14:3-14:39 args=["Options", "diner"]: unknown argument
+--> main.ozen:14
+ |   diner: [Diner { allergies: [milk] }]
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=0
 exit 1
 error SAF008 safetyUnknown main.ozen:13:9-13:17 args=["diners", "NAM013"]: safety unknown
+--> main.ozen:13
+ | options misspelt {
+ |         ^~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1
 error SAF008 safetyUnknown main.ozen:16:9-16:17 args=["diners", "NAM013"]: safety unknown
+--> main.ozen:16
+ | options misnamed {
+ |         ^~~~~~~~
 error NAM013 unknownArgument main.ozen:17:20-17:35 args=["Diner", "allergy"]: unknown argument
+--> main.ozen:17
+ |   diners: [Diner { allergy: [milk], alergies: [egg] }]
+ |                    ^~~~~~~~~~~~~~~
 error NAM013 unknownArgument main.ozen:17:37-17:52 args=["Diner", "alergies"]: unknown argument
+--> main.ozen:17
+ |   diners: [Diner { allergy: [milk], alergies: [egg] }]
+ |                                     ^~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["unknownArgument"]: fixed severity
+--> main.ozen:1
+ | type House : Options {
+ | ^
 error SAF008 safetyUnknown main.ozen:16:9-16:17 args=["diners", "NAM013"]: safety unknown
+--> main.ozen:16
+ | options misnamed {
+ |         ^~~~~~~~
 error NAM013 unknownArgument main.ozen:17:20-17:35 args=["Diner", "allergy"]: unknown argument
+--> main.ozen:17
+ |   diners: [Diner { allergy: [milk], alergies: [egg] }]
+ |                    ^~~~~~~~~~~~~~~
 error NAM013 unknownArgument main.ozen:17:37-17:52 args=["Diner", "alergies"]: unknown argument
+--> main.ozen:17
+ |   diners: [Diner { allergy: [milk], alergies: [egg] }]
+ |                                     ^~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
 error SAF008 safetyUnknown main.ozen:19:9-19:14 args=["diners", "NAM013"]: safety unknown
+--> main.ozen:19
+ | options typed : House {
+ |         ^~~~~
 result error errors=1 warnings=0 infos=0
 exit 1
 error SAF008 safetyUnknown <options>:1:9-1:14 args=["diners", "NAM013"]: safety unknown
+--> <options>:1
+ | options given {
+ |         ^~~~~
 result error errors=1 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["SAF"]: fixed severity
+--> main.ozen:1
+ | type House : Options {
+ | ^
 error SAF008 safetyUnknown main.ozen:13:9-13:17 args=["diners", "NAM013"]: safety unknown
+--> main.ozen:13
+ | options misspelt {
+ |         ^~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

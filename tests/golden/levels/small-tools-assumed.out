@@ -1,5 +1,14 @@
 info ASM002 noPlating small-tools-assumed.ozen:2:8-2:18 args=["greenSalad"]: no plating
+--> small-tools-assumed.ozen:2
+ | recipe greenSalad {
+ |        ^~~~~~~~~~
 info ASM008 smallToolsAssumed small-tools-assumed.ozen:2:8-2:18 args=["MixingBowl"]: small tools assumed
+--> small-tools-assumed.ozen:2
+ | recipe greenSalad {
+ |        ^~~~~~~~~~
 info ASM007 provisionalValue small-tools-assumed.ozen:6:16-6:28 args=["mix"]: provisional value
+--> small-tools-assumed.ozen:6
+ |   let tossed = mix(lettuce)
+ |                ^~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

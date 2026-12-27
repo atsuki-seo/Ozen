@@ -1,9 +1,24 @@
 info ASM004 unlimitedEquipment options-type-other-fields.ozen:16:6-16:12: unlimited equipment
+--> options-type-other-fields.ozen:16
+ | menu dinner(people: 1) {
+ |      ^~~~~~
 info ASM007 provisionalValue options-type-other-fields.ozen:19:5-19:38 args=["plate"]: provisional value
+--> options-type-other-fields.ozen:19
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen options-type-other-fields.ozen:19:5-19:38 args=["wheat", "bread"]: allergen
+--> options-type-other-fields.ozen:19
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1
 info ASM004 unlimitedEquipment options-type-other-fields.ozen:16:6-16:12: unlimited equipment
+--> options-type-other-fields.ozen:16
+ | menu dinner(people: 1) {
+ |      ^~~~~~
 info ASM007 provisionalValue options-type-other-fields.ozen:19:5-19:38 args=["plate"]: provisional value
+--> options-type-other-fields.ozen:19
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

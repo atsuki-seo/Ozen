@@ -1,5 +1,11 @@
 info SCH009 criticalPath soup-flat-plate.ozen:1:8-1:12 args=["960 s"]: critical path
+--> soup-flat-plate.ozen:1
+ | recipe soup {
+ |        ^~~~
 info EST016 heatingNotJudged soup-flat-plate.ozen:3:16-3:67 args=["boil", "Dashi", "done"]: heating not judged
+--> soup-flat-plate.ozen:3
+ |   let boiled = boil([dashi, miso], boilWater(boilingWater), 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=2
 exit 0

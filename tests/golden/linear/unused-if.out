@@ -1,4 +1,10 @@
 info SCH009 criticalPath unused-if.ozen:1:8-1:21 args=["1200 s"]: critical path
+--> unused-if.ozen:1
+ | recipe vegetableSoup(withCarrot: Count = 1) {
+ |        ^~~~~~~~~~~~~
 error LIN006 unended unused-if.ozen:9:9-9:18 args=["carrotCut", "Carrot<form: pieces(rollCut, 20 mm), skin: removed>"]: unended
+--> unused-if.ozen:9
+ |     let carrotCut = carrot |> peel |> cut(rollCut, 20 mm)
+ |         ^~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

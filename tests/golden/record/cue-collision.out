@@ -1,16 +1,58 @@
 error REC004 positionMissing cue-collision.ozen:4:8-4:16 args=["servings"]: position missing
+--> cue-collision.ozen:4
+ | recipe riceCake(servings: 3) {
+ |        ^~~~~~~~
 error REC005 sourceMissing cue-collision.ozen:4:8-4:16 args=["riceCake"]: source missing
+--> cue-collision.ozen:4
+ | recipe riceCake(servings: 3) {
+ |        ^~~~~~~~
 error REC004 positionMissing cue-collision.ozen:6:5-6:16 args=["rice"]: position missing
+--> cue-collision.ozen:6
+ |     rice: 300 g
+ |     ^~~~~~~~~~~
 error REC004 positionMissing cue-collision.ozen:7:5-7:18 args=["dashi"]: position missing
+--> cue-collision.ozen:7
+ |     dashi: 200 ml
+ |     ^~~~~~~~~~~~~
 error REC004 positionMissing cue-collision.ozen:8:5-8:25 args=["roux"]: position missing
+--> cue-collision.ozen:8
+ |     roux: CurryRoux 20 g
+ |     ^~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing cue-collision.ozen:10:3-10:61 args=["wash"]: position missing
+--> cue-collision.ozen:10
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-collision.ozen:10:17-10:61 args=["simmer"]: duration unknown
+--> cue-collision.ozen:10
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing cue-collision.ozen:11:3-11:57 args=["simmer"]: position missing
+--> cue-collision.ozen:11
+ |   let heated = simmer(dashi, heat: high, until: boiling)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-collision.ozen:11:16-11:57 args=["simmer"]: duration unknown
+--> cue-collision.ozen:11
+ |   let heated = simmer(dashi, heat: high, until: boiling)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing cue-collision.ozen:12:3-12:54 args=["simmer"]: position missing
+--> cue-collision.ozen:12
+ |   let glazed = simmer(roux, heat: low, until: glossy)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-collision.ozen:12:16-12:54 args=["simmer"]: duration unknown
+--> cue-collision.ozen:12
+ |   let glazed = simmer(roux, heat: low, until: glossy)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing cue-collision.ozen:13:3-13:53 args=["simmer"]: position missing
+--> cue-collision.ozen:13
+ |   let firm = simmer(pounded, heat: low, until: done)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-collision.ozen:13:14-13:53 args=["simmer"]: duration unknown
+--> cue-collision.ozen:13
+ |   let firm = simmer(pounded, heat: low, until: done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing cue-collision.ozen:14:3-14:41 args=["mix"]: position missing
+--> cue-collision.ozen:14
+ |   let dish = mix([firm, heated, glazed])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=10 warnings=4 infos=0
 exit 1

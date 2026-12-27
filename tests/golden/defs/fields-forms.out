@@ -1,33 +1,123 @@
 error TYP015 type fields-forms.ozen:5:14-5:15 args=["String", "Quantity"]: type
+--> fields-forms.ozen:5
+ |   publisher: 3
+ |              ^
 error TYP015 type fields-forms.ozen:6:8-6:12 args=["String", "Bool"]: type
+--> fields-forms.ozen:6
+ |   url: true
+ |        ^~~~
 error TYP015 type fields-forms.ozen:9:10-9:11 args=["Names", "Quantity"]: type
+--> fields-forms.ozen:9
+ |   modes: 3
+ |          ^
 error TYP015 type fields-forms.ozen:12:9-12:10 args=["Names", "Quantity"]: type
+--> fields-forms.ozen:12
+ |   axes: 3, form, surface, temp
+ |         ^
 error TYP015 type fields-forms.ozen:13:12-13:15 args=["Record", "Value"]: type
+--> fields-forms.ozen:13
+ |   initial: raw
+ |            ^~~
 error TYP015 type fields-forms.ozen:14:11-14:17 args=["Names", "String"]: type
+--> fields-forms.ozen:14
+ |   leaves: "peel"
+ |           ^~~~~~
 error TYP015 type fields-forms.ozen:15:13-15:16 args=["Record", "Quantity"]: type
+--> fields-forms.ozen:15
+ |   contains: 5 g
+ |             ^~~
 error TYP015 type fields-forms.ozen:16:10-16:11 args=["Section", "Quantity"]: type
+--> fields-forms.ozen:16
+ |   props: 3
+ |          ^
 error NAM014 duplicateArgument fields-forms.ozen:17:3-19:4 args=["Taro", "props"]: duplicate argument
+--> fields-forms.ozen:17
+ |   props {
+ |   ^~~~~~~
 error NAM011 unknownUnit fields-forms.ozen:18:14-18:22 args=["zz"]: unknown unit
+--> fields-forms.ozen:18
+ |     density: 1.0 g/zz
+ |              ^~~~~~~~
 warning EST009 incompleteModel fields-forms.ozen:22:7-22:13 args=["Taro", "simmer", "heatUp"]: incomplete model
+--> fields-forms.ozen:22
+ |       simmer {
+ |       ^~~~~~
 warning EST004 estimatesFieldType fields-forms.ozen:23:17-23:20 args=["soften", "Time", "Mass"]: estimates field type
+--> fields-forms.ozen:23
+ |         soften: 3 g
+ |                 ^~~
 warning EST003 unknownEstimatesField fields-forms.ozen:24:9-24:15 args=["ingredient.heating", "direct"]: unknown estimates field
+--> fields-forms.ozen:24
+ |         direct: 2 cm
+ |         ^~~~~~
 warning EST005 unknownEstimatesMethod fields-forms.ozen:26:7-26:12 args=["Onion"]: unknown estimates method
+--> fields-forms.ozen:26
+ |       Onion {
+ |       ^~~~~
 warning EST003 unknownEstimatesField fields-forms.ozen:29:7-29:10 args=["ingredient.heating", "fry"]: unknown estimates field
+--> fields-forms.ozen:29
+ |       fry: 3 min
+ |       ^~~
 error TYP015 type fields-forms.ozen:33:11-33:12 args=["Section", "Quantity"]: type
+--> fields-forms.ozen:33
+ |     skin: 3
+ |           ^
 error TYP015 type fields-forms.ozen:35:16-35:17 args=["Name", "Quantity"]: type
+--> fields-forms.ozen:35
+ |       extends: 3
+ |                ^
 error TYP015 type fields-forms.ozen:36:15-36:22 args=["Names", "List"]: type
+--> fields-forms.ozen:36
+ |       traits: [Hairy]
+ |               ^~~~~~~
 error TYP001 dimension fields-forms.ozen:38:17-38:22 args=["Time", "Dimensionless"]: dimension
+--> fields-forms.ozen:38
+ |         refuse: 3 min
+ |                 ^~~~~
 error TYP001 dimension fields-forms.ozen:39:18-39:23 args=["Time", "Mass/Volume"]: dimension
+--> fields-forms.ozen:39
+ |         density: 2 min
+ |                  ^~~~~
 error TYP001 dimension fields-forms.ozen:40:21-40:25 args=["Volume", "Mass/Count"]: dimension
+--> fields-forms.ozen:40
+ |         unitWeight: 3 ml
+ |                     ^~~~
 error NAM014 duplicateArgument fields-forms.ozen:48:3-48:20 args=["Yam", "axes"]: duplicate argument
+--> fields-forms.ozen:48
+ |   axes { doneness }
+ |   ^~~~~~~~~~~~~~~~~
 error TYP015 type fields-forms.ozen:48:3-48:7 args=["Names", "Section"]: type
+--> fields-forms.ozen:48
+ |   axes { doneness }
+ |   ^~~~
 error NAM023 unknownField fields-forms.ozen:49:3-49:13 args=["ingredient", "structural"]: unknown field
+--> fields-forms.ozen:49
+ |   structural
+ |   ^~~~~~~~~~
 error NAM023 unknownField fields-forms.ozen:52:3-52:11 args=["kind", "abstract"]: unknown field
+--> fields-forms.ozen:52
+ |   abstract
+ |   ^~~~~~~~
 error TYP001 dimension fields-forms.ozen:54:14-54:17 args=["Mass", "Time"]: dimension
+--> fields-forms.ozen:54
+ |     runTime: 3 g
+ |              ^~~
 error TYP001 dimension fields-forms.ozen:55:15-55:19 args=["Length", "Time"]: dimension
+--> fields-forms.ozen:55
+ |     wipeTime: 2 cm
+ |               ^~~~
 error TYP028 effectForm fields-forms.ozen:58:13-58:23 args=["mash", "xs: [Food]"]: effect form
+--> fields-forms.ozen:58
+ | action mash(xs: [Food]) -> Mixture {
+ |             ^~~~~~~~~~
 error TYP015 type fields-forms.ozen:59:15-59:16 args=["Bool", "Quantity"]: type
+--> fields-forms.ozen:59
+ |   structural: 3
+ |               ^
 error NAM023 unknownField fields-forms.ozen:64:3-64:9 args=["action", "effort"]: unknown field
+--> fields-forms.ozen:64
+ |   effort: 3
+ |   ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=25 warnings=5 infos=0
 exit 1

@@ -3,5 +3,8 @@ recipe porkGinger
   %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light> 200 g
   %2 = cut(%1, style: slice) : Pork<doneness: done, browning: light, form: pieces(slice, 3 mm)> 200 g
 info SCH009 criticalPath grill-then-cut.ozen:2:8-2:18 args=["480 s"]: critical path
+--> grill-then-cut.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

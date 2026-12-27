@@ -1,8 +1,26 @@
 error REC004 positionMissing category-allow-annotation.ozen:2:8-2:15 args=["servings"]: position missing
+--> category-allow-annotation.ozen:2
+ | recipe stirFry(servings: 1) @allow(amountMissing) {
+ |        ^~~~~~~
 error REC005 sourceMissing category-allow-annotation.ozen:2:8-2:15 args=["stirFry"]: source missing
+--> category-allow-annotation.ozen:2
+ | recipe stirFry(servings: 1) @allow(amountMissing) {
+ |        ^~~~~~~
 info SCH009 criticalPath category-allow-annotation.ozen:2:8-2:15 args=["480 s"]: critical path
+--> category-allow-annotation.ozen:2
+ | recipe stirFry(servings: 1) @allow(amountMissing) {
+ |        ^~~~~~~
 error REC004 positionMissing category-allow-annotation.ozen:4:5-4:19 args=["cabbage"]: position missing
+--> category-allow-annotation.ozen:4
+ |     cabbage: 200 g
+ |     ^~~~~~~~~~~~~~
 error REC004 positionMissing category-allow-annotation.ozen:5:5-5:15 args=["salt"]: position missing
+--> category-allow-annotation.ozen:5
+ |     salt: Salt
+ |     ^~~~~~~~~~
 error REC004 positionMissing category-allow-annotation.ozen:7:3-7:84 args=["cut"]: position missing
+--> category-allow-annotation.ozen:7
+ |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt]), 3 min, heat: high)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=5 warnings=0 infos=1
 exit 1

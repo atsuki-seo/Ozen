@@ -1,6 +1,18 @@
 error NAM001 undefined concentration-field.ozen:7:5-7:11 args=["Nosuch"]: undefined
+--> concentration-field.ozen:7
+ |     Nosuch: 1..2 %
+ |     ^~~~~~
 error TYP029 declarationKind concentration-field.ozen:8:5-8:13 args=["SoupBowl", "ingredient, alias, trait", "vessel"]: declaration kind
+--> concentration-field.ozen:8
+ |     SoupBowl: 1..2 %
+ |     ^~~~~~~~
 error TYP001 dimension concentration-field.ozen:9:11-9:14 args=["Mass", "Dimensionless"]: dimension
+--> concentration-field.ozen:9
+ |     Miso: 3 g
+ |           ^~~
 info SCH009 criticalPath concentration-field.ozen:12:8-12:12 args=["0 s"]: critical path
+--> concentration-field.ozen:12
+ | recipe soup -> Soup {
+ |        ^~~~
 result error errors=3 warnings=0 infos=1
 exit 1

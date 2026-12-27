@@ -1,10 +1,28 @@
 info SAF002 fixedSeverity cli-allow-saf.ozen:1:1-1:1 args=["SAF"]: fixed severity
+--> cli-allow-saf.ozen:1
+ | // args: check --allow SAF
+ | ^
 info SCH009 criticalPath cli-allow-saf.ozen:3:8-3:17 args=["180 s"]: critical path
+--> cli-allow-saf.ozen:3
+ | recipe porkShabu {
+ |        ^~~~~~~~~
 error SAF001 undercooked cli-allow-saf.ozen:5:16-5:39 args=["Pork", "raw"]: undercooked
+--> cli-allow-saf.ozen:5
+ |   let sliced = cut(pork, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1
 info SAF002 fixedSeverity cli-allow-saf.ozen:1:1-1:1 args=["SAF"]: fixed severity
+--> cli-allow-saf.ozen:1
+ | // args: check --allow SAF
+ | ^
 info SCH009 criticalPath cli-allow-saf.ozen:3:8-3:17 args=["180 s"]: critical path
+--> cli-allow-saf.ozen:3
+ | recipe porkShabu {
+ |        ^~~~~~~~~
 error SAF001 undercooked cli-allow-saf.ozen:5:16-5:39 args=["Pork", "raw"]: undercooked
+--> cli-allow-saf.ozen:5
+ |   let sliced = cut(pork, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1

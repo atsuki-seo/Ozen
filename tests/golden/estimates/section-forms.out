@@ -1,9 +1,27 @@
 warning EST004 estimatesFieldType section-forms.ozen:6:14-6:19 args=["heating", "Section", "Quantity"]: estimates field type
+--> section-forms.ozen:6
+ |     heating: 3 min
+ |              ^~~~~
 warning EST003 unknownEstimatesField section-forms.ozen:7:5-7:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> section-forms.ozen:7
+ |     hardness {
+ |     ^~~~~~~~
 warning EST004 estimatesFieldType section-forms.ozen:17:9-17:15 args=["heatUp", "Time", "Section"]: estimates field type
+--> section-forms.ozen:17
+ |         heatUp {
+ |         ^~~~~~
 info EST007 estimatesOverride section-forms.ozen:25:1-35:2 args=["Onion", "estimates.ingredients"]: estimates override
+--> section-forms.ozen:25
+ | extend ingredient Onion {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST008 estimatesValueRange section-forms.ozen:29:17-29:20 args=["heatUp", "0 s"]: estimates value range
+--> section-forms.ozen:29
+ |         heatUp: 0 s
+ |                 ^~~
 warning SCH012 durationUnknown section-forms.ozen:38:14-38:82 args=["simmer"]: duration unknown
+--> section-forms.ozen:38
+ |   let soft = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=5 infos=1
 exit 0

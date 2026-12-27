@@ -2,6 +2,12 @@ ir crackedEgg
   %1 = in egg : Egg 1 pcs
   %2 = op crack %1 : Egg -> Egg<shell: open> 1 pcs [hands, MixingBowl; 12..30 s]
 info SCH009 criticalPath crack.ozen:2:8-2:18 args=["30 s"]: critical path
+--> crack.ozen:2
+ | recipe crackedEgg {
+ |        ^~~~~~~~~~
 error SAF001 undercooked crack.ozen:4:17-4:29 args=["Egg", "raw"]: undercooked
+--> crack.ozen:4
+ |   let cracked = egg |> crack
+ |                 ^~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,3 +1,6 @@
 info SCH009 criticalPath unstated-servings.ozen:1:8-1:16 args=["150 s"]: critical path
+--> unstated-servings.ozen:1
+ | recipe friedEgg(servings: [unstated]) {
+ |        ^~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

@@ -1,5 +1,14 @@
 error SYN018 removedSyntax word-resource.ozen:2:1-2:9 args=["resource", "kind"]: removed syntax
+--> word-resource.ozen:2
+ | resource stove
+ | ^~~~~~~~
 error SYN018 removedSyntax word-resource.ozen:3:1-3:9 args=["resource", "kind"]: removed syntax
+--> word-resource.ozen:3
+ | resource sink : Washing
+ | ^~~~~~~~
 error SYN003 unexpectedToken word-resource.ozen:8:7-8:8 args=["="]: unexpected token
+--> word-resource.ozen:8
+ |   let = onion
+ |       ^
 result error errors=3 warnings=0 infos=0
 exit 1

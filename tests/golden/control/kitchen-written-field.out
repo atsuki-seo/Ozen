@@ -1,9 +1,30 @@
 error TYP024 unstatedPlace kitchen-written-field.ozen:7:32-7:42: unstated place
+--> kitchen-written-field.ozen:7
+ |     pan: FryingPan { capacity: [unstated] }
+ |                                ^~~~~~~~~~
 error TYP001 dimension kitchen-written-field.ozen:8:26-8:31 args=["Time", "Volume"]: dimension
+--> kitchen-written-field.ozen:8
+ |     pot: Pot { capacity: 3 min }
+ |                          ^~~~~
 info ASM002 noPlating kitchen-written-field.ozen:11:8-11:12 args=["main"]: no plating
+--> kitchen-written-field.ozen:11
+ | recipe main {
+ |        ^~~~
 info ASM007 provisionalValue kitchen-written-field.ozen:15:3-15:16 args=["discard"]: provisional value
+--> kitchen-written-field.ozen:15
+ |   discard(rice)
+ |   ^~~~~~~~~~~~~
 info SCH002 kitchenDependent kitchen-written-field.ozen:16:6-16:26 args=["kitchen.pan.capacity"]: kitchen dependent
+--> kitchen-written-field.ozen:16
+ |   if kitchen.pan.capacity > 3 g {
+ |      ^~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent kitchen-written-field.ozen:19:6-19:26 args=["kitchen.pot.capacity"]: kitchen dependent
-error NAM011 unknownUnit kitchen-written-field.ozen:19:29-19:32 args=["l"]: unknown unit
+--> kitchen-written-field.ozen:19
+ |   if kitchen.pot.capacity > 3 l {
+ |      ^~~~~~~~~~~~~~~~~~~~
+error NAM011 unknownUnit kitchen-written-field.ozen:19:29-19:32 args=["l", "g"]: unknown unit
+--> kitchen-written-field.ozen:19
+ |   if kitchen.pot.capacity > 3 l {
+ |                             ^~~
 result error errors=3 warnings=0 infos=4
 exit 1

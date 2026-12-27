@@ -1,22 +1,55 @@
 info SCH009 criticalPath not-judged-levels.ozen:5:8-5:13 args=["480 s"]: critical path
+--> not-judged-levels.ozen:5
+ | recipe shown {
+ |        ^~~~~
 info EST016 heatingNotJudged not-judged-levels.ozen:7:14-7:64 args=["simmer", "Tofu", "done"]: heating not judged
+--> not-judged-levels.ozen:7
+ |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath not-judged-levels.ozen:9:8-9:14 args=["480 s"]: critical path
+--> not-judged-levels.ozen:9
+ | recipe hidden {
+ |        ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=3
 exit 0
 info SCH009 criticalPath not-judged-levels.ozen:5:8-5:13 args=["480 s"]: critical path
+--> not-judged-levels.ozen:5
+ | recipe shown {
+ |        ^~~~~
 info SCH009 criticalPath not-judged-levels.ozen:9:8-9:14 args=["480 s"]: critical path
+--> not-judged-levels.ozen:9
+ | recipe hidden {
+ |        ^~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0
 info SCH009 criticalPath not-judged-levels.ozen:5:8-5:13 args=["480 s"]: critical path
+--> not-judged-levels.ozen:5
+ | recipe shown {
+ |        ^~~~~
 error EST016 heatingNotJudged not-judged-levels.ozen:7:14-7:64 args=["simmer", "Tofu", "done"]: heating not judged
+--> not-judged-levels.ozen:7
+ |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath not-judged-levels.ozen:9:8-9:14 args=["480 s"]: critical path
+--> not-judged-levels.ozen:9
+ | recipe hidden {
+ |        ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=2
 exit 1
 info SCH009 criticalPath not-judged-levels.ozen:5:8-5:13 args=["480 s"]: critical path
+--> not-judged-levels.ozen:5
+ | recipe shown {
+ |        ^~~~~
 error EST016 heatingNotJudged not-judged-levels.ozen:7:14-7:64 args=["simmer", "Tofu", "done"]: heating not judged
+--> not-judged-levels.ozen:7
+ |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath not-judged-levels.ozen:9:8-9:14 args=["480 s"]: critical path
+--> not-judged-levels.ozen:9
+ | recipe hidden {
+ |        ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=2
 exit 1

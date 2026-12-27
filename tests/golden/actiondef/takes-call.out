@@ -3,5 +3,8 @@ schedule dish level=1 cooks=1
   120..420 (420) %3 stand by cook1
   total 420
 error SAF001 undercooked takes-call.ozen:11:15-11:51 args=["Rice", "raw"]: undercooked
+--> takes-call.ozen:11
+ |   let stood = rice |> stand(1 min) |> stand(5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

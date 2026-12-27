@@ -1,7 +1,19 @@
 info SCH009 criticalPath written-until.ozen:2:8-2:18 args=["360 s"]: critical path
+--> written-until.ozen:2
+ | recipe timedUntil {
+ |        ^~~~~~~~~~
 warning EST013 shortHeating written-until.ozen:4:14-4:94 args=["simmer", "Onion", "60 s", "480..900 s"]: short heating
+--> written-until.ozen:4
+ |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 min, until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath written-until.ozen:6:8-6:16 args=["360 s"]: critical path
+--> written-until.ozen:6
+ | recipe timedCue {
+ |        ^~~~~~~~
 warning EST013 shortHeating written-until.ozen:8:14-8:83 args=["fry", "Onion", "60 s", "301..532 s"]: short heating
+--> written-until.ozen:8
+ |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> fry(1 min, until: fragrant)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
 result ok errors=0 warnings=2 infos=2
 exit 0

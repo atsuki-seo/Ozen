@@ -1,10 +1,34 @@
 error TYP028 effectForm lacks-not-set.ozen:1:28-1:47 args=["unfry", "doneness lacks done"]: effect form
+--> lacks-not-set.ozen:1
+ | action unfry(x: Food) -> x<doneness lacks done> {
+ |                            ^~~~~~~~~~~~~~~~~~~
 error TYP013 axisValue lacks-not-set.ozen:4:24-4:43 args=["doneness", "lacks done"]: axis value
+--> lacks-not-set.ozen:4
+ | action rawOnly(x: Food<doneness lacks done>) -> x {
+ |                        ^~~~~~~~~~~~~~~~~~~
 error NAM001 undefined lacks-not-set.ozen:8:29-8:48 args=["nosuch"]: undefined
+--> lacks-not-set.ozen:8
+ | action unsalt(x: Food) -> x<nosuch lacks salted> {
+ |                             ^~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath lacks-not-set.ozen:11:8-11:13 args=["120 s"]: critical path
+--> lacks-not-set.ozen:11
+ | recipe salad(servings: 1) {
+ |        ^~~~~
 error SAF007 soilServed lacks-not-set.ozen:13:14-13:40 args=["Carrot"]: soil served
+--> lacks-not-set.ozen:13
+ |   let done = carrot |> rawOnly |> unfry
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP013 axisValue lacks-not-set.ozen:15:26-15:40 args=["form", "has whole"]: axis value
+--> lacks-not-set.ozen:15
+ | action wholeOnly(x: Food<form has whole>) -> x {
+ |                          ^~~~~~~~~~~~~~
 error TYP028 effectForm lacks-not-set.ozen:19:30-19:44 args=["rewhole", "form has whole"]: effect form
+--> lacks-not-set.ozen:19
+ | action rewhole(x: Food) -> x<form has whole> {
+ |                              ^~~~~~~~~~~~~~
 info SCH009 criticalPath lacks-not-set.ozen:22:8-22:14 args=["180 s"]: critical path
+--> lacks-not-set.ozen:22
+ | recipe onions(servings: 1) {
+ |        ^~~~~~
 result error errors=6 warnings=0 infos=2
 exit 1

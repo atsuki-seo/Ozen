@@ -1,6 +1,15 @@
 info EST007 estimatesOverride not-judged-extended.ozen:11:1-19:2 args=["Onion", "estimates.ingredients"]: estimates override
+--> not-judged-extended.ozen:11
+ | extend ingredient Onion {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath not-judged-extended.ozen:20:8-20:16 args=["600 s"]: critical path
+--> not-judged-extended.ozen:20
+ | recipe tofuSoup {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged not-judged-extended.ozen:22:14-22:99 args=["simmer", "Dashi", "done"]: heating not judged
+--> not-judged-extended.ozen:22
+ |   let soup = [tofu |> cut(dice, 15 mm), onion |> peel |> cut(slice, 3 mm), dashi] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=3
 exit 0

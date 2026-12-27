@@ -7,8 +7,17 @@ recipe potatoes
   %3 = boilWater(boilingWater2) : Water<temp: boiling> 1000 ml
   %4 = parboil(%2, %3, 300 s) : Potato<doneness: done, surface has soil> 1 pcs
 info SCH009 criticalPath ordered-no-regress.ozen:2:8-2:16 args=["2100 s"]: critical path
+--> ordered-no-regress.ozen:2
+ | recipe potatoes {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged ordered-no-regress.ozen:4:19-4:66 args=["boil", "Potato", "done"]: heating not judged
+--> ordered-no-regress.ozen:4
+ |   let parboiled = potato |> boil(boilWater(boilingWater), 20 min) |> parboil(boilWater(boilingWater2), 5 min)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed ordered-no-regress.ozen:4:19-4:110 args=["Potato"]: soil served
+--> ordered-no-regress.ozen:4
+ |   let parboiled = potato |> boil(boilWater(boilingWater), 20 min) |> parboil(boilWater(boilingWater2), 5 min)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=2
 exit 1

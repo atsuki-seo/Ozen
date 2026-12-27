@@ -2,5 +2,8 @@ schedule dish level=1 cooks=2
   0..180 (60) %2 wash by cook1
   total 180
 error SAF001 undercooked options-decl.ozen:6:16-6:28 args=["Rice", "raw"]: undercooked
+--> options-decl.ozen:6
+ |   let washed = rice |> wash
+ |                ^~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

@@ -1,4 +1,10 @@
 info SCH009 criticalPath fry-in-shell.ozen:1:8-1:16 args=["180 s"]: critical path
+--> fry-in-shell.ozen:1
+ | recipe friedEgg {
+ |        ^~~~~~~~
 error TYP006 stateRequired fry-in-shell.ozen:3:15-3:18 args=["fry", "x", "egg"]: state required
+--> fry-in-shell.ozen:3
+ |   let fried = egg |> fry(3 min)
+ |               ^~~
 result error errors=1 warnings=0 infos=1
 exit 1

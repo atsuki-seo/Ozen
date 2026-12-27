@@ -1,18 +1,60 @@
 error KIT002 requiresUnmet capacity-mixture.ozen:19:16-19:36 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+--> capacity-mixture.ozen:19
+ |   let stewed = stew([dashi, onion])
+ |                ^~~~~~~~~~~~~~~~~~~~
 warning SCH013 equipmentOverflow capacity-mixture.ozen:19:16-19:36 args=["Pot", "2214.3..2500 ml", "500 ml"]: equipment overflow
+--> capacity-mixture.ozen:19
+ |   let stewed = stew([dashi, onion])
+ |                ^~~~~~~~~~~~~~~~~~~~
 info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Container"]: volume unknown
+--> capacity-mixture.ozen:26
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Pot"]: volume unknown
+--> capacity-mixture.ozen:26
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info KIT002 requiresUnmet capacity-mixture.ozen:26:16-26:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+--> capacity-mixture.ozen:26
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info ASM011 volumeUnknown capacity-mixture.ozen:33:16-33:38 args=["Cabbage", "Pot"]: volume unknown
+--> capacity-mixture.ozen:33
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error KIT002 requiresUnmet capacity-mixture.ozen:33:16-33:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+--> capacity-mixture.ozen:33
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=1 infos=4
 exit 1
 error KIT002 requiresUnmet capacity-mixture.ozen:19:16-19:36 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+--> capacity-mixture.ozen:19
+ |   let stewed = stew([dashi, onion])
+ |                ^~~~~~~~~~~~~~~~~~~~
 warning SCH013 equipmentOverflow capacity-mixture.ozen:19:16-19:36 args=["Pot", "2214.3..2500 ml", "500 ml"]: equipment overflow
+--> capacity-mixture.ozen:19
+ |   let stewed = stew([dashi, onion])
+ |                ^~~~~~~~~~~~~~~~~~~~
 info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Container"]: volume unknown
+--> capacity-mixture.ozen:26
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Pot"]: volume unknown
+--> capacity-mixture.ozen:26
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 warning KIT002 requiresUnmet capacity-mixture.ozen:26:16-26:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+--> capacity-mixture.ozen:26
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info ASM011 volumeUnknown capacity-mixture.ozen:33:16-33:38 args=["Cabbage", "Pot"]: volume unknown
+--> capacity-mixture.ozen:33
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error KIT002 requiresUnmet capacity-mixture.ozen:33:16-33:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+--> capacity-mixture.ozen:33
+ |   let stewed = stew([dashi, cabbage])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=2 infos=3
 exit 1

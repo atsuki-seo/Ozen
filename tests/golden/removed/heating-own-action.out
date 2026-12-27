@@ -1,3 +1,6 @@
 error SYN018 removedSyntax heating-own-action.ozen:10:33-10:40 args=["heating()", "until:"]: removed syntax
+--> heating-own-action.ozen:10
+ |   let stewed = onion |> peel |> heating
+ |                                 ^~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

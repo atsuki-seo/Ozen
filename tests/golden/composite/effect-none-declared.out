@@ -1,5 +1,14 @@
 info SCH009 criticalPath effect-none-declared.ozen:2:8-2:19 args=["30 s"]: critical path
+--> effect-none-declared.ozen:2
+ | recipe seasonedOil {
+ |        ^~~~~~~~~~~
 info SCH009 criticalPath effect-none-declared.ozen:9:8-9:21 args=["30 s"]: critical path
+--> effect-none-declared.ozen:9
+ | recipe saltedLettuce {
+ |        ^~~~~~~~~~~~~
 info SCH009 criticalPath effect-none-declared.ozen:16:8-16:17 args=["120 s"]: critical path
+--> effect-none-declared.ozen:16
+ | recipe saltInOil {
+ |        ^~~~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

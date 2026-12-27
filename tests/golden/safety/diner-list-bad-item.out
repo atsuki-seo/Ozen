@@ -1,34 +1,100 @@
 error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+--> diner-list-bad-item.ozen:10
+ |     plate perPerson on Bowl { milk }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown diner-list-bad-item.ozen:13:9-13:14 args=["diners", "TYP015"]: safety unknown
+--> diner-list-bad-item.ozen:13
+ | options named {
+ |         ^~~~~
 error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: type
+--> diner-list-bad-item.ozen:14
+ |   diners: [Diner { allergies: [milk] }, milk]
+ |                                         ^~~~
 result error errors=3 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: fixed severity
+--> diner-list-bad-item.ozen:1
+ | // args: check --options named
+ | ^
 error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+--> diner-list-bad-item.ozen:10
+ |     plate perPerson on Bowl { milk }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown diner-list-bad-item.ozen:13:9-13:14 args=["diners", "TYP015"]: safety unknown
+--> diner-list-bad-item.ozen:13
+ | options named {
+ |         ^~~~~
 error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: type
+--> diner-list-bad-item.ozen:14
+ |   diners: [Diner { allergies: [milk] }, milk]
+ |                                         ^~~~
 result error errors=3 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["TYP"]: fixed severity
+--> diner-list-bad-item.ozen:1
+ | // args: check --options named
+ | ^
 error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+--> diner-list-bad-item.ozen:10
+ |     plate perPerson on Bowl { milk }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown diner-list-bad-item.ozen:16:9-16:16 args=["diners", "TYP015"]: safety unknown
+--> diner-list-bad-item.ozen:16
+ | options counted {
+ |         ^~~~~~~
 error TYP015 type diner-list-bad-item.ozen:17:41-17:42 args=["Record", "Quantity"]: type
+--> diner-list-bad-item.ozen:17
+ |   diners: [Diner { allergies: [milk] }, 3]
+ |                                         ^
 result error errors=3 warnings=0 infos=1
 exit 1
 error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+--> diner-list-bad-item.ozen:10
+ |     plate perPerson on Bowl { milk }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown diner-list-bad-item.ozen:19:9-19:15 args=["diners", "TYP015"]: safety unknown
+--> diner-list-bad-item.ozen:19
+ | options single {
+ |         ^~~~~~
 error TYP015 type diner-list-bad-item.ozen:20:11-20:38 args=["List", "Record"]: type
+--> diner-list-bad-item.ozen:20
+ |   diners: Diner { allergies: [milk] }
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: fixed severity
+--> diner-list-bad-item.ozen:1
+ | // args: check --options named
+ | ^
 error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+--> diner-list-bad-item.ozen:10
+ |     plate perPerson on Bowl { milk }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown diner-list-bad-item.ozen:19:9-19:15 args=["diners", "TYP015"]: safety unknown
+--> diner-list-bad-item.ozen:19
+ | options single {
+ |         ^~~~~~
 error TYP015 type diner-list-bad-item.ozen:20:11-20:38 args=["List", "Record"]: type
+--> diner-list-bad-item.ozen:20
+ |   diners: Diner { allergies: [milk] }
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: fixed severity
+--> diner-list-bad-item.ozen:1
+ | // args: check --options named
+ | ^
 error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+--> diner-list-bad-item.ozen:10
+ |     plate perPerson on Bowl { milk }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown diner-list-bad-item.ozen:13:9-13:14 args=["diners", "TYP015"]: safety unknown
+--> diner-list-bad-item.ozen:13
+ | options named {
+ |         ^~~~~
 error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: type
+--> diner-list-bad-item.ozen:14
+ |   diners: [Diner { allergies: [milk] }, milk]
+ |                                         ^~~~
 result error errors=3 warnings=0 infos=1
 exit 1

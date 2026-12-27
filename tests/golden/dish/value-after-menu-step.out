@@ -1,6 +1,18 @@
 info SCH009 criticalPath value-after-menu-step.ozen:8:8-8:19 args=["780 s"]: critical path
+--> value-after-menu-step.ozen:8
+ | recipe cabbageSoup -> CabbageSoup {
+ |        ^~~~~~~~~~~
 info SCH009 criticalPath value-after-menu-step.ozen:15:8-15:19 args=["2160 s"]: critical path
+--> value-after-menu-step.ozen:15
+ | recipe tomatoSalad -> ColdSalad {
+ |        ^~~~~~~~~~~
 info SCH009 criticalPath value-after-menu-step.ozen:21:6-21:12 args=["2220 s"]: critical path
+--> value-after-menu-step.ozen:21
+ | menu dinner {
+ |      ^~~~~~
 error TYP014 vesselLiquid value-after-menu-step.ozen:27:36-27:42 args=["rested", "FlatPlate"]: vessel liquid
+--> value-after-menu-step.ozen:27
+ |     plate perPerson on FlatPlate { rested }
+ |                                    ^~~~~~
 result error errors=1 warnings=0 infos=3
 exit 1

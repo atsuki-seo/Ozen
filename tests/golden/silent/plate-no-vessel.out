@@ -1,6 +1,18 @@
 info ASM004 unlimitedEquipment plate-no-vessel.ozen:2:6-2:12: unlimited equipment
+--> plate-no-vessel.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath plate-no-vessel.ozen:2:6-2:12 args=["60 s"]: critical path
+--> plate-no-vessel.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue plate-no-vessel.ozen:5:5-5:30 args=["plate"]: provisional value
+--> plate-no-vessel.ozen:5
+ |     plate perPerson { drink }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~
 error KIT005 vesselMissing plate-no-vessel.ozen:5:5-5:30: vessel missing
+--> plate-no-vessel.ozen:5
+ |     plate perPerson { drink }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=3
 exit 1

@@ -1,8 +1,26 @@
 info ASM007 provisionalValue missing-vessel-of-an-alternative.ozen:6:16-6:26 args=["wash"]: provisional value
+--> missing-vessel-of-an-alternative.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked missing-vessel-of-an-alternative.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+--> missing-vessel-of-an-alternative.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 info ASM004 unlimitedEquipment missing-vessel-of-an-alternative.ozen:8:6-8:12: unlimited equipment
+--> missing-vessel-of-an-alternative.ozen:8
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath missing-vessel-of-an-alternative.ozen:8:6-8:12 args=["240 s"]: critical path
+--> missing-vessel-of-an-alternative.ozen:8
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM001 evenChoice missing-vessel-of-an-alternative.ozen:9:16-9:66 args=["perPerson", "2"]: even choice
+--> missing-vessel-of-an-alternative.ozen:9
+ |   let staple = choose perPerson from { buy Naan 2 pcs, make don }
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue missing-vessel-of-an-alternative.ozen:11:5-11:31 args=["plate"]: provisional value
+--> missing-vessel-of-an-alternative.ozen:11
+ |     plate perPerson { staple }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=5
 exit 1

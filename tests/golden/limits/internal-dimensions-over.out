@@ -1,5 +1,14 @@
 error MAC005 internalLimit internal-dimensions-over.ozen:1:1-1:1 args=["dimensions", "16"]: internal limit
+--> internal-dimensions-over.ozen:1
+ | // args: check
+ | ^
 info SCH009 criticalPath internal-dimensions-over.ozen:13:8-13:12 args=["180 s"]: critical path
+--> internal-dimensions-over.ozen:13
+ | recipe dish(servings: 1) {
+ |        ^~~~
 error SAF001 undercooked internal-dimensions-over.ozen:15:14-15:24 args=["Rice", "raw"]: undercooked
+--> internal-dimensions-over.ozen:15
+ |   let done = wash(rice)
+ |              ^~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

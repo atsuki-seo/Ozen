@@ -1,8 +1,26 @@
 info SCH009 criticalPath bound-list-ended.ozen:1:8-1:17 args=["30 s"]: critical path
-error LIN001 doubleUse bound-list-ended.ozen:7:22-7:26 args=["pork"]: double use
+--> bound-list-ended.ozen:1
+ | recipe discarded {
+ |        ^~~~~~~~~
+error LIN001 doubleUse bound-list-ended.ozen:7:22-7:26 args=["pork"] firstUse bound-list-ended.ozen:6:11-6:15: double use
+--> bound-list-ended.ozen:7
+ |   let both = [onion, pork]
+ |                      ^~~~
 info SCH009 criticalPath bound-list-ended.ozen:9:8-9:14 args=["120 s"]: critical path
-error LIN001 doubleUse bound-list-ended.ozen:15:22-15:26 args=["tofu"]: double use
+--> bound-list-ended.ozen:9
+ | recipe stored {
+ |        ^~~~~~
+error LIN001 doubleUse bound-list-ended.ozen:15:22-15:26 args=["tofu"] firstUse bound-list-ended.ozen:14:9-14:13: double use
+--> bound-list-ended.ozen:15
+ |   let both = [onion, tofu]
+ |                      ^~~~
 info SCH009 criticalPath bound-list-ended.ozen:18:8-18:13 args=["180 s"]: critical path
-error LIN001 doubleUse bound-list-ended.ozen:23:23-23:27 args=["tofu"]: double use
+--> bound-list-ended.ozen:18
+ | recipe given {
+ |        ^~~~~
+error LIN001 doubleUse bound-list-ended.ozen:23:23-23:27 args=["tofu"] firstUse bound-list-ended.ozen:22:21-22:25: double use
+--> bound-list-ended.ozen:23
+ |   let both = [washed, tofu]
+ |                       ^~~~
 result error errors=3 warnings=0 infos=3
 exit 1

@@ -1,6 +1,18 @@
 info SCH009 criticalPath coated-food.ozen:5:8-5:16 args=["120 s"]: critical path
+--> coated-food.ozen:5
+ | recipe seasoned {
+ |        ^~~~~~~~
 error TYP006 stateRequired coated-food.ozen:21:18-21:41 args=["salted", "x", "season(c, with: pepper)"]: state required
+--> coated-food.ozen:21
+ |   let byPepper = season(c, with: pepper) |> salted
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed coated-food.ozen:27:14-27:32 args=["Carrot"]: soil served
+--> coated-food.ozen:27
+ |   let last = bySalt |> unsalted
+ |              ^~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired coated-food.ozen:27:14-27:20 args=["unsalted", "x", "bySalt"]: state required
+--> coated-food.ozen:27
+ |   let last = bySalt |> unsalted
+ |              ^~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

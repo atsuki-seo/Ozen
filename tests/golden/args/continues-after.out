@@ -1,5 +1,14 @@
 info SCH009 criticalPath continues-after.ozen:1:8-1:12 args=["123 s"]: critical path
+--> continues-after.ozen:1
+ | recipe soup {
+ |        ^~~~
 error TYP001 dimension continues-after.ozen:5:26-5:30 args=["Volume", "Time"]: dimension
+--> continues-after.ozen:5
+ |   let fried = fry(dashi, 3 ml)
+ |                          ^~~~
 error TYP006 stateRequired continues-after.ozen:6:21-6:26 args=["peel", "x", "fried"]: state required
+--> continues-after.ozen:6
+ |   let peeled = peel(fried)
+ |                     ^~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

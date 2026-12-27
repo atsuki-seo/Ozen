@@ -1,4 +1,10 @@
 info SCH009 criticalPath repeat-unknown.ozen:2:8-2:13 args=["0 s"]: critical path
+--> repeat-unknown.ozen:2
+ | recipe gohan(servings: Count) {
+ |        ^~~~~
 error TYP020 servingsUnknown repeat-unknown.ozen:6:10-6:18: servings unknown
+--> repeat-unknown.ozen:6
+ |   repeat servings {
+ |          ^~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,7 +1,19 @@
 info SCH009 criticalPath annotation-property.ozen:4:8-4:12 args=["360 s"]: critical path
+--> annotation-property.ozen:4
+ | recipe soup(servings: Count = 2) {
+ |        ^~~~
 info EST016 heatingNotJudged annotation-property.ozen:8:16-8:36 args=["simmer", "Dashi", "done"]: heating not judged
+--> annotation-property.ozen:8
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath annotation-property.ozen:13:8-13:12 args=["360 s"]: critical path
+--> annotation-property.ozen:13
+ | recipe stew(servings: Count = 2) {
+ |        ^~~~
 info EST016 heatingNotJudged annotation-property.ozen:17:16-17:36 args=["simmer", "Dashi", "done"]: heating not judged
+--> annotation-property.ozen:17
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=4
 exit 0

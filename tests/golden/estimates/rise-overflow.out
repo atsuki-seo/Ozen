@@ -1,6 +1,15 @@
 info EST007 estimatesOverride rise-overflow.ozen:2:1-2:86 args=["riseTime", "estimates.prelude"]: estimates override
+--> rise-overflow.ozen:2
+ | property riseTime = { low: 100000000000000000 min/L, medium: 6 min/L, high: 4 min/L }
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath rise-overflow.ozen:3:8-3:16 args=["540 s"]: critical path
+--> rise-overflow.ozen:3
+ | recipe overflow {
+ |        ^~~~~~~~
 info ASM010 estimatedDuration rise-overflow.ozen:5:14-5:83 args=["simmer", "180..360 s", "heating"]: estimated duration
+--> rise-overflow.ozen:5
+ |   let soup = [cabbage |> cut(roughChop), water] |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=3
 exit 0

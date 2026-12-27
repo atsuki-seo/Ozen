@@ -1,8 +1,23 @@
 info SCH009 criticalPath oil-consumed.ozen:1:8-1:19 args=["210 s"]: critical path
+--> oil-consumed.ozen:1
+ | recipe friedPotato {
+ |        ^~~~~~~~~~~
 info EST016 heatingNotJudged oil-consumed.ozen:6:15-6:46 args=["deepFry", "Potato", "done"]: heating not judged
+--> oil-consumed.ozen:6
+ |   let first = deepFry(potato / 2, oil, 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged oil-consumed.ozen:8:16-8:47 args=["deepFry", "Potato", "done"]: heating not judged
+--> oil-consumed.ozen:8
+ |   let second = deepFry(potato / 2, oil, 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed oil-consumed.ozen:8:16-8:47 args=["Potato"]: soil served
-error LIN001 doubleUse oil-consumed.ozen:8:36-8:39 args=["oil"]: double use
+--> oil-consumed.ozen:8
+ |   let second = deepFry(potato / 2, oil, 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error LIN001 doubleUse oil-consumed.ozen:8:36-8:39 args=["oil"] firstUse oil-consumed.ozen:6:35-6:38: double use
+--> oil-consumed.ozen:8
+ |   let second = deepFry(potato / 2, oil, 3 min)
+ |                                    ^~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=0 infos=3
 exit 1

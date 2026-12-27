@@ -1,10 +1,31 @@
 info SCH009 criticalPath order-medium.ozen:2:8-2:18 args=["1200 s"]: critical path
+--> order-medium.ozen:2
+ | recipe onionFirst {
+ |        ^~~~~~~~~~
 warning EST013 shortHeating order-medium.ozen:9:16-9:37 args=["simmer", "Onion", "300 s", "480..900 s"]: short heating
+--> order-medium.ozen:9
+ |   let cooked = simmer(onions, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating order-medium.ozen:10:14-10:47 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
+--> order-medium.ozen:10
+ |   let both = simmer([cooked, carrots], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed order-medium.ozen:10:14-10:47 args=["Carrot"]: soil served
+--> order-medium.ozen:10
+ |   let both = simmer([cooked, carrots], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath order-medium.ozen:12:8-12:19 args=["1080 s"]: critical path
+--> order-medium.ozen:12
+ | recipe carrotFirst {
+ |        ^~~~~~~~~~~
 warning EST013 shortHeating order-medium.ozen:19:16-19:38 args=["simmer", "Carrot", "300 s", "720..1080 s"]: short heating
+--> order-medium.ozen:19
+ |   let cooked = simmer(carrots, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed order-medium.ozen:20:14-20:46 args=["Carrot"]: soil served
+--> order-medium.ozen:20
+ |   let both = simmer([cooked, onions], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=2 warnings=3 infos=2
 exit 1

@@ -3,6 +3,12 @@ schedule salad level=2 cooks=99
   60..90 (66) %3 discard by cook1
   total 90
 info ASM002 noPlating internal-cooks-exact.ozen:15:8-15:13 args=["salad"]: no plating
+--> internal-cooks-exact.ozen:15
+ | recipe salad {
+ |        ^~~~~
 info ASM007 provisionalValue internal-cooks-exact.ozen:20:3-20:19 args=["discard"]: provisional value
+--> internal-cooks-exact.ozen:20
+ |   discard(trimmed)
+ |   ^~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

@@ -1,3 +1,6 @@
 error SYN003 unexpectedToken code-and-name.ozen:2:12-2:13 args=[")"]: unexpected token
+--> code-and-name.ozen:2
+ |   stir(pot,)
+ |            ^
 result error errors=1 warnings=0 infos=0
 exit 1

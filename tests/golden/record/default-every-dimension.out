@@ -1,16 +1,58 @@
 error REC004 positionMissing default-every-dimension.ozen:10:8-10:16 args=["servings"]: position missing
+--> default-every-dimension.ozen:10
+ | recipe prepared(servings: 1) {
+ |        ^~~~~~~~
 error REC005 sourceMissing default-every-dimension.ozen:10:8-10:16 args=["prepared"]: source missing
+--> default-every-dimension.ozen:10
+ | recipe prepared(servings: 1) {
+ |        ^~~~~~~~
 info SCH009 criticalPath default-every-dimension.ozen:10:8-10:16 args=["60 s"]: critical path
+--> default-every-dimension.ozen:10
+ | recipe prepared(servings: 1) {
+ |        ^~~~~~~~
 error REC004 positionMissing default-every-dimension.ozen:11:17-11:30 args=["carrot"]: position missing
+--> default-every-dimension.ozen:11
+ |   ingredients { carrot: 1 pcs }
+ |                 ^~~~~~~~~~~~~
 error REC004 positionMissing default-every-dimension.ozen:12:3-12:29 args=["prepare"]: position missing
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "count", "2"]: default argument
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "firmness", "3 fm"]: default argument
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "flame", "weak"]: default argument
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "length", "1 cm"]: default argument
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "temp", "60 degC"]: default argument
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "time", "1 min"]: default argument
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "volume", "50 ml"]: default argument
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "weight", "10 g"]: default argument
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 error SAF007 soilServed default-every-dimension.ozen:12:14-12:29 args=["Carrot"]: soil served
+--> default-every-dimension.ozen:12
+ |   let done = prepare(carrot)
+ |              ^~~~~~~~~~~~~~~
 result error errors=13 warnings=0 infos=1
 exit 1

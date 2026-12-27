@@ -1,5 +1,11 @@
 info EST007 estimatesOverride evaporation-heat-missing.ozen:2:1-2:74 args=["evaporationRate", "estimates.prelude"]: estimates override
+--> evaporation-heat-missing.ozen:2
+ | property evaporationRate = { low: 20..40 ml/min, medium: 50..100 ml/min }
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath evaporation-heat-missing.ozen:3:8-3:16 args=["15780 s"]: critical path
+--> evaporation-heat-missing.ozen:3
+ | recipe highHeat {
+ |        ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=2
 exit 0

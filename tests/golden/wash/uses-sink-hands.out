@@ -10,6 +10,12 @@ schedule prepBoard level=2 cooks=1
   2520..2550 (2526) %9 discard by cook1
   total 2550
 info SCH006 washInserted uses-sink-hands.ozen:27:17-27:38 args=["board#1", "rawMeat"]: wash inserted
+--> uses-sink-hands.ozen:27
+ |   let touched = touch(c1, markedPork)
+ |                 ^~~~~~~~~~~~~~~~~~~~~
 info SCH006 washInserted uses-sink-hands.ozen:29:22-29:44 args=["board#1", "starch"]: wash inserted
+--> uses-sink-hands.ozen:29
+ |   let touchedAgain = touch(c2, markedSugar)
+ |                      ^~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

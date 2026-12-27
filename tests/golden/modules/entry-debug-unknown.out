@@ -1,3 +1,6 @@
 error NAM010 noEntry entry-debug-unknown.ozen:1:1-1:1 args=["nosuch"]: no entry
+--> entry-debug-unknown.ozen:1
+ | // args: debug ir --entry nosuch
+ | ^
 result error errors=1 warnings=0 infos=0
 exit 1

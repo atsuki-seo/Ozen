@@ -1,27 +1,84 @@
 info SCH009 criticalPath unended-name.ozen:5:8-5:18 args=["300 s"]: critical path
+--> unended-name.ozen:5
+ | recipe onionSalad {
+ |        ^~~~~~~~~~
 error LIN006 unended unended-name.ozen:11:7-11:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+--> unended-name.ozen:11
+ |   let carrotPeeled = peel(carrot)
+ |       ^~~~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:14:8-14:17 args=["180 s"]: critical path
+--> unended-name.ozen:14
+ | recipe tofuSalad @warn(unended) {
+ |        ^~~~~~~~~
 warning LIN006 unended unended-name.ozen:17:5-17:11 args=["wakame", "Wakame"]: unended
+--> unended-name.ozen:17
+ |     wakame: 10 g
+ |     ^~~~~~
 info SCH009 criticalPath unended-name.ozen:21:8-21:20 args=["180 s"]: critical path
+--> unended-name.ozen:21
+ | recipe cabbageSalad {
+ |        ^~~~~~~~~~~~
 result error errors=1 warnings=1 infos=3
 exit 1
 info SCH009 criticalPath unended-name.ozen:5:8-5:18 args=["300 s"]: critical path
+--> unended-name.ozen:5
+ | recipe onionSalad {
+ |        ^~~~~~~~~~
 error LIN006 unended unended-name.ozen:11:7-11:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+--> unended-name.ozen:11
+ |   let carrotPeeled = peel(carrot)
+ |       ^~~~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:14:8-14:17 args=["180 s"]: critical path
+--> unended-name.ozen:14
+ | recipe tofuSalad @warn(unended) {
+ |        ^~~~~~~~~
 warning LIN006 unended unended-name.ozen:17:5-17:11 args=["wakame", "Wakame"]: unended
+--> unended-name.ozen:17
+ |     wakame: 10 g
+ |     ^~~~~~
 info SCH009 criticalPath unended-name.ozen:21:8-21:20 args=["180 s"]: critical path
+--> unended-name.ozen:21
+ | recipe cabbageSalad {
+ |        ^~~~~~~~~~~~
 result error errors=1 warnings=1 infos=3
 exit 1
 info SCH009 criticalPath unended-name.ozen:5:8-5:18 args=["300 s"]: critical path
+--> unended-name.ozen:5
+ | recipe onionSalad {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:14:8-14:17 args=["180 s"]: critical path
+--> unended-name.ozen:14
+ | recipe tofuSalad @warn(unended) {
+ |        ^~~~~~~~~
 warning LIN006 unended unended-name.ozen:17:5-17:11 args=["wakame", "Wakame"]: unended
+--> unended-name.ozen:17
+ |     wakame: 10 g
+ |     ^~~~~~
 info SCH009 criticalPath unended-name.ozen:21:8-21:20 args=["180 s"]: critical path
+--> unended-name.ozen:21
+ | recipe cabbageSalad {
+ |        ^~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=3
 exit 0
 info SCH009 criticalPath unended-name.ozen:5:8-5:18 args=["300 s"]: critical path
+--> unended-name.ozen:5
+ | recipe onionSalad {
+ |        ^~~~~~~~~~
 warning LIN006 unended unended-name.ozen:11:7-11:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+--> unended-name.ozen:11
+ |   let carrotPeeled = peel(carrot)
+ |       ^~~~~~~~~~~~
 info SCH009 criticalPath unended-name.ozen:14:8-14:17 args=["180 s"]: critical path
+--> unended-name.ozen:14
+ | recipe tofuSalad @warn(unended) {
+ |        ^~~~~~~~~
 warning LIN006 unended unended-name.ozen:17:5-17:11 args=["wakame", "Wakame"]: unended
+--> unended-name.ozen:17
+ |     wakame: 10 g
+ |     ^~~~~~
 info SCH009 criticalPath unended-name.ozen:21:8-21:20 args=["180 s"]: critical path
+--> unended-name.ozen:21
+ | recipe cabbageSalad {
+ |        ^~~~~~~~~~~~
 result ok errors=0 warnings=2 infos=3
 exit 0

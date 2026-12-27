@@ -1,3 +1,6 @@
 info SCH009 criticalPath list-once.ozen:2:8-2:13 args=["300 s"]: critical path
+--> list-once.ozen:2
+ | recipe salad(servings: 1) {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

@@ -1,5 +1,11 @@
 warning EST003 unknownEstimatesField fields-known.ozen:36:5-36:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> fields-known.ozen:36
+ |     hardness: hard
+ |     ^~~~~~~~
 warning EST003 unknownEstimatesField fields-known.ozen:46:9-46:15 args=["ingredient.heating", "direct"]: unknown estimates field
+--> fields-known.ozen:46
+ |         direct: 4..6 min
+ |         ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=2 infos=0
 exit 0

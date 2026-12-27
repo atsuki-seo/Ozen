@@ -1,4 +1,10 @@
 info SCH009 criticalPath list-trait-fail.ozen:1:8-1:18 args=["360 s"]: critical path
+--> list-trait-fail.ozen:1
+ | recipe sweetCream {
+ |        ^~~~~~~~~~
 error TYP006 stateRequired list-trait-fail.ozen:6:30-6:35 args=["whip", "x", "sugar"]: state required
+--> list-trait-fail.ozen:6
+ |   let whipped = whip([cream, sugar])
+ |                              ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

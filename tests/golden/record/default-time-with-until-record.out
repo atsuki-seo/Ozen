@@ -23,13 +23,40 @@ record warmed checks=on
   step %7 mix stated
   duration %7 definition
 error REC004 positionMissing default-time-with-until-record.ozen:5:8-5:14 args=["servings"]: position missing
+--> default-time-with-until-record.ozen:5
+ | recipe warmed(servings: 2) {
+ |        ^~~~~~
 error REC005 sourceMissing default-time-with-until-record.ozen:5:8-5:14 args=["warmed"]: source missing
+--> default-time-with-until-record.ozen:5
+ | recipe warmed(servings: 2) {
+ |        ^~~~~~
 error REC004 positionMissing default-time-with-until-record.ozen:7:5-7:16 args=["pork"]: position missing
+--> default-time-with-until-record.ozen:7
+ |     pork: 200 g
+ |     ^~~~~~~~~~~
 error REC004 positionMissing default-time-with-until-record.ozen:8:5-8:17 args=["milk"]: position missing
+--> default-time-with-until-record.ozen:8
+ |     milk: 200 ml
+ |     ^~~~~~~~~~~~
 error REC004 positionMissing default-time-with-until-record.ozen:10:3-10:88 args=["cut"]: position missing
+--> default-time-with-until-record.ozen:10
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown default-time-with-until-record.ozen:10:16-10:88 args=["simmer"]: duration unknown
+--> default-time-with-until-record.ozen:10
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing default-time-with-until-record.ozen:11:3-11:65 args=["warmUntil"]: position missing
+--> default-time-with-until-record.ozen:11
+ |   let warm = warmUntil(milk, heat: low, until: doneness >= done)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument default-time-with-until-record.ozen:11:14-11:65 args=["warmUntil", "time", "5 min"]: default argument
+--> default-time-with-until-record.ozen:11
+ |   let warm = warmUntil(milk, heat: low, until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing default-time-with-until-record.ozen:12:3-12:33 args=["mix"]: position missing
+--> default-time-with-until-record.ozen:12
+ |   let dish = mix([stewed, warm])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=8 warnings=1 infos=0
 exit 1

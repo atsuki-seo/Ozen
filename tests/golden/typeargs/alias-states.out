@@ -1,8 +1,26 @@
 error NAM001 undefined alias-states.ozen:2:24-2:30 args=["nosuch"]: undefined
+--> alias-states.ozen:2
+ | alias Unknown = Carrot<nosuch: x>
+ |                        ^~~~~~
 error TYP013 axisValue alias-states.ozen:3:33-3:39 args=["form", "nosuch"]: axis value
+--> alias-states.ozen:3
+ | alias WrongValue = Carrot<form: nosuch>
+ |                                 ^~~~~~
 error TYP013 axisValue alias-states.ozen:4:24-4:39 args=["form", "has pieces"]: axis value
+--> alias-states.ozen:4
+ | alias NotASet = Carrot<form has pieces>
+ |                        ^~~~~~~~~~~~~~~
 error TYP013 axisValue alias-states.ozen:5:43-5:49 args=["form", "nosuch"]: axis value
+--> alias-states.ozen:5
+ | alias Either = Carrot<form: whole | form: nosuch>
+ |                                           ^~~~~~
 error NAM001 undefined alias-states.ozen:6:44-6:50 args=["nosuch"]: undefined
+--> alias-states.ozen:6
+ | dish Inner { food: Mixture<contains Carrot<nosuch: x>> }
+ |                                            ^~~~~~
 info SCH009 criticalPath alias-states.ozen:8:8-8:11 args=["360 s"]: critical path
+--> alias-states.ozen:8
+ | recipe raw -> Fine {
+ |        ^~~
 result error errors=5 warnings=0 infos=1
 exit 1

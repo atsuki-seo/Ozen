@@ -1,3 +1,6 @@
 info SCH009 criticalPath servings-one-ok.ozen:1:8-1:12 args=["60 s"]: critical path
+--> servings-one-ok.ozen:1
+ | recipe soup(servings: 1) {
+ |        ^~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

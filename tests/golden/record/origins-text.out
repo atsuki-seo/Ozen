@@ -33,5 +33,8 @@ record sweetOmelet checks=on
   coverage step 4 referred refs=1
   coverage note 1 notRecorded refs=0 advice reason="serving suggestion"
 warning SCH012 durationUnknown origins-text.ozen:20:15-20:101 args=["fry"]: duration unknown
+--> origins-text.ozen:20
+ |   let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=0
 exit 0

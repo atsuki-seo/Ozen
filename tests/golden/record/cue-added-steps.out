@@ -3,10 +3,28 @@ recipe riceCake
   %1 = wash(rice) : Rice<surface has wet> 300 g
   %2 = warmGently(%1, until: sticky) : Rice<doneness: par, surface has wet> 300 g
 error REC004 positionMissing cue-added-steps.ozen:6:8-6:16 args=["servings"]: position missing
+--> cue-added-steps.ozen:6
+ | recipe riceCake(servings: 2) {
+ |        ^~~~~~~~
 error REC005 sourceMissing cue-added-steps.ozen:6:8-6:16 args=["riceCake"]: source missing
+--> cue-added-steps.ozen:6
+ | recipe riceCake(servings: 2) {
+ |        ^~~~~~~~
 error REC004 positionMissing cue-added-steps.ozen:7:17-7:28 args=["rice"]: position missing
+--> cue-added-steps.ozen:7
+ |   ingredients { rice: 300 g }
+ |                 ^~~~~~~~~~~
 error REC004 positionMissing cue-added-steps.ozen:8:3-8:53 args=["wash"]: position missing
+--> cue-added-steps.ozen:8
+ |   let warmed = warmGently(wash(rice), until: sticky)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked cue-added-steps.ozen:8:16-8:53 args=["Rice", "par"]: undercooked
+--> cue-added-steps.ozen:8
+ |   let warmed = warmGently(wash(rice), until: sticky)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown cue-added-steps.ozen:8:16-8:53 args=["warmGently"]: duration unknown
+--> cue-added-steps.ozen:8
+ |   let warmed = warmGently(wash(rice), until: sticky)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=5 warnings=1 infos=0
 exit 1

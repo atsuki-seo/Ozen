@@ -1,6 +1,15 @@
 info EST007 estimatesOverride rise-fry.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
+--> rise-fry.ozen:2
+ | property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath rise-fry.ozen:3:8-3:20 args=["766 s"]: critical path
+--> rise-fry.ozen:3
+ | recipe friedInWater {
+ |        ^~~~~~~~~~~~
 info ASM010 estimatedDuration rise-fry.ozen:5:14-5:88 args=["fry", "336..466 s", "heating"]: estimated duration
+--> rise-fry.ozen:5
+ |   let soft = [onion |> peel |> cut(slice, 3 mm), water] |> fry(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional,unsourced
 result ok errors=0 warnings=0 infos=3
 exit 0

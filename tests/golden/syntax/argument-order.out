@@ -1,3 +1,6 @@
 error SYN017 argumentOrder argument-order.ozen:2:30-2:36: argument order
+--> argument-order.ozen:2
+ |   fry(chicken, heat: medium, 10 min)
+ |                              ^~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

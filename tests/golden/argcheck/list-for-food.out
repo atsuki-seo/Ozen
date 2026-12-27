@@ -1,7 +1,19 @@
 info SCH009 criticalPath list-for-food.ozen:2:8-2:15 args=["180 s"]: critical path
+--> list-for-food.ozen:2
+ | recipe stirFry -> Mixture {
+ |        ^~~~~~~
 error TYP015 type list-for-food.ozen:8:11-8:15 args=["List", "Food"]: type
+--> list-for-food.ozen:8
+ |   combine(pork)
+ |           ^~~~
 info EST016 heatingNotJudged list-for-food.ozen:9:15-9:44 args=["fry", "Carrot", "done"]: heating not judged
+--> list-for-food.ozen:9
+ |   let fried = fry([cabbage, carrot], 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed list-for-food.ozen:9:15-9:44 args=["Carrot"]: soil served
+--> list-for-food.ozen:9
+ |   let fried = fry([cabbage, carrot], 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=0 infos=2
 exit 1

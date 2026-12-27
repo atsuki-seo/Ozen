@@ -1,6 +1,18 @@
 error TYP013 axisValue effect-value.ozen:2:49-2:55 args=["form", "grated"]: axis value
+--> effect-value.ozen:2
+ | action grate(x: Food<skin: removed>) -> x<form: grated> {
+ |                                                 ^~~~~~
 error TYP013 axisValue effect-value.ozen:5:40-5:48 args=["surface", "scrubbed"]: axis value
+--> effect-value.ozen:5
+ | action scrub(x: Food) -> x<surface has scrubbed> {
+ |                                        ^~~~~~~~
 error TYP013 axisValue effect-value.ozen:8:34-8:40 args=["form", "shaved"]: axis value
+--> effect-value.ozen:8
+ | action shave(x: Food) -> x<form: shaved> {
+ |                                  ^~~~~~
 info SCH009 criticalPath effect-value.ozen:11:8-11:12 args=["300 s"]: critical path
+--> effect-value.ozen:11
+ | recipe dish {
+ |        ^~~~
 result error errors=3 warnings=0 infos=1
 exit 1

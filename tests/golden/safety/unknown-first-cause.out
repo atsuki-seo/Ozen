@@ -1,12 +1,36 @@
-error NAM001 undefined unknown-first-cause.ozen:6:11-6:17 args=["rawFsh"]: undefined
+error NAM001 undefined unknown-first-cause.ozen:6:11-6:17 args=["rawFsh", "rawFish"]: undefined
+--> unknown-first-cause.ozen:6
+ |   leaves: rawFsh
+ |           ^~~~~~
 error TYP013 axisValue unknown-first-cause.ozen:8:18-8:21 args=["doneness", "dne"]: axis value
+--> unknown-first-cause.ozen:8
+ |     minDoneness: dne
+ |                  ^~~
 info SCH009 criticalPath unknown-first-cause.ozen:11:8-11:19 args=["180 s"]: critical path
+--> unknown-first-cause.ozen:11
+ | recipe squidSlices {
+ |        ^~~~~~~~~~~
 error SAF008 safetyUnknown unknown-first-cause.ozen:13:5-13:23 args=["Squid", "NAM001"]: safety unknown
+--> unknown-first-cause.ozen:13
+ |     squid: Squid 100 g
+ |     ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-first-cause.ozen:15:16-15:40 args=["Squid", "raw"]: undercooked
+--> unknown-first-cause.ozen:15
+ |   let sliced = cut(squid, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=1
 exit 1
 info SCH009 criticalPath unknown-first-cause.ozen:11:8-11:19 args=["180 s"]: critical path
+--> unknown-first-cause.ozen:11
+ | recipe squidSlices {
+ |        ^~~~~~~~~~~
 error SAF008 safetyUnknown unknown-first-cause.ozen:13:5-13:23 args=["Squid", "NAM001"]: safety unknown
+--> unknown-first-cause.ozen:13
+ |     squid: Squid 100 g
+ |     ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-first-cause.ozen:15:16-15:40 args=["Squid", "raw"]: undercooked
+--> unknown-first-cause.ozen:15
+ |   let sliced = cut(squid, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

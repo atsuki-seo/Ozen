@@ -1,6 +1,18 @@
 info SCH009 criticalPath builtin-args.ozen:2:8-2:13 args=["0 s"]: critical path
+--> builtin-args.ozen:2
+ | recipe salad {
+ |        ^~~~~
 error TYP015 type builtin-args.ozen:6:17-6:22 args=["Quantity", "String"]: type
+--> builtin-args.ozen:6
+ |   let up = ceil("abc")
+ |                 ^~~~~
 error TYP015 type builtin-args.ozen:7:19-7:24 args=["Quantity", "Food"]: type
+--> builtin-args.ozen:7
+ |   let least = min(onion)
+ |                   ^~~~~
 error TYP015 type builtin-args.ozen:8:19-8:24 args=["List", "Quantity"]: type
+--> builtin-args.ozen:8
+ |   let count = len(5 min)
+ |                   ^~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

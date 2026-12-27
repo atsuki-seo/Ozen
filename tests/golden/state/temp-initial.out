@@ -27,12 +27,36 @@ ir unwritten
   %1 = in broth : Broth 100 ml
   %2 = op keepFrozen %1 : Broth -> Broth 100 ml [hands; 60 s]
 info SCH009 criticalPath temp-initial.ozen:22:8-22:15 args=["90 s"]: critical path
+--> temp-initial.ozen:22
+ | recipe storage {
+ |        ^~~~~~~
 info SCH009 criticalPath temp-initial.ozen:37:8-37:17 args=["90 s"]: critical path
+--> temp-initial.ozen:37
+ | recipe wrongTemp {
+ |        ^~~~~~~~~
 error TYP006 stateRequired temp-initial.ozen:42:17-42:20 args=["keepRoom", "x", "egg"]: state required
+--> temp-initial.ozen:42
+ |   let roomEgg = egg |> keepRoom
+ |                 ^~~
 error TYP006 stateRequired temp-initial.ozen:44:19-44:24 args=["keepCold", "x", "onion"]: state required
+--> temp-initial.ozen:44
+ |   let coldOnion = onion |> keepCold
+ |                   ^~~~~
 info SCH009 criticalPath temp-initial.ozen:46:8-46:14 args=["60 s"]: critical path
+--> temp-initial.ozen:46
+ | recipe warmed {
+ |        ^~~~~~
 info SCH009 criticalPath temp-initial.ozen:50:8-50:25 args=["360 s"]: critical path
+--> temp-initial.ozen:50
+ | recipe warmedThenChilled {
+ |        ^~~~~~~~~~~~~~~~~
 error SAF007 soilServed temp-initial.ozen:52:16-52:46 args=["Carrot"]: soil served
+--> temp-initial.ozen:52
+ |   let cooled = carrot |> warm |> chill(5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath temp-initial.ozen:57:8-57:17 args=["60 s"]: critical path
+--> temp-initial.ozen:57
+ | recipe unwritten {
+ |        ^~~~~~~~~
 result error errors=3 warnings=0 infos=5
 exit 1

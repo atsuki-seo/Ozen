@@ -1,9 +1,27 @@
 error SYN018 removedSyntax allergen-paren.ozen:2:28-2:43 args=["Trait(...)", "Trait<...>"]: removed syntax
+--> allergen-paren.ozen:2
+ | ingredient UdonC : Noodle, Allergen(wheat) {
+ |                            ^~~~~~~~~~~~~~~
 error SYN018 removedSyntax allergen-paren.ozen:6:19-6:34 args=["Trait(...)", "Trait<...>"]: removed syntax
+--> allergen-paren.ozen:6
+ | trait WheatFood : Allergen(wheat)
+ |                   ^~~~~~~~~~~~~~~
 info SCH009 criticalPath allergen-paren.ozen:11:8-11:12 args=["840 s"]: critical path
+--> allergen-paren.ozen:11
+ | recipe udon {
+ |        ^~~~
 error SAF008 safetyUnknown allergen-paren.ozen:13:5-13:22 args=["UdonC", "SYN018"]: safety unknown
+--> allergen-paren.ozen:13
+ |     udon: UdonC 200 g
+ |     ^~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown allergen-paren.ozen:14:5-14:15 args=["Fu", "SYN018"]: safety unknown
+--> allergen-paren.ozen:14
+ |     fu: Fu 5 g
+ |     ^~~~~~~~~~
 info EST016 heatingNotJudged allergen-paren.ozen:17:16-17:58 args=["boil", "UdonC", "done"]: heating not judged
+--> allergen-paren.ozen:17
+ |   let cooked = boil(udon, boilWater(boilingWater), 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=4 warnings=0 infos=2
 exit 1

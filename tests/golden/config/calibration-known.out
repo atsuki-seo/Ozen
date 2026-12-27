@@ -3,5 +3,8 @@ schedule bakedPotato level=2 cooks=1
   1320..1500 (1500) %3 reheat unattended [microwave#1]
   total 1500
 error SAF007 soilServed calibration-known.ozen:27:16-27:29 args=["Potato"]: soil served
+--> calibration-known.ozen:27
+ |   let warmed = reheat(baked)
+ |                ^~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

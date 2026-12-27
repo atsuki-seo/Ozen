@@ -1,4 +1,10 @@
 info SCH009 criticalPath issue1.ozen:1:8-1:9 args=["33 s"]: critical path
+--> issue1.ozen:1
+ | recipe a {
+ |        ^
 error TYP001 dimension issue1.ozen:5:29-5:33 args=["Volume", "Time"]: dimension
+--> issue1.ozen:5
+ |   let x = fry(egg |> crack, 3 ml)
+ |                             ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

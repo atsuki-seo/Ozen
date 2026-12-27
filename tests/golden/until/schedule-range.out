@@ -4,12 +4,27 @@ schedule softEgg level=0
   90..210 (150) %4 simmer
   total 210
 info SCH009 criticalPath schedule-range.ozen:3:8-3:15 args=["210 s"]: critical path
+--> schedule-range.ozen:3
+ | recipe softEgg {
+ |        ^~~~~~~
 info ASM010 estimatedDuration schedule-range.ozen:5:16-5:70 args=["simmer", "60..120 s", "heating"]: estimated duration
+--> schedule-range.ozen:5
+ |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SAF006 lightlyCooked schedule-range.ozen:5:16-5:70 args=["Egg"]: lightly cooked
+--> schedule-range.ozen:5
+ |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0
 warning SAF006 lightlyCooked schedule-range.ozen:5:16-5:70 args=["Egg"]: lightly cooked
+--> schedule-range.ozen:5
+ |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-range.ozen:5:16-5:70 args=["simmer"]: duration unknown
+--> schedule-range.ozen:5
+ |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=2 infos=0
 exit 0

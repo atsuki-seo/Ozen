@@ -1,6 +1,18 @@
 error MAC005 internalLimit choose-people-over.ozen:1:1-1:1 args=["people", "9999"]: internal limit
+--> choose-people-over.ozen:1
+ | // args: check --entry dinner
+ | ^
 info ASM002 noPlating choose-people-over.ozen:2:6-2:12 args=["dinner"]: no plating
+--> choose-people-over.ozen:2
+ | menu dinner(people: 10000) {
+ |      ^~~~~~
 info ASM004 unlimitedEquipment choose-people-over.ozen:2:6-2:12: unlimited equipment
+--> choose-people-over.ozen:2
+ | menu dinner(people: 10000) {
+ |      ^~~~~~
 info SCH009 criticalPath choose-people-over.ozen:2:6-2:12 args=["0 s"]: critical path
+--> choose-people-over.ozen:2
+ | menu dinner(people: 10000) {
+ |      ^~~~~~
 result error errors=1 warnings=0 infos=3
 exit 1

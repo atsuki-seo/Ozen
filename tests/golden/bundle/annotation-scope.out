@@ -1,11 +1,35 @@
 error LIN006 unended annotation-scope.ozen:14:7-14:13 args=["boiled", "Rice<surface has wet>"]: unended
+--> annotation-scope.ozen:14
+ |   let boiled = wash(sliced)
+ |       ^~~~~~
 info ASM007 provisionalValue annotation-scope.ozen:14:16-14:28 args=["wash"]: provisional value
+--> annotation-scope.ozen:14
+ |   let boiled = wash(sliced)
+ |                ^~~~~~~~~~~~
 info EST016 heatingNotJudged annotation-scope.ozen:15:18-15:38 args=["simmer", "Dashi", "done"]: heating not judged
+--> annotation-scope.ozen:15
+ |   let simmered = simmer(dashi, 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 warning PKG012 deprecated annotation-scope.ozen:22:12-22:18 args=["cc"]: deprecated
+--> annotation-scope.ozen:22
+ |     dashi: 200 cc
+ |            ^~~~~~
 info EST016 heatingNotJudged annotation-scope.ozen:24:18-24:38 args=["simmer", "Dashi", "done"]: heating not judged
+--> annotation-scope.ozen:24
+ |   let simmered = simmer(dashi, 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment annotation-scope.ozen:32:6-32:12: unlimited equipment
+--> annotation-scope.ozen:32
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath annotation-scope.ozen:32:6-32:12 args=["240 s"]: critical path
+--> annotation-scope.ozen:32
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue annotation-scope.ozen:36:5-36:46 args=["plate"]: provisional value
+--> annotation-scope.ozen:36
+ |     plate perPerson on SoupBowl { firstBowl }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=1 infos=6
 exit 1

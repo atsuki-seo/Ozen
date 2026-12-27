@@ -1,6 +1,18 @@
 info SCH009 criticalPath position-plate.ozen:5:8-5:13 args=["240 s"]: critical path
+--> position-plate.ozen:5
+ | recipe salad(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 3) {
+ |        ^~~~~
 error KIT005 vesselMissing position-plate.ozen:13:5-13:29: vessel missing
+--> position-plate.ozen:13
+ |     plate perPerson { torn }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing position-plate.ozen:13:5-13:29 args=["plate"]: position missing
+--> position-plate.ozen:13
+ |     plate perPerson { torn }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~
 error KIT005 vesselMissing position-plate.ozen:14:5-14:48: vessel missing
+--> position-plate.ozen:14
+ |     plate perPerson { sliced } @source(step: 3)
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

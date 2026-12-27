@@ -1,8 +1,26 @@
 info ASM004 unlimitedEquipment first-variant-assumed.ozen:2:8-2:12: unlimited equipment
+--> first-variant-assumed.ozen:2
+ | recipe rice @vessel(RiceBowl) {
+ |        ^~~~
 info SCH009 criticalPath first-variant-assumed.ozen:2:8-2:12 args=["3060 s"]: critical path
+--> first-variant-assumed.ozen:2
+ | recipe rice @vessel(RiceBowl) {
+ |        ^~~~
 info ASM007 provisionalValue first-variant-assumed.ozen:2:13-2:30 args=["plate"]: provisional value
+--> first-variant-assumed.ozen:2
+ | recipe rice @vessel(RiceBowl) {
+ |             ^~~~~~~~~~~~~~~~~
 info ASM006 firstVariant first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "cooker", "pot, microwave"]: first variant
+--> first-variant-assumed.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue first-variant-assumed.ozen:5:16-5:43 args=["cookRice"]: provisional value
+--> first-variant-assumed.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> first-variant-assumed.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=6
 exit 0

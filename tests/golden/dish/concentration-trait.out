@@ -1,4 +1,10 @@
 info SCH009 criticalPath concentration-trait.ozen:8:8-8:12 args=["0 s"]: critical path
+--> concentration-trait.ozen:8
+ | recipe soup -> MisoSoup {
+ |        ^~~~
 error TYP041 concentrationMismatch concentration-trait.ozen:8:16-8:24 args=["soup", "Salt", "1..2 %", "0.709..0.712 %", "definite"]: concentration mismatch
+--> concentration-trait.ozen:8
+ | recipe soup -> MisoSoup {
+ |                ^~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

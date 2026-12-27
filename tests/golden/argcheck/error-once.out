@@ -1,5 +1,14 @@
 info SCH009 criticalPath error-once.ozen:2:8-2:15 args=["900 s"]: critical path
+--> error-once.ozen:2
+ | recipe stirFry {
+ |        ^~~~~~~
 error NAM001 undefined error-once.ozen:8:19-8:25 args=["nosuch"]: undefined
+--> error-once.ozen:8
+ |   let first = fry(nosuch, 3 min)
+ |                   ^~~~~~
 error TYP015 type error-once.ozen:11:26-11:31 args=["Food", "Quantity"]: type
+--> error-once.ozen:11
+ |   let fourth = boil(peel(5 min), boilWater(boilingWater2), 5 min)
+ |                          ^~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

@@ -1,3 +1,6 @@
 info SCH009 criticalPath uses-args-known.ozen:14:8-14:13 args=["120 s"]: critical path
+--> uses-args-known.ozen:14
+ | recipe salad {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

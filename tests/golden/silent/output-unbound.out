@@ -1,4 +1,10 @@
-error NAM001 undefined output-unbound.ozen:2:26-2:43 args=["T"]: undefined
+error NAM001 undefined output-unbound.ozen:2:26-2:43 args=["T", "g"]: undefined
+--> output-unbound.ozen:2
+ | action stew(x: Onion) -> T<doneness: done> {
+ |                          ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath output-unbound.ozen:5:8-5:12 args=["600 s"]: critical path
+--> output-unbound.ozen:5
+ | recipe dish {
+ |        ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

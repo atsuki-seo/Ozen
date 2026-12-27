@@ -1,4 +1,10 @@
 info SCH009 criticalPath unknown-unit.ozen:1:8-1:13 args=["30 s"]: critical path
+--> unknown-unit.ozen:1
+ | recipe gohan {
+ |        ^~~~~
 error NAM011 unknownUnit unknown-unit.ozen:2:23-2:32 args=["parsecs"]: unknown unit
+--> unknown-unit.ozen:2
+ |   ingredients { rice: 3 parsecs }
+ |                       ^~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

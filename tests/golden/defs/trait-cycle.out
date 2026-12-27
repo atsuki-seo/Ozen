@@ -1,8 +1,22 @@
 error TYP044 kindCycle trait-cycle.ozen:1:1-1:12 args=["A", "B", "A"]: kind cycle
+--> trait-cycle.ozen:1
+ | trait A : B
+ | ^~~~~~~~~~~
 error TYP044 kindCycle trait-cycle.ozen:3:1-3:18 args=["Solo", "Solo"]: kind cycle
+--> trait-cycle.ozen:3
+ | trait Solo : Solo
+ | ^~~~~~~~~~~~~~~~~
 error TYP044 kindCycle trait-cycle.ozen:4:1-4:18 args=["Red", "Green", "Blue", "Red"]: kind cycle
+--> trait-cycle.ozen:4
+ | trait Red : Green
+ | ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath trait-cycle.ozen:8:8-8:13 args=["0 s"]: critical path
-error LIN006 unended trait-cycle.ozen:10:5-10:9 args=["plum", "Plum"]: unended
+--> trait-cycle.ozen:8
+ | recipe snack(servings: Count = 1) {
+ |        ^~~~~
 error SAF008 safetyUnknown trait-cycle.ozen:10:5-10:21 args=["Plum", "TYP044"]: safety unknown
-result error errors=5 warnings=0 infos=1
+--> trait-cycle.ozen:10
+ |     plum: Plum 1 pcs
+ |     ^~~~~~~~~~~~~~~~
+result error errors=4 warnings=0 infos=1
 exit 1

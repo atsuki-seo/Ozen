@@ -1,4 +1,10 @@
 info SCH009 criticalPath list-non-food.ozen:2:8-2:15 args=["180 s"]: critical path
+--> list-non-food.ozen:2
+ | recipe stirFry {
+ |        ^~~~~~~
 error TYP015 type list-non-food.ozen:6:17-6:21 args=["Food", "Value"]: type
+--> list-non-food.ozen:6
+ |   fry([cabbage, done], 3 min)
+ |                 ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

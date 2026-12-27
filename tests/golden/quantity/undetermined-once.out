@@ -1,4 +1,10 @@
 info SCH009 criticalPath undetermined-once.ozen:3:8-3:13 args=["300 s"]: critical path
+--> undetermined-once.ozen:3
+ | recipe salad {
+ |        ^~~~~
 error TYP012 rangeViolation undetermined-once.ozen:5:48-5:53 args=["size", "1 zed", "0 mm<.."]: range violation
+--> undetermined-once.ozen:5
+ |   let pieces = onion |> peel |> cut(roughChop, 1 zed)
+ |                                                ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

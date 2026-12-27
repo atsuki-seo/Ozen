@@ -1,3 +1,6 @@
 error MAC005 internalLimit internal-diners-over.ozen:1:1-1:1 args=["diners", "64"]: internal limit
+--> internal-diners-over.ozen:1
+ | // args: check --options today
+ | ^
 result error errors=1 warnings=0 infos=0
 exit 1

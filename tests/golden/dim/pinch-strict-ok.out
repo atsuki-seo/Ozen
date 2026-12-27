@@ -1,3 +1,6 @@
 info SCH009 criticalPath pinch-strict-ok.ozen:2:8-2:15 args=["30 s"]: critical path
+--> pinch-strict-ok.ozen:2
+ | recipe onigiri {
+ |        ^~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

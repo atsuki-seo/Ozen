@@ -1,9 +1,24 @@
 error TYP037 checkForm check-operand.ozen:4:3-4:46 args=["heavy", "cooks <= 2 kg"]: check form
+--> check-operand.ozen:4
+ |   check TYP901 heavy: cooks <= 2 kg else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP037 checkForm check-operand.ozen:5:3-5:67 args=["noEntry", "cooks <= kitchen.nosuch.capacity"]: check form
+--> check-operand.ozen:5
+ |   check TYP902 noEntry: cooks <= kitchen.nosuch.capacity else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP037 checkForm check-operand.ozen:6:3-6:69 args=["noField", "cooks <= kitchen.floor.nosuchfield"]: check form
+--> check-operand.ozen:6
+ |   check TYP903 noField: cooks <= kitchen.floor.nosuchfield else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH101 tooManyCooks check-operand.ozen:11:9-11:14: too many cooks
+--> check-operand.ozen:11
+ | options today : MyOptions {
+ |         ^~~~~
 result error errors=3 warnings=1 infos=0
 exit 1
 error TYP037 checkForm check-operand.ozen:4:3-4:46 args=["heavy", "cooks <= 2 kg"]: check form
+--> check-operand.ozen:4
+ |   check TYP901 heavy: cooks <= 2 kg else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

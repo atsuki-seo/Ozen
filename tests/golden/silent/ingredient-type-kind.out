@@ -1,7 +1,22 @@
 info SCH009 criticalPath ingredient-type-kind.ozen:2:8-2:12 args=["180 s"]: critical path
+--> ingredient-type-kind.ozen:2
+ | recipe stew @allow(unended) {
+ |        ^~~~
 error SAF008 safetyUnknown ingredient-type-kind.ozen:4:5-4:28 args=["Vegetable", "TYP029"]: safety unknown
+--> ingredient-type-kind.ozen:4
+ |     greens: Vegetable 100 g
+ |     ^~~~~~~~~~~~~~~~~~~~~~~
 error TYP029 declarationKind ingredient-type-kind.ozen:4:13-4:22 args=["Vegetable", "ingredient, alias", "trait"]: declaration kind
+--> ingredient-type-kind.ozen:4
+ |     greens: Vegetable 100 g
+ |             ^~~~~~~~~
 error SAF008 safetyUnknown ingredient-type-kind.ozen:5:5-5:20 args=["Heat", "TYP029"]: safety unknown
+--> ingredient-type-kind.ozen:5
+ |     spice: Heat 1 g
+ |     ^~~~~~~~~~~~~~~
 error TYP029 declarationKind ingredient-type-kind.ozen:5:12-5:16 args=["Heat", "ingredient, alias", "enum"]: declaration kind
+--> ingredient-type-kind.ozen:5
+ |     spice: Heat 1 g
+ |            ^~~~
 result error errors=4 warnings=0 infos=1
 exit 1

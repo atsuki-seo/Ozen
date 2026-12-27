@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-requires.ozen:2:20-2:28 args=["requires", "uses"]: removed syntax
+--> word-requires.ozen:2
+ | recipe onionGratin requires Oven {
+ |                    ^~~~~~~~
 error SYN003 unexpectedToken word-requires.ozen:6:7-6:8 args=["="]: unexpected token
+--> word-requires.ozen:6
+ |   let = onion
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

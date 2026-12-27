@@ -4,12 +4,36 @@ schedule dinner level=1 cooks=1
   serve main at 60
   total 60
 error REC004 positionMissing schedule-none-serve-within.ozen:6:8-6:15 args=["servings"]: position missing
+--> schedule-none-serve-within.ozen:6
+ | recipe dessert(servings: 1) {
+ |        ^~~~~~~
 error REC005 sourceMissing schedule-none-serve-within.ozen:6:8-6:15 args=["dessert"]: source missing
+--> schedule-none-serve-within.ozen:6
+ | recipe dessert(servings: 1) {
+ |        ^~~~~~~
 error REC004 positionMissing schedule-none-serve-within.ozen:8:5-8:26 args=["ice"]: position missing
+--> schedule-none-serve-within.ozen:8
+ |     ice: VanillaIce 100 g
+ |     ^~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing schedule-none-serve-within.ozen:10:3-10:38 args=["topIt"]: position missing
+--> schedule-none-serve-within.ozen:10
+ |   let topped = topIt(ice, [unstated])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none-serve-within.ozen:10:16-10:38 args=["topIt"]: duration unknown
+--> schedule-none-serve-within.ozen:10
+ |   let topped = topIt(ice, [unstated])
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment schedule-none-serve-within.ozen:12:6-12:12: unlimited equipment
+--> schedule-none-serve-within.ozen:12
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue schedule-none-serve-within.ozen:15:5-15:59 args=["plate"]: provisional value
+--> schedule-none-serve-within.ozen:15
+ |     plate perPerson on Glass { topped } @serveWithin(30 s)
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH010 serveWithinMissed schedule-none-serve-within.ozen:15:32-15:38 args=["topped", "60 s", "30 s"]: serve within missed
+--> schedule-none-serve-within.ozen:15
+ |     plate perPerson on Glass { topped } @serveWithin(30 s)
+ |                                ^~~~~~
 result error errors=4 warnings=2 infos=2
 exit 1

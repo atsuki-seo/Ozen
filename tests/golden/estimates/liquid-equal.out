@@ -1,6 +1,15 @@
 info SCH009 criticalPath liquid-equal.ozen:2:8-2:13 args=["360 s"]: critical path
+--> liquid-equal.ozen:2
+ | recipe syrup {
+ |        ^~~~~
 info EST016 heatingNotJudged liquid-equal.ozen:7:15-7:44 args=["simmer", "Dashi", "done"]: heating not judged
+--> liquid-equal.ozen:7
+ |   let syrup = simmer([dashi, sugar], 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST002 liquidOnDryVessel liquid-equal.ozen:9:36-9:41 args=["syrup", "FlatPlate"]: liquid on dry vessel
+--> liquid-equal.ozen:9
+ |     plate perPerson on FlatPlate { syrup }
+ |                                    ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=2
 exit 0

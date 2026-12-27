@@ -1,5 +1,14 @@
 error TYP032 durationMissing fields-false.ozen:2:8-2:14 args=["gather"]: duration missing
+--> fields-false.ozen:2
+ | action gather(x: Food) -> x {
+ |        ^~~~~~
 info SCH009 criticalPath fields-false.ozen:6:8-6:12 args=["0 s"]: critical path
+--> fields-false.ozen:6
+ | recipe dish {
+ |        ^~~~
 error SAF001 undercooked fields-false.ozen:10:18-10:32 args=["Rice", "raw"]: undercooked
+--> fields-false.ozen:10
+ |   let gathered = rice |> gather
+ |                  ^~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

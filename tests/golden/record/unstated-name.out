@@ -1,4 +1,10 @@
 info SCH009 criticalPath unstated-name.ozen:1:8-1:17 args=["120 s"]: critical path
+--> unstated-name.ozen:1
+ | recipe seasoning {
+ |        ^~~~~~~~~
 info SCH009 criticalPath unstated-name.ozen:8:8-8:14 args=["120 s"]: critical path
+--> unstated-name.ozen:8
+ | recipe salted {
+ |        ^~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

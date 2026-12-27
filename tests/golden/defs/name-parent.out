@@ -1,8 +1,26 @@
 error NAM001 undefined name-parent.ozen:2:33-2:40 args=["Bulbous"]: undefined
-error NAM001 undefined name-parent.ozen:6:15-6:22 args=["Texture"]: undefined
+--> name-parent.ozen:2
+ | ingredient Shallot : Vegetable, Bulbous {
+ |                                 ^~~~~~~
+error NAM001 undefined name-parent.ozen:6:15-6:22 args=["Texture", "Mixture"]: undefined
+--> name-parent.ozen:6
+ | trait Crisp : Texture
+ |               ^~~~~~~
 error NAM001 undefined name-parent.ozen:7:17-7:25 args=["Cookware"]: undefined
+--> name-parent.ozen:7
+ | kind Wok : Pot, Cookware
+ |                 ^~~~~~~~
 error NAM001 undefined name-parent.ozen:8:23-8:31 args=["Flatware"]: undefined
+--> name-parent.ozen:8
+ | vessel Tray : Vessel, Flatware
+ |                       ^~~~~~~~
 error NAM001 undefined name-parent.ozen:9:13-9:20 args=["Residue"]: undefined
+--> name-parent.ozen:9
+ | dirt soot : Residue
+ |             ^~~~~~~
 info SCH009 criticalPath name-parent.ozen:10:8-10:13 args=["120 s"]: critical path
+--> name-parent.ozen:10
+ | recipe salad {
+ |        ^~~~~
 result error errors=5 warnings=0 infos=1
 exit 1

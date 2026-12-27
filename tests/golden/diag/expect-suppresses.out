@@ -1,4 +1,10 @@
 info SCH009 criticalPath expect-suppresses.ozen:1:8-1:13 args=["180 s"]: critical path
+--> expect-suppresses.ozen:1
+ | recipe gohan {
+ |        ^~~~~
 error SAF001 undercooked expect-suppresses.ozen:4:16-4:29 args=["Rice", "raw"]: undercooked
+--> expect-suppresses.ozen:4
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -7,7 +7,16 @@ schedule dinner level=1 cooks=1
   serve dessert at 4500
   total 4500
 info ASM004 unlimitedEquipment dessert-just-before.ozen:11:6-11:12: unlimited equipment
+--> dessert-just-before.ozen:11
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue dessert-just-before.ozen:14:5-14:46 args=["plate"]: provisional value
+--> dessert-just-before.ozen:14
+ |     plate perPerson on DeepPlate { stewBowl }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue dessert-just-before.ozen:18:7-18:61 args=["assemble"]: provisional value
+--> dessert-just-before.ozen:18
+ |       assemble { buy Cornflakes 30 g, buy Strawberry 2 pcs }
+ |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

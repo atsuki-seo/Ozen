@@ -5,6 +5,12 @@ recipe soakedRice
   %2 = drain(%1) : Rice<hydration: soaked(1800 s)> 300 g
   %3 = cookRice(%2, riceWater) : Rice<doneness: done, hydration: soaked(1800 s)> 748.0425..749.9865 g
 info SCH009 criticalPath soak-drain.ozen:2:8-2:18 args=["3060 s"]: critical path
+--> soak-drain.ozen:2
+ | recipe soakedRice {
+ |        ^~~~~~~~~~
 info SCH003 variantChosen soak-drain.ozen:5:16-5:46 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> soak-drain.ozen:5
+ |   let cooked = drained |> cookRice(riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

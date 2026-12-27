@@ -1,3 +1,6 @@
 error SYN018 removedSyntax props-hardness.ozen:6:5-6:13 args=["props.hardness", "estimates"]: removed syntax
+--> props-hardness.ozen:6
+ |     hardness: soft
+ |     ^~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

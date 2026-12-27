@@ -1,4 +1,10 @@
 info SCH009 criticalPath add-mismatch.ozen:1:8-1:21 args=["0 s"]: critical path
+--> add-mismatch.ozen:1
+ | recipe teriyakiSauce {
+ |        ^~~~~~~~~~~~~
 error TYP001 dimension add-mismatch.ozen:2:15-2:29 args=["Mass", "Volume"]: dimension
+--> add-mismatch.ozen:2
+ |   let sauce = 200 g + 2 tbsp
+ |               ^~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-for.ozen:6:3-6:6 args=["for", "repeat"]: removed syntax
+--> word-for.ozen:6
+ |   for x in [1, 2] {
+ |   ^~~
 error SYN003 unexpectedToken word-for.ozen:9:7-9:8 args=["="]: unexpected token
+--> word-for.ozen:9
+ |   let = rice
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

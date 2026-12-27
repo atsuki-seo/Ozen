@@ -1,5 +1,8 @@
 recipe onionSaute
   requires CuttingSurface, FryingPan<heated: heat>, HeatSource<stovetop>, Knife, WorkSurface
 info SCH009 criticalPath requires-auto.ozen:2:8-2:18 args=["600 s"]: critical path
+--> requires-auto.ozen:2
+ | recipe onionSaute {
+ |        ^~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

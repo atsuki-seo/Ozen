@@ -13,10 +13,22 @@ ir twice
   %6 = in pepper : Pepper 1 g
   %7 = op season %5, %6 : Cabbage<form: pieces(roughChop, 3 mm), surface has wet, surface has coated(Salt)>, Pepper -> Cabbage<form: pieces(roughChop, 3 mm), surface has wet, surface has coated(Salt), surface has coated(Pepper)> 204 g [hands; 12..30 s]
 info SCH009 criticalPath season-absorbs.ozen:3:8-3:14 args=["390 s"]: critical path
+--> season-absorbs.ozen:3
+ | recipe salted {
+ |        ^~~~~~
 info SCH009 criticalPath season-absorbs.ozen:11:8-11:13 args=["420 s"]: critical path
+--> season-absorbs.ozen:11
+ | recipe twice {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0
 info SCH009 criticalPath season-absorbs.ozen:3:8-3:14 args=["390 s"]: critical path
+--> season-absorbs.ozen:3
+ | recipe salted {
+ |        ^~~~~~
 info SCH009 criticalPath season-absorbs.ozen:11:8-11:13 args=["420 s"]: critical path
+--> season-absorbs.ozen:11
+ | recipe twice {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

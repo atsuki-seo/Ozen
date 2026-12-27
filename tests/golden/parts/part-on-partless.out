@@ -1,4 +1,10 @@
 info SCH009 criticalPath part-on-partless.ozen:1:8-1:17 args=["30 s"]: critical path
+--> part-on-partless.ozen:1
+ | recipe onionSoup {
+ |        ^~~~~~~~~
 error TYP009 partless part-on-partless.ozen:2:30-2:35 args=["Onion", "belly"]: partless
+--> part-on-partless.ozen:2
+ |   ingredients { onion: Onion<belly> 1 pcs }
+ |                              ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

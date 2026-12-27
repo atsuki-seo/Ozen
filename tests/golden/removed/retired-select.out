@@ -1,13 +1,46 @@
 error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["parallelConsume"]: unknown diagnostic
+--> retired-select.ozen:1
+ | // args: check --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime
+ | ^
 error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["quotePlacement"]: unknown diagnostic
+--> retired-select.ozen:1
+ | // args: check --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime
+ | ^
 error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["untilTime"]: unknown diagnostic
+--> retired-select.ozen:1
+ | // args: check --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime
+ | ^
 error NAM017 unknownDiagnostic retired-select.ozen:1:1-1:1 args=["whereUnsatisfied"]: unknown diagnostic
+--> retired-select.ozen:1
+ | // args: check --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime
+ | ^
 info SCH009 criticalPath retired-select.ozen:2:8-2:13 args=["180 s"]: critical path
+--> retired-select.ozen:2
+ | recipe gohan @allow(spliceOutsideQuote) @warn(macroBody) @deny(undefinedInMacro) {
+ |        ^~~~~
 error NAM017 unknownDiagnostic retired-select.ozen:2:21-2:39 args=["spliceOutsideQuote"]: unknown diagnostic
+--> retired-select.ozen:2
+ | recipe gohan @allow(spliceOutsideQuote) @warn(macroBody) @deny(undefinedInMacro) {
+ |                     ^~~~~~~~~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-select.ozen:2:47-2:56 args=["macroBody"]: unknown diagnostic
+--> retired-select.ozen:2
+ | recipe gohan @allow(spliceOutsideQuote) @warn(macroBody) @deny(undefinedInMacro) {
+ |                                               ^~~~~~~~~
 error NAM017 unknownDiagnostic retired-select.ozen:2:64-2:80 args=["undefinedInMacro"]: unknown diagnostic
+--> retired-select.ozen:2
+ | recipe gohan @allow(spliceOutsideQuote) @warn(macroBody) @deny(undefinedInMacro) {
+ |                                                                ^~~~~~~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-select.ozen:4:24-4:37 args=["spliceNotName"]: unknown diagnostic
+--> retired-select.ozen:4
+ |     rice: 300 g @allow(spliceNotName)
+ |                        ^~~~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-select.ozen:5:21-5:35 args=["softBeforeHard"]: unknown diagnostic
+--> retired-select.ozen:5
+ |     salt: 1 g @warn(softBeforeHard)
+ |                     ^~~~~~~~~~~~~~
 error SAF001 undercooked retired-select.ozen:8:16-8:26 args=["Rice", "raw"]: undercooked
+--> retired-select.ozen:8
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 result error errors=10 warnings=0 infos=1
 exit 1

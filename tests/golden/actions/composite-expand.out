@@ -3,5 +3,8 @@ ir dicedOnion
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=dice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(dice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
 info SCH009 criticalPath composite-expand.ozen:8:8-8:18 args=["300 s"]: critical path
+--> composite-expand.ozen:8
+ | recipe dicedOnion {
+ |        ^~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

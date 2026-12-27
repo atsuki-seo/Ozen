@@ -5,5 +5,8 @@ recipe gohan
   %2 = soak(%1) : Rice<surface has wet, hydration: soaked(1800 s)> 150 g
   %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 374.02125..374.99325 g
 info SCH003 variantChosen per-serving-options.ozen:4:16-4:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> per-serving-options.ozen:4
+ |   let cooked = rice |> wash |> soak |> cookRice(riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

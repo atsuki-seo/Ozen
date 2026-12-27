@@ -1,5 +1,14 @@
 info SCH009 criticalPath untaken-undefined.ozen:2:8-2:13 args=["180 s"]: critical path
+--> untaken-undefined.ozen:2
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 error NAM001 undefined untaken-undefined.ozen:7:18-7:22 args=["wahs"]: undefined
+--> untaken-undefined.ozen:7
+ |     let rinsed = wahs(rice)
+ |                  ^~~~
 error SAF001 undercooked untaken-undefined.ozen:9:18-9:28 args=["Rice", "raw"]: undercooked
+--> untaken-undefined.ozen:9
+ |     let washed = wash(rice)
+ |                  ^~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

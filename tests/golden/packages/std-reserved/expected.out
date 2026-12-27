@@ -1,5 +1,14 @@
 error PKG005 stdReserved extra.ozen:1:1-2:2 args=["std.extra"]: std reserved
+--> extra.ozen:1
+ | module std.extra {
+ | ^~~~~~~~~~~~~~~~~~
 error PKG005 stdReserved package.ozen:1:1-3:2 args=["std"]: std reserved
+--> package.ozen:1
+ | package std {
+ | ^~~~~~~~~~~~~
 error PKG005 stdReserved shared.ozen:2:1-3:2 args=["std.fake"]: std reserved
+--> shared.ozen:2
+ | module std.fake {
+ | ^~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1

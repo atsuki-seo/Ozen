@@ -1,6 +1,18 @@
 info ASM004 unlimitedEquipment missing-plate-empty.ozen:2:6-2:12: unlimited equipment
+--> missing-plate-empty.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath missing-plate-empty.ozen:2:6-2:12 args=["60 s"]: critical path
+--> missing-plate-empty.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue missing-plate-empty.ozen:4:5-4:24 args=["plate"]: provisional value
+--> missing-plate-empty.ozen:4
+ |     plate perPerson { }
+ |     ^~~~~~~~~~~~~~~~~~~
 error KIT005 vesselMissing missing-plate-empty.ozen:4:5-4:24: vessel missing
+--> missing-plate-empty.ozen:4
+ |     plate perPerson { }
+ |     ^~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=3
 exit 1

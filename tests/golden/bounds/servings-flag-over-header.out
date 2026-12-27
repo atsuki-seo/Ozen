@@ -1,3 +1,6 @@
 error TYP012 rangeViolation <options>:2:13-2:15 args=["servings", "25", "1..20"]: range violation
+--> <options>:2
+ |   servings: 25
+ |             ^~
 result error errors=1 warnings=0 infos=0
 exit 1

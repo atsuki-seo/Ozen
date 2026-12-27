@@ -1,3 +1,6 @@
 error SYN003 unexpectedToken exclusive-space.ozen:1:40-1:41 args=["<"]: unexpected token
+--> exclusive-space.ozen:1
+ | action steam(x: Food, time: Time in 0 s< ..) -> x {
+ |                                        ^
 result error errors=1 warnings=0 infos=0
 exit 1

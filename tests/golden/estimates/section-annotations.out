@@ -1,7 +1,19 @@
 warning EST003 unknownEstimatesField section-annotations.ozen:6:5-6:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> section-annotations.ozen:6
+ |     hardness: soft @source(nowhere)
+ |     ^~~~~~~~
 error NAM001 undefined section-annotations.ozen:6:28-6:35 args=["nowhere"]: undefined
+--> section-annotations.ozen:6
+ |     hardness: soft @source(nowhere)
+ |                            ^~~~~~~
 error NAM022 unknownAnnotation section-annotations.ozen:9:26-9:45 args=["sauce"]: unknown annotation
+--> section-annotations.ozen:9
+ |         heatUp: 3..5 min @sauce(provisional)
+ |                          ^~~~~~~~~~~~~~~~~~~
 error NAM017 unknownDiagnostic section-annotations.ozen:10:26-10:37 args=["nosuchThing"]: unknown diagnostic
+--> section-annotations.ozen:10
+ |         at: 10 mm @allow(nosuchThing)
+ |                          ^~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=3 warnings=1 infos=0
 exit 1

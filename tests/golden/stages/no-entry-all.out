@@ -1,7 +1,22 @@
 info SCH009 criticalPath no-entry-all.ozen:2:8-2:13 args=["210 s"]: critical path
+--> no-entry-all.ozen:2
+ | recipe gohan {
+ |        ^~~~~
 warning TYP003 vagueAmount no-entry-all.ozen:5:11-5:23 args=["salt"]: vague amount
+--> no-entry-all.ozen:5
+ |     salt: [any amount]
+ |           ^~~~~~~~~~~~
 error SAF001 undercooked no-entry-all.ozen:7:18-7:42 args=["Rice", "raw"]: undercooked
+--> no-entry-all.ozen:7
+ |   let seasoned = season(wash(rice), salt)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath no-entry-all.ozen:10:6-10:11 args=["300 s"]: critical path
+--> no-entry-all.ozen:10
+ | menu lunch {
+ |      ^~~~~
 error TYP006 stateRequired no-entry-all.ozen:13:20-13:24 args=["peel", "x", "bare"]: state required
+--> no-entry-all.ozen:13
+ |   let again = peel(bare)
+ |                    ^~~~
 result error errors=2 warnings=1 infos=2
 exit 1

@@ -1,6 +1,15 @@
 info EST016 heatingNotJudged volume-unknown.ozen:18:14-18:46 args=["simmer", "Dashi", "done"]: heating not judged
+--> volume-unknown.ozen:18
+ |   let soup = simmer([dashi, cabbage], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM011 volumeUnknown volume-unknown.ozen:20:35-20:39 args=["Cabbage", "SoupBowl"]: volume unknown
+--> volume-unknown.ozen:20
+ |     plate perPerson on SoupBowl { soup }
+ |                                   ^~~~
 info SCH001 vesselOverflow volume-unknown.ozen:20:35-20:39 args=["SoupBowl", "300 ml", "1000 ml"]: vessel overflow
+--> volume-unknown.ozen:20
+ |     plate perPerson on SoupBowl { soup }
+ |                                   ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=3
 exit 0

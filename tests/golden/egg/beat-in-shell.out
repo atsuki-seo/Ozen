@@ -1,5 +1,14 @@
 info SCH009 criticalPath beat-in-shell.ozen:1:8-1:17 args=["60 s"]: critical path
+--> beat-in-shell.ozen:1
+ | recipe beatenEgg {
+ |        ^~~~~~~~~
 error SAF001 undercooked beat-in-shell.ozen:3:16-3:27 args=["Egg", "raw"]: undercooked
+--> beat-in-shell.ozen:3
+ |   let beaten = egg |> beat
+ |                ^~~~~~~~~~~
 error TYP006 stateRequired beat-in-shell.ozen:3:16-3:19 args=["beat", "x", "egg"]: state required
+--> beat-in-shell.ozen:3
+ |   let beaten = egg |> beat
+ |                ^~~
 result error errors=2 warnings=0 infos=1
 exit 1

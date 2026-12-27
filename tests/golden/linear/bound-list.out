@@ -1,5 +1,14 @@
 info SCH009 criticalPath bound-list.ozen:2:8-2:12 args=["300 s"]: critical path
+--> bound-list.ozen:2
+ | recipe stew(servings: 1) {
+ |        ^~~~
 error SAF001 undercooked bound-list.ozen:8:14-8:27 args=["Pork", "raw"]: undercooked
+--> bound-list.ozen:8
+ |   let both = [diced, pork]
+ |              ^~~~~~~~~~~~~
 error SAF001 undercooked bound-list.ozen:8:14-8:27 args=["Potato", "raw"]: undercooked
+--> bound-list.ozen:8
+ |   let both = [diced, pork]
+ |              ^~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

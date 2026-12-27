@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-uses-for.ozen:3:14-3:17 args=["uses for", "takes"]: removed syntax
+--> word-uses-for.ozen:3
+ |   uses hands for 2 min
+ |              ^~~
 error SYN003 unexpectedToken word-uses-for.ozen:10:7-10:8 args=["="]: unexpected token
+--> word-uses-for.ozen:10
+ |   let = onion
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

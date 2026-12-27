@@ -4,17 +4,56 @@ recipe gohan
   %1 = discard(rice)
   %2 = fry(pork, ?) : Pork<doneness: done, browning: light> 100 g
 info SCH009 criticalPath repeat-pieces.ozen:2:8-2:13 args=["30 s"]: critical path
+--> repeat-pieces.ozen:2
+ | recipe gohan {
+ |        ^~~~~
 error NAM011 unknownUnit repeat-pieces.ozen:8:23-8:28 args=["foo"]: unknown unit
+--> repeat-pieces.ozen:8
+ |   let bad = fry(pork, 5 foo)
+ |                       ^~~~~
 error TYP015 type repeat-pieces.ozen:9:10-9:14 args=["Count", "Definition"]: type
+--> repeat-pieces.ozen:9
+ |   repeat wash { let apple = 1 }
+ |          ^~~~
 error TYP015 type repeat-pieces.ozen:10:10-10:21 args=["Count", "Value"]: type
-error NAM001 undefined repeat-pieces.ozen:11:10-11:14 args=["nope"]: undefined
+--> repeat-pieces.ozen:10
+ |   repeat high == low { let apple = 1 }
+ |          ^~~~~~~~~~~
+error NAM001 undefined repeat-pieces.ozen:11:10-11:14 args=["nope", "none"]: undefined
+--> repeat-pieces.ozen:11
+ |   repeat nope { let apple = 1 }
+ |          ^~~~
 error TYP015 type repeat-pieces.ozen:13:10-13:13 args=["Count", "Range"]: type
+--> repeat-pieces.ozen:13
+ |   repeat 2 g { let apple = 1 }
+ |          ^~~
 error TYP024 unstatedPlace repeat-pieces.ozen:14:10-14:20: unstated place
+--> repeat-pieces.ozen:14
+ |   repeat [unstated] { let apple = 1 }
+ |          ^~~~~~~~~~
 error TYP015 type repeat-pieces.ozen:15:10-15:13 args=["Count", "Food"]: type
+--> repeat-pieces.ozen:15
+ |   repeat bad { let apple = 1 }
+ |          ^~~
 error TYP015 type repeat-pieces.ozen:16:10-16:14 args=["Count", "Value"]: type
+--> repeat-pieces.ozen:16
+ |   repeat done { let apple = 1 }
+ |          ^~~~
 error TYP015 type repeat-pieces.ozen:17:10-17:14 args=["Count", "Food"]: type
+--> repeat-pieces.ozen:17
+ |   repeat rice { let apple = 1 }
+ |          ^~~~
 error TYP015 type repeat-pieces.ozen:18:10-18:14 args=["Count", "Range"]: type
+--> repeat-pieces.ozen:18
+ |   repeat 1..3 { let apple = 1 }
+ |          ^~~~
 error TYP015 type repeat-pieces.ozen:19:10-19:13 args=["Count", "String"]: type
+--> repeat-pieces.ozen:19
+ |   repeat "x" { let apple = 1 }
+ |          ^~~
 error TYP015 type repeat-pieces.ozen:20:10-20:16 args=["Count", "Range"]: type
+--> repeat-pieces.ozen:20
+ |   repeat 100001 { let apple = 1 }
+ |          ^~~~~~
 result error errors=12 warnings=0 infos=1
 exit 1

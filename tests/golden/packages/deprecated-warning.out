@@ -1,4 +1,10 @@
 info SCH009 criticalPath deprecated-warning.ozen:1:8-1:16 args=["30 s"]: critical path
+--> deprecated-warning.ozen:1
+ | recipe misoSoup {
+ |        ^~~~~~~~
 warning PKG012 deprecated deprecated-warning.ozen:2:24-2:30 args=["cc"]: deprecated
+--> deprecated-warning.ozen:2
+ |   ingredients { water: 200 cc }
+ |                        ^~~~~~
 result ok errors=0 warnings=1 infos=1
 exit 0

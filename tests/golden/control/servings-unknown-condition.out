@@ -1,8 +1,26 @@
 info SCH009 criticalPath servings-unknown-condition.ozen:5:8-5:13 args=["0 s"]: critical path
+--> servings-unknown-condition.ozen:5
+ | recipe gohan(servings: Count) {
+ |        ^~~~~
 error TYP020 servingsUnknown servings-unknown-condition.ozen:10:6-10:18: servings unknown
+--> servings-unknown-condition.ozen:10
+ |   if servings > 2 {
+ |      ^~~~~~~~~~~~
 error NAM012 arity servings-unknown-condition.ozen:15:17-15:26 args=["fry", "time"]: arity
+--> servings-unknown-condition.ozen:15
+ |     let first = fry(rice)
+ |                 ^~~~~~~~~
 error TYP020 servingsUnknown servings-unknown-condition.ozen:19:13-19:25: servings unknown
+--> servings-unknown-condition.ozen:19
+ |   } else if servings > 1 {
+ |             ^~~~~~~~~~~~
 info SCH009 criticalPath servings-unknown-condition.ozen:23:8-23:13 args=["30 s"]: critical path
+--> servings-unknown-condition.ozen:23
+ | recipe plain {
+ |        ^~~~~
 error NAM001 undefined servings-unknown-condition.ozen:28:10-28:18 args=["servings"]: undefined
+--> servings-unknown-condition.ozen:28
+ |   repeat servings { let apple = wash(rice) }
+ |          ^~~~~~~~
 result error errors=4 warnings=0 infos=2
 exit 1

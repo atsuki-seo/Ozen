@@ -1,4 +1,10 @@
 info SCH009 criticalPath list-ok.ozen:1:8-1:13 args=["300 s"]: critical path
+--> list-ok.ozen:1
+ | recipe salad {
+ |        ^~~~~
 error SAF007 soilServed list-ok.ozen:7:16-7:55 args=["Carrot"]: soil served
+--> list-ok.ozen:7
+ |   let sliced = cut([peeledOnion, carrot], slice, 3 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

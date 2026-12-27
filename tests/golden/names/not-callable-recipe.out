@@ -1,6 +1,18 @@
 info ASM002 noPlating not-callable-recipe.ozen:6:8-6:14 args=["dinner"]: no plating
+--> not-callable-recipe.ozen:6
+ | recipe dinner {
+ |        ^~~~~~
 info ASM004 unlimitedEquipment not-callable-recipe.ozen:6:8-6:14: unlimited equipment
+--> not-callable-recipe.ozen:6
+ | recipe dinner {
+ |        ^~~~~~
 info SCH009 criticalPath not-callable-recipe.ozen:6:8-6:14 args=["0 s"]: critical path
+--> not-callable-recipe.ozen:6
+ | recipe dinner {
+ |        ^~~~~~
 error NAM020 notCallable not-callable-recipe.ozen:7:14-7:19 args=["gohan", "recipe"]: not callable
+--> not-callable-recipe.ozen:7
+ |   let rice = gohan()
+ |              ^~~~~
 result error errors=1 warnings=0 infos=3
 exit 1

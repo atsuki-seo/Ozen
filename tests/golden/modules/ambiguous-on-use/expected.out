@@ -1,4 +1,10 @@
 info SCH009 criticalPath main.ozen:3:8-3:13 args=["30 s"]: critical path
+--> main.ozen:3
+ | recipe gohan {
+ |        ^~~~~
 error NAM002 ambiguous main.ozen:6:17-6:21 args=["stir", "book.a", "book.b"]: ambiguous
+--> main.ozen:6
+ |   let stirred = stir(rice)
+ |                 ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

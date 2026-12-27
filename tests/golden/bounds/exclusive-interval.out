@@ -1,5 +1,14 @@
 info SCH009 criticalPath exclusive-interval.ozen:5:8-5:17 args=["240 s"]: critical path
+--> exclusive-interval.ozen:5
+ | recipe hiyayakko {
+ |        ^~~~~~~~~
 error TYP012 rangeViolation exclusive-interval.ozen:9:29-9:37 args=["time", "0..2 min", "0 s<.."]: range violation
+--> exclusive-interval.ozen:9
+ |   let steamed = steam(tofu, 0..2 min)
+ |                             ^~~~~~~~
 error TYP012 rangeViolation exclusive-interval.ozen:10:30-10:43 args=["time", "-1 min..2 min", "0 s<.."]: range violation
+--> exclusive-interval.ozen:10
+ |   let again = steam(steamed, -1 min..2 min)
+ |                              ^~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

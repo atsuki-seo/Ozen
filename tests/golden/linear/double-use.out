@@ -1,5 +1,14 @@
 info SCH009 criticalPath double-use.ozen:1:8-1:13 args=["210 s"]: critical path
-error LIN001 doubleUse double-use.ozen:5:21-5:25 args=["rice"]: double use
+--> double-use.ozen:1
+ | recipe gohan {
+ |        ^~~~~
+error LIN001 doubleUse double-use.ozen:5:21-5:25 args=["rice"] firstUse double-use.ozen:3:16-3:20: double use
+--> double-use.ozen:5
+ |   let washedAgain = rice |> wash
+ |                     ^~~~
 error SAF001 undercooked double-use.ozen:5:21-5:33 args=["Rice", "raw"]: undercooked
+--> double-use.ozen:5
+ |   let washedAgain = rice |> wash
+ |                     ^~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

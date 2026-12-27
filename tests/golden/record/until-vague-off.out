@@ -1,3 +1,6 @@
 warning SCH012 durationUnknown until-vague-off.ozen:7:16-7:84 args=["simmer"]: duration unknown
+--> until-vague-off.ozen:7
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=0
 exit 0

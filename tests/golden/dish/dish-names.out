@@ -1,12 +1,42 @@
 error TYP029 declarationKind dish-names.ozen:8:9-8:13 args=["Soup", "ingredient, alias", "dish"]: declaration kind
+--> dish-names.ozen:8
+ |   food: Soup
+ |         ^~~~
 error TYP029 declarationKind dish-names.ozen:9:19-9:23 args=["Soup", "ingredient, alias, trait", "dish"]: declaration kind
+--> dish-names.ozen:9
+ |   concentration { Soup: 1..2 % }
+ |                   ^~~~
 error TYP029 declarationKind dish-names.ozen:10:29-10:33 args=["Soup", "ingredient, alias, trait", "dish"]: declaration kind
+--> dish-names.ozen:10
+ |   check OZN901 little: mass(Soup) <= 1 g
+ |                             ^~~~
 info SCH009 criticalPath dish-names.ozen:15:8-15:12 args=["0 s"]: critical path
+--> dish-names.ozen:15
+ | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
+ |        ^~~~
 info ASM012 massUnknown dish-names.ozen:15:42-15:46 args=["Buri", "pair"]: mass unknown
+--> dish-names.ozen:15
+ | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
+ |                                          ^~~~
 warning OZN902 forMany dish-names.ozen:15:42-15:46: for many
+--> dish-names.ozen:15
+ | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
+ |                                          ^~~~
 error TYP019 outputMismatch dish-names.ozen:15:42-15:46 args=["pair", "Buri<back>"]: output mismatch
+--> dish-names.ozen:15
+ | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
+ |                                          ^~~~
 error TYP026 containsMismatch dish-names.ozen:15:42-15:46 args=["pair", "contains Onion", "Buri<back>"]: contains mismatch
+--> dish-names.ozen:15
+ | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
+ |                                          ^~~~
 error TYP041 concentrationMismatch dish-names.ozen:15:42-15:46 args=["pair", "Salt", "0.5..1.2 %", "0 %", "definite"] via dish-names.ozen:20:30-20:51: concentration mismatch
+--> dish-names.ozen:15
+ | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
+ |                                          ^~~~
 info SCH009 criticalPath dish-names.ozen:18:6-18:12 args=["0 s"]: critical path
+--> dish-names.ozen:18
+ | menu dinner {
+ |      ^~~~~~
 result error errors=6 warnings=1 infos=3
 exit 1

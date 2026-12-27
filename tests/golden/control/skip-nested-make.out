@@ -1,7 +1,22 @@
 info ASM009 notEvaluated skip-nested-make.ozen:15:3-15:37 args=["kitchen.stove.burners"] via skip-nested-make.ozen:19:3-19:14, skip-nested-make.ozen:25:15-25:26: not evaluated
+--> skip-nested-make.ozen:15
+ |   let number = kitchen.stove.burners
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-nested-make.ozen:15:16-15:37 args=["kitchen.stove.burners"]: kitchen dependent
+--> skip-nested-make.ozen:15
+ |   let number = kitchen.stove.burners
+ |                ^~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating skip-nested-make.ozen:21:8-21:12 args=["main"]: no plating
+--> skip-nested-make.ozen:21
+ | recipe main {
+ |        ^~~~
 info ASM004 unlimitedEquipment skip-nested-make.ozen:21:8-21:12: unlimited equipment
+--> skip-nested-make.ozen:21
+ | recipe main {
+ |        ^~~~
 info SCH009 criticalPath skip-nested-make.ozen:21:8-21:12 args=["0 s"]: critical path
+--> skip-nested-make.ozen:21
+ | recipe main {
+ |        ^~~~
 result ok errors=0 warnings=0 infos=5
 exit 0

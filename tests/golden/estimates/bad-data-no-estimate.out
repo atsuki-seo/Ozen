@@ -1,18 +1,63 @@
 warning EST003 unknownEstimatesField bad-data-no-estimate.ozen:6:5-6:10 args=["ingredient.estimates", "color"]: unknown estimates field
+--> bad-data-no-estimate.ozen:6
+ |     color: red
+ |     ^~~~~
 warning EST003 unknownEstimatesField bad-data-no-estimate.ozen:20:5-20:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> bad-data-no-estimate.ozen:20
+ |     hardness: crunchy
+ |     ^~~~~~~~
 warning EST005 unknownEstimatesMethod bad-data-no-estimate.ozen:35:7-35:12 args=["simmr"]: unknown estimates method
+--> bad-data-no-estimate.ozen:35
+ |       simmr {
+ |       ^~~~~
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:61:14-61:73 args=["simmer"]: duration unknown
+--> bad-data-no-estimate.ozen:61
+ |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:65:14-65:72 args=["simmer"]: duration unknown
+--> bad-data-no-estimate.ozen:65
+ |   let soft = yam |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:69:14-69:74 args=["simmer"]: duration unknown
+--> bad-data-no-estimate.ozen:69
+ |   let soft = lotus |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath bad-data-no-estimate.ozen:71:8-71:16 args=["540 s"]: critical path
+--> bad-data-no-estimate.ozen:71
+ | recipe goodData {
+ |        ^~~~~~~~
 info ASM010 estimatedDuration bad-data-no-estimate.ozen:73:14-73:76 args=["simmer", "180..360 s", "heating"]: estimated duration
+--> bad-data-no-estimate.ozen:73
+ |   let soft = burdock |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST006 duplicateEstimates bad-data-no-estimate.ozen:88:1-92:2 args=["Celeriac"]: duplicate estimates
+--> bad-data-no-estimate.ozen:88
+ | extend ingredient Celeriac {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST003 unknownEstimatesField bad-data-no-estimate.ozen:90:5-90:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> bad-data-no-estimate.ozen:90
+ |     hardness: hard
+ |     ^~~~~~~~
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:95:14-95:77 args=["simmer"]: duration unknown
+--> bad-data-no-estimate.ozen:95
+ |   let soft = celeriac |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST008 estimatesValueRange bad-data-no-estimate.ozen:103:17-103:20 args=["heatUp", "0 s"]: estimates value range
+--> bad-data-no-estimate.ozen:103
+ |         heatUp: 0 s
+ |                 ^~~
 warning EST009 incompleteModel bad-data-no-estimate.ozen:115:7-115:13 args=["Turnip", "simmer", "soften"]: incomplete model
+--> bad-data-no-estimate.ozen:115
+ |       simmer {
+ |       ^~~~~~
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:125:14-125:76 args=["simmer"]: duration unknown
+--> bad-data-no-estimate.ozen:125
+ |   let soft = parsnip |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:129:14-129:75 args=["simmer"]: duration unknown
+--> bad-data-no-estimate.ozen:129
+ |   let soft = turnip |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=13 infos=2
 exit 0

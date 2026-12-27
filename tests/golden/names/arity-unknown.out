@@ -1,6 +1,15 @@
 info SCH009 criticalPath arity-unknown.ozen:1:8-1:21 args=["300 s"]: critical path
+--> arity-unknown.ozen:1
+ | recipe tamanegiItame {
+ |        ^~~~~~~~~~~~~
 warning EST013 shortHeating arity-unknown.ozen:3:15-3:45 args=["fry", "Onion", "300 s", "340..7532 s"]: short heating
+--> arity-unknown.ozen:3
+ |   let fried = fry(onion, 5 min, power: high)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM013 unknownArgument arity-unknown.ozen:3:33-3:44 args=["fry", "power"]: unknown argument
+--> arity-unknown.ozen:3
+ |   let fried = fry(onion, 5 min, power: high)
+ |                                 ^~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
 result error errors=1 warnings=1 infos=1
 exit 1

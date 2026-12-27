@@ -10,11 +10,32 @@ ir dinner
   %9 = op combine %5, %8 : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, Chicken<doneness: done, browning: light, surface has coated(Salt)> -> Mixture<contains Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, contains Chicken<doneness: done, browning: light, surface has coated(Salt)>> 1048.0425..1049.9865 g with Hazard [0 s]
   %10 = op layer %9 : Mixture<contains Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, contains Chicken<doneness: done, browning: light, surface has coated(Salt)>> -> Mixture<contains Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, contains Chicken<doneness: done, browning: light, surface has coated(Salt)>> 1048.0425..1049.9865 g with Hazard [hands, Vessel; 60..180 s]
 info ASM002 noPlating main.ozen:3:8-3:14 args=["dinner"]: no plating
+--> main.ozen:3
+ | recipe dinner {
+ |        ^~~~~~
 info ASM004 unlimitedEquipment main.ozen:3:8-3:14: unlimited equipment
+--> main.ozen:3
+ | recipe dinner {
+ |        ^~~~~~
 info SCH009 criticalPath main.ozen:3:8-3:14 args=["3360 s"]: critical path
+--> main.ozen:3
+ | recipe dinner {
+ |        ^~~~~~
 info ASM007 provisionalValue main.ozen:7:14-7:34 args=["layer"]: provisional value
+--> main.ozen:7
+ |   let meal = layer([rice, fried])
+ |              ^~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue pantry/house.ozen:6:16-6:67 args=["cookRice"]: provisional value
+--> pantry/house.ozen:6
+ |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue pantry/house.ozen:6:16-6:28 args=["wash"]: provisional value
+--> pantry/house.ozen:6
+ |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
+ |                ^~~~~~~~~~~~
 info SCH003 variantChosen pantry/house.ozen:6:16-6:67 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> pantry/house.ozen:6
+ |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=7
 exit 0

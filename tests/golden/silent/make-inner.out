@@ -1,8 +1,26 @@
 error TYP006 stateRequired make-inner.ozen:3:19-3:24 args=["peel", "x", "onion"] via make-inner.ozen:10:15-10:45: state required
+--> make-inner.ozen:3
+ |   let bare = peel(onion)
+ |                   ^~~~~
 info ASM007 provisionalValue make-inner.ozen:4:16-4:38 args=["cut"]: provisional value
+--> make-inner.ozen:4
+ |   let sliced = cut(bare, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment make-inner.ozen:7:6-7:12: unlimited equipment
+--> make-inner.ozen:7
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath make-inner.ozen:7:6-7:12 args=["480 s"]: critical path
+--> make-inner.ozen:7
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue make-inner.ozen:9:16-9:27 args=["peel"]: provisional value
+--> make-inner.ozen:9
+ |   let peeled = peel(onion)
+ |                ^~~~~~~~~~~
 info ASM007 provisionalValue make-inner.ozen:12:5-12:43 args=["plate"]: provisional value
+--> make-inner.ozen:12
+ |     plate perPerson on SmallBowl { salad }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=5
 exit 1

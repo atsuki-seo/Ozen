@@ -1,6 +1,12 @@
 info SCH009 criticalPath expect-off.ozen:3:8-3:17 args=["1200 s"]: critical path
+--> expect-off.ozen:3
+ | recipe onionSoup {
+ |        ^~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0
 warning SCH012 durationUnknown expect-off.ozen:7:14-7:82 args=["simmer"]: duration unknown
+--> expect-off.ozen:7
+ |   let soup = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done) @expect(estimatedDuration)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=0
 exit 0

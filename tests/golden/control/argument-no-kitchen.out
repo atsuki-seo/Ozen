@@ -1,9 +1,24 @@
 recipe porkGinger
   pork : Pork 600 g
 info ASM002 noPlating argument-no-kitchen.ozen:2:8-2:18 args=["porkGinger"]: no plating
+--> argument-no-kitchen.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 info ASM004 unlimitedEquipment argument-no-kitchen.ozen:2:8-2:18: unlimited equipment
+--> argument-no-kitchen.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath argument-no-kitchen.ozen:2:8-2:18 args=["0 s"]: critical path
+--> argument-no-kitchen.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 info ASM009 notEvaluated argument-no-kitchen.ozen:6:3-6:55 args=["kitchen.stove.burners"]: not evaluated
+--> argument-no-kitchen.ozen:6
+ |   let fried = fry(pork / kitchen.stove.burners, 8 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent argument-no-kitchen.ozen:6:26-6:47 args=["kitchen.stove.burners"]: kitchen dependent
+--> argument-no-kitchen.ozen:6
+ |   let fried = fry(pork / kitchen.stove.burners, 8 min)
+ |                          ^~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=5
 exit 0

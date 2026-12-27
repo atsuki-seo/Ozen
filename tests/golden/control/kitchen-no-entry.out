@@ -1,4 +1,10 @@
 error NAM021 valueField kitchen-no-entry.ozen:15:22-15:33 args=["kitchen", "wok"]: value field
+--> kitchen-no-entry.ozen:15
+ |   repeat ceil(pork / kitchen.wok.capacity) {
+ |                      ^~~~~~~~~~~
 info SCH002 kitchenDependent kitchen-no-entry.ozen:15:22-15:42 args=["kitchen.wok.capacity"]: kitchen dependent
+--> kitchen-no-entry.ozen:15
+ |   repeat ceil(pork / kitchen.wok.capacity) {
+ |                      ^~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

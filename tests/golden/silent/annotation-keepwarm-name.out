@@ -1,6 +1,15 @@
 info SCH009 criticalPath annotation-keepwarm-name.ozen:2:8-2:12 args=["360 s"]: critical path
+--> annotation-keepwarm-name.ozen:2
+ | recipe soup(servings: Count = 2) {
+ |        ^~~~
 info EST016 heatingNotJudged annotation-keepwarm-name.ozen:6:16-6:36 args=["simmer", "Dashi", "done"]: heating not judged
+--> annotation-keepwarm-name.ozen:6
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 error NAM001 undefined annotation-keepwarm-name.ozen:8:58-8:69 args=["Nonexistent"]: undefined
+--> annotation-keepwarm-name.ozen:8
+ |     plate perPerson on SoupBowl { boiled } @keepWarm(on: Nonexistent)
+ |                                                          ^~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=2
 exit 1

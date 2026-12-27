@@ -1,5 +1,14 @@
 info SCH009 criticalPath min-doneness-hazard-raw.ozen:15:8-15:15 args=["60 s"]: critical path
+--> min-doneness-hazard-raw.ozen:15
+ | recipe oysters {
+ |        ^~~~~~~
 info SCH009 criticalPath min-doneness-hazard-raw.ozen:23:8-23:15 args=["60 s"]: critical path
+--> min-doneness-hazard-raw.ozen:23
+ | recipe sprouts {
+ |        ^~~~~~~
 error SAF001 undercooked min-doneness-hazard-raw.ozen:28:31-28:37 args=["Sprout", "raw"]: undercooked
+--> min-doneness-hazard-raw.ozen:28
+ |     plate perPerson on Bowl { sprout }
+ |                               ^~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1

@@ -1,3 +1,6 @@
 info SCH009 criticalPath effect-kinds.ozen:53:8-53:13 args=["540 s"]: critical path
+--> effect-kinds.ozen:53
+ | recipe salad {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

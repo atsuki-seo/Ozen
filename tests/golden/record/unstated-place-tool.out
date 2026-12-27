@@ -1,8 +1,26 @@
 error REC004 positionMissing unstated-place-tool.ozen:5:8-5:13 args=["servings"]: position missing
+--> unstated-place-tool.ozen:5
+ | recipe broth(servings: 1) {
+ |        ^~~~~
 error REC005 sourceMissing unstated-place-tool.ozen:5:8-5:13 args=["broth"]: source missing
+--> unstated-place-tool.ozen:5
+ | recipe broth(servings: 1) {
+ |        ^~~~~
 info SCH009 criticalPath unstated-place-tool.ozen:5:8-5:13 args=["60 s"]: critical path
+--> unstated-place-tool.ozen:5
+ | recipe broth(servings: 1) {
+ |        ^~~~~
 error REC004 positionMissing unstated-place-tool.ozen:6:17-6:30 args=["dashi"]: position missing
+--> unstated-place-tool.ozen:6
+ |   ingredients { dashi: 200 ml }
+ |                 ^~~~~~~~~~~~~
 error REC004 positionMissing unstated-place-tool.ozen:7:3-7:48 args=["warmIn"]: position missing
+--> unstated-place-tool.ozen:7
+ |   let warmed = warmIn(dashi, [unstated], 1 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP024 unstatedPlace unstated-place-tool.ozen:7:30-7:40: unstated place
+--> unstated-place-tool.ozen:7
+ |   let warmed = warmIn(dashi, [unstated], 1 min)
+ |                              ^~~~~~~~~~
 result error errors=5 warnings=0 infos=1
 exit 1

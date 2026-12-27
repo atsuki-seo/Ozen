@@ -4,7 +4,13 @@ ir salad
   %3 = op stir %2 : Carrot<surface has wet> -> Carrot<surface has wet> 100 g [hands; 60 s]
   %4 = op settle %3 time=300 s : Carrot<surface has wet> -> Carrot<surface has wet> 100 g [300 s; unattended]
 error TYP015 type marks-field.ozen:15:10-15:11 args=["Bool", "Quantity"]: type
+--> marks-field.ozen:15
+ |   waits: 3
+ |          ^
 info SCH009 criticalPath marks-field.ozen:17:8-17:13 args=["540 s"]: critical path
+--> marks-field.ozen:17
+ | recipe salad(servings: 1) {
+ |        ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1
 schedule salad level=0
@@ -13,10 +19,22 @@ schedule salad level=0
   240..540 (540) %4 settle
   total 540
 error TYP015 type marks-field.ozen:15:10-15:11 args=["Bool", "Quantity"]: type
+--> marks-field.ozen:15
+ |   waits: 3
+ |          ^
 info SCH009 criticalPath marks-field.ozen:17:8-17:13 args=["540 s"]: critical path
+--> marks-field.ozen:17
+ | recipe salad(servings: 1) {
+ |        ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1
 error TYP015 type marks-field.ozen:15:10-15:11 args=["Bool", "Quantity"]: type
+--> marks-field.ozen:15
+ |   waits: 3
+ |          ^
 info SCH009 criticalPath marks-field.ozen:17:8-17:13 args=["540 s"]: critical path
+--> marks-field.ozen:17
+ | recipe salad(servings: 1) {
+ |        ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

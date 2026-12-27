@@ -1,6 +1,15 @@
 warning SCH013 equipmentOverflow pan-capacity.ozen:25:15-25:31 args=["FryingPan", "600 g", "300 g"]: equipment overflow
+--> pan-capacity.ozen:25
+ |   let fried = fry(pork, 5 min)
+ |               ^~~~~~~~~~~~~~~~
 info ASM011 volumeUnknown pan-capacity.ozen:31:15-31:34 args=["Mystery", "FryingPan"]: volume unknown
+--> pan-capacity.ozen:31
+ |   let fried = fry(mystery, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged pan-capacity.ozen:31:15-31:34 args=["fry", "Mystery", "done"]: heating not judged
+--> pan-capacity.ozen:31
+ |   let fried = fry(mystery, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=2
 exit 0

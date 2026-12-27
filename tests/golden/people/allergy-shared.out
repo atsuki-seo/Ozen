@@ -1,5 +1,14 @@
 info ASM004 unlimitedEquipment allergy-shared.ozen:2:6-2:12: unlimited equipment
+--> allergy-shared.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue allergy-shared.ozen:5:5-5:38 args=["plate"]: provisional value
+--> allergy-shared.ozen:5
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen allergy-shared.ozen:5:5-5:38 args=["wheat", "bread"]: allergen
+--> allergy-shared.ozen:5
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1

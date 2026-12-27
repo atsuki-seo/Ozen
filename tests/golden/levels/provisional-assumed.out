@@ -4,9 +4,24 @@ schedule gohan level=0
   serve main at 240
   total 240
 info ASM004 unlimitedEquipment provisional-assumed.ozen:2:8-2:13: unlimited equipment
+--> provisional-assumed.ozen:2
+ | recipe gohan @vessel(Bowl) {
+ |        ^~~~~
 info SCH009 criticalPath provisional-assumed.ozen:2:8-2:13 args=["240 s"]: critical path
+--> provisional-assumed.ozen:2
+ | recipe gohan @vessel(Bowl) {
+ |        ^~~~~
 info ASM007 provisionalValue provisional-assumed.ozen:2:14-2:27 args=["plate"]: provisional value
+--> provisional-assumed.ozen:2
+ | recipe gohan @vessel(Bowl) {
+ |              ^~~~~~~~~~~~~
 info ASM007 provisionalValue provisional-assumed.ozen:4:16-4:26 args=["wash"]: provisional value
+--> provisional-assumed.ozen:4
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked provisional-assumed.ozen:4:16-4:26 args=["Rice", "raw"]: undercooked
+--> provisional-assumed.ozen:4
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 result error errors=1 warnings=0 infos=4
 exit 1

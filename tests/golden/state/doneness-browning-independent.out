@@ -2,5 +2,8 @@ recipe searedOnion
   onion : Onion 1 pcs
   %1 = sear(onion) : Onion<browning: golden> 1 pcs
 info SCH009 criticalPath doneness-browning-independent.ozen:3:8-3:19 args=["0 s"]: critical path
+--> doneness-browning-independent.ozen:3
+ | recipe searedOnion {
+ |        ^~~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

@@ -5,8 +5,20 @@ ir lunch
   wave 1
   %4 = plate perPerson choice { %2 dish=plainRice: 1, %3: 2 } on FlatPlate [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue choose-buy-amount.ozen:6:16-6:26 args=["wash"]: provisional value
+--> choose-buy-amount.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked choose-buy-amount.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+--> choose-buy-amount.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 info ASM004 unlimitedEquipment choose-buy-amount.ozen:8:6-8:11: unlimited equipment
+--> choose-buy-amount.ozen:8
+ | menu lunch(people: 3) {
+ |      ^~~~~
 info ASM007 provisionalValue choose-buy-amount.ozen:11:5-11:44 args=["plate"]: provisional value
+--> choose-buy-amount.ozen:11
+ |     plate perPerson on FlatPlate { staple }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=3
 exit 1

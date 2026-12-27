@@ -1,6 +1,18 @@
 error PKG013 checkCodeRange check-codes.ozen:5:3-5:44 args=["TYP899"]: check code range
+--> check-codes.ozen:5
+ |   check TYP899 tooLow: cooks >= 1 else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG014 checkCodeDuplicate check-codes.ozen:6:3-6:43 args=["TYP900"]: check code duplicate
+--> check-codes.ozen:6
+ |   check TYP900 again: cooks >= 1 else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG014 checkCodeDuplicate check-codes.ozen:7:3-7:43 args=["SCH101"]: check code duplicate
+--> check-codes.ozen:7
+ |   check SCH101 clash: cooks >= 1 else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning TYP999 highest check-codes.ozen:9:9-9:14: highest
+--> check-codes.ozen:9
+ | options today : MyOptions {
+ |         ^~~~~
 result error errors=3 warnings=1 infos=0
 exit 1

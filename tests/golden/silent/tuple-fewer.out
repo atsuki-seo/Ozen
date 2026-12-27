@@ -1,4 +1,10 @@
 info SCH009 criticalPath tuple-fewer.ozen:2:8-2:15 args=["1800 s"]: critical path
+--> tuple-fewer.ozen:2
+ | recipe sashimi {
+ |        ^~~~~~~
 error TYP015 type tuple-fewer.ozen:6:7-6:24 args=["8", "2"]: type
+--> tuple-fewer.ozen:6
+ |   let (halfPart, third) = fish |> fillet
+ |       ^~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,3 +1,6 @@
 info SCH009 criticalPath served-done.ozen:1:8-1:17 args=["1200 s"]: critical path
+--> served-done.ozen:1
+ | recipe boiledEgg {
+ |        ^~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

@@ -4,5 +4,8 @@ menu dessert
   serve main
     plate perPerson on Glass { %2 }
 error SAF004 allergen convert-allergen.ozen:5:5-5:39 args=["milk", "cream"]: allergen
+--> convert-allergen.ozen:5
+ |     plate perPerson on Glass { cream }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

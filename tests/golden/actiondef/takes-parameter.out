@@ -2,5 +2,8 @@ schedule dish level=1 cooks=1
   0..240 (240) %2 hold unattended
   total 240
 error SAF001 undercooked takes-parameter.ozen:11:14-11:33 args=["Rice", "raw"]: undercooked
+--> takes-parameter.ozen:11
+ |   let held = rice |> hold(4 min)
+ |              ^~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

@@ -3,8 +3,20 @@ schedule salad level=2 cooks=1
   60..90 (66) %3 discard by cook1
   total 90
 error MAC005 internalLimit cooks-huge.ozen:1:1-1:1 args=["cooks", "99"]: internal limit
+--> cooks-huge.ozen:1
+ | // args: debug schedule --entry salad --kitchen home --options today
+ | ^
 info ASM002 noPlating cooks-huge.ozen:15:8-15:13 args=["salad"]: no plating
+--> cooks-huge.ozen:15
+ | recipe salad {
+ |        ^~~~~
 info ASM007 provisionalValue cooks-huge.ozen:20:3-20:19 args=["discard"]: provisional value
+--> cooks-huge.ozen:20
+ |   discard(trimmed)
+ |   ^~~~~~~~~~~~~~~~
 warning SCH101 tooManyCooks cooks-huge.ozen:22:9-22:14: too many cooks
+--> cooks-huge.ozen:22
+ | options today {
+ |         ^~~~~
 result error errors=1 warnings=1 infos=2
 exit 1

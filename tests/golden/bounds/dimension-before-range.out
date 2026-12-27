@@ -1,4 +1,10 @@
 info SCH009 criticalPath dimension-before-range.ozen:1:8-1:18 args=["30 s"]: critical path
+--> dimension-before-range.ozen:1
+ | recipe tamagoyaki {
+ |        ^~~~~~~~~~
 error TYP001 dimension dimension-before-range.ozen:5:33-5:38 args=["Volume", "Time"]: dimension
+--> dimension-before-range.ozen:5
+ |   let fried = fry(egg |> crack, -3 ml)
+ |                                 ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

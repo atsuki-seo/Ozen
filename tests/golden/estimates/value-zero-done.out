@@ -1,11 +1,35 @@
 warning EST008 estimatesValueRange value-zero-done.ozen:8:15-8:20 args=["done", "0 min"]: estimates value range
+--> value-zero-done.ozen:8
+ |         done: 0 min
+ |               ^~~~~
 warning EST008 estimatesValueRange value-zero-done.ozen:19:17-19:20 args=["heatUp", "0 s"]: estimates value range
+--> value-zero-done.ozen:19
+ |         heatUp: 0 s
+ |                 ^~~
 warning EST008 estimatesValueRange value-zero-done.ozen:21:17-21:25 args=["soften", "0..2 min"]: estimates value range
+--> value-zero-done.ozen:21
+ |         soften: 0..2 min
+ |                 ^~~~~~~~
 warning EST003 unknownEstimatesField value-zero-done.ozen:24:9-24:15 args=["ingredient.heating", "direct"]: unknown estimates field
+--> value-zero-done.ozen:24
+ |         direct: 0 min
+ |         ^~~~~~
 warning EST008 estimatesValueRange value-zero-done.ozen:35:15-35:23 args=["done", "0..1 min"]: estimates value range
+--> value-zero-done.ozen:35
+ |         done: 0..1 min
+ |               ^~~~~~~~
 warning SCH012 durationUnknown value-zero-done.ozen:42:14-42:73 args=["simmer"]: duration unknown
+--> value-zero-done.ozen:42
+ |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown value-zero-done.ozen:46:14-46:72 args=["simmer"]: duration unknown
+--> value-zero-done.ozen:46
+ |   let soft = yam |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown value-zero-done.ozen:50:14-50:74 args=["simmer"]: duration unknown
+--> value-zero-done.ozen:50
+ |   let soft = lotus |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=8 infos=0
 exit 0

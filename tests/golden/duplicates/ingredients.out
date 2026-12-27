@@ -1,8 +1,23 @@
 info SCH009 criticalPath ingredients.ozen:3:8-3:12 args=["120 s"]: critical path
+--> ingredients.ozen:3
+ | recipe stew {
+ |        ^~~~
 error LIN006 unended ingredients.ozen:7:5-7:10 args=["onion", "Onion"]: unended
+--> ingredients.ozen:7
+ |     onion: 1 pcs
+ |     ^~~~~
 error NAM014 duplicateArgument ingredients.ozen:7:5-7:17 args=["stew", "onion"]: duplicate argument
+--> ingredients.ozen:7
+ |     onion: 1 pcs
+ |     ^~~~~~~~~~~~
 error NAM014 duplicateArgument ingredients.ozen:9:3-12:4 args=["stew", "ingredients"]: duplicate argument
+--> ingredients.ozen:9
+ |   ingredients {
+ |   ^~~~~~~~~~~~~
 error NAM014 duplicateArgument ingredients.ozen:10:5-10:18 args=["stew", "carrot"]: duplicate argument
+--> ingredients.ozen:10
+ |     carrot: 1 pcs
+ |     ^~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=1
 exit 1
 {"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["ingredients.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":4,"warnings":0,"infos":1},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":3,"column":8},"end":{"line":3,"column":12}},"args":["120 s"],"related":[],"fixes":[]},{"code":"LIN006","name":"unended","category":"LIN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":7,"column":5},"end":{"line":7,"column":10}},"args":["onion","Onion"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":7,"column":5},"end":{"line":7,"column":17}},"args":["stew","onion"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":9,"column":3},"end":{"line":12,"column":4}},"args":["stew","ingredients"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":10,"column":5},"end":{"line":10,"column":18}},"args":["stew","carrot"],"related":[],"fixes":[]}]}

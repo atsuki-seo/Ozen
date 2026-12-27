@@ -1,5 +1,14 @@
 error NAM001 undefined uses-args-inherited.ozen:3:16-3:24 args=["stovetop"]: undefined
+--> uses-args-inherited.ozen:3
+ |   uses IHStove<stovetop>
+ |                ^~~~~~~~
 info SCH009 criticalPath uses-args-inherited.ozen:7:8-7:12 args=["60 s"]: critical path
+--> uses-args-inherited.ozen:7
+ | recipe dish {
+ |        ^~~~
 error SAF001 undercooked uses-args-inherited.ozen:11:16-11:28 args=["Rice", "raw"]: undercooked
+--> uses-args-inherited.ozen:11
+ |   let warmed = rice |> heat
+ |                ^~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

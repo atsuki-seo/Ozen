@@ -6,5 +6,8 @@ schedule potatoTempura level=1 cooks=2
   1320..1920 (1920) %8 fryBattered by cook1
   total 1920
 error SAF007 soilServed use-within-range.ozen:21:15-21:34 args=["Potato"]: soil served
+--> use-within-range.ozen:21
+ |   let fried = fryBattered(coated)
+ |               ^~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

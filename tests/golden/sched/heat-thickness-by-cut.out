@@ -11,10 +11,25 @@ ir stewTrial
   %10 = op cut %9 style=roughChop size=10 mm : Carrot<surface has soil> -> Carrot<form: pieces(roughChop, 10 mm), surface has soil> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %11 = op simmer %10 heat=low lid=none until=doneness >= done : Carrot<form: pieces(roughChop, 10 mm), surface has soil> -> Carrot<doneness: done, form: pieces(roughChop, 10 mm), surface has soil> 1 pcs [HeatSource<stovetop>, Pot; 540..810 s]
 info SCH009 criticalPath heat-thickness-by-cut.ozen:2:8-2:17 args=["1020 s"]: critical path
+--> heat-thickness-by-cut.ozen:2
+ | recipe stewTrial {
+ |        ^~~~~~~~~
 info ASM010 estimatedDuration heat-thickness-by-cut.ozen:8:19-8:85 args=["simmer", "540..810 s", "heating"]: estimated duration
+--> heat-thickness-by-cut.ozen:8
+ |   let sliceStew = simmer(cut(a, style: slice, size: 10 mm), until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM010 estimatedDuration heat-thickness-by-cut.ozen:10:18-10:83 args=["simmer", "540..810 s", "heating"]: estimated duration
+--> heat-thickness-by-cut.ozen:10
+ |   let diceStew = simmer(cut(b, style: dice, size: 10 mm), until: doneness >= done)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM010 estimatedDuration heat-thickness-by-cut.ozen:12:19-12:89 args=["simmer", "540..810 s", "heating"]: estimated duration
+--> heat-thickness-by-cut.ozen:12
+ |   let chunkStew = simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed heat-thickness-by-cut.ozen:12:19-12:89 args=["Carrot"]: soil served
+--> heat-thickness-by-cut.ozen:12
+ |   let chunkStew = simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=0 infos=4
 exit 1

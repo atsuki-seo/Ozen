@@ -1,27 +1,102 @@
 error LIN006 unended made-lints-every-make.ozen:7:7-7:12 args=["extra", "Onion<form: pieces(slice, 3 mm), skin: removed>"]: unended
+--> made-lints-every-make.ozen:7
+ |   let extra = cut(peel(onion), slice, size)
+ |       ^~~~~
 info ASM007 provisionalValue made-lints-every-make.ozen:7:15-7:44 args=["cut"]: provisional value
+--> made-lints-every-make.ozen:7
+ |   let extra = cut(peel(onion), slice, size)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue made-lints-every-make.ozen:7:19-7:30 args=["peel"]: provisional value
+--> made-lints-every-make.ozen:7
+ |   let extra = cut(peel(onion), slice, size)
+ |                   ^~~~~~~~~~~
 info ASM007 provisionalValue made-lints-every-make.ozen:8:13-8:22 args=["fillet"]: provisional value
+--> made-lints-every-make.ozen:8
+ |   let out = wash(egg)
+ |             ^~~~~~~~~
 info ASM007 provisionalValue made-lints-every-make.ozen:8:13-8:22 args=["wash"]: provisional value
+--> made-lints-every-make.ozen:8
+ |   let out = wash(egg)
+ |             ^~~~~~~~~
 error SAF001 undercooked made-lints-every-make.ozen:8:13-8:22 args=["Egg", "raw"]: undercooked
+--> made-lints-every-make.ozen:8
+ |   let out = wash(egg)
+ |             ^~~~~~~~~
 error LIN006 unended made-lints-every-make.ozen:11:8-11:12 args=["head", "Buri<head>"] via made-lints-every-make.ozen:42:14-42:49: unended
+--> made-lints-every-make.ozen:11
+ |   let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
+ |        ^~~~
 error LIN006 unended made-lints-every-make.ozen:11:14-11:20 args=["collar", "Buri<collar>"] via made-lints-every-make.ozen:42:14-42:49: unended
+--> made-lints-every-make.ozen:11
+ |   let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
+ |              ^~~~~~
 error LIN006 unended made-lints-every-make.ozen:11:28-11:33 args=["belly", "Buri<belly>"] via made-lints-every-make.ozen:42:14-42:49: unended
+--> made-lints-every-make.ozen:11
+ |   let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
+ |                            ^~~~~
 error LIN006 unended made-lints-every-make.ozen:11:35-11:40 args=["frame", "Buri<frame>"] via made-lints-every-make.ozen:42:14-42:49: unended
+--> made-lints-every-make.ozen:11
+ |   let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
+ |                                   ^~~~~
 error LIN006 unended made-lints-every-make.ozen:11:42-11:46 args=["skin", "Buri<skin>"] via made-lints-every-make.ozen:42:14-42:49: unended
+--> made-lints-every-make.ozen:11
+ |   let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
+ |                                          ^~~~
 error LIN006 unended made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<surface has wet>"] via made-lints-every-make.ozen:47:14-47:47: unended
+--> made-lints-every-make.ozen:18
+ |   let spare = wash(tofu)
+ |       ^~~~~
 error LIN006 unended made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<surface has wet>"] via made-lints-every-make.ozen:48:14-48:47: unended
+--> made-lints-every-make.ozen:18
+ |   let spare = wash(tofu)
+ |       ^~~~~
 error LIN006 unended made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<surface has wet>"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:49:18-49:51: unended
+--> made-lints-every-make.ozen:18
+ |   let spare = wash(tofu)
+ |       ^~~~~
 error LIN006 unended made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<surface has wet>"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:50:13-50:46: unended
+--> made-lints-every-make.ozen:18
+ |   let spare = wash(tofu)
+ |       ^~~~~
 info ASM004 unlimitedEquipment made-lints-every-make.ozen:39:6-39:12: unlimited equipment
+--> made-lints-every-make.ozen:39
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath made-lints-every-make.ozen:39:6-39:12 args=["2040 s"]: critical path
+--> made-lints-every-make.ozen:39
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 error TYP001 dimension made-lints-every-make.ozen:51:32-51:37 args=["Time", "Length"]: dimension
+--> made-lints-every-make.ozen:51
+ |   let grape = make sized(size: 2 min, servings: 2)
+ |                                ^~~~~
 info ASM007 provisionalValue made-lints-every-make.ozen:53:5-53:38 args=["plate"]: provisional value
+--> made-lints-every-make.ozen:53
+ |     plate perPerson on Bowl { apple }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH008 longWait made-lints-every-make.ozen:53:31-53:36 args=["apple", "1980 s"]: long wait
+--> made-lints-every-make.ozen:53
+ |     plate perPerson on Bowl { apple }
+ |                               ^~~~~
 info SCH008 longWait made-lints-every-make.ozen:55:31-55:35 args=["corn", "1980 s"]: long wait
+--> made-lints-every-make.ozen:55
+ |     plate perPerson on Bowl { corn }
+ |                               ^~~~
 info SCH008 longWait made-lints-every-make.ozen:56:31-56:35 args=["date", "1980 s"]: long wait
+--> made-lints-every-make.ozen:56
+ |     plate perPerson on Bowl { date }
+ |                               ^~~~
 info SCH008 longWait made-lints-every-make.ozen:57:31-57:39 args=["eggplant", "1980 s"]: long wait
+--> made-lints-every-make.ozen:57
+ |     plate perPerson on Bowl { eggplant }
+ |                               ^~~~~~~~
 info SCH008 longWait made-lints-every-make.ozen:58:31-58:34 args=["fig", "1980 s"]: long wait
+--> made-lints-every-make.ozen:58
+ |     plate perPerson on Bowl { fig }
+ |                               ^~~
 info SCH008 longWait made-lints-every-make.ozen:59:31-59:36 args=["grape", "1860 s"]: long wait
+--> made-lints-every-make.ozen:59
+ |     plate perPerson on Bowl { grape }
+ |                               ^~~~~
 result error errors=12 warnings=0 infos=13
 exit 1

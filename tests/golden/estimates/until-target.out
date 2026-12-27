@@ -1,6 +1,15 @@
 info SCH009 criticalPath until-target.ozen:2:8-2:19 args=["900 s"]: critical path
+--> until-target.ozen:2
+ | recipe twiceCooked {
+ |        ^~~~~~~~~~~
 info EST016 heatingNotJudged until-target.ozen:7:14-7:67 args=["boil", "Onion", "done"]: heating not judged
+--> until-target.ozen:7
+ |   let soft = onion |> peel |> boil(boilWater(boilingWater), 5 min) |> simmer(until: doneness >= par)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP023 untilTarget until-target.ozen:7:85-7:100 args=["simmer", "doneness >= par"]: until target
+--> until-target.ozen:7
+ |   let soft = onion |> peel |> boil(boilWater(boilingWater), 5 min) |> simmer(until: doneness >= par)
+ |                                                                                     ^~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=2
 exit 1

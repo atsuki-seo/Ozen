@@ -8,7 +8,16 @@ schedule scallopRaw level=2 cooks=1
   60..120 (120) %4 garnish by cook1 [board#1]
   total 120
 info SCH006 washInserted raw-edible-rule.ozen:40:16-40:37 args=["board#1", "mud"]: wash inserted
+--> raw-edible-rule.ozen:40
+ |   let topped = garnish(nori, marked)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked raw-edible-rule.ozen:48:16-48:40 args=["Scallop", "raw"]: undercooked
+--> raw-edible-rule.ozen:48
+ |   let topped = garnish(scallop, marked)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired raw-edible-rule.ozen:48:24-48:31 args=["garnish", "x", "scallop"]: state required
+--> raw-edible-rule.ozen:48
+ |   let topped = garnish(scallop, marked)
+ |                        ^~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

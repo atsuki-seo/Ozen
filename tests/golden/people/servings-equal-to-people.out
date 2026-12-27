@@ -1,7 +1,22 @@
 info ASM007 provisionalValue servings-equal-to-people.ozen:6:16-6:26 args=["wash"]: provisional value
+--> servings-equal-to-people.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked servings-equal-to-people.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+--> servings-equal-to-people.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 info ASM004 unlimitedEquipment servings-equal-to-people.ozen:8:6-8:11: unlimited equipment
+--> servings-equal-to-people.ozen:8
+ | menu lunch(people: 3) {
+ |      ^~~~~
 error TYP030 peopleCount servings-equal-to-people.ozen:9:65-9:66 args=["2", "3"]: people count
+--> servings-equal-to-people.ozen:9
+ |   let staple = choose perPerson from { make plainRice(servings: 3), buy Naan 2 pcs }
+ |                                                                 ^
 info ASM007 provisionalValue servings-equal-to-people.ozen:11:5-11:44 args=["plate"]: provisional value
+--> servings-equal-to-people.ozen:11
+ |     plate perPerson on FlatPlate { staple }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=3
 exit 1

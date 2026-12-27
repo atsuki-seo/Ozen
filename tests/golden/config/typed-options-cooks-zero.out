@@ -1,13 +1,46 @@
 error SAF008 safetyUnknown typed-options-cooks-zero.ozen:9:9-9:14 args=["diners", "TYP015"]: safety unknown
+--> typed-options-cooks-zero.ozen:9
+ | options today : MyOptions {
+ |         ^~~~~
 warning TYP900 lowest typed-options-cooks-zero.ozen:9:9-9:14: lowest
+--> typed-options-cooks-zero.ozen:9
+ | options today : MyOptions {
+ |         ^~~~~
 error TYP015 type typed-options-cooks-zero.ozen:12:12-12:15 args=["Record", "Definition"]: type
+--> typed-options-cooks-zero.ozen:12
+ |   diners: [Kid, Diner]
+ |            ^~~
 error TYP015 type typed-options-cooks-zero.ozen:12:17-12:22 args=["Record", "Definition"]: type
+--> typed-options-cooks-zero.ozen:12
+ |   diners: [Kid, Diner]
+ |                 ^~~~~
 error NAM013 unknownArgument typed-options-cooks-zero.ozen:13:3-13:13 args=["MyOptions", "serving"]: unknown argument
+--> typed-options-cooks-zero.ozen:13
+ |   serving: 3
+ |   ^~~~~~~~~~
 info ASM002 noPlating typed-options-cooks-zero.ozen:15:8-15:13 args=["gohan"]: no plating
+--> typed-options-cooks-zero.ozen:15
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM004 unlimitedEquipment typed-options-cooks-zero.ozen:15:8-15:13: unlimited equipment
+--> typed-options-cooks-zero.ozen:15
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM005 defaultServings typed-options-cooks-zero.ozen:15:8-15:13 args=["2"]: default servings
+--> typed-options-cooks-zero.ozen:15
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM007 provisionalValue typed-options-cooks-zero.ozen:19:16-19:26 args=["wash"]: provisional value
+--> typed-options-cooks-zero.ozen:19
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked typed-options-cooks-zero.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
+--> typed-options-cooks-zero.ozen:19
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error TYP012 rangeViolation <options>:2:10-2:11 args=["cooks", "0", "1.."]: range violation
+--> <options>:2
+ |   cooks: 0
+ |          ^
 result error errors=6 warnings=1 infos=4
 exit 1

@@ -1,6 +1,18 @@
 info ASM004 unlimitedEquipment plate-raw-buy.ozen:2:6-2:12: unlimited equipment
+--> plate-raw-buy.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath plate-raw-buy.ozen:2:6-2:12 args=["60 s"]: critical path
+--> plate-raw-buy.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue plate-raw-buy.ozen:5:5-5:42 args=["plate"]: provisional value
+--> plate-raw-buy.ozen:5
+ |     plate perPerson on FlatPlate { meat }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked plate-raw-buy.ozen:5:36-5:40 args=["Beef", "raw"]: undercooked
+--> plate-raw-buy.ozen:5
+ |     plate perPerson on FlatPlate { meat }
+ |                                    ^~~~
 result error errors=1 warnings=0 infos=3
 exit 1

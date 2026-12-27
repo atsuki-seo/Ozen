@@ -1,5 +1,14 @@
 info ASM002 noPlating asm-strict-info.ozen:2:8-2:15 args=["stirFry"]: no plating
+--> asm-strict-info.ozen:2
+ | recipe stirFry {
+ |        ^~~~~~~
 info ASM004 unlimitedEquipment asm-strict-info.ozen:2:8-2:15: unlimited equipment
+--> asm-strict-info.ozen:2
+ | recipe stirFry {
+ |        ^~~~~~~
 info SCH009 criticalPath asm-strict-info.ozen:2:8-2:15 args=["180 s"]: critical path
+--> asm-strict-info.ozen:2
+ | recipe stirFry {
+ |        ^~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

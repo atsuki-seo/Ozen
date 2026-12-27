@@ -1,4 +1,10 @@
 info SCH009 criticalPath mixture-shell.ozen:2:8-2:16 args=["180 s"]: critical path
+--> mixture-shell.ozen:2
+ | recipe friedEgg {
+ |        ^~~~~~~~
 error TYP006 stateRequired mixture-shell.ozen:7:7-7:26 args=["fry", "x", "combine([egg, oil])"]: state required
+--> mixture-shell.ozen:7
+ |   fry(combine([egg, oil]), 3 min)
+ |       ^~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

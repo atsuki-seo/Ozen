@@ -14,11 +14,32 @@ record rice checks=on
   step %5 cookRice stated
   duration %5 definition
 error REC004 positionMissing origin-choose.ozen:2:8-2:12 args=["servings"]: position missing
+--> origin-choose.ozen:2
+ | recipe rice(servings: 1) {
+ |        ^~~~
 error REC005 sourceMissing origin-choose.ozen:2:8-2:12 args=["rice"]: source missing
+--> origin-choose.ozen:2
+ | recipe rice(servings: 1) {
+ |        ^~~~
 info SCH009 criticalPath origin-choose.ozen:2:8-2:12 args=["3180 s"]: critical path
+--> origin-choose.ozen:2
+ | recipe rice(servings: 1) {
+ |        ^~~~
 error REC004 positionMissing origin-choose.ozen:3:17-3:28 args=["rice"]: position missing
+--> origin-choose.ozen:3
+ |   ingredients { rice: 150 g, riceWater: Water 225 ml }
+ |                 ^~~~~~~~~~~
 error REC004 positionMissing origin-choose.ozen:3:30-3:53 args=["riceWater"]: position missing
+--> origin-choose.ozen:3
+ |   ingredients { rice: 150 g, riceWater: Water 225 ml }
+ |                              ^~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-choose.ozen:4:3-4:61 args=["wash"]: position missing
+--> origin-choose.ozen:4
+ |   let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen origin-choose.ozen:4:16-4:61 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> origin-choose.ozen:4
+ |   let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=5 warnings=0 infos=2
 exit 1

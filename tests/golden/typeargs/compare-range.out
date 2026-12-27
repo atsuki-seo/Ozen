@@ -1,9 +1,30 @@
 info SCH009 criticalPath compare-range.ozen:6:8-6:14 args=["2730 s"]: critical path
+--> compare-range.ozen:6
+ | recipe soaked {
+ |        ^~~~~~
 error TYP006 stateRequired compare-range.ozen:16:15-16:43 args=["atMost", "x", "b |> soak(45 min) |> atLeast"]: state required
+--> compare-range.ozen:16
+ |   let upper = b |> soak(45 min) |> atLeast |> atMost
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired compare-range.ozen:18:14-18:31 args=["over", "x", "c |> soak(30 min)"]: state required
+--> compare-range.ozen:18
+ |   let edge = c |> soak(30 min) |> over
+ |              ^~~~~~~~~~~~~~~~~
 error SAF001 undercooked compare-range.ozen:22:15-22:41 args=["Rice", "raw"]: undercooked
+--> compare-range.ozen:22
+ |   let below = e |> soak(30 min) |> under
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired compare-range.ozen:22:15-22:32 args=["under", "x", "e |> soak(30 min)"]: state required
+--> compare-range.ozen:22
+ |   let below = e |> soak(30 min) |> under
+ |               ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath compare-range.ozen:24:8-24:12 args=["120 s"]: critical path
+--> compare-range.ozen:24
+ | recipe torn {
+ |        ^~~~
 info TYP006 stateRequired compare-range.ozen:28:16-28:31 args=["fine", "x", "lettuce |> tear"]: state required
+--> compare-range.ozen:28
+ |   let leaves = lettuce |> tear |> fine
+ |                ^~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=3
 exit 1

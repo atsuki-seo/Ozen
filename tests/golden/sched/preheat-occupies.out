@@ -8,5 +8,8 @@ schedule gratinAndNaan level=2 cooks=2
   3600..3660 (3660) %8 rest unattended
   total 3660
 error SAF007 soilServed preheat-occupies.ozen:28:16-28:45 args=["Potato"]: soil served
+--> preheat-occupies.ozen:28
+ |   let rested = rest([baked, crisped], 1 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

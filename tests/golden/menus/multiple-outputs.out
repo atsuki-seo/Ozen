@@ -7,6 +7,12 @@ menu dinner
   %4 = store(%2.2)
   %5 = discard(%2.3)
 info SCH009 criticalPath multiple-outputs.ozen:3:8-3:18 args=["0 s"]: critical path
+--> multiple-outputs.ozen:3
+ | recipe filletBuri(fish: Buri) -> (Buri<back>, Buri<collar>, Buri<frame>) {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath multiple-outputs.ozen:6:6-6:12 args=["180 s"]: critical path
+--> multiple-outputs.ozen:6
+ | menu dinner {
+ |      ^~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

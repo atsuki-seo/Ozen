@@ -1,4 +1,10 @@
 info SCH009 criticalPath quantity-for-food.ozen:2:8-2:13 args=["120 s"]: critical path
+--> quantity-for-food.ozen:2
+ | recipe salad {
+ |        ^~~~~
 error TYP015 type quantity-for-food.ozen:6:8-6:13 args=["Food", "Quantity"]: type
+--> quantity-for-food.ozen:6
+ |   peel(5 min)
+ |        ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

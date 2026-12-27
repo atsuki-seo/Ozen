@@ -1,5 +1,11 @@
 info SCH009 criticalPath until-uncut.ozen:3:8-3:18 args=["6690 s"]: critical path
+--> until-uncut.ozen:3
+ | recipe wholeOnion {
+ |        ^~~~~~~~~~
 info ASM010 estimatedDuration until-uncut.ozen:7:14-7:62 args=["simmer", "2580..6570 s", "heating"]: estimated duration
+--> until-uncut.ozen:7
+ |   let soft = onion |> peel |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=2
 exit 0

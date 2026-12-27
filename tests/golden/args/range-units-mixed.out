@@ -1,4 +1,10 @@
 info SCH009 criticalPath range-units-mixed.ozen:1:8-1:18 args=["30 s"]: critical path
+--> range-units-mixed.ozen:1
+ | recipe tamagoyaki {
+ |        ^~~~~~~~~~
 error TYP001 dimension range-units-mixed.ozen:5:33-5:42 args=["Volume", "Mass"]: dimension
+--> range-units-mixed.ozen:5
+ |   let fried = fry(egg |> crack, 3 ml..5 g)
+ |                                 ^~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

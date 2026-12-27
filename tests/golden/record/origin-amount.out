@@ -25,9 +25,21 @@ record broth checks=off
   argument %11 heat stated
   duration %11 stated
 info SCH009 criticalPath origin-amount.ozen:2:8-2:13 args=["420 s"]: critical path
+--> origin-amount.ozen:2
+ | recipe broth(servings: 1) {
+ |        ^~~~~
 warning TYP003 vagueAmount origin-amount.ozen:6:20-6:32 args=["pepper"]: vague amount
+--> origin-amount.ozen:6
+ |     pepper: Pepper [any amount]
+ |                    ^~~~~~~~~~~~
 info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Dashi", "done"]: heating not judged
+--> origin-amount.ozen:13
+ |   let warmed = simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged origin-amount.ozen:13:16-13:97 args=["simmer", "Tofu", "done"]: heating not judged
+--> origin-amount.ozen:13
+ |   let warmed = simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=3
 exit 0

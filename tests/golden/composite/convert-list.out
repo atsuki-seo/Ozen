@@ -1,7 +1,22 @@
 error TYP028 effectForm convert-list.ozen:6:17-6:27 args=["blendAll", "xs: [Food]"]: effect form
+--> convert-list.ozen:6
+ | action blendAll(xs: [Food]) -> Paste {
+ |                 ^~~~~~~~~~
 error TYP028 effectForm convert-list.ozen:10:26-10:36 args=["blendTwo", "ys: [Food]"]: effect form
+--> convert-list.ozen:10
+ | action blendTwo(x: Food, ys: [Food]) -> Paste {
+ |                          ^~~~~~~~~~
 info SCH009 criticalPath convert-list.ozen:14:8-14:13 args=["210 s"]: critical path
+--> convert-list.ozen:14
+ | recipe caseA {
+ |        ^~~~~
 error SAF001 undercooked convert-list.ozen:25:36-25:41 args=["Paste", "raw"]: undercooked
+--> convert-list.ozen:25
+ |     plate perPerson on FlatPlate { paste, other }
+ |                                    ^~~~~
 error SAF001 undercooked convert-list.ozen:25:43-25:48 args=["Paste", "raw"]: undercooked
+--> convert-list.ozen:25
+ |     plate perPerson on FlatPlate { paste, other }
+ |                                           ^~~~~
 result error errors=4 warnings=0 infos=1
 exit 1

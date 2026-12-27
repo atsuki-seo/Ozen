@@ -1,7 +1,19 @@
 info SCH009 criticalPath entry-whole-project.ozen:2:8-2:12 args=["300 s"]: critical path
+--> entry-whole-project.ozen:2
+ | recipe soup {
+ |        ^~~~
 info EST016 heatingNotJudged entry-whole-project.ozen:6:18-6:38 args=["simmer", "Dashi", "done"]: heating not judged
+--> entry-whole-project.ozen:6
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath entry-whole-project.ozen:9:8-9:12 args=["180 s"]: critical path
+--> entry-whole-project.ozen:9
+ | recipe rice {
+ |        ^~~~
 error SAF001 undercooked entry-whole-project.ozen:13:16-13:26 args=["Rice", "raw"]: undercooked
+--> entry-whole-project.ozen:13
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=3
 exit 1

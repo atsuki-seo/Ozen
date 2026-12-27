@@ -1,12 +1,39 @@
 info SCH009 criticalPath written-par.ozen:43:8-43:17 args=["660 s"]: critical path
+--> written-par.ozen:43
+ | recipe parboiled {
+ |        ^~~~~~~~~
 warning EST013 shortHeating written-par.ozen:46:14-46:61 args=["parboil", "Taro", "60 s", "180..300 s"]: short heating
+--> written-par.ozen:46
+ |   let soft = taro |> cut(dice, 10 mm) |> parboil(hot, 1 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath written-par.ozen:48:8-48:23 args=["780 s"]: critical path
+--> written-par.ozen:48
+ | recipe parboiledEnough {
+ |        ^~~~~~~~~~~~~~~
 info SCH009 criticalPath written-par.ozen:53:8-53:21 args=["480 s"]: critical path
+--> written-par.ozen:53
+ | recipe simmeredToPar {
+ |        ^~~~~~~~~~~~~
 warning EST013 shortHeating written-par.ozen:55:14-55:79 args=["simmer", "Taro", "300 s", "360..480 s"]: short heating
+--> written-par.ozen:55
+ |   let soft = taro |> cut(dice, 10 mm) |> simmer(5 min, until: doneness >= par)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath written-par.ozen:57:8-57:13 args=["660 s"]: critical path
+--> written-par.ozen:57
+ | recipe noPar {
+ |        ^~~~~
 info EST016 heatingNotJudged written-par.ozen:60:14-60:60 args=["parboil", "Yam", "par"]: heating not judged
+--> written-par.ozen:60
+ |   let soft = yam |> cut(dice, 10 mm) |> parboil(hot, 1 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath written-par.ozen:62:8-62:17 args=["181 s"]: critical path
+--> written-par.ozen:62
+ | recipe modelOnly {
+ |        ^~~~~~~~~
 info EST016 heatingNotJudged written-par.ozen:64:14-64:78 args=["simmer", "Gourd", "par"]: heating not judged
+--> written-par.ozen:64
+ |   let soft = gourd |> cut(dice, 10 mm) |> simmer(1 s, until: doneness >= par)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=2 infos=7
 exit 0

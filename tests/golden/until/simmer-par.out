@@ -4,8 +4,17 @@ recipe softEgg
   %2 = beat(%1) : Egg<form: blended, shell: open> 1 pcs
   %3 = simmer(%2, until: doneness >= par) : Egg<doneness: par, form: blended, shell: open> 1 pcs
 info SCH009 criticalPath simmer-par.ozen:2:8-2:15 args=["210 s"]: critical path
+--> simmer-par.ozen:2
+ | recipe softEgg {
+ |        ^~~~~~~
 info ASM010 estimatedDuration simmer-par.ozen:5:16-5:54 args=["simmer", "60..120 s", "heating"]: estimated duration
+--> simmer-par.ozen:5
+ |   let cooked = simmer(beaten, until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SAF006 lightlyCooked simmer-par.ozen:5:16-5:54 args=["Egg"]: lightly cooked
+--> simmer-par.ozen:5
+ |   let cooked = simmer(beaten, until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0

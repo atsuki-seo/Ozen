@@ -1,7 +1,19 @@
 warning EST015 liquidBoilsAway evaporation-composite.ozen:4:19-4:52 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+--> evaporation-composite.ozen:4
+ |     let reduced = x |> simmer(time, lid: uncovered)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath evaporation-composite.ozen:11:8-11:20 args=["15780 s"]: critical path
+--> evaporation-composite.ozen:11
+ | recipe viaComposite {
+ |        ^~~~~~~~~~~~
 info SCH009 criticalPath evaporation-composite.ozen:15:8-15:19 args=["15780 s"]: critical path
+--> evaporation-composite.ozen:15
+ | recipe noHeatParam {
+ |        ^~~~~~~~~~~
 info EST016 heatingNotJudged evaporation-composite.ozen:17:14-17:91 args=["dryPot", "Onion", "done"]: heating not judged
+--> evaporation-composite.ozen:17
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> dryPot(258 min, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=3
 exit 0

@@ -1,8 +1,23 @@
 error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:27-2:43 args=["Vegetable", "<whatever: 3 kg>"]: trait argument ignored
+--> trait-angle-other.ozen:2
+ | ingredient Yam : Vegetable<whatever: 3 kg>, Peelable<x> {
+ |                           ^~~~~~~~~~~~~~~~
 error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:53-2:56 args=["Peelable", "<x>"]: trait argument ignored
+--> trait-angle-other.ozen:2
+ | ingredient Yam : Vegetable<whatever: 3 kg>, Peelable<x> {
+ |                                                     ^~~
 info SCH009 criticalPath trait-angle-other.ozen:6:8-6:17 args=["780 s"]: critical path
+--> trait-angle-other.ozen:6
+ | recipe boiledYam(servings: 1) {
+ |        ^~~~~~~~~
 error SAF008 safetyUnknown trait-angle-other.ozen:7:17-7:31 args=["Yam", "TYP035"]: safety unknown
+--> trait-angle-other.ozen:7
+ |   ingredients { yam: Yam 100 g, boilingWater: Water 1 L }
+ |                 ^~~~~~~~~~~~~~
 info EST016 heatingNotJudged trait-angle-other.ozen:8:16-8:59 args=["boil", "Yam", "done"]: heating not judged
+--> trait-angle-other.ozen:8
+ |   let boiled = yam |> boil(boilWater(boilingWater), 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=3 warnings=0 infos=2
 exit 1

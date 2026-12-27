@@ -8,10 +8,28 @@ menu dinner
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 2, %2: 2 }
 info ASM007 provisionalValue choose-default-even.ozen:5:16-5:43 args=["cookRice"]: provisional value
+--> choose-default-even.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen choose-default-even.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> choose-default-even.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating choose-default-even.ozen:7:6-7:12 args=["dinner"]: no plating
+--> choose-default-even.ozen:7
+ | menu dinner(people: 4) {
+ |      ^~~~~~
 info ASM004 unlimitedEquipment choose-default-even.ozen:7:6-7:12: unlimited equipment
+--> choose-default-even.ozen:7
+ | menu dinner(people: 4) {
+ |      ^~~~~~
 info SCH009 criticalPath choose-default-even.ozen:7:6-7:12 args=["3000 s"]: critical path
+--> choose-default-even.ozen:7
+ | menu dinner(people: 4) {
+ |      ^~~~~~
 info ASM001 evenChoice choose-default-even.ozen:8:16-8:74 args=["perPerson", "4"]: even choice
+--> choose-default-even.ozen:8
+ |   let staple = choose perPerson from { make steamedRice, buy Naan 2 pcs }
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=6
 exit 0

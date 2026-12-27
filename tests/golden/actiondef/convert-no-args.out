@@ -3,6 +3,12 @@ recipe gohan
   %1 = wash(rice) : Rice<surface has wet> 300 g
   %2 = steamRice(%1) : Rice<doneness: done, surface has wet> 300 g
 error TYP028 effectForm convert-no-args.ozen:2:44-2:60 args=["boilDown", "<doneness: done>"]: effect form
+--> convert-no-args.ozen:2
+ | action boilDown(x: Water, y: Food) -> Water<doneness: done> {
+ |                                            ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath convert-no-args.ozen:8:8-8:13 args=["2580 s"]: critical path
+--> convert-no-args.ozen:8
+ | recipe gohan {
+ |        ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

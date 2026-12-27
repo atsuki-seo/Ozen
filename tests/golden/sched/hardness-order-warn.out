@@ -1,7 +1,19 @@
 info SCH009 criticalPath hardness-order-warn.ozen:1:8-1:14 args=["900 s"]: critical path
+--> hardness-order-warn.ozen:1
+ | recipe nimono {
+ |        ^~~~~~
 warning EST001 unevenAddition hardness-order-warn.ozen:7:18-7:59 args=["Cabbage", "Carrot"]: uneven addition
+--> hardness-order-warn.ozen:7
+ |   let simmered = simmer([simmeredCabbage, carrot], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating hardness-order-warn.ozen:7:18-7:59 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
+--> hardness-order-warn.ozen:7
+ |   let simmered = simmer([simmeredCabbage, carrot], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed hardness-order-warn.ozen:7:18-7:59 args=["Carrot"]: soil served
+--> hardness-order-warn.ozen:7
+ |   let simmered = simmer([simmeredCabbage, carrot], 10 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=2 infos=1
 exit 1

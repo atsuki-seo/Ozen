@@ -1,9 +1,27 @@
 info SCH009 criticalPath make-args.ozen:2:8-2:11 args=["180 s"]: critical path
+--> make-args.ozen:2
+ | recipe sub(servings: Count = 2, minutes: Time = 3 min) {
+ |        ^~~
 info EST016 heatingNotJudged make-args.ozen:6:16-6:38 args=["simmer", "Dashi", "done"]: heating not judged
+--> make-args.ozen:6
+ |   let boiled = simmer(dashi, minutes)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath make-args.ozen:8:6-8:12 args=["120 s"]: critical path
+--> make-args.ozen:8
+ | menu dinner {
+ |      ^~~~~~
 error NAM012 arity make-args.ozen:9:35-9:36 args=["sub"]: arity
+--> make-args.ozen:9
+ |   let stewed = make sub(1, 2 min, 3, 4, servngs: 4)
+ |                                   ^
 error NAM012 arity make-args.ozen:9:38-9:39 args=["sub"]: arity
+--> make-args.ozen:9
+ |   let stewed = make sub(1, 2 min, 3, 4, servngs: 4)
+ |                                      ^
 error NAM013 unknownArgument make-args.ozen:9:41-9:51 args=["sub", "servngs"]: unknown argument
+--> make-args.ozen:9
+ |   let stewed = make sub(1, 2 min, 3, 4, servngs: 4)
+ |                                         ^~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=3 warnings=0 infos=3
 exit 1

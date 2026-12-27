@@ -1,4 +1,10 @@
 info SCH009 criticalPath alias-hazard-any.ozen:2:8-2:15 args=["180 s"]: critical path
+--> alias-hazard-any.ozen:2
+ | recipe stirFry {
+ |        ^~~~~~~
 error SAF001 undercooked alias-hazard-any.ozen:4:15-4:40 args=["TofuOrPork", "raw"]: undercooked
+--> alias-hazard-any.ozen:4
+ |   let diced = cut(protein, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

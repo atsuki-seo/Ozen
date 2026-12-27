@@ -16,7 +16,16 @@ ir soup
   %4 = in water : Water 300 ml
   %5 = op dissolve %1/2, %4 : Miso, Water -> Mixture<contains Water, contains Miso<form: dissolved>> 313.695..314.991 g with RawEdible [hands, HeatSource<stovetop>, Ladle; 60..180 s]
 info SCH009 criticalPath axes-reached.ozen:18:8-18:16 args=["90 s"]: critical path
+--> axes-reached.ozen:18
+ | recipe dressing {
+ |        ^~~~~~~~
 info SCH009 criticalPath axes-reached.ozen:26:8-26:15 args=["360 s"]: critical path
+--> axes-reached.ozen:26
+ | recipe topping {
+ |        ^~~~~~~
 info SCH009 criticalPath axes-reached.ozen:32:8-32:12 args=["180 s"]: critical path
+--> axes-reached.ozen:32
+ | recipe soup {
+ |        ^~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

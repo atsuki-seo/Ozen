@@ -5,9 +5,24 @@ schedule gohan level=0
   serve main at 300
   total 300
 info ASM004 unlimitedEquipment source-takes.ozen:11:8-11:13: unlimited equipment
+--> source-takes.ozen:11
+ | recipe gohan @vessel(Bowl) {
+ |        ^~~~~
 info SCH009 criticalPath source-takes.ozen:11:8-11:13 args=["300 s"]: critical path
+--> source-takes.ozen:11
+ | recipe gohan @vessel(Bowl) {
+ |        ^~~~~
 info ASM007 provisionalValue source-takes.ozen:11:14-11:27 args=["plate"]: provisional value
+--> source-takes.ozen:11
+ | recipe gohan @vessel(Bowl) {
+ |              ^~~~~~~~~~~~~
 info ASM007 provisionalValue source-takes.ozen:13:16-13:29 args=["knead"]: provisional value
+--> source-takes.ozen:13
+ |   let shaped = rice |> knead |> press
+ |                ^~~~~~~~~~~~~
 error SAF001 undercooked source-takes.ozen:13:16-13:38 args=["Rice", "raw"]: undercooked
+--> source-takes.ozen:13
+ |   let shaped = rice |> knead |> press
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=4
 exit 1

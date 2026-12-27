@@ -6,5 +6,8 @@ schedule layeredCream level=1 cooks=1
   1500..1620 (1620) %7 whisk by cook1
   total 1620
 warning SCH011 useWithinMissed use-within-missed.ozen:11:46-11:64 args=["whipped", "1200 s", "600 s"]: use within missed
+--> use-within-missed.ozen:11
+ |   let whipped = whisk([cream, sugar], 5 min) @useWithin(10 min)
+ |                                              ^~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=0
 exit 0

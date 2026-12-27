@@ -1,7 +1,22 @@
 info SCH009 criticalPath kind-untyped-line.ozen:2:8-2:12 args=["120 s"]: critical path
+--> kind-untyped-line.ozen:2
+ | recipe stew {
+ |        ^~~~
 error SAF008 safetyUnknown kind-untyped-line.ozen:4:5-4:15 args=["Pot", "TYP029"]: safety unknown
+--> kind-untyped-line.ozen:4
+ |     pot: 2 pcs
+ |     ^~~~~~~~~~
 error TYP029 declarationKind kind-untyped-line.ozen:4:5-4:8 args=["Pot", "ingredient, alias", "kind"]: declaration kind
+--> kind-untyped-line.ozen:4
+ |     pot: 2 pcs
+ |     ^~~
 error SAF008 safetyUnknown kind-untyped-line.ozen:5:5-5:21 args=["Vegetable", "TYP029"]: safety unknown
+--> kind-untyped-line.ozen:5
+ |     vegetable: 100 g
+ |     ^~~~~~~~~~~~~~~~
 error TYP029 declarationKind kind-untyped-line.ozen:5:5-5:14 args=["Vegetable", "ingredient, alias", "trait"]: declaration kind
+--> kind-untyped-line.ozen:5
+ |     vegetable: 100 g
+ |     ^~~~~~~~~
 result error errors=4 warnings=0 infos=1
 exit 1

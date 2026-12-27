@@ -12,5 +12,8 @@ record friedEgg checks=off
   argument %3 until stated
   duration %3 stated
 info SCH009 criticalPath origin-argument-order.ozen:2:8-2:16 args=["150 s"]: critical path
+--> origin-argument-order.ozen:2
+ | recipe friedEgg(servings: 1) {
+ |        ^~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

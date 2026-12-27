@@ -1,4 +1,10 @@
 info ASM004 unlimitedEquipment level-1.ozen:2:8-2:13: unlimited equipment
+--> level-1.ozen:2
+ | recipe curry(servings: Count = 4) @vessel(DeepPlate) {
+ |        ^~~~~
 info ASM007 provisionalValue level-1.ozen:2:35-2:53 args=["plate"]: provisional value
+--> level-1.ozen:2
+ | recipe curry(servings: Count = 4) @vessel(DeepPlate) {
+ |                                   ^~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

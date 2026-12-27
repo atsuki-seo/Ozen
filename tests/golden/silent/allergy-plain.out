@@ -1,5 +1,14 @@
 info ASM004 unlimitedEquipment allergy-plain.ozen:2:6-2:12: unlimited equipment
+--> allergy-plain.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue allergy-plain.ozen:5:5-5:39 args=["plate"]: provisional value
+--> allergy-plain.ozen:5
+ |     plate perPerson on Glass { drink }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen allergy-plain.ozen:5:5-5:39 args=["milk", "drink"]: allergen
+--> allergy-plain.ozen:5
+ |     plate perPerson on Glass { drink }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1

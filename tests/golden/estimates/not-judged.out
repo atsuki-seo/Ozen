@@ -1,14 +1,47 @@
 info SCH009 criticalPath not-judged.ozen:6:8-6:16 args=["480 s"]: critical path
+--> not-judged.ozen:6
+ | recipe tofuSoup {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged not-judged.ozen:8:14-8:64 args=["simmer", "Dashi", "done"]: heating not judged
+--> not-judged.ozen:8
+ |   let soup = [tofu |> cut(dice, 15 mm), dashi] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged not-judged.ozen:8:14-8:64 args=["simmer", "Tofu", "done"]: heating not judged
+--> not-judged.ozen:8
+ |   let soup = [tofu |> cut(dice, 15 mm), dashi] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath not-judged.ozen:10:8-10:16 args=["900 s"]: critical path
+--> not-judged.ozen:10
+ | recipe twoDashi {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged not-judged.ozen:13:14-13:44 args=["simmer", "Dashi", "done"]: heating not judged
+--> not-judged.ozen:13
+ |   let soup = [dashi, cold] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath not-judged.ozen:15:8-15:19 args=["1500 s"]: critical path
+--> not-judged.ozen:15
+ | recipe onionBeside {
+ |        ^~~~~~~~~~~
 info EST016 heatingNotJudged not-judged.ozen:17:13-17:92 args=["simmer", "Tofu", "done"]: heating not judged
+--> not-judged.ozen:17
+ |   let pot = [onion |> peel |> cut(slice, 3 mm), tofu |> cut(dice, 15 mm)] |> simmer(20 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath not-judged.ozen:19:8-19:19 args=["60 s"]: critical path
+--> not-judged.ozen:19
+ | recipe defaultTime {
+ |        ^~~~~~~~~~~
 info SCH009 criticalPath not-judged.ozen:23:8-23:19 args=["600 s"]: critical path
+--> not-judged.ozen:23
+ | recipe alreadyDone {
+ |        ^~~~~~~~~~~
 info EST016 heatingNotJudged not-judged.ozen:25:13-25:35 args=["simmer", "Dashi", "done"]: heating not judged
+--> not-judged.ozen:25
+ |   let hot = dashi |> simmer(5 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged not-judged.ozen:26:14-26:62 args=["simmer", "Tofu", "done"]: heating not judged
+--> not-judged.ozen:26
+ |   let soup = [tofu |> cut(dice, 15 mm), hot] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=11
 exit 0

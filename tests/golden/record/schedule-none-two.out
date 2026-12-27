@@ -7,13 +7,40 @@ schedule twoEggs level=0
   30..150 (60) %8 mix
   total 150
 error REC004 positionMissing schedule-none-two.ozen:2:8-2:15 args=["servings"]: position missing
+--> schedule-none-two.ozen:2
+ | recipe twoEggs(servings: 2) {
+ |        ^~~~~~~
 error REC005 sourceMissing schedule-none-two.ozen:2:8-2:15 args=["twoEggs"]: source missing
+--> schedule-none-two.ozen:2
+ | recipe twoEggs(servings: 2) {
+ |        ^~~~~~~
 error REC004 positionMissing schedule-none-two.ozen:4:5-4:15 args=["egg"]: position missing
+--> schedule-none-two.ozen:4
+ |     egg: 1 pcs
+ |     ^~~~~~~~~~
 error REC004 positionMissing schedule-none-two.ozen:5:5-5:21 args=["other"]: position missing
+--> schedule-none-two.ozen:5
+ |     other: Egg 1 pcs
+ |     ^~~~~~~~~~~~~~~~
 error REC004 positionMissing schedule-none-two.ozen:7:3-7:56 args=["crack"]: position missing
+--> schedule-none-two.ozen:7
+ |   let first = fry(crack(egg), [unstated], heat: medium)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none-two.ozen:7:15-7:56 args=["fry"]: duration unknown
+--> schedule-none-two.ozen:7
+ |   let first = fry(crack(egg), [unstated], heat: medium)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing schedule-none-two.ozen:8:3-8:61 args=["crack"]: position missing
+--> schedule-none-two.ozen:8
+ |   let second = fry(crack(other), [any amount], heat: medium)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none-two.ozen:8:16-8:61 args=["fry"]: duration unknown
+--> schedule-none-two.ozen:8
+ |   let second = fry(crack(other), [any amount], heat: medium)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing schedule-none-two.ozen:9:3-9:34 args=["mix"]: position missing
+--> schedule-none-two.ozen:9
+ |   let dish = mix([first, second])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=7 warnings=2 infos=0
 exit 1

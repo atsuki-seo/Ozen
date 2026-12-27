@@ -1,4 +1,10 @@
 info SCH009 criticalPath pipe-arg.ozen:1:8-1:18 args=["33 s"]: critical path
+--> pipe-arg.ozen:1
+ | recipe tamagoyaki {
+ |        ^~~~~~~~~~
 error TYP001 dimension pipe-arg.ozen:5:35-5:39 args=["Volume", "Time"]: dimension
+--> pipe-arg.ozen:5
+ |   let fried = egg |> crack |> fry(3 ml)
+ |                                   ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

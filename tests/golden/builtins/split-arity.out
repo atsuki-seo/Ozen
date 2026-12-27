@@ -1,5 +1,14 @@
 error NAM012 arity split-arity.ozen:4:25-4:29 args=["split"]: arity
+--> split-arity.ozen:4
+ |   takes split(x, 100 g, wait)
+ |                         ^~~~
 info SCH009 criticalPath split-arity.ozen:7:8-7:12 args=["0 s"]: critical path
+--> split-arity.ozen:7
+ | recipe dish {
+ |        ^~~~
 error NAM012 arity split-arity.ozen:11:41-11:44 args=["split"]: arity
+--> split-arity.ozen:11
+ |   let (most, rest) = split(rice, 100 g, 5 g)
+ |                                         ^~~
 result error errors=2 warnings=0 infos=1
 exit 1

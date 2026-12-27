@@ -1,4 +1,10 @@
 info SCH009 criticalPath new-words.ozen:9:8-9:13 args=["60 s"]: critical path
+--> new-words.ozen:9
+ | recipe waits(servings: 1) {
+ |        ^~~~~
 info SCH009 criticalPath new-words.ozen:13:8-13:13 args=["60 s"]: critical path
+--> new-words.ozen:13
+ | recipe lacks(servings: 1) {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

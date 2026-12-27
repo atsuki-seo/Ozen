@@ -1,3 +1,6 @@
 error SYN011 nestingTooDeep depth-over.ozen:2:19-2:20 args=["2"]: nesting too deep
+--> depth-over.ozen:2
+ | property cups = (((1)))
+ |                   ^
 result error errors=1 warnings=0 infos=0
 exit 1

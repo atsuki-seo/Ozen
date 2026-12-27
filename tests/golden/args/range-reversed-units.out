@@ -1,6 +1,18 @@
 info SCH009 criticalPath range-reversed-units.ozen:2:8-2:12 args=["3600 s"]: critical path
+--> range-reversed-units.ozen:2
+ | recipe soup {
+ |        ^~~~
 error TYP033 reversedRange range-reversed-units.ozen:4:12-4:23 args=["1 kg..300 g"]: reversed range
+--> range-reversed-units.ozen:4
+ |     onion: 1 kg..300 g
+ |            ^~~~~~~~~~~
 error TYP033 reversedRange range-reversed-units.ozen:7:33-7:44 args=["1 h..30 min"]: reversed range
+--> range-reversed-units.ozen:7
+ |   let onionSoup = simmer(onion, 1 h..30 min)
+ |                                 ^~~~~~~~~~~
 error SAF007 soilServed range-reversed-units.ozen:9:20-9:47 args=["Carrot"]: soil served
+--> range-reversed-units.ozen:9
+ |   let carrotSoup = simmer(carrot, 30 min..1 h)
+ |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

@@ -5,5 +5,8 @@ schedule teishoku level=1 cooks=2
   300..330 (306) %4 discard by cook1
   total 330
 error SAF001 undercooked person-attributes.ozen:10:16-10:26 args=["Rice", "raw"]: undercooked
+--> person-attributes.ozen:10
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

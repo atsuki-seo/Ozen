@@ -1,4 +1,10 @@
 error MAC005 internalLimit cli-servings-over.ozen:1:1-1:1 args=["people", "9999"]: internal limit
+--> cli-servings-over.ozen:1
+ | // args: check -s 10000 --entry dinner --kitchen home
+ | ^
 info ASM007 provisionalValue cli-servings-over.ozen:5:5-5:43 args=["plate"]: provisional value
+--> cli-servings-over.ozen:5
+ |     plate perPerson on FlatPlate { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

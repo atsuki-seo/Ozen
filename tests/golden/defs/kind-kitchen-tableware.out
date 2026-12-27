@@ -1,4 +1,10 @@
 error TYP029 declarationKind kind-kitchen-tableware.ozen:8:10-8:13 args=["Pot", "vessel", "kind"]: declaration kind
+--> kind-kitchen-tableware.ozen:8
+ |     pan: Pot
+ |          ^~~
 error TYP029 declarationKind kind-kitchen-tableware.ozen:9:10-9:21 args=["HoldsLiquid", "vessel", "trait"]: declaration kind
+--> kind-kitchen-tableware.ozen:9
+ |     cup: HoldsLiquid
+ |          ^~~~~~~~~~~
 result error errors=2 warnings=0 infos=0
 exit 1

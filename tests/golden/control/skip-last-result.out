@@ -3,10 +3,28 @@ recipe porkGinger
   rice : Rice 300 g
   %1 = wash(pork) : Pork<surface has wet> 600 g
 info ASM002 noPlating skip-last-result.ozen:2:8-2:18 args=["porkGinger"]: no plating
+--> skip-last-result.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 info ASM004 unlimitedEquipment skip-last-result.ozen:2:8-2:18: unlimited equipment
+--> skip-last-result.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath skip-last-result.ozen:2:8-2:18 args=["180 s"]: critical path
+--> skip-last-result.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 info ASM007 provisionalValue skip-last-result.ozen:7:12-7:22 args=["wash"]: provisional value
+--> skip-last-result.ozen:7
+ |   let v1 = wash(pork)
+ |            ^~~~~~~~~~
 info ASM009 notEvaluated skip-last-result.ozen:8:3-8:46 args=["kitchen.stove.burners"]: not evaluated
+--> skip-last-result.ozen:8
+ |   let v3 = wash(rice / kitchen.stove.burners)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-last-result.ozen:8:24-8:45 args=["kitchen.stove.burners"]: kitchen dependent
+--> skip-last-result.ozen:8
+ |   let v3 = wash(rice / kitchen.stove.burners)
+ |                        ^~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=6
 exit 0

@@ -4,8 +4,17 @@ schedule dinner level=2 cooks=1
   serve main at 360
   total 360
 info EST016 heatingNotJudged make-servings.ozen:17:14-17:34 args=["simmer", "Dashi", "done"]: heating not judged
+--> make-servings.ozen:17
+ |   let soup = simmer(dashi, 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue make-servings.ozen:19:5-19:41 args=["plate"]: provisional value
+--> make-servings.ozen:19
+ |     plate perPerson on SoupBowl { soup }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating make-servings.ozen:22:6-22:12 args=["dinner"]: no plating
+--> make-servings.ozen:22
+ | menu dinner {
+ |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=3
 exit 0

@@ -1,12 +1,42 @@
 error REC004 positionMissing until-no-time.ozen:2:8-2:18 args=["servings"]: position missing
+--> until-no-time.ozen:2
+ | recipe stewedPork(servings: 2) {
+ |        ^~~~~~~~~~
 error REC005 sourceMissing until-no-time.ozen:2:8-2:18 args=["stewedPork"]: source missing
+--> until-no-time.ozen:2
+ | recipe stewedPork(servings: 2) {
+ |        ^~~~~~~~~~
 error REC004 positionMissing until-no-time.ozen:4:5-4:16 args=["pork"]: position missing
+--> until-no-time.ozen:4
+ |     pork: 200 g
+ |     ^~~~~~~~~~~
 error REC004 positionMissing until-no-time.ozen:5:5-5:17 args=["onion"]: position missing
+--> until-no-time.ozen:5
+ |     onion: 1 pcs
+ |     ^~~~~~~~~~~~
 error REC004 positionMissing until-no-time.ozen:7:3-7:44 args=["cut"]: position missing
+--> until-no-time.ozen:7
+ |   let sliced = cut(pork, slice, size: 3 mm)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing until-no-time.ozen:8:3-8:66 args=["simmer"]: position missing
+--> until-no-time.ozen:8
+ |   let stewed = simmer(sliced, heat: low, until: doneness >= done)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-no-time.ozen:8:16-8:66 args=["simmer"]: duration unknown
+--> until-no-time.ozen:8
+ |   let stewed = simmer(sliced, heat: low, until: doneness >= done)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing until-no-time.ozen:9:3-9:91 args=["peel"]: position missing
+--> until-no-time.ozen:9
+ |   let browned = fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-no-time.ozen:9:17-9:91 args=["fry"]: duration unknown
+--> until-no-time.ozen:9
+ |   let browned = fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing until-no-time.ozen:10:3-10:36 args=["mix"]: position missing
+--> until-no-time.ozen:10
+ |   let dish = mix([stewed, browned])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=8 warnings=2 infos=0
 exit 1

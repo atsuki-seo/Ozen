@@ -29,7 +29,13 @@ record stewedPork checks=off
   step %9 mix stated
   duration %9 definition
 info ASM010 estimatedDuration until-no-time-off-record.ozen:8:16-8:66 args=["simmer", "600..900 s", "heating"]: estimated duration
+--> until-no-time-off-record.ozen:8
+ |   let stewed = simmer(sliced, heat: low, until: doneness >= done)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-no-time-off-record.ozen:9:17-9:91 args=["fry"]: duration unknown
+--> until-no-time-off-record.ozen:9
+ |   let browned = fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=1
 exit 0

@@ -1,16 +1,52 @@
 error SAF008 safetyUnknown options-typed.ozen:8:9-8:14 args=["diners", "NAM013"]: safety unknown
+--> options-typed.ozen:8
+ | options today : MyOptions {
+ |         ^~~~~
 warning OZN901 crew options-typed.ozen:8:9-8:14: crew
+--> options-typed.ozen:8
+ | options today : MyOptions {
+ |         ^~~~~
 warning OZN902 hot options-typed.ozen:8:9-8:14: hot
+--> options-typed.ozen:8
+ | options today : MyOptions {
+ |         ^~~~~
 error NAM013 unknownArgument options-typed.ozen:11:3-11:13 args=["MyOptions", "serving"]: unknown argument
+--> options-typed.ozen:11
+ |   serving: 3
+ |   ^~~~~~~~~~
 info ASM002 noPlating options-typed.ozen:16:8-16:13 args=["gohan"]: no plating
+--> options-typed.ozen:16
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM004 unlimitedEquipment options-typed.ozen:16:8-16:13: unlimited equipment
+--> options-typed.ozen:16
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM005 defaultServings options-typed.ozen:16:8-16:13 args=["2"]: default servings
+--> options-typed.ozen:16
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM007 provisionalValue options-typed.ozen:20:16-20:30 args=["peel"]: provisional value
+--> options-typed.ozen:20
+ |   let peeled = carrot |> peel
+ |                ^~~~~~~~~~~~~~
 result error errors=2 warnings=2 infos=4
 exit 1
 info ASM002 noPlating options-typed.ozen:16:8-16:13 args=["gohan"]: no plating
+--> options-typed.ozen:16
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM004 unlimitedEquipment options-typed.ozen:16:8-16:13: unlimited equipment
+--> options-typed.ozen:16
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM005 defaultServings options-typed.ozen:16:8-16:13 args=["2"]: default servings
+--> options-typed.ozen:16
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM007 provisionalValue options-typed.ozen:20:16-20:30 args=["peel"]: provisional value
+--> options-typed.ozen:20
+ |   let peeled = carrot |> peel
+ |                ^~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=4
 exit 0

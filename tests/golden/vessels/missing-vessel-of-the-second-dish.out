@@ -1,7 +1,22 @@
 info ASM007 provisionalValue missing-vessel-of-the-second-dish.ozen:6:16-6:26 args=["wash"]: provisional value
+--> missing-vessel-of-the-second-dish.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked missing-vessel-of-the-second-dish.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+--> missing-vessel-of-the-second-dish.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 info ASM004 unlimitedEquipment missing-vessel-of-the-second-dish.ozen:8:6-8:12: unlimited equipment
+--> missing-vessel-of-the-second-dish.ozen:8
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath missing-vessel-of-the-second-dish.ozen:8:6-8:12 args=["240 s"]: critical path
+--> missing-vessel-of-the-second-dish.ozen:8
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue missing-vessel-of-the-second-dish.ozen:12:5-12:38 args=["plate"]: provisional value
+--> missing-vessel-of-the-second-dish.ozen:12
+ |     plate perPerson { bread, staple }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=4
 exit 1

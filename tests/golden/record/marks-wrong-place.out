@@ -1,15 +1,51 @@
 error TYP025 recordMark marks-wrong-place.ozen:6:28-6:57 args=["supplied", "target"]: record mark
+--> marks-wrong-place.ozen:6
+ | action press(x: Food) -> x @supplied(other, reason: "r") @cue {
+ |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP025 recordMark marks-wrong-place.ozen:6:58-6:62 args=["cue", "target"]: record mark
+--> marks-wrong-place.ozen:6
+ | action press(x: Food) -> x @supplied(other, reason: "r") @cue {
+ |                                                          ^~~~
 info SCH009 criticalPath marks-wrong-place.ozen:10:8-10:13 args=["360 s"]: critical path
+--> marks-wrong-place.ozen:10
+ | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) {
+ |        ^~~~~
 error TYP025 recordMark marks-wrong-place.ozen:11:54-11:95 args=["notRecorded", "target"]: record mark
+--> marks-wrong-place.ozen:11
+ |   ingredients { dashi: 200 ml @source(ingredient: 1) @notRecorded(ingredient: 1, kind: advice) }
+ |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged marks-wrong-place.ozen:12:16-12:47 args=["simmer", "Dashi", "done"]: heating not judged
+--> marks-wrong-place.ozen:12
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1) @lines(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP025 recordMark marks-wrong-place.ozen:12:65-12:80 args=["lines", "target"]: record mark
+--> marks-wrong-place.ozen:12
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1) @lines(step: 1)
+ |                                                                 ^~~~~~~~~~~~~~~
 error KIT005 vesselMissing marks-wrong-place.ozen:14:5-14:78: vessel missing
+--> marks-wrong-place.ozen:14
+ |     plate perPerson { warmed @supplied(other, reason: "r") } @source(step: 1)
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP025 recordMark marks-wrong-place.ozen:14:30-14:59 args=["supplied", "target"]: record mark
+--> marks-wrong-place.ozen:14
+ |     plate perPerson { warmed @supplied(other, reason: "r") } @source(step: 1)
+ |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath marks-wrong-place.ozen:17:6-17:12 args=["360 s"]: critical path
+--> marks-wrong-place.ozen:17
+ | menu supper @supplied(other, reason: "r") @lines(heading: 1) @notRecorded(heading: 1, kind: advice) {
+ |      ^~~~~~
 error TYP025 recordMark marks-wrong-place.ozen:17:13-17:42 args=["supplied", "target"]: record mark
+--> marks-wrong-place.ozen:17
+ | menu supper @supplied(other, reason: "r") @lines(heading: 1) @notRecorded(heading: 1, kind: advice) {
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP025 recordMark marks-wrong-place.ozen:17:43-17:61 args=["lines", "target"]: record mark
+--> marks-wrong-place.ozen:17
+ | menu supper @supplied(other, reason: "r") @lines(heading: 1) @notRecorded(heading: 1, kind: advice) {
+ |                                           ^~~~~~~~~~~~~~~~~~
 error TYP025 recordMark marks-wrong-place.ozen:17:62-17:100 args=["notRecorded", "target"]: record mark
+--> marks-wrong-place.ozen:17
+ | menu supper @supplied(other, reason: "r") @lines(heading: 1) @notRecorded(heading: 1, kind: advice) {
+ |                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=9 warnings=0 infos=3
 exit 1

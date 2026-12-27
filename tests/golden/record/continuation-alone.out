@@ -1,3 +1,6 @@
 error SYN003 unexpectedToken continuation-alone.ozen:1:1-1:2 args=["@"]: unexpected token
+--> continuation-alone.ozen:1
+ | @unattended
+ | ^
 result error errors=1 warnings=0 infos=0
 exit 1

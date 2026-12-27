@@ -1,4 +1,10 @@
 info SCH009 criticalPath axis-param-names.ozen:13:8-13:15 args=["210 s"]: critical path
+--> axis-param-names.ozen:13
+ | recipe meeting {
+ |        ^~~~~~~
 error SAF007 soilServed axis-param-names.ozen:24:16-24:37 args=["Carrot"]: soil served
+--> axis-param-names.ozen:24
+ |   let seared = carrot |> searOutside
+ |                ^~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

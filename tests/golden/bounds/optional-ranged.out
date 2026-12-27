@@ -1,3 +1,6 @@
 error TYP012 rangeViolation optional-ranged.ozen:8:31-8:32 args=["tiers", "0", "1.."]: range violation
+--> optional-ranged.ozen:8
+ |     steamer: Steamer { tiers: 0 }
+ |                               ^
 result error errors=1 warnings=0 infos=0
 exit 1

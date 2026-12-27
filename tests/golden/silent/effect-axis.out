@@ -1,4 +1,10 @@
-error NAM001 undefined effect-axis.ozen:2:27-2:40 args=["texture"]: undefined
+error NAM001 undefined effect-axis.ozen:2:27-2:40 args=["texture", "Mixture"]: undefined
+--> effect-axis.ozen:2
+ | action mill(x: Food) -> x<texture: fine> {
+ |                           ^~~~~~~~~~~~~
 info SCH009 criticalPath effect-axis.ozen:5:8-5:12 args=["120 s"]: critical path
+--> effect-axis.ozen:5
+ | recipe dish {
+ |        ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

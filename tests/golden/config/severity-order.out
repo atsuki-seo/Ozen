@@ -1,10 +1,34 @@
 error TYP003 vagueAmount severity-order.ozen:6:11-6:23 args=["salt"]: vague amount
+--> severity-order.ozen:6
+ |     salt: [any amount]
+ |           ^~~~~~~~~~~~
 warning TYP003 vagueAmount severity-order.ozen:7:10-7:22 args=["oil"]: vague amount
+--> severity-order.ozen:7
+ |     oil: [any amount] @warn(vagueAmount)
+ |          ^~~~~~~~~~~~
 error PKG012 deprecated severity-order.ozen:8:12-8:18 args=["cc"]: deprecated
+--> severity-order.ozen:8
+ |     water: 100 cc
+ |            ^~~~~~
 warning PKG012 deprecated severity-order.ozen:9:12-9:18 args=["cc"]: deprecated
+--> severity-order.ozen:9
+ |     dashi: 100 cc @warn(deprecated)
+ |            ^~~~~~
 error LIN006 unended severity-order.ozen:11:18-11:27 args=["spareRice", "Rice"]: unended
+--> severity-order.ozen:11
+ |   let (bowlRice, spareRice) = split(rice, 100 g)
+ |                  ^~~~~~~~~
 warning LIN006 unended severity-order.ozen:12:21-12:33 args=["spareSprouts", "BeanSprouts"]: unended
+--> severity-order.ozen:12
+ |   let (bowlSprouts, spareSprouts) = split(beans, 100 g) @warn(unended)
+ |                     ^~~~~~~~~~~~
 error LIN006 unended severity-order.ozen:13:7-13:17 args=["washedRice", "Rice<surface has wet>"]: unended
+--> severity-order.ozen:13
+ |   let washedRice = wash(bowlRice)
+ |       ^~~~~~~~~~
 error LIN006 unended severity-order.ozen:14:7-14:20 args=["washedSprouts", "BeanSprouts<surface has wet>"]: unended
+--> severity-order.ozen:14
+ |   let washedSprouts = wash(bowlSprouts)
+ |       ^~~~~~~~~~~~~
 result error errors=5 warnings=3 infos=0
 exit 1

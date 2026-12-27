@@ -1,4 +1,10 @@
 info SCH009 criticalPath unused-allow.ozen:1:8-1:13 args=["1980 s"]: critical path
+--> unused-allow.ozen:1
+ | recipe gohan {
+ |        ^~~~~
 error SAF001 undercooked unused-allow.ozen:8:16-8:36 args=["Rice", "raw"]: undercooked
+--> unused-allow.ozen:8
+ |   let soaked = soak(washed, 30 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,3 +1,6 @@
 error SYN018 removedSyntax props-heating.ozen:6:5-6:12 args=["props.heating", "estimates"]: removed syntax
+--> props-heating.ozen:6
+ |     heating {
+ |     ^~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

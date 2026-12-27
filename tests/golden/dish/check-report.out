@@ -1,15 +1,48 @@
 info SCH009 criticalPath check-report.ozen:7:8-7:12 args=["960 s"]: critical path
+--> check-report.ozen:7
+ | recipe soup(servings: 2) -> CabbageSoup {
+ |        ^~~~
 error OZN901 hearty check-report.ozen:7:29-7:40: hearty
+--> check-report.ozen:7
+ | recipe soup(servings: 2) -> CabbageSoup {
+ |                             ^~~~~~~~~~~
 warning OZN902 filling check-report.ozen:7:29-7:40: filling
+--> check-report.ozen:7
+ | recipe soup(servings: 2) -> CabbageSoup {
+ |                             ^~~~~~~~~~~
 info SCH009 criticalPath check-report.ozen:16:6-16:12 args=["1020 s"]: critical path
+--> check-report.ozen:16
+ | menu dinner {
+ |      ^~~~~~
 result error errors=1 warnings=1 infos=2
 exit 1
 error OZN901 hearty check-report.ozen:7:29-7:40: hearty
+--> check-report.ozen:7
+ | recipe soup(servings: 2) -> CabbageSoup {
+ |                             ^~~~~~~~~~~
 warning OZN902 filling check-report.ozen:7:29-7:40: filling
+--> check-report.ozen:7
+ | recipe soup(servings: 2) -> CabbageSoup {
+ |                             ^~~~~~~~~~~
 info ASM007 provisionalValue check-report.ozen:13:16-13:52 args=["cut"]: provisional value
+--> check-report.ozen:13
+ |   let leaves = cabbage |> wash |> cut(style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue check-report.ozen:13:16-13:31 args=["wash"]: provisional value
+--> check-report.ozen:13
+ |   let leaves = cabbage |> wash |> cut(style: slice)
+ |                ^~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment check-report.ozen:16:6-16:12: unlimited equipment
+--> check-report.ozen:16
+ | menu dinner {
+ |      ^~~~~~
 info SCH009 criticalPath check-report.ozen:16:6-16:12 args=["1020 s"]: critical path
+--> check-report.ozen:16
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue check-report.ozen:20:5-20:42 args=["plate"]: provisional value
+--> check-report.ozen:20
+ |     plate perPerson on SoupBowl { small }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=1 infos=5
 exit 1

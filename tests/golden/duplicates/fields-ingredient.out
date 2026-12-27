@@ -1,15 +1,51 @@
 error NAM014 duplicateArgument fields-ingredient.ozen:5:3-5:38 args=["Leek", "axes"]: duplicate argument
+--> fields-ingredient.ozen:5
+ |   axes: doneness, form, surface, temp
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument fields-ingredient.ozen:6:3-6:20 args=["Leek", "axes"]: duplicate argument
+--> fields-ingredient.ozen:6
+ |   axes { doneness }
+ |   ^~~~~~~~~~~~~~~~~
 error TYP015 type fields-ingredient.ozen:6:3-6:7 args=["Names", "Section"]: type
+--> fields-ingredient.ozen:6
+ |   axes { doneness }
+ |   ^~~~
 error NAM014 duplicateArgument fields-ingredient.ozen:8:3-8:29 args=["Leek", "initial"]: duplicate argument
+--> fields-ingredient.ozen:8
+ |   initial: { temp: chilled }
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument fields-ingredient.ozen:10:3-10:18 args=["Leek", "leaves"]: duplicate argument
+--> fields-ingredient.ozen:10
+ |   leaves: rawMeat
+ |   ^~~~~~~~~~~~~~~
 error NAM014 duplicateArgument fields-ingredient.ozen:12:3-12:33 args=["Leek", "contains"]: duplicate argument
+--> fields-ingredient.ozen:12
+ |   contains: { Starch: 20..30 % }
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument fields-ingredient.ozen:14:3-14:20 args=["Leek", "structural"]: duplicate argument
+--> fields-ingredient.ozen:14
+ |   structural: false
+ |   ^~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument fields-ingredient.ozen:18:3-20:4 args=["Leek", "props"]: duplicate argument
+--> fields-ingredient.ozen:18
+ |   props {
+ |   ^~~~~~~
 warning EST006 duplicateEstimates fields-ingredient.ozen:24:3-26:4 args=["Leek"]: duplicate estimates
+--> fields-ingredient.ozen:24
+ |   estimates {
+ |   ^~~~~~~~~~~
 error NAM014 duplicateArgument fields-ingredient.ozen:24:3-26:4 args=["Leek", "estimates"]: duplicate argument
+--> fields-ingredient.ozen:24
+ |   estimates {
+ |   ^~~~~~~~~~~
 error NAM014 duplicateArgument fields-ingredient.ozen:30:3-32:4 args=["Leek", "parts"]: duplicate argument
+--> fields-ingredient.ozen:30
+ |   parts {
+ |   ^~~~~~~
 error NAM014 duplicateArgument fields-ingredient.ozen:34:3-34:26 args=["Leek", "meta"]: duplicate argument
+--> fields-ingredient.ozen:34
+ |   meta { note: "second" }
+ |   ^~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=11 warnings=1 infos=0
 exit 1

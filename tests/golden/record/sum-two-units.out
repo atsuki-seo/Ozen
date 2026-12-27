@@ -4,12 +4,33 @@ ir syrup
   %3 = op combine %1, %2 : Dashi, Sugar -> Mixture<contains Dashi, contains Sugar> 222.75..233.5 g with RawEdible [0 s]
   %4 = op simmer %3 time=300 s heat=low lid=none : Mixture<contains Dashi, contains Sugar> -> Mixture<contains Dashi<doneness: done>, contains Sugar> 222.75..233.5 g with RawEdible [HeatSource<stovetop>, Pot; 300 s; unattended]
 error REC004 positionMissing sum-two-units.ozen:2:8-2:13 args=["servings"]: position missing
+--> sum-two-units.ozen:2
+ | recipe syrup(servings: 1) {
+ |        ^~~~~
 error REC005 sourceMissing sum-two-units.ozen:2:8-2:13 args=["syrup"]: source missing
+--> sum-two-units.ozen:2
+ | recipe syrup(servings: 1) {
+ |        ^~~~~
 info SCH009 criticalPath sum-two-units.ozen:2:8-2:13 args=["300 s"]: critical path
+--> sum-two-units.ozen:2
+ | recipe syrup(servings: 1) {
+ |        ^~~~~
 error REC004 positionMissing sum-two-units.ozen:4:5-4:18 args=["dashi"]: position missing
+--> sum-two-units.ozen:4
+ |     dashi: 200 ml
+ |     ^~~~~~~~~~~~~
 error REC004 positionMissing sum-two-units.ozen:5:5-5:30 args=["sugar"]: position missing
+--> sum-two-units.ozen:5
+ |     sugar: Sugar 2 tbsp 1 tsp
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing sum-two-units.ozen:7:3-7:56 args=["simmer"]: position missing
+--> sum-two-units.ozen:7
+ |   let boiled = simmer([dashi, sugar], 5 min, heat: low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged sum-two-units.ozen:7:16-7:56 args=["simmer", "Dashi", "done"]: heating not judged
+--> sum-two-units.ozen:7
+ |   let boiled = simmer([dashi, sugar], 5 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=5 warnings=0 infos=2
 exit 1

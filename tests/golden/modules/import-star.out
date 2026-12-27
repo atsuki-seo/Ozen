@@ -1,3 +1,6 @@
 error SYN015 importStar import-star.ozen:1:17-1:19: import star
+--> import-star.ozen:1
+ | import std.units.*
+ |                 ^~
 result error errors=1 warnings=0 infos=0
 exit 1

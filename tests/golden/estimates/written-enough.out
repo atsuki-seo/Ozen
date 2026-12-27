@@ -1,4 +1,10 @@
 info SCH009 criticalPath written-enough.ozen:2:8-2:12 args=["6300 s"]: critical path
+--> written-enough.ozen:2
+ | recipe long {
+ |        ^~~~
 info SCH009 criticalPath written-enough.ozen:6:8-6:18 args=["780 s"]: critical path
+--> written-enough.ozen:6
+ | recipe atLowerEnd {
+ |        ^~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

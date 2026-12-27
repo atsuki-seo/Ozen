@@ -1,3 +1,6 @@
 info SCH009 criticalPath main.ozen:5:8-5:13 args=["180 s"]: critical path
+--> main.ozen:5
+ | recipe salad {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

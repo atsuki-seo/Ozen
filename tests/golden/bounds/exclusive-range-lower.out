@@ -1,3 +1,6 @@
 error SYN003 unexpectedToken exclusive-range-lower.ozen:1:45-1:46 args=["<"]: unexpected token
+--> exclusive-range-lower.ozen:1
+ | action steam(x: Food, time: Time in 0..1 min<..) -> x {
+ |                                             ^
 result error errors=1 warnings=0 infos=0
 exit 1

@@ -1,5 +1,14 @@
 error TYP013 axisValue allergen-kind-other-enum.ozen:3:34-3:37 args=["AllergenKind", "red"]: axis value
+--> allergen-kind-other-enum.ozen:3
+ | ingredient Bar : Grain, Allergen<red> {
+ |                                  ^~~
 info SCH009 criticalPath allergen-kind-other-enum.ozen:7:6-7:11 args=["60 s"]: critical path
+--> allergen-kind-other-enum.ozen:7
+ | menu lunch(people: 1) {
+ |      ^~~~~
 error SAF008 safetyUnknown allergen-kind-other-enum.ozen:8:13-8:26 args=["Bar", "TYP013"]: safety unknown
+--> allergen-kind-other-enum.ozen:8
+ |   let bar = buy Bar 1 pcs
+ |             ^~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

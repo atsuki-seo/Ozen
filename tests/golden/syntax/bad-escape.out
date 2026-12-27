@@ -1,3 +1,6 @@
 error SYN007 badEscape bad-escape.ozen:1:23-1:25 args=["\\q"]: bad escape
+--> bad-escape.ozen:1
+ | property label = "miso\qsoup"
+ |                       ^~
 result error errors=1 warnings=0 infos=0
 exit 1

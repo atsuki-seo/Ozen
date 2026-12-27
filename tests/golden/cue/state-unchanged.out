@@ -4,8 +4,17 @@ recipe boilingCarrot
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
   %2 = parboil(carrot, %1, 180 s, until: boiling) : Carrot<doneness: par, surface has soil> 1 pcs
 info SCH009 criticalPath state-unchanged.ozen:2:8-2:21 args=["780 s"]: critical path
+--> state-unchanged.ozen:2
+ | recipe boilingCarrot {
+ |        ^~~~~~~~~~~~~
 info EST016 heatingNotJudged state-unchanged.ozen:4:19-4:84 args=["parboil", "Carrot", "par"]: heating not judged
+--> state-unchanged.ozen:4
+ |   let parboiled = carrot |> parboil(boilWater(boilingWater), 3 min, until: boiling)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed state-unchanged.ozen:4:19-4:84 args=["Carrot"]: soil served
+--> state-unchanged.ozen:4
+ |   let parboiled = carrot |> parboil(boilWater(boilingWater), 3 min, until: boiling)
+ |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=2
 exit 1

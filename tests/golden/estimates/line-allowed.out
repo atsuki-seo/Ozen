@@ -1,3 +1,6 @@
 info SCH009 criticalPath line-allowed.ozen:2:8-2:17 args=["1200 s"]: critical path
+--> line-allowed.ozen:2
+ | recipe onionSoup {
+ |        ^~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

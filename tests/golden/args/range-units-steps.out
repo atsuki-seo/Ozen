@@ -4,6 +4,12 @@ recipe tamagoyaki
   %2 = fry(%1, 180..300 s) : Egg<doneness: done, shell: open> 1 pcs
   %3 = fry(%2, ?) : Egg<doneness: done, shell: open> 1 pcs
 info SCH009 criticalPath range-units-steps.ozen:2:8-2:18 args=["330 s"]: critical path
+--> range-units-steps.ozen:2
+ | recipe tamagoyaki {
+ |        ^~~~~~~~~~
 error TYP033 reversedRange range-units-steps.ozen:7:26-7:38 args=["5 min..3 min"]: reversed range
+--> range-units-steps.ozen:7
+ |   let again = fry(fried, 5 min..3 min)
+ |                          ^~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

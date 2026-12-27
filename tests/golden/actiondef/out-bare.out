@@ -3,5 +3,8 @@ recipe aired
   %1 = peel(onion) : Onion<skin: removed> 1 pcs
   %2 = air(%1) : Onion<skin: removed> 1 pcs
 info SCH009 criticalPath out-bare.ozen:6:8-6:13 args=["180 s"]: critical path
+--> out-bare.ozen:6
+ | recipe aired {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

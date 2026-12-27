@@ -1,36 +1,135 @@
 error REC004 positionMissing none-default.ozen:16:8-16:15 args=["servings"]: position missing
+--> none-default.ozen:16
+ | recipe steeped(servings: 2) {
+ |        ^~~~~~~
 error REC005 sourceMissing none-default.ozen:16:8-16:15 args=["steeped"]: source missing
+--> none-default.ozen:16
+ | recipe steeped(servings: 2) {
+ |        ^~~~~~~
 error REC004 positionMissing none-default.ozen:18:5-18:17 args=["milk"]: position missing
+--> none-default.ozen:18
+ |     milk: 200 ml
+ |     ^~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:19:5-19:16 args=["pork"]: position missing
+--> none-default.ozen:19
+ |     pork: 200 g
+ |     ^~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:20:5-20:18 args=["carrot"]: position missing
+--> none-default.ozen:20
+ |     carrot: 1 pcs
+ |     ^~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:21:5-21:17 args=["onion"]: position missing
+--> none-default.ozen:21
+ |     onion: 1 pcs
+ |     ^~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:22:5-22:19 args=["chicken"]: position missing
+--> none-default.ozen:22
+ |     chicken: 200 g
+ |     ^~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:24:3-24:32 args=["steep"]: position missing
+--> none-default.ozen:24
+ |   let left = steep(milk, 5 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged none-default.ozen:24:14-24:32 args=["steep", "Milk", "done"]: heating not judged
+--> none-default.ozen:24
+ |   let left = steep(milk, 5 min)
+ |              ^~~~~~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:25:3-25:72 args=["cut"]: position missing
+--> none-default.ozen:25
+ |   let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged none-default.ozen:25:17-25:72 args=["steep", "Pork", "done"]: heating not judged
+--> none-default.ozen:25
+ |   let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:26:3-26:63 args=["peel"]: position missing
+--> none-default.ozen:26
+ |   let ranged = warmMaybe(cut(peel(carrot), slice, size: 3 mm))
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument none-default.ozen:26:16-26:63 args=["warmMaybe", "time", "1 min"]: default argument
+--> none-default.ozen:26
+ |   let ranged = warmMaybe(cut(peel(carrot), slice, size: 3 mm))
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:27:3-27:57 args=["peel"]: position missing
+--> none-default.ozen:27
+ |   let tidied = tidy(cut(peel(onion), slice, size: 3 mm))
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument none-default.ozen:27:16-27:57 args=["tidy", "mode", "none"]: default argument
+--> none-default.ozen:27
+ |   let tidied = tidy(cut(peel(onion), slice, size: 3 mm))
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:28:3-28:91 args=["cut"]: position missing
+--> none-default.ozen:28
+ |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument none-default.ozen:28:15-28:91 args=["warmFor", "time", "none"]: default argument
+--> none-default.ozen:28
+ |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown none-default.ozen:28:15-28:91 args=["warmFor"]: duration unknown
+--> none-default.ozen:28
+ |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:29:3-29:43 args=["warmFor"]: position missing
+--> none-default.ozen:29
+ |   let untimed = warmFor(tidied, heat: low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument none-default.ozen:29:17-29:43 args=["warmFor", "time", "none"]: default argument
+--> none-default.ozen:29
+ |   let untimed = warmFor(tidied, heat: low)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:30:3-30:58 args=["mix"]: position missing
+--> none-default.ozen:30
+ |   let dish = mix([left, written, ranged, timed, untimed])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:39:8-39:14 args=["servings"]: position missing
+--> none-default.ozen:39
+ | recipe tinted(servings: 2) {
+ |        ^~~~~~
 error REC005 sourceMissing none-default.ozen:39:8-39:14 args=["tinted"]: source missing
+--> none-default.ozen:39
+ | recipe tinted(servings: 2) {
+ |        ^~~~~~
 info SCH009 criticalPath none-default.ozen:39:8-39:14 args=["600 s"]: critical path
+--> none-default.ozen:39
+ | recipe tinted(servings: 2) {
+ |        ^~~~~~
 error REC004 positionMissing none-default.ozen:41:5-41:17 args=["milk"]: position missing
+--> none-default.ozen:41
+ |     milk: 200 ml
+ |     ^~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:42:5-42:16 args=["pork"]: position missing
+--> none-default.ozen:42
+ |     pork: 200 g
+ |     ^~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:44:3-44:37 args=["tint"]: position missing
+--> none-default.ozen:44
+ |   let tintedMilk = tint(milk, 5 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged none-default.ozen:44:20-44:37 args=["tint", "Milk", "done"]: heating not judged
+--> none-default.ozen:44
+ |   let tintedMilk = tint(milk, 5 min)
+ |                    ^~~~~~~~~~~~~~~~~
 error REC002 defaultArgument none-default.ozen:44:20-44:37 args=["tint", "cover", "pale"]: default argument
+--> none-default.ozen:44
+ |   let tintedMilk = tint(milk, 5 min)
+ |                    ^~~~~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:45:3-45:55 args=["cut"]: position missing
+--> none-default.ozen:45
+ |   let rested = steepRest(cut(pork, slice, size: 3 mm))
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument none-default.ozen:45:16-45:55 args=["steepRest", "time", "5 min"]: default argument
+--> none-default.ozen:45
+ |   let rested = steepRest(cut(pork, slice, size: 3 mm))
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing none-default.ozen:46:3-46:39 args=["mix"]: position missing
+--> none-default.ozen:46
+ |   let dish = mix([tintedMilk, rested])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath none-default.ozen:48:6-48:12 args=["960 s"]: critical path
+--> none-default.ozen:48
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=27 warnings=1 infos=5
 exit 1

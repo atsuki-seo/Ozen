@@ -1,3 +1,6 @@
 info SCH009 criticalPath evaporation-per-step.ozen:2:8-2:16 args=["24300 s"]: critical path
+--> evaporation-per-step.ozen:2
+ | recipe twoSteps {
+ |        ^~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

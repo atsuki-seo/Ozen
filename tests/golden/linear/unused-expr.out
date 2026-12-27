@@ -1,4 +1,10 @@
 info SCH009 criticalPath unused-expr.ozen:1:8-1:16 args=["780 s"]: critical path
+--> unused-expr.ozen:1
+ | recipe misoSoup {
+ |        ^~~~~~~~
 error LIN006 unended unused-expr.ozen:7:3-7:25 args=["cut(tofu, dice, 15 mm)", "Tofu<form: pieces(dice, 15 mm)>"]: unended
+--> unused-expr.ozen:7
+ |   cut(tofu, dice, 15 mm)
+ |   ^~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

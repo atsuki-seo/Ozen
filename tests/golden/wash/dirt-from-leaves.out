@@ -8,6 +8,12 @@ schedule porkAndCabbage level=2 cooks=1
   780..810 (786) %4 discard by cook1
   total 810
 info SCH006 washInserted dirt-from-leaves.ozen:30:24-30:37 args=["board#1", "rawMeat"]: wash inserted
+--> dirt-from-leaves.ozen:30
+ |   let choppedCabbage = chop(cabbage)
+ |                        ^~~~~~~~~~~~~
 info SCH006 washInserted dirt-from-leaves.ozen:31:16-31:38 args=["pan#1", "oil"]: wash inserted
+--> dirt-from-leaves.ozen:31
+ |   let warmed = warmUp(choppedCabbage)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

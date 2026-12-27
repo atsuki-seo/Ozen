@@ -1,49 +1,178 @@
 info SCH009 criticalPath soil-served.ozen:18:8-18:13 args=["60 s"]: critical path
+--> soil-served.ozen:18
+ | recipe ended {
+ |        ^~~~~
 error SAF007 soilServed soil-served.ozen:20:15-20:30 args=["Radish"]: soil served
+--> soil-served.ozen:20
+ |   let dirty = radish |> muddy
+ |               ^~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:22:8-22:14 args=["120 s"]: critical path
+--> soil-served.ozen:22
+ | recipe plated(servings: Count = 1) {
+ |        ^~~~~~
 error SAF007 soilServed soil-served.ozen:26:36-26:41 args=["Radish"]: soil served
+--> soil-served.ozen:26
+ |     plate perPerson on FlatPlate { dirty }
+ |                                    ^~~~~
 info SCH009 criticalPath soil-served.ozen:29:8-29:16 args=["120 s"]: critical path
+--> soil-served.ozen:29
+ | recipe scrubbed {
+ |        ^~~~~~~~
 info SCH009 criticalPath soil-served.ozen:33:8-33:13 args=["240 s"]: critical path
+--> soil-served.ozen:33
+ | recipe mixed {
+ |        ^~~~~
 error SAF007 soilServed soil-served.ozen:38:14-38:61 args=["Radish"]: soil served
+--> soil-served.ozen:38
+ |   let both = mix([first |> muddy |> scrub, second |> muddy])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:40:8-40:15 args=["60 s"]: critical path
+--> soil-served.ozen:40
+ | recipe allowed {
+ |        ^~~~~~~
 error SAF007 soilServed soil-served.ozen:42:15-42:30 args=["Radish"]: soil served
+--> soil-served.ozen:42
+ |   let dirty = radish |> muddy @allow(soilServed)
+ |               ^~~~~~~~~~~~~~~
 info SAF002 fixedSeverity soil-served.ozen:42:31-42:49 args=["soilServed"]: fixed severity
+--> soil-served.ozen:42
+ |   let dirty = radish |> muddy @allow(soilServed)
+ |                               ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:44:8-44:14 args=["60 s"]: critical path
+--> soil-served.ozen:44
+ | recipe warned {
+ |        ^~~~~~
 error SAF007 soilServed soil-served.ozen:46:15-46:30 args=["Radish"]: soil served
+--> soil-served.ozen:46
+ |   let dirty = radish |> muddy @warn(soilServed)
+ |               ^~~~~~~~~~~~~~~
 info SAF002 fixedSeverity soil-served.ozen:46:31-46:48 args=["soilServed"]: fixed severity
+--> soil-served.ozen:46
+ |   let dirty = radish |> muddy @warn(soilServed)
+ |                               ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:48:8-48:20 args=["180 s"]: critical path
+--> soil-served.ozen:48
+ | recipe carrotSticks {
+ |        ^~~~~~~~~~~~
 error SAF007 soilServed soil-served.ozen:50:16-50:45 args=["Carrot"]: soil served
+--> soil-served.ozen:50
+ |   let sticks = carrot |> cut(rollCut, 20 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:52:8-52:16 args=["1260 s"]: critical path
+--> soil-served.ozen:52
+ | recipe potatoes(servings: Count = 1) {
+ |        ^~~~~~~~
 warning EST013 shortHeating soil-served.ozen:54:16-54:40 args=["simmer", "Potato", "1200 s", "1695..3960 s"]: short heating
+--> soil-served.ozen:54
+ |   let boiled = potato |> simmer(20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed soil-served.ozen:56:36-56:42 args=["Potato"]: soil served
+--> soil-served.ozen:56
+ |     plate perPerson on FlatPlate { boiled }
+ |                                    ^~~~~~
 info SCH009 criticalPath soil-served.ozen:59:8-59:20 args=["360 s"]: critical path
+--> soil-served.ozen:59
+ | recipe washedSticks {
+ |        ^~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:63:8-63:13 args=["480 s"]: critical path
+--> soil-served.ozen:63
+ | recipe salad {
+ |        ^~~~~
 error SAF007 soilServed soil-served.ozen:68:16-68:92 args=["Carrot"]: soil served
+--> soil-served.ozen:68
+ |   let tossed = mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=8 warnings=1 infos=12
 exit 1
 info SAF002 fixedSeverity soil-served.ozen:1:1-1:1 args=["soilServed"]: fixed severity
+--> soil-served.ozen:1
+ | // args: check
+ | ^
 info SCH009 criticalPath soil-served.ozen:18:8-18:13 args=["60 s"]: critical path
+--> soil-served.ozen:18
+ | recipe ended {
+ |        ^~~~~
 error SAF007 soilServed soil-served.ozen:20:15-20:30 args=["Radish"]: soil served
+--> soil-served.ozen:20
+ |   let dirty = radish |> muddy
+ |               ^~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:22:8-22:14 args=["120 s"]: critical path
+--> soil-served.ozen:22
+ | recipe plated(servings: Count = 1) {
+ |        ^~~~~~
 error SAF007 soilServed soil-served.ozen:26:36-26:41 args=["Radish"]: soil served
+--> soil-served.ozen:26
+ |     plate perPerson on FlatPlate { dirty }
+ |                                    ^~~~~
 info SCH009 criticalPath soil-served.ozen:29:8-29:16 args=["120 s"]: critical path
+--> soil-served.ozen:29
+ | recipe scrubbed {
+ |        ^~~~~~~~
 info SCH009 criticalPath soil-served.ozen:33:8-33:13 args=["240 s"]: critical path
+--> soil-served.ozen:33
+ | recipe mixed {
+ |        ^~~~~
 error SAF007 soilServed soil-served.ozen:38:14-38:61 args=["Radish"]: soil served
+--> soil-served.ozen:38
+ |   let both = mix([first |> muddy |> scrub, second |> muddy])
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:40:8-40:15 args=["60 s"]: critical path
+--> soil-served.ozen:40
+ | recipe allowed {
+ |        ^~~~~~~
 error SAF007 soilServed soil-served.ozen:42:15-42:30 args=["Radish"]: soil served
+--> soil-served.ozen:42
+ |   let dirty = radish |> muddy @allow(soilServed)
+ |               ^~~~~~~~~~~~~~~
 info SAF002 fixedSeverity soil-served.ozen:42:31-42:49 args=["soilServed"]: fixed severity
+--> soil-served.ozen:42
+ |   let dirty = radish |> muddy @allow(soilServed)
+ |                               ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:44:8-44:14 args=["60 s"]: critical path
+--> soil-served.ozen:44
+ | recipe warned {
+ |        ^~~~~~
 error SAF007 soilServed soil-served.ozen:46:15-46:30 args=["Radish"]: soil served
+--> soil-served.ozen:46
+ |   let dirty = radish |> muddy @warn(soilServed)
+ |               ^~~~~~~~~~~~~~~
 info SAF002 fixedSeverity soil-served.ozen:46:31-46:48 args=["soilServed"]: fixed severity
+--> soil-served.ozen:46
+ |   let dirty = radish |> muddy @warn(soilServed)
+ |                               ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:48:8-48:20 args=["180 s"]: critical path
+--> soil-served.ozen:48
+ | recipe carrotSticks {
+ |        ^~~~~~~~~~~~
 error SAF007 soilServed soil-served.ozen:50:16-50:45 args=["Carrot"]: soil served
+--> soil-served.ozen:50
+ |   let sticks = carrot |> cut(rollCut, 20 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:52:8-52:16 args=["1260 s"]: critical path
+--> soil-served.ozen:52
+ | recipe potatoes(servings: Count = 1) {
+ |        ^~~~~~~~
 warning EST013 shortHeating soil-served.ozen:54:16-54:40 args=["simmer", "Potato", "1200 s", "1695..3960 s"]: short heating
+--> soil-served.ozen:54
+ |   let boiled = potato |> simmer(20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed soil-served.ozen:56:36-56:42 args=["Potato"]: soil served
+--> soil-served.ozen:56
+ |     plate perPerson on FlatPlate { boiled }
+ |                                    ^~~~~~
 info SCH009 criticalPath soil-served.ozen:59:8-59:20 args=["360 s"]: critical path
+--> soil-served.ozen:59
+ | recipe washedSticks {
+ |        ^~~~~~~~~~~~
 info SCH009 criticalPath soil-served.ozen:63:8-63:13 args=["480 s"]: critical path
+--> soil-served.ozen:63
+ | recipe salad {
+ |        ^~~~~
 error SAF007 soilServed soil-served.ozen:68:16-68:92 args=["Carrot"]: soil served
+--> soil-served.ozen:68
+ |   let tossed = mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=8 warnings=1 infos=13
 exit 1

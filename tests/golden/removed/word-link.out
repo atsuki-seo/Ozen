@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-link.ozen:6:18-6:21 args=["<->", "none"]: removed syntax
+--> word-link.ozen:6
+ |   let linked = 1 <-> 2
+ |                  ^~~
 error SYN003 unexpectedToken word-link.ozen:7:7-7:8 args=["="]: unexpected token
+--> word-link.ozen:7
+ |   let = onion
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

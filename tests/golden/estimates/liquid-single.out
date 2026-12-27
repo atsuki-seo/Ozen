@@ -1,8 +1,20 @@
 info SCH009 criticalPath liquid-single.ozen:3:8-3:16 args=["660 s"]: critical path
+--> liquid-single.ozen:3
+ | recipe hotWater {
+ |        ^~~~~~~~
 error TYP014 vesselLiquid liquid-single.ozen:7:36-7:42 args=["boiled", "FlatPlate"]: vessel liquid
+--> liquid-single.ozen:7
+ |     plate perPerson on FlatPlate { boiled }
+ |                                    ^~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1
 info SCH009 criticalPath liquid-single.ozen:3:8-3:16 args=["660 s"]: critical path
+--> liquid-single.ozen:3
+ | recipe hotWater {
+ |        ^~~~~~~~
 error TYP014 vesselLiquid liquid-single.ozen:7:36-7:42 args=["boiled", "FlatPlate"]: vessel liquid
+--> liquid-single.ozen:7
+ |     plate perPerson on FlatPlate { boiled }
+ |                                    ^~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

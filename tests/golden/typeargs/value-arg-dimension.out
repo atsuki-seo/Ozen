@@ -1,10 +1,34 @@
 error TYP001 dimension value-arg-dimension.ozen:1:45-1:50 args=["Mass", "Length"]: dimension
+--> value-arg-dimension.ozen:1
+ | action heavyDice(x: Food<form: pieces(dice, 30 kg)>) -> x { takes 0 s; waits: true }
+ |                                             ^~~~~
 error TYP001 dimension value-arg-dimension.ozen:2:52-2:57 args=["Length", "Time"]: dimension
+--> value-arg-dimension.ozen:2
+ | action soakedFar(x: Rice<hydration: soaked(time >= 30 mm)>) -> x { takes 0 s; waits: true }
+ |                                                    ^~~~~
 error TYP001 dimension value-arg-dimension.ozen:3:52-3:56 args=["Volume", "Time"]: dimension
+--> value-arg-dimension.ozen:3
+ | action soakedNamed(x: Rice<hydration: soaked(time: 2 ml)>) -> x { takes 0 s; waits: true }
+ |                                                    ^~~~
 error TYP001 dimension value-arg-dimension.ozen:5:47-5:52 args=["Time", "Length"]: dimension
+--> value-arg-dimension.ozen:5
+ | action press(x: Food) -> x<form: pieces(dice, 2 min)> { takes 1 min }
+ |                                               ^~~~~
 error TYP001 dimension value-arg-dimension.ozen:6:46-6:50 args=["Length", "Time"]: dimension
+--> value-arg-dimension.ozen:6
+ | action steep(x: Food) -> x<hydration: soaked(5 mm)> { takes 1 min }
+ |                                              ^~~~
 info SCH009 criticalPath value-arg-dimension.ozen:7:8-7:15 args=["180 s"]: critical path
+--> value-arg-dimension.ozen:7
+ | recipe weighed -> Carrot<form: pieces(size: 3 g)> {
+ |        ^~~~~~~
 error TYP001 dimension value-arg-dimension.ozen:7:45-7:48 args=["Mass", "Length"]: dimension
+--> value-arg-dimension.ozen:7
+ | recipe weighed -> Carrot<form: pieces(size: 3 g)> {
+ |                                             ^~~
 error SAF007 soilServed value-arg-dimension.ozen:9:16-9:40 args=["Carrot"]: soil served
+--> value-arg-dimension.ozen:9
+ |   let pieces = cut(carrot, style: dice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=7 warnings=0 infos=1
 exit 1

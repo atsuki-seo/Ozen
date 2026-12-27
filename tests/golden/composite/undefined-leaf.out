@@ -1,11 +1,35 @@
 info SCH009 criticalPath undefined-leaf.ozen:7:8-7:19 args=["990 s"]: critical path
+--> undefined-leaf.ozen:7
+ | recipe unknownItem {
+ |        ^~~~~~~~~~~
 error SAF008 safetyUnknown undefined-leaf.ozen:10:5-10:19 args=["Foo", "NAM001"]: safety unknown
+--> undefined-leaf.ozen:10
+ |     foo: Foo 100 g
+ |     ^~~~~~~~~~~~~~
 error NAM001 undefined undefined-leaf.ozen:10:10-10:13 args=["Foo"]: undefined
-error NAM001 undefined undefined-leaf.ozen:11:5-11:8 args=["Bar"]: undefined
+--> undefined-leaf.ozen:10
+ |     foo: Foo 100 g
+ |          ^~~
+error NAM001 undefined undefined-leaf.ozen:11:5-11:8 args=["Bar", "par"]: undefined
+--> undefined-leaf.ozen:11
+ |     bar: 100 g
+ |     ^~~
 error SAF008 safetyUnknown undefined-leaf.ozen:11:5-11:15 args=["Bar", "NAM001"]: safety unknown
+--> undefined-leaf.ozen:11
+ |     bar: 100 g
+ |     ^~~~~~~~~~
 info EST016 heatingNotJudged undefined-leaf.ozen:14:21-14:64 args=["boil", "Onion", "done"]: heating not judged
-error LIN001 doubleUse undefined-leaf.ozen:15:24-15:27 args=["foo"]: double use
-error LIN001 doubleUse undefined-leaf.ozen:17:12-17:15 args=["bar"]: double use
+--> undefined-leaf.ozen:14
+ |   discard(doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]))
+ |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error LIN001 doubleUse undefined-leaf.ozen:15:24-15:27 args=["foo"] firstUse undefined-leaf.ozen:14:66-14:69: double use
+--> undefined-leaf.ozen:15
+ |   let mixed = combine([foo, bar])
+ |                        ^~~
+error LIN001 doubleUse undefined-leaf.ozen:17:12-17:15 args=["bar"] firstUse undefined-leaf.ozen:15:29-15:32: double use
+--> undefined-leaf.ozen:17
+ |   doneOnly(bar)
+ |            ^~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=6 warnings=0 infos=2
 exit 1

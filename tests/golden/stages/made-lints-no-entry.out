@@ -1,10 +1,34 @@
 info SCH009 criticalPath made-lints-no-entry.ozen:2:8-2:12 args=["360 s"]: critical path
+--> made-lints-no-entry.ozen:2
+ | recipe side(servings: Count) {
+ |        ^~~~
 error TYP020 servingsUnknown made-lints-no-entry.ozen:4:16-4:33: servings unknown
+--> made-lints-no-entry.ozen:4
+ |     rice: Rice 100 g per serving
+ |                ^~~~~~~~~~~~~~~~~
 error LIN006 unended made-lints-no-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"]: unended
+--> made-lints-no-entry.ozen:9
+ |   let extra = wash(egg)
+ |       ^~~~~
 error SAF001 undercooked made-lints-no-entry.ozen:10:13-10:19 args=["Rice", "raw"]: undercooked
+--> made-lints-no-entry.ozen:10
+ |   let out = rinsed
+ |             ^~~~~~
 info SCH009 criticalPath made-lints-no-entry.ozen:12:8-12:17 args=["180 s"]: critical path
+--> made-lints-no-entry.ozen:12
+ | recipe plainSide(servings: Count = 2) {
+ |        ^~~~~~~~~
 error LIN006 unended made-lints-no-entry.ozen:15:5-15:8 args=["egg", "Egg"]: unended
+--> made-lints-no-entry.ozen:15
+ |     egg: 1 pcs
+ |     ^~~
 error SAF001 undercooked made-lints-no-entry.ozen:17:16-17:26 args=["Rice", "raw"]: undercooked
+--> made-lints-no-entry.ozen:17
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 info SCH009 criticalPath made-lints-no-entry.ozen:19:6-19:12 args=["420 s"]: critical path
+--> made-lints-no-entry.ozen:19
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 result error errors=5 warnings=0 infos=3
 exit 1

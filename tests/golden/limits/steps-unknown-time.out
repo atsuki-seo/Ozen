@@ -1,4 +1,10 @@
 warning SCH012 durationUnknown steps-unknown-time.ozen:10:14-10:55 args=["simmer"]: duration unknown
+--> steps-unknown-time.ozen:10
+ |   let soft = simmer([sliced], until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error MAC001 fuelExhausted steps-unknown-time.ozen:12:6-12:12 args=["100"]: fuel exhausted
+--> steps-unknown-time.ozen:12
+ | menu dinner {
+ |      ^~~~~~
 result error errors=1 warnings=1 infos=0
 exit 1

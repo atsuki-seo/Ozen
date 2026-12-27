@@ -1,12 +1,39 @@
 info EST007 estimatesOverride wait-menu.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: estimates override
+--> wait-menu.ozen:2
+ | property waitLimit = 2 h
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath wait-menu.ozen:3:8-3:15 args=["480 s"]: critical path
+--> wait-menu.ozen:3
+ | recipe karaage {
+ |        ^~~~~~~
 info SCH009 criticalPath wait-menu.ozen:7:6-7:12 args=["11340 s"]: critical path
+--> wait-menu.ozen:7
+ | menu rested {
+ |      ^~~~~~
 warning EST014 hazardWait wait-menu.ozen:9:16-9:32 args=["Chicken", "10800 s", "7200 s"]: hazard wait
+--> wait-menu.ozen:9
+ |   let cooled = rest(fried, 3 h)
+ |                ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath wait-menu.ozen:14:6-14:11 args=["540 s"]: critical path
+--> wait-menu.ozen:14
+ | menu early {
+ |      ^~~~~
 info SCH008 longWait wait-menu.ozen:21:36-21:42 args=["second", "10860 s"]: long wait
+--> wait-menu.ozen:21
+ |     plate perPerson on FlatPlate { second }
+ |                                    ^~~~~~
 info SCH009 criticalPath wait-menu.ozen:24:8-24:18 args=["11280 s"]: critical path
+--> wait-menu.ozen:24
+ | recipe viaCombine {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath wait-menu.ozen:31:8-31:21 args=["5880 s"]: critical path
+--> wait-menu.ozen:31
+ | recipe restedKaraage -> Food {
+ |        ^~~~~~~~~~~~~
 info SCH009 criticalPath wait-menu.ozen:36:6-36:13 args=["11340 s"]: critical path
+--> wait-menu.ozen:36
+ | menu viaMake {
+ |      ^~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=1 infos=8
 exit 0

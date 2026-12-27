@@ -1,3 +1,6 @@
 error NAM010 noEntry no-entry.ozen:1:1-1:1: no entry
+--> no-entry.ozen:1
+ | // args: debug entry
+ | ^
 result error errors=1 warnings=0 infos=0
 exit 1

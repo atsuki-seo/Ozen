@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-quote.ozen:6:3-6:8 args=["quote", "action with steps"]: removed syntax
+--> word-quote.ozen:6
+ |   quote {
+ |   ^~~~~
 error SYN003 unexpectedToken word-quote.ozen:9:7-9:8 args=["="]: unexpected token
+--> word-quote.ozen:9
+ |   let = rice
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

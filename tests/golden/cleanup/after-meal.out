@@ -7,5 +7,8 @@ schedule dinner level=2 cooks=2
   serve main at 120
   total 270
 info ASM007 provisionalValue after-meal.ozen:27:5-27:48 args=["plate"]: provisional value
+--> after-meal.ozen:27
+ |     plate perPerson on FlatPlate { saladPlate }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

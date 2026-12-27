@@ -1,7 +1,22 @@
 info ASM009 notEvaluated made-skip.ozen:28:3-28:37 args=["kitchen.stove.burners"] via made-skip.ozen:64:16-64:40: not evaluated
+--> made-skip.ozen:28
+ |   let number = kitchen.stove.burners
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent made-skip.ozen:28:16-28:37 args=["kitchen.stove.burners"] via made-skip.ozen:64:16-64:40: kitchen dependent
+--> made-skip.ozen:28
+ |   let number = kitchen.stove.burners
+ |                ^~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating made-skip.ozen:62:6-62:12 args=["broken"]: no plating
+--> made-skip.ozen:62
+ | menu broken(people: 2) {
+ |      ^~~~~~
 info ASM004 unlimitedEquipment made-skip.ozen:62:6-62:12: unlimited equipment
+--> made-skip.ozen:62
+ | menu broken(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath made-skip.ozen:62:6-62:12 args=["0 s"]: critical path
+--> made-skip.ozen:62
+ | menu broken(people: 2) {
+ |      ^~~~~~
 result ok errors=0 warnings=0 infos=5
 exit 0

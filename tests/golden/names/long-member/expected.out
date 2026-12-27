@@ -9,9 +9,24 @@ recipe salad
   leaf : Lettuce 1 pcs
   %1 = tear(leaf) : Lettuce<form: pieces(biteSize)> 1 pcs
 info ASM002 noPlating main.ozen:2:6-2:12 args=["dinner"]: no plating
+--> main.ozen:2
+ | menu dinner {
+ |      ^~~~~~
 info ASM004 unlimitedEquipment main.ozen:2:6-2:12: unlimited equipment
+--> main.ozen:2
+ | menu dinner {
+ |      ^~~~~~
 info SCH009 criticalPath main.ozen:2:6-2:12 args=["150 s"]: critical path
+--> main.ozen:2
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue main.ozen:4:3-4:17 args=["discard"]: provisional value
+--> main.ozen:4
+ |   discard(first)
+ |   ^~~~~~~~~~~~~~
 info ASM007 provisionalValue pantryxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.ozen:11:14-11:26 args=["tear"]: provisional value
+--> pantryxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.ozen:11
+ |   let torn = leaf |> tear
+ |              ^~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=5
 exit 0

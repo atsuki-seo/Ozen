@@ -7,6 +7,12 @@ ir stock
   %6 = op bringToBoil %5 : Stock -> Stock<heat: boiling> 100 g [60 s]
   %7 = op heatUp %6 : Stock<heat: boiling> -> Stock<heat: hot> 100 g [60 s]
 info NAM006 localOverride level-effect-lower.ozen:10:1-10:58 args=["freeze", "std.prelude"]: local override
+--> level-effect-lower.ozen:10
+ | action freeze(x: Food) -> x<heat: frozen> { takes 1 min }
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath level-effect-lower.ozen:12:8-12:13 args=["150 s"]: critical path
+--> level-effect-lower.ozen:12
+ | recipe stock(servings: 1) {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

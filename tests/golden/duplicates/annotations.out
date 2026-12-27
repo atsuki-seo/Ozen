@@ -1,75 +1,282 @@
 error NAM014 duplicateArgument annotations.ozen:7:39-7:50 args=["dl", "deprecated"]: duplicate argument
+--> annotations.ozen:7
+ | unit dl : Volume = 100 ml @deprecated @deprecated
+ |                                       ^~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:8:33-8:37 args=["Glaze", "cue"]: duplicate argument
+--> annotations.ozen:8
+ | enum Glaze { shiny, dull } @cue @cue
+ |                                 ^~~~
 error NAM014 duplicateArgument annotations.ozen:10:37-10:52 args=["flames", "needs"]: duplicate argument
+--> annotations.ozen:10
+ |   flames: Count = 1 @needs(kitchen) @needs(kitchen)
+ |                                     ^~~~~~~~~~~~~~~
 info NAM006 localOverride annotations.ozen:12:1-12:74 args=["afterSticky", "std.prelude"]: local override
+--> annotations.ozen:12
+ | rule afterSticky after Sticky: rinse, wash before RawEdible @fixed @fixed
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:12:68-12:74 args=["afterSticky", "fixed"]: duplicate argument
+--> annotations.ozen:12
+ | rule afterSticky after Sticky: rinse, wash before RawEdible @fixed @fixed
+ |                                                                    ^~~~~~
 error NAM014 duplicateArgument annotations.ozen:13:57-13:68 args=["glaze", "unattended"]: duplicate argument
+--> annotations.ozen:13
+ | action glaze(x: Food) -> x<surface has wet> @unattended @unattended {
+ |                                                         ^~~~~~~~~~~
 info SCH009 criticalPath annotations.ozen:17:8-17:14 args=["300 s"]: critical path
+--> annotations.ozen:17
+ | recipe glazed(servings: 1) @vessel(Bowl) @vessel(FlatPlate) @lines(heading: 1, step: 2) @lines(heading: 1)
+ |        ^~~~~~
 error NAM014 duplicateArgument annotations.ozen:17:42-17:60 args=["glazed", "vessel"]: duplicate argument
+--> annotations.ozen:17
+ | recipe glazed(servings: 1) @vessel(Bowl) @vessel(FlatPlate) @lines(heading: 1, step: 2) @lines(heading: 1)
+ |                                          ^~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:17:89-17:107 args=["glazed", "lines"]: duplicate argument
+--> annotations.ozen:17
+ | recipe glazed(servings: 1) @vessel(Bowl) @vessel(FlatPlate) @lines(heading: 1, step: 2) @lines(heading: 1)
+ |                                                                                         ^~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:18:34-18:64 args=["glazed", "source"]: duplicate argument
+--> annotations.ozen:18
+ |   @source(kitchenNotes, step: 1) @source(kitchenNotes, step: 1)
+ |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:19:39-19:91 args=["glazed", "notRecorded"]: duplicate argument
+--> annotations.ozen:19
+ |   @notRecorded(step: 2, kind: advice) @notRecorded(step: 2, kind: advice, reason: "again")
+ |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:20:23-20:43 args=["glazed", "serveWithin"]: duplicate argument
+--> annotations.ozen:20
+ |   @serveWithin(5 min) @serveWithin(10 min) {
+ |                       ^~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:22:58-22:94 args=["carrot", "supplied"]: duplicate argument
+--> annotations.ozen:22
+ |     carrot: 1 pcs @supplied(ingredient, reason: "added") @supplied(amount, reason: "a guess")
+ |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:25:51-25:63 args=["glazedCarrot", "group"]: duplicate argument
+--> annotations.ozen:25
+ |   let glazedCarrot = carrot |> glaze @group(prep) @group(prep) @useWithin(5 min) @useWithin(10 min)
+ |                                                   ^~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:25:82-25:100 args=["glazedCarrot", "useWithin"]: duplicate argument
+--> annotations.ozen:25
+ |   let glazedCarrot = carrot |> glaze @group(prep) @group(prep) @useWithin(5 min) @useWithin(10 min)
+ |                                                                                  ^~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:26:21-26:36 args=["glazedCarrot", "allow"]: duplicate argument
+--> annotations.ozen:26
+ |     @allow(unended) @allow(unended)
+ |                     ^~~~~~~~~~~~~~~
 warning EST013 shortHeating annotations.ozen:27:16-27:37 args=["simmer", "Potato", "300 s", "1695..3960 s"]: short heating
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |                ^~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed annotations.ozen:27:16-27:37 args=["Potato"]: soil served
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |                ^~~~~~~~~~~~~~~~~~~~~
 error TYP017 annotationTarget annotations.ozen:27:38-27:49 args=["sameVessel"]: annotation target
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |                                      ^~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:27:50-27:61 args=["boiled", "sameVessel"]: duplicate argument
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |                                                  ^~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:28:43-28:53 args=["rinsed", "newVessel"]: duplicate argument
+--> annotations.ozen:28
+ |   let rinsed = boiled |> rinse @newVessel @newVessel
+ |                                           ^~~~~~~~~~
 error TYP017 annotationTarget annotations.ozen:29:31-29:42 args=["sameVessel"]: annotation target
+--> annotations.ozen:29
+ |   let peeled = rinsed |> peel @sameVessel @newVessel
+ |                               ^~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:29:43-29:53 args=["peeled", "newVessel"]: duplicate argument
+--> annotations.ozen:29
+ |   let peeled = rinsed |> peel @sameVessel @newVessel
+ |                                           ^~~~~~~~~~
 info SCH009 criticalPath annotations.ozen:31:6-31:11 args=["360 s"]: critical path
+--> annotations.ozen:31
+ | menu lunch {
+ |      ^~~~~
 error NAM014 duplicateArgument annotations.ozen:34:59-34:79 args=["plate", "keepWarm"]: duplicate argument
+--> annotations.ozen:34
+ |     plate perPerson on Bowl { dish } @keepWarm(on: Stove) @keepWarm(on: Stove)
+ |                                                           ^~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:37:59-37:67 args=["plate", "chilled"]: duplicate argument
+--> annotations.ozen:37
+ |     plate perPerson on Bowl { buy Tomato 1 pcs } @chilled @chilled
+ |                                                           ^~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:40:58-40:65 args=["plate", "frozen"]: duplicate argument
+--> annotations.ozen:40
+ |     plate perPerson on Bowl { buy Banana 1 pcs } @frozen @frozen
+ |                                                          ^~~~~~~
 error NAM014 duplicateArgument annotations.ozen:43:61-43:68 args=["plate", "frozen"]: duplicate argument
+--> annotations.ozen:43
+ |     plate perPerson on Bowl { buy Lettuce 50 g } @whileWarm @frozen
+ |                                                             ^~~~~~~
 error NAM014 duplicateArgument annotations.ozen:46:70-46:78 args=["plate", "chilled"]: duplicate argument
+--> annotations.ozen:46
+ |     plate perPerson on Bowl { buy Lettuce 60 g } @serveWithin(5 min) @chilled
+ |                                                                      ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=25 warnings=1 infos=3
 exit 1
 error NAM014 duplicateArgument annotations.ozen:7:39-7:50 args=["dl", "deprecated"]: duplicate argument
+--> annotations.ozen:7
+ | unit dl : Volume = 100 ml @deprecated @deprecated
+ |                                       ^~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:8:33-8:37 args=["Glaze", "cue"]: duplicate argument
+--> annotations.ozen:8
+ | enum Glaze { shiny, dull } @cue @cue
+ |                                 ^~~~
 error NAM014 duplicateArgument annotations.ozen:10:37-10:52 args=["flames", "needs"]: duplicate argument
+--> annotations.ozen:10
+ |   flames: Count = 1 @needs(kitchen) @needs(kitchen)
+ |                                     ^~~~~~~~~~~~~~~
 info NAM006 localOverride annotations.ozen:12:1-12:74 args=["afterSticky", "std.prelude"]: local override
+--> annotations.ozen:12
+ | rule afterSticky after Sticky: rinse, wash before RawEdible @fixed @fixed
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:12:68-12:74 args=["afterSticky", "fixed"]: duplicate argument
+--> annotations.ozen:12
+ | rule afterSticky after Sticky: rinse, wash before RawEdible @fixed @fixed
+ |                                                                    ^~~~~~
 error NAM014 duplicateArgument annotations.ozen:13:57-13:68 args=["glaze", "unattended"]: duplicate argument
+--> annotations.ozen:13
+ | action glaze(x: Food) -> x<surface has wet> @unattended @unattended {
+ |                                                         ^~~~~~~~~~~
 error REC007 uncoveredLine annotations.ozen:17:8-17:14 args=["heading", "1"]: uncovered line
+--> annotations.ozen:17
+ | recipe glazed(servings: 1) @vessel(Bowl) @vessel(FlatPlate) @lines(heading: 1, step: 2) @lines(heading: 1)
+ |        ^~~~~~
 info SCH009 criticalPath annotations.ozen:17:8-17:14 args=["300 s"]: critical path
+--> annotations.ozen:17
+ | recipe glazed(servings: 1) @vessel(Bowl) @vessel(FlatPlate) @lines(heading: 1, step: 2) @lines(heading: 1)
+ |        ^~~~~~
 error NAM014 duplicateArgument annotations.ozen:17:42-17:60 args=["glazed", "vessel"]: duplicate argument
+--> annotations.ozen:17
+ | recipe glazed(servings: 1) @vessel(Bowl) @vessel(FlatPlate) @lines(heading: 1, step: 2) @lines(heading: 1)
+ |                                          ^~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:17:89-17:107 args=["glazed", "lines"]: duplicate argument
+--> annotations.ozen:17
+ | recipe glazed(servings: 1) @vessel(Bowl) @vessel(FlatPlate) @lines(heading: 1, step: 2) @lines(heading: 1)
+ |                                                                                         ^~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:18:34-18:64 args=["glazed", "source"]: duplicate argument
+--> annotations.ozen:18
+ |   @source(kitchenNotes, step: 1) @source(kitchenNotes, step: 1)
+ |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:19:39-19:91 args=["glazed", "notRecorded"]: duplicate argument
+--> annotations.ozen:19
+ |   @notRecorded(step: 2, kind: advice) @notRecorded(step: 2, kind: advice, reason: "again")
+ |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:20:23-20:43 args=["glazed", "serveWithin"]: duplicate argument
+--> annotations.ozen:20
+ |   @serveWithin(5 min) @serveWithin(10 min) {
+ |                       ^~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing annotations.ozen:22:5-22:94 args=["carrot"]: position missing
+--> annotations.ozen:22
+ |     carrot: 1 pcs @supplied(ingredient, reason: "added") @supplied(amount, reason: "a guess")
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:22:58-22:94 args=["carrot", "supplied"]: duplicate argument
+--> annotations.ozen:22
+ |     carrot: 1 pcs @supplied(ingredient, reason: "added") @supplied(amount, reason: "a guess")
+ |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing annotations.ozen:23:5-23:25 args=["potato"]: position missing
+--> annotations.ozen:23
+ |     potato: Potato 300 g
+ |     ^~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing annotations.ozen:25:3-26:36 args=["glaze"]: position missing
+--> annotations.ozen:25
+ |   let glazedCarrot = carrot |> glaze @group(prep) @group(prep) @useWithin(5 min) @useWithin(10 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:25:51-25:63 args=["glazedCarrot", "group"]: duplicate argument
+--> annotations.ozen:25
+ |   let glazedCarrot = carrot |> glaze @group(prep) @group(prep) @useWithin(5 min) @useWithin(10 min)
+ |                                                   ^~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:25:82-25:100 args=["glazedCarrot", "useWithin"]: duplicate argument
+--> annotations.ozen:25
+ |   let glazedCarrot = carrot |> glaze @group(prep) @group(prep) @useWithin(5 min) @useWithin(10 min)
+ |                                                                                  ^~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:26:21-26:36 args=["glazedCarrot", "allow"]: duplicate argument
+--> annotations.ozen:26
+ |     @allow(unended) @allow(unended)
+ |                     ^~~~~~~~~~~~~~~
 error REC004 positionMissing annotations.ozen:27:3-27:61 args=["simmer"]: position missing
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating annotations.ozen:27:16-27:37 args=["simmer", "Potato", "300 s", "1695..3960 s"]: short heating
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |                ^~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument annotations.ozen:27:16-27:37 args=["simmer", "heat", "low"]: default argument
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |                ^~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed annotations.ozen:27:16-27:37 args=["Potato"]: soil served
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |                ^~~~~~~~~~~~~~~~~~~~~
 error TYP017 annotationTarget annotations.ozen:27:38-27:49 args=["sameVessel"]: annotation target
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |                                      ^~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:27:50-27:61 args=["boiled", "sameVessel"]: duplicate argument
+--> annotations.ozen:27
+ |   let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+ |                                                  ^~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:28:43-28:53 args=["rinsed", "newVessel"]: duplicate argument
+--> annotations.ozen:28
+ |   let rinsed = boiled |> rinse @newVessel @newVessel
+ |                                           ^~~~~~~~~~
 error REC004 positionMissing annotations.ozen:29:3-29:53 args=["peel"]: position missing
+--> annotations.ozen:29
+ |   let peeled = rinsed |> peel @sameVessel @newVessel
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP017 annotationTarget annotations.ozen:29:31-29:42 args=["sameVessel"]: annotation target
+--> annotations.ozen:29
+ |   let peeled = rinsed |> peel @sameVessel @newVessel
+ |                               ^~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:29:43-29:53 args=["peeled", "newVessel"]: duplicate argument
+--> annotations.ozen:29
+ |   let peeled = rinsed |> peel @sameVessel @newVessel
+ |                                           ^~~~~~~~~~
 info SCH009 criticalPath annotations.ozen:31:6-31:11 args=["360 s"]: critical path
+--> annotations.ozen:31
+ | menu lunch {
+ |      ^~~~~
 error NAM014 duplicateArgument annotations.ozen:34:59-34:79 args=["plate", "keepWarm"]: duplicate argument
+--> annotations.ozen:34
+ |     plate perPerson on Bowl { dish } @keepWarm(on: Stove) @keepWarm(on: Stove)
+ |                                                           ^~~~~~~~~~~~~~~~~~~~
 error REC008 inlineIngredient annotations.ozen:37:31-37:47 args=["Tomato"]: inline ingredient
+--> annotations.ozen:37
+ |     plate perPerson on Bowl { buy Tomato 1 pcs } @chilled @chilled
+ |                               ^~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:37:59-37:67 args=["plate", "chilled"]: duplicate argument
+--> annotations.ozen:37
+ |     plate perPerson on Bowl { buy Tomato 1 pcs } @chilled @chilled
+ |                                                           ^~~~~~~~
 error REC008 inlineIngredient annotations.ozen:40:31-40:47 args=["Banana"]: inline ingredient
+--> annotations.ozen:40
+ |     plate perPerson on Bowl { buy Banana 1 pcs } @frozen @frozen
+ |                               ^~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:40:58-40:65 args=["plate", "frozen"]: duplicate argument
+--> annotations.ozen:40
+ |     plate perPerson on Bowl { buy Banana 1 pcs } @frozen @frozen
+ |                                                          ^~~~~~~
 error REC008 inlineIngredient annotations.ozen:43:31-43:47 args=["Lettuce"]: inline ingredient
+--> annotations.ozen:43
+ |     plate perPerson on Bowl { buy Lettuce 50 g } @whileWarm @frozen
+ |                               ^~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:43:61-43:68 args=["plate", "frozen"]: duplicate argument
+--> annotations.ozen:43
+ |     plate perPerson on Bowl { buy Lettuce 50 g } @whileWarm @frozen
+ |                                                             ^~~~~~~
 error REC008 inlineIngredient annotations.ozen:46:31-46:47 args=["Lettuce"]: inline ingredient
+--> annotations.ozen:46
+ |     plate perPerson on Bowl { buy Lettuce 60 g } @serveWithin(5 min) @chilled
+ |                               ^~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument annotations.ozen:46:70-46:78 args=["plate", "chilled"]: duplicate argument
+--> annotations.ozen:46
+ |     plate perPerson on Bowl { buy Lettuce 60 g } @serveWithin(5 min) @chilled
+ |                                                                      ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=36 warnings=1 infos=3
 exit 1

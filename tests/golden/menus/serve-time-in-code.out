@@ -1,3 +1,6 @@
 error SYN003 unexpectedToken serve-time-in-code.ozen:2:14-2:16 args=["at"]: unexpected token
+--> serve-time-in-code.ozen:2
+ |   serve main at 19 h {
+ |              ^~
 result error errors=1 warnings=0 infos=0
 exit 1

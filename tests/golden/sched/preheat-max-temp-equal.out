@@ -1,3 +1,6 @@
 error SAF007 soilServed preheat-max-temp-equal.ozen:14:17-14:30 args=["Potato"]: soil served
+--> preheat-max-temp-equal.ozen:14
+ |   let roasted = roast(potato)
+ |                 ^~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

@@ -1,18 +1,60 @@
 error NAM017 unknownDiagnostic retired-names.ozen:3:26-3:37 args=["unusedValue"]: unknown diagnostic
+--> retired-names.ozen:3
+ | recipe onionSalad @allow(unusedValue) {
+ |                          ^~~~~~~~~~~
 error LIN006 unended retired-names.ozen:9:7-9:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+--> retired-names.ozen:9
+ |   let carrotPeeled = peel(carrot)
+ |       ^~~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-names.ozen:13:11-13:22 args=["unusedValue"]: unknown diagnostic
+--> retired-names.ozen:13
+ |   allow: [unusedValue, leftoverPart]
+ |           ^~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-names.ozen:13:24-13:36 args=["leftoverPart"]: unknown diagnostic
+--> retired-names.ozen:13
+ |   allow: [unusedValue, leftoverPart]
+ |                        ^~~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-names.ozen:14:10-14:26 args=["lightlyCookedEgg"]: unknown diagnostic
+--> retired-names.ozen:14
+ |   warn: [lightlyCookedEgg]
+ |          ^~~~~~~~~~~~~~~~
 result error errors=5 warnings=0 infos=0
 exit 1
 error NAM017 unknownDiagnostic retired-names.ozen:1:1-1:1 args=["leftoverPart"]: unknown diagnostic
+--> retired-names.ozen:1
+ | // args: check --options today
+ | ^
 error NAM017 unknownDiagnostic retired-names.ozen:1:1-1:1 args=["lightlyCookedEgg"]: unknown diagnostic
+--> retired-names.ozen:1
+ | // args: check --options today
+ | ^
 error NAM017 unknownDiagnostic retired-names.ozen:1:1-1:1 args=["unusedValue"]: unknown diagnostic
+--> retired-names.ozen:1
+ | // args: check --options today
+ | ^
 info SCH009 criticalPath retired-names.ozen:3:8-3:18 args=["300 s"]: critical path
+--> retired-names.ozen:3
+ | recipe onionSalad @allow(unusedValue) {
+ |        ^~~~~~~~~~
 error NAM017 unknownDiagnostic retired-names.ozen:3:26-3:37 args=["unusedValue"]: unknown diagnostic
+--> retired-names.ozen:3
+ | recipe onionSalad @allow(unusedValue) {
+ |                          ^~~~~~~~~~~
 error LIN006 unended retired-names.ozen:9:7-9:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+--> retired-names.ozen:9
+ |   let carrotPeeled = peel(carrot)
+ |       ^~~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-names.ozen:13:11-13:22 args=["unusedValue"]: unknown diagnostic
+--> retired-names.ozen:13
+ |   allow: [unusedValue, leftoverPart]
+ |           ^~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-names.ozen:13:24-13:36 args=["leftoverPart"]: unknown diagnostic
+--> retired-names.ozen:13
+ |   allow: [unusedValue, leftoverPart]
+ |                        ^~~~~~~~~~~~
 error NAM017 unknownDiagnostic retired-names.ozen:14:10-14:26 args=["lightlyCookedEgg"]: unknown diagnostic
+--> retired-names.ozen:14
+ |   warn: [lightlyCookedEgg]
+ |          ^~~~~~~~~~~~~~~~
 result error errors=8 warnings=0 infos=1
 exit 1

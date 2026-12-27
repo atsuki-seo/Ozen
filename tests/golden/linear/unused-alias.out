@@ -1,4 +1,10 @@
 info SCH009 criticalPath unused-alias.ozen:1:8-1:18 args=["300 s"]: critical path
+--> unused-alias.ozen:1
+ | recipe onionSalad {
+ |        ^~~~~~~~~~
 error LIN006 unended unused-alias.ozen:6:7-6:13 args=["peeled", "Onion<skin: removed>"]: unended
+--> unused-alias.ozen:6
+ |   let peeled = peel(onion)
+ |       ^~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

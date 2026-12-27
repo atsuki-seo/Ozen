@@ -1,5 +1,11 @@
 info SCH009 criticalPath no-data.ozen:3:8-3:18 args=["1080 s"]: critical path
+--> no-data.ozen:3
+ | recipe stewedPork {
+ |        ^~~~~~~~~~
 info ASM010 estimatedDuration no-data.ozen:6:16-6:57 args=["simmer", "600..900 s", "heating"]: estimated duration
+--> no-data.ozen:6
+ |   let stewed = sliced |> simmer(until: doneness >= done)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=2
 exit 0

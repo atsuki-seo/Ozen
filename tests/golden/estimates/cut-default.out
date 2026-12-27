@@ -1,8 +1,17 @@
 info SCH009 criticalPath cut-default.ozen:3:8-3:17 args=["1118.1 s"]: critical path
+--> cut-default.ozen:3
+ | recipe onionSoup {
+ |        ^~~~~~~~~
 info ASM010 estimatedDuration cut-default.ozen:7:14-7:75 args=["simmer", "425..819 s", "heating"]: estimated duration
+--> cut-default.ozen:7
+ |   let soup = onion |> peel |> cut(dice) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=2
 exit 0
 warning SCH012 durationUnknown cut-default.ozen:7:14-7:75 args=["simmer"]: duration unknown
+--> cut-default.ozen:7
+ |   let soup = onion |> peel |> cut(dice) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=0
 exit 0

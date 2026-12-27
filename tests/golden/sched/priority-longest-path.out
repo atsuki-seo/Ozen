@@ -5,5 +5,8 @@ schedule teishoku level=1 cooks=1
   300..330 (306) %3 discard by cook1
   total 1980
 error SAF001 undercooked priority-longest-path.ozen:10:16-10:28 args=["Rice", "raw"]: undercooked
+--> priority-longest-path.ozen:10
+ |   let soaked = soak(washed)
+ |                ^~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

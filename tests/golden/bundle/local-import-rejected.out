@@ -1,8 +1,26 @@
 error NAM005 importLocal local-import-rejected.ozen:12:16-12:25 args=["HouseSalt", "book.a"]: import local
+--> local-import-rejected.ozen:12
+ | import book.a.{HouseSalt}
+ |                ^~~~~~~~~
 info ASM002 noPlating local-import-rejected.ozen:14:8-14:12 args=["soup"]: no plating
+--> local-import-rejected.ozen:14
+ | recipe soup {
+ |        ^~~~
 info ASM004 unlimitedEquipment local-import-rejected.ozen:14:8-14:12: unlimited equipment
+--> local-import-rejected.ozen:14
+ | recipe soup {
+ |        ^~~~
 info SCH009 criticalPath local-import-rejected.ozen:14:8-14:12 args=["300 s"]: critical path
+--> local-import-rejected.ozen:14
+ | recipe soup {
+ |        ^~~~
 error SAF008 safetyUnknown local-import-rejected.ozen:17:5-17:24 args=["HouseSalt", "NAM001"]: safety unknown
+--> local-import-rejected.ozen:17
+ |     salt: HouseSalt 2 g
+ |     ^~~~~~~~~~~~~~~~~~~
 error NAM001 undefined local-import-rejected.ozen:17:11-17:20 args=["HouseSalt"]: undefined
+--> local-import-rejected.ozen:17
+ |     salt: HouseSalt 2 g
+ |           ^~~~~~~~~
 result error errors=3 warnings=0 infos=3
 exit 1

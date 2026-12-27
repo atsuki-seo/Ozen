@@ -8,6 +8,12 @@ schedule dinner level=1 cooks=1
   serve sweets at 2220
   total 2220
 info ASM004 unlimitedEquipment meal-blocks-hands.ozen:19:6-19:12: unlimited equipment
+--> meal-blocks-hands.ozen:19
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue meal-blocks-hands.ozen:23:5-23:48 args=["plate"]: provisional value
+--> meal-blocks-hands.ozen:23
+ |     plate perPerson on FlatPlate { saladPlate }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

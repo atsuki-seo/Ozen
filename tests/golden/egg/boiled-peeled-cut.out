@@ -6,5 +6,8 @@ recipe eggSlices
   %3 = peel(%2) : Egg<doneness: done, shell: open> 1 pcs
   %4 = cut(%3, slice, 5 mm) : Egg<doneness: done, form: pieces(slice, 5 mm), shell: open> 1 pcs
 info SCH009 criticalPath boiled-peeled-cut.ozen:2:8-2:17 args=["1500 s"]: critical path
+--> boiled-peeled-cut.ozen:2
+ | recipe eggSlices {
+ |        ^~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

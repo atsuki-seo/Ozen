@@ -1,6 +1,15 @@
 info SCH009 criticalPath written-range.ozen:2:8-2:13 args=["720 s"]: critical path
+--> written-range.ozen:2
+ | recipe below {
+ |        ^~~~~
 warning EST013 shortHeating written-range.ozen:4:14-4:72 args=["simmer", "Onion", "240..420 s", "480..900 s"]: short heating
+--> written-range.ozen:4
+ |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(4..7 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath written-range.ozen:6:8-6:14 args=["840 s"]: critical path
+--> written-range.ozen:6
+ | recipe across {
+ |        ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0

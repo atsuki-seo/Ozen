@@ -2,5 +2,8 @@ recipe stew
   pork : Pork 200 g
   %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light> 200 g
 info SCH009 criticalPath untaken-buy.ozen:2:8-2:12 args=["300 s"]: critical path
+--> untaken-buy.ozen:2
+ | recipe stew(servings: Count = 2) {
+ |        ^~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

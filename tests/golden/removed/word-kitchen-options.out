@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-kitchen-options.ozen:2:1-2:8 args=["kitchen : Options", "options"]: removed syntax
+--> word-kitchen-options.ozen:2
+ | kitchen today : Options {
+ | ^~~~~~~
 error SYN003 unexpectedToken word-kitchen-options.ozen:9:7-9:8 args=["="]: unexpected token
+--> word-kitchen-options.ozen:9
+ |   let = onion
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

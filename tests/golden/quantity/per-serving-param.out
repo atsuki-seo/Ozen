@@ -4,5 +4,8 @@ recipe tamagoyaki
   %2 = mix(%1) : Egg<shell: open> 6 pcs
   %3 = fry(%2, 240 s) : Egg<doneness: done, shell: open> 6 pcs
 info SCH009 criticalPath per-serving-param.ozen:2:8-2:18 args=["390 s"]: critical path
+--> per-serving-param.ozen:2
+ | recipe tamagoyaki(servings: Count = 3) {
+ |        ^~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

@@ -1,3 +1,6 @@
 error SYN008 numberTooLarge number-too-large.ozen:1:19-1:38: number too large
+--> number-too-large.ozen:1
+ | property grains = 9223372036854775808
+ |                   ^~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

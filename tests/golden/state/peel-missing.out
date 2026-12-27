@@ -1,4 +1,10 @@
 info SCH009 criticalPath peel-missing.ozen:1:8-1:18 args=["180 s"]: critical path
+--> peel-missing.ozen:1
+ | recipe onionSalad {
+ |        ^~~~~~~~~~
 error TYP006 stateRequired peel-missing.ozen:3:16-3:21 args=["cut", "x", "onion"]: state required
+--> peel-missing.ozen:3
+ |   let sliced = onion |> cut(style: slice)
+ |                ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

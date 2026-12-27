@@ -1,5 +1,14 @@
 error NAM023 unknownField props-typo.ozen:6:5-6:11 args=["ingredient.props", "densty"]: unknown field
+--> props-typo.ozen:6
+ |     densty: 0.6 g/ml
+ |     ^~~~~~
 error NAM023 unknownField props-typo.ozen:11:9-11:14 args=["part.props", "yeild"]: unknown field
+--> props-typo.ozen:11
+ |         yeild: 10..15 %
+ |         ^~~~~
 error NAM023 unknownField props-typo.ozen:18:5-18:12 args=["kind.props", "washTim"]: unknown field
+--> props-typo.ozen:18
+ |     washTim: 1..2 min
+ |     ^~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1

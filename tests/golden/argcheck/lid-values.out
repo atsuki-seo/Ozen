@@ -1,8 +1,26 @@
 info SCH009 criticalPath lid-values.ozen:2:8-2:15 args=["900 s"]: critical path
+--> lid-values.ozen:2
+ | recipe ajarPot {
+ |        ^~~~~~~
 error NAM001 undefined lid-values.ozen:7:74-7:78 args=["ajar"]: undefined
+--> lid-values.ozen:7
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: ajar)
+ |                                                                          ^~~~
 info SCH009 criticalPath lid-values.ozen:9:8-9:14 args=["900 s"]: critical path
+--> lid-values.ozen:9
+ | recipe lowPot {
+ |        ^~~~~~
 error TYP013 axisValue lid-values.ozen:14:74-14:77 args=["Lid", "low"]: axis value
+--> lid-values.ozen:14
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: low)
+ |                                                                          ^~~
 info SCH009 criticalPath lid-values.ozen:16:8-16:15 args=["900 s"]: critical path
+--> lid-values.ozen:16
+ | recipe textPot {
+ |        ^~~~~~~
 error TYP015 type lid-values.ozen:21:74-21:83 args=["Lid", "String"]: type
+--> lid-values.ozen:21
+ |   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: "covered")
+ |                                                                          ^~~~~~~~~
 result error errors=3 warnings=0 infos=3
 exit 1

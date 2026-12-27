@@ -1,104 +1,374 @@
 error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+--> unknown-fields.ozen:13
+ |     minDonenes: done
+ |     ^~~~~~~~~~
 error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+--> unknown-fields.ozen:21
+ |     minDoneness: dne
+ |                  ^~~
 error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
-error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+--> unknown-fields.ozen:27
+ |   leavs: rawMeat
+ |   ^~~~~
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet", "rawMeat"]: undefined
+--> unknown-fields.ozen:35
+ |   leaves: rawMet
+ |           ^~~~~~
 error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+--> unknown-fields.ozen:43
+ |   leaves: Naan
+ |           ^~~~
 error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+--> unknown-fields.ozen:54
+ |     minDoneness: done
+ |     ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:57:8-57:21 args=["180 s"]: critical path
+--> unknown-fields.ozen:57
+ | recipe fieldMisspelt {
+ |        ^~~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:59:5-59:19 args=["Ham", "NAM023"]: safety unknown
+--> unknown-fields.ozen:59
+ |     ham: Ham 100 g
+ |     ^~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:61:16-61:38 args=["Ham", "raw"]: undercooked
+--> unknown-fields.ozen:61
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:63:8-63:21 args=["180 s"]: critical path
+--> unknown-fields.ozen:63
+ | recipe valueMisspelt {
+ |        ^~~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:65:5-65:23 args=["Bacon", "TYP013"]: safety unknown
+--> unknown-fields.ozen:65
+ |     bacon: Bacon 100 g
+ |     ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:67:16-67:40 args=["Bacon", "raw"]: undercooked
+--> unknown-fields.ozen:67
+ |   let sliced = cut(bacon, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:69:8-69:22 args=["180 s"]: critical path
+--> unknown-fields.ozen:69
+ | recipe leavesMisspelt {
+ |        ^~~~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:71:5-71:27 args=["Brisket", "NAM023"]: safety unknown
+--> unknown-fields.ozen:71
+ |     brisket: Brisket 100 g
+ |     ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:73:16-73:42 args=["Brisket", "raw"]: undercooked
+--> unknown-fields.ozen:73
+ |   let sliced = cut(brisket, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:75:8-75:20 args=["180 s"]: critical path
+--> unknown-fields.ozen:75
+ | recipe dirtMisspelt {
+ |        ^~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:77:5-77:21 args=["Loin", "NAM001"]: safety unknown
+--> unknown-fields.ozen:77
+ |     loin: Loin 100 g
+ |     ^~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:79:16-79:39 args=["Loin", "raw"]: undercooked
+--> unknown-fields.ozen:79
+ |   let sliced = cut(loin, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:81:8-81:19 args=["180 s"]: critical path
+--> unknown-fields.ozen:81
+ | recipe dirtNotDirt {
+ |        ^~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:83:5-83:23 args=["Shank", "TYP029"]: safety unknown
+--> unknown-fields.ozen:83
+ |     shank: Shank 100 g
+ |     ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:85:16-85:40 args=["Shank", "raw"]: undercooked
+--> unknown-fields.ozen:85
+ |   let sliced = cut(shank, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:87:8-87:18 args=["180 s"]: critical path
+--> unknown-fields.ozen:87
+ | recipe fieldTwice {
+ |        ^~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:89:5-89:23 args=["Cheek", "NAM014"]: safety unknown
+--> unknown-fields.ozen:89
+ |     cheek: Cheek 100 g
+ |     ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:91:16-91:40 args=["Cheek", "raw"]: undercooked
+--> unknown-fields.ozen:91
+ |   let sliced = cut(cheek, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=18 warnings=0 infos=6
 exit 1
 error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
-error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+--> unknown-fields.ozen:21
+ |     minDoneness: dne
+ |                  ^~~
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet", "rawMeat"]: undefined
+--> unknown-fields.ozen:35
+ |   leaves: rawMet
+ |           ^~~~~~
 error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+--> unknown-fields.ozen:43
+ |   leaves: Naan
+ |           ^~~~
 error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+--> unknown-fields.ozen:54
+ |     minDoneness: done
+ |     ^~~~~~~~~~~~~~~~~
 info ASM002 noPlating unknown-fields.ozen:57:8-57:21 args=["fieldMisspelt"]: no plating
+--> unknown-fields.ozen:57
+ | recipe fieldMisspelt {
+ |        ^~~~~~~~~~~~~
 info ASM004 unlimitedEquipment unknown-fields.ozen:57:8-57:21: unlimited equipment
+--> unknown-fields.ozen:57
+ | recipe fieldMisspelt {
+ |        ^~~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:57:8-57:21 args=["180 s"]: critical path
+--> unknown-fields.ozen:57
+ | recipe fieldMisspelt {
+ |        ^~~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:59:5-59:19 args=["Ham", "NAM023"]: safety unknown
+--> unknown-fields.ozen:59
+ |     ham: Ham 100 g
+ |     ^~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-fields.ozen:61:16-61:38 args=["cut"]: provisional value
+--> unknown-fields.ozen:61
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:61:16-61:38 args=["Ham", "raw"]: undercooked
+--> unknown-fields.ozen:61
+ |   let sliced = cut(ham, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~
 result error errors=6 warnings=0 infos=4
 exit 1
 error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+--> unknown-fields.ozen:13
+ |     minDonenes: done
+ |     ^~~~~~~~~~
 error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
-error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+--> unknown-fields.ozen:27
+ |   leavs: rawMeat
+ |   ^~~~~
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet", "rawMeat"]: undefined
+--> unknown-fields.ozen:35
+ |   leaves: rawMet
+ |           ^~~~~~
 error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+--> unknown-fields.ozen:43
+ |   leaves: Naan
+ |           ^~~~
 error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+--> unknown-fields.ozen:54
+ |     minDoneness: done
+ |     ^~~~~~~~~~~~~~~~~
 info ASM002 noPlating unknown-fields.ozen:63:8-63:21 args=["valueMisspelt"]: no plating
+--> unknown-fields.ozen:63
+ | recipe valueMisspelt {
+ |        ^~~~~~~~~~~~~
 info ASM004 unlimitedEquipment unknown-fields.ozen:63:8-63:21: unlimited equipment
+--> unknown-fields.ozen:63
+ | recipe valueMisspelt {
+ |        ^~~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:63:8-63:21 args=["180 s"]: critical path
+--> unknown-fields.ozen:63
+ | recipe valueMisspelt {
+ |        ^~~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:65:5-65:23 args=["Bacon", "TYP013"]: safety unknown
+--> unknown-fields.ozen:65
+ |     bacon: Bacon 100 g
+ |     ^~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-fields.ozen:67:16-67:40 args=["cut"]: provisional value
+--> unknown-fields.ozen:67
+ |   let sliced = cut(bacon, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:67:16-67:40 args=["Bacon", "raw"]: undercooked
+--> unknown-fields.ozen:67
+ |   let sliced = cut(bacon, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=7 warnings=0 infos=4
 exit 1
 error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
-error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+--> unknown-fields.ozen:21
+ |     minDoneness: dne
+ |                  ^~~
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet", "rawMeat"]: undefined
+--> unknown-fields.ozen:35
+ |   leaves: rawMet
+ |           ^~~~~~
 error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+--> unknown-fields.ozen:43
+ |   leaves: Naan
+ |           ^~~~
 error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+--> unknown-fields.ozen:54
+ |     minDoneness: done
+ |     ^~~~~~~~~~~~~~~~~
 info ASM002 noPlating unknown-fields.ozen:69:8-69:22 args=["leavesMisspelt"]: no plating
+--> unknown-fields.ozen:69
+ | recipe leavesMisspelt {
+ |        ^~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment unknown-fields.ozen:69:8-69:22: unlimited equipment
+--> unknown-fields.ozen:69
+ | recipe leavesMisspelt {
+ |        ^~~~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:69:8-69:22 args=["180 s"]: critical path
+--> unknown-fields.ozen:69
+ | recipe leavesMisspelt {
+ |        ^~~~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:71:5-71:27 args=["Brisket", "NAM023"]: safety unknown
+--> unknown-fields.ozen:71
+ |     brisket: Brisket 100 g
+ |     ^~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-fields.ozen:73:16-73:42 args=["cut"]: provisional value
+--> unknown-fields.ozen:73
+ |   let sliced = cut(brisket, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:73:16-73:42 args=["Brisket", "raw"]: undercooked
+--> unknown-fields.ozen:73
+ |   let sliced = cut(brisket, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=6 warnings=0 infos=4
 exit 1
 error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+--> unknown-fields.ozen:13
+ |     minDonenes: done
+ |     ^~~~~~~~~~
 error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+--> unknown-fields.ozen:21
+ |     minDoneness: dne
+ |                  ^~~
 error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
+--> unknown-fields.ozen:27
+ |   leavs: rawMeat
+ |   ^~~~~
 error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+--> unknown-fields.ozen:43
+ |   leaves: Naan
+ |           ^~~~
 error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+--> unknown-fields.ozen:54
+ |     minDoneness: done
+ |     ^~~~~~~~~~~~~~~~~
 info ASM002 noPlating unknown-fields.ozen:75:8-75:20 args=["dirtMisspelt"]: no plating
+--> unknown-fields.ozen:75
+ | recipe dirtMisspelt {
+ |        ^~~~~~~~~~~~
 info ASM004 unlimitedEquipment unknown-fields.ozen:75:8-75:20: unlimited equipment
+--> unknown-fields.ozen:75
+ | recipe dirtMisspelt {
+ |        ^~~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:75:8-75:20 args=["180 s"]: critical path
+--> unknown-fields.ozen:75
+ | recipe dirtMisspelt {
+ |        ^~~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:77:5-77:21 args=["Loin", "NAM001"]: safety unknown
+--> unknown-fields.ozen:77
+ |     loin: Loin 100 g
+ |     ^~~~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-fields.ozen:79:16-79:39 args=["cut"]: provisional value
+--> unknown-fields.ozen:79
+ |   let sliced = cut(loin, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:79:16-79:39 args=["Loin", "raw"]: undercooked
+--> unknown-fields.ozen:79
+ |   let sliced = cut(loin, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 result error errors=7 warnings=0 infos=4
 exit 1
 error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+--> unknown-fields.ozen:13
+ |     minDonenes: done
+ |     ^~~~~~~~~~
 error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+--> unknown-fields.ozen:21
+ |     minDoneness: dne
+ |                  ^~~
 error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
-error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+--> unknown-fields.ozen:27
+ |   leavs: rawMeat
+ |   ^~~~~
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet", "rawMeat"]: undefined
+--> unknown-fields.ozen:35
+ |   leaves: rawMet
+ |           ^~~~~~
 error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+--> unknown-fields.ozen:54
+ |     minDoneness: done
+ |     ^~~~~~~~~~~~~~~~~
 info ASM002 noPlating unknown-fields.ozen:81:8-81:19 args=["dirtNotDirt"]: no plating
+--> unknown-fields.ozen:81
+ | recipe dirtNotDirt {
+ |        ^~~~~~~~~~~
 info ASM004 unlimitedEquipment unknown-fields.ozen:81:8-81:19: unlimited equipment
+--> unknown-fields.ozen:81
+ | recipe dirtNotDirt {
+ |        ^~~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:81:8-81:19 args=["180 s"]: critical path
+--> unknown-fields.ozen:81
+ | recipe dirtNotDirt {
+ |        ^~~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:83:5-83:23 args=["Shank", "TYP029"]: safety unknown
+--> unknown-fields.ozen:83
+ |     shank: Shank 100 g
+ |     ^~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-fields.ozen:85:16-85:40 args=["cut"]: provisional value
+--> unknown-fields.ozen:85
+ |   let sliced = cut(shank, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:85:16-85:40 args=["Shank", "raw"]: undercooked
+--> unknown-fields.ozen:85
+ |   let sliced = cut(shank, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=7 warnings=0 infos=4
 exit 1
 info SAF002 fixedSeverity unknown-fields.ozen:1:1-1:1 args=["duplicateArgument"]: fixed severity
+--> unknown-fields.ozen:1
+ | // args: check
+ | ^
 error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+--> unknown-fields.ozen:13
+ |     minDonenes: done
+ |     ^~~~~~~~~~
 error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+--> unknown-fields.ozen:21
+ |     minDoneness: dne
+ |                  ^~~
 error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
-error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+--> unknown-fields.ozen:27
+ |   leavs: rawMeat
+ |   ^~~~~
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet", "rawMeat"]: undefined
+--> unknown-fields.ozen:35
+ |   leaves: rawMet
+ |           ^~~~~~
 error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+--> unknown-fields.ozen:43
+ |   leaves: Naan
+ |           ^~~~
 error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+--> unknown-fields.ozen:54
+ |     minDoneness: done
+ |     ^~~~~~~~~~~~~~~~~
 info ASM002 noPlating unknown-fields.ozen:87:8-87:18 args=["fieldTwice"]: no plating
+--> unknown-fields.ozen:87
+ | recipe fieldTwice {
+ |        ^~~~~~~~~~
 info ASM004 unlimitedEquipment unknown-fields.ozen:87:8-87:18: unlimited equipment
+--> unknown-fields.ozen:87
+ | recipe fieldTwice {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath unknown-fields.ozen:87:8-87:18 args=["180 s"]: critical path
+--> unknown-fields.ozen:87
+ | recipe fieldTwice {
+ |        ^~~~~~~~~~
 error SAF008 safetyUnknown unknown-fields.ozen:89:5-89:23 args=["Cheek", "NAM014"]: safety unknown
+--> unknown-fields.ozen:89
+ |     cheek: Cheek 100 g
+ |     ^~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue unknown-fields.ozen:91:16-91:40 args=["cut"]: provisional value
+--> unknown-fields.ozen:91
+ |   let sliced = cut(cheek, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked unknown-fields.ozen:91:16-91:40 args=["Cheek", "raw"]: undercooked
+--> unknown-fields.ozen:91
+ |   let sliced = cut(cheek, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=8 warnings=0 infos=5
 exit 1

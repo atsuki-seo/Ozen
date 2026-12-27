@@ -1,3 +1,6 @@
 error TYP012 rangeViolation recipe-arg-range.ozen:7:13-7:15 args=["servings", "30", "1..20"]: range violation
+--> recipe-arg-range.ozen:7
+ |   servings: 30
+ |             ^~
 result error errors=1 warnings=0 infos=0
 exit 1

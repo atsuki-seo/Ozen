@@ -1,5 +1,14 @@
 error TYP029 declarationKind kind-follow-uses.ozen:16:8-16:13 args=["Onion", "trait, kind, hands", "ingredient"]: declaration kind
+--> kind-follow-uses.ozen:16
+ |   uses Onion, Pot
+ |        ^~~~~
 error NAM001 undefined kind-follow-uses.ozen:21:19-21:27 args=["stovetpo"]: undefined
+--> kind-follow-uses.ozen:21
+ |   uses HeatSource<stovetpo>, Pot<heatd: medium>
+ |                   ^~~~~~~~
 error NAM013 unknownArgument kind-follow-uses.ozen:21:34-21:47 args=["Pot", "heatd"]: unknown argument
+--> kind-follow-uses.ozen:21
+ |   uses HeatSource<stovetpo>, Pot<heatd: medium>
+ |                                  ^~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1

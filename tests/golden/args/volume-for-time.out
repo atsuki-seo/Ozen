@@ -1,4 +1,10 @@
 info SCH009 criticalPath volume-for-time.ozen:1:8-1:18 args=["33 s"]: critical path
+--> volume-for-time.ozen:1
+ | recipe tamagoyaki {
+ |        ^~~~~~~~~~
 error TYP001 dimension volume-for-time.ozen:5:33-5:37 args=["Volume", "Time"]: dimension
+--> volume-for-time.ozen:5
+ |   let fried = fry(egg |> crack, 3 ml)
+ |                                 ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

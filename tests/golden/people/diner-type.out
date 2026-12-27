@@ -1,8 +1,26 @@
 info ASM004 unlimitedEquipment diner-type.ozen:2:6-2:12: unlimited equipment
+--> diner-type.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue diner-type.ozen:5:5-5:38 args=["plate"]: provisional value
+--> diner-type.ozen:5
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown diner-type.ozen:8:9-8:14 args=["diners", "NAM013"]: safety unknown
+--> diner-type.ozen:8
+ | options today {
+ |         ^~~~~
 error NAM013 unknownArgument diner-type.ozen:9:3-9:12 args=["Options", "people"]: unknown argument
+--> diner-type.ozen:9
+ |   people: 2
+ |   ^~~~~~~~~
 error NAM013 unknownArgument diner-type.ozen:10:20-10:35 args=["Diner", "avoids"]: unknown argument
-error NAM001 undefined diner-type.ozen:10:39-10:45 args=["Person"]: undefined
+--> diner-type.ozen:10
+ |   diners: [Diner { avoids: [Knife] }, Person {}]
+ |                    ^~~~~~~~~~~~~~~
+error NAM001 undefined diner-type.ozen:10:39-10:45 args=["Person", "season"]: undefined
+--> diner-type.ozen:10
+ |   diners: [Diner { avoids: [Knife] }, Person {}]
+ |                                       ^~~~~~
 result error errors=4 warnings=0 infos=2
 exit 1

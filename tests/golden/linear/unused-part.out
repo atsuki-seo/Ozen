@@ -1,5 +1,14 @@
 info SCH009 criticalPath unused-part.ozen:1:8-1:13 args=["1980 s"]: critical path
+--> unused-part.ozen:1
+ | recipe gohan {
+ |        ^~~~~
 error LIN006 unended unused-part.ozen:3:17-3:22 args=["spare", "Rice"]: unended
+--> unused-part.ozen:3
+ |   let (cooking, spare) = split(rice, 300 g)
+ |                 ^~~~~
 error SAF001 undercooked unused-part.ozen:5:3-5:23 args=["Rice", "raw"]: undercooked
+--> unused-part.ozen:5
+ |   soak(washed, 30 min)
+ |   ^~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

@@ -1,4 +1,10 @@
 error TYP030 peopleCount diners-count.ozen:21:11-21:41 args=["3", "2"]: people count
+--> diners-count.ozen:21
+ |   diners: [Diner {}, Diner {}, Diner {}]
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP030 peopleCount diners-count.ozen:21:11-21:41 args=["3", "4"]: people count
+--> diners-count.ozen:21
+ |   diners: [Diner {}, Diner {}, Diner {}]
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=0
 exit 1

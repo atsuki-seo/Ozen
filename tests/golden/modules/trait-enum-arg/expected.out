@@ -1,6 +1,12 @@
 error TYP013 axisValue b.ozen:3:38-3:42 args=["Color", "blue"]: axis value
+--> b.ozen:3
+ | ingredient Berry : Vegetable, Tinted<blue> {
+ |                                      ^~~~
 result error errors=1 warnings=0 infos=0
 exit 1
 error TYP013 axisValue b.ozen:3:38-3:42 args=["Color", "blue"]: axis value
+--> b.ozen:3
+ | ingredient Berry : Vegetable, Tinted<blue> {
+ |                                      ^~~~
 result error errors=1 warnings=0 infos=0
 exit 1

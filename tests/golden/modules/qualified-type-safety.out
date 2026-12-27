@@ -1,4 +1,10 @@
 info SCH009 criticalPath qualified-type-safety.ozen:2:8-2:12 args=["0 s"]: critical path
+--> qualified-type-safety.ozen:2
+ | recipe tori {
+ |        ^~~~
 error SAF001 undercooked qualified-type-safety.ozen:3:17-3:36 args=["Chicken", "raw"]: undercooked
+--> qualified-type-safety.ozen:3
+ |   let chicken = buy p.Chicken 100 g
+ |                 ^~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

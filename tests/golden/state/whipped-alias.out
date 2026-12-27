@@ -1,7 +1,16 @@
 info SCH009 criticalPath whipped-alias.ozen:3:8-3:15 args=["360 s"]: critical path
+--> whipped-alias.ozen:3
+ | recipe whipped -> WhippedCream {
+ |        ^~~~~~~
 info SCH009 criticalPath whipped-alias.ozen:7:6-7:13 args=["60 s"]: critical path
+--> whipped-alias.ozen:7
+ | menu dessert {
+ |      ^~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0
 error SAF004 allergen whipped-alias.ozen:10:5-10:41 args=["milk", "topping"]: allergen
+--> whipped-alias.ozen:10
+ |     plate perPerson on Glass { topping }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

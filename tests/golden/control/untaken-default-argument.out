@@ -1,8 +1,26 @@
 info NAM006 localOverride untaken-default-argument.ozen:2:1-6:2 args=["rest", "std.prelude"]: local override
-error NAM011 unknownUnit untaken-default-argument.ozen:2:58-2:64 args=["nope"]: unknown unit
+--> untaken-default-argument.ozen:2
+ | action rest(x: Food, time: Time = 5 min, depth: Length = 3 nope) -> x {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error NAM011 unknownUnit untaken-default-argument.ozen:2:58-2:64 args=["nope", "none"]: unknown unit
+--> untaken-default-argument.ozen:2
+ | action rest(x: Food, time: Time = 5 min, depth: Length = 3 nope) -> x {
+ |                                                          ^~~~~~
 info ASM002 noPlating untaken-default-argument.ozen:7:8-7:12 args=["main"]: no plating
+--> untaken-default-argument.ozen:7
+ | recipe main {
+ |        ^~~~
 info ASM004 unlimitedEquipment untaken-default-argument.ozen:7:8-7:12: unlimited equipment
+--> untaken-default-argument.ozen:7
+ | recipe main {
+ |        ^~~~
 info SCH009 criticalPath untaken-default-argument.ozen:7:8-7:12 args=["300 s"]: critical path
+--> untaken-default-argument.ozen:7
+ | recipe main {
+ |        ^~~~
 error SAF001 undercooked untaken-default-argument.ozen:14:14-14:24 args=["Rice", "raw"]: undercooked
+--> untaken-default-argument.ozen:14
+ |   let bean = rest(rice)
+ |              ^~~~~~~~~~
 result error errors=2 warnings=0 infos=4
 exit 1

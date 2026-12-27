@@ -1,5 +1,14 @@
 info NAM006 localOverride internal-actionVariants-exact.ozen:2:1-132:2 args=["blend", "std.prelude"]: local override
+--> internal-actionVariants-exact.ozen:2
+ | action blend(x: Food) -> x {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath internal-actionVariants-exact.ozen:133:8-133:12 args=["60 s"]: critical path
+--> internal-actionVariants-exact.ozen:133
+ | recipe dish(servings: 1) {
+ |        ^~~~
 error SAF001 undercooked internal-actionVariants-exact.ozen:135:14-135:25 args=["Rice", "raw"]: undercooked
+--> internal-actionVariants-exact.ozen:135
+ |   let done = blend(rice)
+ |              ^~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1

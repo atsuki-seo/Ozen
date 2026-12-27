@@ -26,23 +26,77 @@ ir dinner
   %24 = plate perPerson %16 on Bowl [hands, Vessel; 18..60 s]
   %25 = plate perPerson %20 dish=soakedRice on RiceBowl [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: provisional value
+--> label-kept.ozen:7
+ |   let diced = cut(tomato, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed label-kept.ozen:13:16-13:41 args=["Carrot"]: soil served
+--> label-kept.ozen:13
+ |   let sliced = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked label-kept.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
+--> label-kept.ozen:19
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
 info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
+--> label-kept.ozen:21
+ | menu dinner {
+ |      ^~~~~~
 info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical path
+--> label-kept.ozen:21
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: provisional value
+--> label-kept.ozen:22
+ |   let tossed = mix(make tomatoSalad)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: provisional value
+--> label-kept.ozen:23
+ |   let washed = wash(make slicedCarrot)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: provisional value
+--> label-kept.ozen:25
+ |   let stacked = assemble { make tomatoSalad, make slicedCarrot }
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM006 firstVariant label-kept.ozen:26:16-26:59 args=["cookRice", "cooker", "pot, microwave"]: first variant
+--> label-kept.ozen:26
+ |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:26:16-26:59 args=["cookRice"]: provisional value
+--> label-kept.ozen:26
+ |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen label-kept.ozen:26:16-26:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> label-kept.ozen:26
+ |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH008 longWait label-kept.ozen:28:36-28:42 args=["tossed", "2850 s"]: long wait
+--> label-kept.ozen:28
+ |     plate perPerson on SmallBowl { tossed }
+ |                                    ^~~~~~
 info SCH008 longWait label-kept.ozen:29:36-29:42 args=["washed", "2820 s"]: long wait
+--> label-kept.ozen:29
+ |     plate perPerson on SmallBowl { washed }
+ |                                    ^~~~~~
 info ASM007 provisionalValue label-kept.ozen:30:5-30:37 args=["plate"]: provisional value
+--> label-kept.ozen:30
+ |     plate perPerson on Bowl { both }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed label-kept.ozen:30:31-30:35 args=["Carrot"]: soil served
+--> label-kept.ozen:30
+ |     plate perPerson on Bowl { both }
+ |                               ^~~~
 info SCH008 longWait label-kept.ozen:30:31-30:35 args=["both", "2880 s"]: long wait
+--> label-kept.ozen:30
+ |     plate perPerson on Bowl { both }
+ |                               ^~~~
 error SAF007 soilServed label-kept.ozen:31:31-31:38 args=["Carrot"]: soil served
+--> label-kept.ozen:31
+ |     plate perPerson on Bowl { stacked }
+ |                               ^~~~~~~
 info SCH008 longWait label-kept.ozen:31:31-31:38 args=["stacked", "2820 s"]: long wait
+--> label-kept.ozen:31
+ |     plate perPerson on Bowl { stacked }
+ |                               ^~~~~~~
 result error errors=4 warnings=0 infos=14
 exit 1
 recipe tomatoSalad
@@ -55,22 +109,76 @@ menu dinner
   requires MixingBowl, Washing
   variants cookRice: cooker | pot | microwave
 info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: provisional value
+--> label-kept.ozen:7
+ |   let diced = cut(tomato, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed label-kept.ozen:13:16-13:41 args=["Carrot"]: soil served
+--> label-kept.ozen:13
+ |   let sliced = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked label-kept.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
+--> label-kept.ozen:19
+ |   let soaked = soak(rice)
+ |                ^~~~~~~~~~
 info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
+--> label-kept.ozen:21
+ | menu dinner {
+ |      ^~~~~~
 info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical path
+--> label-kept.ozen:21
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: provisional value
+--> label-kept.ozen:22
+ |   let tossed = mix(make tomatoSalad)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: provisional value
+--> label-kept.ozen:23
+ |   let washed = wash(make slicedCarrot)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: provisional value
+--> label-kept.ozen:25
+ |   let stacked = assemble { make tomatoSalad, make slicedCarrot }
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM006 firstVariant label-kept.ozen:26:16-26:59 args=["cookRice", "cooker", "pot, microwave"]: first variant
+--> label-kept.ozen:26
+ |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue label-kept.ozen:26:16-26:59 args=["cookRice"]: provisional value
+--> label-kept.ozen:26
+ |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen label-kept.ozen:26:16-26:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> label-kept.ozen:26
+ |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH008 longWait label-kept.ozen:28:36-28:42 args=["tossed", "2850 s"]: long wait
+--> label-kept.ozen:28
+ |     plate perPerson on SmallBowl { tossed }
+ |                                    ^~~~~~
 info SCH008 longWait label-kept.ozen:29:36-29:42 args=["washed", "2820 s"]: long wait
+--> label-kept.ozen:29
+ |     plate perPerson on SmallBowl { washed }
+ |                                    ^~~~~~
 info ASM007 provisionalValue label-kept.ozen:30:5-30:37 args=["plate"]: provisional value
+--> label-kept.ozen:30
+ |     plate perPerson on Bowl { both }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed label-kept.ozen:30:31-30:35 args=["Carrot"]: soil served
+--> label-kept.ozen:30
+ |     plate perPerson on Bowl { both }
+ |                               ^~~~
 info SCH008 longWait label-kept.ozen:30:31-30:35 args=["both", "2880 s"]: long wait
+--> label-kept.ozen:30
+ |     plate perPerson on Bowl { both }
+ |                               ^~~~
 error SAF007 soilServed label-kept.ozen:31:31-31:38 args=["Carrot"]: soil served
+--> label-kept.ozen:31
+ |     plate perPerson on Bowl { stacked }
+ |                               ^~~~~~~
 info SCH008 longWait label-kept.ozen:31:31-31:38 args=["stacked", "2820 s"]: long wait
+--> label-kept.ozen:31
+ |     plate perPerson on Bowl { stacked }
+ |                               ^~~~~~~
 result error errors=4 warnings=0 infos=14
 exit 1

@@ -1,11 +1,35 @@
 error REC003 servingsMissing evaporation-record.ozen:2:8-2:14 args=["longer"]: servings missing
+--> evaporation-record.ozen:2
+ | recipe longer {
+ |        ^~~~~~
 error REC005 sourceMissing evaporation-record.ozen:2:8-2:14 args=["longer"]: source missing
+--> evaporation-record.ozen:2
+ | recipe longer {
+ |        ^~~~~~
 info SCH009 criticalPath evaporation-record.ozen:2:8-2:14 args=["15780 s"]: critical path
+--> evaporation-record.ozen:2
+ | recipe longer {
+ |        ^~~~~~
 error REC004 positionMissing evaporation-record.ozen:3:17-3:29 args=["onion"]: position missing
+--> evaporation-record.ozen:3
+ |   ingredients { onion: 1 pcs, water: 500 ml }
+ |                 ^~~~~~~~~~~~
 error REC004 positionMissing evaporation-record.ozen:3:31-3:44 args=["water"]: position missing
+--> evaporation-record.ozen:3
+ |   ingredients { onion: 1 pcs, water: 500 ml }
+ |                               ^~~~~~~~~~~~~
 error REC004 positionMissing evaporation-record.ozen:4:3-4:91 args=["peel"]: position missing
+--> evaporation-record.ozen:4
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST015 liquidBoilsAway evaporation-record.ozen:4:14-4:91 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+--> evaporation-record.ozen:4
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument evaporation-record.ozen:4:14-4:91 args=["simmer", "heat", "low"]: default argument
+--> evaporation-record.ozen:4
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=6 warnings=1 infos=1
 exit 1

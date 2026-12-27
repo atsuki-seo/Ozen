@@ -1,4 +1,10 @@
 error NAM021 valueField repeat-kitchen-typo.ozen:15:22-15:41 args=["kitchen.pan", "capcity"]: value field
+--> repeat-kitchen-typo.ozen:15
+ |   repeat ceil(pork / kitchen.pan.capcity) {
+ |                      ^~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent repeat-kitchen-typo.ozen:15:22-15:41 args=["kitchen.pan.capcity"]: kitchen dependent
+--> repeat-kitchen-typo.ozen:15
+ |   repeat ceil(pork / kitchen.pan.capcity) {
+ |                      ^~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,11 +1,29 @@
 error NAM001 undefined package-visible.ozen:4:13-4:22 args=["waitLimit"]: undefined
+--> package-visible.ozen:4
+ |   firmness: waitLimit = hard
+ |             ^~~~~~~~~
 info SCH009 criticalPath package-visible.ozen:13:8-13:16 args=["600 s"]: critical path
+--> package-visible.ozen:13
+ | recipe taroStew {
+ |        ^~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1
 error NAM001 undefined package-visible.ozen:4:13-4:22 args=["waitLimit"]: undefined
+--> package-visible.ozen:4
+ |   firmness: waitLimit = hard
+ |             ^~~~~~~~~
 warning EST003 unknownEstimatesField package-visible.ozen:10:5-10:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> package-visible.ozen:10
+ |     hardness: medium
+ |     ^~~~~~~~
 info SCH009 criticalPath package-visible.ozen:13:8-13:16 args=["600 s"]: critical path
+--> package-visible.ozen:13
+ | recipe taroStew {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged package-visible.ozen:17:16-17:36 args=["simmer", "Taro", "done"]: heating not judged
+--> package-visible.ozen:17
+ |   let cooked = simmer(taro, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=1 infos=2
 exit 1

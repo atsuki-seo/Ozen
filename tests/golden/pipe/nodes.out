@@ -1,3 +1,6 @@
 error MAC003 nodeLimit nodes.ozen:2:20-2:20 args=["6"]: node limit
+--> nodes.ozen:2
+ | property batches = 5 / 2 |> ceil
+ |                    ^
 result error errors=1 warnings=0 infos=0
 exit 1

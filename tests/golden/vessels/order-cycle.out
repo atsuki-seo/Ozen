@@ -1,8 +1,20 @@
 error MAC005 internalLimit order-cycle.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+--> order-cycle.ozen:1
+ | // args: check --entry dinner --kitchen home
+ | ^
 info ASM007 provisionalValue order-cycle.ozen:9:5-9:43 args=["plate"]: provisional value
+--> order-cycle.ozen:9
+ |     plate perPerson on loopPlate { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1
 error MAC005 internalLimit order-cycle.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+--> order-cycle.ozen:1
+ | // args: check --entry dinner --kitchen home
+ | ^
 info ASM007 provisionalValue order-cycle.ozen:15:5-15:45 args=["plate"]: provisional value
+--> order-cycle.ozen:15
+ |     plate perPerson on eitherPlate { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

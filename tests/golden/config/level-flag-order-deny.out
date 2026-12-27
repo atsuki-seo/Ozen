@@ -1,5 +1,14 @@
 info SCH009 criticalPath level-flag-order-deny.ozen:2:8-2:15 args=["120 s"]: critical path
+--> level-flag-order-deny.ozen:2
+ | recipe onigiri {
+ |        ^~~~~~~
 error TYP003 vagueAmount level-flag-order-deny.ozen:5:11-5:23 args=["salt"]: vague amount
+--> level-flag-order-deny.ozen:5
+ |     salt: [any amount]
+ |           ^~~~~~~~~~~~
 error SAF001 undercooked level-flag-order-deny.ozen:7:18-7:35 args=["Rice", "raw"]: undercooked
+--> level-flag-order-deny.ozen:7
+ |   let seasoned = mix([rice, salt])
+ |                  ^~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

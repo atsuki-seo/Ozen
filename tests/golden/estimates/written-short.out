@@ -1,18 +1,48 @@
 info SCH009 criticalPath written-short.ozen:5:8-5:13 args=["301 s"]: critical path
+--> written-short.ozen:5
+ | recipe short {
+ |        ^~~~~
 warning EST013 shortHeating written-short.ozen:7:14-7:67 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
+--> written-short.ozen:7
+ |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=1
 exit 0
 info SCH009 criticalPath written-short.ozen:5:8-5:13 args=["301 s"]: critical path
+--> written-short.ozen:5
+ | recipe short {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0
 error REC003 servingsMissing written-short.ozen:5:8-5:13 args=["short"]: servings missing
+--> written-short.ozen:5
+ | recipe short {
+ |        ^~~~~
 error REC005 sourceMissing written-short.ozen:5:8-5:13 args=["short"]: source missing
+--> written-short.ozen:5
+ | recipe short {
+ |        ^~~~~
 info SCH009 criticalPath written-short.ozen:5:8-5:13 args=["301 s"]: critical path
+--> written-short.ozen:5
+ | recipe short {
+ |        ^~~~~
 error REC004 positionMissing written-short.ozen:6:17-6:29 args=["onion"]: position missing
+--> written-short.ozen:6
+ |   ingredients { onion: 1 pcs }
+ |                 ^~~~~~~~~~~~
 error REC004 positionMissing written-short.ozen:7:3-7:67 args=["peel"]: position missing
+--> written-short.ozen:7
+ |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating written-short.ozen:7:14-7:67 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
+--> written-short.ozen:7
+ |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument written-short.ozen:7:14-7:67 args=["simmer", "heat", "low"]: default argument
+--> written-short.ozen:7
+ |   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=5 warnings=1 infos=1
 exit 1

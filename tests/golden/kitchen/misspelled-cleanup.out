@@ -1,4 +1,10 @@
 error TYP013 axisValue misspelled-cleanup.ozen:3:12-3:23 args=["Cleanup", "afterDinner"]: axis value
+--> misspelled-cleanup.ozen:3
+ |   cleanup: afterDinner
+ |            ^~~~~~~~~~~
 warning TYP018 optionLevel misspelled-cleanup.ozen:3:12-3:23 args=["cleanup"]: option level
+--> misspelled-cleanup.ozen:3
+ |   cleanup: afterDinner
+ |            ^~~~~~~~~~~
 result error errors=1 warnings=1 infos=0
 exit 1

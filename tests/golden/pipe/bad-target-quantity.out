@@ -1,3 +1,6 @@
 error SYN003 unexpectedToken bad-target-quantity.ozen:4:24-4:26 args=["20"]: unexpected token
+--> bad-target-quantity.ozen:4
+ |   let soaked = rice |> 20 min
+ |                        ^~
 result error errors=1 warnings=0 infos=0
 exit 1

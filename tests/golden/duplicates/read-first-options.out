@@ -5,5 +5,8 @@ schedule twoPots level=1 cooks=1
   630..660 (636) %6 discard by cook1
   total 660
 error NAM014 duplicateArgument read-first-options.ozen:4:3-4:11 args=["Options", "cooks"]: duplicate argument
+--> read-first-options.ozen:4
+ |   cooks: 2
+ |   ^~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

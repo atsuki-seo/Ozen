@@ -1,3 +1,6 @@
 info SCH009 criticalPath unknown-value.ozen:1:8-1:18 args=["30 s"]: critical path
+--> unknown-value.ozen:1
+ | recipe tamagoyaki(t: Time) {
+ |        ^~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

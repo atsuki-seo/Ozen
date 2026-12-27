@@ -1,3 +1,6 @@
 error NAM004 duplicateDefinition duplicate-definition.ozen:2:1-2:53 args=["stir"]: duplicate definition
+--> duplicate-definition.ozen:2
+ | action stir(x: Food) -> x { takes 0 s; waits: true }
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

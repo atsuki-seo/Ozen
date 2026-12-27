@@ -1,4 +1,10 @@
 error SAF004 allergen allergen-not-relaxed.ozen:2:12-2:20 args=["Allergen"]: allergen
+--> allergen-not-relaxed.ozen:2
+ | rule after Allergen: none
+ |            ^~~~~~~~
 info SCH009 criticalPath allergen-not-relaxed.ozen:3:8-3:17 args=["60 s"]: critical path
+--> allergen-not-relaxed.ozen:3
+ | recipe naanPlate {
+ |        ^~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

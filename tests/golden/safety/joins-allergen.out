@@ -1,5 +1,11 @@
 info EST016 heatingNotJudged joins-allergen.ozen:9:16-9:37 args=["simmer", "Milk", "done"]: heating not judged
+--> joins-allergen.ozen:9
+ |   let warmed = milk |> simmer(3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen joins-allergen.ozen:15:5-15:41 args=["milk", "soup"]: allergen
+--> joins-allergen.ozen:15
+ |     plate perPerson on SoupBowl { soup }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=1
 exit 1
@@ -16,10 +22,19 @@ ir lunch
   wave 1
   %5 = plate perPerson %4 dish=soup on SoupBowl [hands, Vessel; 18..60 s]
 info EST016 heatingNotJudged joins-allergen.ozen:9:16-9:37 args=["simmer", "Milk", "done"]: heating not judged
+--> joins-allergen.ozen:9
+ |   let warmed = milk |> simmer(3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen joins-allergen.ozen:15:5-15:41 args=["milk", "soup"]: allergen
+--> joins-allergen.ozen:15
+ |     plate perPerson on SoupBowl { soup }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=1
 exit 1
 error SAF004 allergen joins-allergen.ozen:15:5-15:41 args=["milk", "soup"]: allergen
+--> joins-allergen.ozen:15
+ |     plate perPerson on SoupBowl { soup }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

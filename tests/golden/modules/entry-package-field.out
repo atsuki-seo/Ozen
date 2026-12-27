@@ -1,10 +1,25 @@
 error NAM010 noEntry entry-package-field.ozen:1:1-1:1 args=["nosuch"]: no entry
+--> entry-package-field.ozen:1
+ | // args: check
+ | ^
 result error errors=1 warnings=0 infos=0
 exit 1
 info ASM002 noPlating entry-package-field.ozen:10:8-10:12 args=["soup"]: no plating
+--> entry-package-field.ozen:10
+ | recipe soup {
+ |        ^~~~
 info ASM004 unlimitedEquipment entry-package-field.ozen:10:8-10:12: unlimited equipment
+--> entry-package-field.ozen:10
+ | recipe soup {
+ |        ^~~~
 info SCH009 criticalPath entry-package-field.ozen:10:8-10:12 args=["300 s"]: critical path
+--> entry-package-field.ozen:10
+ | recipe soup {
+ |        ^~~~
 info EST016 heatingNotJudged entry-package-field.ozen:14:18-14:38 args=["simmer", "Dashi", "done"]: heating not judged
+--> entry-package-field.ozen:14
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=4
 exit 0

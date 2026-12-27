@@ -1,8 +1,23 @@
 info EST007 estimatesOverride evaporation-rate-twice-reversed.ozen:2:1-2:92 args=["evaporationRate", "estimates.prelude"]: estimates override
+--> evaporation-rate-twice-reversed.ozen:2
+ | property evaporationRate = { low: 20..40 ml/min, low: 2..8 ml/min, medium: 50..100 ml/min }
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument evaporation-rate-twice-reversed.ozen:2:50-2:66 args=["evaporationRate", "low"]: duplicate argument
+--> evaporation-rate-twice-reversed.ozen:2
+ | property evaporationRate = { low: 20..40 ml/min, low: 2..8 ml/min, medium: 50..100 ml/min }
+ |                                                  ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath evaporation-rate-twice-reversed.ozen:3:8-3:18 args=["3900 s"]: critical path
+--> evaporation-rate-twice-reversed.ozen:3
+ | recipe twiceAtLow {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath evaporation-rate-twice-reversed.ozen:7:8-7:20 args=["3900 s"]: critical path
+--> evaporation-rate-twice-reversed.ozen:7
+ | recipe onceAtMedium {
+ |        ^~~~~~~~~~~~
 warning EST015 liquidBoilsAway evaporation-rate-twice-reversed.ozen:9:14-9:104 args=["simmer", "3600 s", "420..840 s"]: liquid boils away
+--> evaporation-rate-twice-reversed.ozen:9
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(60 min, heat: medium, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
 result error errors=1 warnings=1 infos=3
 exit 1

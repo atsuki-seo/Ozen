@@ -1,6 +1,15 @@
 info SCH009 criticalPath switch-off-marked.ozen:5:8-5:13 args=["420 s"]: critical path
+--> switch-off-marked.ozen:5
+ | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 2) @fancy {
+ |        ^~~~~
 error NAM022 unknownAnnotation switch-off-marked.ozen:5:101-5:107 args=["fancy"]: unknown annotation
+--> switch-off-marked.ozen:5
+ | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 2) @fancy {
+ |                                                                                                     ^~~~~~
 info EST016 heatingNotJudged switch-off-marked.ozen:10:16-10:60 args=["simmer", "Dashi", "done"]: heating not judged
+--> switch-off-marked.ozen:10
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(nowhere, step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=2
 exit 1

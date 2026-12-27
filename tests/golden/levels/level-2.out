@@ -1,3 +1,6 @@
 info ASM007 provisionalValue level-2.ozen:2:35-2:53 args=["plate"]: provisional value
+--> level-2.ozen:2
+ | recipe curry(servings: Count = 4) @vessel(DeepPlate) {
+ |                                   ^~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

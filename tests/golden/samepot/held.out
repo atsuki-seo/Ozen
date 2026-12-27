@@ -9,8 +9,17 @@ schedule porkSoup level=2 cooks=1
   1500..1530 (1506) %8 discard by cook1
   total 1530
 warning EST013 shortHeating held.ozen:21:16-21:55 args=["simmer", "Carrot", "300 s", "1020..2160 s"]: short heating
+--> held.ozen:21
+ |   let stewed = carrot |> rest(10 min) |> simmer(5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST001 unevenAddition held.ozen:23:14-23:59 args=["Pork", "Onion"]: uneven addition
+--> held.ozen:23
+ |   let soup = simmer([stock, onion |> rest(15 min)], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating held.ozen:23:14-23:59 args=["simmer", "Onion", "300 s", "2580..6570 s"]: short heating
+--> held.ozen:23
+ |   let soup = simmer([stock, onion |> rest(15 min)], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=3 infos=0
 exit 0

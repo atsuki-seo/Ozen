@@ -19,7 +19,13 @@ record broth checks=off
   coverage step 3 referred refs=1
   coverage note 1 referred refs=2
 info SCH009 criticalPath position-several.ozen:2:8-2:13 args=["420 s"]: critical path
+--> position-several.ozen:2
+ | recipe broth(servings: 1) @lines(ingredient: 2, step: 3, note: 1) {
+ |        ^~~~~
 info EST016 heatingNotJudged position-several.ozen:7:16-7:60 args=["simmer", "Dashi", "done"]: heating not judged
+--> position-several.ozen:7
+ |   let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(step: 1) @source(step: 3, note: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=2
 exit 0

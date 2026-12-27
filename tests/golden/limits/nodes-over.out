@@ -1,3 +1,6 @@
 error MAC003 nodeLimit nodes-over.ozen:2:21-2:21 args=["3"]: node limit
+--> nodes-over.ozen:2
+ | property cups = 1 + 2
+ |                     ^
 result error errors=1 warnings=0 infos=0
 exit 1

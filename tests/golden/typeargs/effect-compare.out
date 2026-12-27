@@ -1,7 +1,22 @@
 error TYP028 effectForm effect-compare.ozen:1:44-1:56 args=["trimFine", "size <= 5 mm"]: effect form
+--> effect-compare.ozen:1
+ | action trimFine(x: Food) -> x<form: pieces(size <= 5 mm)> { uses hands; takes 1 min }
+ |                                            ^~~~~~~~~~~~
 error TYP028 effectForm effect-compare.ozen:2:51-2:62 args=["trimStyle", "size > 2 mm"]: effect form
+--> effect-compare.ozen:2
+ | action trimStyle(x: Food) -> x<form: pieces(dice, size > 2 mm)> { uses hands; takes 1 min }
+ |                                                   ^~~~~~~~~~~
 error TYP028 effectForm effect-compare.ozen:3:46-3:60 args=["steep", "time >= 30 min"]: effect form
+--> effect-compare.ozen:3
+ | action steep(x: Rice) -> x<hydration: soaked(time >= 30 min)> { takes 30 min; waits: true }
+ |                                              ^~~~~~~~~~~~~~
 info SCH009 criticalPath effect-compare.ozen:5:8-5:15 args=["1830 s"]: critical path
+--> effect-compare.ozen:5
+ | recipe trimmed {
+ |        ^~~~~~~
 error SAF007 soilServed effect-compare.ozen:18:15-18:52 args=["Carrot"]: soil served
+--> effect-compare.ozen:18
+ |   let small = carrot |> cut(dice, 4 mm) |> fineOnly
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=1
 exit 1

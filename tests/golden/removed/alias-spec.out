@@ -1,8 +1,26 @@
 error SYN018 removedSyntax alias-spec.ozen:2:19-2:26 args=["alias of a mixture", "dish"]: removed syntax
+--> alias-spec.ozen:2
+ | alias OnionSoup = Mixture<contains Onion<form: pieces, doneness: done>>
+ |                   ^~~~~~~
 error SYN018 removedSyntax alias-spec.ozen:3:23-3:31 args=["alias of a mixture", "dish"]: removed syntax
+--> alias-spec.ozen:3
+ | local alias Layered = Assembly<contains Rice>
+ |                       ^~~~~~~~
 error SYN018 removedSyntax alias-spec.ozen:4:23-4:30 args=["alias of a mixture", "dish"]: removed syntax
+--> alias-spec.ozen:4
+ | alias Either = Pork | Mixture<contains Onion>
+ |                       ^~~~~~~
 info SCH009 criticalPath alias-spec.ozen:8:8-8:12 args=["900 s"]: critical path
+--> alias-spec.ozen:8
+ | recipe soup -> OnionSoup {
+ |        ^~~~
 info SCH009 criticalPath alias-spec.ozen:16:8-16:12 args=["300 s"]: critical path
+--> alias-spec.ozen:16
+ | recipe pork -> Meats {
+ |        ^~~~
 info SCH009 criticalPath alias-spec.ozen:22:8-22:14 args=["300 s"]: critical path
+--> alias-spec.ozen:22
+ | recipe sliced -> SlicedOnion {
+ |        ^~~~~~
 result error errors=3 warnings=0 infos=3
 exit 1

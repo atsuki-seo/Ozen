@@ -1,9 +1,27 @@
 info EST007 estimatesOverride estimates-properties-bundled.ozen:10:1-10:25 args=["waitLimit", "estimates.prelude"]: estimates override
+--> estimates-properties-bundled.ozen:10
+ | property waitLimit = 1 h
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating estimates-properties-bundled.ozen:12:8-12:15 args=["karaage"]: no plating
+--> estimates-properties-bundled.ozen:12
+ | recipe karaage {
+ |        ^~~~~~~
 info ASM004 unlimitedEquipment estimates-properties-bundled.ozen:12:8-12:15: unlimited equipment
+--> estimates-properties-bundled.ozen:12
+ | recipe karaage {
+ |        ^~~~~~~
 info SCH009 criticalPath estimates-properties-bundled.ozen:12:8-12:15 args=["5880 s"]: critical path
+--> estimates-properties-bundled.ozen:12
+ | recipe karaage {
+ |        ^~~~~~~
 info ASM007 provisionalValue estimates-properties-bundled.ozen:17:23-17:47 args=["cut"]: provisional value
+--> estimates-properties-bundled.ozen:17
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait estimates-properties-bundled.ozen:18:16-18:34 args=["Chicken", "5400 s", "3600 s"]: hazard wait
+--> estimates-properties-bundled.ozen:18
+ |   let cooled = rest(fried, 1.5 h)
+ |                ^~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=1 infos=5
 exit 0

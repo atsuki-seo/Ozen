@@ -1,5 +1,14 @@
 info SCH009 criticalPath untaken-arity.ozen:2:8-2:13 args=["180 s"]: critical path
+--> untaken-arity.ozen:2
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 error NAM012 arity untaken-arity.ozen:7:17-7:26 args=["fry", "time"]: arity
+--> untaken-arity.ozen:7
+ |     let fried = fry(rice)
+ |                 ^~~~~~~~~
 error SAF001 undercooked untaken-arity.ozen:9:18-9:28 args=["Rice", "raw"]: undercooked
+--> untaken-arity.ozen:9
+ |     let washed = wash(rice)
+ |                  ^~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

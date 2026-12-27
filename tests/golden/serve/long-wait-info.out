@@ -8,7 +8,16 @@ schedule dinner level=1 cooks=1
   serve main at 2580
   total 2580
 info ASM004 unlimitedEquipment long-wait-info.ozen:23:6-23:12: unlimited equipment
+--> long-wait-info.ozen:23
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue long-wait-info.ozen:28:5-28:45 args=["plate"]: provisional value
+--> long-wait-info.ozen:28
+ |     plate perPerson on SoupBowl { soupBowl }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH008 longWait long-wait-info.ozen:28:35-28:43 args=["soupBowl", "1980 s"]: long wait
+--> long-wait-info.ozen:28
+ |     plate perPerson on SoupBowl { soupBowl }
+ |                                   ^~~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

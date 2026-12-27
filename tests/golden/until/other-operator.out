@@ -1,4 +1,10 @@
 info SCH009 criticalPath other-operator.ozen:1:8-1:15 args=["390 s"]: critical path
+--> other-operator.ozen:1
+ | recipe softEgg {
+ |        ^~~~~~~
 error TYP023 untilTarget other-operator.ozen:3:61-3:75 args=["simmer", "doneness > par"]: until target
+--> other-operator.ozen:3
+ |   let cooked = egg |> crack |> beat |> simmer(5 min, until: doneness > par)
+ |                                                             ^~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

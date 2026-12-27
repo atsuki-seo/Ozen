@@ -1,4 +1,10 @@
 warning SCH012 durationUnknown unstated-no-range.ozen:7:15-7:38 args=["fry"]: duration unknown
+--> unstated-no-range.ozen:7
+ |   let fried = fry(sliced, [unstated])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown unstated-no-range.ozen:8:16-8:45 args=["warmWithin"]: duration unknown
+--> unstated-no-range.ozen:8
+ |   let warmed = warmWithin(fried, [unstated])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=2 infos=0
 exit 0

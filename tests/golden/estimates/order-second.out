@@ -1,8 +1,23 @@
 info SCH009 criticalPath order-second.ozen:2:8-2:16 args=["1080 s"]: critical path
+--> order-second.ozen:2
+ | recipe rootStew {
+ |        ^~~~~~~~
 warning EST013 shortHeating order-second.ozen:11:22-11:44 args=["simmer", "Carrot", "300 s", "720..1080 s"]: short heating
+--> order-second.ozen:11
+ |   let cookedCarrot = simmer(carrots, 5 min)
+ |                      ^~~~~~~~~~~~~~~~~~~~~~
 warning EST001 unevenAddition order-second.ozen:13:13-13:68 args=["Cabbage", "Potato"]: uneven addition
+--> order-second.ozen:13
+ |   let all = simmer([cookedCarrot, cookedCabbage, potatoes], 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating order-second.ozen:13:13-13:68 args=["simmer", "Potato", "600 s", "1020..1530 s"]: short heating
+--> order-second.ozen:13
+ |   let all = simmer([cookedCarrot, cookedCabbage, potatoes], 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed order-second.ozen:13:13-13:68 args=["Carrot"]: soil served
+--> order-second.ozen:13
+ |   let all = simmer([cookedCarrot, cookedCabbage, potatoes], 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=3 infos=1
 exit 1

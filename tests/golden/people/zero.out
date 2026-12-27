@@ -1,8 +1,23 @@
 info SCH009 criticalPath zero.ozen:2:8-2:12 args=["300 s"]: critical path
+--> zero.ozen:2
+ | recipe soup {
+ |        ^~~~
 info EST016 heatingNotJudged zero.ozen:4:16-4:36 args=["simmer", "Dashi", "done"]: heating not judged
+--> zero.ozen:4
+ |   let boiled = simmer(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath zero.ozen:6:6-6:11 args=["360 s"]: critical path
+--> zero.ozen:6
+ | menu noOne(people: 0) {
+ |      ^~~~~
 error TYP012 rangeViolation zero.ozen:6:20-6:21 args=["people", "0", "1.."]: range violation
+--> zero.ozen:6
+ | menu noOne(people: 0) {
+ |                    ^
 info SCH009 criticalPath zero.ozen:12:6-12:9 args=["360 s"]: critical path
+--> zero.ozen:12
+ | menu one(people: 1) {
+ |      ^~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=4
 exit 1

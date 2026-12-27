@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-variant-steps.ozen:5:5-5:10 args=["steps in variant", "takes"]: removed syntax
+--> word-variant-steps.ozen:5
+ |     steps { boil; simmer }
+ |     ^~~~~
 error SYN003 unexpectedToken word-variant-steps.ozen:12:7-12:8 args=["="]: unexpected token
+--> word-variant-steps.ozen:12
+ |   let = onion
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

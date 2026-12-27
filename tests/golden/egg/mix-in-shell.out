@@ -1,5 +1,14 @@
 info SCH009 criticalPath mix-in-shell.ozen:1:8-1:18 args=["120 s"]: critical path
+--> mix-in-shell.ozen:1
+ | recipe stirredEgg {
+ |        ^~~~~~~~~~
 error SAF001 undercooked mix-in-shell.ozen:3:15-3:25 args=["Egg", "raw"]: undercooked
+--> mix-in-shell.ozen:3
+ |   let mixed = egg |> mix
+ |               ^~~~~~~~~~
 error TYP006 stateRequired mix-in-shell.ozen:3:15-3:18 args=["mix", "x", "egg"]: state required
+--> mix-in-shell.ozen:3
+ |   let mixed = egg |> mix
+ |               ^~~
 result error errors=2 warnings=0 infos=1
 exit 1

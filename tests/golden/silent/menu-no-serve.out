@@ -1,8 +1,26 @@
 info ASM007 provisionalValue menu-no-serve.ozen:6:16-6:26 args=["wash"]: provisional value
+--> menu-no-serve.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked menu-no-serve.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+--> menu-no-serve.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 info ASM002 noPlating menu-no-serve.ozen:8:6-8:12 args=["dinner"]: no plating
+--> menu-no-serve.ozen:8
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM004 unlimitedEquipment menu-no-serve.ozen:8:6-8:12: unlimited equipment
+--> menu-no-serve.ozen:8
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath menu-no-serve.ozen:8:6-8:12 args=["180 s"]: critical path
+--> menu-no-serve.ozen:8
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 error SAF001 undercooked menu-no-serve.ozen:9:16-9:30 args=["Rice", "raw"]: undercooked
+--> menu-no-serve.ozen:9
+ |   let staple = make plainRice
+ |                ^~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=4
 exit 1

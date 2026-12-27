@@ -1,5 +1,14 @@
 error TYP017 annotationTarget source-uses.ozen:3:14-3:34 args=["source"]: annotation target
+--> source-uses.ozen:3
+ |   uses hands @source(provisional)
+ |              ^~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath source-uses.ozen:7:8-7:12 args=["180 s"]: critical path
+--> source-uses.ozen:7
+ | recipe dish {
+ |        ^~~~
 error SAF001 undercooked source-uses.ozen:11:17-11:30 args=["Rice", "raw"]: undercooked
+--> source-uses.ozen:11
+ |   let kneaded = rice |> knead
+ |                 ^~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

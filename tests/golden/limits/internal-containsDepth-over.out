@@ -1,6 +1,15 @@
 error MAC005 internalLimit internal-containsDepth-over.ozen:1:1-1:1 args=["containsDepth", "8"]: internal limit
+--> internal-containsDepth-over.ozen:1
+ | // args: check
+ | ^
 info SCH009 criticalPath internal-containsDepth-over.ozen:51:8-51:12 args=["780 s"]: critical path
+--> internal-containsDepth-over.ozen:51
+ | recipe dish(servings: 1) {
+ |        ^~~~
 info EST016 heatingNotJudged internal-containsDepth-over.ozen:53:14-53:59 args=["boil", "C9", "done"]: heating not judged
+--> internal-containsDepth-over.ozen:53
+ |   let done = chain |> boil(boilWater(boilingWater), 3 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=2
 exit 1

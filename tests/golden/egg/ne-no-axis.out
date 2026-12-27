@@ -2,5 +2,8 @@ recipe waterCup
   water : Water 200 ml
   %1 = fill(water) : Water 200 ml
 info SCH009 criticalPath ne-no-axis.ozen:6:8-6:16 args=["60 s"]: critical path
+--> ne-no-axis.ozen:6
+ | recipe waterCup {
+ |        ^~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

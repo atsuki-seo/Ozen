@@ -1,4 +1,10 @@
 info SCH009 criticalPath internal-aliasDepth-exact.ozen:11:8-11:12 args=["180 s"]: critical path
+--> internal-aliasDepth-exact.ozen:11
+ | recipe dish(servings: 1) {
+ |        ^~~~
 error SAF001 undercooked internal-aliasDepth-exact.ozen:13:14-13:24 args=["A9", "raw"]: undercooked
+--> internal-aliasDepth-exact.ozen:13
+ |   let done = wash(rice)
+ |              ^~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

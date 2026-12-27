@@ -1,5 +1,11 @@
 warning SCH012 durationUnknown cue-added-off.ozen:8:17-8:61 args=["simmer"]: duration unknown
+--> cue-added-off.ozen:8
+ |   let pounded = simmer(wash(rice), heat: low, until: sticky)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged cue-added-off.ozen:9:15-9:68 args=["simmer", "Rice", "done"]: heating not judged
+--> cue-added-off.ozen:9
+ |   let timed = simmer(wash(mochi), 10 min, heat: low, until: sticky)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=1
 exit 0

@@ -6,8 +6,17 @@ schedule naanLunch level=2 cooks=1
   360..480 (390) %7 mix by cook1 [bowl#1]
   total 480
 info ASM007 provisionalValue allergen-mixture.ozen:8:15-8:35 args=["mix"]: provisional value
+--> allergen-mixture.ozen:8
+ |   let mixed = mix([naan, lettuce])
+ |               ^~~~~~~~~~~~~~~~~~~~
 info SCH006 washInserted allergen-mixture.ozen:20:16-20:45 args=["bowl#1", "allergen(wheat)"]: wash inserted
+--> allergen-mixture.ozen:20
+ |   let tossed = cabbage |> rest(5 min) |> mix
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating allergen-mixture.ozen:22:6-22:15 args=["naanLunch"]: no plating
+--> allergen-mixture.ozen:22
+ | menu naanLunch(people: 2) {
+ |      ^~~~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0
 schedule soloLunch level=2 cooks=1
@@ -17,7 +26,16 @@ schedule soloLunch level=2 cooks=1
   360..480 (390) %5 mix by cook1 [bowl#1]
   total 480
 info ASM007 provisionalValue allergen-mixture.ozen:14:15-14:24 args=["mix"]: provisional value
+--> allergen-mixture.ozen:14
+ |   let mixed = mix(naan)
+ |               ^~~~~~~~~
 info SCH006 washInserted allergen-mixture.ozen:20:16-20:45 args=["bowl#1", "allergen(wheat)"]: wash inserted
+--> allergen-mixture.ozen:20
+ |   let tossed = cabbage |> rest(5 min) |> mix
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating allergen-mixture.ozen:25:6-25:15 args=["soloLunch"]: no plating
+--> allergen-mixture.ozen:25
+ | menu soloLunch(people: 2) {
+ |      ^~~~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

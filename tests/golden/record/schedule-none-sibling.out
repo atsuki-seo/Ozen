@@ -6,16 +6,49 @@ schedule soup level=0
   0..600 (600) %2 simmer
   total 600
 error REC004 positionMissing schedule-none-sibling.ozen:2:8-2:16 args=["servings"]: position missing
+--> schedule-none-sibling.ozen:2
+ | recipe friedEgg(servings: 1) {
+ |        ^~~~~~~~
 error REC005 sourceMissing schedule-none-sibling.ozen:2:8-2:16 args=["friedEgg"]: source missing
+--> schedule-none-sibling.ozen:2
+ | recipe friedEgg(servings: 1) {
+ |        ^~~~~~~~
 error REC004 positionMissing schedule-none-sibling.ozen:3:17-3:27 args=["egg"]: position missing
+--> schedule-none-sibling.ozen:3
+ |   ingredients { egg: 1 pcs }
+ |                 ^~~~~~~~~~
 error REC004 positionMissing schedule-none-sibling.ozen:4:3-4:56 args=["crack"]: position missing
+--> schedule-none-sibling.ozen:4
+ |   let fried = fry(crack(egg), [unstated], heat: medium)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none-sibling.ozen:4:15-4:56 args=["fry"]: duration unknown
+--> schedule-none-sibling.ozen:4
+ |   let fried = fry(crack(egg), [unstated], heat: medium)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing schedule-none-sibling.ozen:6:8-6:12 args=["servings"]: position missing
+--> schedule-none-sibling.ozen:6
+ | recipe soup(servings: 1) {
+ |        ^~~~
 error REC005 sourceMissing schedule-none-sibling.ozen:6:8-6:12 args=["soup"]: source missing
+--> schedule-none-sibling.ozen:6
+ | recipe soup(servings: 1) {
+ |        ^~~~
 info SCH009 criticalPath schedule-none-sibling.ozen:6:8-6:12 args=["600 s"]: critical path
+--> schedule-none-sibling.ozen:6
+ | recipe soup(servings: 1) {
+ |        ^~~~
 error REC004 positionMissing schedule-none-sibling.ozen:7:17-7:30 args=["dashi"]: position missing
+--> schedule-none-sibling.ozen:7
+ |   ingredients { dashi: 300 ml }
+ |                 ^~~~~~~~~~~~~
 error REC004 positionMissing schedule-none-sibling.ozen:8:3-8:48 args=["simmer"]: position missing
+--> schedule-none-sibling.ozen:8
+ |   let warmed = simmer(dashi, 10 min, heat: low)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged schedule-none-sibling.ozen:8:16-8:48 args=["simmer", "Dashi", "done"]: heating not judged
+--> schedule-none-sibling.ozen:8
+ |   let warmed = simmer(dashi, 10 min, heat: low)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=8 warnings=1 infos=2
 exit 1

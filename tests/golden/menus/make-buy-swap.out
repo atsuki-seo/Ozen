@@ -10,8 +10,20 @@ menu bought
   %1 = buy Naan 2 pcs : Naan 2 pcs
   %2 = make naanPlate(bread: %1) : Naan<temp: warm> 2 pcs
 info SCH009 criticalPath make-buy-swap.ozen:2:8-2:16 args=["60 s"]: critical path
+--> make-buy-swap.ozen:2
+ | recipe warmNaan -> Naan {
+ |        ^~~~~~~~
 info SCH009 criticalPath make-buy-swap.ozen:6:8-6:17 args=["60 s"]: critical path
+--> make-buy-swap.ozen:6
+ | recipe naanPlate(bread: Naan) {
+ |        ^~~~~~~~~
 info SCH009 criticalPath make-buy-swap.ozen:9:6-9:16 args=["120 s"]: critical path
+--> make-buy-swap.ozen:9
+ | menu madeAtHome {
+ |      ^~~~~~~~~~
 info SCH009 criticalPath make-buy-swap.ozen:13:6-13:12 args=["60 s"]: critical path
+--> make-buy-swap.ozen:13
+ | menu bought {
+ |      ^~~~~~
 result ok errors=0 warnings=0 infos=4
 exit 0

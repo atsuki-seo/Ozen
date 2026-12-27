@@ -1,6 +1,18 @@
 error NAM024 reservedName ingredient-name.ozen:2:1-4:2 args=["Onion"]: reserved name
+--> ingredient-name.ozen:2
+ | dish Onion {
+ | ^~~~~~~~~~~~
 info SCH009 criticalPath ingredient-name.ozen:5:8-5:14 args=["120 s"]: critical path
+--> ingredient-name.ozen:5
+ | recipe peeled -> Onion {
+ |        ^~~~~~
 error SAF008 safetyUnknown ingredient-name.ozen:7:5-7:17 args=["Onion", "TYP029"]: safety unknown
+--> ingredient-name.ozen:7
+ |     onion: 1 pcs
+ |     ^~~~~~~~~~~~
 error TYP029 declarationKind ingredient-name.ozen:7:5-7:10 args=["Onion", "ingredient, alias", "dish"]: declaration kind
+--> ingredient-name.ozen:7
+ |     onion: 1 pcs
+ |     ^~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

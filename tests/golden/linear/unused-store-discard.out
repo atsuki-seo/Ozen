@@ -1,4 +1,10 @@
 info SCH009 criticalPath unused-store-discard.ozen:1:8-1:13 args=["1980 s"]: critical path
+--> unused-store-discard.ozen:1
+ | recipe gohan {
+ |        ^~~~~
 error SAF001 undercooked unused-store-discard.ozen:12:3-12:23 args=["Rice", "raw"]: undercooked
+--> unused-store-discard.ozen:12
+ |   soak(washed, 30 min)
+ |   ^~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

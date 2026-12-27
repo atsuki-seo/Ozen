@@ -8,9 +8,24 @@ recipe drainedTwice
   %2 = drain(%1) : Rice 300 g
   %3 = drain(%2) : Rice 300 g
 info SCH009 criticalPath drain-twice.ozen:2:8-2:15 args=["240 s"]: critical path
+--> drain-twice.ozen:2
+ | recipe drained {
+ |        ^~~~~~~
 error SAF001 undercooked drain-twice.ozen:4:14-4:35 args=["Rice", "raw"]: undercooked
+--> drain-twice.ozen:4
+ |   let once = rice |> wash |> drain
+ |              ^~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath drain-twice.ozen:6:8-6:20 args=["300 s"]: critical path
+--> drain-twice.ozen:6
+ | recipe drainedTwice {
+ |        ^~~~~~~~~~~~
 error SAF001 undercooked drain-twice.ozen:8:15-8:45 args=["Rice", "raw"]: undercooked
+--> drain-twice.ozen:8
+ |   let twice = rice |> wash |> drain |> drain
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired drain-twice.ozen:8:15-8:36 args=["drain", "x", "rice |> wash |> drain"]: state required
+--> drain-twice.ozen:8
+ |   let twice = rice |> wash |> drain |> drain
+ |               ^~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=2
 exit 1

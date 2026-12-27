@@ -1,5 +1,11 @@
 info SCH009 criticalPath ok-units.ozen:1:8-1:13 args=["6270 s"]: critical path
+--> ok-units.ozen:1
+ | recipe lunch {
+ |        ^~~~~
 info EST016 heatingNotJudged ok-units.ozen:8:16-8:91 args=["boil", "Potato", "done"]: heating not judged
+--> ok-units.ozen:8
+ |   let sliced = potato |> peel |> cut(slice, 3 mm) |> boil(boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=2
 exit 0

@@ -1,5 +1,14 @@
 info ASM004 unlimitedEquipment diners-count-flag.ozen:2:6-2:12: unlimited equipment
+--> diners-count-flag.ozen:2
+ | menu dinner(people: 3) {
+ |      ^~~~~~
 info ASM007 provisionalValue diners-count-flag.ozen:5:5-5:40 args=["plate"]: provisional value
+--> diners-count-flag.ozen:5
+ |     plate shared on FlatPlate { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP030 peopleCount diners-count-flag.ozen:9:11-9:41 args=["3", "4"]: people count
+--> diners-count-flag.ozen:9
+ |   diners: [Diner {}, Diner {}, Diner {}]
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1

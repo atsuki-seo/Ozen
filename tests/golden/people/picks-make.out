@@ -6,9 +6,24 @@ ir lunch
   wave 1
   %5 = plate perPerson choice { %2 dish=plainRice: 1, %4 dish=dicedTofu: 2 } on Donburi [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue picks-make.ozen:6:16-6:26 args=["wash"]: provisional value
+--> picks-make.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked picks-make.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+--> picks-make.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 info ASM007 provisionalValue picks-make.ozen:12:15-12:37 args=["cut"]: provisional value
+--> picks-make.ozen:12
+ |   let diced = cut(tofu, style: dice)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment picks-make.ozen:14:6-14:11: unlimited equipment
+--> picks-make.ozen:14
+ | menu lunch(people: 3) {
+ |      ^~~~~
 info ASM007 provisionalValue picks-make.ozen:17:5-17:42 args=["plate"]: provisional value
+--> picks-make.ozen:17
+ |     plate perPerson on Donburi { staple }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=4
 exit 1

@@ -5,6 +5,12 @@ recipe gohan
   %2 = soak(%1, 1200 s) : Rice<surface has wet, hydration: soaked(1200 s)> 300 g
   %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1200 s)> 748.0425..749.9865 g
 info SCH009 criticalPath chain.ozen:2:8-2:13 args=["2580 s"]: critical path
+--> chain.ozen:2
+ | recipe gohan {
+ |        ^~~~~
 info SCH003 variantChosen chain.ozen:4:16-4:67 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> chain.ozen:4
+ |   let cooked = rice |> wash |> soak(20 min) |> cookRice(riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

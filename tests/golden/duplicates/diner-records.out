@@ -1,5 +1,14 @@
 error SAF008 safetyUnknown diner-records.ozen:2:9-2:14 args=["diners", "NAM014"]: safety unknown
+--> diner-records.ozen:2
+ | options lunch {
+ |         ^~~~~
 error NAM014 duplicateArgument diner-records.ozen:3:38-3:43 args=["allergies", "wheat"]: duplicate argument
+--> diner-records.ozen:3
+ |   diners: [{ allergies: [wheat, egg, wheat], picks: [tea, tea] }]
+ |                                      ^~~~~
 error NAM014 duplicateArgument diner-records.ozen:3:59-3:62 args=["picks", "tea"]: duplicate argument
+--> diner-records.ozen:3
+ |   diners: [{ allergies: [wheat, egg, wheat], picks: [tea, tea] }]
+ |                                                           ^~~
 result error errors=3 warnings=0 infos=0
 exit 1

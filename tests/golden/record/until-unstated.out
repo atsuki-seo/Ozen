@@ -1,8 +1,26 @@
 error REC004 positionMissing until-unstated.ozen:2:8-2:18 args=["servings"]: position missing
+--> until-unstated.ozen:2
+ | recipe stewedPork(servings: 2) {
+ |        ^~~~~~~~~~
 error REC005 sourceMissing until-unstated.ozen:2:8-2:18 args=["stewedPork"]: source missing
+--> until-unstated.ozen:2
+ | recipe stewedPork(servings: 2) {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath until-unstated.ozen:2:8-2:18 args=["1380 s"]: critical path
+--> until-unstated.ozen:2
+ | recipe stewedPork(servings: 2) {
+ |        ^~~~~~~~~~
 error REC004 positionMissing until-unstated.ozen:3:17-3:28 args=["pork"]: position missing
+--> until-unstated.ozen:3
+ |   ingredients { pork: 200 g }
+ |                 ^~~~~~~~~~~
 error REC004 positionMissing until-unstated.ozen:4:3-4:90 args=["cut"]: position missing
+--> until-unstated.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP024 unstatedPlace until-unstated.ozen:4:79-4:89: unstated place
+--> until-unstated.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])
+ |                                                                               ^~~~~~~~~~
 result error errors=5 warnings=0 infos=1
 exit 1

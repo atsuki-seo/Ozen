@@ -1,3 +1,6 @@
 error TYP030 peopleCount count-once.ozen:16:11-16:41 args=["3", "4"]: people count
+--> count-once.ozen:16
+ |   diners: [Diner {}, Diner {}, Diner {}]
+ |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

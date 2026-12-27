@@ -1,4 +1,10 @@
 info SCH009 criticalPath whipped-plate.ozen:1:6-1:13 args=["420 s"]: critical path
+--> whipped-plate.ozen:1
+ | menu dessert {
+ |      ^~~~~~~
 info SCH009 criticalPath whipped-plate.ozen:9:8-9:12 args=["360 s"]: critical path
+--> whipped-plate.ozen:9
+ | recipe foam {
+ |        ^~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

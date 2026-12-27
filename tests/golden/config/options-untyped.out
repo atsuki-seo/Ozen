@@ -1,8 +1,26 @@
 error SAF008 safetyUnknown options-untyped.ozen:5:9-5:14 args=["diners", "NAM013"]: safety unknown
+--> options-untyped.ozen:5
+ | options today {
+ |         ^~~~~
 error NAM013 unknownArgument options-untyped.ozen:7:3-7:13 args=["Options", "serving"]: unknown argument
+--> options-untyped.ozen:7
+ |   serving: 3
+ |   ^~~~~~~~~~
 info ASM002 noPlating options-untyped.ozen:9:8-9:13 args=["gohan"]: no plating
+--> options-untyped.ozen:9
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM004 unlimitedEquipment options-untyped.ozen:9:8-9:13: unlimited equipment
+--> options-untyped.ozen:9
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM005 defaultServings options-untyped.ozen:9:8-9:13 args=["2"]: default servings
+--> options-untyped.ozen:9
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 info ASM007 provisionalValue options-untyped.ozen:13:16-13:30 args=["peel"]: provisional value
+--> options-untyped.ozen:13
+ |   let peeled = carrot |> peel
+ |                ^~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=4
 exit 1

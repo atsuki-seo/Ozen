@@ -1,4 +1,10 @@
 info SCH009 criticalPath density-missing.ozen:2:8-2:22 args=["120 s"]: critical path
+--> density-missing.ozen:2
+ | recipe pancakeTopping {
+ |        ^~~~~~~~~~~~~~
 error TYP002 densityMissing density-missing.ozen:7:21-7:35 args=["Syrup"]: density missing
+--> density-missing.ozen:7
+ |   let topping = mix([syrup, sugar])
+ |                     ^~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

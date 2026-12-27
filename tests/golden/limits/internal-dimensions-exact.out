@@ -1,4 +1,10 @@
 info SCH009 criticalPath internal-dimensions-exact.ozen:12:8-12:12 args=["180 s"]: critical path
+--> internal-dimensions-exact.ozen:12
+ | recipe dish(servings: 1) {
+ |        ^~~~
 error SAF001 undercooked internal-dimensions-exact.ozen:14:14-14:24 args=["Rice", "raw"]: undercooked
+--> internal-dimensions-exact.ozen:14
+ |   let done = wash(rice)
+ |              ^~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

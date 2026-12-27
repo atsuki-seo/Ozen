@@ -1,6 +1,18 @@
 info SCH009 criticalPath effect-lost-mixture.ozen:2:8-2:17 args=["180 s"]: critical path
+--> effect-lost-mixture.ozen:2
+ | recipe friedSalt {
+ |        ^~~~~~~~~
 error TYP027 effectLost effect-lost-mixture.ozen:7:7-7:18 args=["fry", "Mixture<contains Salt, contains Oil>"]: effect lost
+--> effect-lost-mixture.ozen:7
+ |   fry([salt, oil], 3 min)
+ |       ^~~~~~~~~~~
 info SCH009 criticalPath effect-lost-mixture.ozen:9:8-9:22 args=["180 s"]: critical path
+--> effect-lost-mixture.ozen:9
+ | recipe friedSaltBound {
+ |        ^~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-mixture.ozen:15:7-15:12 args=["fry", "Mixture<contains Salt, contains Oil>"]: effect lost
+--> effect-lost-mixture.ozen:15
+ |   fry(mixed, 3 min)
+ |       ^~~~~
 result error errors=2 warnings=0 infos=2
 exit 1

@@ -1,5 +1,14 @@
 error TYP029 declarationKind kind-leaves-target.ozen:17:21-17:26 args=["Onion", "trait, kind", "ingredient"]: declaration kind
+--> kind-leaves-target.ozen:17
+ |   leaves: starch on Onion
+ |                     ^~~~~
 error TYP029 declarationKind kind-leaves-target.ozen:23:21-23:25 args=["Bowl", "trait, kind", "vessel"]: declaration kind
+--> kind-leaves-target.ozen:23
+ |   leaves: starch on Bowl
+ |                     ^~~~
 info SCH009 criticalPath kind-leaves-target.ozen:26:8-26:13 args=["120 s"]: critical path
+--> kind-leaves-target.ozen:26
+ | recipe salad {
+ |        ^~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

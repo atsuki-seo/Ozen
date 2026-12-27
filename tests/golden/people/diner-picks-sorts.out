@@ -1,7 +1,22 @@
 info ASM004 unlimitedEquipment diner-picks-sorts.ozen:2:6-2:12: unlimited equipment
+--> diner-picks-sorts.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue diner-picks-sorts.ozen:5:5-5:38 args=["plate"]: provisional value
+--> diner-picks-sorts.ozen:5
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown diner-picks-sorts.ozen:8:9-8:14 args=["diners", "TYP015"]: safety unknown
+--> diner-picks-sorts.ozen:8
+ | options today {
+ |         ^~~~~
 error TYP015 type diner-picks-sorts.ozen:9:27-9:28 args=["List", "Quantity"]: type
+--> diner-picks-sorts.ozen:9
+ |   diners: [Diner { picks: 3 }, Diner { picks: [5 min] }]
+ |                           ^
 error TYP015 type diner-picks-sorts.ozen:9:48-9:53 args=["Name", "Quantity"]: type
+--> diner-picks-sorts.ozen:9
+ |   diners: [Diner { picks: 3 }, Diner { picks: [5 min] }]
+ |                                                ^~~~~
 result error errors=3 warnings=0 infos=2
 exit 1

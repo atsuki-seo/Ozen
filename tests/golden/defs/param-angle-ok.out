@@ -1,4 +1,10 @@
 info SCH009 criticalPath param-angle-ok.ozen:7:8-7:15 args=["60 s"]: critical path
+--> param-angle-ok.ozen:7
+ | recipe carrots(servings: 1) {
+ |        ^~~~~~~
 error SAF007 soilServed param-angle-ok.ozen:9:15-9:28 args=["Carrot"]: soil served
+--> param-angle-ok.ozen:9
+ |   let clean = scrub(carrot)
+ |               ^~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

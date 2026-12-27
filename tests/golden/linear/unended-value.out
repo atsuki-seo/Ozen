@@ -1,9 +1,30 @@
 info ASM007 provisionalValue unended-value.ozen:7:21-7:32 args=["peel"]: provisional value
+--> unended-value.ozen:7
+ |   let onionPeeled = peel(onion)
+ |                     ^~~~~~~~~~~
 error LIN006 unended unended-value.ozen:8:7-8:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+--> unended-value.ozen:8
+ |   let carrotPeeled = peel(carrot)
+ |       ^~~~~~~~~~~~
 info ASM007 provisionalValue unended-value.ozen:9:16-9:45 args=["cut"]: provisional value
+--> unended-value.ozen:9
+ |   let sliced = cut(onionPeeled, slice, 2 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment unended-value.ozen:11:6-11:12: unlimited equipment
+--> unended-value.ozen:11
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath unended-value.ozen:11:6-11:12 args=["360 s"]: critical path
+--> unended-value.ozen:11
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 error LIN006 unended unended-value.ozen:13:7-13:16 args=["spareTofu", "Tofu"]: unended
+--> unended-value.ozen:13
+ |   let spareTofu = buy Tofu 100 g
+ |       ^~~~~~~~~
 info ASM007 provisionalValue unended-value.ozen:15:5-15:44 args=["plate"]: provisional value
+--> unended-value.ozen:15
+ |     plate perPerson on SmallPlate { salad }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=5
 exit 1

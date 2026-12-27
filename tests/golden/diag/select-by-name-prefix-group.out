@@ -1,5 +1,14 @@
 info SCH009 criticalPath select-by-name-prefix-group.ozen:2:8-2:15 args=["180 s"]: critical path
+--> select-by-name-prefix-group.ozen:2
+ | recipe onigiri {
+ |        ^~~~~~~
 error TYP003 vagueAmount select-by-name-prefix-group.ozen:5:11-5:23 args=["salt"]: vague amount
+--> select-by-name-prefix-group.ozen:5
+ |     salt: [any amount]
+ |           ^~~~~~~~~~~~
 error SAF001 undercooked select-by-name-prefix-group.ozen:10:16-10:29 args=["Rice", "raw"]: undercooked
+--> select-by-name-prefix-group.ozen:10
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

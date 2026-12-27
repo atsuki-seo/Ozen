@@ -1,9 +1,30 @@
 error TYP028 effectForm effect-form.ozen:2:25-2:41 args=["a1", "doneness >= done"]: effect form
+--> effect-form.ozen:2
+ | action a1(x: Food) -> x<doneness >= done> {
+ |                         ^~~~~~~~~~~~~~~~
 error TYP028 effectForm effect-form.ozen:5:25-5:41 args=["a2", "doneness <= done"]: effect form
+--> effect-form.ozen:5
+ | action a2(x: Food) -> x<doneness <= done> {
+ |                         ^~~~~~~~~~~~~~~~
 error TYP028 effectForm effect-form.ozen:8:25-8:40 args=["a3", "shell != intact"]: effect form
+--> effect-form.ozen:8
+ | action a3(x: Food) -> x<shell != intact> {
+ |                         ^~~~~~~~~~~~~~~
 error TYP028 effectForm effect-form.ozen:11:24-11:58 args=["a4", "<doneness: done | browning: light>"]: effect form
+--> effect-form.ozen:11
+ | action a4(x: Food) -> x<doneness: done | browning: light> {
+ |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP028 effectForm effect-form.ozen:14:25-14:39 args=["a5", "contains Onion"]: effect form
+--> effect-form.ozen:14
+ | action a5(x: Food) -> x<contains Onion> {
+ |                         ^~~~~~~~~~~~~~
 error TYP028 effectForm effect-form.ozen:17:25-17:34 args=["a6", "Vegetable"]: effect form
+--> effect-form.ozen:17
+ | action a6(x: Food) -> x<Vegetable> {
+ |                         ^~~~~~~~~
 info SCH009 criticalPath effect-form.ozen:20:8-20:12 args=["120 s"]: critical path
+--> effect-form.ozen:20
+ | recipe dish {
+ |        ^~~~
 result error errors=6 warnings=0 infos=1
 exit 1

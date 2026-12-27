@@ -1,9 +1,27 @@
 error REC007 uncoveredLine position-missing.ozen:5:8-5:13 args=["ingredient", "2"]: uncovered line
+--> position-missing.ozen:5
+ | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 2) {
+ |        ^~~~~
 error REC007 uncoveredLine position-missing.ozen:5:8-5:13 args=["step", "2"]: uncovered line
+--> position-missing.ozen:5
+ | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 2) {
+ |        ^~~~~
 info SCH009 criticalPath position-missing.ozen:5:8-5:13 args=["480 s"]: critical path
+--> position-missing.ozen:5
+ | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 2) {
+ |        ^~~~~
 error REC004 positionMissing position-missing.ozen:8:5-8:19 args=["salt"]: position missing
+--> position-missing.ozen:8
+ |     salt: Salt 1 g
+ |     ^~~~~~~~~~~~~~
 error REC004 positionMissing position-missing.ozen:11:3-11:67 args=["simmer"]: position missing
+--> position-missing.ozen:11
+ |   let warmed = seasoned |> simmer(5 min, heat: low) |> rest(1 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged position-missing.ozen:11:16-11:52 args=["simmer", "Dashi", "done"]: heating not judged
+--> position-missing.ozen:11
+ |   let warmed = seasoned |> simmer(5 min, heat: low) |> rest(1 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=4 warnings=0 infos=2
 exit 1

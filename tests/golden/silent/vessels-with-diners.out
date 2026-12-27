@@ -1,4 +1,10 @@
 info ASM007 provisionalValue vessels-with-diners.ozen:5:5-5:41 args=["plate"]: provisional value
+--> vessels-with-diners.ozen:5
+ |     plate perPerson on SoupBowl { soup }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error KIT003 vesselShortage vessels-with-diners.ozen:5:5-5:41 args=["SoupBowl", "4", "2"]: vessel shortage
+--> vessels-with-diners.ozen:5
+ |     plate perPerson on SoupBowl { soup }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

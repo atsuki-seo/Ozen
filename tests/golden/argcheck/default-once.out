@@ -1,4 +1,10 @@
 error TYP015 type default-once.ozen:2:35-2:38 args=["Heat", "Quantity"]: type
+--> default-once.ozen:2
+ | action sear(x: Food, heat: Heat = 5 g) -> x<doneness: done> {
+ |                                   ^~~
 info SCH009 criticalPath default-once.ozen:7:8-7:13 args=["180 s"]: critical path
+--> default-once.ozen:7
+ | recipe steak {
+ |        ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

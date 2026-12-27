@@ -49,20 +49,65 @@ record onions checks=on
   step %16 mix stated
   duration %16 definition
 error REC004 positionMissing origin-duration.ozen:2:8-2:14 args=["servings"]: position missing
+--> origin-duration.ozen:2
+ | recipe onions(servings: 4) {
+ |        ^~~~~~
 error REC005 sourceMissing origin-duration.ozen:2:8-2:14 args=["onions"]: source missing
+--> origin-duration.ozen:2
+ | recipe onions(servings: 4) {
+ |        ^~~~~~
 error REC004 positionMissing origin-duration.ozen:4:5-4:23 args=["first"]: position missing
+--> origin-duration.ozen:4
+ |     first: Onion 1 pcs
+ |     ^~~~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:5:5-5:24 args=["second"]: position missing
+--> origin-duration.ozen:5
+ |     second: Onion 1 pcs
+ |     ^~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:6:5-6:23 args=["third"]: position missing
+--> origin-duration.ozen:6
+ |     third: Onion 1 pcs
+ |     ^~~~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:7:5-7:16 args=["pork"]: position missing
+--> origin-duration.ozen:7
+ |     pork: 100 g
+ |     ^~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:9:3-9:72 args=["peel"]: position missing
+--> origin-duration.ozen:9
+ |   let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating origin-duration.ozen:9:13-9:72 args=["fry", "Onion", "120 s", "300..430 s"]: short heating
+--> origin-duration.ozen:9
+ |   let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:10:3-10:91 args=["peel"]: position missing
+--> origin-duration.ozen:10
+ |   let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown origin-duration.ozen:10:13-10:91 args=["fry"]: duration unknown
+--> origin-duration.ozen:10
+ |   let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:11:3-11:79 args=["peel"]: position missing
+--> origin-duration.ozen:11
+ |   let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown origin-duration.ozen:11:15-11:79 args=["fry"]: duration unknown
+--> origin-duration.ozen:11
+ |   let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:12:3-12:62 args=["simmer"]: position missing
+--> origin-duration.ozen:12
+ |   let four = simmer(pork, heat: low, until: doneness >= done)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown origin-duration.ozen:12:14-12:62 args=["simmer"]: duration unknown
+--> origin-duration.ozen:12
+ |   let four = simmer(pork, heat: low, until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing origin-duration.ozen:13:3-13:41 args=["mix"]: position missing
+--> origin-duration.ozen:13
+ |   let all = mix([one, two, three, four])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
 result error errors=11 warnings=4 infos=0
 exit 1

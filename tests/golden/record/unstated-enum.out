@@ -1,3 +1,6 @@
 info SCH009 criticalPath unstated-enum.ozen:5:8-5:16 args=["150 s"]: critical path
+--> unstated-enum.ozen:5
+ | recipe friedEgg {
+ |        ^~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

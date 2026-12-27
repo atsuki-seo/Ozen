@@ -4,5 +4,8 @@ recipe tamanegiItame
   %2 = cut(%1, slice, size: 2 mm) : Onion<form: pieces(slice, 2 mm), skin: removed> 1 pcs
   %3 = fry(%2, 300 s, heat: medium) : Onion<doneness: done, browning: light, form: pieces(slice, 2 mm), skin: removed> 1 pcs
 info SCH009 criticalPath first-arg.ozen:2:8-2:21 args=["600 s"]: critical path
+--> first-arg.ozen:2
+ | recipe tamanegiItame {
+ |        ^~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

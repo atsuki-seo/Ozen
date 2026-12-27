@@ -1,4 +1,10 @@
 info SCH009 criticalPath amount-any.ozen:1:8-1:17 args=["120 s"]: critical path
+--> amount-any.ozen:1
+ | recipe seasoning {
+ |        ^~~~~~~~~
 warning TYP003 vagueAmount amount-any.ozen:3:11-3:23 args=["salt"]: vague amount
+--> amount-any.ozen:3
+ |     salt: [any amount]
+ |           ^~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=1
 exit 0

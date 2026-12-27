@@ -1,5 +1,11 @@
 error NAM014 duplicateArgument checks.ozen:5:3-5:42 args=["CrewOptions", "crew"]: duplicate argument
+--> checks.ozen:5
+ |   check OZN902 crew: cooks <= 4 else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument checks.ozen:10:3-10:44 args=["Broth", "big"]: duplicate argument
+--> checks.ozen:10
+ |   check OZN904 big: mass <= 900 g else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=0
 exit 1
 {"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["checks.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":5,"column":3},"end":{"line":5,"column":42}},"args":["CrewOptions","crew"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":10,"column":3},"end":{"line":10,"column":44}},"args":["Broth","big"],"related":[],"fixes":[]}]}

@@ -3,7 +3,13 @@ ir cabbageStew
   %2 = op cut %1 style=roughChop size=40 mm : Cabbage -> Cabbage<form: pieces(roughChop, 40 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %3 = op simmer %2 heat=low lid=none until=doneness >= done : Cabbage<form: pieces(roughChop, 40 mm)> -> Cabbage<doneness: done, form: pieces(roughChop, 40 mm)> 200 g [HeatSource<stovetop>, Pot; 180..360 s]
 info SCH009 criticalPath heat-direct-attribute.ozen:3:8-3:19 args=["540 s"]: critical path
+--> heat-direct-attribute.ozen:3
+ | recipe cabbageStew {
+ |        ^~~~~~~~~~~
 info ASM010 estimatedDuration heat-direct-attribute.ozen:5:16-5:92 args=["simmer", "180..360 s", "heating"]: estimated duration
+--> heat-direct-attribute.ozen:5
+ |   let stewed = simmer(cut(cabbage, style: roughChop, size: 40 mm), until: doneness >= done)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=2
 exit 0

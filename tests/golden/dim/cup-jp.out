@@ -2,5 +2,8 @@ recipe hotMilk
   milk : Milk 200 ml
   %1 = discard(milk)
 info SCH009 criticalPath cup-jp.ozen:3:8-3:15 args=["30 s"]: critical path
+--> cup-jp.ozen:3
+ | recipe hotMilk {
+ |        ^~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

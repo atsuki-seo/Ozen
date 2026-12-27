@@ -1,6 +1,18 @@
 error TYP032 durationMissing takes-missing-variant.ozen:7:11-7:14 args=["cook/pot"]: duration missing
+--> takes-missing-variant.ozen:7
+ |   variant pot {
+ |           ^~~
 error TYP032 durationMissing takes-missing-variant.ozen:11:8-11:12 args=["idle"]: duration missing
+--> takes-missing-variant.ozen:11
+ | action idle(x: Food) -> x { waits: true }
+ |        ^~~~
 info SCH009 criticalPath takes-missing-variant.ozen:12:8-12:12 args=["180 s"]: critical path
+--> takes-missing-variant.ozen:12
+ | recipe dish {
+ |        ^~~~
 error SAF001 undercooked takes-missing-variant.ozen:16:16-16:28 args=["Rice", "raw"]: undercooked
+--> takes-missing-variant.ozen:16
+ |   let washed = rice |> wash
+ |                ^~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

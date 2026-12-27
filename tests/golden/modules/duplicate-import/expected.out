@@ -1,5 +1,11 @@
 error TYP039 duplicateAction c.ozen:2:8-2:11 args=["rub", "dab"] via a.ozen:1:8-1:11: duplicate action
+--> c.ozen:2
+ | action rub(x: Food) -> x<surface has wet> {
+ |        ^~~
 info SCH009 criticalPath main.ozen:2:8-2:13 args=["240 s"]: critical path
+--> main.ozen:2
+ | recipe salad {
+ |        ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1
 {"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["a.ozen","b.ozen","c.ozen","main.ozen","package.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":1},"diagnostics":[{"code":"TYP039","name":"duplicateAction","category":"TYP","severity":"error","defaultSeverity":"error","span":{"file":2,"start":{"line":2,"column":8},"end":{"line":2,"column":11}},"args":["rub","dab"],"related":[{"kind":"via","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":11}}}],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":3,"start":{"line":2,"column":8},"end":{"line":2,"column":13}},"args":["240 s"],"related":[],"fixes":[]}]}

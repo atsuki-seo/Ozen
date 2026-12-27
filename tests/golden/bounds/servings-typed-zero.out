@@ -1,4 +1,10 @@
 info SCH009 criticalPath servings-typed-zero.ozen:1:8-1:12 args=["60 s"]: critical path
+--> servings-typed-zero.ozen:1
+ | recipe soup(servings: Count = 0) {
+ |        ^~~~
 error TYP012 rangeViolation servings-typed-zero.ozen:1:31-1:32 args=["servings", "0", "1.."]: range violation
+--> servings-typed-zero.ozen:1
+ | recipe soup(servings: Count = 0) {
+ |                               ^
 result error errors=1 warnings=0 infos=1
 exit 1

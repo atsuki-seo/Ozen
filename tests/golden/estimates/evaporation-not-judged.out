@@ -1,11 +1,35 @@
 info SCH009 criticalPath evaporation-not-judged.ozen:2:8-2:18 args=["15780 s"]: critical path
+--> evaporation-not-judged.ozen:2
+ | recipe coveredPot {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath evaporation-not-judged.ozen:6:8-6:13 args=["15780 s"]: critical path
+--> evaporation-not-judged.ozen:6
+ | recipe noLid {
+ |        ^~~~~
 info SCH009 criticalPath evaporation-not-judged.ozen:10:8-10:15 args=["15780 s"]: critical path
+--> evaporation-not-judged.ozen:10
+ | recipe lidNone {
+ |        ^~~~~~~
 info SCH009 criticalPath evaporation-not-judged.ozen:14:8-14:17 args=["1127.1 s"]: critical path
+--> evaporation-not-judged.ozen:14
+ | recipe untilOnly {
+ |        ^~~~~~~~~
 info ASM010 estimatedDuration evaporation-not-judged.ozen:16:14-16:107 args=["simmer", "430..828 s", "heating"]: estimated duration
+--> evaporation-not-judged.ozen:16
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(until: doneness >= done, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath evaporation-not-judged.ozen:18:8-18:21 args=["15780 s"]: critical path
+--> evaporation-not-judged.ozen:18
+ | recipe volumeUnknown {
+ |        ^~~~~~~~~~~~~
 info EST016 heatingNotJudged evaporation-not-judged.ozen:20:14-20:91 args=["simmer", "Dashi", "done"]: heating not judged
+--> evaporation-not-judged.ozen:20
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), dashi] |> simmer(258 min, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath evaporation-not-judged.ozen:22:8-22:16 args=["15780 s"]: critical path
+--> evaporation-not-judged.ozen:22
+ | recipe noLiquid {
+ |        ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=8
 exit 0

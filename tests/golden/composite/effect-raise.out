@@ -24,15 +24,45 @@ recipe friedAgain
   %2 = combine([%1, cabbage]) : Mixture<contains Pork<doneness: done, browning: golden>, contains Cabbage> 300 g with Hazard
   %3 = fry(%2, 120 s) : Mixture<contains Pork<doneness: done, browning: golden>, contains Cabbage<doneness: done, browning: light>> 300 g with Hazard
 info SCH009 criticalPath effect-raise.ozen:2:8-2:16 args=["1500 s"]: critical path
+--> effect-raise.ozen:2
+ | recipe untilPar {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged effect-raise.ozen:8:16-8:61 args=["boil", "Carrot", "done"]: heating not judged
+--> effect-raise.ozen:8
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST001 unevenAddition effect-raise.ozen:9:3-9:57 args=["Carrot", "Onion"]: uneven addition
+--> effect-raise.ozen:9
+ |   simmer([boiled, onion], 5 min, until: doneness >= par)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged effect-raise.ozen:9:3-9:57 args=["simmer", "Onion", "par"]: heating not judged
+--> effect-raise.ozen:9
+ |   simmer([boiled, onion], 5 min, until: doneness >= par)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed effect-raise.ozen:9:3-9:57 args=["Carrot"]: soil served
+--> effect-raise.ozen:9
+ |   simmer([boiled, onion], 5 min, until: doneness >= par)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath effect-raise.ozen:11:8-11:17 args=["1380 s"]: critical path
+--> effect-raise.ozen:11
+ | recipe parboiled {
+ |        ^~~~~~~~~
 info EST016 heatingNotJudged effect-raise.ozen:18:16-18:61 args=["boil", "Carrot", "done"]: heating not judged
+--> effect-raise.ozen:18
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged effect-raise.ozen:19:3-19:60 args=["parboil", "Onion", "par"]: heating not judged
+--> effect-raise.ozen:19
+ |   parboil([boiled, onion], boilWater(boilingWater2), 3 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed effect-raise.ozen:19:3-19:60 args=["Carrot"]: soil served
+--> effect-raise.ozen:19
+ |   parboil([boiled, onion], boilWater(boilingWater2), 3 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath effect-raise.ozen:21:8-21:18 args=["420 s"]: critical path
+--> effect-raise.ozen:21
+ | recipe friedAgain {
+ |        ^~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=2 warnings=1 infos=7
 exit 1

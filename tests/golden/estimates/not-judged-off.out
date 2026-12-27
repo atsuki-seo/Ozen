@@ -1,3 +1,6 @@
 info SCH009 criticalPath not-judged-off.ozen:2:8-2:16 args=["480 s"]: critical path
+--> not-judged-off.ozen:2
+ | recipe tofuSoup {
+ |        ^~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

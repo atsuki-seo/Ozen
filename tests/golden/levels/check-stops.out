@@ -1,4 +1,10 @@
 info SCH009 criticalPath check-stops.ozen:1:8-1:13 args=["180 s"]: critical path
+--> check-stops.ozen:1
+ | recipe gohan {
+ |        ^~~~~
 error SAF001 undercooked check-stops.ozen:3:16-3:26 args=["Rice", "raw"]: undercooked
+--> check-stops.ozen:3
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

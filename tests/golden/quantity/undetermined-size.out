@@ -1,5 +1,14 @@
 info SCH009 criticalPath undetermined-size.ozen:3:8-3:13 args=["330 s"]: critical path
+--> undetermined-size.ozen:3
+ | recipe salad {
+ |        ^~~~~
 error TYP034 undeterminedValue undetermined-size.ozen:8:48-8:54 args=["1/0 mm"]: undetermined value
+--> undetermined-size.ozen:8
+ |   let pieces = onion |> peel |> cut(roughChop, 1/0 mm)
+ |                                                ^~~~~~
 error TYP034 undeterminedValue undetermined-size.ozen:10:49-10:54 args=["1 neg"]: undetermined value
+--> undetermined-size.ozen:10
+ |   let sticks = carrot |> peel |> cut(roughChop, 1 neg)
+ |                                                 ^~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

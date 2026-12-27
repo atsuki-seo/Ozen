@@ -1,6 +1,18 @@
 error TYP032 durationMissing duration-name.ozen:2:8-2:12 args=["wait"]: duration missing
+--> duration-name.ozen:2
+ | action wait(x: Food, minutes: Time) -> x {
+ |        ^~~~
 error TYP032 durationMissing duration-name.ozen:6:8-6:13 args=["pause"]: duration missing
+--> duration-name.ozen:6
+ | action pause(x: Food, time: Time) -> x {
+ |        ^~~~~
 info SCH009 criticalPath duration-name.ozen:10:8-10:12 args=["0 s"]: critical path
+--> duration-name.ozen:10
+ | recipe dish {
+ |        ^~~~
 error SAF001 undercooked duration-name.ozen:14:16-14:51 args=["Rice", "raw"]: undercooked
+--> duration-name.ozen:14
+ |   let waited = rice |> wait(7 min) |> pause(3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

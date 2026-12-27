@@ -1,6 +1,15 @@
 info EST016 heatingNotJudged none-default-plain.ozen:24:14-24:32 args=["steep", "Milk", "done"]: heating not judged
+--> none-default-plain.ozen:24
+ |   let left = steep(milk, 5 min)
+ |              ^~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged none-default-plain.ozen:25:17-25:72 args=["steep", "Pork", "done"]: heating not judged
+--> none-default-plain.ozen:25
+ |   let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown none-default-plain.ozen:28:15-28:91 args=["warmFor"]: duration unknown
+--> none-default-plain.ozen:28
+ |   let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=2
 exit 0

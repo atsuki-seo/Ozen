@@ -1,5 +1,14 @@
 info SCH009 criticalPath list-bound.ozen:1:8-1:15 args=["120 s"]: critical path
+--> list-bound.ozen:1
+ | recipe custard {
+ |        ^~~~~~~
 error SAF001 undercooked list-bound.ozen:7:15-7:26 args=["Egg", "raw"]: undercooked
+--> list-bound.ozen:7
+ |   let mixed = both |> mix
+ |               ^~~~~~~~~~~
 error TYP006 stateRequired list-bound.ozen:7:15-7:19 args=["mix", "x", "both"]: state required
+--> list-bound.ozen:7
+ |   let mixed = both |> mix
+ |               ^~~~
 result error errors=2 warnings=0 infos=1
 exit 1

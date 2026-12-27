@@ -1,4 +1,10 @@
 error TYP001 dimension local-unchecked.ozen:4:9-4:12 args=["Mass", "Time"]: dimension
+--> local-unchecked.ozen:4
+ |   takes 3 g
+ |         ^~~
 info SCH009 criticalPath local-unchecked.ozen:7:8-7:13 args=["120 s"]: critical path
+--> local-unchecked.ozen:7
+ | recipe salad {
+ |        ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

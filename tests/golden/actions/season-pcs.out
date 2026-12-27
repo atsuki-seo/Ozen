@@ -20,20 +20,62 @@ ir misoByVolume
   %3 = in miso : Miso 20 ml
   %4 = op season %2, %3 : Cabbage<form: pieces(julienne, 3 mm)>, Miso -> Cabbage<form: pieces(julienne, 3 mm), surface has coated(Miso)> [hands; 12..30 s]
 info SCH009 criticalPath season-pcs.ozen:3:8-3:14 args=["390 s"]: critical path
+--> season-pcs.ozen:3
+ | recipe tomato {
+ |        ^~~~~~
 info SCH009 criticalPath season-pcs.ozen:10:8-10:14 args=["210 s"]: critical path
+--> season-pcs.ozen:10
+ | recipe wakame {
+ |        ^~~~~~
 error TYP002 densityMissing season-pcs.ozen:15:47-15:51 args=["Wakame"]: density missing
+--> season-pcs.ozen:15
+ |   let seasoned = season(wakame |> wash, with: salt)
+ |                                               ^~~~
 info SCH009 criticalPath season-pcs.ozen:17:8-17:13 args=["210 s"]: critical path
+--> season-pcs.ozen:17
+ | recipe spoon {
+ |        ^~~~~
 error TYP002 densityMissing season-pcs.ozen:22:64-22:68 args=["Salt"]: density missing
+--> season-pcs.ozen:22
+ |   let seasoned = season(cabbage |> cut(style: julienne), with: salt)
+ |                                                                ^~~~
 info SCH009 criticalPath season-pcs.ozen:24:8-24:20 args=["210 s"]: critical path
+--> season-pcs.ozen:24
+ | recipe misoByVolume {
+ |        ^~~~~~~~~~~~
 error TYP002 densityMissing season-pcs.ozen:29:64-29:68 args=["Miso"]: density missing
+--> season-pcs.ozen:29
+ |   let seasoned = season(cabbage |> cut(style: julienne), with: miso)
+ |                                                                ^~~~
 result error errors=3 warnings=0 infos=4
 exit 1
 info SCH009 criticalPath season-pcs.ozen:3:8-3:14 args=["390 s"]: critical path
+--> season-pcs.ozen:3
+ | recipe tomato {
+ |        ^~~~~~
 info SCH009 criticalPath season-pcs.ozen:10:8-10:14 args=["210 s"]: critical path
+--> season-pcs.ozen:10
+ | recipe wakame {
+ |        ^~~~~~
 error TYP002 densityMissing season-pcs.ozen:15:47-15:51 args=["Wakame"]: density missing
+--> season-pcs.ozen:15
+ |   let seasoned = season(wakame |> wash, with: salt)
+ |                                               ^~~~
 info SCH009 criticalPath season-pcs.ozen:17:8-17:13 args=["210 s"]: critical path
+--> season-pcs.ozen:17
+ | recipe spoon {
+ |        ^~~~~
 error TYP002 densityMissing season-pcs.ozen:22:64-22:68 args=["Salt"]: density missing
+--> season-pcs.ozen:22
+ |   let seasoned = season(cabbage |> cut(style: julienne), with: salt)
+ |                                                                ^~~~
 info SCH009 criticalPath season-pcs.ozen:24:8-24:20 args=["210 s"]: critical path
+--> season-pcs.ozen:24
+ | recipe misoByVolume {
+ |        ^~~~~~~~~~~~
 error TYP002 densityMissing season-pcs.ozen:29:64-29:68 args=["Miso"]: density missing
+--> season-pcs.ozen:29
+ |   let seasoned = season(cabbage |> cut(style: julienne), with: miso)
+ |                                                                ^~~~
 result error errors=3 warnings=0 infos=4
 exit 1

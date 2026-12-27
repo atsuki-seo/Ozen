@@ -1,6 +1,15 @@
 info EST007 estimatesOverride extend-replace-whole.ozen:2:1-6:2 args=["Onion", "estimates.ingredients"]: estimates override
+--> extend-replace-whole.ozen:2
+ | extend ingredient Onion {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST003 unknownEstimatesField extend-replace-whole.ozen:4:5-4:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> extend-replace-whole.ozen:4
+ |     hardness: soft
+ |     ^~~~~~~~
 warning SCH012 durationUnknown extend-replace-whole.ozen:12:14-12:82 args=["simmer"]: duration unknown
+--> extend-replace-whole.ozen:12
+ |   let soup = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=2 infos=1
 exit 0

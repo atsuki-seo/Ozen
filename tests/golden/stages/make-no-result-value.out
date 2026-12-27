@@ -1,4 +1,10 @@
 info SCH009 criticalPath make-no-result-value.ozen:2:8-2:12 args=["180 s"]: critical path
+--> make-no-result-value.ozen:2
+ | recipe main {
+ |        ^~~~
 error TYP015 type make-no-result-value.ozen:8:16-8:28 args=["Value", "Nothing"]: type
+--> make-no-result-value.ozen:8
+ |   let result = discard(egg)
+ |                ^~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

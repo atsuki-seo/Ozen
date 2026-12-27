@@ -1,6 +1,15 @@
 error EST001 unevenAddition order-deny-options.ozen:13:16-13:48 args=["Cabbage", "Carrot"]: uneven addition
+--> order-deny-options.ozen:13
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating order-deny-options.ozen:13:16-13:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
+--> order-deny-options.ozen:13
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed order-deny-options.ozen:13:16-13:48 args=["Carrot"]: soil served
+--> order-deny-options.ozen:13
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=2 warnings=1 infos=0
 exit 1

@@ -1,10 +1,25 @@
 error NAM009 ambiguousEntry a.ozen:1:1-1:1 args=["a.lunch", "b.lunch"]: ambiguous entry
+--> a.ozen:1
+ | recipe lunch {
+ | ^
 result error errors=1 warnings=0 infos=0
 exit 1
 info ASM002 noPlating a.ozen:1:8-1:13 args=["lunch"]: no plating
+--> a.ozen:1
+ | recipe lunch {
+ |        ^~~~~
 info ASM004 unlimitedEquipment a.ozen:1:8-1:13: unlimited equipment
+--> a.ozen:1
+ | recipe lunch {
+ |        ^~~~~
 info SCH009 criticalPath a.ozen:1:8-1:13 args=["300 s"]: critical path
+--> a.ozen:1
+ | recipe lunch {
+ |        ^~~~~
 info EST016 heatingNotJudged a.ozen:5:18-5:38 args=["simmer", "Dashi", "done"]: heating not judged
+--> a.ozen:5
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=4
 exit 0

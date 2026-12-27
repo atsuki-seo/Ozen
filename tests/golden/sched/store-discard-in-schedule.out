@@ -7,5 +7,8 @@ schedule teishoku level=1 cooks=1
   270..300 (276) %8 discard by cook1
   total 300
 error SAF007 soilServed store-discard-in-schedule.ozen:11:37-11:57 args=["Carrot"]: soil served
+--> store-discard-in-schedule.ozen:11
+ |   let (carrotPortion, carrotRest) = split(carrot, 1 pcs)
+ |                                     ^~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

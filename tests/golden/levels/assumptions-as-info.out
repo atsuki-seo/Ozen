@@ -1,7 +1,22 @@
 info ASM002 noPlating assumptions-as-info.ozen:2:8-2:12 args=["stew"]: no plating
+--> assumptions-as-info.ozen:2
+ | recipe stew {
+ |        ^~~~
 info ASM004 unlimitedEquipment assumptions-as-info.ozen:2:8-2:12: unlimited equipment
+--> assumptions-as-info.ozen:2
+ | recipe stew {
+ |        ^~~~
 info SCH009 criticalPath assumptions-as-info.ozen:2:8-2:12 args=["30 s"]: critical path
+--> assumptions-as-info.ozen:2
+ | recipe stew {
+ |        ^~~~
 warning TYP003 vagueAmount assumptions-as-info.ozen:3:23-3:35 args=["salt"]: vague amount
+--> assumptions-as-info.ozen:3
+ |   ingredients { salt: [any amount] }
+ |                       ^~~~~~~~~~~~
 info ASM007 provisionalValue assumptions-as-info.ozen:4:3-4:16 args=["discard"]: provisional value
+--> assumptions-as-info.ozen:4
+ |   discard(salt)
+ |   ^~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=4
 exit 0

@@ -1,4 +1,10 @@
 info SCH009 criticalPath range-reversed-time.ozen:2:8-2:18 args=["30 s"]: critical path
+--> range-reversed-time.ozen:2
+ | recipe tamagoyaki {
+ |        ^~~~~~~~~~
 error TYP033 reversedRange range-reversed-time.ozen:6:33-6:45 args=["5 min..3 min"]: reversed range
+--> range-reversed-time.ozen:6
+ |   let fried = fry(egg |> crack, 5 min..3 min)
+ |                                 ^~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

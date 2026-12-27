@@ -1,13 +1,43 @@
 info SCH009 criticalPath written-states.ozen:2:8-2:18 args=["180 s"]: critical path
+--> written-states.ozen:2
+ | recipe wrongValue -> Carrot<form: nosuch> {
+ |        ^~~~~~~~~~
 error TYP013 axisValue written-states.ozen:2:35-2:41 args=["form", "nosuch"]: axis value
+--> written-states.ozen:2
+ | recipe wrongValue -> Carrot<form: nosuch> {
+ |                                   ^~~~~~
 info SCH009 criticalPath written-states.ozen:6:8-6:19 args=["180 s"]: critical path
+--> written-states.ozen:6
+ | recipe unknownAxis -> Carrot<nosuch: x> {
+ |        ^~~~~~~~~~~
 error NAM001 undefined written-states.ozen:6:30-6:36 args=["nosuch"]: undefined
+--> written-states.ozen:6
+ | recipe unknownAxis -> Carrot<nosuch: x> {
+ |                              ^~~~~~
 info SCH009 criticalPath written-states.ozen:10:8-10:18 args=["480 s"]: critical path
+--> written-states.ozen:10
+ | recipe inContains -> Mixture<contains Carrot<form: nosuch>> {
+ |        ^~~~~~~~~~
 error TYP013 axisValue written-states.ozen:10:52-10:58 args=["form", "nosuch"]: axis value
+--> written-states.ozen:10
+ | recipe inContains -> Mixture<contains Carrot<form: nosuch>> {
+ |                                                    ^~~~~~
 warning EST013 shortHeating written-states.ozen:13:14-13:52 args=["simmer", "Carrot", "300 s", "1020..2160 s"]: short heating
+--> written-states.ozen:13
+ |   let soup = simmer([carrot |> wash, dashi], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged written-states.ozen:13:14-13:52 args=["simmer", "Dashi", "done"]: heating not judged
+--> written-states.ozen:13
+ |   let soup = simmer([carrot |> wash, dashi], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath written-states.ozen:15:8-15:21 args=["180 s"]: critical path
+--> written-states.ozen:15
+ | recipe stillCompared -> Carrot<form: pieces> {
+ |        ^~~~~~~~~~~~~
 error TYP019 outputMismatch written-states.ozen:15:25-15:45 args=["stillCompared", "Carrot<surface has wet>"]: output mismatch
+--> written-states.ozen:15
+ | recipe stillCompared -> Carrot<form: pieces> {
+ |                         ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=4 warnings=1 infos=5
 exit 1

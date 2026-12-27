@@ -30,7 +30,13 @@ record omelet checks=on
   coverage step 1 referred refs=1
   coverage step 2 referred refs=2
 info SCH009 criticalPath supplied-kinds.ozen:6:8-6:14 args=["360 s"]: critical path
+--> supplied-kinds.ozen:6
+ | recipe omelet(servings: 2)
+ |        ^~~~~~
 info EST016 heatingNotJudged supplied-kinds.ozen:19:15-19:66 args=["fry", "Milk", "done"]: heating not judged
+--> supplied-kinds.ozen:19
+ |   let fried = fry(season(beaten, with: oil), 2 min, heat: medium) @source(step: 2)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=2
 exit 0

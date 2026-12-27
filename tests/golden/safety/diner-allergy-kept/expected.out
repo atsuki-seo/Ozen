@@ -1,149 +1,479 @@
 error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:12
+ | options today {
+ |         ^~~~~
 error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:13
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=0
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+--> main.ozen:1
+ | ingredient Bar : Grain, Allergen<wheat> {
+ | ^
 error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:12
+ | options today {
+ |         ^~~~~
 error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:13
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+--> main.ozen:1
+ | ingredient Bar : Grain, Allergen<wheat> {
+ | ^
 error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:12
+ | options today {
+ |         ^~~~~
 error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:13
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["TYP"]: fixed severity
+--> main.ozen:1
+ | ingredient Bar : Grain, Allergen<wheat> {
+ | ^
 error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:12
+ | options today {
+ |         ^~~~~
 error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:13
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["hush"]: fixed severity
+--> main.ozen:1
+ | ingredient Bar : Grain, Allergen<wheat> {
+ | ^
 error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:12
+ | options today {
+ |         ^~~~~
 error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:13
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+--> main.ozen:1
+ | ingredient Bar : Grain, Allergen<wheat> {
+ | ^
 error SAF008 safetyUnknown main.ozen:12:9-12:14 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:12
+ | options today {
+ |         ^~~~~
 error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:13
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+--> main.ozen:1
+ | ingredient Bar : Grain, Allergen<wheat> {
+ | ^
 error SAF008 safetyUnknown main.ozen:15:9-15:17 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:15
+ | options laxAllow {
+ |         ^~~~~~~~
 error TYP013 axisValue main.ozen:17:32-17:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:17
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+--> main.ozen:1
+ | ingredient Bar : Grain, Allergen<wheat> {
+ | ^
 error SAF008 safetyUnknown main.ozen:19:9-19:16 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:19
+ | options laxWarn {
+ |         ^~~~~~~
 error TYP013 axisValue main.ozen:21:32-21:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:21
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 error SAF008 safetyUnknown main.ozen:23:9-23:19 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:23
+ | options blockAllow @allow(axisValue) {
+ |         ^~~~~~~~~~
 info SAF002 fixedSeverity main.ozen:23:20-23:37 args=["axisValue"]: fixed severity
+--> main.ozen:23
+ | options blockAllow @allow(axisValue) {
+ |                    ^~~~~~~~~~~~~~~~~
 error TYP013 axisValue main.ozen:24:32-24:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:24
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 error SAF008 safetyUnknown main.ozen:26:9-26:18 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:26
+ | options blockWarn @warn(axisValue) {
+ |         ^~~~~~~~~
 info SAF002 fixedSeverity main.ozen:26:19-26:35 args=["axisValue"]: fixed severity
+--> main.ozen:26
+ | options blockWarn @warn(axisValue) {
+ |                   ^~~~~~~~~~~~~~~~
 error TYP013 axisValue main.ozen:27:32-27:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:27
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 error SAF008 safetyUnknown main.ozen:29:9-29:20 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |         ^~~~~~~~~~~
 info SAF002 fixedSeverity main.ozen:29:21-29:39 args=["axisValue"]: fixed severity
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 error TYP013 axisValue main.ozen:30:32-30:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:30
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=2 infos=1
 exit 1
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown main.ozen:32:9-32:19 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:32
+ | options fieldAllow {
+ |         ^~~~~~~~~~
 error TYP013 axisValue main.ozen:33:32-33:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:33
+ |   diners: [Diner { allergies: [wheet] }] @allow(axisValue)
+ |                                ^~~~~
 info SAF002 fixedSeverity main.ozen:33:42-33:59 args=["axisValue"]: fixed severity
+--> main.ozen:33
+ |   diners: [Diner { allergies: [wheet] }] @allow(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown main.ozen:35:9-35:18 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:35
+ | options fieldWarn {
+ |         ^~~~~~~~~
 error TYP013 axisValue main.ozen:36:32-36:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:36
+ |   diners: [Diner { allergies: [wheet] }] @warn(axisValue)
+ |                                ^~~~~
 info SAF002 fixedSeverity main.ozen:36:42-36:58 args=["axisValue"]: fixed severity
+--> main.ozen:36
+ |   diners: [Diner { allergies: [wheet] }] @warn(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown main.ozen:38:9-38:20 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:38
+ | options fieldExpect {
+ |         ^~~~~~~~~~~
 error TYP013 axisValue main.ozen:39:32-39:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                ^~~~~
 info SAF002 fixedSeverity main.ozen:39:42-39:60 args=["axisValue"]: fixed severity
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=2 infos=1
 exit 1
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown main.ozen:41:9-41:18 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:41
+ | options itemAllow {
+ |         ^~~~~~~~~
 error TYP013 axisValue main.ozen:42:32-42:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:42
+ |   diners: [Diner { allergies: [wheet] } @allow(axisValue)]
+ |                                ^~~~~
 info SAF002 fixedSeverity main.ozen:42:41-42:58 args=["axisValue"]: fixed severity
+--> main.ozen:42
+ |   diners: [Diner { allergies: [wheet] } @allow(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown main.ozen:44:9-44:17 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:44
+ | options itemWarn {
+ |         ^~~~~~~~
 error TYP013 axisValue main.ozen:45:32-45:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:45
+ |   diners: [Diner { allergies: [wheet] } @warn(axisValue)]
+ |                                ^~~~~
 info SAF002 fixedSeverity main.ozen:45:41-45:57 args=["axisValue"]: fixed severity
+--> main.ozen:45
+ |   diners: [Diner { allergies: [wheet] } @warn(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown main.ozen:47:9-47:19 args=["diners", "TYP013"]: safety unknown
+--> main.ozen:47
+ | options itemExpect {
+ |         ^~~~~~~~~~
 error TYP013 axisValue main.ozen:48:32-48:37 args=["AllergenKind", "wheet"]: axis value
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                ^~~~~
 info SAF002 fixedSeverity main.ozen:48:41-48:59 args=["axisValue"]: fixed severity
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=2 infos=1
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+--> main.ozen:1
+ | ingredient Bar : Grain, Allergen<wheat> {
+ | ^
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown <options>:1:9-1:16 args=["diners", "TYP013"]: safety unknown
+--> <options>:1
+ | options fileLax {
+ |         ^~~~~~~
 error TYP013 axisValue <options>:3:32-3:37 args=["AllergenKind", "wheet"]: axis value
+--> <options>:3
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+--> main.ozen:1
+ | ingredient Bar : Grain, Allergen<wheat> {
+ | ^
 warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+--> main.ozen:29
+ | options blockExpect @expect(axisValue) {
+ |                     ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+--> main.ozen:39
+ |   diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+ |                                          ^~~~~~~~~~~~~~~~~~
 warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+--> main.ozen:48
+ |   diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+ |                                         ^~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown <options>:1:9-1:16 args=["diners", "TYP013"]: safety unknown
+--> <options>:1
+ | options fileLax {
+ |         ^~~~~~~
 error TYP013 axisValue <options>:3:32-3:37 args=["AllergenKind", "wheet"]: axis value
+--> <options>:3
+ |   diners: [Diner { allergies: [wheet] }]
+ |                                ^~~~~
 result error errors=2 warnings=3 infos=1
 exit 1
 {"$schema":"https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json","version":"2.1.0","runs":[{"tool":{"driver":{"name":"ozen","version":"{{STD_VERSION}}","informationUri":"https://github.com/atsuki-seo/Ozen","rules":[{"id":"SAF002","name":"fixedSeverity","shortDescription":{"text":"fixed severity"},"defaultConfiguration":{"level":"note"}},{"id":"SAF008","name":"safetyUnknown","shortDescription":{"text":"safety unknown"},"defaultConfiguration":{"level":"error"}},{"id":"TYP013","name":"axisValue","shortDescription":{"text":"axis value"},"defaultConfiguration":{"level":"error"}},{"id":"NAM018","name":"expectUnfulfilled","shortDescription":{"text":"expect unfulfilled"},"defaultConfiguration":{"level":"warning"}}]}},"artifacts":[{"location":{"uri":"main.ozen"}}],"results":[{"ruleId":"SAF002","ruleIndex":0,"level":"note","message":{"text":"fixed severity","arguments":["axisValue"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"main.ozen","index":0},"region":{"startLine":1,"startColumn":1,"endLine":1,"endColumn":1}}}]},{"ruleId":"SAF008","ruleIndex":1,"level":"error","message":{"text":"safety unknown","arguments":["diners","TYP013"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"main.ozen","index":0},"region":{"startLine":12,"startColumn":9,"endLine":12,"endColumn":14}}}]},{"ruleId":"TYP013","ruleIndex":2,"level":"error","message":{"text":"axis value","arguments":["AllergenKind","wheet"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"main.ozen","index":0},"region":{"startLine":13,"startColumn":32,"endLine":13,"endColumn":37}}}]},{"ruleId":"NAM018","ruleIndex":3,"level":"warning","message":{"text":"expect unfulfilled","arguments":["axisValue"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"main.ozen","index":0},"region":{"startLine":29,"startColumn":21,"endLine":29,"endColumn":39}}}]},{"ruleId":"NAM018","ruleIndex":3,"level":"warning","message":{"text":"expect unfulfilled","arguments":["axisValue"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"main.ozen","index":0},"region":{"startLine":39,"startColumn":42,"endLine":39,"endColumn":60}}}]},{"ruleId":"NAM018","ruleIndex":3,"level":"warning","message":{"text":"expect unfulfilled","arguments":["axisValue"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"main.ozen","index":0},"region":{"startLine":48,"startColumn":41,"endLine":48,"endColumn":59}}}]}],"properties":{"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]}}}]}

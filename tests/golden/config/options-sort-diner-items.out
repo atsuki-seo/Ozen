@@ -1,6 +1,18 @@
 info ASM004 unlimitedEquipment options-sort-diner-items.ozen:2:6-2:12: unlimited equipment
+--> options-sort-diner-items.ozen:2
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue options-sort-diner-items.ozen:5:5-5:38 args=["plate"]: provisional value
+--> options-sort-diner-items.ozen:5
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown options-sort-diner-items.ozen:8:9-8:14 args=["diners", "TYP015"]: safety unknown
+--> options-sort-diner-items.ozen:8
+ | options today {
+ |         ^~~~~
 error TYP015 type options-sort-diner-items.ozen:9:22-9:23 args=["Record", "Quantity"]: type
+--> options-sort-diner-items.ozen:9
+ |   diners: [Diner {}, 3]
+ |                      ^
 result error errors=2 warnings=0 infos=2
 exit 1

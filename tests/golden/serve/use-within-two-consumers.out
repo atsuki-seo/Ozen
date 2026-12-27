@@ -9,5 +9,8 @@ schedule vegetableTempura level=1 cooks=2
   1620..2220 (2220) %12 fryBattered by cook1
   total 2220
 error SAF007 soilServed use-within-two-consumers.ozen:24:15-24:55 args=["Potato"]: soil served
+--> use-within-two-consumers.ozen:24
+ |   let fried = fryBattered([coatedPotato, coatedOnion])
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

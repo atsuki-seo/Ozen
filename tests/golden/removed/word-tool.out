@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-tool.ozen:2:1-2:5 args=["tool", "kind"]: removed syntax
+--> word-tool.ozen:2
+ | tool cuttingBoard : CuttingSurface {
+ | ^~~~
 error SYN003 unexpectedToken word-tool.ozen:9:7-9:8 args=["="]: unexpected token
+--> word-tool.ozen:9
+ |   let = onion
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

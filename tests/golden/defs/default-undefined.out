@@ -1,8 +1,20 @@
 error NAM001 undefined default-undefined.ozen:4:16-4:20 args=["soon"]: undefined
-error NAM001 undefined default-undefined.ozen:6:33-6:38 args=["later"]: undefined
+--> default-undefined.ozen:4
+ |   wait: Time = soon
+ |                ^~~~
+error NAM001 undefined default-undefined.ozen:6:33-6:38 args=["later", "Water"]: undefined
+--> default-undefined.ozen:6
+ | action pause(x: Food, n: Time = later) -> x<form: pieces(slice, 3 mm)> {
+ |                                 ^~~~~
 result error errors=2 warnings=0 infos=0
 exit 1
 error NAM001 undefined default-undefined.ozen:4:16-4:20 args=["soon"]: undefined
-error NAM001 undefined default-undefined.ozen:6:33-6:38 args=["later"]: undefined
+--> default-undefined.ozen:4
+ |   wait: Time = soon
+ |                ^~~~
+error NAM001 undefined default-undefined.ozen:6:33-6:38 args=["later", "Water"]: undefined
+--> default-undefined.ozen:6
+ | action pause(x: Food, n: Time = later) -> x<form: pieces(slice, 3 mm)> {
+ |                                 ^~~~~
 result error errors=2 warnings=0 infos=0
 exit 1

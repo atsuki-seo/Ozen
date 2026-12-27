@@ -1,7 +1,19 @@
 info SCH009 criticalPath order-deny-flag.ozen:2:8-2:14 args=["1080 s"]: critical path
+--> order-deny-flag.ozen:2
+ | recipe nimono {
+ |        ^~~~~~
 error EST001 unevenAddition order-deny-flag.ozen:10:16-10:48 args=["Cabbage", "Carrot"]: uneven addition
+--> order-deny-flag.ozen:10
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating order-deny-flag.ozen:10:16-10:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
+--> order-deny-flag.ozen:10
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed order-deny-flag.ozen:10:16-10:48 args=["Carrot"]: soil served
+--> order-deny-flag.ozen:10
+ |   let second = simmer([first, carrots], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=2 warnings=1 infos=1
 exit 1

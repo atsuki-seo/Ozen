@@ -1,4 +1,10 @@
 info SCH009 criticalPath steps-exact.ozen:2:8-2:13 args=["180 s"]: critical path
+--> steps-exact.ozen:2
+ | recipe gohan {
+ |        ^~~~~
 error SAF001 undercooked steps-exact.ozen:4:16-4:26 args=["Rice", "raw"]: undercooked
+--> steps-exact.ozen:4
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

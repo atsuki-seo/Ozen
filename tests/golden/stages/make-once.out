@@ -1,8 +1,23 @@
 warning TYP003 vagueAmount make-once.ozen:5:11-5:23 args=["miso"]: vague amount
+--> make-once.ozen:5
+ |     miso: [any amount]
+ |           ^~~~~~~~~~~~
 info EST016 heatingNotJudged make-once.ozen:7:14-7:41 args=["simmer", "Tofu", "done"]: heating not judged
+--> make-once.ozen:7
+ |   let soup = simmer([tofu, miso], 5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM004 unlimitedEquipment make-once.ozen:10:6-10:12: unlimited equipment
+--> make-once.ozen:10
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info SCH009 criticalPath make-once.ozen:10:6-10:12 args=["360 s"]: critical path
+--> make-once.ozen:10
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 info ASM007 provisionalValue make-once.ozen:14:5-14:42 args=["plate"]: provisional value
+--> make-once.ozen:14
+ |     plate perPerson on SoupBowl { first }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=4
 exit 0

@@ -4,7 +4,13 @@ schedule softEgg level=1 cooks=1
   90..210 (150) %4 simmer by cook1
   total 210
 info ASM010 estimatedDuration attended.ozen:4:16-4:70 args=["simmer", "60..120 s", "heating"]: estimated duration
+--> attended.ozen:4
+ |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SAF006 lightlyCooked attended.ozen:4:16-4:70 args=["Egg"]: lightly cooked
+--> attended.ozen:4
+ |   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=1
 exit 0

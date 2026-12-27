@@ -1,5 +1,14 @@
 info SCH009 criticalPath crack-twice.ozen:1:8-1:18 args=["60 s"]: critical path
+--> crack-twice.ozen:1
+ | recipe crackedEgg {
+ |        ^~~~~~~~~~
 error SAF001 undercooked crack-twice.ozen:4:15-4:31 args=["Egg", "raw"]: undercooked
+--> crack-twice.ozen:4
+ |   let again = cracked |> crack
+ |               ^~~~~~~~~~~~~~~~
 error TYP006 stateRequired crack-twice.ozen:4:15-4:22 args=["crack", "x", "cracked"]: state required
+--> crack-twice.ozen:4
+ |   let again = cracked |> crack
+ |               ^~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

@@ -10,7 +10,16 @@ schedule dinner level=1 cooks=2
   serve main at 2160
   total 2160
 error SAF007 soilServed objective-order.ozen:23:12-23:18 args=["Carrot"]: soil served
+--> objective-order.ozen:23
+ |   let s1 = h1(s0)
+ |            ^~~~~~
 info ASM004 unlimitedEquipment objective-order.ozen:25:6-25:12: unlimited equipment
+--> objective-order.ozen:25
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue objective-order.ozen:32:5-32:40 args=["plate"]: provisional value
+--> objective-order.ozen:32
+ |     plate perPerson on DeepPlate { c1 }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=2
 exit 1

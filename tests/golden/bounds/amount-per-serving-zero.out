@@ -1,4 +1,10 @@
 info SCH009 criticalPath amount-per-serving-zero.ozen:1:8-1:17 args=["0 s"]: critical path
+--> amount-per-serving-zero.ozen:1
+ | recipe seasoning(servings: Count = 2) {
+ |        ^~~~~~~~~
 error TYP021 nonPositiveAmount amount-per-serving-zero.ozen:3:11-3:26 args=["salt", "0 g per serving"]: non positive amount
+--> amount-per-serving-zero.ozen:3
+ |     salt: 0 g per serving
+ |           ^~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

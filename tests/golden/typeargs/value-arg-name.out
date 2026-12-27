@@ -1,13 +1,46 @@
 error NAM001 undefined value-arg-name.ozen:1:45-1:51 args=["nosuch"]: undefined
-error NAM001 undefined value-arg-name.ozen:2:44-2:50 args=["length"]: undefined
+--> value-arg-name.ozen:1
+ | action soakedLong(x: Rice<hydration: soaked(nosuch)>) -> x { takes 0 s; waits: true }
+ |                                             ^~~~~~
+error NAM001 undefined value-arg-name.ozen:2:44-2:50 args=["length", "Length"]: undefined
+--> value-arg-name.ozen:2
+ | action soakedFor(x: Rice<hydration: soaked(length >= 30 min)>) -> x { takes 0 s; waits: true }
+ |                                            ^~~~~~
 error NAM001 undefined value-arg-name.ozen:3:50-3:55 args=["depth"]: undefined
+--> value-arg-name.ozen:3
+ | action cutDeep(x: Food<form: pieces(style: dice, depth: 3 mm)>) -> x { takes 0 s; waits: true }
+ |                                                  ^~~~~
 error NAM001 undefined value-arg-name.ozen:5:65-5:74 args=["thickness"]: undefined
+--> value-arg-name.ozen:5
+ | action shave(x: Food, style: CutStyle) -> x<form: pieces(style, thickness: 1 mm)> { takes 1 min }
+ |                                                                 ^~~~~~~~~
 error NAM001 undefined value-arg-name.ozen:6:41-6:45 args=["flat"]: undefined
+--> value-arg-name.ozen:6
+ | action press(x: Food) -> x<form: pieces(flat)> { takes 1 min }
+ |                                         ^~~~
 info SCH009 criticalPath value-arg-name.ozen:7:8-7:14 args=["180 s"]: critical path
+--> value-arg-name.ozen:7
+ | recipe sliced -> Carrot<form: pieces(nonsense)> {
+ |        ^~~~~~
 error NAM001 undefined value-arg-name.ozen:7:38-7:46 args=["nonsense"]: undefined
+--> value-arg-name.ozen:7
+ | recipe sliced -> Carrot<form: pieces(nonsense)> {
+ |                                      ^~~~~~~~
 error SAF007 soilServed value-arg-name.ozen:9:16-9:41 args=["Carrot"]: soil served
+--> value-arg-name.ozen:9
+ |   let pieces = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath value-arg-name.ozen:11:8-11:13 args=["180 s"]: critical path
+--> value-arg-name.ozen:11
+ | recipe named -> Carrot<form: pieces(kind: slice)> {
+ |        ^~~~~
 error NAM001 undefined value-arg-name.ozen:11:37-11:41 args=["kind"]: undefined
+--> value-arg-name.ozen:11
+ | recipe named -> Carrot<form: pieces(kind: slice)> {
+ |                                     ^~~~
 error SAF007 soilServed value-arg-name.ozen:13:16-13:41 args=["Carrot"]: soil served
+--> value-arg-name.ozen:13
+ |   let pieces = cut(carrot, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=9 warnings=0 infos=2
 exit 1

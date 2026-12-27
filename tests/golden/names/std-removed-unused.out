@@ -1,7 +1,22 @@
 info SCH009 criticalPath std-removed-unused.ozen:1:8-1:14 args=["180 s"]: critical path
+--> std-removed-unused.ozen:1
+ | recipe sundae {
+ |        ^~~~~~
 error SAF008 safetyUnknown std-removed-unused.ozen:4:5-4:32 args=["ChocolateSauce", "NAM001"]: safety unknown
+--> std-removed-unused.ozen:4
+ |     sauce: ChocolateSauce 100 g
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM001 undefined std-removed-unused.ozen:4:12-4:26 args=["ChocolateSauce"]: undefined
+--> std-removed-unused.ozen:4
+ |     sauce: ChocolateSauce 100 g
+ |            ^~~~~~~~~~~~~~
 info SCH009 criticalPath std-removed-unused.ozen:8:6-8:13 args=["240 s"]: critical path
+--> std-removed-unused.ozen:8
+ | menu dessert {
+ |      ^~~~~~~
 error NAM022 unknownAnnotation std-removed-unused.ozen:11:41-11:53 args=["beforeMelts"]: unknown annotation
+--> std-removed-unused.ozen:11
+ |     plate perPerson on Glass { topped } @beforeMelts
+ |                                         ^~~~~~~~~~~~
 result error errors=3 warnings=0 infos=2
 exit 1

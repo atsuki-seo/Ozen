@@ -1,6 +1,18 @@
 info SCH009 criticalPath assemble-amount.ozen:2:8-2:15 args=["180 s"]: critical path
+--> assemble-amount.ozen:2
+ | recipe parfait {
+ |        ^~~~~~~
 info SCH009 criticalPath assemble-amount.ozen:8:8-8:20 args=["180 s"]: critical path
+--> assemble-amount.ozen:8
+ | recipe wrongParfait {
+ |        ^~~~~~~~~~~~
 error TYP001 dimension assemble-amount.ozen:12:37-12:42 args=["Time", "Mass"]: dimension
+--> assemble-amount.ozen:12
+ |   assemble { flakes, buy Strawberry 4 min, buy Milk 5 degC }
+ |                                     ^~~~~
 error TYP001 dimension assemble-amount.ozen:12:53-12:59 args=["Temperature", "Mass"]: dimension
+--> assemble-amount.ozen:12
+ |   assemble { flakes, buy Strawberry 4 min, buy Milk 5 degC }
+ |                                                     ^~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1

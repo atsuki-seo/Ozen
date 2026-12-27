@@ -8,8 +8,20 @@ menu dinner
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 1, %2: 3 }
 info ASM007 provisionalValue choose-breakdown.ozen:5:16-5:43 args=["cookRice"]: provisional value
+--> choose-breakdown.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH003 variantChosen choose-breakdown.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> choose-breakdown.ozen:5
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating choose-breakdown.ozen:7:6-7:12 args=["dinner"]: no plating
+--> choose-breakdown.ozen:7
+ | menu dinner(people: 4) {
+ |      ^~~~~~
 info ASM004 unlimitedEquipment choose-breakdown.ozen:7:6-7:12: unlimited equipment
+--> choose-breakdown.ozen:7
+ | menu dinner(people: 4) {
+ |      ^~~~~~
 result ok errors=0 warnings=0 infos=4
 exit 0

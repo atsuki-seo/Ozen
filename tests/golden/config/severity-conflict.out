@@ -1,5 +1,14 @@
 error LIN006 unended severity-conflict.ozen:6:17-6:21 args=["rest", "Rice"]: unended
+--> severity-conflict.ozen:6
+ |   let (portion, rest) = split(rice, 100 g)
+ |                 ^~~~
 error SAF001 undercooked severity-conflict.ozen:7:16-7:29 args=["Rice", "raw"]: undercooked
+--> severity-conflict.ozen:7
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
 error NAM014 duplicateArgument severity-conflict.ozen:11:10-11:17 args=["Options", "unended"]: duplicate argument
+--> severity-conflict.ozen:11
+ |   deny: [unended]
+ |          ^~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1

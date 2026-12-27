@@ -1,7 +1,22 @@
 error REC004 positionMissing until-vague.ozen:2:8-2:18 args=["servings"]: position missing
+--> until-vague.ozen:2
+ | recipe stewedPork(servings: 2) {
+ |        ^~~~~~~~~~
 error REC005 sourceMissing until-vague.ozen:2:8-2:18 args=["stewedPork"]: source missing
+--> until-vague.ozen:2
+ | recipe stewedPork(servings: 2) {
+ |        ^~~~~~~~~~
 error REC004 positionMissing until-vague.ozen:3:17-3:28 args=["pork"]: position missing
+--> until-vague.ozen:3
+ |   ingredients { pork: 200 g }
+ |                 ^~~~~~~~~~~
 error REC004 positionMissing until-vague.ozen:4:3-4:84 args=["cut"]: position missing
+--> until-vague.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-vague.ozen:4:16-4:84 args=["simmer"]: duration unknown
+--> until-vague.ozen:4
+ |   let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=1 infos=0
 exit 1

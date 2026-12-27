@@ -1,6 +1,15 @@
 info SCH009 criticalPath not-recorded-outside.ozen:5:8-5:13 args=["300 s"]: critical path
+--> not-recorded-outside.ozen:5
+ | recipe broth(servings: 1)
+ |        ^~~~~
 error REC006 unknownPosition not-recorded-outside.ozen:8:22-8:26 args=["note", "2", "1"]: unknown position
+--> not-recorded-outside.ozen:8
+ |   @notRecorded(note: 1..2, kind: advice) {
+ |                      ^~~~
 info EST016 heatingNotJudged not-recorded-outside.ozen:10:16-10:47 args=["simmer", "Dashi", "done"]: heating not judged
+--> not-recorded-outside.ozen:10
+ |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=2
 exit 1

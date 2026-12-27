@@ -1,10 +1,34 @@
 error SYN018 removedSyntax axis-shape.ozen:3:19-3:24 args=["shape", "form, skin, shell"]: removed syntax
+--> axis-shape.ozen:3
+ |   axes: doneness, shape, form, surface, temp
+ |                   ^~~~~
 error SYN018 removedSyntax axis-shape.ozen:4:26-4:31 args=["shape", "form, skin, shell"]: removed syntax
+--> axis-shape.ozen:4
+ |   initial: { temp: room, shape: whole }
+ |                          ^~~~~
 error SYN018 removedSyntax axis-shape.ozen:6:21-6:26 args=["shape", "form, skin, shell"]: removed syntax
+--> axis-shape.ozen:6
+ | action trim(x: Food<shape: whole>) -> x<shape: cut(dice, 5 mm)> {
+ |                     ^~~~~
 error SYN018 removedSyntax axis-shape.ozen:6:41-6:46 args=["shape", "form, skin, shell"]: removed syntax
+--> axis-shape.ozen:6
+ | action trim(x: Food<shape: whole>) -> x<shape: cut(dice, 5 mm)> {
+ |                                         ^~~~~
 error SYN018 removedSyntax axis-shape.ozen:10:21-10:26 args=["shape", "form, skin, shell"]: removed syntax
+--> axis-shape.ozen:10
+ | alias Diced = Onion<shape: cut(dice)>
+ |                     ^~~~~
 info SCH009 criticalPath axis-shape.ozen:11:8-11:15 args=["60 s"]: critical path
+--> axis-shape.ozen:11
+ | recipe trimmed -> Onion<shape != inShell> {
+ |        ^~~~~~~
 error SYN018 removedSyntax axis-shape.ozen:11:25-11:30 args=["shape", "form, skin, shell"]: removed syntax
+--> axis-shape.ozen:11
+ | recipe trimmed -> Onion<shape != inShell> {
+ |                         ^~~~~
 error TYP006 stateRequired axis-shape.ozen:15:22-15:27 args=["trim", "x", "onion"]: state required
+--> axis-shape.ozen:15
+ |   let trimmedOnion = onion |> trim
+ |                      ^~~~~
 result error errors=7 warnings=0 infos=1
 exit 1

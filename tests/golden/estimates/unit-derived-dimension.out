@@ -1,8 +1,17 @@
 warning EST004 estimatesFieldType unit-derived-dimension.ozen:10:17-10:26 args=["heatUp", "Time", "Mass"]: estimates field type
+--> unit-derived-dimension.ozen:10
+ |         heatUp: 2..4 lump
+ |                 ^~~~~~~~~
 warning SCH012 durationUnknown unit-derived-dimension.ozen:19:14-19:73 args=["simmer"]: duration unknown
+--> unit-derived-dimension.ozen:19
+ |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=2 infos=0
 exit 0
 warning SCH012 durationUnknown unit-derived-dimension.ozen:19:14-19:73 args=["simmer"]: duration unknown
+--> unit-derived-dimension.ozen:19
+ |   let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=0
 exit 0

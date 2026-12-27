@@ -1,6 +1,18 @@
 error SYN018 removedSyntax recover-line.ozen:6:20-6:21 args=["$", "action with steps"]: removed syntax
+--> recover-line.ozen:6
+ |   let clean = wash($rice) |> soak(30 min) )
+ |                    ^
 error SYN003 unexpectedToken recover-line.ozen:6:43-6:44 args=[")"]: unexpected token
+--> recover-line.ozen:6
+ |   let clean = wash($rice) |> soak(30 min) )
+ |                                           ^
 error SYN018 removedSyntax recover-line.ozen:7:7-7:8 args=["$", "action with steps"]: removed syntax
+--> recover-line.ozen:7
+ |   let $name = clean
+ |       ^
 error SYN003 unexpectedToken recover-line.ozen:8:7-8:8 args=["="]: unexpected token
+--> recover-line.ozen:8
+ |   let = 1
+ |       ^
 result error errors=4 warnings=0 infos=0
 exit 1

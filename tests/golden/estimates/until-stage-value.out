@@ -1,7 +1,19 @@
 info SCH009 criticalPath until-stage-value.ozen:2:8-2:15 args=["150 s"]: critical path
+--> until-stage-value.ozen:2
+ | recipe softEgg {
+ |        ^~~~~~~
 info ASM010 estimatedDuration until-stage-value.ozen:6:14-6:60 args=["simmer", "60..120 s", "heating"]: estimated duration
+--> until-stage-value.ozen:6
+ |   let soft = egg |> crack |> simmer(until: doneness >= par)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SAF006 lightlyCooked until-stage-value.ozen:6:14-6:60 args=["Egg"]: lightly cooked
+--> until-stage-value.ozen:6
+ |   let soft = egg |> crack |> simmer(until: doneness >= par)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown until-stage-value.ozen:12:14-12:81 args=["simmer"]: duration unknown
+--> until-stage-value.ozen:12
+ |   let half = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= par)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=2 infos=2
 exit 0

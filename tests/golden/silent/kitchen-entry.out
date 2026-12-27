@@ -1,7 +1,22 @@
 error TYP029 declarationKind kitchen-entry.ozen:4:12-4:17 args=["Onion", "kind", "ingredient"]: declaration kind
+--> kitchen-entry.ozen:4
+ |     thing: Onion
+ |            ^~~~~
 error NAM001 undefined kitchen-entry.ozen:5:12-5:22 args=["Nosuchkind"]: undefined
+--> kitchen-entry.ozen:5
+ |     other: Nosuchkind
+ |            ^~~~~~~~~~
 error NAM014 duplicateArgument kitchen-entry.ozen:10:5-10:26 args=["home", "pot"]: duplicate argument
+--> kitchen-entry.ozen:10
+ |     pot: Pot { count: 2 }
+ |     ^~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument kitchen-entry.ozen:11:5-11:21 args=["home", "stove"]: duplicate argument
+--> kitchen-entry.ozen:11
+ |     stove: FryingPan
+ |     ^~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument kitchen-entry.ozen:15:5-15:18 args=["home", "pot"]: duplicate argument
+--> kitchen-entry.ozen:15
+ |     pot: SoupBowl
+ |     ^~~~~~~~~~~~~
 result error errors=5 warnings=0 infos=0
 exit 1

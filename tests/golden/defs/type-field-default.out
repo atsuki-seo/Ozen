@@ -1,6 +1,18 @@
 error TYP013 axisValue type-field-default.ozen:2:28-2:33 args=["AllergenKind", "wheet"]: axis value
+--> type-field-default.ozen:2
+ |   avoid: [AllergenKind] = [wheet]
+ |                            ^~~~~
 error TYP013 axisValue type-field-default.ozen:4:31-4:35 args=["AllergenKind", "soyy"]: axis value
+--> type-field-default.ozen:4
+ |   shy: [AllergenKind] = [egg, soyy]
+ |                               ^~~~
 error TYP013 axisValue type-field-default.ozen:7:25-7:32 args=["AllergenKind", "shrimpp"]: axis value
+--> type-field-default.ozen:7
+ |   hates: AllergenKind = shrimpp
+ |                         ^~~~~~~
 error TYP013 axisValue type-field-default.ozen:9:40-9:45 args=["AllergenKind", "wheet"]: axis value
+--> type-field-default.ozen:9
+ | action dust(x: Food, n: AllergenKind = wheet) -> x<form: pieces(slice, 3 mm)> {
+ |                                        ^~~~~
 result error errors=4 warnings=0 infos=0
 exit 1

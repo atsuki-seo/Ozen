@@ -17,10 +17,25 @@ record broth checks=off
   argument %7 heat stated
   duration %7 stated
 info SCH009 criticalPath marks-off-record.ozen:3:8-3:13 args=["420 s"]: critical path
+--> marks-off-record.ozen:3
+ | recipe broth(servings: 1)
+ |        ^~~~~
 error NAM014 duplicateArgument marks-off-record.ozen:6:3-6:18 args=["broth", "lines"]: duplicate argument
+--> marks-off-record.ozen:6
+ |   @lines(note: 1)
+ |   ^~~~~~~~~~~~~~~
 error NAM014 duplicateArgument marks-off-record.ozen:11:42-11:72 args=["salt", "supplied"]: duplicate argument
+--> marks-off-record.ozen:11
+ |     salt: Salt 1 g @supplied(ingredient) @supplied(amount, reason: "r")
+ |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged marks-off-record.ozen:15:16-15:75 args=["simmer", "Dashi", "done"]: heating not judged
+--> marks-off-record.ozen:15
+ |   let warmed = simmer(mix([dashi, salt, pepper, sugar]), 5 min, heat: low) @source(step: 3..1) @lines(step: 1) @cue
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath marks-off-record.ozen:18:6-18:12 args=["420 s"]: critical path
+--> marks-off-record.ozen:18
+ | menu supper @supplied(other, reason: "r") {
+ |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=0 infos=3
 exit 1

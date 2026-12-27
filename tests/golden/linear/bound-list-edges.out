@@ -1,9 +1,30 @@
 info SCH009 criticalPath bound-list-edges.ozen:2:8-2:14 args=["0 s"]: critical path
+--> bound-list-edges.ozen:2
+ | recipe single(servings: 1) {
+ |        ^~~~~~
 error SAF001 undercooked bound-list-edges.ozen:4:14-4:20 args=["Pork", "raw"]: undercooked
+--> bound-list-edges.ozen:4
+ |   let only = [pork]
+ |              ^~~~~~
 info SCH009 criticalPath bound-list-edges.ozen:6:8-6:13 args=["300 s"]: critical path
+--> bound-list-edges.ozen:6
+ | recipe empty(servings: 1) {
+ |        ^~~~~
 info SCH009 criticalPath bound-list-edges.ozen:11:8-11:14 args=["300 s"]: critical path
+--> bound-list-edges.ozen:11
+ | recipe nested(servings: 1) {
+ |        ^~~~~~
 error LIN006 unended bound-list-edges.ozen:14:5-14:9 args=["pork", "Pork"]: unended
+--> bound-list-edges.ozen:14
+ |     pork: 100 g
+ |     ^~~~
 error SAF001 undercooked bound-list-edges.ozen:16:15-16:49 args=["Potato", "raw"]: undercooked
+--> bound-list-edges.ozen:16
+ |   let diced = potato |> peel |> cut(dice, 20 mm)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type bound-list-edges.ozen:17:15-17:22 args=["Food", "List"]: type
+--> bound-list-edges.ozen:17
+ |   let both = [[diced], pork]
+ |               ^~~~~~~
 result error errors=4 warnings=0 infos=3
 exit 1

@@ -1,6 +1,15 @@
 info SCH009 criticalPath order-many.ozen:30:8-30:18 args=["3180 s"]: critical path
+--> order-many.ozen:30
+ | recipe manyLeaves {
+ |        ^~~~~~~~~~
 warning EST001 unevenAddition order-many.ozen:106:13-106:49 args=["Taro", "Yam"]: uneven addition
+--> order-many.ozen:106
+ |   let all = [pile, first, yam] |> simmer(30 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged order-many.ozen:106:13-106:49 args=["simmer", "Gourd", "done"]: heating not judged
+--> order-many.ozen:106
+ |   let all = [pile, first, yam] |> simmer(30 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=1 infos=2
 exit 0

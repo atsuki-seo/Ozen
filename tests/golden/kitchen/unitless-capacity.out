@@ -1,3 +1,6 @@
 error TYP001 dimension unitless-capacity.ozen:4:48-4:51 args=["Dimensionless", "Volume"]: dimension
+--> unitless-capacity.ozen:4
+ |     deepPlate: DeepPlate { count: 4, capacity: 500 }
+ |                                                ^~~
 result error errors=1 warnings=0 infos=0
 exit 1

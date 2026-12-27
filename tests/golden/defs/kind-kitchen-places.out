@@ -1,6 +1,18 @@
 error TYP029 declarationKind kind-kitchen-places.ozen:5:12-5:17 args=["Onion", "kind", "ingredient"]: declaration kind
+--> kind-kitchen-places.ozen:5
+ |     bench: Onion
+ |            ^~~~~
 error TYP029 declarationKind kind-kitchen-places.ozen:6:12-6:17 args=["Place", "kind", "trait"]: declaration kind
+--> kind-kitchen-places.ozen:6
+ |     shelf: Place
+ |            ^~~~~
 error TYP029 declarationKind kind-kitchen-places.ozen:10:11-10:15 args=["Bowl", "kind", "vessel"]: declaration kind
+--> kind-kitchen-places.ozen:10
+ |     bowl: Bowl
+ |           ^~~~
 error TYP029 declarationKind kind-kitchen-places.ozen:11:12-11:16 args=["Tool", "kind", "trait"]: declaration kind
+--> kind-kitchen-places.ozen:11
+ |     thing: Tool
+ |            ^~~~
 result error errors=4 warnings=0 infos=0
 exit 1

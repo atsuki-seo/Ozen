@@ -1,7 +1,22 @@
 info ASM007 provisionalValue picks-two.ozen:6:16-6:26 args=["wash"]: provisional value
+--> picks-two.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked picks-two.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+--> picks-two.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 info ASM004 unlimitedEquipment picks-two.ozen:14:6-14:11: unlimited equipment
+--> picks-two.ozen:14
+ | menu lunch(people: 2) {
+ |      ^~~~~
 error TYP031 pickUnmatched picks-two.ozen:15:16-15:72 args=["2", "plainRice", "dicedTofu"]: pick unmatched
+--> picks-two.ozen:15
+ |   let staple = choose perPerson from { make plainRice, make dicedTofu }
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue picks-two.ozen:17:5-17:42 args=["plate"]: provisional value
+--> picks-two.ozen:17
+ |     plate perPerson on Donburi { staple }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=3
 exit 1

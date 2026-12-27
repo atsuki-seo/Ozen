@@ -1,5 +1,11 @@
 info EST007 estimatesOverride wait-no-hazard.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: estimates override
+--> wait-no-hazard.ozen:2
+ | property waitLimit = 2 h
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath wait-no-hazard.ozen:3:8-3:15 args=["19560 s"]: critical path
+--> wait-no-hazard.ozen:3
+ | recipe carrots {
+ |        ^~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=2
 exit 0

@@ -1,10 +1,25 @@
 info SCH009 criticalPath liquid-bowl.ozen:6:8-6:17 args=["900 s"]: critical path
+--> liquid-bowl.ozen:6
+ | recipe onionSoup -> OnionSoup {
+ |        ^~~~~~~~~
 info EST016 heatingNotJudged liquid-bowl.ozen:11:14-11:73 args=["simmer", "Dashi", "done"]: heating not judged
+--> liquid-bowl.ozen:11
+ |   let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath liquid-bowl.ozen:13:6-13:12 args=["960 s"]: critical path
+--> liquid-bowl.ozen:13
+ | menu dinner {
+ |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=3
 exit 0
 info SCH009 criticalPath liquid-bowl.ozen:6:8-6:17 args=["900 s"]: critical path
+--> liquid-bowl.ozen:6
+ | recipe onionSoup -> OnionSoup {
+ |        ^~~~~~~~~
 info SCH009 criticalPath liquid-bowl.ozen:13:6-13:12 args=["960 s"]: critical path
+--> liquid-bowl.ozen:13
+ | menu dinner {
+ |      ^~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

@@ -1,21 +1,78 @@
 info SCH009 criticalPath list-by-name.ozen:2:8-2:13 args=["420 s"]: critical path
+--> list-by-name.ozen:2
+ | recipe mixed(servings: 1) {
+ |        ^~~~~
 error LIN006 unended list-by-name.ozen:9:7-9:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+--> list-by-name.ozen:9
+ |   let fried = fry(pork, 5 min)
+ |       ^~~~~
 error SAF001 undercooked list-by-name.ozen:10:14-10:23 args=["Pork", "raw"]: undercooked
-error LIN001 doubleUse list-by-name.ozen:10:18-10:22 args=["pork"]: double use
+--> list-by-name.ozen:10
+ |   let stew = mix(both)
+ |              ^~~~~~~~~
+error LIN001 doubleUse list-by-name.ozen:10:18-10:22 args=["pork"] firstUse list-by-name.ozen:9:19-9:23: double use
+--> list-by-name.ozen:10
+ |   let stew = mix(both)
+ |                  ^~~~
 info SCH009 criticalPath list-by-name.ozen:12:8-12:16 args=["900 s"]: critical path
+--> list-by-name.ozen:12
+ | recipe simmered(servings: 1) {
+ |        ^~~~~~~~
 error LIN006 unended list-by-name.ozen:19:7-19:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
-error LIN001 doubleUse list-by-name.ozen:20:21-20:25 args=["pork"]: double use
+--> list-by-name.ozen:19
+ |   let fried = fry(pork, 5 min)
+ |       ^~~~~
+error LIN001 doubleUse list-by-name.ozen:20:21-20:25 args=["pork"] firstUse list-by-name.ozen:19:19-19:23: double use
+--> list-by-name.ozen:20
+ |   let stew = simmer(both, 10 min)
+ |                     ^~~~
 info SCH009 criticalPath list-by-name.ozen:22:8-22:13 args=["300 s"]: critical path
+--> list-by-name.ozen:22
+ | recipe piped(servings: 1) {
+ |        ^~~~~
 error LIN006 unended list-by-name.ozen:29:7-29:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
-error LIN001 doubleUse list-by-name.ozen:30:14-30:18 args=["pork"]: double use
+--> list-by-name.ozen:29
+ |   let fried = fry(pork, 5 min)
+ |       ^~~~~
+error LIN001 doubleUse list-by-name.ozen:30:14-30:18 args=["pork"] firstUse list-by-name.ozen:29:19-29:23: double use
+--> list-by-name.ozen:30
+ |   let stew = both |> combine
+ |              ^~~~
 error SAF001 undercooked list-by-name.ozen:30:14-30:29 args=["Pork", "raw"]: undercooked
+--> list-by-name.ozen:30
+ |   let stew = both |> combine
+ |              ^~~~~~~~~~~~~~~
 info SCH009 criticalPath list-by-name.ozen:32:8-32:14 args=["330 s"]: critical path
-error LIN001 doubleUse list-by-name.ozen:40:11-40:15 args=["pork"]: double use
+--> list-by-name.ozen:32
+ | recipe thrown(servings: 1) {
+ |        ^~~~~~
+error LIN001 doubleUse list-by-name.ozen:40:11-40:15 args=["pork"] firstUse list-by-name.ozen:39:19-39:23: double use
+--> list-by-name.ozen:40
+ |   discard(both)
+ |           ^~~~
 info SCH009 criticalPath list-by-name.ozen:42:8-42:14 args=["360 s"]: critical path
-error LIN001 doubleUse list-by-name.ozen:50:9-50:13 args=["pork"]: double use
+--> list-by-name.ozen:42
+ | recipe stored(servings: 1) {
+ |        ^~~~~~
+error LIN001 doubleUse list-by-name.ozen:50:9-50:13 args=["pork"] firstUse list-by-name.ozen:49:19-49:23: double use
+--> list-by-name.ozen:50
+ |   store(both)
+ |         ^~~~
 info SCH009 criticalPath list-by-name.ozen:52:8-52:14 args=["300 s"]: critical path
+--> list-by-name.ozen:52
+ | recipe heaped(servings: 1) {
+ |        ^~~~~~
 error LIN006 unended list-by-name.ozen:59:7-59:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+--> list-by-name.ozen:59
+ |   let fried = fry(pork, 5 min)
+ |       ^~~~~
 error SAF001 undercooked list-by-name.ozen:60:14-60:24 args=["Pork", "raw"]: undercooked
-error LIN001 doubleUse list-by-name.ozen:60:19-60:23 args=["pork"]: double use
+--> list-by-name.ozen:60
+ |   let stew = heap(both)
+ |              ^~~~~~~~~~
+error LIN001 doubleUse list-by-name.ozen:60:19-60:23 args=["pork"] firstUse list-by-name.ozen:59:19-59:23: double use
+--> list-by-name.ozen:60
+ |   let stew = heap(both)
+ |                   ^~~~
 result error errors=13 warnings=0 infos=6
 exit 1

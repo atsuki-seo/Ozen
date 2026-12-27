@@ -1,9 +1,27 @@
 info SCH009 criticalPath minced-beef.ozen:6:8-6:17 args=["240 s"]: critical path
+--> minced-beef.ozen:6
+ | recipe rareMince {
+ |        ^~~~~~~~~
 info EST016 heatingNotJudged minced-beef.ozen:8:15-8:54 args=["sear", "Beef", "surface"]: heating not judged
+--> minced-beef.ozen:8
+ |   let patty = beef |> cut(mince, 2 mm) |> sear(1 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SAF006 lightlyCooked minced-beef.ozen:8:15-8:54 args=["Beef"]: lightly cooked
+--> minced-beef.ozen:8
+ |   let patty = beef |> cut(mince, 2 mm) |> sear(1 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath minced-beef.ozen:10:8-10:17 args=["60 s"]: critical path
+--> minced-beef.ozen:10
+ | recipe rareBlock {
+ |        ^~~~~~~~~
 info EST016 heatingNotJudged minced-beef.ozen:12:15-12:34 args=["sear", "Beef", "surface"]: heating not judged
+--> minced-beef.ozen:12
+ |   let block = beef |> sear(1 min)
+ |               ^~~~~~~~~~~~~~~~~~~
 warning SAF006 lightlyCooked minced-beef.ozen:12:15-12:34 args=["Beef"]: lightly cooked
+--> minced-beef.ozen:12
+ |   let block = beef |> sear(1 min)
+ |               ^~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=2 infos=4
 exit 0

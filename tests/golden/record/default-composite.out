@@ -1,8 +1,26 @@
 error REC004 positionMissing default-composite.ozen:8:8-8:19 args=["servings"]: position missing
+--> default-composite.ozen:8
+ | recipe crispPotato(servings: 1) {
+ |        ^~~~~~~~~~~
 error REC005 sourceMissing default-composite.ozen:8:8-8:19 args=["crispPotato"]: source missing
+--> default-composite.ozen:8
+ | recipe crispPotato(servings: 1) {
+ |        ^~~~~~~~~~~
 info SCH009 criticalPath default-composite.ozen:8:8-8:19 args=["540 s"]: critical path
+--> default-composite.ozen:8
+ | recipe crispPotato(servings: 1) {
+ |        ^~~~~~~~~~~
 error REC004 positionMissing default-composite.ozen:9:17-9:30 args=["potato"]: position missing
+--> default-composite.ozen:9
+ |   ingredients { potato: 1 pcs }
+ |                 ^~~~~~~~~~~~~
 error REC004 positionMissing default-composite.ozen:10:3-10:61 args=["peel"]: position missing
+--> default-composite.ozen:10
+ |   let fried = fryTwice(cut(peel(potato), slice, size: 5 mm))
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument default-composite.ozen:10:15-10:61 args=["fryTwice", "time", "2 min"]: default argument
+--> default-composite.ozen:10
+ |   let fried = fryTwice(cut(peel(potato), slice, size: 5 mm))
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=5 warnings=0 infos=1
 exit 1

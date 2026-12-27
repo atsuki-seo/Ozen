@@ -1,10 +1,31 @@
 info SCH009 criticalPath shared.ozen:5:8-5:13 args=["900 s"]: critical path
+--> shared.ozen:5
+ | recipe clear -> OnionSoup {
+ |        ^~~~~
 info EST016 heatingNotJudged shared.ozen:10:14-10:73 args=["simmer", "Dashi", "done"]: heating not judged
+--> shared.ozen:10
+ |   let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath shared.ozen:12:8-12:14 args=["720 s"]: critical path
+--> shared.ozen:12
+ | recipe chunky -> OnionSoup {
+ |        ^~~~~~
 error TYP026 containsMismatch shared.ozen:12:18-12:27 args=["chunky", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
+--> shared.ozen:12
+ | recipe chunky -> OnionSoup {
+ |                  ^~~~~~~~~
 warning EST013 shortHeating shared.ozen:17:14-17:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+--> shared.ozen:17
+ |   let soup = simmer([onion |> peel, dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged shared.ozen:17:14-17:52 args=["simmer", "Dashi", "done"]: heating not judged
+--> shared.ozen:17
+ |   let soup = simmer([onion |> peel, dashi], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath shared.ozen:19:6-19:12 args=["960 s"]: critical path
+--> shared.ozen:19
+ | menu dinner {
+ |      ^~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=1 infos=5
 exit 1

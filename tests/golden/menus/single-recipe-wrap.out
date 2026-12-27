@@ -6,7 +6,16 @@ recipe curry
   serve main
     plate perPerson on DeepPlate or Donburi { %2 }
 info ASM004 unlimitedEquipment single-recipe-wrap.ozen:2:8-2:13: unlimited equipment
+--> single-recipe-wrap.ozen:2
+ | recipe curry @vessel(DeepPlate or Donburi) {
+ |        ^~~~~
 info SCH009 criticalPath single-recipe-wrap.ozen:2:8-2:13 args=["1260 s"]: critical path
+--> single-recipe-wrap.ozen:2
+ | recipe curry @vessel(DeepPlate or Donburi) {
+ |        ^~~~~
 info ASM007 provisionalValue single-recipe-wrap.ozen:2:14-2:43 args=["plate"]: provisional value
+--> single-recipe-wrap.ozen:2
+ | recipe curry @vessel(DeepPlate or Donburi) {
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

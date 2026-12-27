@@ -2,5 +2,8 @@ recipe onionCup
   onion : Onion 1 pcs
   %1 = fill(onion) : Onion 1 pcs
 info SCH009 criticalPath ne-other.ozen:6:8-6:16 args=["60 s"]: critical path
+--> ne-other.ozen:6
+ | recipe onionCup {
+ |        ^~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

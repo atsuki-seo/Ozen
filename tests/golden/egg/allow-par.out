@@ -1,5 +1,14 @@
 info SCH009 criticalPath allow-par.ozen:4:8-4:18 args=["180 s"]: critical path
+--> allow-par.ozen:4
+ | recipe coddledEgg {
+ |        ^~~~~~~~~~
 warning SAF006 lightlyCooked allow-par.ozen:6:17-6:30 args=["Egg"]: lightly cooked
+--> allow-par.ozen:6
+ |   let coddled = egg |> coddle @allow(lightlyCooked)
+ |                 ^~~~~~~~~~~~~
 info SAF002 fixedSeverity allow-par.ozen:6:31-6:52 args=["lightlyCooked"]: fixed severity
+--> allow-par.ozen:6
+ |   let coddled = egg |> coddle @allow(lightlyCooked)
+ |                               ^~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=1 infos=2
 exit 0

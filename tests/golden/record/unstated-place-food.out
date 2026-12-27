@@ -1,4 +1,10 @@
 info SCH009 criticalPath unstated-place-food.ozen:1:8-1:20 args=["120 s"]: critical path
+--> unstated-place-food.ozen:1
+ | recipe friedNothing {
+ |        ^~~~~~~~~~~~
 error TYP024 unstatedPlace unstated-place-food.ozen:2:19-2:29: unstated place
+--> unstated-place-food.ozen:2
+ |   let fried = fry([unstated], 2 min)
+ |                   ^~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

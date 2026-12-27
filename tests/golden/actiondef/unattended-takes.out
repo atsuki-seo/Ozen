@@ -2,5 +2,8 @@ schedule dish level=1 cooks=1
   0..1800 (1800) %2 proof unattended
   total 1800
 error SAF001 undercooked unattended-takes.ozen:11:17-11:30 args=["Rice", "raw"]: undercooked
+--> unattended-takes.ozen:11
+ |   let proofed = rice |> proof
+ |                 ^~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

@@ -1,5 +1,14 @@
 error SAF001 undercooked options-bad-field.ozen:6:16-6:28 args=["Rice", "raw"]: undercooked
+--> options-bad-field.ozen:6
+ |   let washed = rice |> wash
+ |                ^~~~~~~~~~~~
 error SAF008 safetyUnknown options-bad-field.ozen:8:9-8:14 args=["diners", "NAM013"]: safety unknown
+--> options-bad-field.ozen:8
+ | options today {
+ |         ^~~~~
 error NAM013 unknownArgument options-bad-field.ozen:9:3-9:11 args=["Options", "cokes"]: unknown argument
+--> options-bad-field.ozen:9
+ |   cokes: 1
+ |   ^~~~~~~~
 result error errors=3 warnings=0 infos=0
 exit 1

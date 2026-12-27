@@ -1,4 +1,10 @@
 info SCH009 criticalPath if-unknown.ozen:2:8-2:13 args=["0 s"]: critical path
+--> if-unknown.ozen:2
+ | recipe gohan(servings: Count) {
+ |        ^~~~~
 error TYP020 servingsUnknown if-unknown.ozen:6:6-6:18: servings unknown
+--> if-unknown.ozen:6
+ |   if servings > 2 {
+ |      ^~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

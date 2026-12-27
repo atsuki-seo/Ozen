@@ -4,18 +4,60 @@ recipe porkGinger
   onion : Onion 2 pcs
   egg : Egg 2 pcs
 info ASM002 noPlating skip-places.ozen:2:8-2:18 args=["porkGinger"]: no plating
+--> skip-places.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 info ASM004 unlimitedEquipment skip-places.ozen:2:8-2:18: unlimited equipment
+--> skip-places.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath skip-places.ozen:2:8-2:18 args=["0 s"]: critical path
+--> skip-places.ozen:2
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 info ASM009 notEvaluated skip-places.ozen:9:3-9:43 args=["kitchen.stove.burners"]: not evaluated
+--> skip-places.ozen:9
+ |   fry(pork / kitchen.stove.burners, 8 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-places.ozen:9:14-9:35 args=["kitchen.stove.burners"]: kitchen dependent
+--> skip-places.ozen:9
+ |   fry(pork / kitchen.stove.burners, 8 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~
 info ASM009 notEvaluated skip-places.ozen:12:10-16:4 args=["kitchen.has(Oven)"]: not evaluated
+--> skip-places.ozen:12
+ |   } else if kitchen.has(Oven) {
+ |          ^~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-places.ozen:12:13-12:30 args=["kitchen.has(Oven)"]: kitchen dependent
+--> skip-places.ozen:12
+ |   } else if kitchen.has(Oven) {
+ |             ^~~~~~~~~~~~~~~~~
 info ASM009 notEvaluated skip-places.ozen:17:3-17:56 args=["kitchen.pan.count"]: not evaluated
+--> skip-places.ozen:17
+ |   let (first, second) = split(onion, kitchen.pan.count)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-places.ozen:17:38-17:55 args=["kitchen.pan.count"]: kitchen dependent
+--> skip-places.ozen:17
+ |   let (first, second) = split(onion, kitchen.pan.count)
+ |                                      ^~~~~~~~~~~~~~~~~
 info ASM009 notEvaluated skip-places.ozen:20:5-20:47 args=["kitchen.pan.count"]: not evaluated
+--> skip-places.ozen:20
+ |     let washed = wash(egg / kitchen.pan.count)
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-places.ozen:20:29-20:46 args=["kitchen.pan.count"]: kitchen dependent
+--> skip-places.ozen:20
+ |     let washed = wash(egg / kitchen.pan.count)
+ |                             ^~~~~~~~~~~~~~~~~
 info ASM009 notEvaluated skip-places.ozen:22:3-22:60 args=["kitchen.apple.bean"]: not evaluated
+--> skip-places.ozen:22
+ |   let twice = fry(egg / kitchen.apple.bean, kitchen.corn.d)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-places.ozen:22:25-22:43 args=["kitchen.apple.bean"]: kitchen dependent
+--> skip-places.ozen:22
+ |   let twice = fry(egg / kitchen.apple.bean, kitchen.corn.d)
+ |                         ^~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-places.ozen:22:45-22:59 args=["kitchen.corn.d"]: kitchen dependent
+--> skip-places.ozen:22
+ |   let twice = fry(egg / kitchen.apple.bean, kitchen.corn.d)
+ |                                             ^~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=14
 exit 0

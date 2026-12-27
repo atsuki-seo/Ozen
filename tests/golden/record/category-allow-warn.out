@@ -1,9 +1,30 @@
 warning REC004 positionMissing category-allow-warn.ozen:2:8-2:15 args=["servings"]: position missing
+--> category-allow-warn.ozen:2
+ | recipe stirFry(servings: 1) {
+ |        ^~~~~~~
 warning REC005 sourceMissing category-allow-warn.ozen:2:8-2:15 args=["stirFry"]: source missing
+--> category-allow-warn.ozen:2
+ | recipe stirFry(servings: 1) {
+ |        ^~~~~~~
 info SCH009 criticalPath category-allow-warn.ozen:2:8-2:15 args=["480 s"]: critical path
+--> category-allow-warn.ozen:2
+ | recipe stirFry(servings: 1) {
+ |        ^~~~~~~
 warning REC004 positionMissing category-allow-warn.ozen:4:5-4:19 args=["cabbage"]: position missing
+--> category-allow-warn.ozen:4
+ |     cabbage: 200 g
+ |     ^~~~~~~~~~~~~~
 warning REC001 amountMissing category-allow-warn.ozen:5:5-5:15 args=["salt"]: amount missing
+--> category-allow-warn.ozen:5
+ |     salt: Salt
+ |     ^~~~~~~~~~
 warning REC004 positionMissing category-allow-warn.ozen:5:5-5:15 args=["salt"]: position missing
+--> category-allow-warn.ozen:5
+ |     salt: Salt
+ |     ^~~~~~~~~~
 warning REC004 positionMissing category-allow-warn.ozen:7:3-7:84 args=["cut"]: position missing
+--> category-allow-warn.ozen:7
+ |   let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt]), 3 min, heat: high)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=6 infos=1
 exit 0

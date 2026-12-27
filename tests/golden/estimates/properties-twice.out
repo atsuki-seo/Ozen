@@ -1,9 +1,27 @@
 info EST007 estimatesOverride properties-twice.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
+--> properties-twice.ozen:2
+ | property riseTime = { low: 10 min/L, medium: 6 min/L, low: 20 min/L }
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument properties-twice.ozen:2:55-2:68 args=["riseTime", "low"]: duplicate argument
+--> properties-twice.ozen:2
+ | property riseTime = { low: 10 min/L, medium: 6 min/L, low: 20 min/L }
+ |                                                       ^~~~~~~~~~~~~
 info SCH009 criticalPath properties-twice.ozen:3:8-3:13 args=["1200 s"]: critical path
+--> properties-twice.ozen:3
+ | recipe twice {
+ |        ^~~~~
 info ASM010 estimatedDuration properties-twice.ozen:5:14-5:96 args=["simmer", "480..900 s", "heating"]: estimated duration
+--> properties-twice.ozen:5
+ |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath properties-twice.ozen:7:8-7:12 args=["1380 s"]: critical path
+--> properties-twice.ozen:7
+ | recipe once {
+ |        ^~~~
 info ASM010 estimatedDuration properties-twice.ozen:9:14-9:110 args=["simmer", "660..1080 s", "heating"]: estimated duration
+--> properties-twice.ozen:9
+ |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done, heat: medium)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
 result error errors=1 warnings=0 infos=5
 exit 1

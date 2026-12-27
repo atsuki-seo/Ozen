@@ -1,14 +1,50 @@
 error NAM023 unknownField kitchen-forms.ozen:11:3-11:9 args=["kitchen", "plcaes"]: unknown field
+--> kitchen-forms.ozen:11
+ |   plcaes {
+ |   ^~~~~~
 error TYP015 type kitchen-forms.ozen:15:5-15:9 args=["Entry", "Name"]: type
+--> kitchen-forms.ozen:15
+ |     bare
+ |     ^~~~
 error TYP015 type kitchen-forms.ozen:16:5-16:10 args=["Entry", "Section"]: type
+--> kitchen-forms.ozen:16
+ |     inner { }
+ |     ^~~~~
 error TYP015 type kitchen-forms.ozen:17:14-17:15 args=["Name", "Quantity"]: type
+--> kitchen-forms.ozen:17
+ |     counter: 3
+ |              ^
 error TYP015 type kitchen-forms.ozen:18:12-18:19 args=["Name", "Value"]: type
+--> kitchen-forms.ozen:18
+ |     shelf: lib.Pot
+ |            ^~~~~~~
 error TYP015 type kitchen-forms.ozen:20:10-20:15 args=["Section", "List"]: type
+--> kitchen-forms.ozen:20
+ |   tools: [Pot]
+ |          ^~~~~
 error TYP015 type kitchen-forms.ozen:22:5-22:13 args=["Quantity", "Name"]: type
+--> kitchen-forms.ozen:22
+ |     stovetop
+ |     ^~~~~~~~
 error TYP015 type kitchen-forms.ozen:23:11-23:19 args=["Quantity", "Value"]: type
+--> kitchen-forms.ozen:23
+ |     oven: scale(1)
+ |           ^~~~~~~~
 error NAM001 undefined kitchen-forms.ozen:24:5-24:9 args=["ovne"]: undefined
+--> kitchen-forms.ozen:24
+ |     ovne: 3 g
+ |     ^~~~
 error NAM001 undefined kitchen-forms.ozen:28:17-28:23 args=["Nosuch"]: undefined
+--> kitchen-forms.ozen:28
+ | kitchen cabin : Nosuch {
+ |                 ^~~~~~
 error TYP015 type kitchen-forms.ozen:33:16-33:21 args=["Kitchen", "Onion"]: type
+--> kitchen-forms.ozen:33
+ | kitchen tent : Onion {
+ |                ^~~~~
 error NAM013 unknownArgument kitchen-forms.ozen:40:18-40:27 args=["Oven", "nosuch"]: unknown argument
+--> kitchen-forms.ozen:40
+ |     oven: Oven { nosuch: 3 }
+ |                  ^~~~~~~~~
 result error errors=12 warnings=0 infos=0
 exit 1

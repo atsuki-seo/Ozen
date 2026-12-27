@@ -1,5 +1,14 @@
 error TYP013 axisValue min-doneness-no-axis.ozen:12:18-12:22 args=["doneness", "done"]: axis value
+--> min-doneness-no-axis.ozen:12
+ |     minDoneness: done
+ |                  ^~~~
 error TYP013 axisValue min-doneness-no-axis.ozen:17:22-17:25 args=["doneness", "par"]: axis value
+--> min-doneness-no-axis.ozen:17
+ |         minDoneness: par
+ |                      ^~~
 info SCH009 criticalPath min-doneness-no-axis.ozen:22:8-22:15 args=["60 s"]: critical path
+--> min-doneness-no-axis.ozen:22
+ | recipe dessert {
+ |        ^~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

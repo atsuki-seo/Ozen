@@ -1,10 +1,31 @@
 info SCH009 criticalPath min-doneness-served.ozen:8:8-8:14 args=["60 s"]: critical path
+--> min-doneness-served.ozen:8
+ | recipe plated {
+ |        ^~~~~~
 error SAF001 undercooked min-doneness-served.ozen:13:31-13:37 args=["Sprout", "raw"]: undercooked
+--> min-doneness-served.ozen:13
+ |     plate perPerson on Bowl { sprout }
+ |                               ^~~~~~
 info SCH009 criticalPath min-doneness-served.ozen:16:8-16:13 args=["660 s"]: critical path
+--> min-doneness-served.ozen:16
+ | recipe ended {
+ |        ^~~~~
 info EST016 heatingNotJudged min-doneness-served.ozen:21:18-21:65 args=["parboil", "Sprout", "par"]: heating not judged
+--> min-doneness-served.ozen:21
+ |   let blanched = parboil(sprout, boilWater(boilingWater), 1 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked min-doneness-served.ozen:21:18-21:65 args=["Sprout", "par"]: undercooked
+--> min-doneness-served.ozen:21
+ |   let blanched = parboil(sprout, boilWater(boilingWater), 1 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath min-doneness-served.ozen:23:8-23:13 args=["840 s"]: critical path
+--> min-doneness-served.ozen:23
+ | recipe exact {
+ |        ^~~~~
 info EST016 heatingNotJudged min-doneness-served.ozen:28:16-28:60 args=["boil", "Sprout", "done"]: heating not judged
+--> min-doneness-served.ozen:28
+ |   let boiled = boil(sprout, boilWater(boilingWater), 3 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=0 infos=5
 exit 1

@@ -1,5 +1,14 @@
 info SCH009 criticalPath wash-tofu.ozen:2:8-2:18 args=["180 s"]: critical path
+--> wash-tofu.ozen:2
+ | recipe washedTofu {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath wash-tofu.ozen:8:8-8:19 args=["180 s"]: critical path
+--> wash-tofu.ozen:8
+ | recipe washedWater {
+ |        ^~~~~~~~~~~
 error TYP027 effectLost wash-tofu.ozen:12:3-12:8 args=["wash", "Water"]: effect lost
+--> wash-tofu.ozen:12
+ |   water |> wash
+ |   ^~~~~
 result error errors=1 warnings=0 infos=2
 exit 1

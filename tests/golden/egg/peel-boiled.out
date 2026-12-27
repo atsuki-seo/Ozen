@@ -5,5 +5,8 @@ recipe boiledEgg
   %2 = boil(egg, %1, 600 s) : Egg<doneness: done> 1 pcs
   %3 = peel(%2) : Egg<doneness: done, shell: open> 1 pcs
 info SCH009 criticalPath peel-boiled.ozen:2:8-2:17 args=["1320 s"]: critical path
+--> peel-boiled.ozen:2
+ | recipe boiledEgg {
+ |        ^~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

@@ -1,5 +1,14 @@
 error TYP028 effectForm effect-form.ozen:2:29-2:45 args=["finish", "doneness >= done"]: effect form
+--> effect-form.ozen:2
+ | action finish(x: Food) -> x<doneness >= done> {
+ |                             ^~~~~~~~~~~~~~~~
 error TYP028 effectForm effect-form.ozen:5:27-5:61 args=["brown", "<doneness: done | browning: light>"]: effect form
+--> effect-form.ozen:5
+ | action brown(x: Food) -> x<doneness: done | browning: light> {
+ |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath effect-form.ozen:8:8-8:12 args=["300 s"]: critical path
+--> effect-form.ozen:8
+ | recipe dish {
+ |        ^~~~
 result error errors=2 warnings=0 infos=1
 exit 1

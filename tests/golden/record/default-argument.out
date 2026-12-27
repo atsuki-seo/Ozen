@@ -1,8 +1,26 @@
 error REC004 positionMissing default-argument.ozen:2:8-2:16 args=["servings"]: position missing
+--> default-argument.ozen:2
+ | recipe friedEgg(servings: 1) {
+ |        ^~~~~~~~
 error REC005 sourceMissing default-argument.ozen:2:8-2:16 args=["friedEgg"]: source missing
+--> default-argument.ozen:2
+ | recipe friedEgg(servings: 1) {
+ |        ^~~~~~~~
 info SCH009 criticalPath default-argument.ozen:2:8-2:16 args=["210 s"]: critical path
+--> default-argument.ozen:2
+ | recipe friedEgg(servings: 1) {
+ |        ^~~~~~~~
 error REC004 positionMissing default-argument.ozen:3:17-3:27 args=["egg"]: position missing
+--> default-argument.ozen:3
+ |   ingredients { egg: 1 pcs }
+ |                 ^~~~~~~~~~
 error REC004 positionMissing default-argument.ozen:4:3-4:37 args=["crack"]: position missing
+--> default-argument.ozen:4
+ |   let fried = fry(crack(egg), 3 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument default-argument.ozen:4:15-4:37 args=["fry", "heat", "medium"]: default argument
+--> default-argument.ozen:4
+ |   let fried = fry(crack(egg), 3 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~
 result error errors=5 warnings=0 infos=1
 exit 1

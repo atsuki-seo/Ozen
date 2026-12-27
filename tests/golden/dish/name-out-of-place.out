@@ -1,9 +1,30 @@
 error TYP029 declarationKind name-out-of-place.ozen:3:19-3:23 args=["Soup", "dimension, enum, ingredient, alias, trait, kind", "dish"]: declaration kind
+--> name-out-of-place.ozen:3
+ | action garnish(x: Soup, y: Food) -> y<doneness: done> {
+ |                   ^~~~
 error TYP029 declarationKind name-out-of-place.ozen:7:26-7:30 args=["Soup", "ingredient, alias", "dish"]: declaration kind
+--> name-out-of-place.ozen:7
+ | action ladle(x: Food) -> Soup {
+ |                          ^~~~
 error TYP029 declarationKind name-out-of-place.ozen:12:15-12:19 args=["Soup", "trait, kind, hands", "dish"]: declaration kind
+--> name-out-of-place.ozen:12
+ |   uses hands, Soup
+ |               ^~~~
 info SCH009 criticalPath name-out-of-place.ozen:15:8-15:14 args=["120 s"]: critical path
+--> name-out-of-place.ozen:15
+ | recipe bought -> Soup {
+ |        ^~~~~~
 error LIN006 unended name-out-of-place.ozen:17:7-17:11 args=["bowl", "Soup"]: unended
+--> name-out-of-place.ozen:17
+ |   let bowl = buy Soup 1 pcs
+ |       ^~~~
 error SAF008 safetyUnknown name-out-of-place.ozen:17:14-17:28 args=["Soup", "TYP029"]: safety unknown
+--> name-out-of-place.ozen:17
+ |   let bowl = buy Soup 1 pcs
+ |              ^~~~~~~~~~~~~~
 error TYP029 declarationKind name-out-of-place.ozen:17:18-17:22 args=["Soup", "ingredient, alias", "dish"]: declaration kind
+--> name-out-of-place.ozen:17
+ |   let bowl = buy Soup 1 pcs
+ |                  ^~~~
 result error errors=6 warnings=0 infos=1
 exit 1

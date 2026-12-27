@@ -1,14 +1,44 @@
 info SCH009 criticalPath concentration.ozen:6:8-6:13 args=["900 s"]: critical path
+--> concentration.ozen:6
+ | recipe right -> OnionSoup {
+ |        ^~~~~
 info TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: concentration mismatch
+--> concentration.ozen:6
+ | recipe right -> OnionSoup {
+ |                 ^~~~~~~~~
 info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: critical path
+--> concentration.ozen:14
+ | recipe salty -> OnionSoup {
+ |        ^~~~~
 error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "31.579..35.367 %", "definite"]: concentration mismatch
+--> concentration.ozen:14
+ | recipe salty -> OnionSoup {
+ |                 ^~~~~~~~~
 info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: critical path
+--> concentration.ozen:22
+ | menu dinner {
+ |      ^~~~~~
 result error errors=1 warnings=0 infos=4
 exit 1
 info SCH009 criticalPath concentration.ozen:6:8-6:13 args=["900 s"]: critical path
+--> concentration.ozen:6
+ | recipe right -> OnionSoup {
+ |        ^~~~~
 warning TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: concentration mismatch
+--> concentration.ozen:6
+ | recipe right -> OnionSoup {
+ |                 ^~~~~~~~~
 info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: critical path
+--> concentration.ozen:14
+ | recipe salty -> OnionSoup {
+ |        ^~~~~
 error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "31.579..35.367 %", "definite"]: concentration mismatch
+--> concentration.ozen:14
+ | recipe salty -> OnionSoup {
+ |                 ^~~~~~~~~
 info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: critical path
+--> concentration.ozen:22
+ | menu dinner {
+ |      ^~~~~~
 result error errors=1 warnings=1 infos=3
 exit 1

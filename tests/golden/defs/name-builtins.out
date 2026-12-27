@@ -1,3 +1,6 @@
 error TYP037 checkForm name-builtins.ozen:40:3-40:51 args=["noOven", "kitchen.has(Oven)"]: check form
+--> name-builtins.ozen:40
+ |   check SCH902 noOven: kitchen.has(Oven) else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

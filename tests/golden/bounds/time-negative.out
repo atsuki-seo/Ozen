@@ -1,4 +1,10 @@
 info SCH009 criticalPath time-negative.ozen:1:8-1:12 args=["0 s"]: critical path
+--> time-negative.ozen:1
+ | recipe soup {
+ |        ^~~~
 error TYP012 rangeViolation time-negative.ozen:5:30-5:36 args=["time", "-300 s", "0 s<.."]: range violation
+--> time-negative.ozen:5
+ |   let boiled = simmer(dashi, -300 s)
+ |                              ^~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

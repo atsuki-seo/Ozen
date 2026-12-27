@@ -11,6 +11,12 @@ ir lunch
   wave 1
   %5 = plate perPerson %4 dish=wrap on Bowl [hands, Vessel; 18..60 s]
 error SAF004 allergen allergen-two.ozen:16:16-16:48 args=["milk", "dish"]: allergen
+--> allergen-two.ozen:16
+ |   serve main { plate perPerson on Bowl { dish } }
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF004 allergen allergen-two.ozen:16:16-16:48 args=["wheat", "dish"]: allergen
+--> allergen-two.ozen:16
+ |   serve main { plate perPerson on Bowl { dish } }
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=0
 exit 1

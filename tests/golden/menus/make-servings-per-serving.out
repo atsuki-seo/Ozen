@@ -7,7 +7,16 @@ recipe gohan
 menu dinner
   %1 = make gohan(servings: 2) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 374.02125..374.99325 g
 info SCH009 criticalPath make-servings-per-serving.ozen:2:8-2:13 args=["3180 s"]: critical path
+--> make-servings-per-serving.ozen:2
+ | recipe gohan(servings: Count = 4) {
+ |        ^~~~~
 info SCH003 variantChosen make-servings-per-serving.ozen:4:16-4:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> make-servings-per-serving.ozen:4
+ |   let cooked = rice |> wash |> soak |> cookRice(riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath make-servings-per-serving.ozen:6:6-6:12 args=["3180 s"]: critical path
+--> make-servings-per-serving.ozen:6
+ | menu dinner {
+ |      ^~~~~~
 result ok errors=0 warnings=0 infos=3
 exit 0

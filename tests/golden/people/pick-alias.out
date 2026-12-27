@@ -1,4 +1,10 @@
 info ASM004 unlimitedEquipment pick-alias.ozen:2:6-2:11: unlimited equipment
+--> pick-alias.ozen:2
+ | menu lunch(people: 2) {
+ |      ^~~~~
 info ASM007 provisionalValue pick-alias.ozen:5:5-5:44 args=["plate"]: provisional value
+--> pick-alias.ozen:5
+ |     plate perPerson on FlatPlate { staple }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

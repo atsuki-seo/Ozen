@@ -7,6 +7,12 @@ schedule dinner level=1 cooks=2
   serve main at 1860
   total 1860
 info ASM004 unlimitedEquipment just-before-serve.ozen:22:6-22:12: unlimited equipment
+--> just-before-serve.ozen:22
+ | menu dinner {
+ |      ^~~~~~
 info ASM007 provisionalValue just-before-serve.ozen:27:5-27:57 args=["plate"]: provisional value
+--> just-before-serve.ozen:27
+ |     plate perPerson on Glass { topped } @justBeforeServe
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

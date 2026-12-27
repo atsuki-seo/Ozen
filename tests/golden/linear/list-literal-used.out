@@ -1,6 +1,18 @@
 info SCH009 criticalPath list-literal-used.ozen:2:8-2:12 args=["300 s"]: critical path
+--> list-literal-used.ozen:2
+ | recipe stew(servings: 1) {
+ |        ^~~~
 error LIN006 unended list-literal-used.ozen:8:7-8:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+--> list-literal-used.ozen:8
+ |   let fried = fry(pork, 5 min)
+ |       ^~~~~
 error SAF001 undercooked list-literal-used.ozen:9:14-9:36 args=["Pork", "raw"]: undercooked
-error LIN001 doubleUse list-literal-used.ozen:9:30-9:34 args=["pork"]: double use
+--> list-literal-used.ozen:9
+ |   let stew = combine([diced, pork])
+ |              ^~~~~~~~~~~~~~~~~~~~~~
+error LIN001 doubleUse list-literal-used.ozen:9:30-9:34 args=["pork"] firstUse list-literal-used.ozen:8:19-8:23: double use
+--> list-literal-used.ozen:9
+ |   let stew = combine([diced, pork])
+ |                              ^~~~
 result error errors=3 warnings=0 infos=1
 exit 1

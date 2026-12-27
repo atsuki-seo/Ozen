@@ -1,13 +1,43 @@
 info SCH009 criticalPath beef-potato.ozen:5:8-5:14 args=["120 s"]: critical path
+--> beef-potato.ozen:5
+ | recipe tataki {
+ |        ^~~~~~
 info EST016 heatingNotJudged beef-potato.ozen:9:16-9:33 args=["sear", "Beef", "surface"]: heating not judged
+--> beef-potato.ozen:9
+ |   let seared = sear(beef, 1 min)
+ |                ^~~~~~~~~~~~~~~~~
 warning SAF006 lightlyCooked beef-potato.ozen:11:36-11:42 args=["Beef"]: lightly cooked
+--> beef-potato.ozen:11
+ |     plate perPerson on FlatPlate { seared }
+ |                                    ^~~~~~
 info SCH009 criticalPath beef-potato.ozen:14:8-14:15 args=["60 s"]: critical path
+--> beef-potato.ozen:14
+ | recipe beefRaw {
+ |        ^~~~~~~
 error SAF001 undercooked beef-potato.ozen:19:36-19:40 args=["Beef", "raw"]: undercooked
+--> beef-potato.ozen:19
+ |     plate perPerson on FlatPlate { beef }
+ |                                    ^~~~
 info SCH009 criticalPath beef-potato.ozen:22:8-22:22 args=["780 s"]: critical path
+--> beef-potato.ozen:22
+ | recipe blanchedPotato {
+ |        ^~~~~~~~~~~~~~
 info EST016 heatingNotJudged beef-potato.ozen:27:18-27:95 args=["parboil", "Potato", "par"]: heating not judged
+--> beef-potato.ozen:27
+ |   let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(boilWater(boilingWater), 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SAF006 lightlyCooked beef-potato.ozen:27:18-27:95 args=["Potato"]: lightly cooked
+--> beef-potato.ozen:27
+ |   let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(boilWater(boilingWater), 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath beef-potato.ozen:29:8-29:17 args=["300 s"]: critical path
+--> beef-potato.ozen:29
+ | recipe potatoRaw {
+ |        ^~~~~~~~~
 error SAF001 undercooked beef-potato.ozen:33:15-33:49 args=["Potato", "raw"]: undercooked
+--> beef-potato.ozen:33
+ |   let diced = potato |> peel |> cut(dice, 10 mm)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=2 infos=6
 exit 1

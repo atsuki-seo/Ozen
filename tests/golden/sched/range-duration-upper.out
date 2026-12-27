@@ -3,5 +3,8 @@ schedule gohan level=1 cooks=1
   180..1980 (1980) %3 soak unattended
   total 1980
 error SAF001 undercooked range-duration-upper.ozen:5:16-5:28 args=["Rice", "raw"]: undercooked
+--> range-duration-upper.ozen:5
+ |   let soaked = soak(washed)
+ |                ^~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

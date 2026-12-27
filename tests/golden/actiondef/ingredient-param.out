@@ -8,8 +8,20 @@ recipe bowl
   %3 = polish(onion) : Onion<surface has wet> 1 pcs
   %4 = polish(rice) : Rice<surface has wet> 300 g
 info SCH009 criticalPath ingredient-param.ozen:8:8-8:12 args=["120 s"]: critical path
+--> ingredient-param.ozen:8
+ | recipe bowl @allow(unended) {
+ |        ^~~~
 error TYP006 stateRequired ingredient-param.ozen:16:17-16:21 args=["sear", "x", "pork"]: state required
+--> ingredient-param.ozen:16
+ |   let b2 = sear(pork)
+ |                 ^~~~
 error TYP006 stateRequired ingredient-param.ozen:17:19-17:24 args=["polish", "x", "onion"]: state required
+--> ingredient-param.ozen:17
+ |   let r2 = polish(onion)
+ |                   ^~~~~
 error SAF001 undercooked ingredient-param.ozen:18:12-18:24 args=["Rice", "raw"]: undercooked
+--> ingredient-param.ozen:18
+ |   let r1 = polish(rice)
+ |            ^~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

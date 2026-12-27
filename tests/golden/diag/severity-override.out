@@ -1,6 +1,18 @@
 info SCH009 criticalPath severity-override.ozen:2:8-2:15 args=["180 s"]: critical path
+--> severity-override.ozen:2
+ | recipe onigiri {
+ |        ^~~~~~~
 error LIN006 unended severity-override.ozen:5:5-5:9 args=["salt", "Salt"]: unended
+--> severity-override.ozen:5
+ |     salt: [any amount]
+ |     ^~~~
 error LIN006 unended severity-override.ozen:7:17-7:21 args=["rest", "Rice"]: unended
+--> severity-override.ozen:7
+ |   let (portion, rest) = split(rice, 100 g)
+ |                 ^~~~
 error SAF001 undercooked severity-override.ozen:8:16-8:29 args=["Rice", "raw"]: undercooked
+--> severity-override.ozen:8
+ |   let washed = wash(portion)
+ |                ^~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

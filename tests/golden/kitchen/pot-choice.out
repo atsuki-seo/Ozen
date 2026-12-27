@@ -2,7 +2,13 @@ schedule smallSoup level=2 cooks=1
   0..600 (600) %2 simmer unattended [stove#1, large#1]
   total 600
 info ASM002 noPlating pot-choice.ozen:13:8-13:17 args=["smallSoup"]: no plating
+--> pot-choice.ozen:13
+ | recipe smallSoup {
+ |        ^~~~~~~~~
 info EST016 heatingNotJudged pot-choice.ozen:17:13-17:34 args=["simmer", "Dashi", "done"]: heating not judged
+--> pot-choice.ozen:17
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=2
 exit 0
@@ -10,14 +16,32 @@ schedule largeSoup level=2 cooks=1
   0..600 (600) %2 simmer unattended [stove#1, large#1]
   total 600
 info ASM002 noPlating pot-choice.ozen:19:8-19:17 args=["largeSoup"]: no plating
+--> pot-choice.ozen:19
+ | recipe largeSoup {
+ |        ^~~~~~~~~
 info EST016 heatingNotJudged pot-choice.ozen:23:13-23:34 args=["simmer", "Dashi", "done"]: heating not judged
+--> pot-choice.ozen:23
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 warning SCH013 equipmentOverflow pot-choice.ozen:23:13-23:34 args=["Pot", "5000 ml", "3000 ml"]: equipment overflow
+--> pot-choice.ozen:23
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=2
 exit 0
 info ASM002 noPlating pot-choice.ozen:19:8-19:17 args=["largeSoup"]: no plating
+--> pot-choice.ozen:19
+ | recipe largeSoup {
+ |        ^~~~~~~~~
 info EST016 heatingNotJudged pot-choice.ozen:23:13-23:34 args=["simmer", "Dashi", "done"]: heating not judged
+--> pot-choice.ozen:23
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 warning SCH013 equipmentOverflow pot-choice.ozen:23:13-23:34 args=["Pot", "5000 ml", "3000 ml"]: equipment overflow
+--> pot-choice.ozen:23
+ |   let hot = simmer(dashi, 10 min)
+ |             ^~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=2
 exit 0

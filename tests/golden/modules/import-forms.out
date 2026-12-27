@@ -1,3 +1,6 @@
 info SCH009 criticalPath import-forms.ozen:4:8-4:13 args=["0 s"]: critical path
+--> import-forms.ozen:4
+ | recipe gohan {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

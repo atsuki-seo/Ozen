@@ -3,10 +3,28 @@ schedule friedEgg level=0
   30..30 (30) %3 fry
   total 30
 error REC004 positionMissing schedule-none.ozen:2:8-2:16 args=["servings"]: position missing
+--> schedule-none.ozen:2
+ | recipe friedEgg(servings: 1) {
+ |        ^~~~~~~~
 error REC005 sourceMissing schedule-none.ozen:2:8-2:16 args=["friedEgg"]: source missing
+--> schedule-none.ozen:2
+ | recipe friedEgg(servings: 1) {
+ |        ^~~~~~~~
 error REC004 positionMissing schedule-none.ozen:3:17-3:27 args=["egg"]: position missing
+--> schedule-none.ozen:3
+ |   ingredients { egg: 1 pcs }
+ |                 ^~~~~~~~~~
 error REC004 positionMissing schedule-none.ozen:4:3-4:27 args=["crack"]: position missing
+--> schedule-none.ozen:4
+ |   let cracked = crack(egg)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing schedule-none.ozen:5:3-5:53 args=["fry"]: position missing
+--> schedule-none.ozen:5
+ |   let fried = fry(cracked, [unstated], heat: medium)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH012 durationUnknown schedule-none.ozen:5:15-5:53 args=["fry"]: duration unknown
+--> schedule-none.ozen:5
+ |   let fried = fry(cracked, [unstated], heat: medium)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=5 warnings=1 infos=0
 exit 1

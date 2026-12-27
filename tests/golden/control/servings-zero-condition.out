@@ -1,5 +1,14 @@
 error NAM012 arity servings-zero-condition.ozen:15:17-15:26 args=["fry", "time"]: arity
+--> servings-zero-condition.ozen:15
+ |     let first = fry(rice)
+ |                 ^~~~~~~~~
 error NAM001 undefined servings-zero-condition.ozen:28:10-28:18 args=["servings"]: undefined
+--> servings-zero-condition.ozen:28
+ |   repeat servings { let apple = wash(rice) }
+ |          ^~~~~~~~
 error TYP012 rangeViolation <options>:2:13-2:14 args=["servings", "0", "1.."]: range violation
+--> <options>:2
+ |   servings: 0
+ |             ^
 result error errors=3 warnings=0 infos=0
 exit 1

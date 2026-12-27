@@ -1,4 +1,10 @@
 error TYP001 dimension compound-dimension-name.ozen:4:20-4:27 args=["Mass/Time", "Mass/Volume"]: dimension
+--> compound-dimension-name.ozen:4
+ |   props { density: 2 g/min }
+ |                    ^~~~~~~
 error TYP001 dimension compound-dimension-name.ozen:9:20-9:30 args=["Mass/Volume/Time", "Mass/Volume"]: dimension
+--> compound-dimension-name.ozen:9
+ |   props { density: 2 g/min/ml }
+ |                    ^~~~~~~~~~
 result error errors=2 warnings=0 infos=0
 exit 1

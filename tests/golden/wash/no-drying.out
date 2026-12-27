@@ -4,5 +4,8 @@ schedule prepBoard level=2 cooks=1
   180..240 (240) %4 touch by cook1 [board#1]
   total 240
 info SCH006 washInserted no-drying.ozen:21:17-21:34 args=["board#1", "rawMeat"]: wash inserted
+--> no-drying.ozen:21
+ |   let touched = touch(c1, marked)
+ |                 ^~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

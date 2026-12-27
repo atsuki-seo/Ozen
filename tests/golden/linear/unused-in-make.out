@@ -1,6 +1,18 @@
 info SCH009 criticalPath unused-in-make.ozen:1:8-1:18 args=["3180 s"]: critical path
+--> unused-in-make.ozen:1
+ | recipe cookedRice {
+ |        ^~~~~~~~~~
 error LIN006 unended unused-in-make.ozen:7:7-7:13 args=["peeled", "Onion<skin: removed>"]: unended
+--> unused-in-make.ozen:7
+ |   let peeled = peel(onion)
+ |       ^~~~~~
 info SCH003 variantChosen unused-in-make.ozen:10:16-10:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> unused-in-make.ozen:10
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath unused-in-make.ozen:12:6-12:12 args=["3240 s"]: critical path
+--> unused-in-make.ozen:12
+ | menu dinner(people: 2) {
+ |      ^~~~~~
 result error errors=1 warnings=0 infos=3
 exit 1

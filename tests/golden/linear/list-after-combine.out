@@ -1,4 +1,10 @@
 info SCH009 criticalPath list-after-combine.ozen:2:8-2:13 args=["300 s"]: critical path
-error LIN001 doubleUse list-after-combine.ozen:10:11-10:17 args=["tomato"]: double use
+--> list-after-combine.ozen:2
+ | recipe salad(servings: 1) {
+ |        ^~~~~
+error LIN001 doubleUse list-after-combine.ozen:10:11-10:17 args=["tomato"] firstUse list-after-combine.ozen:9:23-9:27: double use
+--> list-after-combine.ozen:10
+ |   discard(tomato)
+ |           ^~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,8 +1,26 @@
 warning TYP003 vagueAmount options-names.ozen:6:11-6:23 args=["salt"]: vague amount
+--> options-names.ozen:6
+ |     salt: [any amount]
+ |           ^~~~~~~~~~~~
 error PKG012 deprecated options-names.ozen:7:12-7:18 args=["cc"]: deprecated
+--> options-names.ozen:7
+ |     water: 100 cc
+ |            ^~~~~~
 error LIN006 unended options-names.ozen:9:18-9:27 args=["spareRice", "Rice"]: unended
+--> options-names.ozen:9
+ |   let (bowlRice, spareRice) = split(rice, 100 g)
+ |                  ^~~~~~~~~
 error LIN006 unended options-names.ozen:10:7-10:17 args=["washedRice", "Rice<surface has wet>"]: unended
+--> options-names.ozen:10
+ |   let washedRice = wash(bowlRice)
+ |       ^~~~~~~~~~
 error SAF001 undercooked options-names.ozen:11:17-11:42 args=["BeanSprouts", "raw"]: undercooked
+--> options-names.ozen:11
+ |   let sprouts = mix([beans, salt, water])
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM014 duplicateArgument options-names.ozen:16:22-16:29 args=["Options", "unended"]: duplicate argument
+--> options-names.ozen:16
+ |   deny: [deprecated, unended]
+ |                      ^~~~~~~
 result error errors=5 warnings=1 infos=0
 exit 1

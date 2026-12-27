@@ -1,4 +1,10 @@
 error TYP013 axisValue trait-enum-arg.ozen:4:23-4:27 args=["Color", "blue"]: axis value
+--> trait-enum-arg.ozen:4
+ | trait Bluish : Tinted<blue>
+ |                       ^~~~
 error TYP013 axisValue trait-enum-arg.ozen:9:38-9:42 args=["Color", "blue"]: axis value
+--> trait-enum-arg.ozen:9
+ | ingredient Berry : Vegetable, Tinted<blue> {
+ |                                      ^~~~
 result error errors=2 warnings=0 infos=0
 exit 1

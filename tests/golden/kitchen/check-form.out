@@ -1,6 +1,18 @@
 error TYP037 checkForm check-form.ozen:3:3-3:43 args=["exact", "=="]: check form
+--> check-form.ozen:3
+ |   check TYP901 exact: cooks == 2 else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP037 checkForm check-form.ozen:4:3-4:44 args=["typo", "nosuch"]: check form
+--> check-form.ozen:4
+ |   check TYP902 typo: cooks <= 1 else nosuch
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP037 checkForm check-form.ozen:5:3-5:51 args=["noOven", "kitchen.has(Oven)"]: check form
+--> check-form.ozen:5
+ |   check TYP903 noOven: kitchen.has(Oven) else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info TYP904 fine check-form.ozen:8:9-8:14: fine
+--> check-form.ozen:8
+ | options today : MyOptions {
+ |         ^~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

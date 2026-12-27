@@ -1,4 +1,10 @@
 info SCH009 criticalPath unused-divided.ozen:1:8-1:18 args=["600 s"]: critical path
+--> unused-divided.ozen:1
+ | recipe porkGinger {
+ |        ^~~~~~~~~~
 error LIN006 unended unused-divided.ozen:2:17-2:21 args=["pork", "Pork"]: unended
+--> unused-divided.ozen:2
+ |   ingredients { pork: 450 g }
+ |                 ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

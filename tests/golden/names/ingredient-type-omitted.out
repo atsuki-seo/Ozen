@@ -1,5 +1,14 @@
 info SCH009 criticalPath ingredient-type-omitted.ozen:1:8-1:16 args=["30 s"]: critical path
-error NAM001 undefined ingredient-type-omitted.ozen:5:5-5:11 args=["MyRoot"]: undefined
+--> ingredient-type-omitted.ozen:1
+ | recipe nikujaga {
+ |        ^~~~~~~~
+error NAM001 undefined ingredient-type-omitted.ozen:5:5-5:11 args=["MyRoot", "Root"]: undefined
+--> ingredient-type-omitted.ozen:5
+ |     myRoot: 1 pcs
+ |     ^~~~~~
 error SAF008 safetyUnknown ingredient-type-omitted.ozen:5:5-5:18 args=["MyRoot", "NAM001"]: safety unknown
+--> ingredient-type-omitted.ozen:5
+ |     myRoot: 1 pcs
+ |     ^~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

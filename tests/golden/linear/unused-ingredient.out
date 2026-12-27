@@ -1,5 +1,14 @@
 info SCH009 criticalPath unused-ingredient.ozen:1:8-1:13 args=["1980 s"]: critical path
+--> unused-ingredient.ozen:1
+ | recipe gohan {
+ |        ^~~~~
 error LIN006 unended unused-ingredient.ozen:4:5-4:9 args=["salt", "Salt"]: unended
+--> unused-ingredient.ozen:4
+ |     salt: Salt 1 g
+ |     ^~~~
 error SAF001 undercooked unused-ingredient.ozen:7:16-7:36 args=["Rice", "raw"]: undercooked
+--> unused-ingredient.ozen:7
+ |   let soaked = soak(washed, 30 min)
+ |                ^~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

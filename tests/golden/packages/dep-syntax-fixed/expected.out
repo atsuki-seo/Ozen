@@ -1,11 +1,26 @@
 error SYN003 unexpectedToken deps/dashi/stock.ozen:4:40-4:41 args=["2"]: unexpected token
+--> deps/dashi/stock.ozen:4
+ |   let sliced = cut(pork, style: slice) 2
+ |                                        ^
 result error errors=1 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity deps/dashi/package.ozen:1:1-1:1 args=["SYN"]: fixed severity
+--> deps/dashi/package.ozen:1
+ | package dashi {
+ | ^
 error SYN003 unexpectedToken deps/dashi/stock.ozen:4:40-4:41 args=["2"]: unexpected token
+--> deps/dashi/stock.ozen:4
+ |   let sliced = cut(pork, style: slice) 2
+ |                                        ^
 result error errors=1 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity deps/dashi/package.ozen:1:1-1:1 args=["unexpectedToken"]: fixed severity
+--> deps/dashi/package.ozen:1
+ | package dashi {
+ | ^
 error SYN003 unexpectedToken deps/dashi/stock.ozen:4:40-4:41 args=["2"]: unexpected token
+--> deps/dashi/stock.ozen:4
+ |   let sliced = cut(pork, style: slice) 2
+ |                                        ^
 result error errors=1 warnings=0 infos=1
 exit 1

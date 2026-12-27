@@ -1,24 +1,72 @@
 info ASM002 noPlating evaporation-servings.ozen:17:8-17:12 args=["soup"]: no plating
+--> evaporation-servings.ozen:17
+ | recipe soup(servings: 1) {
+ |        ^~~~
 info ASM004 unlimitedEquipment evaporation-servings.ozen:17:8-17:12: unlimited equipment
+--> evaporation-servings.ozen:17
+ | recipe soup(servings: 1) {
+ |        ^~~~
 info ASM005 defaultServings evaporation-servings.ozen:17:8-17:12 args=["1"]: default servings
+--> evaporation-servings.ozen:17
+ | recipe soup(servings: 1) {
+ |        ^~~~
 info SCH009 criticalPath evaporation-servings.ozen:17:8-17:12 args=["15780 s"]: critical path
+--> evaporation-servings.ozen:17
+ | recipe soup(servings: 1) {
+ |        ^~~~
 warning EST015 liquidBoilsAway evaporation-servings.ozen:19:14-19:91 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+--> evaporation-servings.ozen:19
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:48 args=["cut"]: provisional value
+--> evaporation-servings.ozen:19
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:28 args=["peel"]: provisional value
+--> evaporation-servings.ozen:19
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |               ^~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=6
 exit 0
 info ASM002 noPlating evaporation-servings.ozen:17:8-17:12 args=["soup"]: no plating
+--> evaporation-servings.ozen:17
+ | recipe soup(servings: 1) {
+ |        ^~~~
 info ASM004 unlimitedEquipment evaporation-servings.ozen:17:8-17:12: unlimited equipment
+--> evaporation-servings.ozen:17
+ | recipe soup(servings: 1) {
+ |        ^~~~
 info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:48 args=["cut"]: provisional value
+--> evaporation-servings.ozen:19
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:28 args=["peel"]: provisional value
+--> evaporation-servings.ozen:19
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |               ^~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=4
 exit 0
 info ASM002 noPlating evaporation-servings.ozen:17:8-17:12 args=["soup"]: no plating
+--> evaporation-servings.ozen:17
+ | recipe soup(servings: 1) {
+ |        ^~~~
 info ASM005 defaultServings evaporation-servings.ozen:17:8-17:12 args=["1"]: default servings
+--> evaporation-servings.ozen:17
+ | recipe soup(servings: 1) {
+ |        ^~~~
 warning EST015 liquidBoilsAway evaporation-servings.ozen:19:14-19:91 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+--> evaporation-servings.ozen:19
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:48 args=["cut"]: provisional value
+--> evaporation-servings.ozen:19
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue evaporation-servings.ozen:19:15-19:28 args=["peel"]: provisional value
+--> evaporation-servings.ozen:19
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+ |               ^~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=4
 exit 0

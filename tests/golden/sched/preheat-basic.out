@@ -7,5 +7,8 @@ schedule roastedVegetables level=2 cooks=1
   3000..3300 (3300) %6 rest unattended
   total 3300
 error SAF007 soilServed preheat-basic.ozen:17:16-17:58 args=["Potato"]: soil served
+--> preheat-basic.ozen:17
+ |   let rested = rest([roastedPotato, roastedOnion], 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

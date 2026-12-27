@@ -1,10 +1,34 @@
 error TYP036 checkCode check-codes.ozen:6:3-6:41 args=["CabbageSoup", "none"]: check code
+--> check-codes.ozen:6
+ |   check portion: mass <= 400 g else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG013 checkCodeRange check-codes.ozen:7:3-7:42 args=["OZN899"]: check code range
+--> check-codes.ozen:7
+ |   check OZN899 low: mass >= 1 g else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG014 checkCodeDuplicate check-codes.ozen:9:3-9:44 args=["OZN901"]: check code duplicate
+--> check-codes.ozen:9
+ |   check OZN901 again: mass >= 1 g else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG014 checkCodeDuplicate check-codes.ozen:10:3-10:45 args=["OZN902"]: check code duplicate
+--> check-codes.ozen:10
+ |   check OZN902 shared: mass >= 1 g else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error PKG014 checkCodeDuplicate check-codes.ozen:11:3-11:47 args=["TYP001"]: check code duplicate
+--> check-codes.ozen:11
+ |   check TYP001 registry: mass >= 1 g else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP037 checkForm check-codes.ozen:12:3-12:46 args=["exact", "=="]: check form
+--> check-codes.ozen:12
+ |   check OZN903 exact: mass == 350 g else warn
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP037 checkForm check-codes.ozen:13:3-13:46 args=["level", "nosuch"]: check form
+--> check-codes.ozen:13
+ |   check OZN904 level: mass >= 1 g else nosuch
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath check-codes.ozen:15:8-15:12 args=["960 s"]: critical path
+--> check-codes.ozen:15
+ | recipe soup(servings: 2) -> CabbageSoup {
+ |        ^~~~
 result error errors=7 warnings=0 infos=1
 exit 1

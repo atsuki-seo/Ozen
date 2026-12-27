@@ -1,7 +1,22 @@
 info SCH009 criticalPath assembly-traits.ozen:2:8-2:13 args=["840 s"]: critical path
+--> assembly-traits.ozen:2
+ | recipe curry {
+ |        ^~~~~
 info SCH009 criticalPath assembly-traits.ozen:18:8-18:14 args=["1020 s"]: critical path
+--> assembly-traits.ozen:18
+ | recipe nested {
+ |        ^~~~~~
 error TYP006 stateRequired assembly-traits.ozen:26:19-26:24 args=["fry", "x", "outer"]: state required
+--> assembly-traits.ozen:26
+ |   let fried = fry(outer, 10 min)
+ |                   ^~~~~
 info SCH009 criticalPath assembly-traits.ozen:31:8-31:13 args=["240 s"]: critical path
+--> assembly-traits.ozen:31
+ | recipe twice {
+ |        ^~~~~
 error SAF001 undercooked assembly-traits.ozen:37:36-37:60 args=["Pork", "raw"]: undercooked
+--> assembly-traits.ozen:37
+ |     plate perPerson on FlatPlate { assemble { pork, pork2 } }
+ |                                    ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=3
 exit 1

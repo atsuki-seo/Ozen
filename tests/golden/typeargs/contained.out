@@ -1,13 +1,46 @@
 info SCH009 criticalPath contained.ozen:1:8-1:13 args=["180 s"]: critical path
+--> contained.ozen:1
+ | recipe atLow -> Carrot<form: pieces(dice, 20..40 mm)> {
+ |        ^~~~~
 error SAF007 soilServed contained.ozen:3:16-3:40 args=["Carrot"]: soil served
+--> contained.ozen:3
+ |   let pieces = cut(carrot, dice, 20 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath contained.ozen:5:8-5:14 args=["180 s"]: critical path
+--> contained.ozen:5
+ | recipe inside -> Carrot<form: pieces(dice, 20..40 mm)> {
+ |        ^~~~~~
 error SAF007 soilServed contained.ozen:7:16-7:40 args=["Carrot"]: soil served
+--> contained.ozen:7
+ |   let pieces = cut(carrot, dice, 30 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath contained.ozen:9:8-9:14 args=["180 s"]: critical path
+--> contained.ozen:9
+ | recipe atHigh -> Carrot<form: pieces(dice, 20..40 mm)> {
+ |        ^~~~~~
 error SAF007 soilServed contained.ozen:11:16-11:40 args=["Carrot"]: soil served
+--> contained.ozen:11
+ |   let pieces = cut(carrot, dice, 40 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath contained.ozen:13:8-13:13 args=["180 s"]: critical path
+--> contained.ozen:13
+ | recipe above -> Carrot<form: pieces(dice, 20..40 mm)> {
+ |        ^~~~~
 error TYP019 outputMismatch contained.ozen:13:17-13:54 args=["above", "Carrot<form: pieces(dice, 41 mm), surface has soil>"]: output mismatch
+--> contained.ozen:13
+ | recipe above -> Carrot<form: pieces(dice, 20..40 mm)> {
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed contained.ozen:15:16-15:40 args=["Carrot"]: soil served
+--> contained.ozen:15
+ |   let pieces = cut(carrot, dice, 41 mm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath contained.ozen:17:8-17:13 args=["180 s"]: critical path
+--> contained.ozen:17
+ | recipe point -> Carrot<form: pieces(dice, 30 mm)> {
+ |        ^~~~~
 error SAF007 soilServed contained.ozen:19:16-19:39 args=["Carrot"]: soil served
+--> contained.ozen:19
+ |   let pieces = cut(carrot, dice, 3 cm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 result error errors=6 warnings=0 infos=5
 exit 1

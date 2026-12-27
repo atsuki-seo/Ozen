@@ -1,7 +1,19 @@
 error NAM001 undefined extend-undefined.ozen:2:19-2:26 args=["Nothing"]: undefined
+--> extend-undefined.ozen:2
+ | extend ingredient Nothing {
+ |                   ^~~~~~~
 warning EST003 unknownEstimatesField extend-undefined.ozen:4:5-4:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> extend-undefined.ozen:4
+ |     hardness: soft
+ |     ^~~~~~~~
 error NAM001 undefined extend-undefined.ozen:7:19-7:25 args=["simmer"]: undefined
+--> extend-undefined.ozen:7
+ | extend ingredient simmer {
+ |                   ^~~~~~
 warning EST003 unknownEstimatesField extend-undefined.ozen:9:5-9:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> extend-undefined.ozen:9
+ |     hardness: soft
+ |     ^~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=2 warnings=2 infos=0
 exit 1

@@ -3,8 +3,20 @@ ir lunch
   wave 1
   %2 = plate perPerson choice { %1: 1 } on FlatPlate [hands, Vessel; 18..60 s]
 error SAF001 undercooked diner-without-picks.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+--> diner-without-picks.ozen:6
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 info ASM004 unlimitedEquipment diner-without-picks.ozen:8:6-8:11: unlimited equipment
+--> diner-without-picks.ozen:8
+ | menu lunch(people: 2) {
+ |      ^~~~~
 error TYP031 pickUnmatched diner-without-picks.ozen:9:16-9:72 args=["1", "plainRice", "Naan"]: pick unmatched
+--> diner-without-picks.ozen:9
+ |   let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue diner-without-picks.ozen:11:5-11:44 args=["plate"]: provisional value
+--> diner-without-picks.ozen:11
+ |     plate perPerson on FlatPlate { staple }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1

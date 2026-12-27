@@ -8,5 +8,8 @@ record tea checks=off
   argument %2 cups stated
   duration %2 definition
 info SCH009 criticalPath origin-duration-takes.ozen:6:8-6:11 args=["120 s"]: critical path
+--> origin-duration-takes.ozen:6
+ | recipe tea(servings: 1) {
+ |        ^~~
 result ok errors=0 warnings=0 infos=1
 exit 0

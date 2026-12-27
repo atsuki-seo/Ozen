@@ -1,5 +1,14 @@
 error NAM001 undefined name-default.ozen:2:39-2:48 args=["grindTime"]: undefined
+--> name-default.ozen:2
+ | action grind(x: Food, minutes: Time = grindTime, turns: Count = fullTurns) -> x {
+ |                                       ^~~~~~~~~
 error NAM001 undefined name-default.ozen:2:65-2:74 args=["fullTurns"]: undefined
+--> name-default.ozen:2
+ | action grind(x: Food, minutes: Time = grindTime, turns: Count = fullTurns) -> x {
+ |                                                                 ^~~~~~~~~
 info SCH009 criticalPath name-default.ozen:7:8-7:13 args=["120 s"]: critical path
+--> name-default.ozen:7
+ | recipe salad {
+ |        ^~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

@@ -1,3 +1,6 @@
 error SYN018 removedSyntax heating-builtin.ozen:4:9-4:16 args=["heating()", "until:"]: removed syntax
+--> heating-builtin.ozen:4
+ |   takes heating(x, simmer, 2)
+ |         ^~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

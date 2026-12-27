@@ -1,7 +1,19 @@
 info ASM002 noPlating bundle-exact.ozen:9:8-9:12 args=["soup"]: no plating
+--> bundle-exact.ozen:9
+ | recipe soup {
+ |        ^~~~
 info ASM004 unlimitedEquipment bundle-exact.ozen:9:8-9:12: unlimited equipment
+--> bundle-exact.ozen:9
+ | recipe soup {
+ |        ^~~~
 info SCH009 criticalPath bundle-exact.ozen:9:8-9:12 args=["300 s"]: critical path
+--> bundle-exact.ozen:9
+ | recipe soup {
+ |        ^~~~
 info EST016 heatingNotJudged bundle-exact.ozen:13:18-13:38 args=["simmer", "Dashi", "done"]: heating not judged
+--> bundle-exact.ozen:13
+ |   let simmered = simmer(dashi, 5 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=4
 exit 0

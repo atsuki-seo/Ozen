@@ -1,4 +1,10 @@
 info SCH009 criticalPath name-as-word.ozen:3:8-3:12 args=["120 s"]: critical path
+--> name-as-word.ozen:3
+ | recipe dish(servings: Count = 2) -> Plain {
+ |        ^~~~
 info SCH009 criticalPath name-as-word.ozen:7:6-7:12 args=["180 s"]: critical path
+--> name-as-word.ozen:7
+ | menu dinner {
+ |      ^~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

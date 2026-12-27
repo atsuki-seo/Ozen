@@ -1,13 +1,31 @@
 info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: fixed severity
+--> syntax.ozen:1
+ | options home {
+ | ^
 error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+--> syntax.ozen:2
+ |   cooks: 1 2
+ |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["unexpectedToken"]: fixed severity
+--> syntax.ozen:1
+ | options home {
+ | ^
 error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+--> syntax.ozen:2
+ |   cooks: 1 2
+ |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["unexpectedToken"]: fixed severity
+--> syntax.ozen:1
+ | options home {
+ | ^
 error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+--> syntax.ozen:2
+ |   cooks: 1 2
+ |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
 {"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["syntax.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":1},"diagnostics":[{"code":"SAF002","name":"fixedSeverity","category":"SAF","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":1},"end":{"line":1,"column":1}},"args":["SYN"],"related":[],"fixes":[]},{"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":2,"column":12},"end":{"line":2,"column":13}},"args":["2"],"related":[],"fixes":[]}]}
@@ -15,71 +33,182 @@ exit 1
 {"$schema":"https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json","version":"2.1.0","runs":[{"tool":{"driver":{"name":"ozen","version":"{{STD_VERSION}}","informationUri":"https://github.com/atsuki-seo/Ozen","rules":[{"id":"SAF002","name":"fixedSeverity","shortDescription":{"text":"fixed severity"},"defaultConfiguration":{"level":"note"}},{"id":"SYN003","name":"unexpectedToken","shortDescription":{"text":"unexpected token"},"defaultConfiguration":{"level":"error"}}]}},"artifacts":[{"location":{"uri":"syntax.ozen"}}],"results":[{"ruleId":"SAF002","ruleIndex":0,"level":"note","message":{"text":"fixed severity","arguments":["SYN"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"syntax.ozen","index":0},"region":{"startLine":1,"startColumn":1,"endLine":1,"endColumn":1}}}]},{"ruleId":"SYN003","ruleIndex":1,"level":"error","message":{"text":"unexpected token","arguments":["2"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"syntax.ozen","index":0},"region":{"startLine":2,"startColumn":12,"endLine":2,"endColumn":13}}}]}],"properties":{"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]}}}]}
 exit 1
 info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: fixed severity
+--> syntax.ozen:1
+ | options home {
+ | ^
 error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+--> syntax.ozen:2
+ |   cooks: 1 2
+ |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: fixed severity
+--> syntax.ozen:1
+ | options home {
+ | ^
 error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+--> syntax.ozen:2
+ |   cooks: 1 2
+ |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity syntax.ozen:1:1-1:1 args=["SYN"]: fixed severity
+--> syntax.ozen:1
+ | options home {
+ | ^
 error SYN003 unexpectedToken syntax.ozen:2:12-2:13 args=["2"]: unexpected token
+--> syntax.ozen:2
+ |   cooks: 1 2
+ |            ^
 result error errors=1 warnings=0 infos=1
 exit 1
 error MAC003 nodeLimit limits.ozen:2:23-2:23 args=["5"]: node limit
+--> limits.ozen:2
+ |   ingredients { pork: 200 g }
+ |                       ^
 result error errors=1 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["nodeLimit"]: fixed severity
+--> limits.ozen:1
+ | recipe porkSlices {
+ | ^
 error MAC003 nodeLimit limits.ozen:2:23-2:23 args=["5"]: node limit
+--> limits.ozen:2
+ |   ingredients { pork: 200 g }
+ |                       ^
 result error errors=1 warnings=0 infos=1
 exit 1
 error MAC002 depthExceeded limits.ozen:3:33-3:38 args=["2"]: depth exceeded
+--> limits.ozen:3
+ |   let sliced = cut(pork, style: slice)
+ |                                 ^~~~~
 result error errors=1 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["MAC"]: fixed severity
+--> limits.ozen:1
+ | recipe porkSlices {
+ | ^
 error MAC002 depthExceeded limits.ozen:3:33-3:38 args=["2"]: depth exceeded
+--> limits.ozen:3
+ |   let sliced = cut(pork, style: slice)
+ |                                 ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1
 error MAC001 fuelExhausted limits.ozen:3:16-3:19 args=["1"]: fuel exhausted
+--> limits.ozen:3
+ |   let sliced = cut(pork, style: slice)
+ |                ^~~
 result error errors=1 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["MAC"]: fixed severity
+--> limits.ozen:1
+ | recipe porkSlices {
+ | ^
 error MAC001 fuelExhausted limits.ozen:3:16-3:19 args=["1"]: fuel exhausted
+--> limits.ozen:3
+ |   let sliced = cut(pork, style: slice)
+ |                ^~~
 result error errors=1 warnings=0 infos=1
 exit 1
 error SYN010 inputTooLarge limits.ozen:1:1-1:1 args=["91", "20"]: input too large
+--> limits.ozen:1
+ | recipe porkSlices {
+ | ^
 result error errors=1 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["SYN"]: fixed severity
+--> limits.ozen:1
+ | recipe porkSlices {
+ | ^
 error SYN010 inputTooLarge limits.ozen:1:1-1:1 args=["91", "20"]: input too large
+--> limits.ozen:1
+ | recipe porkSlices {
+ | ^
 result error errors=1 warnings=0 infos=1
 exit 1
 error TYP044 kindCycle cycle.ozen:1:1-1:19 args=["Husk", "Chaff", "Husk"]: kind cycle
+--> cycle.ozen:1
+ | trait Husk : Chaff
+ | ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: critical path
+--> cycle.ozen:7
+ | recipe speltSlices {
+ |        ^~~~~~~~~~~
 error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: safety unknown
+--> cycle.ozen:8
+ |   ingredients { spelt: Spelt 200 g }
+ |                 ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: undercooked
+--> cycle.ozen:9
+ |   let sliced = cut(spelt, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
 error TYP044 kindCycle cycle.ozen:1:1-1:19 args=["Husk", "Chaff", "Husk"]: kind cycle
+--> cycle.ozen:1
+ | trait Husk : Chaff
+ | ^~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: critical path
+--> cycle.ozen:7
+ | recipe speltSlices {
+ |        ^~~~~~~~~~~
 error SAF008 safetyUnknown cycle.ozen:8:17-8:35 args=["Spelt", "TYP044"]: safety unknown
+--> cycle.ozen:8
+ |   ingredients { spelt: Spelt 200 g }
+ |                 ^~~~~~~~~~~~~~~~~~
 error SAF001 undercooked cycle.ozen:9:16-9:40 args=["Spelt", "raw"]: undercooked
+--> cycle.ozen:9
+ |   let sliced = cut(spelt, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1
 error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+--> deep.ozen:1
+ | trait Rind0
+ | ^
 info SAF002 fixedSeverity deep.ozen:1:1-1:1 args=["internalLimit"]: fixed severity
+--> deep.ozen:1
+ | trait Rind0
+ | ^
 info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: critical path
+--> deep.ozen:38
+ | recipe speltSlices {
+ |        ^~~~~~~~~~~
 error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: undercooked
+--> deep.ozen:40
+ |   let sliced = cut(spelt, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1
 error MAC005 internalLimit deep.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+--> deep.ozen:1
+ | trait Rind0
+ | ^
 info SAF002 fixedSeverity deep.ozen:1:1-1:1 args=["MAC"]: fixed severity
+--> deep.ozen:1
+ | trait Rind0
+ | ^
 info SCH009 criticalPath deep.ozen:38:8-38:19 args=["180 s"]: critical path
+--> deep.ozen:38
+ | recipe speltSlices {
+ |        ^~~~~~~~~~~
 error SAF001 undercooked deep.ozen:40:16-40:40 args=["Spelt", "raw"]: undercooked
+--> deep.ozen:40
+ |   let sliced = cut(spelt, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1
 info SAF002 fixedSeverity twice.ozen:1:1-1:1 args=["SYN"]: fixed severity
+--> twice.ozen:1
+ | options home {
+ | ^
 error SYN003 unexpectedToken twice.ozen:2:12-2:13 args=["2"]: unexpected token
+--> twice.ozen:2
+ |   cooks: 1 2
+ |            ^
 error SYN003 unexpectedToken twice.ozen:6:40-6:41 args=["3"]: unexpected token
+--> twice.ozen:6
+ |   let sliced = cut(pork, style: slice) 3
+ |                                        ^
 result error errors=2 warnings=0 infos=1
 exit 1

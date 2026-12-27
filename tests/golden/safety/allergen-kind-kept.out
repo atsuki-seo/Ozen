@@ -1,20 +1,68 @@
 error TYP013 axisValue allergen-kind-kept.ozen:5:34-5:39 args=["AllergenKind", "wheet"]: axis value
+--> allergen-kind-kept.ozen:5
+ | ingredient Bar : Grain, Allergen<wheet> @allow(axisValue) {
+ |                                  ^~~~~
 info SAF002 fixedSeverity allergen-kind-kept.ozen:5:41-5:58 args=["axisValue"]: fixed severity
+--> allergen-kind-kept.ozen:5
+ | ingredient Bar : Grain, Allergen<wheet> @allow(axisValue) {
+ |                                         ^~~~~~~~~~~~~~~~~
 error NAM012 arity allergen-kind-kept.ozen:9:26-9:34 args=["Allergen", "kind"]: arity
+--> allergen-kind-kept.ozen:9
+ | ingredient Roll : Grain, Allergen @warn(arity) {
+ |                          ^~~~~~~~
 info SAF002 fixedSeverity allergen-kind-kept.ozen:9:35-9:47 args=["arity"]: fixed severity
+--> allergen-kind-kept.ozen:9
+ | ingredient Roll : Grain, Allergen @warn(arity) {
+ |                                   ^~~~~~~~~~~~
 error NAM013 unknownArgument allergen-kind-kept.ozen:13:42-13:46 args=["Allergen", "milk"]: unknown argument
+--> allergen-kind-kept.ozen:13
+ | ingredient Pair : Grain, Allergen<wheat, milk> @allow(unknownArgument) {
+ |                                          ^~~~
 info SAF002 fixedSeverity allergen-kind-kept.ozen:13:48-13:71 args=["unknownArgument"]: fixed severity
+--> allergen-kind-kept.ozen:13
+ | ingredient Pair : Grain, Allergen<wheat, milk> @allow(unknownArgument) {
+ |                                                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown allergen-kind-kept.ozen:22:13-22:26 args=["Bar", "TYP013"]: safety unknown
+--> allergen-kind-kept.ozen:22
+ |   let bar = buy Bar 1 pcs
+ |             ^~~~~~~~~~~~~
 error SAF008 safetyUnknown allergen-kind-kept.ozen:23:14-23:28 args=["Roll", "NAM012"]: safety unknown
+--> allergen-kind-kept.ozen:23
+ |   let roll = buy Roll 1 pcs
+ |              ^~~~~~~~~~~~~~
 result error errors=5 warnings=0 infos=3
 exit 1
 error TYP013 axisValue allergen-kind-kept.ozen:5:34-5:39 args=["AllergenKind", "wheet"]: axis value
+--> allergen-kind-kept.ozen:5
+ | ingredient Bar : Grain, Allergen<wheet> @allow(axisValue) {
+ |                                  ^~~~~
 info SAF002 fixedSeverity allergen-kind-kept.ozen:5:41-5:58 args=["axisValue"]: fixed severity
+--> allergen-kind-kept.ozen:5
+ | ingredient Bar : Grain, Allergen<wheet> @allow(axisValue) {
+ |                                         ^~~~~~~~~~~~~~~~~
 error NAM012 arity allergen-kind-kept.ozen:9:26-9:34 args=["Allergen", "kind"]: arity
+--> allergen-kind-kept.ozen:9
+ | ingredient Roll : Grain, Allergen @warn(arity) {
+ |                          ^~~~~~~~
 info SAF002 fixedSeverity allergen-kind-kept.ozen:9:35-9:47 args=["arity"]: fixed severity
+--> allergen-kind-kept.ozen:9
+ | ingredient Roll : Grain, Allergen @warn(arity) {
+ |                                   ^~~~~~~~~~~~
 error NAM013 unknownArgument allergen-kind-kept.ozen:13:42-13:46 args=["Allergen", "milk"]: unknown argument
+--> allergen-kind-kept.ozen:13
+ | ingredient Pair : Grain, Allergen<wheat, milk> @allow(unknownArgument) {
+ |                                          ^~~~
 info SAF002 fixedSeverity allergen-kind-kept.ozen:13:48-13:71 args=["unknownArgument"]: fixed severity
+--> allergen-kind-kept.ozen:13
+ | ingredient Pair : Grain, Allergen<wheat, milk> @allow(unknownArgument) {
+ |                                                ^~~~~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown allergen-kind-kept.ozen:22:13-22:26 args=["Bar", "TYP013"]: safety unknown
+--> allergen-kind-kept.ozen:22
+ |   let bar = buy Bar 1 pcs
+ |             ^~~~~~~~~~~~~
 error SAF008 safetyUnknown allergen-kind-kept.ozen:23:14-23:28 args=["Roll", "NAM012"]: safety unknown
+--> allergen-kind-kept.ozen:23
+ |   let roll = buy Roll 1 pcs
+ |              ^~~~~~~~~~~~~~
 result error errors=5 warnings=0 infos=3
 exit 1

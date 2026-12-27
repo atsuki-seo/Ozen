@@ -1,4 +1,10 @@
 info SCH009 criticalPath if-definition.ozen:2:8-2:13 args=["30 s"]: critical path
+--> if-definition.ozen:2
+ | recipe gohan {
+ |        ^~~~~
 error TYP015 type if-definition.ozen:7:6-7:10 args=["Bool", "Definition"]: type
+--> if-definition.ozen:7
+ |   if wash {
+ |      ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

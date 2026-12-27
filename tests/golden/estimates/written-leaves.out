@@ -1,10 +1,31 @@
 info SCH009 criticalPath written-leaves.ozen:30:8-30:16 args=["5280 s"]: critical path
+--> written-leaves.ozen:30
+ | recipe doneLeaf {
+ |        ^~~~~~~~
 info SCH009 criticalPath written-leaves.ozen:35:8-35:14 args=["181 s"]: critical path
+--> written-leaves.ozen:35
+ | recipe noData {
+ |        ^~~~~~
 info EST016 heatingNotJudged written-leaves.ozen:37:14-37:54 args=["simmer", "Gourd", "done"]: heating not judged
+--> written-leaves.ozen:37
+ |   let soup = gourd |> cut(dice, 10 mm) |> simmer(1 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath written-leaves.ozen:39:8-39:16 args=["480 s"]: critical path
+--> written-leaves.ozen:39
+ | recipe twoShort {
+ |        ^~~~~~~~
 warning EST013 shortHeating written-leaves.ozen:41:14-41:62 args=["simmer", "Yam", "300 s", "1200..1800 s"]: short heating
+--> written-leaves.ozen:41
+ |   let soup = [taro |> cut(dice, 10 mm), yam] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath written-leaves.ozen:43:8-43:19 args=["480 s"]: critical path
+--> written-leaves.ozen:43
+ | recipe longerFirst {
+ |        ^~~~~~~~~~~
 warning EST013 shortHeating written-leaves.ozen:45:14-45:62 args=["simmer", "Yam", "300 s", "1200..1800 s"]: short heating
+--> written-leaves.ozen:45
+ |   let soup = [yam, taro |> cut(dice, 10 mm)] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=2 infos=5
 exit 0

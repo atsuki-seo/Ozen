@@ -1,7 +1,22 @@
 info SCH009 criticalPath enum-other-enum.ozen:2:8-2:20 args=["180 s"]: critical path
+--> enum-other-enum.ozen:2
+ | recipe slicedCarrot {
+ |        ^~~~~~~~~~~~
 error TYP013 axisValue enum-other-enum.ozen:6:15-6:18 args=["CutStyle", "low"]: axis value
+--> enum-other-enum.ozen:6
+ |   cut(carrot, low, 3 mm)
+ |               ^~~
 info SCH009 criticalPath enum-other-enum.ozen:8:8-8:17 args=["180 s"]: critical path
+--> enum-other-enum.ozen:8
+ | recipe friedPork {
+ |        ^~~~~~~~~
 error NAM001 undefined enum-other-enum.ozen:12:26-12:30 args=["hard"]: undefined
+--> enum-other-enum.ozen:12
+ |   fry(pork, 3 min, heat: hard)
+ |                          ^~~~
 info SCH009 criticalPath enum-other-enum.ozen:14:8-14:20 args=["180 s"]: critical path
+--> enum-other-enum.ozen:14
+ | recipe friedCabbage {
+ |        ^~~~~~~~~~~~
 result error errors=2 warnings=0 infos=3
 exit 1

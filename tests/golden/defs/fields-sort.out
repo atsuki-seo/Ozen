@@ -1,11 +1,35 @@
 error TYP015 type fields-sort.ozen:4:10-4:11 args=["String", "Quantity"]: type
+--> fields-sort.ozen:4
+ |   title: 3
+ |          ^
 error TYP015 type fields-sort.ozen:10:14-10:21 args=["Quantity", "String"]: type
+--> fields-sort.ozen:10
+ |     density: "heavy"
+ |              ^~~~~~~
 error TYP015 type fields-sort.ozen:11:18-11:23 args=["doneness", "Quantity"]: type
+--> fields-sort.ozen:11
+ |     minDoneness: 5 min
+ |                  ^~~~~
 warning EST003 unknownEstimatesField fields-sort.ozen:14:5-14:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+--> fields-sort.ozen:14
+ |     hardness: 3 g
+ |     ^~~~~~~~
 error TYP015 type fields-sort.ozen:18:16-18:21 args=["Bool", "String"]: type
+--> fields-sort.ozen:18
+ |       discard: "yes"
+ |                ^~~~~
 error TYP015 type fields-sort.ozen:23:15-23:16 args=["Bool", "Quantity"]: type
+--> fields-sort.ozen:23
+ |   structural: 1
+ |               ^
 error TYP015 type fields-sort.ozen:26:13-26:18 args=["Bool", "Quantity"]: type
+--> fields-sort.ozen:26
+ |   abstract: 2 pcs
+ |             ^~~~~
 error TYP015 type fields-sort.ozen:30:12-30:17 args=["Bool", "String"]: type
+--> fields-sort.ozen:30
+ |   combine: "yes"
+ |            ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=7 warnings=1 infos=0
 exit 1

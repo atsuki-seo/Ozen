@@ -1,3 +1,6 @@
 error SYN003 unexpectedToken meta-syntax-error.ozen:6:25-6:36 args=["\"in autumn\""]: unexpected token
+--> meta-syntax-error.ozen:6
+ |     note: "a wet field" "in autumn"
+ |                         ^~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

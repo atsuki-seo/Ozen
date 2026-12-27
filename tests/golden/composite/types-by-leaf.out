@@ -1,12 +1,42 @@
 info SCH009 criticalPath types-by-leaf.ozen:13:8-13:17 args=["960 s"]: critical path
+--> types-by-leaf.ozen:13
+ | recipe typedList {
+ |        ^~~~~~~~~
 info SCH009 criticalPath types-by-leaf.ozen:22:8-22:18 args=["960 s"]: critical path
+--> types-by-leaf.ozen:22
+ | recipe typedBound {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath types-by-leaf.ozen:32:8-32:17 args=["60 s"]: critical path
+--> types-by-leaf.ozen:32
+ | recipe aliasList {
+ |        ^~~~~~~~~
 error SAF001 undercooked types-by-leaf.ozen:37:3-37:27 args=["Beef", "raw"]: undercooked
+--> types-by-leaf.ozen:37
+ |   aibikiOnly([pork, beef])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~
 error SAF001 undercooked types-by-leaf.ozen:37:3-37:27 args=["Pork", "raw"]: undercooked
+--> types-by-leaf.ozen:37
+ |   aibikiOnly([pork, beef])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath types-by-leaf.ozen:39:8-39:18 args=["60 s"]: critical path
+--> types-by-leaf.ozen:39
+ | recipe aliasBound {
+ |        ^~~~~~~~~~
 error SAF001 undercooked types-by-leaf.ozen:45:3-45:20 args=["Beef", "raw"]: undercooked
+--> types-by-leaf.ozen:45
+ |   aibikiOnly(mixed)
+ |   ^~~~~~~~~~~~~~~~~
 error SAF001 undercooked types-by-leaf.ozen:45:3-45:20 args=["Pork", "raw"]: undercooked
+--> types-by-leaf.ozen:45
+ |   aibikiOnly(mixed)
+ |   ^~~~~~~~~~~~~~~~~
 info SCH009 criticalPath types-by-leaf.ozen:47:8-47:17 args=["600 s"]: critical path
+--> types-by-leaf.ozen:47
+ | recipe waterList {
+ |        ^~~~~~~~~
 info SCH009 criticalPath types-by-leaf.ozen:54:8-54:18 args=["600 s"]: critical path
+--> types-by-leaf.ozen:54
+ | recipe waterBound {
+ |        ^~~~~~~~~~
 result error errors=4 warnings=0 infos=6
 exit 1

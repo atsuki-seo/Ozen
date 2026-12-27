@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-parallel.ozen:7:3-7:11 args=["parallel", "data flow"]: removed syntax
+--> word-parallel.ozen:7
+ |   parallel {
+ |   ^~~~~~~~
 error SYN003 unexpectedToken word-parallel.ozen:15:7-15:8 args=["="]: unexpected token
+--> word-parallel.ozen:15
+ |   let = carrot
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

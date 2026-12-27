@@ -9,8 +9,17 @@ schedule misoSoup level=0
   780..960 (840) %10 dissolve
   total 960
 info SCH009 criticalPath dissolve-step.ozen:4:8-4:16 args=["960 s"]: critical path
+--> dissolve-step.ozen:4
+ | recipe misoSoup(servings: 4) {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged dissolve-step.ozen:14:18-14:65 args=["simmer", "Dashi", "done"]: heating not judged
+--> dissolve-step.ozen:14
+ |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dissolve-step.ozen:14:18-14:65 args=["simmer", "Tofu", "done"]: heating not judged
+--> dissolve-step.ozen:14
+ |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=3
 exit 0
@@ -26,8 +35,17 @@ ir misoSoup
   %9 = in miso : Miso 50 g
   %10 = op dissolve %9, %8 : Miso, Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Wakame> -> Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Wakame, contains Miso<form: dissolved>> 807.39..810.032 g with RawEdible [hands, HeatSource<stovetop>, Ladle; 60..180 s]
 info SCH009 criticalPath dissolve-step.ozen:4:8-4:16 args=["960 s"]: critical path
+--> dissolve-step.ozen:4
+ | recipe misoSoup(servings: 4) {
+ |        ^~~~~~~~
 info EST016 heatingNotJudged dissolve-step.ozen:14:18-14:65 args=["simmer", "Dashi", "done"]: heating not judged
+--> dissolve-step.ozen:14
+ |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged dissolve-step.ozen:14:18-14:65 args=["simmer", "Tofu", "done"]: heating not judged
+--> dissolve-step.ozen:14
+ |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
+ |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=3
 exit 0

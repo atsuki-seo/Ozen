@@ -59,21 +59,69 @@ recipe orderedBound
   %3 = combine([%2, sugar]) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
   %4 = holdWarm(%3) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
 info SCH009 criticalPath bound-equals-list.ozen:12:8-12:20 args=["1320 s"]: critical path
+--> bound-equals-list.ozen:12
+ | recipe notEqualList {
+ |        ^~~~~~~~~~~~
 error TYP006 stateRequired bound-equals-list.ozen:19:8-19:14 args=["mix", "x", "boiled"]: state required
+--> bound-equals-list.ozen:19
+ |   mix([boiled, water])
+ |        ^~~~~~
 info SCH009 criticalPath bound-equals-list.ozen:21:8-21:21 args=["1320 s"]: critical path
+--> bound-equals-list.ozen:21
+ | recipe notEqualBound {
+ |        ^~~~~~~~~~~~~
 error TYP006 stateRequired bound-equals-list.ozen:29:7-29:12 args=["mix", "x", "mixed"]: state required
+--> bound-equals-list.ozen:29
+ |   mix(mixed)
+ |       ^~~~~
 info SCH009 criticalPath bound-equals-list.ozen:31:8-31:17 args=["180 s"]: critical path
+--> bound-equals-list.ozen:31
+ | recipe equalList {
+ |        ^~~~~~~~~
 info SCH009 criticalPath bound-equals-list.ozen:38:8-38:18 args=["180 s"]: critical path
+--> bound-equals-list.ozen:38
+ | recipe equalBound {
+ |        ^~~~~~~~~~
 info SCH009 criticalPath bound-equals-list.ozen:46:8-46:15 args=["660 s"]: critical path
+--> bound-equals-list.ozen:46
+ | recipe hasList {
+ |        ^~~~~~~
 info SCH009 criticalPath bound-equals-list.ozen:53:8-53:16 args=["660 s"]: critical path
+--> bound-equals-list.ozen:53
+ | recipe hasBound {
+ |        ^~~~~~~~
 info SCH009 criticalPath bound-equals-list.ozen:61:8-61:19 args=["1260 s"]: critical path
+--> bound-equals-list.ozen:61
+ | recipe orderedList {
+ |        ^~~~~~~~~~~
 info EST016 heatingNotJudged bound-equals-list.ozen:67:16-67:61 args=["boil", "Carrot", "done"]: heating not judged
+--> bound-equals-list.ozen:67
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed bound-equals-list.ozen:68:3-68:28 args=["Carrot"]: soil served
+--> bound-equals-list.ozen:68
+ |   holdWarm([boiled, sugar])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired bound-equals-list.ozen:68:21-68:26 args=["holdWarm", "x", "sugar"]: state required
+--> bound-equals-list.ozen:68
+ |   holdWarm([boiled, sugar])
+ |                     ^~~~~
 info SCH009 criticalPath bound-equals-list.ozen:70:8-70:20 args=["1260 s"]: critical path
+--> bound-equals-list.ozen:70
+ | recipe orderedBound {
+ |        ^~~~~~~~~~~~
 info EST016 heatingNotJudged bound-equals-list.ozen:76:16-76:61 args=["boil", "Carrot", "done"]: heating not judged
+--> bound-equals-list.ozen:76
+ |   let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error SAF007 soilServed bound-equals-list.ozen:78:3-78:18 args=["Carrot"]: soil served
+--> bound-equals-list.ozen:78
+ |   holdWarm(mixed)
+ |   ^~~~~~~~~~~~~~~
 error TYP006 stateRequired bound-equals-list.ozen:78:12-78:17 args=["holdWarm", "x", "mixed"]: state required
+--> bound-equals-list.ozen:78
+ |   holdWarm(mixed)
+ |            ^~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=6 warnings=0 infos=10
 exit 1

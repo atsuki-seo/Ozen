@@ -1,6 +1,18 @@
 info SCH009 criticalPath served-raw.ozen:4:8-4:18 args=["30 s"]: critical path
+--> served-raw.ozen:4
+ | recipe rawEggBowl {
+ |        ^~~~~~~~~~
 error SAF001 undercooked served-raw.ozen:6:17-6:29 args=["Egg", "raw"]: undercooked
+--> served-raw.ozen:6
+ |   let cracked = egg |> crack
+ |                 ^~~~~~~~~~~~
 info SCH009 criticalPath served-raw.ozen:8:8-8:17 args=["90 s"]: critical path
+--> served-raw.ozen:8
+ | recipe searedEgg {
+ |        ^~~~~~~~~
 error SAF001 undercooked served-raw.ozen:10:16-10:36 args=["Egg", "surface"]: undercooked
+--> served-raw.ozen:10
+ |   let seared = egg |> crack |> sear
+ |                ^~~~~~~~~~~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1

@@ -4,8 +4,14 @@ ir seasoned
   %3 = in salt : Salt 2 g
   %4 = op sprinkle %2, %3 : Pork<doneness: done, browning: light>, Salt -> Pork<doneness: done, browning: light, surface has coated(Salt)> 200 g [hands; 12..30 s]
 info SCH009 criticalPath consumed-param.ozen:7:8-7:16 args=["330 s"]: critical path
+--> consumed-param.ozen:7
+ | recipe seasoned {
+ |        ^~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0
 info SCH009 criticalPath consumed-param.ozen:7:8-7:16 args=["330 s"]: critical path
+--> consumed-param.ozen:7
+ | recipe seasoned {
+ |        ^~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

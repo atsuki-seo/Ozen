@@ -7,9 +7,24 @@ menu dinner
   %1 = make stew()
   %2 = make salad() : Lettuce<surface has wet> 100 g
 info ASM009 notEvaluated skip-serve.ozen:9:3-9:51 args=["kitchen.stove.burners"] via skip-serve.ozen:18:18-18:27: not evaluated
+--> skip-serve.ozen:9
+ |   let stewed = stewB(pork / kitchen.stove.burners)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-serve.ozen:9:29-9:50 args=["kitchen.stove.burners"]: kitchen dependent
+--> skip-serve.ozen:9
+ |   let stewed = stewB(pork / kitchen.stove.burners)
+ |                             ^~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue skip-serve.ozen:15:16-15:29 args=["wash"]: provisional value
+--> skip-serve.ozen:15
+ |   let washed = wash(lettuce)
+ |                ^~~~~~~~~~~~~
 info ASM004 unlimitedEquipment skip-serve.ozen:17:6-17:12: unlimited equipment
+--> skip-serve.ozen:17
+ | menu dinner {
+ |      ^~~~~~
 info SCH009 criticalPath skip-serve.ozen:17:6-17:12 args=["180 s"]: critical path
+--> skip-serve.ozen:17
+ | menu dinner {
+ |      ^~~~~~
 result ok errors=0 warnings=0 infos=5
 exit 0

@@ -1,5 +1,14 @@
 info SCH009 criticalPath unstated-unused.ozen:1:8-1:18 args=["240 s"]: critical path
+--> unstated-unused.ozen:1
+ | recipe sweetWater {
+ |        ^~~~~~~~~~
 error LIN006 unended unstated-unused.ozen:4:5-4:9 args=["salt", "Salt"]: unended
-error LIN001 doubleUse unstated-unused.ozen:8:27-8:32 args=["sugar"]: double use
+--> unstated-unused.ozen:4
+ |     salt: [unstated]
+ |     ^~~~
+error LIN001 doubleUse unstated-unused.ozen:8:27-8:32 args=["sugar"] firstUse unstated-unused.ozen:7:27-7:32: double use
+--> unstated-unused.ozen:8
+ |   let again = mix([sweet, sugar])
+ |                           ^~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

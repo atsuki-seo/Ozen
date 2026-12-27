@@ -1,5 +1,14 @@
 error NAM012 arity min-arity.ozen:4:25-4:29 args=["min"]: arity
+--> min-arity.ozen:4
+ |   takes min(wait, wait, wait)
+ |                         ^~~~
 info SCH009 criticalPath min-arity.ozen:7:8-7:12 args=["0 s"]: critical path
+--> min-arity.ozen:7
+ | recipe dish {
+ |        ^~~~
 error NAM012 arity min-arity.ozen:8:31-8:36 args=["min"]: arity
+--> min-arity.ozen:8
+ |   let low = min(1 min, 2 min, 3 min)
+ |                               ^~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

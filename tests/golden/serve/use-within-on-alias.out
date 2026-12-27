@@ -1,4 +1,10 @@
 info SCH009 criticalPath use-within-on-alias.ozen:1:8-1:20 args=["300 s"]: critical path
+--> use-within-on-alias.ozen:1
+ | recipe whippedCream {
+ |        ^~~~~~~~~~~~
 error TYP017 annotationTarget use-within-on-alias.ozen:6:21-6:39 args=["useWithin"]: annotation target
+--> use-within-on-alias.ozen:6
+ |   let fresh = cream @useWithin(10 min)
+ |                     ^~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

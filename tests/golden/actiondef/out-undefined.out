@@ -1,6 +1,18 @@
-error NAM001 undefined out-undefined.ozen:2:22-2:39 args=["y"]: undefined
+error NAM001 undefined out-undefined.ozen:2:22-2:39 args=["y", "a"]: undefined
+--> out-undefined.ozen:2
+ | action a(x: Food) -> y<doneness: done> {
+ |                      ^~~~~~~~~~~~~~~~~
 error NAM001 undefined out-undefined.ozen:5:22-5:29 args=["Nothing"]: undefined
-error NAM001 undefined out-undefined.ozen:8:32-8:33 args=["n"]: undefined
+--> out-undefined.ozen:5
+ | action b(x: Food) -> Nothing {
+ |                      ^~~~~~~
+error NAM001 undefined out-undefined.ozen:8:32-8:33 args=["n", "a"]: undefined
+--> out-undefined.ozen:8
+ | action c(x: Food, n: Count) -> n {
+ |                                ^
 info SCH009 criticalPath out-undefined.ozen:12:8-12:12 args=["120 s"]: critical path
+--> out-undefined.ozen:12
+ | recipe dish {
+ |        ^~~~
 result error errors=3 warnings=0 infos=1
 exit 1

@@ -1,15 +1,51 @@
 error PKG015 dependencyErrors package.ozen:4:5-4:15 args=["pot", "2"]: dependency errors
+--> package.ozen:4
+ |     pot: "1.0"
+ |     ^~~~~~~~~~
 error REC004 positionMissing recipes/mine.ozen:3:8-3:12 args=["servings"]: position missing
+--> recipes/mine.ozen:3
+ | recipe mine(servings: 2) {
+ |        ^~~~
 error REC005 sourceMissing recipes/mine.ozen:3:8-3:12 args=["mine"]: source missing
+--> recipes/mine.ozen:3
+ | recipe mine(servings: 2) {
+ |        ^~~~
 info SCH009 criticalPath recipes/mine.ozen:3:8-3:12 args=["420 s"]: critical path
+--> recipes/mine.ozen:3
+ | recipe mine(servings: 2) {
+ |        ^~~~
 error REC004 positionMissing recipes/mine.ozen:5:5-5:17 args=["milk"]: position missing
+--> recipes/mine.ozen:5
+ |     milk: 200 ml
+ |     ^~~~~~~~~~~~
 error REC004 positionMissing recipes/mine.ozen:6:5-6:18 args=["dashi"]: position missing
+--> recipes/mine.ozen:6
+ |     dashi: 200 ml
+ |     ^~~~~~~~~~~~~
 error REC004 positionMissing recipes/mine.ozen:8:3-8:35 args=["steep"]: position missing
+--> recipes/mine.ozen:8
+ |   let steeped = steep(milk, 5 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged recipes/mine.ozen:8:17-8:35 args=["steep", "Milk", "done"]: heating not judged
+--> recipes/mine.ozen:8
+ |   let steeped = steep(milk, 5 min)
+ |                 ^~~~~~~~~~~~~~~~~~
 error REC004 positionMissing recipes/mine.ozen:9:3-9:34 args=["tint"]: position missing
+--> recipes/mine.ozen:9
+ |   let tinted = tint(dashi, 5 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged recipes/mine.ozen:9:16-9:34 args=["tint", "Dashi", "done"]: heating not judged
+--> recipes/mine.ozen:9
+ |   let tinted = tint(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument recipes/mine.ozen:9:16-9:34 args=["tint", "cover", "light"]: default argument
+--> recipes/mine.ozen:9
+ |   let tinted = tint(dashi, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~
 error REC004 positionMissing recipes/mine.ozen:10:3-10:36 args=["mix"]: position missing
+--> recipes/mine.ozen:10
+ |   let dish = mix([steeped, tinted])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=9 warnings=0 infos=3
 exit 1

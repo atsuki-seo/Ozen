@@ -1,5 +1,14 @@
 info SCH009 criticalPath untaken-argument-name.ozen:2:8-2:13 args=["180 s"]: critical path
+--> untaken-argument-name.ozen:2
+ | recipe gohan(servings: Count = 2) {
+ |        ^~~~~
 error NAM013 unknownArgument untaken-argument-name.ozen:7:34-7:44 args=["fry", "heet"]: unknown argument
+--> untaken-argument-name.ozen:7
+ |     let fried = fry(rice, 5 min, heet: high)
+ |                                  ^~~~~~~~~~
 error SAF001 undercooked untaken-argument-name.ozen:9:18-9:28 args=["Rice", "raw"]: undercooked
+--> untaken-argument-name.ozen:9
+ |     let washed = wash(rice)
+ |                  ^~~~~~~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

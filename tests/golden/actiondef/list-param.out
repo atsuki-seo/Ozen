@@ -1,5 +1,14 @@
 error TYP028 effectForm list-param.ozen:2:15-2:25 args=["spread", "xs: [Food]"]: effect form
+--> list-param.ozen:2
+ | action spread(xs: [Food], base: Food) -> base {
+ |               ^~~~~~~~~~
 error TYP028 effectForm list-param.ozen:7:13-7:39 args=["pile", "xs: [Food<doneness: done>]"]: effect form
+--> list-param.ozen:7
+ | action pile(xs: [Food<doneness: done>]) -> Mixture {
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath list-param.ozen:14:8-14:13 args=["180 s"]: critical path
+--> list-param.ozen:14
+ | recipe salad {
+ |        ^~~~~
 result error errors=2 warnings=0 infos=1
 exit 1

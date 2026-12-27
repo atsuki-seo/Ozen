@@ -1,14 +1,50 @@
 error REC004 positionMissing simmer-lid.ozen:2:8-2:15 args=["servings"]: position missing
+--> simmer-lid.ozen:2
+ | recipe twoPots(servings: 2) {
+ |        ^~~~~~~
 error REC005 sourceMissing simmer-lid.ozen:2:8-2:15 args=["twoPots"]: source missing
+--> simmer-lid.ozen:2
+ | recipe twoPots(servings: 2) {
+ |        ^~~~~~~
 info SCH009 criticalPath simmer-lid.ozen:2:8-2:15 args=["1020 s"]: critical path
+--> simmer-lid.ozen:2
+ | recipe twoPots(servings: 2) {
+ |        ^~~~~~~
 error REC004 positionMissing simmer-lid.ozen:4:5-4:19 args=["a"]: position missing
+--> simmer-lid.ozen:4
+ |     a: Onion 1 pcs
+ |     ^~~~~~~~~~~~~~
 error REC004 positionMissing simmer-lid.ozen:5:5-5:19 args=["b"]: position missing
+--> simmer-lid.ozen:5
+ |     b: Onion 1 pcs
+ |     ^~~~~~~~~~~~~~
 error REC004 positionMissing simmer-lid.ozen:6:5-6:21 args=["wa"]: position missing
+--> simmer-lid.ozen:6
+ |     wa: Water 200 ml
+ |     ^~~~~~~~~~~~~~~~
 error REC004 positionMissing simmer-lid.ozen:7:5-7:21 args=["wb"]: position missing
+--> simmer-lid.ozen:7
+ |     wb: Water 200 ml
+ |     ^~~~~~~~~~~~~~~~
 error REC004 positionMissing simmer-lid.ozen:9:3-9:63 args=["peel"]: position missing
+--> simmer-lid.ozen:9
+ |   let unsaid = simmer([cut(peel(a), slice, 3 mm), wa], 10 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument simmer-lid.ozen:9:16-9:63 args=["simmer", "heat", "low"]: default argument
+--> simmer-lid.ozen:9
+ |   let unsaid = simmer([cut(peel(a), slice, 3 mm), wa], 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing simmer-lid.ozen:10:3-10:78 args=["peel"]: position missing
+--> simmer-lid.ozen:10
+ |   let covered = simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument simmer-lid.ozen:10:17-10:78 args=["simmer", "heat", "low"]: default argument
+--> simmer-lid.ozen:10
+ |   let covered = simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered)
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing simmer-lid.ozen:11:3-11:36 args=["mix"]: position missing
+--> simmer-lid.ozen:11
+ |   let dish = mix([unsaid, covered])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=11 warnings=0 infos=1
 exit 1

@@ -1,6 +1,15 @@
 info SCH009 criticalPath evaporation-menu.ozen:2:8-2:12 args=["300 s"]: critical path
+--> evaporation-menu.ozen:2
+ | recipe prep {
+ |        ^~~~
 info SCH009 criticalPath evaporation-menu.ozen:6:6-6:12 args=["15840 s"]: critical path
+--> evaporation-menu.ozen:6
+ | menu dinner {
+ |      ^~~~~~
 warning EST015 liquidBoilsAway evaporation-menu.ozen:8:14-8:52 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
+--> evaporation-menu.ozen:8
+ |   let soup = raw |> simmer(258 min, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0

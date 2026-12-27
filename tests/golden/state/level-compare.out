@@ -1,6 +1,18 @@
 info NAM006 localOverride level-compare.ozen:9:1-9:58 args=["freeze", "std.prelude"]: local override
+--> level-compare.ozen:9
+ | action freeze(x: Food) -> x<heat: frozen> { takes 1 min }
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath level-compare.ozen:13:8-13:13 args=["150 s"]: critical path
+--> level-compare.ozen:13
+ | recipe stock(servings: 1) {
+ |        ^~~~~
 error TYP006 stateRequired level-compare.ozen:20:18-20:29 args=["serveHot", "x", "a |> reheat"]: state required
+--> level-compare.ozen:20
+ |   let warmOnly = a |> reheat |> serveHot
+ |                  ^~~~~~~~~~~
 error TYP006 stateRequired level-compare.ozen:26:18-26:19 args=["serveCold", "x", "d"]: state required
+--> level-compare.ozen:26
+ |   let roomTemp = d |> serveCold
+ |                  ^
 result error errors=2 warnings=0 infos=2
 exit 1

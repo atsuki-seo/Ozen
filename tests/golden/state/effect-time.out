@@ -5,8 +5,17 @@ recipe long
   pork : Pork 100 g
   %1 = fry(pork, 600 s) : Pork<doneness: done, browning: light> 100 g
 info SCH009 criticalPath effect-time.ozen:2:8-2:13 args=["10 s"]: critical path
+--> effect-time.ozen:2
+ | recipe brief {
+ |        ^~~~~
 warning EST013 shortHeating effect-time.ozen:4:15-4:30 args=["fry", "Pork", "10 s", "60..180 s"]: short heating
+--> effect-time.ozen:4
+ |   let fried = fry(pork, 10 s)
+ |               ^~~~~~~~~~~~~~~
 info SCH009 criticalPath effect-time.ozen:6:8-6:12 args=["600 s"]: critical path
+--> effect-time.ozen:6
+ | recipe long {
+ |        ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=purduePorkNoodleBowl
 result ok errors=0 warnings=1 infos=2
 exit 0

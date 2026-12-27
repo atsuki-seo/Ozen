@@ -7,5 +7,8 @@ ir nimono
   %6 = op peel %5 : Carrot<surface has soil> -> Carrot<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %7 = op cut %6 style=rollCut size=20 mm : Carrot<skin: removed> -> Carrot<form: pieces(rollCut, 20 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
 info SCH009 criticalPath group-display-only.ozen:2:8-2:14 args=["330 s"]: critical path
+--> group-display-only.ozen:2
+ | recipe nimono {
+ |        ^~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

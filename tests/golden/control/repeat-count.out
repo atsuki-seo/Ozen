@@ -12,8 +12,20 @@ recipe vegetables
   %6 = wash(carrot/3) : Carrot<surface has wet> 1 pcs
   %7 = wash(carrot/3) : Carrot<surface has wet> 1 pcs
 info SCH009 criticalPath repeat-count.ozen:2:8-2:18 args=["180 s"]: critical path
+--> repeat-count.ozen:2
+ | recipe vegetables {
+ |        ^~~~~~~~~~
 error TYP015 type repeat-count.ozen:20:10-20:13 args=["Count", "Range"]: type
+--> repeat-count.ozen:20
+ |   repeat 2.5 {
+ |          ^~~
 error TYP015 type repeat-count.ozen:23:10-23:12 args=["Count", "Range"]: type
+--> repeat-count.ozen:23
+ |   repeat -1 {
+ |          ^~
 error TYP015 type repeat-count.ozen:26:10-26:15 args=["Count", "Range"]: type
+--> repeat-count.ozen:26
+ |   repeat 5 min {
+ |          ^~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

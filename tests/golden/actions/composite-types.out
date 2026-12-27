@@ -1,4 +1,10 @@
 info SCH009 criticalPath composite-types.ozen:6:8-6:17 args=["120 s"]: critical path
+--> composite-types.ozen:6
+ | recipe onionPrep {
+ |        ^~~~~~~~~
 error TYP019 outputMismatch composite-types.ozen:8:17-8:32 args=["halfPrep", "Onion<skin: removed>"]: output mismatch
+--> composite-types.ozen:8
+ |   let prepped = halfPrep(onion)
+ |                 ^~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

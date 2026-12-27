@@ -1,4 +1,10 @@
 error MAC005 internalLimit internal-aliasDepth-over.ozen:1:1-1:1 args=["aliasDepth", "8"]: internal limit
+--> internal-aliasDepth-over.ozen:1
+ | // args: check
+ | ^
 info SCH009 criticalPath internal-aliasDepth-over.ozen:12:8-12:12 args=["180 s"]: critical path
+--> internal-aliasDepth-over.ozen:12
+ | recipe dish(servings: 1) {
+ |        ^~~~
 result error errors=1 warnings=0 infos=1
 exit 1

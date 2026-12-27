@@ -1,3 +1,6 @@
 info SCH009 criticalPath closed-zero-ok.ozen:5:8-5:17 args=["0 s"]: critical path
+--> closed-zero-ok.ozen:5
+ | recipe hiyayakko {
+ |        ^~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

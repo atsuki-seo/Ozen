@@ -1,12 +1,39 @@
 info SCH009 criticalPath buy-states.ozen:3:8-3:12 args=["180 s"]: critical path
-error NAM001 undefined buy-states.ozen:4:40-4:43 args=["wat"]: undefined
+--> buy-states.ozen:3
+ | recipe side {
+ |        ^~~~
+error NAM001 undefined buy-states.ozen:4:40-4:43 args=["wat", "wet"]: undefined
+--> buy-states.ozen:4
+ |   let bought = buy Carrot<form: pieces(wat, 3 kg), nosuch: x> 1 pcs
+ |                                        ^~~
 error TYP001 dimension buy-states.ozen:4:45-4:49 args=["Mass", "Length"]: dimension
+--> buy-states.ozen:4
+ |   let bought = buy Carrot<form: pieces(wat, 3 kg), nosuch: x> 1 pcs
+ |                                             ^~~~
 error NAM001 undefined buy-states.ozen:4:52-4:58 args=["nosuch"]: undefined
+--> buy-states.ozen:4
+ |   let bought = buy Carrot<form: pieces(wat, 3 kg), nosuch: x> 1 pcs
+ |                                                    ^~~~~~
 info SCH009 criticalPath buy-states.ozen:7:6-7:12 args=["240 s"]: critical path
+--> buy-states.ozen:7
+ | menu dinner {
+ |      ^~~~~~
 error TYP013 axisValue buy-states.ozen:8:36-8:42 args=["form", "nosuch"]: axis value
+--> buy-states.ozen:8
+ |   let wrongForm = buy Carrot<form: nosuch> 1 pcs
+ |                                    ^~~~~~
 error TYP013 axisValue buy-states.ozen:9:45-9:51 args=["surface", "nosuch"]: axis value
+--> buy-states.ozen:9
+ |   let wrongSurface = buy Carrot<surface has nosuch> 1 pcs
+ |                                             ^~~~~~
 error SAF007 soilServed buy-states.ozen:12:36-12:45 args=["Carrot"]: soil served
+--> buy-states.ozen:12
+ |     plate perPerson on FlatPlate { wrongForm }
+ |                                    ^~~~~~~~~
 error SAF007 soilServed buy-states.ozen:13:36-13:48 args=["Carrot"]: soil served
+--> buy-states.ozen:13
+ |     plate perPerson on FlatPlate { wrongSurface }
+ |                                    ^~~~~~~~~~~~
 result error errors=7 warnings=0 infos=2
 exit 1
 ir side
@@ -22,13 +49,40 @@ ir dinner
   %6 = plate perPerson %2 on FlatPlate [hands, Vessel; 18..60 s]
   %7 = plate perPerson %4 dish=side on FlatPlate [hands, Vessel; 18..60 s]
 info SCH009 criticalPath buy-states.ozen:3:8-3:12 args=["180 s"]: critical path
-error NAM001 undefined buy-states.ozen:4:40-4:43 args=["wat"]: undefined
+--> buy-states.ozen:3
+ | recipe side {
+ |        ^~~~
+error NAM001 undefined buy-states.ozen:4:40-4:43 args=["wat", "wet"]: undefined
+--> buy-states.ozen:4
+ |   let bought = buy Carrot<form: pieces(wat, 3 kg), nosuch: x> 1 pcs
+ |                                        ^~~
 error TYP001 dimension buy-states.ozen:4:45-4:49 args=["Mass", "Length"]: dimension
+--> buy-states.ozen:4
+ |   let bought = buy Carrot<form: pieces(wat, 3 kg), nosuch: x> 1 pcs
+ |                                             ^~~~
 error NAM001 undefined buy-states.ozen:4:52-4:58 args=["nosuch"]: undefined
+--> buy-states.ozen:4
+ |   let bought = buy Carrot<form: pieces(wat, 3 kg), nosuch: x> 1 pcs
+ |                                                    ^~~~~~
 info SCH009 criticalPath buy-states.ozen:7:6-7:12 args=["240 s"]: critical path
+--> buy-states.ozen:7
+ | menu dinner {
+ |      ^~~~~~
 error TYP013 axisValue buy-states.ozen:8:36-8:42 args=["form", "nosuch"]: axis value
+--> buy-states.ozen:8
+ |   let wrongForm = buy Carrot<form: nosuch> 1 pcs
+ |                                    ^~~~~~
 error TYP013 axisValue buy-states.ozen:9:45-9:51 args=["surface", "nosuch"]: axis value
+--> buy-states.ozen:9
+ |   let wrongSurface = buy Carrot<surface has nosuch> 1 pcs
+ |                                             ^~~~~~
 error SAF007 soilServed buy-states.ozen:12:36-12:45 args=["Carrot"]: soil served
+--> buy-states.ozen:12
+ |     plate perPerson on FlatPlate { wrongForm }
+ |                                    ^~~~~~~~~
 error SAF007 soilServed buy-states.ozen:13:36-13:48 args=["Carrot"]: soil served
+--> buy-states.ozen:13
+ |     plate perPerson on FlatPlate { wrongSurface }
+ |                                    ^~~~~~~~~~~~
 result error errors=7 warnings=0 infos=2
 exit 1

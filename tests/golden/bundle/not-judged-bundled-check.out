@@ -1,10 +1,31 @@
 info EST007 estimatesOverride not-judged-bundled-check.ozen:10:1-18:2 args=["Pork", "estimates.ingredients"]: estimates override
+--> not-judged-bundled-check.ozen:10
+ | extend ingredient Pork {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating not-judged-bundled-check.ozen:20:8-20:14 args=["dinner"]: no plating
+--> not-judged-bundled-check.ozen:20
+ | recipe dinner {
+ |        ^~~~~~
 info ASM004 unlimitedEquipment not-judged-bundled-check.ozen:20:8-20:14: unlimited equipment
+--> not-judged-bundled-check.ozen:20
+ | recipe dinner {
+ |        ^~~~~~
 info SCH009 criticalPath not-judged-bundled-check.ozen:20:8-20:14 args=["300 s"]: critical path
+--> not-judged-bundled-check.ozen:20
+ | recipe dinner {
+ |        ^~~~~~
 info ASM007 provisionalValue not-judged-bundled-check.ozen:25:14-25:38 args=["cut"]: provisional value
+--> not-judged-bundled-check.ozen:25
+ |   let meat = pork |> cut(slice, 3 mm) |> fry(time: 1 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~
 warning EST013 shortHeating not-judged-bundled-check.ozen:25:14-25:56 args=["fry", "Pork", "1 s", "300..360 s"]: short heating
+--> not-judged-bundled-check.ozen:25
+ |   let meat = pork |> cut(slice, 3 mm) |> fry(time: 1 s)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged not-judged-bundled-check.ozen:26:14-26:36 args=["simmer", "Dashi", "done"]: heating not judged
+--> not-judged-bundled-check.ozen:26
+ |   let soup = dashi |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=6
 exit 0

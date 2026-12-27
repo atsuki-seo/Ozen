@@ -1,7 +1,22 @@
 info SCH009 criticalPath whole-size-std.ozen:2:8-2:17 args=["360 s"]: critical path
+--> whole-size-std.ozen:2
+ | recipe onionDice {
+ |        ^~~~~~~~~
 warning TYP040 cutLarger whole-size-std.ozen:4:15-4:49 args=["Onion", "300 mm", "70..110 mm"]: cut larger
+--> whole-size-std.ozen:4
+ |   let cubes = onion |> peel |> cut(dice, 300 mm)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath whole-size-std.ozen:7:8-7:19 args=["420 s"]: critical path
+--> whole-size-std.ozen:7
+ | recipe carrotSlice {
+ |        ^~~~~~~~~~~
 warning TYP040 cutLarger whole-size-std.ozen:9:16-9:52 args=["Carrot", "3000 mm", "150..200 mm"]: cut larger
+--> whole-size-std.ozen:9
+ |   let slices = carrot |> wash |> cut(slice, 300 cm)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath whole-size-std.ozen:12:8-12:18 args=["420 s"]: critical path
+--> whole-size-std.ozen:12
+ | recipe carrotRoll {
+ |        ^~~~~~~~~~
 result ok errors=0 warnings=2 infos=3
 exit 0

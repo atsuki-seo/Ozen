@@ -1,4 +1,10 @@
 info SCH009 criticalPath result-tuple.ozen:2:8-2:18 args=["180 s"]: critical path
+--> result-tuple.ozen:2
+ | recipe buriSlices -> (Buri<back>, Buri<belly>) {
+ |        ^~~~~~~~~~
 error TYP019 outputMismatch result-tuple.ozen:2:22-2:47 args=["buriSlices", "Buri<form: pieces(slice, 3 mm)>"]: output mismatch
+--> result-tuple.ozen:2
+ | recipe buriSlices -> (Buri<back>, Buri<belly>) {
+ |                      ^~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,12 +1,42 @@
 error NAM001 undefined food-undefined.ozen:3:9-3:29 args=["Nosuch"]: undefined
+--> food-undefined.ozen:3
+ |   food: Nosuch<form: pieces>
+ |         ^~~~~~~~~~~~~~~~~~~~
 error SAF008 safetyUnknown food-undefined.ozen:3:9-3:29 args=["Nosuch", "NAM001"]: safety unknown
+--> food-undefined.ozen:3
+ |   food: Nosuch<form: pieces>
+ |         ^~~~~~~~~~~~~~~~~~~~
 error TYP013 axisValue food-undefined.ozen:6:21-6:27 args=["form", "nosuch"]: axis value
+--> food-undefined.ozen:6
+ |   food: Onion<form: nosuch>
+ |                     ^~~~~~
 error NAM001 undefined food-undefined.ozen:9:32-9:38 args=["nosuch"]: undefined
+--> food-undefined.ozen:9
+ |   food: Mixture<contains Onion<nosuch: pieces>>
+ |                                ^~~~~~
 error SAF008 safetyUnknown food-undefined.ozen:12:9-12:18 args=["FlatPlate", "TYP029"]: safety unknown
+--> food-undefined.ozen:12
+ |   food: FlatPlate
+ |         ^~~~~~~~~
 error TYP029 declarationKind food-undefined.ozen:12:9-12:18 args=["FlatPlate", "ingredient, alias", "vessel"]: declaration kind
+--> food-undefined.ozen:12
+ |   food: FlatPlate
+ |         ^~~~~~~~~
 info SCH009 criticalPath food-undefined.ozen:14:8-14:11 args=["120 s"]: critical path
+--> food-undefined.ozen:14
+ | recipe one -> Undefined {
+ |        ^~~
 info SCH009 criticalPath food-undefined.ozen:18:8-18:11 args=["120 s"]: critical path
+--> food-undefined.ozen:18
+ | recipe two -> WrongValue {
+ |        ^~~
 info SCH009 criticalPath food-undefined.ozen:22:8-22:13 args=["120 s"]: critical path
+--> food-undefined.ozen:22
+ | recipe three -> WrongAxis {
+ |        ^~~~~
 info SCH009 criticalPath food-undefined.ozen:26:8-26:12 args=["120 s"]: critical path
+--> food-undefined.ozen:26
+ | recipe four -> NotAFood {
+ |        ^~~~
 result error errors=6 warnings=0 infos=4
 exit 1

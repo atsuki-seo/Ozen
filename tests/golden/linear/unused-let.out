@@ -1,4 +1,10 @@
 info SCH009 criticalPath unused-let.ozen:1:8-1:18 args=["300 s"]: critical path
+--> unused-let.ozen:1
+ | recipe onionSalad {
+ |        ^~~~~~~~~~
 error LIN006 unended unused-let.ozen:7:7-7:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+--> unused-let.ozen:7
+ |   let carrotPeeled = peel(carrot)
+ |       ^~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

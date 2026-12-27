@@ -7,6 +7,12 @@ schedule bananaCream level=1 cooks=2
   serve main at 1380
   total 1380
 info ASM004 unlimitedEquipment use-within-expr.ozen:16:6-16:17: unlimited equipment
+--> use-within-expr.ozen:16
+ | menu bananaCream(people: 2) {
+ |      ^~~~~~~~~~~
 info ASM007 provisionalValue use-within-expr.ozen:22:5-22:44 args=["plate"]: provisional value
+--> use-within-expr.ozen:22
+ |     plate perPerson on DeepPlate { topped }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

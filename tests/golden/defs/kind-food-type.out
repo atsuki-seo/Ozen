@@ -1,11 +1,38 @@
 info SCH009 criticalPath kind-food-type.ozen:6:8-6:12 args=["120 s"]: critical path
+--> kind-food-type.ozen:6
+ | recipe stew @allow(unended) {
+ |        ^~~~
 error SAF008 safetyUnknown kind-food-type.ozen:10:5-10:28 args=["Vegetable", "TYP029"]: safety unknown
+--> kind-food-type.ozen:10
+ |     greens: Vegetable 100 g
+ |     ^~~~~~~~~~~~~~~~~~~~~~~
 error TYP029 declarationKind kind-food-type.ozen:10:13-10:22 args=["Vegetable", "ingredient, alias", "trait"]: declaration kind
+--> kind-food-type.ozen:10
+ |     greens: Vegetable 100 g
+ |             ^~~~~~~~~
 error SAF008 safetyUnknown kind-food-type.ozen:11:5-11:20 args=["Heat", "TYP029"]: safety unknown
+--> kind-food-type.ozen:11
+ |     spice: Heat 1 g
+ |     ^~~~~~~~~~~~~~~
 error TYP029 declarationKind kind-food-type.ozen:11:12-11:16 args=["Heat", "ingredient, alias", "enum"]: declaration kind
+--> kind-food-type.ozen:11
+ |     spice: Heat 1 g
+ |            ^~~~
 error SAF008 safetyUnknown kind-food-type.ozen:12:5-12:21 args=["Pot", "TYP029"]: safety unknown
+--> kind-food-type.ozen:12
+ |     board: Pot 1 pcs
+ |     ^~~~~~~~~~~~~~~~
 error TYP029 declarationKind kind-food-type.ozen:12:12-12:15 args=["Pot", "ingredient, alias", "kind"]: declaration kind
+--> kind-food-type.ozen:12
+ |     board: Pot 1 pcs
+ |            ^~~
 error SAF008 safetyUnknown kind-food-type.ozen:15:15-15:30 args=["Fatty", "TYP029"]: safety unknown
+--> kind-food-type.ozen:15
+ |   let extra = buy Fatty 100 g
+ |               ^~~~~~~~~~~~~~~
 error TYP029 declarationKind kind-food-type.ozen:15:19-15:24 args=["Fatty", "ingredient, alias", "trait"]: declaration kind
+--> kind-food-type.ozen:15
+ |   let extra = buy Fatty 100 g
+ |                   ^~~~~
 result error errors=8 warnings=0 infos=1
 exit 1

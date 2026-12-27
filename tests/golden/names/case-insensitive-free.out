@@ -1,3 +1,6 @@
 info SCH009 criticalPath case-insensitive-free.ozen:3:8-3:13 args=["0 s"]: critical path
+--> case-insensitive-free.ozen:3
+ | recipe saute {
+ |        ^~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

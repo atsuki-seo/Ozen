@@ -1,10 +1,31 @@
 info EST007 estimatesOverride estimates-evaporation-bundled.ozen:10:1-10:50 args=["evaporationRate", "estimates.prelude"]: estimates override
+--> estimates-evaporation-bundled.ozen:10
+ | property evaporationRate = { low: 20..40 ml/min }
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating estimates-evaporation-bundled.ozen:12:8-12:12 args=["soup"]: no plating
+--> estimates-evaporation-bundled.ozen:12
+ | recipe soup {
+ |        ^~~~
 info ASM004 unlimitedEquipment estimates-evaporation-bundled.ozen:12:8-12:12: unlimited equipment
+--> estimates-evaporation-bundled.ozen:12
+ | recipe soup {
+ |        ^~~~
 info SCH009 criticalPath estimates-evaporation-bundled.ozen:12:8-12:12 args=["3900 s"]: critical path
+--> estimates-evaporation-bundled.ozen:12
+ | recipe soup {
+ |        ^~~~
 warning EST015 liquidBoilsAway estimates-evaporation-bundled.ozen:17:14-17:90 args=["simmer", "3600 s", "960..1980 s"]: liquid boils away
+--> estimates-evaporation-bundled.ozen:17
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(60 min, lid: uncovered)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue estimates-evaporation-bundled.ozen:17:15-17:48 args=["cut"]: provisional value
+--> estimates-evaporation-bundled.ozen:17
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(60 min, lid: uncovered)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue estimates-evaporation-bundled.ozen:17:15-17:28 args=["peel"]: provisional value
+--> estimates-evaporation-bundled.ozen:17
+ |   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(60 min, lid: uncovered)
+ |               ^~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
 result ok errors=0 warnings=1 infos=6
 exit 0

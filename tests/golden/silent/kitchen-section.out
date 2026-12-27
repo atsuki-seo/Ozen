@@ -1,6 +1,18 @@
 error NAM023 unknownField kitchen-section.ozen:3:3-3:9 args=["kitchen", "plcaes"]: unknown field
+--> kitchen-section.ozen:3
+ |   plcaes {
+ |   ^~~~~~
 error NAM023 unknownField kitchen-section.ozen:6:3-6:14 args=["kitchen", "nosuchfield"]: unknown field
+--> kitchen-section.ozen:6
+ |   nosuchfield: 3
+ |   ^~~~~~~~~~~
 error NAM023 unknownField kitchen-section.ozen:7:3-7:11 args=["kitchen", "spacious"]: unknown field
+--> kitchen-section.ozen:7
+ |   spacious
+ |   ^~~~~~~~
 error NAM023 unknownField kitchen-section.ozen:11:3-11:7 args=["kitchen", "meta"]: unknown field
+--> kitchen-section.ozen:11
+ |   meta {
+ |   ^~~~
 result error errors=4 warnings=0 infos=0
 exit 1

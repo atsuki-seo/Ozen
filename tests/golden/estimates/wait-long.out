@@ -1,21 +1,60 @@
 info SCH009 criticalPath wait-long.ozen:4:8-4:15 args=["18480 s"]: critical path
+--> wait-long.ozen:4
+ | recipe karaage {
+ |        ^~~~~~~
 warning EST014 hazardWait wait-long.ozen:7:16-7:32 args=["Chicken", "18000 s", "7200 s"]: hazard wait
+--> wait-long.ozen:7
+ |   let cooled = rest(fried, 5 h)
+ |                ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning
 result ok errors=0 warnings=1 infos=1
 exit 0
 info SCH009 criticalPath wait-long.ozen:4:8-4:15 args=["18480 s"]: critical path
+--> wait-long.ozen:4
+ | recipe karaage {
+ |        ^~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0
 error REC003 servingsMissing wait-long.ozen:4:8-4:15 args=["karaage"]: servings missing
+--> wait-long.ozen:4
+ | recipe karaage {
+ |        ^~~~~~~
 error REC005 sourceMissing wait-long.ozen:4:8-4:15 args=["karaage"]: source missing
+--> wait-long.ozen:4
+ | recipe karaage {
+ |        ^~~~~~~
 info SCH009 criticalPath wait-long.ozen:4:8-4:15 args=["18480 s"]: critical path
+--> wait-long.ozen:4
+ | recipe karaage {
+ |        ^~~~~~~
 error REC004 positionMissing wait-long.ozen:5:17-5:31 args=["chicken"]: position missing
+--> wait-long.ozen:5
+ |   ingredients { chicken: 300 g, oil: 500 ml }
+ |                 ^~~~~~~~~~~~~~
 error REC004 positionMissing wait-long.ozen:5:33-5:44 args=["oil"]: position missing
+--> wait-long.ozen:5
+ |   ingredients { chicken: 300 g, oil: 500 ml }
+ |                                 ^~~~~~~~~~~
 error REC004 positionMissing wait-long.ozen:6:3-6:60 args=["cut"]: position missing
+--> wait-long.ozen:6
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument wait-long.ozen:6:15-6:60 args=["deepFry", "temp", "170 degC"]: default argument
+--> wait-long.ozen:6
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument wait-long.ozen:6:23-6:47 args=["cut", "size", "3 mm"]: default argument
+--> wait-long.ozen:6
+ |   let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing wait-long.ozen:7:3-7:32 args=["rest"]: position missing
+--> wait-long.ozen:7
+ |   let cooled = rest(fried, 5 h)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning EST014 hazardWait wait-long.ozen:7:16-7:32 args=["Chicken", "18000 s", "7200 s"]: hazard wait
+--> wait-long.ozen:7
+ |   let cooled = rest(fried, 5 h)
+ |                ^~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning
 result error errors=8 warnings=1 infos=1
 exit 1

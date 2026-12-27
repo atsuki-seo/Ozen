@@ -4,9 +4,24 @@ recipe main
   rice : Rice 300 g
   %1 = make halver()
 info ASM009 notEvaluated skip-made-tuple.ozen:22:3-22:37 args=["kitchen.stove.burners"] via skip-made-tuple.ozen:29:23-29:34: not evaluated
+--> skip-made-tuple.ozen:22
+ |   let number = kitchen.stove.burners
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH002 kitchenDependent skip-made-tuple.ozen:22:16-22:37 args=["kitchen.stove.burners"]: kitchen dependent
+--> skip-made-tuple.ozen:22
+ |   let number = kitchen.stove.burners
+ |                ^~~~~~~~~~~~~~~~~~~~~
 info ASM002 noPlating skip-made-tuple.ozen:25:8-25:12 args=["main"]: no plating
+--> skip-made-tuple.ozen:25
+ | recipe main {
+ |        ^~~~
 info ASM004 unlimitedEquipment skip-made-tuple.ozen:25:8-25:12: unlimited equipment
+--> skip-made-tuple.ozen:25
+ | recipe main {
+ |        ^~~~
 info SCH009 criticalPath skip-made-tuple.ozen:25:8-25:12 args=["0 s"]: critical path
+--> skip-made-tuple.ozen:25
+ | recipe main {
+ |        ^~~~
 result ok errors=0 warnings=0 infos=5
 exit 0

@@ -1,5 +1,14 @@
-error NAM001 undefined equipment-param.ozen:2:30-2:47 args=["v"]: undefined
-error NAM001 undefined equipment-param.ozen:5:25-5:26 args=["p"]: undefined
+error NAM001 undefined equipment-param.ozen:2:30-2:47 args=["v", "g"]: undefined
+--> equipment-param.ozen:2
+ | action stew(v: Vegetable) -> v<doneness: done> {
+ |                              ^~~~~~~~~~~~~~~~~
+error NAM001 undefined equipment-param.ozen:5:25-5:26 args=["p", "g"]: undefined
+--> equipment-param.ozen:5
+ | action scour(p: Pot) -> p {
+ |                         ^
 info SCH009 criticalPath equipment-param.ozen:12:8-12:12 args=["120 s"]: critical path
+--> equipment-param.ozen:12
+ | recipe dish {
+ |        ^~~~
 result error errors=2 warnings=0 infos=1
 exit 1

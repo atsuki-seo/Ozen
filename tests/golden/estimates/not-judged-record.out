@@ -1,11 +1,35 @@
 error REC003 servingsMissing not-judged-record.ozen:2:8-2:16 args=["tofuSoup"]: servings missing
+--> not-judged-record.ozen:2
+ | recipe tofuSoup {
+ |        ^~~~~~~~
 error REC005 sourceMissing not-judged-record.ozen:2:8-2:16 args=["tofuSoup"]: source missing
+--> not-judged-record.ozen:2
+ | recipe tofuSoup {
+ |        ^~~~~~~~
 info SCH009 criticalPath not-judged-record.ozen:2:8-2:16 args=["480 s"]: critical path
+--> not-judged-record.ozen:2
+ | recipe tofuSoup {
+ |        ^~~~~~~~
 error REC004 positionMissing not-judged-record.ozen:3:17-3:28 args=["tofu"]: position missing
+--> not-judged-record.ozen:3
+ |   ingredients { tofu: 1 pcs, water: 500 ml }
+ |                 ^~~~~~~~~~~
 error REC004 positionMissing not-judged-record.ozen:3:30-3:43 args=["water"]: position missing
+--> not-judged-record.ozen:3
+ |   ingredients { tofu: 1 pcs, water: 500 ml }
+ |                              ^~~~~~~~~~~~~
 error REC004 positionMissing not-judged-record.ozen:4:3-4:64 args=["cut"]: position missing
+--> not-judged-record.ozen:4
+ |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged not-judged-record.ozen:4:14-4:64 args=["simmer", "Tofu", "done"]: heating not judged
+--> not-judged-record.ozen:4
+ |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC002 defaultArgument not-judged-record.ozen:4:14-4:64 args=["simmer", "heat", "low"]: default argument
+--> not-judged-record.ozen:4
+ |   let soup = [tofu |> cut(dice, 15 mm), water] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=6 warnings=0 infos=2
 exit 1

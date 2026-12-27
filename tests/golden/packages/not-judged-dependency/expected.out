@@ -1,5 +1,11 @@
 info SCH009 criticalPath recipes/dinner.ozen:2:8-2:14 args=["780 s"]: critical path
+--> recipes/dinner.ozen:2
+ | recipe dinner {
+ |        ^~~~~~
 info EST016 heatingNotJudged recipes/dinner.ozen:5:14-5:44 args=["simmer", "Dashi", "done"]: heating not judged
+--> recipes/dinner.ozen:5
+ |   let soup = [base, dashi] |> simmer(5 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=2
 exit 0

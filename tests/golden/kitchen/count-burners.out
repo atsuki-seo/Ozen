@@ -2,8 +2,20 @@
 }]}
 exit 0
 error MAC005 internalLimit count-burners.ozen:1:1-1:1 args=["kitchenUnits", "99"]: internal limit
+--> count-burners.ozen:1
+ | // args: check --format json --emit schedule --entry soup --kitchen fits
+ | ^
 info ASM002 noPlating count-burners.ozen:18:8-18:12 args=["soup"]: no plating
+--> count-burners.ozen:18
+ | recipe soup {
+ |        ^~~~
 error KIT002 requiresUnmet count-burners.ozen:22:13-22:24 args=["Stove"]: requires unmet
+--> count-burners.ozen:22
+ |   let hot = heat(water)
+ |             ^~~~~~~~~~~
 info ASM007 provisionalValue count-burners.ozen:23:3-23:15 args=["discard"]: provisional value
+--> count-burners.ozen:23
+ |   discard(hot)
+ |   ^~~~~~~~~~~~
 result error errors=2 warnings=0 infos=2
 exit 1

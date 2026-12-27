@@ -4,6 +4,12 @@ recipe soupBase
   %1 = combine([onion, carrot]) : Mixture<contains Onion, contains Carrot<surface has soil>> 87.5..775/6 g with RawEdible
   %2 = mix(%1) : Mixture<contains Onion, contains Carrot<surface has soil>> 87.5..775/6 g with RawEdible
 info SCH009 criticalPath rational-quarter.ozen:2:8-2:16 args=["120 s"]: critical path
+--> rational-quarter.ozen:2
+ | recipe soupBase {
+ |        ^~~~~~~~
 error SAF007 soilServed rational-quarter.ozen:7:20-7:40 args=["Carrot"]: soil served
+--> rational-quarter.ozen:7
+ |   let vegetables = mix([onion, carrot])
+ |                    ^~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

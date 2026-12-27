@@ -1,10 +1,34 @@
 info ASM002 noPlating member-after-an-error.ozen:2:8-2:12 args=["bowl"]: no plating
+--> member-after-an-error.ozen:2
+ | recipe bowl {
+ |        ^~~~
 info ASM004 unlimitedEquipment member-after-an-error.ozen:2:8-2:12: unlimited equipment
+--> member-after-an-error.ozen:2
+ | recipe bowl {
+ |        ^~~~
 info SCH009 criticalPath member-after-an-error.ozen:2:8-2:12 args=["180 s"]: critical path
+--> member-after-an-error.ozen:2
+ | recipe bowl {
+ |        ^~~~
 info ASM007 provisionalValue member-after-an-error.ozen:7:14-7:26 args=["mix"]: provisional value
+--> member-after-an-error.ozen:7
+ |   let torn = mix(lettuce)
+ |              ^~~~~~~~~~~~
 info ASM001 evenChoice member-after-an-error.ozen:8:16-8:62 args=["perPerson", "1"]: even choice
+--> member-after-an-error.ozen:8
+ |   let staple = choose perPerson from { torn, buy Naan 2 pcs }
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP015 type member-after-an-error.ozen:9:20-9:26 args=["Food", "Choice"]: type
+--> member-after-an-error.ozen:9
+ |   let tossed = mix(staple)
+ |                    ^~~~~~
 info ASM007 provisionalValue member-after-an-error.ozen:10:16-10:26 args=["wash"]: provisional value
+--> member-after-an-error.ozen:10
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 error SAF001 undercooked member-after-an-error.ozen:10:16-10:26 args=["Rice", "raw"]: undercooked
+--> member-after-an-error.ozen:10
+ |   let washed = wash(rice)
+ |                ^~~~~~~~~~
 result error errors=2 warnings=0 infos=6
 exit 1

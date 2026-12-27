@@ -1,3 +1,6 @@
 error SYN018 removedSyntax branch-binding.ozen:7:3-7:11 args=["parallel", "data flow"]: removed syntax
+--> branch-binding.ozen:7
+ |   parallel {
+ |   ^~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

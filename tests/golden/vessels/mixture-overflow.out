@@ -1,8 +1,23 @@
 info EST016 heatingNotJudged mixture-overflow.ozen:15:13-15:33 args=["simmer", "Dashi", "done"]: heating not judged
+--> mixture-overflow.ozen:15
+ |   let hot = simmer(dashi, 5 min)
+ |             ^~~~~~~~~~~~~~~~~~~~
 warning SCH001 vesselOverflow mixture-overflow.ozen:17:35-17:38 args=["SoupBowl", "300 ml", "100 ml"]: vessel overflow
+--> mixture-overflow.ozen:17
+ |     plate perPerson on SoupBowl { hot }
+ |                                   ^~~
 warning EST013 shortHeating mixture-overflow.ozen:25:14-25:50 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
+--> mixture-overflow.ozen:25
+ |   let soup = simmer([dashi, peel(onion)], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged mixture-overflow.ozen:25:14-25:50 args=["simmer", "Dashi", "done"]: heating not judged
+--> mixture-overflow.ozen:25
+ |   let soup = simmer([dashi, peel(onion)], 10 min)
+ |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 warning SCH001 vesselOverflow mixture-overflow.ozen:27:35-27:39 args=["SoupBowl", "514.3..800 ml", "100 ml"]: vessel overflow
+--> mixture-overflow.ozen:27
+ |     plate perPerson on SoupBowl { soup }
+ |                                   ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=3 infos=2
 exit 0

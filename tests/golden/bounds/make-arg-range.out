@@ -1,7 +1,19 @@
 info SCH009 criticalPath make-arg-range.ozen:1:8-1:12 args=["300 s"]: critical path
+--> make-arg-range.ozen:1
+ | recipe soup(t: Time in 0 s<.. = 5 min) {
+ |        ^~~~
 info EST016 heatingNotJudged make-arg-range.ozen:5:16-5:32 args=["simmer", "Dashi", "done"]: heating not judged
+--> make-arg-range.ozen:5
+ |   let boiled = simmer(dashi, t)
+ |                ^~~~~~~~~~~~~~~~
 info SCH009 criticalPath make-arg-range.ozen:7:6-7:12 args=["0 s"]: critical path
+--> make-arg-range.ozen:7
+ | menu dinner {
+ |      ^~~~~~
 error TYP012 rangeViolation make-arg-range.ozen:8:27-8:30 args=["t", "0 s", "0 s<.."]: range violation
+--> make-arg-range.ozen:8
+ |   let dish = make soup(t: 0 s)
+ |                           ^~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=1 warnings=0 infos=3
 exit 1

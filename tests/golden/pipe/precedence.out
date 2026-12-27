@@ -5,6 +5,12 @@ recipe gohan
   %2 = soak(%1, 1200 s) : Rice<surface has wet, hydration: soaked(1200 s)> 450 g
   %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1200 s)> 848.26..849.988 g
 info SCH009 criticalPath precedence.ozen:2:8-2:13 args=["2580 s"]: critical path
+--> precedence.ozen:2
+ | recipe gohan(servings: Count = 3) {
+ |        ^~~~~
 info SCH003 variantChosen precedence.ozen:7:16-7:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> precedence.ozen:7
+ |   let cooked = cookRice(soaked, riceWater)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=2
 exit 0

@@ -1,6 +1,18 @@
 error MAC005 internalLimit internal-unitDepth-over.ozen:1:1-1:1 args=["unitDepth", "256"]: internal limit
+--> internal-unitDepth-over.ozen:1
+ | // args: check
+ | ^
 info SCH009 criticalPath internal-unitDepth-over.ozen:259:8-259:12 args=["180 s"]: critical path
+--> internal-unitDepth-over.ozen:259
+ | recipe dish(servings: 1) {
+ |        ^~~~
 error TYP034 undeterminedValue internal-unitDepth-over.ozen:260:23-260:29 args=["1 u257"]: undetermined value
+--> internal-unitDepth-over.ozen:260
+ |   ingredients { rice: 1 u257 }
+ |                       ^~~~~~
 error SAF001 undercooked internal-unitDepth-over.ozen:261:14-261:24 args=["Rice", "raw"]: undercooked
+--> internal-unitDepth-over.ozen:261
+ |   let done = wash(rice)
+ |              ^~~~~~~~~~
 result error errors=3 warnings=0 infos=1
 exit 1

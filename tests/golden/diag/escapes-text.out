@@ -1,4 +1,10 @@
 info SCH009 criticalPath escapes-text.ozen:2:8-2:12 args=["30 s"]: critical path
+--> escapes-text.ozen:2
+ | recipe soup @allow("""a"b\c
+ |        ^~~~
 error NAM017 unknownDiagnostic escapes-text.ozen:2:20-3:7 args=["\"\"\"a\"b\\c\nd\te\"\"\""]: unknown diagnostic
+--> escapes-text.ozen:2
+ | recipe soup @allow("""a"b\c
+ |                    ^~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,9 +1,30 @@
 error SYN018 removedSyntax axis-prep.ozen:3:19-3:23 args=["prep", "surface, hydration"]: removed syntax
+--> axis-prep.ozen:3
+ |   axes: doneness, prep, form, surface, temp
+ |                   ^~~~
 error SYN018 removedSyntax axis-prep.ozen:6:27-6:31 args=["prep", "surface, hydration"]: removed syntax
+--> axis-prep.ozen:6
+ | action rinseAgain(x: Food<prep has washed>) -> x<prep has soaked(10 min)> {
+ |                           ^~~~
 error SYN018 removedSyntax axis-prep.ozen:6:50-6:54 args=["prep", "surface, hydration"]: removed syntax
+--> axis-prep.ozen:6
+ | action rinseAgain(x: Food<prep has washed>) -> x<prep has soaked(10 min)> {
+ |                                                  ^~~~
 info SCH009 criticalPath axis-prep.ozen:10:8-10:14 args=["240 s"]: critical path
+--> axis-prep.ozen:10
+ | recipe rinsed -> Rice<prep has washed> {
+ |        ^~~~~~
 error SYN018 removedSyntax axis-prep.ozen:10:23-10:27 args=["prep", "surface, hydration"]: removed syntax
+--> axis-prep.ozen:10
+ | recipe rinsed -> Rice<prep has washed> {
+ |                       ^~~~
 error SAF001 undercooked axis-prep.ozen:14:20-14:46 args=["Rice", "raw"]: undercooked
+--> axis-prep.ozen:14
+ |   let rinsedRice = rice |> wash |> rinseAgain
+ |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP006 stateRequired axis-prep.ozen:14:20-14:32 args=["rinseAgain", "x", "rice |> wash"]: state required
+--> axis-prep.ozen:14
+ |   let rinsedRice = rice |> wash |> rinseAgain
+ |                    ^~~~~~~~~~~~
 result error errors=6 warnings=0 infos=1
 exit 1

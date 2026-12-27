@@ -1,12 +1,39 @@
 error TYP028 effectForm separates-field.ozen:10:14-10:15 args=["drainSelf", "x"]: effect form
+--> separates-field.ozen:10
+ |   separates: x
+ |              ^
 error TYP028 effectForm separates-field.ozen:15:14-15:18 args=["drainTime", "time"]: effect form
+--> separates-field.ozen:15
+ |   separates: time
+ |              ^~~~
 error TYP028 effectForm separates-field.ozen:20:14-20:19 args=["drainUnknown", "broth"]: effect form
+--> separates-field.ozen:20
+ |   separates: broth
+ |              ^~~~~
 error TYP015 type separates-field.ozen:25:14-25:15 args=["Name", "Quantity"]: type
+--> separates-field.ozen:25
+ |   separates: 3
+ |              ^
 error TYP028 effectForm separates-field.ozen:35:21-35:25 args=["drainSecondTime", "time"]: effect form
+--> separates-field.ozen:35
+ |   separates: water, time
+ |                     ^~~~
 info SCH009 criticalPath separates-field.ozen:37:8-37:15 args=["600 s"]: critical path
+--> separates-field.ozen:37
+ | recipe poached {
+ |        ^~~~~~~
 info EST016 heatingNotJudged separates-field.ozen:42:16-42:42 args=["poach", "Pork", "done"]: heating not judged
+--> separates-field.ozen:42
+ |   let cooked = poach(pork, water, 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath separates-field.ozen:44:8-44:15 args=["300 s"]: critical path
+--> separates-field.ozen:44
+ | recipe drained {
+ |        ^~~~~~~
 info EST016 heatingNotJudged separates-field.ozen:50:16-50:50 args=["drainBoth", "Tofu", "done"]: heating not judged
+--> separates-field.ozen:50
+ |   let cooked = drainBoth(tofu, water, oil, 5 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=5 warnings=0 infos=4
 exit 1

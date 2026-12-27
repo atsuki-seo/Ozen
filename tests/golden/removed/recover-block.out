@@ -1,8 +1,26 @@
 error SYN018 removedSyntax recover-block.ozen:6:3-6:11 args=["parallel", "data flow"]: removed syntax
+--> recover-block.ozen:6
+ |   parallel {
+ |   ^~~~~~~~
 error SYN003 unexpectedToken recover-block.ozen:11:7-11:8 args=["="]: unexpected token
+--> recover-block.ozen:11
+ |   let = 1
+ |       ^
 error SYN018 removedSyntax recover-block.ozen:13:7-13:12 args=["macro", "action with steps"]: removed syntax
+--> recover-block.ozen:13
+ | local macro m(x) {
+ |       ^~~~~
 error SYN018 removedSyntax recover-block.ozen:20:3-20:6 args=["for", "repeat"]: removed syntax
+--> recover-block.ozen:20
+ |   for k in [1, 2] { let empty = { } } let = 2
+ |   ^~~
 error SYN003 unexpectedToken recover-block.ozen:20:43-20:44 args=["="]: unexpected token
+--> recover-block.ozen:20
+ |   for k in [1, 2] { let empty = { } } let = 2
+ |                                           ^
 error SYN003 unexpectedToken recover-block.ozen:21:7-21:8 args=["="]: unexpected token
+--> recover-block.ozen:21
+ |   let = 3
+ |       ^
 result error errors=6 warnings=0 infos=0
 exit 1

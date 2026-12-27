@@ -1,15 +1,51 @@
 error REC004 positionMissing buy-inline.ozen:2:8-2:16 args=["servings"]: position missing
+--> buy-inline.ozen:2
+ | recipe riceBall(servings: 1) {
+ |        ^~~~~~~~
 error REC005 sourceMissing buy-inline.ozen:2:8-2:16 args=["riceBall"]: source missing
+--> buy-inline.ozen:2
+ | recipe riceBall(servings: 1) {
+ |        ^~~~~~~~
 info SCH009 criticalPath buy-inline.ozen:2:8-2:16 args=["1380 s"]: critical path
+--> buy-inline.ozen:2
+ | recipe riceBall(servings: 1) {
+ |        ^~~~~~~~
 error REC004 positionMissing buy-inline.ozen:3:17-3:28 args=["rice"]: position missing
+--> buy-inline.ozen:3
+ |   ingredients { rice: 150 g, boilingWater: Water 1 L }
+ |                 ^~~~~~~~~~~
 error REC004 positionMissing buy-inline.ozen:3:30-3:53 args=["boilingWater"]: position missing
+--> buy-inline.ozen:3
+ |   ingredients { rice: 150 g, boilingWater: Water 1 L }
+ |                              ^~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing buy-inline.ozen:4:3-4:65 args=["wash"]: position missing
+--> buy-inline.ozen:4
+ |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info EST016 heatingNotJudged buy-inline.ozen:4:16-4:65 args=["boil", "Rice", "done"]: heating not judged
+--> buy-inline.ozen:4
+ |   let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing buy-inline.ozen:5:3-5:45 args=["mix"]: position missing
+--> buy-inline.ozen:5
+ |   let seasoned = mix([cooked, buy Salt 1 g])
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC008 inlineIngredient buy-inline.ozen:5:31-5:43 args=["Salt"]: inline ingredient
+--> buy-inline.ozen:5
+ |   let seasoned = mix([cooked, buy Salt 1 g])
+ |                               ^~~~~~~~~~~~
 error KIT005 vesselMissing buy-inline.ozen:7:5-7:49: vessel missing
+--> buy-inline.ozen:7
+ |     plate perPerson { seasoned, buy Wakame 2 g }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC004 positionMissing buy-inline.ozen:7:5-7:49 args=["plate"]: position missing
+--> buy-inline.ozen:7
+ |     plate perPerson { seasoned, buy Wakame 2 g }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error REC008 inlineIngredient buy-inline.ozen:7:33-7:47 args=["Wakame"]: inline ingredient
+--> buy-inline.ozen:7
+ |     plate perPerson { seasoned, buy Wakame 2 g }
+ |                                 ^~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=10 warnings=0 infos=2
 exit 1

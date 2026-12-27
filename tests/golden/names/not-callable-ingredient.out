@@ -1,4 +1,10 @@
 info SCH009 criticalPath not-callable-ingredient.ozen:1:8-1:13 args=["30 s"]: critical path
+--> not-callable-ingredient.ozen:1
+ | recipe salad {
+ |        ^~~~~
 error NAM020 notCallable not-callable-ingredient.ozen:4:16-4:21 args=["Onion", "ingredient"]: not callable
+--> not-callable-ingredient.ozen:4
+ |   let sliced = Onion(onion)
+ |                ^~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

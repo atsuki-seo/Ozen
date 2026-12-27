@@ -1,26 +1,86 @@
 error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: diners unread
+--> options-type-diners-name.ozen:8
+ |   diner: [Diner] = [Diner { allergies: [wheat] }]
+ |   ^~~~~
 error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: diners unread
+--> options-type-diners-name.ozen:9
+ |   host: Diner? = none
+ |   ^~~~
 error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: diners unread
+--> options-type-diners-name.ozen:10
+ |   table: Table = Table {}
+ |   ^~~~~
 error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: diners unread
+--> options-type-diners-name.ozen:13
+ |   guests: [Diner] = []
+ |   ^~~~~~
 info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: unlimited equipment
+--> options-type-diners-name.ozen:16
+ | menu dinner(people: 1) {
+ |      ^~~~~~
 info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: provisional value
+--> options-type-diners-name.ozen:19
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=2
 exit 1
 error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: diners unread
+--> options-type-diners-name.ozen:8
+ |   diner: [Diner] = [Diner { allergies: [wheat] }]
+ |   ^~~~~
 error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: diners unread
+--> options-type-diners-name.ozen:9
+ |   host: Diner? = none
+ |   ^~~~
 error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: diners unread
+--> options-type-diners-name.ozen:10
+ |   table: Table = Table {}
+ |   ^~~~~
 error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: diners unread
+--> options-type-diners-name.ozen:13
+ |   guests: [Diner] = []
+ |   ^~~~~~
 info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: unlimited equipment
+--> options-type-diners-name.ozen:16
+ | menu dinner(people: 1) {
+ |      ^~~~~~
 info SCH009 criticalPath options-type-diners-name.ozen:16:6-16:12 args=["60 s"]: critical path
+--> options-type-diners-name.ozen:16
+ | menu dinner(people: 1) {
+ |      ^~~~~~
 info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: provisional value
+--> options-type-diners-name.ozen:19
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=3
 exit 1
 info SAF002 fixedSeverity options-type-diners-name.ozen:1:1-1:1 args=["dinersUnread"]: fixed severity
+--> options-type-diners-name.ozen:1
+ | // args: check --entry dinner --options home
+ | ^
 error SAF009 dinersUnread options-type-diners-name.ozen:8:3-8:8 args=["HomeOptions", "diner"]: diners unread
+--> options-type-diners-name.ozen:8
+ |   diner: [Diner] = [Diner { allergies: [wheat] }]
+ |   ^~~~~
 error SAF009 dinersUnread options-type-diners-name.ozen:9:3-9:7 args=["HomeOptions", "host"]: diners unread
+--> options-type-diners-name.ozen:9
+ |   host: Diner? = none
+ |   ^~~~
 error SAF009 dinersUnread options-type-diners-name.ozen:10:3-10:8 args=["HomeOptions", "table"]: diners unread
+--> options-type-diners-name.ozen:10
+ |   table: Table = Table {}
+ |   ^~~~~
 error SAF009 dinersUnread options-type-diners-name.ozen:13:3-13:9 args=["PartyOptions", "guests"]: diners unread
+--> options-type-diners-name.ozen:13
+ |   guests: [Diner] = []
+ |   ^~~~~~
 info ASM004 unlimitedEquipment options-type-diners-name.ozen:16:6-16:12: unlimited equipment
+--> options-type-diners-name.ozen:16
+ | menu dinner(people: 1) {
+ |      ^~~~~~
 info ASM007 provisionalValue options-type-diners-name.ozen:19:5-19:38 args=["plate"]: provisional value
+--> options-type-diners-name.ozen:19
+ |     plate shared on Platter { bread }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=4 warnings=0 infos=3
 exit 1

@@ -10,5 +10,8 @@ schedule teishoku level=2 cooks=2
   870..900 (876) %4 discard by cook2
   total 1140
 info SCH006 washInserted improvement.ozen:30:15-30:25 args=["board#1", "odor"]: wash inserted
+--> improvement.ozen:30
+ |   let tofu0 = trim(tofu)
+ |               ^~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

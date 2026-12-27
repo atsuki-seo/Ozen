@@ -1,6 +1,18 @@
 error NAM023 unknownField unknown-field.ozen:3:3-3:9 args=["dish", "liquid"]: unknown field
+--> unknown-field.ozen:3
+ |   liquid
+ |   ^~~~~~
 error NAM023 unknownField unknown-field.ozen:4:3-4:7 args=["dish", "salt"]: unknown field
+--> unknown-field.ozen:4
+ |   salt: 3 g
+ |   ^~~~
 error NAM014 duplicateArgument unknown-field.ozen:5:3-5:15 args=["Soup", "liquid"]: duplicate argument
+--> unknown-field.ozen:5
+ |   liquid: true
+ |   ^~~~~~~~~~~~
 info SCH009 criticalPath unknown-field.ozen:7:8-7:12 args=["120 s"]: critical path
+--> unknown-field.ozen:7
+ | recipe soup -> Soup {
+ |        ^~~~
 result error errors=3 warnings=0 infos=1
 exit 1

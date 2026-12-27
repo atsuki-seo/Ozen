@@ -1,4 +1,10 @@
 info SCH009 criticalPath undercooked-pork.ozen:1:8-1:17 args=["180 s"]: critical path
+--> undercooked-pork.ozen:1
+ | recipe porkShabu {
+ |        ^~~~~~~~~
 error SAF001 undercooked undercooked-pork.ozen:3:16-3:39 args=["Pork", "raw"]: undercooked
+--> undercooked-pork.ozen:3
+ |   let sliced = cut(pork, style: slice)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

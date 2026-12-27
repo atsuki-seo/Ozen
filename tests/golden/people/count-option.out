@@ -1,4 +1,10 @@
 info ASM007 provisionalValue count-option.ozen:5:5-5:41 args=["plate"]: provisional value
+--> count-option.ozen:5
+ |     plate perPerson on SoupBowl { soup }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error KIT003 vesselShortage count-option.ozen:5:5-5:41 args=["SoupBowl", "5", "2"]: vessel shortage
+--> count-option.ozen:5
+ |     plate perPerson on SoupBowl { soup }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=1
 exit 1

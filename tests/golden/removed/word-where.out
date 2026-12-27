@@ -1,4 +1,10 @@
 error SYN018 removedSyntax word-where.ozen:2:40-2:45 args=["where", "Food<Trait>"]: removed syntax
+--> word-where.ozen:2
+ | action stew(x: T) -> T<doneness: done> where T: Vegetable {
+ |                                        ^~~~~
 error SYN003 unexpectedToken word-where.ozen:9:7-9:8 args=["="]: unexpected token
+--> word-where.ozen:9
+ |   let = onion
+ |       ^
 result error errors=2 warnings=0 infos=0
 exit 1

@@ -8,5 +8,8 @@ schedule teishoku level=2 cooks=2
   600..660 (660) %9 fold by cook1
   total 660
 error SAF007 soilServed prefer-steady-pace.ozen:32:13-32:50 args=["Carrot"]: soil served
+--> prefer-steady-pace.ozen:32
+ |   let all = [carrot1, lettuce1, cabbage1, onion0]
+ |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result error errors=1 warnings=0 infos=0
 exit 1

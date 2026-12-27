@@ -1,3 +1,6 @@
 info SCH009 criticalPath exclusive-upper-inclusive.ozen:5:8-5:17 args=["900 s"]: critical path
+--> exclusive-upper-inclusive.ozen:5
+ | recipe hiyayakko {
+ |        ^~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

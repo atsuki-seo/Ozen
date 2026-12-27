@@ -1,3 +1,6 @@
 info KIT004 vesselSubstituted fallback-order.ozen:14:5-14:57 args=["Donburi", "1"]: vessel substituted
+--> fallback-order.ozen:14
+ |     plate perPerson on DeepPlate or Donburi { stewBowl }
+ |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 result ok errors=0 warnings=0 infos=1
 exit 0

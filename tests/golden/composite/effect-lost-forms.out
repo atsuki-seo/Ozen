@@ -1,24 +1,87 @@
 error TYP027 effectLost effect-lost-forms.ozen:4:25-4:26 args=["simmer", "Lettuce"]: effect lost
+--> effect-lost-forms.ozen:4
+ |     let cooked = simmer(x, 5 min)
+ |                         ^
 error NAM001 undefined effect-lost-forms.ozen:11:27-11:39 args=["nosuch"]: undefined
+--> effect-lost-forms.ozen:11
+ | action mark(x: Food) -> x<nosuch: done> {
+ |                           ^~~~~~~~~~~~
 info SCH009 criticalPath effect-lost-forms.ozen:15:8-15:17 args=["300 s"]: critical path
+--> effect-lost-forms.ozen:15
+ | recipe composite {
+ |        ^~~~~~~~~
 info SCH009 criticalPath effect-lost-forms.ozen:22:8-22:13 args=["120 s"]: critical path
+--> effect-lost-forms.ozen:22
+ | recipe chain {
+ |        ^~~~~
 error TYP027 effectLost effect-lost-forms.ozen:27:19-27:26 args=["fry", "Lettuce"]: effect lost
+--> effect-lost-forms.ozen:27
+ |   let first = fry(lettuce, 1 min)
+ |                   ^~~~~~~
 info SCH009 criticalPath effect-lost-forms.ozen:32:8-32:14 args=["120 s"]: critical path
+--> effect-lost-forms.ozen:32
+ | recipe untils {
+ |        ^~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:38:10-38:15 args=["simmer", "Sugar"]: effect lost
+--> effect-lost-forms.ozen:38
+ |   simmer(sugar, until: doneness >= par)
+ |          ^~~~~
 error TYP027 effectLost effect-lost-forms.ozen:39:7-39:11 args=["fry", "Salt"]: effect lost
+--> effect-lost-forms.ozen:39
+ |   fry(salt, until: golden)
+ |       ^~~~
 error TYP027 effectLost effect-lost-forms.ozen:40:22-40:25 args=["fry", "Oil"]: effect lost
+--> effect-lost-forms.ozen:40
+ |   let friedOil = fry(oil, 2 min, until: browning >= light)
+ |                      ^~~
 info SCH009 criticalPath effect-lost-forms.ozen:42:8-42:19 args=["900 s"]: critical path
+--> effect-lost-forms.ozen:42
+ | recipe unknownType {
+ |        ^~~~~~~~~~~
 error SAF008 safetyUnknown effect-lost-forms.ozen:44:5-44:18 args=["Foo", "NAM001"]: safety unknown
+--> effect-lost-forms.ozen:44
+ |     foo: Foo 10 g
+ |     ^~~~~~~~~~~~~
 error NAM001 undefined effect-lost-forms.ozen:44:10-44:13 args=["Foo"]: undefined
+--> effect-lost-forms.ozen:44
+ |     foo: Foo 10 g
+ |          ^~~
 info EST016 heatingNotJudged effect-lost-forms.ozen:49:23-49:66 args=["boil", "Onion", "done"]: heating not judged
+--> effect-lost-forms.ozen:49
+ |   let seventh = glaze(boil(onion, boilWater(boilingWater), 3 min))
+ |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath effect-lost-forms.ozen:52:8-52:16 args=["3000 s"]: critical path
+--> effect-lost-forms.ozen:52
+ | recipe variants {
+ |        ^~~~~~~~
 info SCH003 variantChosen effect-lost-forms.ozen:58:15-58:54 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+--> effect-lost-forms.ozen:58
+ |   let third = cookRice(soak(rice, 30 min), riceWater)
+ |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:59:8-59:13 args=["soak", "Water"]: effect lost
+--> effect-lost-forms.ozen:59
+ |   soak(water, 10 min)
+ |        ^~~~~
 info SCH009 criticalPath effect-lost-forms.ozen:61:8-61:13 args=["2580 s"]: critical path
+--> effect-lost-forms.ozen:61
+ | recipe parts {
+ |        ^~~~~
 error TYP006 stateRequired effect-lost-forms.ozen:72:13-72:24 args=["boilWater", "x", "wash(belly)"]: state required
+--> effect-lost-forms.ozen:72
+ |   boilWater(wash(belly))
+ |             ^~~~~~~~~~~
 info SCH009 criticalPath effect-lost-forms.ozen:78:8-78:13 args=["180 s"]: critical path
+--> effect-lost-forms.ozen:78
+ | recipe named {
+ |        ^~~~~
 error TYP027 effectLost effect-lost-forms.ozen:84:22-84:29 args=["fry", "Lettuce"]: effect lost
+--> effect-lost-forms.ozen:84
+ |   let first = fry(x: lettuce, time: 1 min)
+ |                      ^~~~~~~
 error TYP027 effectLost effect-lost-forms.ozen:85:29-85:33 args=["twice", "Salt"]: effect lost
+--> effect-lost-forms.ozen:85
+ |   let second = twice(onion, salt)
+ |                             ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=12 warnings=0 infos=9
 exit 1
