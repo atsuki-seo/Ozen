@@ -140,41 +140,87 @@ static void free_phrases(phrases *ph) {
   free(ph->items);
 }
 
+static char *phrases_file(const char *dir, const char *lang) {
+  char path[4096];
+  int n = snprintf(path, sizeof path, "%s/phrases/%s.ftl", dir[0] != '\0' ? dir : ".", lang);
+  if (n < 0 || (size_t)n >= sizeof path) {
+    return nullptr;
+  }
+  if (access(path, R_OK) == 0) {
+    return copy_n(path, (size_t)n);
+  }
+  return nullptr;
+}
+
+static char *walk_phrases(const char *start, const char *lang) {
+  char dir[4096];
+  if (start == nullptr || start[0] == '\0') {
+    if (getcwd(dir, sizeof dir) == nullptr) {
+      return nullptr;
+    }
+  } else {
+    size_t n = strlen(start);
+    if (n >= sizeof dir) {
+      return nullptr;
+    }
+    memcpy(dir, start, n + 1);
+    char *slash = strrchr(dir, '/');
+    if (slash != nullptr) {
+      if (slash == dir) {
+        dir[1] = '\0';
+      } else {
+        *slash = '\0';
+      }
+    } else if (getcwd(dir, sizeof dir) == nullptr) {
+      return nullptr;
+    }
+  }
+  for (;;) {
+    char *found = phrases_file(dir, lang);
+    if (found != nullptr) {
+      return found;
+    }
+    if (strcmp(dir, "/") == 0) {
+      break;
+    }
+    char *slash = strrchr(dir, '/');
+    if (slash == nullptr) {
+      break;
+    }
+    if (slash == dir) {
+      dir[1] = '\0';
+    } else {
+      *slash = '\0';
+    }
+  }
+  return nullptr;
+}
+
 static char *sibling_phrases(const char *argv0, const char *lang) {
   const char *env = getenv("OZEN_PHRASES");
   char path[4096];
   if (env != nullptr) {
-    snprintf(path, sizeof path, "%s/%s.ftl", env, lang);
-    if (access(path, R_OK) == 0) {
-      return copy_n(path, strlen(path));
+    int n = snprintf(path, sizeof path, "%s/%s.ftl", env, lang);
+    if (n >= 0 && (size_t)n < sizeof path && access(path, R_OK) == 0) {
+      return copy_n(path, (size_t)n);
     }
   }
   char exe[4096];
   ssize_t n = readlink("/proc/self/exe", exe, sizeof exe - 1);
   if (n > 0) {
     exe[n] = '\0';
-    const char *slash = strrchr(exe, '/');
-    if (slash != nullptr) {
-      snprintf(path, sizeof path, "%.*s/../../phrases/%s.ftl", (int)(slash - exe), exe, lang);
-      if (access(path, R_OK) == 0) {
-        return copy_n(path, strlen(path));
-      }
+    char *found = walk_phrases(exe, lang);
+    if (found != nullptr) {
+      return found;
     }
   }
   if (argv0 != nullptr) {
-    const char *slash = strrchr(argv0, '/');
-    if (slash != nullptr) {
-      snprintf(path, sizeof path, "%.*s/../../phrases/%s.ftl", (int)(slash - argv0), argv0, lang);
-      if (access(path, R_OK) == 0) {
-        return copy_n(path, strlen(path));
-      }
+    char *found = walk_phrases(argv0, lang);
+    if (found != nullptr) {
+      return found;
     }
   }
-  snprintf(path, sizeof path, "phrases/%s.ftl", lang);
-  if (access(path, R_OK) == 0) {
-    return copy_n(path, strlen(path));
-  }
-  return nullptr;
+  return walk_phrases(nullptr, lang);
 }
 
 static void append(char **out, size_t *len, size_t *cap, const char *s, size_t n) {

@@ -988,6 +988,8 @@ static char *cli_options_text(const char *base, size_t base_len, bool levels, si
 static bool result_failed(const char *json) { return strstr(json, "\"status\":\"error\"") != nullptr; }
 
 
+static const char *cli_argv0;
+
 static int emit_text(const ozni_allocator *a, char *text, int has_errors) {
   if (text == nullptr) {
     fputs("ozen: out of memory\n", stderr);
@@ -996,7 +998,7 @@ static int emit_text(const ozni_allocator *a, char *text, int has_errors) {
   const char *lang = opt.lang != nullptr ? opt.lang : "en";
   char *rewritten = nullptr;
   if (strcmp(lang, "ja") == 0 || strcmp(lang, "en") == 0) {
-    rewritten = ozen_rewrite_check_text(text, lang, nullptr);
+    rewritten = ozen_rewrite_check_text(text, lang, cli_argv0);
   }
   fputs(rewritten != nullptr ? rewritten : text, stdout);
   free(rewritten);
@@ -2219,6 +2221,7 @@ static int init(int n, char **args) {
 }
 
 int main(int argc, char **argv) {
+  cli_argv0 = argc > 0 ? argv[0] : nullptr;
   scanned s = scan_args(argc, argv);
   int help = help_first(&s);
   if (help >= 0) {
