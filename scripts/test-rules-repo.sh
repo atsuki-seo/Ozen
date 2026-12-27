@@ -522,6 +522,8 @@ E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS=true CI=true GITHUB_REPOSITOR
 r=$(nr_repo notes); git -C "$r" config --local user.email 12345+someone@users.noreply.github.com
 expect noreply-simulated-ci "$r" noreply 0 "$NRL" '^ok    local user\.email not allowed: 0 of 1$'
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER="
+r=$(nr_repo notes); git -C "$r" -c user.name=t -c user.email='206951365+cursor[bot]@users.noreply.github.com' commit -q --allow-empty -m bot
+expect noreply-github-app-bot "$r" noreply 0 '^noreply: 18 items, 0 failed$'
 r=$(new_repo); git -C "$r" -c user.name=t -c user.email=$NR commit -q --allow-empty -m base
 expect noreply-empty-input "$r" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  (tracked files|allowed addresses)'
 E="X=1"
