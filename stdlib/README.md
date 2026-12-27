@@ -34,7 +34,10 @@ a quantity, so they carry no `@source`:
 | `Onion`, `Carrot`, `Cabbage`, `Tomato` | `raw` | eaten raw in salads; soil is checked apart (`soilServed`) |
 | `Tofu`, `Milk`, `Dashi` | `raw` | sold ready to eat or drink (milk pasteurised under Japan's milk ordinance) |
 | `Lettuce`, `Cucumber`, `Wakame`, `Strawberry`, `Banana`, `Cornflakes`, `Cream`, `VanillaIce`, `Dressing`, `Ice`, `Water` | `raw` | eaten as bought; no axis `doneness` |
-| `Miso`, `Salt`, `Pepper`, `Oil`, `WorcesterSauce`, `Sugar` | `raw` | seasonings eaten as bought |
+| `Miso`, `Salt`, `Pepper`, `Oil`, `WorcesterSauce`, `Sugar`, `SoySauce` | `raw` | seasonings eaten as bought |
+| `Garlic`, `Ginger`, `GreenOnion`, `Apple`, `Butter`, `Cheese` | `raw` | eaten as bought or used as seasoning |
+| `Flour`, `Shiitake` | `done` | raw flour and raw shiitake are not served; they are cooked through |
+| `Bread` | `done` | sold baked |
 
 An error of `SAF` cannot be lowered, so a value set too high blocks a recipe; a change of
 this table changes what every recipe may serve.

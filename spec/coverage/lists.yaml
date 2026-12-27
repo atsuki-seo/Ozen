@@ -117,6 +117,16 @@ entries:
   - {kind: ingredient, id: Milk}
   - {kind: ingredient, id: Ice}
   - {kind: ingredient, id: Water}
+  - {kind: ingredient, id: Garlic}
+  - {kind: ingredient, id: Ginger}
+  - {kind: ingredient, id: SoySauce}
+  - {kind: ingredient, id: Flour}
+  - {kind: ingredient, id: Bread}
+  - {kind: ingredient, id: Butter}
+  - {kind: ingredient, id: Cheese}
+  - {kind: ingredient, id: Apple}
+  - {kind: ingredient, id: GreenOnion}
+  - {kind: ingredient, id: Shiitake}
   - {kind: ingredient, id: Mixture}
   - {kind: part, owner: Pork, id: shoulder}
   - {kind: part, owner: Pork, id: shoulderLoin}
@@ -157,6 +167,9 @@ entries:
   - {kind: action, id: tear}
   - {kind: action, id: cookRice}
   - {kind: action, id: fry}
+  - {kind: action, id: bake}
+  - {kind: action, id: steam}
+  - {kind: action, id: grill}
   - {kind: action, id: simmer}
   - {kind: action, id: deepFry}
   - {kind: action, id: boil}

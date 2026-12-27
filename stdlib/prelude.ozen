@@ -645,6 +645,82 @@ ingredient Ice : Frozen {
     density: 0.92 g/ml @source(faoIceInFisheries)
   }
 }
+ingredient Garlic : Vegetable, Peelable {
+  axes: doneness, browning, form, skin, surface, hydration, temp
+  initial: { temp: room }
+  leaves: odor
+  props {
+    minDoneness: raw
+  }
+}
+ingredient Ginger : Root, Peelable {
+  axes: doneness, browning, form, skin, surface, hydration, temp
+  initial: { temp: room }
+  leaves: odor
+  props {
+    minDoneness: raw
+  }
+}
+ingredient SoySauce : Seasoning, Sauce {
+  axes: form, surface, temp
+  initial: { temp: room }
+  leaves: stain
+  props {
+    minDoneness: raw
+  }
+}
+ingredient Flour : Grain, Allergen<wheat> {
+  axes: doneness, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: starch
+  props {
+    minDoneness: done
+  }
+}
+ingredient Bread : Grain, Allergen<wheat> {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { doneness: done, temp: room }
+  props {
+    minDoneness: done
+  }
+}
+ingredient Butter : Dairy, Refrigerated, Allergen<milk> {
+  axes: form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: raw
+  }
+}
+ingredient Cheese : Dairy, Refrigerated, Allergen<milk> {
+  axes: form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: raw
+  }
+}
+ingredient Apple : Fruit, SkinEdible {
+  axes: form, surface, hydration, temp
+  initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
+}
+ingredient GreenOnion : Vegetable {
+  axes: doneness, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: odor
+  props {
+    minDoneness: raw
+  }
+}
+ingredient Shiitake : Vegetable, SkinEdible {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: soil
+  props {
+    minDoneness: done
+  }
+}
 ingredient Water : Liquid {
   axes: temp
   initial: { temp: room }
@@ -729,6 +805,18 @@ action fry(x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium) 
   uses hands, HeatSource<stovetop>, FryingPan<heated: heat>
   takes time
   leaves: oil on FryingPan
+}
+action bake(x: Food, time: Time in 0 s<..) -> x<doneness: done, temp: hot> {
+  uses HeatSource<oven>
+  takes time @unattended
+}
+action steam(x: Food, time: Time in 0 s<..) -> x<doneness: done, temp: hot> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+action grill(x: Food, time: Time in 0 s<..) -> x<doneness: done, browning: light, temp: hot> {
+  uses HeatSource<stovetop>
+  takes time
 }
 action simmer(x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Lid? = none) -> x<doneness: done, temp: hot> {
   uses HeatSource<stovetop>, Pot
