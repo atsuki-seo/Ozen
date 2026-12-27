@@ -3,6 +3,10 @@ schedule roastedPotato level=2 cooks=1
   1200..3000 (3000) %2 roast unattended [oven#1]
   3000..4800 (4800) %3 bake unattended [oven#1]
   total 4800
+info NAM006 localOverride preheat-reuse.ozen:5:1-7:2 args=["bake", "std.prelude"]: bake overrides the definition from std.prelude
+--> preheat-reuse.ozen:5
+ | action bake(x: Food) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM013 callForm preheat-reuse.ozen:17:17-17:30 args=["roast(potato)", "potato |> roast"]: roast(potato) is written in call form; write potato |> roast
 --> preheat-reuse.ozen:17
  |   let roasted = roast(potato)
@@ -15,5 +19,5 @@ error SAF007 soilServed preheat-reuse.ozen:18:15-18:28 args=["Potato"]: The Pota
 --> preheat-reuse.ozen:18
  |   let baked = bake(roasted)
  |               ^~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

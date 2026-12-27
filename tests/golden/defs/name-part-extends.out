@@ -1,4 +1,4 @@
-error NAM001 undefined name-part-extends.ozen:8:16-8:20 args=["stem"]: stem is not defined
+error NAM001 undefined name-part-extends.ozen:8:16-8:20 args=["stem", "steam"]: stem is not defined; did you mean steam?
 --> name-part-extends.ozen:8
  |       extends: stem
  |                ^~~~

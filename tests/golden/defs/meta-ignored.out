@@ -3,6 +3,10 @@ ir steamedTaro
   %2 = op steam %1 time=900 s : Taro<surface has soil> -> Taro<doneness: done, surface has soil> 300 g [HeatSource<stovetop>, Steamer; 900 s; unattended]
   wave 1
   %3 = plate perPerson %2 on Basket [hands, Vessel; 18..60 s]
+info NAM006 localOverride meta-ignored.ozen:31:1-38:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> meta-ignored.ozen:31
+ | action steam(x: Food, time: Time) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath meta-ignored.ozen:54:8-54:19 args=["960 s"]: The critical path is 960 s
 --> meta-ignored.ozen:54
  | recipe steamedTaro(servings: Count = 2) {
@@ -20,5 +24,5 @@ error SAF007 soilServed meta-ignored.ozen:58:33-58:40 args=["Taro"]: The Taro st
  |     plate perPerson on Basket { steamed }
  |                                 ^~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=4
 exit 1

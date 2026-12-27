@@ -5,6 +5,14 @@ schedule breadLunch level=2 cooks=1
   420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
   480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 660
+error NAM024 reservedName allergen-from-trait.ozen:8:1-15:2 args=["Bread"]: Bread is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-from-trait.ozen:8
+ | ingredient Bread : Grain, Allergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown allergen-from-trait.ozen:28:17-28:35 args=["Bread", "NAM024"]: The safety of Bread cannot be checked because of the error NAM024; fix that error
+--> allergen-from-trait.ozen:28
+ |   ingredients { bread: Bread 1 pcs }
+ |                 ^~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue allergen-from-trait.ozen:29:16-29:40 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:29
  |   let sliced = cut(bread, style: slice)
@@ -25,8 +33,8 @@ info ASM002 noPlating allergen-from-trait.ozen:51:6-51:16 args=["breadLunch"]: b
 --> allergen-from-trait.ozen:51
  | menu breadLunch(people: 2) {
  |      ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=5
-exit 0
+result error errors=2 warnings=0 infos=5
+exit 1
 schedule glutenLunch level=2 cooks=1
   0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
   0..300 (300) %4 rest unattended
@@ -34,6 +42,10 @@ schedule glutenLunch level=2 cooks=1
   420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
   480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 660
+error NAM024 reservedName allergen-from-trait.ozen:8:1-15:2 args=["Bread"]: Bread is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-from-trait.ozen:8
+ | ingredient Bread : Grain, Allergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue allergen-from-trait.ozen:33:16-33:41 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:33
  |   let sliced = cut(seitan, style: slice)
@@ -54,8 +66,8 @@ info ASM002 noPlating allergen-from-trait.ozen:54:6-54:17 args=["glutenLunch"]: 
 --> allergen-from-trait.ozen:54
  | menu glutenLunch(people: 2) {
  |      ^~~~~~~~~~~
-result ok errors=0 warnings=0 infos=5
-exit 0
+result error errors=1 warnings=0 infos=5
+exit 1
 schedule crustLunch level=2 cooks=1
   0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
   0..300 (300) %4 rest unattended
@@ -63,6 +75,14 @@ schedule crustLunch level=2 cooks=1
   420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
   480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 660
+error NAM024 reservedName allergen-from-trait.ozen:8:1-15:2 args=["Bread"]: Bread is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-from-trait.ozen:8
+ | ingredient Bread : Grain, Allergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown allergen-from-trait.ozen:36:17-36:41 args=["Bread", "NAM024"]: The safety of Bread cannot be checked because of the error NAM024; fix that error
+--> allergen-from-trait.ozen:36
+ |   ingredients { crust: Bread<crust> 50 g }
+ |                 ^~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue allergen-from-trait.ozen:37:16-37:40 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:37
  |   let sliced = cut(crust, style: slice)
@@ -83,8 +103,8 @@ info ASM002 noPlating allergen-from-trait.ozen:57:6-57:16 args=["crustLunch"]: c
 --> allergen-from-trait.ozen:57
  | menu crustLunch(people: 2) {
  |      ^~~~~~~~~~
-result ok errors=0 warnings=0 infos=5
-exit 0
+result error errors=2 warnings=0 infos=5
+exit 1
 schedule wrapLunch level=2 cooks=1
   0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
   0..300 (300) %4 rest unattended
@@ -92,6 +112,10 @@ schedule wrapLunch level=2 cooks=1
   420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
   480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 660
+error NAM024 reservedName allergen-from-trait.ozen:8:1-15:2 args=["Bread"]: Bread is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-from-trait.ozen:8
+ | ingredient Bread : Grain, Allergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue allergen-from-trait.ozen:41:16-41:39 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:41
  |   let sliced = cut(wrap, style: slice)
@@ -112,13 +136,17 @@ info ASM002 noPlating allergen-from-trait.ozen:60:6-60:15 args=["wrapLunch"]: wr
 --> allergen-from-trait.ozen:60
  | menu wrapLunch(people: 2) {
  |      ^~~~~~~~~
-result ok errors=0 warnings=0 infos=5
-exit 0
+result error errors=1 warnings=0 infos=5
+exit 1
 schedule tofuLunch level=2 cooks=1
   0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
   0..300 (300) %4 rest unattended
   300..480 (360) %5 cut by cook1 [counter#1, board#1, knife#1]
   total 480
+error NAM024 reservedName allergen-from-trait.ozen:8:1-15:2 args=["Bread"]: Bread is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-from-trait.ozen:8
+ | ingredient Bread : Grain, Allergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM007 provisionalValue allergen-from-trait.ozen:45:16-45:39 args=["cut"]: The time to cut is a provisional value
 --> allergen-from-trait.ozen:45
  |   let sliced = cut(tofu, style: slice)
@@ -131,8 +159,8 @@ info ASM002 noPlating allergen-from-trait.ozen:63:6-63:15 args=["tofuLunch"]: to
 --> allergen-from-trait.ozen:63
  | menu tofuLunch(people: 2) {
  |      ^~~~~~~~~
-result ok errors=0 warnings=0 infos=3
-exit 0
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":2,"entry":"tofuLunch","files":["allergen-from-trait.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":3},"diagnostics":[{"code":"ASM007","name":"provisionalValue","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":45,"column":16},"end":{"line":45,"column":39}},"args":["cut"],"related":[],"fixes":[]},{"code":"ASM013","name":"callForm","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":45,"column":16},"end":{"line":45,"column":39}},"args":["cut(tofu, style: slice)","tofu |> cut(style: slice)"],"related":[],"fixes":[]},{"code":"ASM002","name":"noPlating","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":63,"column":6},"end":{"line":63,"column":15}},"args":["tofuLunch"],"related":[],"fixes":[]}],"schedules":[{"name":"tofuLunch","schedule":{"schemaVersion":1,"cooks":1,"cleanup":"none","rules":[{"dirt":"light","cases":[{"rule":8,"level":"none","when":null}]}],"waves":[],"dishes":[],"resources":[{"id":"board#1","kind":"CuttingBoard","capacity":1,"category":"tool"},{"id":"knife#1","kind":"Knife","capacity":1,"category":"tool"},{"id":"floor#1","kind":"Floor","capacity":1,"category":"fixture"},{"id":"counter#1","kind":"Counter","capacity":1,"category":"place"},{"id":"sink#1","kind":"Sink","capacity":1,"category":"fixture"}],"tasks":[{"id":2,"kind":"op","op":"cut","deps":[],"start":{"num":0,"den":1},"endHi":{"num":180,"den":1},"endLo":{"num":60,"den":1},"cook":1,"uses":["counter#1","board#1","knife#1"],"leaves":[{"resource":"board#1","dirt":"light","food":"Tofu/raw"},{"resource":"knife#1","dirt":"light","food":"Tofu/raw"}],"food":"Tofu/raw","targets":[],"unattended":false,"wave":null},{"id":4,"kind":"op","op":"rest","deps":[],"start":{"num":0,"den":1},"endHi":{"num":300,"den":1},"endLo":{"num":300,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Cabbage/raw","targets":[],"unattended":true,"wave":null},{"id":5,"kind":"op","op":"cut","deps":[4],"start":{"num":300,"den":1},"endHi":{"num":480,"den":1},"endLo":{"num":360,"den":1},"cook":1,"uses":["counter#1","board#1","knife#1"],"leaves":[{"resource":"board#1","dirt":"light","food":"Cabbage/raw"},{"resource":"knife#1","dirt":"light","food":"Cabbage/raw"}],"food":"Cabbage/raw","targets":[],"unattended":false,"wave":null}],"holds":[]}
+result error errors=1 warnings=0 infos=3
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":2,"entry":"tofuLunch","files":["allergen-from-trait.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":3},"diagnostics":[{"code":"NAM024","name":"reservedName","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":8,"column":1},"end":{"line":15,"column":2}},"args":["Bread"],"related":[],"fixes":[]},{"code":"ASM007","name":"provisionalValue","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":45,"column":16},"end":{"line":45,"column":39}},"args":["cut"],"related":[],"fixes":[]},{"code":"ASM013","name":"callForm","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":45,"column":16},"end":{"line":45,"column":39}},"args":["cut(tofu, style: slice)","tofu |> cut(style: slice)"],"related":[],"fixes":[]},{"code":"ASM002","name":"noPlating","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":63,"column":6},"end":{"line":63,"column":15}},"args":["tofuLunch"],"related":[],"fixes":[]}],"schedules":[{"name":"tofuLunch","schedule":{"schemaVersion":1,"cooks":1,"cleanup":"none","rules":[{"dirt":"light","cases":[{"rule":8,"level":"none","when":null}]}],"waves":[],"dishes":[],"resources":[{"id":"board#1","kind":"CuttingBoard","capacity":1,"category":"tool"},{"id":"knife#1","kind":"Knife","capacity":1,"category":"tool"},{"id":"floor#1","kind":"Floor","capacity":1,"category":"fixture"},{"id":"counter#1","kind":"Counter","capacity":1,"category":"place"},{"id":"sink#1","kind":"Sink","capacity":1,"category":"fixture"}],"tasks":[{"id":2,"kind":"op","op":"cut","deps":[],"start":{"num":0,"den":1},"endHi":{"num":180,"den":1},"endLo":{"num":60,"den":1},"cook":1,"uses":["counter#1","board#1","knife#1"],"leaves":[{"resource":"board#1","dirt":"light","food":"Tofu/raw"},{"resource":"knife#1","dirt":"light","food":"Tofu/raw"}],"food":"Tofu/raw","targets":[],"unattended":false,"wave":null},{"id":4,"kind":"op","op":"rest","deps":[],"start":{"num":0,"den":1},"endHi":{"num":300,"den":1},"endLo":{"num":300,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Cabbage/raw","targets":[],"unattended":true,"wave":null},{"id":5,"kind":"op","op":"cut","deps":[4],"start":{"num":300,"den":1},"endHi":{"num":480,"den":1},"endLo":{"num":360,"den":1},"cook":1,"uses":["counter#1","board#1","knife#1"],"leaves":[{"resource":"board#1","dirt":"light","food":"Cabbage/raw"},{"resource":"knife#1","dirt":"light","food":"Cabbage/raw"}],"food":"Cabbage/raw","targets":[],"unattended":false,"wave":null}],"holds":[]}
 }]}
-exit 0
+exit 1

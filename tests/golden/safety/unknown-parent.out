@@ -6,6 +6,10 @@ error TYP035 traitArgumentIgnored unknown-parent.ozen:3:23-3:30 args=["Alergen",
 --> unknown-parent.ozen:3
  | trait Gluten : Alergen<wheat>
  |                       ^~~~~~~
+error NAM024 reservedName unknown-parent.ozen:4:1-7:2 args=["Bread"]: Bread is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> unknown-parent.ozen:4
+ | ingredient Bread : Grain, Alergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM001 undefined unknown-parent.ozen:4:27-4:41 args=["Alergen", "Allergen"]: Alergen is not defined; did you mean Allergen?
 --> unknown-parent.ozen:4
  | ingredient Bread : Grain, Alergen<wheat> {
@@ -18,7 +22,7 @@ error NAM001 undefined unknown-parent.ozen:8:24-8:31 args=["Hazzard", "Hazard"]:
 --> unknown-parent.ozen:8
  | ingredient Ham : Meat, Hazzard {
  |                        ^~~~~~~
-error SAF008 safetyUnknown unknown-parent.ozen:21:5-21:23 args=["Bread", "NAM001"]: The safety of Bread cannot be checked because of the error NAM001; fix that error
+error SAF008 safetyUnknown unknown-parent.ozen:21:5-21:23 args=["Bread", "NAM024"]: The safety of Bread cannot be checked because of the error NAM024; fix that error
 --> unknown-parent.ozen:21
  |     bread: Bread 1 pcs
  |     ^~~~~~~~~~~~~~~~~~
@@ -46,17 +50,25 @@ info ASM013 callForm unknown-parent.ozen:35:16-35:39 args=["cut(roll, style: sli
 --> unknown-parent.ozen:35
  |   let sliced = cut(roll, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-result error errors=9 warnings=0 infos=3
+result error errors=10 warnings=0 infos=3
 exit 1
+info SAF002 fixedSeverity unknown-parent.ozen:1:1-1:1 args=["NAM"]: The severity of NAM cannot be changed
+--> unknown-parent.ozen:1
+ | // args: check --options wheatFree
+ | ^
 error TYP035 traitArgumentIgnored unknown-parent.ozen:3:23-3:30 args=["Alergen", "<wheat>"]: The arguments <wheat> of Alergen are not read, since Alergen declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…>
 --> unknown-parent.ozen:3
  | trait Gluten : Alergen<wheat>
  |                       ^~~~~~~
+error NAM024 reservedName unknown-parent.ozen:4:1-7:2 args=["Bread"]: Bread is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> unknown-parent.ozen:4
+ | ingredient Bread : Grain, Alergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP035 traitArgumentIgnored unknown-parent.ozen:4:34-4:41 args=["Alergen", "<wheat>"]: The arguments <wheat> of Alergen are not read, since Alergen declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…>
 --> unknown-parent.ozen:4
  | ingredient Bread : Grain, Alergen<wheat> {
  |                                  ^~~~~~~
-error SAF008 safetyUnknown unknown-parent.ozen:21:5-21:23 args=["Bread", "NAM001"]: The safety of Bread cannot be checked because of the error NAM001; fix that error
+error SAF008 safetyUnknown unknown-parent.ozen:21:5-21:23 args=["Bread", "NAM024"]: The safety of Bread cannot be checked because of the error NAM024; fix that error
 --> unknown-parent.ozen:21
  |     bread: Bread 1 pcs
  |     ^~~~~~~~~~~~~~~~~~
@@ -84,5 +96,5 @@ info ASM013 callForm unknown-parent.ozen:35:16-35:39 args=["cut(roll, style: sli
 --> unknown-parent.ozen:35
  |   let sliced = cut(roll, style: slice)
  |                ^~~~~~~~~~~~~~~~~~~~~~~
-result error errors=6 warnings=0 infos=3
+result error errors=7 warnings=0 infos=4
 exit 1

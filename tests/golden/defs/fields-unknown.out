@@ -58,6 +58,10 @@ error NAM023 unknownField fields-unknown.ozen:56:3-56:9 args=["action", "effort"
 --> fields-unknown.ozen:56
  |   effort: 3
  |   ^~~~~~
+info NAM006 localOverride fields-unknown.ozen:59:1-68:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> fields-unknown.ozen:59
+ | action steam(x: Food) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM023 unknownField fields-unknown.ozen:63:5-63:11 args=["variant", "effort"]: effort is not a field or a section of variant
 --> fields-unknown.ozen:63
  |     effort: 1
@@ -67,5 +71,5 @@ error NAM023 unknownField fields-unknown.ozen:64:5-64:9 args=["variant", "meta"]
  |     meta {
  |     ^~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=16 warnings=1 infos=0
+result error errors=16 warnings=1 infos=1
 exit 1

@@ -1,6 +1,10 @@
 schedule gohan level=2 cooks=1
   0..600 (600) %2 steam/basket unattended [stove#1, pot#1]
   total 600
+info NAM006 localOverride variant-tie-order.ozen:2:1-9:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> variant-tie-order.ozen:2
+ | action steam(x: Food) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM013 callForm variant-tie-order.ozen:21:16-21:29 args=["steam(potato)", "potato |> steam"]: steam(potato) is written in call form; write potato |> steam
 --> variant-tie-order.ozen:21
  |   let soaked = steam(potato)
@@ -9,5 +13,5 @@ error SAF007 soilServed variant-tie-order.ozen:21:16-21:29 args=["Potato"]: The 
 --> variant-tie-order.ozen:21
  |   let soaked = steam(potato)
  |                ^~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

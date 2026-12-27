@@ -6,15 +6,11 @@ error SAF001 undercooked unpicked-checked-options.ozen:9:16-9:26 args=["Rice", "
 --> unpicked-checked-options.ozen:9
  |   let washed = wash(rice)
  |                ^~~~~~~~~~
-error NAM001 undefined unpicked-checked-options.ozen:13:5-13:10 args=["Flour", "Floor"]: Flour is not defined; did you mean Floor?
---> unpicked-checked-options.ozen:13
- |     flour: 100 g
- |     ^~~~~
-error SAF008 safetyUnknown unpicked-checked-options.ozen:13:5-13:17 args=["Flour", "NAM001"]: The safety of Flour cannot be checked because of the error NAM001; fix that error
---> unpicked-checked-options.ozen:13
- |     flour: 100 g
- |     ^~~~~~~~~~~~
 info ASM013 callForm unpicked-checked-options.ozen:16:15-16:34 args=["mix([flour, water])", "[flour, water] |> mix"]: mix([flour, water]) is written in call form; write [flour, water] |> mix
+--> unpicked-checked-options.ozen:16
+ |   let mixed = mix([flour, water])
+ |               ^~~~~~~~~~~~~~~~~~~
+error SAF001 undercooked unpicked-checked-options.ozen:16:15-16:34 args=["Flour", "raw"]: Flour is undercooked (raw)
 --> unpicked-checked-options.ozen:16
  |   let mixed = mix([flour, water])
  |               ^~~~~~~~~~~~~~~~~~~
@@ -46,10 +42,10 @@ error TYP015 type unpicked-checked-options.ozen:20:97-20:100 args=["Food", "Quan
 --> unpicked-checked-options.ozen:20
  |   let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
  |                                                                                                 ^~~
-error NAM001 undefined unpicked-checked-options.ozen:20:103-20:107 args=["bake"]: bake is not defined
+error TYP001 dimension unpicked-checked-options.ozen:20:114-20:117 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> unpicked-checked-options.ozen:20
  |   let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
- |                                                                                                       ^~~~
+ |                                                                                                                  ^~~
 error TYP001 dimension unpicked-checked-options.ozen:21:59-21:64 args=["Time", "Count"]: The dimensions differ (Time and Count)
 --> unpicked-checked-options.ozen:21
  |                                       make side(servings: 5 min), make sde, base, buy Rice 1 min }
@@ -66,5 +62,5 @@ error NAM001 undefined unpicked-checked-options.ozen:23:24-23:29 args=["Plate", 
 --> unpicked-checked-options.ozen:23
  |     plate perPerson on Plate { bread }
  |                        ^~~~~
-result error errors=15 warnings=0 infos=2
+result error errors=14 warnings=0 infos=2
 exit 1

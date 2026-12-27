@@ -2,6 +2,10 @@ info NAM006 localOverride unknown-unused.ozen:2:1-2:12 args=["Fatty", "std.prelu
 --> unknown-unused.ozen:2
  | trait Fatty
  | ^~~~~~~~~~~
+error NAM024 reservedName unknown-unused.ozen:3:1-6:2 args=["Bread"]: Bread is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> unknown-unused.ozen:3
+ | ingredient Bread : Grain, Alergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM001 undefined unknown-unused.ozen:3:27-3:41 args=["Alergen", "Allergen"]: Alergen is not defined; did you mean Allergen?
 --> unknown-unused.ozen:3
  | ingredient Bread : Grain, Alergen<wheat> {
@@ -46,5 +50,5 @@ error NAM001 undefined unknown-unused.ozen:32:15-32:19 args=["dise", "dice"]: di
 --> unknown-unused.ozen:32
  |   let cubed = dise(lard)
  |               ^~~~
-result error errors=5 warnings=1 infos=6
+result error errors=6 warnings=1 infos=6
 exit 1

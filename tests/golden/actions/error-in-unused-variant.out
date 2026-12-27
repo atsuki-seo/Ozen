@@ -1,6 +1,10 @@
+info NAM006 localOverride error-in-unused-variant.ozen:1:1-8:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> error-in-unused-variant.ozen:1
+ | action steam(x: Food) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error TYP001 dimension error-in-unused-variant.ozen:6:39-6:42 args=["Mass", "Time"]: The dimensions differ (Mass and Time)
 --> error-in-unused-variant.ozen:6
  |     uses HeatSource<microwave>; takes 3 g
  |                                       ^~~
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,3 +1,7 @@
+info NAM006 localOverride no-typevar.ozen:2:1-4:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> no-typevar.ozen:2
+ | action steam(x: Q<skin: removed>) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 error NAM001 undefined no-typevar.ozen:2:17-2:33 args=["Q", "U"]: Q is not defined; did you mean U?
 --> no-typevar.ozen:2
  | action steam(x: Q<skin: removed>) -> x<doneness: done> {
@@ -18,5 +22,5 @@ info ASM013 callForm no-typevar.ozen:18:12-18:21 args=["blanch(u)", "u |> blanch
 --> no-typevar.ozen:18
  |   let b1 = blanch(u)
  |            ^~~~~~~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=4
 exit 1

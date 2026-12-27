@@ -3,6 +3,10 @@ schedule potatoGratin level=2 cooks=1
   600..1800 (1200) preheat oven#1 to 180 degC unattended [oven#1]
   1800..3300 (3300) %3 bake unattended [oven#1]
   total 3300
+info NAM006 localOverride preheat-lookahead.ozen:6:1-8:2 args=["bake", "std.prelude"]: bake overrides the definition from std.prelude
+--> preheat-lookahead.ozen:6
+ | action bake(x: Food) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM013 callForm preheat-lookahead.ozen:18:18-18:33 args=["prepare(potato)", "potato |> prepare"]: prepare(potato) is written in call form; write potato |> prepare
 --> preheat-lookahead.ozen:18
  |   let prepared = prepare(potato)
@@ -15,5 +19,5 @@ error SAF007 soilServed preheat-lookahead.ozen:19:15-19:29 args=["Potato"]: The 
 --> preheat-lookahead.ozen:19
  |   let baked = bake(prepared)
  |               ^~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

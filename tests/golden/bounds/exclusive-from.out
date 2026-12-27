@@ -1,3 +1,7 @@
+info NAM006 localOverride exclusive-from.ozen:1:1-4:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> exclusive-from.ozen:1
+ | action steam(x: Food, time: Time in 0 s<..) -> x {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath exclusive-from.ozen:5:8-5:17 args=["1 s"]: The critical path is 1 s
 --> exclusive-from.ozen:5
  | recipe hiyayakko {
@@ -14,5 +18,5 @@ info ASM013 callForm exclusive-from.ozen:10:16-10:33 args=["steam(first, 1 s)", 
 --> exclusive-from.ozen:10
  |   let second = steam(first, 1 s)
  |                ^~~~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=3
+result error errors=1 warnings=0 infos=4
 exit 1

@@ -14,6 +14,10 @@ error TYP017 annotationTarget annotation-targets.ozen:21:36-21:47 args=["unatten
 --> annotation-targets.ozen:21
  | rule afterGlaze after Sticky: wash @unattended
  |                                    ^~~~~~~~~~~
+info NAM006 localOverride annotation-targets.ozen:22:1-25:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> annotation-targets.ozen:22
+ | action steam(x: Food, time: Time) -> x<doneness: done> @unattended @source(kitchenNotes) {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath annotation-targets.ozen:37:8-37:19 args=["1440 s"]: The critical path is 1440 s
 --> annotation-targets.ozen:37
  | recipe steamedTaro(servings: Count = 2) @source(kitchenNotes) @vessel(Bowl) @serveWithin(10 min) {
@@ -115,5 +119,5 @@ info SCH009 criticalPath annotation-targets.ozen:64:8-64:18 args=["0 s"]: The cr
  | recipe plainWater {
  |        ^~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=15 warnings=0 infos=14
+result error errors=15 warnings=0 infos=15
 exit 1

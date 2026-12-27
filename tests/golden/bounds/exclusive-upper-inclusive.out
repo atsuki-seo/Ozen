@@ -1,3 +1,7 @@
+info NAM006 localOverride exclusive-upper-inclusive.ozen:1:1-4:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> exclusive-upper-inclusive.ozen:1
+ | action steam(x: Food, time: Time in 0 s<..10 min) -> x {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath exclusive-upper-inclusive.ozen:5:8-5:17 args=["900 s"]: The critical path is 900 s
 --> exclusive-upper-inclusive.ozen:5
  | recipe hiyayakko {
@@ -10,5 +14,5 @@ info ASM013 callForm exclusive-upper-inclusive.ozen:10:16-10:35 args=["steam(fir
 --> exclusive-upper-inclusive.ozen:10
  |   let second = steam(first, 5 min)
  |                ^~~~~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=4
 exit 0

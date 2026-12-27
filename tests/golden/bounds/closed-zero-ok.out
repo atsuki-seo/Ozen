@@ -1,3 +1,7 @@
+info NAM006 localOverride closed-zero-ok.ozen:1:1-4:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> closed-zero-ok.ozen:1
+ | action steam(x: Food, time: Time in 0 s..) -> x {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath closed-zero-ok.ozen:5:8-5:17 args=["0 s"]: The critical path is 0 s
 --> closed-zero-ok.ozen:5
  | recipe hiyayakko {
@@ -6,5 +10,5 @@ info ASM013 callForm closed-zero-ok.ozen:9:17-9:33 args=["steam(tofu, 0 s)", "to
 --> closed-zero-ok.ozen:9
  |   let steamed = steam(tofu, 0 s)
  |                 ^~~~~~~~~~~~~~~~
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0

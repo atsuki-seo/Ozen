@@ -1,3 +1,19 @@
+error NAM024 reservedName allergen-kind-known.ozen:4:1-7:2 args=["Flour"]: Flour is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-kind-known.ozen:4
+ | ingredient Flour : Grain, Allergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error NAM024 reservedName allergen-kind-known.ozen:8:1-11:2 args=["Butter"]: Butter is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-kind-known.ozen:8
+ | ingredient Butter : Dairy, Allergen<milk> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown allergen-kind-known.ozen:18:17-18:35 args=["Flour", "NAM024"]: The safety of Flour cannot be checked because of the error NAM024; fix that error
+--> allergen-kind-known.ozen:18
+ |   ingredients { flour: Flour 100 g, butter: Butter 20 g, custard: Custard 50 g }
+ |                 ^~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown allergen-kind-known.ozen:18:37-18:56 args=["Butter", "NAM024"]: The safety of Butter cannot be checked because of the error NAM024; fix that error
+--> allergen-kind-known.ozen:18
+ |   ingredients { flour: Flour 100 g, butter: Butter 20 g, custard: Custard 50 g }
+ |                                     ^~~~~~~~~~~~~~~~~~~
 info ASM013 callForm allergen-kind-known.ozen:19:15-19:48 args=["combine([flour, butter, custard])", "[flour, butter, custard] |> combine"]: combine([flour, butter, custard]) is written in call form; write [flour, butter, custard] |> combine
 --> allergen-kind-known.ozen:19
  |   let mixed = combine([flour, butter, custard])
@@ -14,8 +30,24 @@ error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=7 warnings=0 infos=1
 exit 1
+error NAM024 reservedName allergen-kind-known.ozen:4:1-7:2 args=["Flour"]: Flour is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-kind-known.ozen:4
+ | ingredient Flour : Grain, Allergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error NAM024 reservedName allergen-kind-known.ozen:8:1-11:2 args=["Butter"]: Butter is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-kind-known.ozen:8
+ | ingredient Butter : Dairy, Allergen<milk> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown allergen-kind-known.ozen:18:17-18:35 args=["Flour", "NAM024"]: The safety of Flour cannot be checked because of the error NAM024; fix that error
+--> allergen-kind-known.ozen:18
+ |   ingredients { flour: Flour 100 g, butter: Butter 20 g, custard: Custard 50 g }
+ |                 ^~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown allergen-kind-known.ozen:18:37-18:56 args=["Butter", "NAM024"]: The safety of Butter cannot be checked because of the error NAM024; fix that error
+--> allergen-kind-known.ozen:18
+ |   ingredients { flour: Flour 100 g, butter: Butter 20 g, custard: Custard 50 g }
+ |                                     ^~~~~~~~~~~~~~~~~~~
 info ASM013 callForm allergen-kind-known.ozen:19:15-19:48 args=["combine([flour, butter, custard])", "[flour, butter, custard] |> combine"]: combine([flour, butter, custard]) is written in call form; write [flour, butter, custard] |> combine
 --> allergen-kind-known.ozen:19
  |   let mixed = combine([flour, butter, custard])
@@ -32,7 +64,7 @@ error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated
 --> allergen-kind-known.ozen:24
  |     plate perPerson on Platter { plated }
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=3 warnings=0 infos=1
+result error errors=7 warnings=0 infos=1
 exit 1
 ir dough
   %1 = in flour : Flour 100 g
@@ -46,10 +78,26 @@ ir lunch
   %4 = op combine %1, %2, %3 : Flour, Butter, Custard -> Mixture<contains Flour, contains Butter, contains Custard> 170 g with Allergen<egg>, Allergen<milk>, Allergen<wheat>, RawEdible [0 s]
   wave 1
   %5 = plate perPerson %4 dish=dough on Platter [hands, Vessel; 18..60 s]
+error NAM024 reservedName allergen-kind-known.ozen:4:1-7:2 args=["Flour"]: Flour is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-kind-known.ozen:4
+ | ingredient Flour : Grain, Allergen<wheat> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error NAM024 reservedName allergen-kind-known.ozen:8:1-11:2 args=["Butter"]: Butter is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+--> allergen-kind-known.ozen:8
+ | ingredient Butter : Dairy, Allergen<milk> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath allergen-kind-known.ozen:17:8-17:13 args=["0 s"]: The critical path is 0 s
 --> allergen-kind-known.ozen:17
  | recipe dough(servings: 1) {
  |        ^~~~~
+error SAF008 safetyUnknown allergen-kind-known.ozen:18:17-18:35 args=["Flour", "NAM024"]: The safety of Flour cannot be checked because of the error NAM024; fix that error
+--> allergen-kind-known.ozen:18
+ |   ingredients { flour: Flour 100 g, butter: Butter 20 g, custard: Custard 50 g }
+ |                 ^~~~~~~~~~~~~~~~~~
+error SAF008 safetyUnknown allergen-kind-known.ozen:18:37-18:56 args=["Butter", "NAM024"]: The safety of Butter cannot be checked because of the error NAM024; fix that error
+--> allergen-kind-known.ozen:18
+ |   ingredients { flour: Flour 100 g, butter: Butter 20 g, custard: Custard 50 g }
+ |                                     ^~~~~~~~~~~~~~~~~~~
 info ASM013 callForm allergen-kind-known.ozen:19:15-19:48 args=["combine([flour, butter, custard])", "[flour, butter, custard] |> combine"]: combine([flour, butter, custard]) is written in call form; write [flour, butter, custard] |> combine
 --> allergen-kind-known.ozen:19
  |   let mixed = combine([flour, butter, custard])
@@ -58,5 +106,5 @@ info SCH009 criticalPath allergen-kind-known.ozen:21:6-21:11 args=["60 s"]: The 
 --> allergen-kind-known.ozen:21
  | menu lunch(people: 1) {
  |      ^~~~~
-result ok errors=0 warnings=0 infos=3
-exit 0
+result error errors=4 warnings=0 infos=3
+exit 1

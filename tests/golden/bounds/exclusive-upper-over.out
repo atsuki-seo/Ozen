@@ -1,3 +1,7 @@
+info NAM006 localOverride exclusive-upper-over.ozen:1:1-4:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> exclusive-upper-over.ozen:1
+ | action steam(x: Food, time: Time in 0 s<..10 min) -> x {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath exclusive-upper-over.ozen:5:8-5:17 args=["660 s"]: The critical path is 660 s
 --> exclusive-upper-over.ozen:5
  | recipe hiyayakko {
@@ -10,5 +14,5 @@ error TYP012 rangeViolation exclusive-upper-over.ozen:9:29-9:35 args=["time", "1
 --> exclusive-upper-over.ozen:9
  |   let steamed = steam(tofu, 11 min)
  |                             ^~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

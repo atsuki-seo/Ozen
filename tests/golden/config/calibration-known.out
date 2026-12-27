@@ -2,6 +2,10 @@ schedule bakedPotato level=2 cooks=1
   0..1320 (1320) %2 bake unattended [oven#1]
   1320..1500 (1500) %3 reheat unattended [microwave#1]
   total 1500
+info NAM006 localOverride calibration-known.ozen:2:1-5:2 args=["bake", "std.prelude"]: bake overrides the definition from std.prelude
+--> calibration-known.ozen:2
+ | action bake(x: Food) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info ASM013 callForm calibration-known.ozen:26:15-26:27 args=["bake(potato)", "potato |> bake"]: bake(potato) is written in call form; write potato |> bake
 --> calibration-known.ozen:26
  |   let baked = bake(potato)
@@ -14,5 +18,5 @@ error SAF007 soilServed calibration-known.ozen:27:16-27:29 args=["Potato"]: The 
 --> calibration-known.ozen:27
  |   let warmed = reheat(baked)
  |                ^~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=3
 exit 1

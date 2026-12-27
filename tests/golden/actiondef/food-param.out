@@ -9,6 +9,10 @@ recipe steamed
   %5 = steam(potato) : Potato<doneness: done, surface has soil> 1 pcs
   %6 = combine([%2, %4, %5]) : Mixture<contains Onion<doneness: done, skin: removed>, contains Carrot<doneness: done, skin: removed>, contains Potato<doneness: done, surface has soil>> 430..620 g
   %7 = simmer(%6, 300 s) : Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Carrot<doneness: done, skin: removed, temp: hot>, contains Potato<doneness: done, surface has soil, temp: hot>> 430..620 g
+info NAM006 localOverride food-param.ozen:2:1-4:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> food-param.ozen:2
+ | action steam(x: Food<skin: removed>) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath food-param.ozen:5:8-5:15 args=["540 s"]: The critical path is 540 s
 --> food-param.ozen:5
  | recipe steamed {
@@ -29,5 +33,5 @@ error SAF007 soilServed food-param.ozen:14:13-14:40 args=["Potato"]: The Potato 
 --> food-param.ozen:14
  |   let all = simmer([a1, a2, a3], 5 min)
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=4
 exit 1

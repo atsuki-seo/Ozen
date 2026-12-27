@@ -1,3 +1,7 @@
+info NAM006 localOverride exclusive-interval.ozen:1:1-4:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> exclusive-interval.ozen:1
+ | action steam(x: Food, time: Time in 0 s<..) -> x {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 info SCH009 criticalPath exclusive-interval.ozen:5:8-5:17 args=["240 s"]: The critical path is 240 s
 --> exclusive-interval.ozen:5
  | recipe hiyayakko {
@@ -18,5 +22,5 @@ error TYP012 rangeViolation exclusive-interval.ozen:10:30-10:43 args=["time", "-
 --> exclusive-interval.ozen:10
  |   let again = steam(steamed, -1 min..2 min)
  |                              ^~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=3
+result error errors=2 warnings=0 infos=4
 exit 1

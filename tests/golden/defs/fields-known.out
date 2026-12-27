@@ -6,6 +6,10 @@ warning EST003 unknownEstimatesField fields-known.ozen:46:9-46:15 args=["ingredi
 --> fields-known.ozen:46
  |         direct: 4..6 min
  |         ^~~~~~
+info NAM006 localOverride fields-known.ozen:98:1-104:2 args=["steam", "std.prelude"]: steam overrides the definition from std.prelude
+--> fields-known.ozen:98
+ | action steam(x: Food) -> x<doneness: done> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=2 infos=0
+result ok errors=0 warnings=2 infos=1
 exit 0

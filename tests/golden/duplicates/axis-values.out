@@ -2,7 +2,11 @@ error NAM014 duplicateArgument axis-values.ozen:3:37-3:41 args=["crust", "soft"]
 --> axis-values.ozen:3
  | axis crust : ordered { soft, crisp, soft }
  |                                     ^~~~
-result error errors=1 warnings=0 infos=0
+info NAM006 localOverride axis-values.ozen:4:1-7:2 args=["bake", "std.prelude"]: bake overrides the definition from std.prelude
+--> axis-values.ozen:4
+ | action bake(x: Food) -> x<crust: crisp> {
+ | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+result error errors=1 warnings=0 infos=1
 exit 1
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["axis-values.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":3,"column":37},"end":{"line":3,"column":41}},"args":["crust","soft"],"related":[],"fixes":[]}]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["axis-values.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":1},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":3,"column":37},"end":{"line":3,"column":41}},"args":["crust","soft"],"related":[],"fixes":[]},{"code":"NAM006","name":"localOverride","category":"NAM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":4,"column":1},"end":{"line":7,"column":2}},"args":["bake","std.prelude"],"related":[],"fixes":[]}]}
 exit 1
