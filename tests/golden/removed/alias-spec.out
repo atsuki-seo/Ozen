@@ -1,18 +1,12 @@
-error SYN018 removedSyntax alias-spec.ozen:2:19-2:26 args=["alias of a mixture", "dish"]: { $arg2 ->
-    [none] alias of a mixture is no longer part of the language, and nothing replaces it
-   *[other] alias of a mixture is no longer part of the language; use dish instead
+error SYN018 removedSyntax alias-spec.ozen:2:19-2:26 args=["alias of a mixture", "dish"]: alias of a mixture is no longer part of the language; use dish instead
 --> alias-spec.ozen:2
  | alias OnionSoup = Mixture<contains Onion<form: pieces, doneness: done>>
  |                   ^~~~~~~
-error SYN018 removedSyntax alias-spec.ozen:3:23-3:31 args=["alias of a mixture", "dish"]: { $arg2 ->
-    [none] alias of a mixture is no longer part of the language, and nothing replaces it
-   *[other] alias of a mixture is no longer part of the language; use dish instead
+error SYN018 removedSyntax alias-spec.ozen:3:23-3:31 args=["alias of a mixture", "dish"]: alias of a mixture is no longer part of the language; use dish instead
 --> alias-spec.ozen:3
  | local alias Layered = Assembly<contains Rice>
  |                       ^~~~~~~~
-error SYN018 removedSyntax alias-spec.ozen:4:23-4:30 args=["alias of a mixture", "dish"]: { $arg2 ->
-    [none] alias of a mixture is no longer part of the language, and nothing replaces it
-   *[other] alias of a mixture is no longer part of the language; use dish instead
+error SYN018 removedSyntax alias-spec.ozen:4:23-4:30 args=["alias of a mixture", "dish"]: alias of a mixture is no longer part of the language; use dish instead
 --> alias-spec.ozen:4
  | alias Either = Pork | Mixture<contains Onion>
  |                       ^~~~~~~

@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-any-use.ozen:2:35-2:41 args=["before any use", "wash"]: { $arg2 ->
-    [none] before any use is no longer part of the language, and nothing replaces it
-   *[other] before any use is no longer part of the language; use wash instead
+error SYN018 removedSyntax word-any-use.ozen:2:35-2:41 args=["before any use", "wash"]: before any use is no longer part of the language; use wash instead
 --> word-any-use.ozen:2
  | rule afterMeat after Hazard: wash before any use, none before sameFoodSameState
  |                                   ^~~~~~

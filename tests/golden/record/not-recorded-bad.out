@@ -2,25 +2,15 @@ info SCH009 criticalPath not-recorded-bad.ozen:5:8-5:13 args=["300 s"]: The crit
 --> not-recorded-bad.ozen:5
  | recipe broth(servings: 1)
  |        ^~~~~
-error TYP025 recordMark not-recorded-bad.ozen:8:3-8:40 args=["notRecorded", "kind"]: The kind of @{ $arg1 
+error TYP025 recordMark not-recorded-bad.ozen:8:3-8:40 args=["notRecorded", "kind"]: The kind of @notRecorded is missing or unknown
 --> not-recorded-bad.ozen:8
  |   @notRecorded(note: 1, kind: anecdote)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP025 recordMark not-recorded-bad.ozen:9:3-9:24 args=["notRecorded", "kind"]: The kind of @{ $arg1 
+error TYP025 recordMark not-recorded-bad.ozen:9:3-9:24 args=["notRecorded", "kind"]: The kind of @notRecorded is missing or unknown
 --> not-recorded-bad.ozen:9
  |   @notRecorded(note: 2)
  |   ^~~~~~~~~~~~~~~~~~~~~
-error TYP025 recordMark not-recorded-bad.ozen:10:3-10:37 args=["notRecorded", "reason"]: { $arg2 ->
-    [kind] The kind of @notRecorded is missing or unknown
-    [reason] @notRecorded needs a reason
-    [target] @notRecorded cannot be written here
-    [duplicate] @notRecorded is written twice
-    [amount] @notRecorded needs a written number or range as the amount
-    [split] @notRecorded(split) needs another ingredient line with the same position
-    [part] @notRecorded names an unknown part of the source
-    [number] @notRecorded has a line number that is not valid
-    [range] @notRecorded has a range whose first number is larger than its second
-   *[value] The value of notRecorded must be on or off
+error TYP025 recordMark not-recorded-bad.ozen:10:3-10:37 args=["notRecorded", "reason"]: @notRecorded needs a reason
 --> not-recorded-bad.ozen:10
  |   @notRecorded(note: 3, kind: other) {
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

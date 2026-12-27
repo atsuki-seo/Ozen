@@ -14,9 +14,7 @@ info SCH009 criticalPath serve-frozen.ozen:17:6-17:13 args=["420 s"]: The critic
 --> serve-frozen.ozen:17
  | menu dessert {
  |      ^~~~~~~
-error TYP042 serveTemperature serve-frozen.ozen:22:36-22:46 args=["chilledOne", "frozen", "chilled", "food"]: { $arg4 ->
-    [annotation] chilledOne is to be served frozen by its dish, but an annotation of its plate holds it chilled; remove the annotation, or write the one that agrees with the dish
-   *[food] chilledOne is to be served frozen by its dish, but a food in it is chilled; chill or freeze it before plating
+error TYP042 serveTemperature serve-frozen.ozen:22:36-22:46 args=["chilledOne", "frozen", "chilled", "food"]: chilledOne is to be served frozen by its dish, but a food in it is chilled; chill or freeze it before plating
 --> serve-frozen.ozen:22
  |     plate perPerson on SmallBowl { chilledOne }
  |                                    ^~~~~~~~~~

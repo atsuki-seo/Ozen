@@ -16,7 +16,7 @@ info ASM013 callForm count-options.ozen:9:16-9:43 args=["cookRice(soaked, riceWa
 --> count-options.ozen:9
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen count-options.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen count-options.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> count-options.ozen:9
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

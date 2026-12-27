@@ -4,3 +4,6 @@
 # saying why the test passes at its own commit. `check-red-first.sh --lint` (G-REPO-EXCEPTIONS) refuses another form
 # and fails on a stale line: one whose commit adds no expectation, or is an ancestor of the newest v* tag that is an
 # ancestor of HEAD, so the commit after a release tag removes the lines the tag made stale.
+44f4bfb40221e154782c55cbd55ae9963145f776 cannot fail first because the new fix tests already passed on the rewritten diagnostic shape
+a4e67001e11e2e4d6822e244fe25938a27bb9490 cannot fail first because the new flag cases already matched the landed language and help text
+89adac053e4d6ee0be3f58e0e3721f1b14d8b6e6 cannot fail first because the hole watch diff and new tests already passed on the implementation commit

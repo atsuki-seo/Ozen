@@ -1,18 +1,12 @@
-error SYN018 removedSyntax heating-forms.ozen:4:14-4:21 args=["heating()", "until:"]: { $arg2 ->
-    [none] heating() is no longer part of the language, and nothing replaces it
-   *[other] heating() is no longer part of the language; use until: instead
+error SYN018 removedSyntax heating-forms.ozen:4:14-4:21 args=["heating()", "until:"]: heating() is no longer part of the language; use until: instead
 --> heating-forms.ozen:4
  |   takes x |> heating(simmer, 2)
  |              ^~~~~~~
-error SYN018 removedSyntax heating-forms.ozen:12:14-12:21 args=["heating()", "until:"]: { $arg2 ->
-    [none] heating() is no longer part of the language, and nothing replaces it
-   *[other] heating() is no longer part of the language; use until: instead
+error SYN018 removedSyntax heating-forms.ozen:12:14-12:21 args=["heating()", "until:"]: heating() is no longer part of the language; use until: instead
 --> heating-forms.ozen:12
  |   let time = heating(stewed, simmer, 1)
  |              ^~~~~~~
-error SYN018 removedSyntax heating-forms.ozen:13:26-13:33 args=["heating()", "until:"]: { $arg2 ->
-    [none] heating() is no longer part of the language, and nothing replaces it
-   *[other] heating() is no longer part of the language; use until: instead
+error SYN018 removedSyntax heating-forms.ozen:13:26-13:33 args=["heating()", "until:"]: heating() is no longer part of the language; use until: instead
 --> heating-forms.ozen:13
  |   let warmed = stewed |> heating
  |                          ^~~~~~~

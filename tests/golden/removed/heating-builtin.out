@@ -1,6 +1,4 @@
-error SYN018 removedSyntax heating-builtin.ozen:4:9-4:16 args=["heating()", "until:"]: { $arg2 ->
-    [none] heating() is no longer part of the language, and nothing replaces it
-   *[other] heating() is no longer part of the language; use until: instead
+error SYN018 removedSyntax heating-builtin.ozen:4:9-4:16 args=["heating()", "until:"]: heating() is no longer part of the language; use until: instead
 --> heating-builtin.ozen:4
  |   takes heating(x, simmer, 2)
  |         ^~~~~~~

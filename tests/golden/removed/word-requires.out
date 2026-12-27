@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-requires.ozen:2:20-2:28 args=["requires", "uses"]: { $arg2 ->
-    [none] requires is no longer part of the language, and nothing replaces it
-   *[other] requires is no longer part of the language; use uses instead
+error SYN018 removedSyntax word-requires.ozen:2:20-2:28 args=["requires", "uses"]: requires is no longer part of the language; use uses instead
 --> word-requires.ozen:2
  | recipe onionGratin requires Oven {
  |                    ^~~~~~~~

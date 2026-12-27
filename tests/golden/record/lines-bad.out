@@ -2,31 +2,11 @@ info SCH009 criticalPath lines-bad.ozen:5:8-5:13 args=["300 s"]: The critical pa
 --> lines-bad.ozen:5
  | recipe broth(servings: 1)
  |        ^~~~~
-error TYP025 recordMark lines-bad.ozen:7:46-7:54 args=["lines", "part"]: { $arg2 ->
-    [kind] The kind of @lines is missing or unknown
-    [reason] @lines needs a reason
-    [target] @lines cannot be written here
-    [duplicate] @lines is written twice
-    [amount] @lines needs a written number or range as the amount
-    [split] @lines(split) needs another ingredient line with the same position
-    [part] @lines names an unknown part of the source
-    [number] @lines has a line number that is not valid
-    [range] @lines has a range whose first number is larger than its second
-   *[value] The value of lines must be on or off
+error TYP025 recordMark lines-bad.ozen:7:46-7:54 args=["lines", "part"]: @lines names an unknown part of the source
 --> lines-bad.ozen:7
  |   @lines(heading: 1, ingredient: 1, step: 1, steps: 2, note: -1)
  |                                              ^~~~~~~~
-error TYP025 recordMark lines-bad.ozen:7:62-7:64 args=["lines", "number"]: { $arg2 ->
-    [kind] The kind of @lines is missing or unknown
-    [reason] @lines needs a reason
-    [target] @lines cannot be written here
-    [duplicate] @lines is written twice
-    [amount] @lines needs a written number or range as the amount
-    [split] @lines(split) needs another ingredient line with the same position
-    [part] @lines names an unknown part of the source
-    [number] @lines has a line number that is not valid
-    [range] @lines has a range whose first number is larger than its second
-   *[value] The value of lines must be on or off
+error TYP025 recordMark lines-bad.ozen:7:62-7:64 args=["lines", "number"]: @lines has a line number that is not valid
 --> lines-bad.ozen:7
  |   @lines(heading: 1, ingredient: 1, step: 1, steps: 2, note: -1)
  |                                                              ^~
@@ -34,17 +14,7 @@ error NAM014 duplicateArgument lines-bad.ozen:8:3-8:20 args=["broth", "lines"]: 
 --> lines-bad.ozen:8
  |   @lines(note: 1.5) {
  |   ^~~~~~~~~~~~~~~~~
-error TYP025 recordMark lines-bad.ozen:8:16-8:19 args=["lines", "number"]: { $arg2 ->
-    [kind] The kind of @lines is missing or unknown
-    [reason] @lines needs a reason
-    [target] @lines cannot be written here
-    [duplicate] @lines is written twice
-    [amount] @lines needs a written number or range as the amount
-    [split] @lines(split) needs another ingredient line with the same position
-    [part] @lines names an unknown part of the source
-    [number] @lines has a line number that is not valid
-    [range] @lines has a range whose first number is larger than its second
-   *[value] The value of lines must be on or off
+error TYP025 recordMark lines-bad.ozen:8:16-8:19 args=["lines", "number"]: @lines has a line number that is not valid
 --> lines-bad.ozen:8
  |   @lines(note: 1.5) {
  |                ^~~

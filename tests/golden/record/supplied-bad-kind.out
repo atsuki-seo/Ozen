@@ -6,7 +6,7 @@ error REC004 positionMissing supplied-bad-kind.ozen:8:5-8:75 args=["salt"]: salt
 --> supplied-bad-kind.ozen:8
  |     salt: Salt 1 g @supplied(guess, reason: "the source does not list it")
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP025 recordMark supplied-bad-kind.ozen:8:20-8:75 args=["supplied", "kind"]: The kind of @{ $arg1 
+error TYP025 recordMark supplied-bad-kind.ozen:8:20-8:75 args=["supplied", "kind"]: The kind of @supplied is missing or unknown
 --> supplied-bad-kind.ozen:8
  |     salt: Salt 1 g @supplied(guess, reason: "the source does not list it")
  |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

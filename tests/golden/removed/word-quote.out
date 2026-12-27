@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-quote.ozen:6:3-6:8 args=["quote", "action with steps"]: { $arg2 ->
-    [none] quote is no longer part of the language, and nothing replaces it
-   *[other] quote is no longer part of the language; use action with steps instead
+error SYN018 removedSyntax word-quote.ozen:6:3-6:8 args=["quote", "action with steps"]: quote is no longer part of the language; use action with steps instead
 --> word-quote.ozen:6
  |   quote {
  |   ^~~~~

@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-where.ozen:2:40-2:45 args=["where", "Food<Trait>"]: { $arg2 ->
-    [none] where is no longer part of the language, and nothing replaces it
-   *[other] where is no longer part of the language; use Food<Trait> instead
+error SYN018 removedSyntax word-where.ozen:2:40-2:45 args=["where", "Food<Trait>"]: where is no longer part of the language; use Food<Trait> instead
 --> word-where.ozen:2
  | action stew(x: T) -> T<doneness: done> where T: Vegetable {
  |                                        ^~~~~

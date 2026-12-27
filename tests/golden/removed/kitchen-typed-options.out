@@ -1,12 +1,8 @@
-error SYN018 removedSyntax kitchen-typed-options.ozen:8:1-8:8 args=["kitchen : Options", "options"]: { $arg2 ->
-    [none] kitchen : Options is no longer part of the language, and nothing replaces it
-   *[other] kitchen : Options is no longer part of the language; use options instead
+error SYN018 removedSyntax kitchen-typed-options.ozen:8:1-8:8 args=["kitchen : Options", "options"]: kitchen : Options is no longer part of the language; use options instead
 --> kitchen-typed-options.ozen:8
  | kitchen today : MyOptions {
  | ^~~~~~~
-error SYN018 removedSyntax kitchen-typed-options.ozen:11:7-11:14 args=["kitchen : Options", "options"]: { $arg2 ->
-    [none] kitchen : Options is no longer part of the language, and nothing replaces it
-   *[other] kitchen : Options is no longer part of the language; use options instead
+error SYN018 removedSyntax kitchen-typed-options.ozen:11:7-11:14 args=["kitchen : Options", "options"]: kitchen : Options is no longer part of the language; use options instead
 --> kitchen-typed-options.ozen:11
  | local kitchen later : MoreOptions {
  |       ^~~~~~~

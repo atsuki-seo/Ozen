@@ -2,7 +2,7 @@ info SCH009 criticalPath choose-word.ozen:2:8-2:19 args=["3000 s"]: The critical
 --> choose-word.ozen:2
  | recipe steamedRice {
  |        ^~~~~~~~~~~
-info SCH003 variantChosen choose-word.ozen:7:16-7:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen choose-word.ozen:7:16-7:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> choose-word.ozen:7
  |   let cooked = rice |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

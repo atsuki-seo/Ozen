@@ -2,9 +2,7 @@ info SCH009 criticalPath concentration-trait.ozen:8:8-8:12 args=["0 s"]: The cri
 --> concentration-trait.ozen:8
  | recipe soup -> MisoSoup {
  |        ^~~~
-error TYP041 concentrationMismatch concentration-trait.ozen:8:16-8:24 args=["soup", "Salt", "1..2 %", "0.709..0.712 %", "definite"]: { $arg5 ->
-    [possible] In soup, the share of Salt by mass is 0.709..0.712 %, which may fall outside the dish's 1..2 %; narrow the amounts, or widen the range
-   *[definite] In soup, the share of Salt by mass is 0.709..0.712 %, not within the dish's 1..2 %; change the amounts or the range
+error TYP041 concentrationMismatch concentration-trait.ozen:8:16-8:24 args=["soup", "Salt", "1..2 %", "0.709..0.712 %", "definite"]: In soup, the share of Salt by mass is 0.709..0.712 %, not within the dish's 1..2 %; change the amounts or the range
 --> concentration-trait.ozen:8
  | recipe soup -> MisoSoup {
  |                ^~~~~~~~

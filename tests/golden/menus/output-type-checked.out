@@ -2,7 +2,7 @@ info SCH009 criticalPath output-type-checked.ozen:1:8-1:19 args=["3000 s"]: The 
 --> output-type-checked.ozen:1
  | recipe cookedGohan -> CookedRice {
  |        ^~~~~~~~~~~
-info SCH003 variantChosen output-type-checked.ozen:3:16-3:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen output-type-checked.ozen:3:16-3:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> output-type-checked.ozen:3
  |   let cooked = rice |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -30,7 +30,7 @@ error TYP019 outputMismatch output-type-checked.ozen:9:21-9:26 args=["wrongName"
 --> output-type-checked.ozen:9
  | recipe wrongName -> Water {
  |                     ^~~~~
-info SCH003 variantChosen output-type-checked.ozen:11:16-11:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen output-type-checked.ozen:11:16-11:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> output-type-checked.ozen:11
  |   let cooked = rice |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

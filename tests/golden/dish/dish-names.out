@@ -30,9 +30,7 @@ error TYP026 containsMismatch dish-names.ozen:15:42-15:46 args=["pair", "contain
 --> dish-names.ozen:15
  | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
  |                                          ^~~~
-error TYP041 concentrationMismatch dish-names.ozen:15:42-15:46 args=["pair", "Salt", "0.5..1.2 %", "0 %", "definite"] via dish-names.ozen:20:30-20:51: { $arg5 ->
-    [possible] In pair, the share of Salt by mass is 0 %, which may fall outside the dish's 0.5..1.2 %; narrow the amounts, or widen the range
-   *[definite] In pair, the share of Salt by mass is 0 %, not within the dish's 0.5..1.2 %; change the amounts or the range
+error TYP041 concentrationMismatch dish-names.ozen:15:42-15:46 args=["pair", "Salt", "0.5..1.2 %", "0 %", "definite"] via dish-names.ozen:20:30-20:51: In pair, the share of Salt by mass is 0 %, not within the dish's 0.5..1.2 %; change the amounts or the range
 --> dish-names.ozen:15
  | recipe pair(fish: Buri, servings: 2) -> (Soup, Buri<collar>) {
  |                                          ^~~~

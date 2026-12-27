@@ -20,7 +20,7 @@ info ASM013 callForm precedence.ozen:7:16-7:43 args=["cookRice(soaked, riceWater
 --> precedence.ozen:7
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen precedence.ozen:7:16-7:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen precedence.ozen:7:16-7:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> precedence.ozen:7
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

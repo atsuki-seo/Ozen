@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-uses-for.ozen:3:14-3:17 args=["uses for", "takes"]: { $arg2 ->
-    [none] uses for is no longer part of the language, and nothing replaces it
-   *[other] uses for is no longer part of the language; use takes instead
+error SYN018 removedSyntax word-uses-for.ozen:3:14-3:17 args=["uses for", "takes"]: uses for is no longer part of the language; use takes instead
 --> word-uses-for.ozen:3
  |   uses hands for 2 min
  |              ^~~

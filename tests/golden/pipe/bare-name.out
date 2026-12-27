@@ -16,7 +16,7 @@ info ASM013 callForm bare-name.ozen:6:16-6:43 args=["cookRice(soaked, riceWater)
 --> bare-name.ozen:6
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen bare-name.ozen:6:16-6:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen bare-name.ozen:6:16-6:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> bare-name.ozen:6
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

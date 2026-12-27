@@ -22,7 +22,7 @@ info ASM013 callForm unused-in-make.ozen:10:16-10:43 args=["cookRice(soaked, ric
 --> unused-in-make.ozen:10
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen unused-in-make.ozen:10:16-10:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen unused-in-make.ozen:10:16-10:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> unused-in-make.ozen:10
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-kitchen-options.ozen:2:1-2:8 args=["kitchen : Options", "options"]: { $arg2 ->
-    [none] kitchen : Options is no longer part of the language, and nothing replaces it
-   *[other] kitchen : Options is no longer part of the language; use options instead
+error SYN018 removedSyntax word-kitchen-options.ozen:2:1-2:8 args=["kitchen : Options", "options"]: kitchen : Options is no longer part of the language; use options instead
 --> word-kitchen-options.ozen:2
  | kitchen today : Options {
  | ^~~~~~~

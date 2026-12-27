@@ -18,7 +18,7 @@ info ASM013 callForm reach-whip.ozen:16:16-16:51 args=["cookRice([soaked, salt],
 --> reach-whip.ozen:16
  |   let cooked = cookRice([soaked, salt], riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen reach-whip.ozen:16:16-16:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen reach-whip.ozen:16:16-16:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> reach-whip.ozen:16
  |   let cooked = cookRice([soaked, salt], riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -38,7 +38,7 @@ info ASM013 callForm reach-whip.ozen:26:16-26:43 args=["cookRice(salted, riceWat
 --> reach-whip.ozen:26
  |   let cooked = cookRice(salted, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen reach-whip.ozen:26:16-26:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen reach-whip.ozen:26:16-26:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> reach-whip.ozen:26
  |   let cooked = cookRice(salted, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -54,7 +54,7 @@ info ASM013 callForm reach-whip.ozen:34:16-34:50 args=["cookRice([salt, sugar], 
 --> reach-whip.ozen:34
  |   let cooked = cookRice([salt, sugar], riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen reach-whip.ozen:34:16-34:50 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen reach-whip.ozen:34:16-34:50 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> reach-whip.ozen:34
  |   let cooked = cookRice([salt, sugar], riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

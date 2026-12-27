@@ -14,19 +14,19 @@ info SCH009 criticalPath serve-annotation.ozen:20:6-20:12 args=["2220 s"]: The c
 --> serve-annotation.ozen:20
  | menu dinner {
  |      ^~~~~~
-error TYP042 serveTemperature serve-annotation.ozen:29:50-29:57 args=["frozenPlate", "chilled", "frozen", "annotation"]: { $arg1 
+error TYP042 serveTemperature serve-annotation.ozen:29:50-29:57 args=["frozenPlate", "chilled", "frozen", "annotation"]: frozenPlate is to be served chilled by its dish, but an annotation of its plate holds it frozen; remove the annotation, or write the one that agrees with the dish
 --> serve-annotation.ozen:29
  |     plate perPerson on SmallBowl { frozenPlate } @frozen
  |                                                  ^~~~~~~
-error TYP042 serveTemperature serve-annotation.ozen:30:48-30:68 args=["warmPlate", "chilled", "warm", "annotation"]: { $arg1 
+error TYP042 serveTemperature serve-annotation.ozen:30:48-30:68 args=["warmPlate", "chilled", "warm", "annotation"]: warmPlate is to be served chilled by its dish, but an annotation of its plate holds it warm; remove the annotation, or write the one that agrees with the dish
 --> serve-annotation.ozen:30
  |     plate perPerson on SmallBowl { warmPlate } @keepWarm(on: Stove)
  |                                                ^~~~~~~~~~~~~~~~~~~~
-error TYP042 serveTemperature serve-annotation.ozen:33:47-33:54 args=["frozenItem", "chilled", "frozen", "annotation"]: { $arg1 
+error TYP042 serveTemperature serve-annotation.ozen:33:47-33:54 args=["frozenItem", "chilled", "frozen", "annotation"]: frozenItem is to be served chilled by its dish, but an annotation of its plate holds it frozen; remove the annotation, or write the one that agrees with the dish
 --> serve-annotation.ozen:33
  |     plate perPerson on SmallBowl { frozenItem @frozen }
  |                                               ^~~~~~~
-error TYP042 serveTemperature serve-annotation.ozen:34:49-34:57 args=["chilledIce", "frozen", "chilled", "annotation"]: { $arg1 
+error TYP042 serveTemperature serve-annotation.ozen:34:49-34:57 args=["chilledIce", "frozen", "chilled", "annotation"]: chilledIce is to be served frozen by its dish, but an annotation of its plate holds it chilled; remove the annotation, or write the one that agrees with the dish
 --> serve-annotation.ozen:34
  |     plate perPerson on SmallBowl { chilledIce } @chilled
  |                                                 ^~~~~~~~

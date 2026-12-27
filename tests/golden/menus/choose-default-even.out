@@ -19,7 +19,7 @@ info ASM013 callForm choose-default-even.ozen:5:16-5:43 args=["cookRice(soaked, 
 --> choose-default-even.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen choose-default-even.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen choose-default-even.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> choose-default-even.ozen:5
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

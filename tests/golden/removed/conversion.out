@@ -11,15 +11,11 @@ recipe mochi
   %2 = pound(%1) : RiceCake 300 g
   serve main
     plate perPerson on FlatPlate { %2 }
-error SYN018 removedSyntax conversion.ozen:6:26-6:34 args=["conversion of one food", "alias of a state"]: { $arg2 ->
-    [none] conversion of one food is no longer part of the language, and nothing replaces it
-   *[other] conversion of one food is no longer part of the language; use alias of a state instead
+error SYN018 removedSyntax conversion.ozen:6:26-6:34 args=["conversion of one food", "alias of a state"]: conversion of one food is no longer part of the language; use alias of a state instead
 --> conversion.ozen:6
  | action pound(x: Food) -> RiceCake {
  |                          ^~~~~~~~
-error SYN018 removedSyntax conversion.ozen:10:30-10:40 args=["conversion of one food", "alias of a state"]: { $arg2 ->
-    [none] conversion of one food is no longer part of the language, and nothing replaces it
-   *[other] conversion of one food is no longer part of the language; use alias of a state instead
+error SYN018 removedSyntax conversion.ozen:10:30-10:40 args=["conversion of one food", "alias of a state"]: conversion of one food is no longer part of the language; use alias of a state instead
 --> conversion.ozen:10
  | action pressRice(x: Food) -> CookedRice {
  |                              ^~~~~~~~~~
@@ -27,7 +23,7 @@ info SCH009 criticalPath conversion.ozen:14:8-14:13 args=["3060 s"]: The critica
 --> conversion.ozen:14
  | recipe gohan {
  |        ^~~~~
-info SCH003 variantChosen conversion.ozen:19:16-19:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen conversion.ozen:19:16-19:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> conversion.ozen:19
  |   let cooked = rice |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

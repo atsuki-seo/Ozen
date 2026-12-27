@@ -2,17 +2,7 @@ info SCH009 criticalPath supplied-amount-range.ozen:5:8-5:13 args=["420 s"]: The
 --> supplied-amount-range.ozen:5
  | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 1) {
  |        ^~~~~
-error TYP025 recordMark supplied-amount-range.ozen:9:54-9:90 args=["supplied", "amount"]: { $arg2 ->
-    [kind] The kind of @supplied is missing or unknown
-    [reason] @supplied needs a reason
-    [target] @supplied cannot be written here
-    [duplicate] @supplied is written twice
-    [amount] @supplied needs a written number or range as the amount
-    [split] @supplied(split) needs another ingredient line with the same position
-    [part] @supplied names an unknown part of the source
-    [number] @supplied has a line number that is not valid
-    [range] @supplied has a range whose first number is larger than its second
-   *[value] The value of supplied must be on or off
+error TYP025 recordMark supplied-amount-range.ozen:9:54-9:90 args=["supplied", "amount"]: @supplied needs a written number or range as the amount
 --> supplied-amount-range.ozen:9
  |     pepper: Pepper [unstated] @source(ingredient: 2) @supplied(split, reason: "the rest")
  |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -10,7 +10,7 @@ info ASM013 callForm variant-earliest.ozen:15:16-15:43 args=["cookRice(soaked, r
 --> variant-earliest.ozen:15
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen variant-earliest.ozen:15:16-15:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen variant-earliest.ozen:15:16-15:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> variant-earliest.ozen:15
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

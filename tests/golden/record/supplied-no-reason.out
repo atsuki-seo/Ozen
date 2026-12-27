@@ -6,17 +6,7 @@ error REC004 positionMissing supplied-no-reason.ozen:8:5-8:41 args=["salt"]: sal
 --> supplied-no-reason.ozen:8
  |     salt: Salt 1 g @supplied(ingredient)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP025 recordMark supplied-no-reason.ozen:8:20-8:41 args=["supplied", "reason"]: { $arg2 ->
-    [kind] The kind of @supplied is missing or unknown
-    [reason] @supplied needs a reason
-    [target] @supplied cannot be written here
-    [duplicate] @supplied is written twice
-    [amount] @supplied needs a written number or range as the amount
-    [split] @supplied(split) needs another ingredient line with the same position
-    [part] @supplied names an unknown part of the source
-    [number] @supplied has a line number that is not valid
-    [range] @supplied has a range whose first number is larger than its second
-   *[value] The value of supplied must be on or off
+error TYP025 recordMark supplied-no-reason.ozen:8:20-8:41 args=["supplied", "reason"]: @supplied needs a reason
 --> supplied-no-reason.ozen:8
  |     salt: Salt 1 g @supplied(ingredient)
  |                    ^~~~~~~~~~~~~~~~~~~~~
@@ -24,17 +14,7 @@ error REC004 positionMissing supplied-no-reason.ozen:9:5-9:57 args=["pepper"]: p
 --> supplied-no-reason.ozen:9
  |     pepper: Pepper 1 g @supplied(ingredient, reason: "")
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP025 recordMark supplied-no-reason.ozen:9:24-9:57 args=["supplied", "reason"]: { $arg2 ->
-    [kind] The kind of @supplied is missing or unknown
-    [reason] @supplied needs a reason
-    [target] @supplied cannot be written here
-    [duplicate] @supplied is written twice
-    [amount] @supplied needs a written number or range as the amount
-    [split] @supplied(split) needs another ingredient line with the same position
-    [part] @supplied names an unknown part of the source
-    [number] @supplied has a line number that is not valid
-    [range] @supplied has a range whose first number is larger than its second
-   *[value] The value of supplied must be on or off
+error TYP025 recordMark supplied-no-reason.ozen:9:24-9:57 args=["supplied", "reason"]: @supplied needs a reason
 --> supplied-no-reason.ozen:9
  |     pepper: Pepper 1 g @supplied(ingredient, reason: "")
  |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

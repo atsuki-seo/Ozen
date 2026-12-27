@@ -42,21 +42,15 @@ info SCH009 criticalPath serve-chilled.ozen:46:6-46:11 args=["2220 s"]: The crit
 --> serve-chilled.ozen:46
  | menu lunch {
  |      ^~~~~
-error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room", "food"]: { $arg4 ->
-    [annotation] raw is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
-   *[food] raw is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
+error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room", "food"]: raw is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
 --> serve-chilled.ozen:53
  |     plate perPerson on FlatPlate { raw }
  |                                    ^~~
-error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room", "food"]: { $arg4 ->
-    [annotation] half is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
-   *[food] half is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
+error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room", "food"]: half is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
 --> serve-chilled.ozen:55
  |     plate perPerson on FlatPlate { half }
  |                                    ^~~~
-error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "hot", "food"]: { $arg4 ->
-    [annotation] soup is to be served chilled by its dish, but an annotation of its plate holds it hot; remove the annotation, or write the one that agrees with the dish
-   *[food] soup is to be served chilled by its dish, but a food in it is hot; chill or freeze it before plating
+error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "hot", "food"]: soup is to be served chilled by its dish, but a food in it is hot; chill or freeze it before plating
 --> serve-chilled.ozen:57
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~
@@ -180,21 +174,15 @@ info SCH009 criticalPath serve-chilled.ozen:46:6-46:11 args=["2220 s"]: The crit
 --> serve-chilled.ozen:46
  | menu lunch {
  |      ^~~~~
-error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room", "food"]: { $arg4 ->
-    [annotation] raw is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
-   *[food] raw is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
+error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room", "food"]: raw is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
 --> serve-chilled.ozen:53
  |     plate perPerson on FlatPlate { raw }
  |                                    ^~~
-error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room", "food"]: { $arg4 ->
-    [annotation] half is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
-   *[food] half is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
+error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room", "food"]: half is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
 --> serve-chilled.ozen:55
  |     plate perPerson on FlatPlate { half }
  |                                    ^~~~
-error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "hot", "food"]: { $arg4 ->
-    [annotation] soup is to be served chilled by its dish, but an annotation of its plate holds it hot; remove the annotation, or write the one that agrees with the dish
-   *[food] soup is to be served chilled by its dish, but a food in it is hot; chill or freeze it before plating
+error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "hot", "food"]: soup is to be served chilled by its dish, but a food in it is hot; chill or freeze it before plating
 --> serve-chilled.ozen:57
  |     plate perPerson on SoupBowl { soup }
  |                                   ^~~~

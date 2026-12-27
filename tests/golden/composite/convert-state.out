@@ -8,7 +8,7 @@ info SCH009 criticalPath convert-state.ozen:2:8-2:13 args=["3180 s"]: The critic
 --> convert-state.ozen:2
  | recipe gohan -> CookedRice<doneness: done> {
  |        ^~~~~
-info SCH003 variantChosen convert-state.ozen:7:16-7:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen convert-state.ozen:7:16-7:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> convert-state.ozen:7
  |   let cooked = rice |> wash |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

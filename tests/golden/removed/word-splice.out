@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-splice.ozen:6:20-6:21 args=["$", "action with steps"]: { $arg2 ->
-    [none] $ is no longer part of the language, and nothing replaces it
-   *[other] $ is no longer part of the language; use action with steps instead
+error SYN018 removedSyntax word-splice.ozen:6:20-6:21 args=["$", "action with steps"]: $ is no longer part of the language; use action with steps instead
 --> word-splice.ozen:6
  |   let clean = wash($rice)
  |                    ^

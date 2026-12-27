@@ -10,7 +10,7 @@ info SCH009 criticalPath make-servings-per-serving.ozen:2:8-2:13 args=["3180 s"]
 --> make-servings-per-serving.ozen:2
  | recipe gohan(servings: Count = 4) {
  |        ^~~~~
-info SCH003 variantChosen make-servings-per-serving.ozen:4:16-4:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen make-servings-per-serving.ozen:4:16-4:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> make-servings-per-serving.ozen:4
  |   let cooked = rice |> wash |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -2,9 +2,7 @@ info SCH009 criticalPath concentration-alias.ozen:9:8-9:12 args=["180 s"]: The c
 --> concentration-alias.ozen:9
  | recipe bowl -> MeatOnRice {
  |        ^~~~
-error TYP041 concentrationMismatch concentration-alias.ozen:9:16-9:26 args=["bowl", "CookedRice", "50..55 %", "57.143 %", "definite"]: { $arg5 ->
-    [possible] In bowl, the share of CookedRice by mass is 57.143 %, which may fall outside the dish's 50..55 %; narrow the amounts, or widen the range
-   *[definite] In bowl, the share of CookedRice by mass is 57.143 %, not within the dish's 50..55 %; change the amounts or the range
+error TYP041 concentrationMismatch concentration-alias.ozen:9:16-9:26 args=["bowl", "CookedRice", "50..55 %", "57.143 %", "definite"]: In bowl, the share of CookedRice by mass is 57.143 %, not within the dish's 50..55 %; change the amounts or the range
 --> concentration-alias.ozen:9
  | recipe bowl -> MeatOnRice {
  |                ^~~~~~~~~~

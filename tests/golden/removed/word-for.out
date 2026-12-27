@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-for.ozen:6:3-6:6 args=["for", "repeat"]: { $arg2 ->
-    [none] for is no longer part of the language, and nothing replaces it
-   *[other] for is no longer part of the language; use repeat instead
+error SYN018 removedSyntax word-for.ozen:6:3-6:6 args=["for", "repeat"]: for is no longer part of the language; use repeat instead
 --> word-for.ozen:6
  |   for x in [1, 2] {
  |   ^~~

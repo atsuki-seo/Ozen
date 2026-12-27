@@ -34,9 +34,7 @@ info SCH009 criticalPath serve-leaves.ozen:38:6-38:11 args=["2220 s"]: The criti
 --> serve-leaves.ozen:38
  | menu lunch {
  |      ^~~~~
-error TYP042 serveTemperature serve-leaves.ozen:46:36-46:42 args=["topped", "chilled", "room", "food"]: { $arg4 ->
-    [annotation] topped is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
-   *[food] topped is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
+error TYP042 serveTemperature serve-leaves.ozen:46:36-46:42 args=["topped", "chilled", "room", "food"]: topped is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
 --> serve-leaves.ozen:46
  |     plate perPerson on FlatPlate { topped }
  |                                    ^~~~~~

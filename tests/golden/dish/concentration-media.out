@@ -22,9 +22,7 @@ info SCH009 criticalPath concentration-media.ozen:18:8-18:16 args=["660 s"]: The
 --> concentration-media.ozen:18
  | recipe simmered -> SaltedCarrot {
  |        ^~~~~~~~
-error TYP041 concentrationMismatch concentration-media.ozen:18:20-18:32 args=["simmered", "Salt", "0.9..1.1 %", "0.332..0.333 %", "definite"]: { $arg5 ->
-    [possible] In simmered, the share of Salt by mass is 0.332..0.333 %, which may fall outside the dish's 0.9..1.1 %; narrow the amounts, or widen the range
-   *[definite] In simmered, the share of Salt by mass is 0.332..0.333 %, not within the dish's 0.9..1.1 %; change the amounts or the range
+error TYP041 concentrationMismatch concentration-media.ozen:18:20-18:32 args=["simmered", "Salt", "0.9..1.1 %", "0.332..0.333 %", "definite"]: In simmered, the share of Salt by mass is 0.332..0.333 %, not within the dish's 0.9..1.1 %; change the amounts or the range
 --> concentration-media.ozen:18
  | recipe simmered -> SaltedCarrot {
  |                    ^~~~~~~~~~~~
@@ -44,7 +42,7 @@ info ASM013 callForm concentration-media.ozen:32:16-32:49 args=["cookRice(soak(w
 --> concentration-media.ozen:32
  |   let cooked = cookRice(soak(wash(rice)), water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen concentration-media.ozen:32:16-32:49 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen concentration-media.ozen:32:16-32:49 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> concentration-media.ozen:32
  |   let cooked = cookRice(soak(wash(rice)), water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

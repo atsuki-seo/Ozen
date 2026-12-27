@@ -1,30 +1,20 @@
-error SYN018 removedSyntax axis-shape.ozen:3:19-3:24 args=["shape", "form, skin, shell"]: { $arg2 ->
-    [none] shape is no longer part of the language, and nothing replaces it
-   *[other] shape is no longer part of the language; use form, skin, shell instead
+error SYN018 removedSyntax axis-shape.ozen:3:19-3:24 args=["shape", "form, skin, shell"]: shape is no longer part of the language; use form, skin, shell instead
 --> axis-shape.ozen:3
  |   axes: doneness, shape, form, surface, temp
  |                   ^~~~~
-error SYN018 removedSyntax axis-shape.ozen:4:26-4:31 args=["shape", "form, skin, shell"]: { $arg2 ->
-    [none] shape is no longer part of the language, and nothing replaces it
-   *[other] shape is no longer part of the language; use form, skin, shell instead
+error SYN018 removedSyntax axis-shape.ozen:4:26-4:31 args=["shape", "form, skin, shell"]: shape is no longer part of the language; use form, skin, shell instead
 --> axis-shape.ozen:4
  |   initial: { temp: room, shape: whole }
  |                          ^~~~~
-error SYN018 removedSyntax axis-shape.ozen:6:21-6:26 args=["shape", "form, skin, shell"]: { $arg2 ->
-    [none] shape is no longer part of the language, and nothing replaces it
-   *[other] shape is no longer part of the language; use form, skin, shell instead
+error SYN018 removedSyntax axis-shape.ozen:6:21-6:26 args=["shape", "form, skin, shell"]: shape is no longer part of the language; use form, skin, shell instead
 --> axis-shape.ozen:6
  | action trim(x: Food<shape: whole>) -> x<shape: cut(dice, 5 mm)> {
  |                     ^~~~~
-error SYN018 removedSyntax axis-shape.ozen:6:41-6:46 args=["shape", "form, skin, shell"]: { $arg2 ->
-    [none] shape is no longer part of the language, and nothing replaces it
-   *[other] shape is no longer part of the language; use form, skin, shell instead
+error SYN018 removedSyntax axis-shape.ozen:6:41-6:46 args=["shape", "form, skin, shell"]: shape is no longer part of the language; use form, skin, shell instead
 --> axis-shape.ozen:6
  | action trim(x: Food<shape: whole>) -> x<shape: cut(dice, 5 mm)> {
  |                                         ^~~~~
-error SYN018 removedSyntax axis-shape.ozen:10:21-10:26 args=["shape", "form, skin, shell"]: { $arg2 ->
-    [none] shape is no longer part of the language, and nothing replaces it
-   *[other] shape is no longer part of the language; use form, skin, shell instead
+error SYN018 removedSyntax axis-shape.ozen:10:21-10:26 args=["shape", "form, skin, shell"]: shape is no longer part of the language; use form, skin, shell instead
 --> axis-shape.ozen:10
  | alias Diced = Onion<shape: cut(dice)>
  |                     ^~~~~
@@ -32,9 +22,7 @@ info SCH009 criticalPath axis-shape.ozen:11:8-11:15 args=["60 s"]: The critical 
 --> axis-shape.ozen:11
  | recipe trimmed -> Onion<shape != inShell> {
  |        ^~~~~~~
-error SYN018 removedSyntax axis-shape.ozen:11:25-11:30 args=["shape", "form, skin, shell"]: { $arg2 ->
-    [none] shape is no longer part of the language, and nothing replaces it
-   *[other] shape is no longer part of the language; use form, skin, shell instead
+error SYN018 removedSyntax axis-shape.ozen:11:25-11:30 args=["shape", "form, skin, shell"]: shape is no longer part of the language; use form, skin, shell instead
 --> axis-shape.ozen:11
  | recipe trimmed -> Onion<shape != inShell> {
  |                         ^~~~~

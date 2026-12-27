@@ -18,7 +18,7 @@ info ASM013 callForm ingredient-dimension.ozen:9:16-9:43 args=["cookRice(soaked,
 --> ingredient-dimension.ozen:9
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen ingredient-dimension.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen ingredient-dimension.ozen:9:16-9:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> ingredient-dimension.ozen:9
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

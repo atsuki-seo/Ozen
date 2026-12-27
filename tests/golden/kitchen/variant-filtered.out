@@ -9,7 +9,7 @@ info ASM013 callForm variant-filtered.ozen:14:16-14:43 args=["cookRice(soaked, r
 --> variant-filtered.ozen:14
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen variant-filtered.ozen:14:16-14:43 args=["cookRice", "microwave", "cooker", "unavailable"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen variant-filtered.ozen:14:16-14:43 args=["cookRice", "microwave", "cooker", "unavailable"]: cookRice uses microwave (cooker is not available)
 --> variant-filtered.ozen:14
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

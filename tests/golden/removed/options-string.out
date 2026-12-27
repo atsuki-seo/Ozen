@@ -1,18 +1,12 @@
-error SYN018 removedSyntax options-string.ozen:3:11-3:24 args=["string in allow, warn, deny", "a name"]: { $arg2 ->
-    [none] string in allow, warn, deny is no longer part of the language, and nothing replaces it
-   *[other] string in allow, warn, deny is no longer part of the language; use a name instead
+error SYN018 removedSyntax options-string.ozen:3:11-3:24 args=["string in allow, warn, deny", "a name"]: string in allow, warn, deny is no longer part of the language; use a name instead
 --> options-string.ozen:3
  |   allow: ["vagueAmount"]
  |           ^~~~~~~~~~~~~
-error SYN018 removedSyntax options-string.ozen:4:19-4:33 args=["string in allow, warn, deny", "a name"]: { $arg2 ->
-    [none] string in allow, warn, deny is no longer part of the language, and nothing replaces it
-   *[other] string in allow, warn, deny is no longer part of the language; use a name instead
+error SYN018 removedSyntax options-string.ozen:4:19-4:33 args=["string in allow, warn, deny", "a name"]: string in allow, warn, deny is no longer part of the language; use a name instead
 --> options-string.ozen:4
  |   warn: [unended, "criticalPath"]
  |                   ^~~~~~~~~~~~~~
-error SYN018 removedSyntax options-string.ozen:5:10-5:18 args=["string in allow, warn, deny", "a name"]: { $arg2 ->
-    [none] string in allow, warn, deny is no longer part of the language, and nothing replaces it
-   *[other] string in allow, warn, deny is no longer part of the language; use a name instead
+error SYN018 removedSyntax options-string.ozen:5:10-5:18 args=["string in allow, warn, deny", "a name"]: string in allow, warn, deny is no longer part of the language; use a name instead
 --> options-string.ozen:5
  |   deny: ["nosuch"]
  |          ^~~~~~~~

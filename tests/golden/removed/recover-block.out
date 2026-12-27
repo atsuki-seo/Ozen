@@ -1,6 +1,4 @@
-error SYN018 removedSyntax recover-block.ozen:6:3-6:11 args=["parallel", "data flow"]: { $arg2 ->
-    [none] parallel is no longer part of the language, and nothing replaces it
-   *[other] parallel is no longer part of the language; use data flow instead
+error SYN018 removedSyntax recover-block.ozen:6:3-6:11 args=["parallel", "data flow"]: parallel is no longer part of the language; use data flow instead
 --> recover-block.ozen:6
  |   parallel {
  |   ^~~~~~~~
@@ -8,15 +6,11 @@ error SYN003 unexpectedToken recover-block.ozen:11:7-11:8 args=["=", "a name"]: 
 --> recover-block.ozen:11
  |   let = 1
  |       ^
-error SYN018 removedSyntax recover-block.ozen:13:7-13:12 args=["macro", "action with steps"]: { $arg2 ->
-    [none] macro is no longer part of the language, and nothing replaces it
-   *[other] macro is no longer part of the language; use action with steps instead
+error SYN018 removedSyntax recover-block.ozen:13:7-13:12 args=["macro", "action with steps"]: macro is no longer part of the language; use action with steps instead
 --> recover-block.ozen:13
  | local macro m(x) {
  |       ^~~~~
-error SYN018 removedSyntax recover-block.ozen:20:3-20:6 args=["for", "repeat"]: { $arg2 ->
-    [none] for is no longer part of the language, and nothing replaces it
-   *[other] for is no longer part of the language; use repeat instead
+error SYN018 removedSyntax recover-block.ozen:20:3-20:6 args=["for", "repeat"]: for is no longer part of the language; use repeat instead
 --> recover-block.ozen:20
  |   for k in [1, 2] { let empty = { } } let = 2
  |   ^~~

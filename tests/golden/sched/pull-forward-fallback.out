@@ -37,7 +37,7 @@ info ASM007 provisionalValue pull-forward-fallback.ozen:30:16-30:45 args=["cookR
 --> pull-forward-fallback.ozen:30
  |   let cooked = soaked |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen pull-forward-fallback.ozen:30:16-30:45 args=["cookRice", "pot", "cooker", "earlier"]: cookRice uses pot ({ $reason })
+info SCH003 variantChosen pull-forward-fallback.ozen:30:16-30:45 args=["cookRice", "pot", "cooker", "earlier"]: cookRice uses pot (it finishes earlier than cooker)
 --> pull-forward-fallback.ozen:30
  |   let cooked = soaked |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~

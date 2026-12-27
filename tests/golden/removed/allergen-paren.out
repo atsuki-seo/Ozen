@@ -1,12 +1,8 @@
-error SYN018 removedSyntax allergen-paren.ozen:2:28-2:43 args=["Trait(...)", "Trait<...>"]: { $arg2 ->
-    [none] Trait(...) is no longer part of the language, and nothing replaces it
-   *[other] Trait(...) is no longer part of the language; use Trait<...> instead
+error SYN018 removedSyntax allergen-paren.ozen:2:28-2:43 args=["Trait(...)", "Trait<...>"]: Trait(...) is no longer part of the language; use Trait<...> instead
 --> allergen-paren.ozen:2
  | ingredient UdonC : Noodle, Allergen(wheat) {
  |                            ^~~~~~~~~~~~~~~
-error SYN018 removedSyntax allergen-paren.ozen:6:19-6:34 args=["Trait(...)", "Trait<...>"]: { $arg2 ->
-    [none] Trait(...) is no longer part of the language, and nothing replaces it
-   *[other] Trait(...) is no longer part of the language; use Trait<...> instead
+error SYN018 removedSyntax allergen-paren.ozen:6:19-6:34 args=["Trait(...)", "Trait<...>"]: Trait(...) is no longer part of the language; use Trait<...> instead
 --> allergen-paren.ozen:6
  | trait WheatFood : Allergen(wheat)
  |                   ^~~~~~~~~~~~~~~

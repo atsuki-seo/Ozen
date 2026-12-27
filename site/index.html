@@ -766,7 +766,7 @@ strong {
   <span class="kw">let</span> sauce = <span class="nu">200 g</span> + <span class="nu">2 tbsp</span>
 }</pre>
 <pre class="out"><span class="er">error TYP001</span> dimension
-  2:15-2:29 args=["Mass", "Volume"]</pre>
+  2:15-2:29 args=["Mass", "Volume"]: The dimensions differ (Mass and Volume)</pre>
 					</div>
 				</div>
 				<div>
@@ -892,15 +892,15 @@ strong {
 					<span class="file">ozen debug steps --kitchen home capacity-compile-time.ozen</span>
 <pre class="out" style="border-top:0">%1 = fry(pork/3, 480 s)
   : <span class="ty">Pork&lt;doneness: done,
-         browning: light&gt;</span> 200 g
+         browning: light, temp: hot&gt;</span> 200 g
 %2 = fry(pork/3, 480 s)
   : <span class="ty">Pork&lt;doneness: done,
-         browning: light&gt;</span> 200 g
+         browning: light, temp: hot&gt;</span> 200 g
 %3 = fry(pork/3, 480 s)
   : <span class="ty">Pork&lt;doneness: done,
-         browning: light&gt;</span> 200 g
+         browning: light, temp: hot&gt;</span> 200 g
 <span class="in">info SCH002</span> kitchenDependent
-  args=["kitchen.pan.capacity"]</pre>
+  args=["kitchen.pan.capacity"]: kitchen.pan.capacity depends on the kitchen</pre>
 				</div>
 			</div>
 		</section>

@@ -18,7 +18,7 @@ info ASM013 callForm unattended-builtin.ozen:6:16-6:43 args=["cookRice(soaked, r
 --> unattended-builtin.ozen:6
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen unattended-builtin.ozen:6:16-6:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen unattended-builtin.ozen:6:16-6:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> unattended-builtin.ozen:6
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

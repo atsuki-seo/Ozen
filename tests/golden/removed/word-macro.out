@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-macro.ozen:2:1-2:6 args=["macro", "action with steps"]: { $arg2 ->
-    [none] macro is no longer part of the language, and nothing replaces it
-   *[other] macro is no longer part of the language; use action with steps instead
+error SYN018 removedSyntax word-macro.ozen:2:1-2:6 args=["macro", "action with steps"]: macro is no longer part of the language; use action with steps instead
 --> word-macro.ozen:2
  | macro washed(x) {
  | ^~~~~

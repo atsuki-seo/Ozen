@@ -37,7 +37,7 @@ info ASM007 provisionalValue pantry/house.ozen:6:16-6:28 args=["wash"]: The time
 --> pantry/house.ozen:6
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~
-info SCH003 variantChosen pantry/house.ozen:6:16-6:67 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen pantry/house.ozen:6:16-6:67 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> pantry/house.ozen:6
  |   let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

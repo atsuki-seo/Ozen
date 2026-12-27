@@ -10,7 +10,7 @@ error NAM012 arity cook-rice-no-water.ozen:6:16-6:42 args=["cookRice", "water"]:
 --> cook-rice-no-water.ozen:6
  |   let cooked = cookRice(soak(wash(rice)))
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen cook-rice-no-water.ozen:6:16-6:42 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen cook-rice-no-water.ozen:6:16-6:42 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> cook-rice-no-water.ozen:6
  |   let cooked = cookRice(soak(wash(rice)))
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~

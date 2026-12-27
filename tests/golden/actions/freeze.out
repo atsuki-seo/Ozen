@@ -10,9 +10,7 @@ info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: The critical pa
 --> freeze.ozen:18
  | menu dessert {
  |      ^~~~~~~
-error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: { $arg4 ->
-    [annotation] cooled is to be served frozen by its dish, but an annotation of its plate holds it chilled; remove the annotation, or write the one that agrees with the dish
-   *[food] cooled is to be served frozen by its dish, but a food in it is chilled; chill or freeze it before plating
+error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: cooled is to be served frozen by its dish, but a food in it is chilled; chill or freeze it before plating
 --> freeze.ozen:23
  |     plate perPerson on SmallBowl { cooled }
  |                                    ^~~~~~
@@ -48,9 +46,7 @@ info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: The critical pa
 --> freeze.ozen:18
  | menu dessert {
  |      ^~~~~~~
-error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: { $arg4 ->
-    [annotation] cooled is to be served frozen by its dish, but an annotation of its plate holds it chilled; remove the annotation, or write the one that agrees with the dish
-   *[food] cooled is to be served frozen by its dish, but a food in it is chilled; chill or freeze it before plating
+error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: cooled is to be served frozen by its dish, but a food in it is chilled; chill or freeze it before plating
 --> freeze.ozen:23
  |     plate perPerson on SmallBowl { cooled }
  |                                    ^~~~~~

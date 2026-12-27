@@ -49,7 +49,7 @@ info SCH009 criticalPath cooked-rice-alias.ozen:10:8-10:19 args=["3000 s"]: The 
 --> cooked-rice-alias.ozen:10
  | recipe cookedAlias -> CookedRice {
  |        ^~~~~~~~~~~
-info SCH003 variantChosen cooked-rice-alias.ozen:12:16-12:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen cooked-rice-alias.ozen:12:16-12:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> cooked-rice-alias.ozen:12
  |   let cooked = rice |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -57,7 +57,7 @@ info SCH009 criticalPath cooked-rice-alias.ozen:14:8-14:18 args=["3000 s"]: The 
 --> cooked-rice-alias.ozen:14
  | recipe cookedDone -> Rice<doneness: done> {
  |        ^~~~~~~~~~
-info SCH003 variantChosen cooked-rice-alias.ozen:16:16-16:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen cooked-rice-alias.ozen:16:16-16:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> cooked-rice-alias.ozen:16
  |   let cooked = rice |> soak(30 min) |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

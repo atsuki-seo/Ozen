@@ -42,7 +42,7 @@ info ASM013 callForm annotation-targets.ozen:47:3-47:84 args=["settle(buy Dashi 
 --> annotation-targets.ozen:47
  |   settle(buy Dashi 100 ml) @useWithin(10 min) @source(kitchenNotes) @allow(unended)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen annotation-targets.ozen:47:3-47:84 args=["settle", "open", "covered", "earlier"]: settle uses open ({ $reason })
+info SCH003 variantChosen annotation-targets.ozen:47:3-47:84 args=["settle", "open", "covered", "earlier"]: settle uses open (it finishes earlier than covered)
 --> annotation-targets.ozen:47
  |   settle(buy Dashi 100 ml) @useWithin(10 min) @source(kitchenNotes) @allow(unended)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,6 +1,4 @@
-error SYN018 removedSyntax word-tool.ozen:2:1-2:5 args=["tool", "kind"]: { $arg2 ->
-    [none] tool is no longer part of the language, and nothing replaces it
-   *[other] tool is no longer part of the language; use kind instead
+error SYN018 removedSyntax word-tool.ozen:2:1-2:5 args=["tool", "kind"]: tool is no longer part of the language; use kind instead
 --> word-tool.ozen:2
  | tool cuttingBoard : CuttingSurface {
  | ^~~~

@@ -6,17 +6,7 @@ info ASM013 callForm broth.ozen:5:16-5:27 args=["warm(water)", "water |> warm"]:
 --> broth.ozen:5
  |   let warmed = warm(water)
  |                ^~~~~~~~~~~
-error TYP025 recordMark package.ozen:3:11-3:14 args=["record", "value"]: { $arg2 ->
-    [kind] The kind of @record is missing or unknown
-    [reason] @record needs a reason
-    [target] @record cannot be written here
-    [duplicate] @record is written twice
-    [amount] @record needs a written number or range as the amount
-    [split] @record(split) needs another ingredient line with the same position
-    [part] @record names an unknown part of the source
-    [number] @record has a line number that is not valid
-    [range] @record has a range whose first number is larger than its second
-   *[value] The value of record must be on or off
+error TYP025 recordMark package.ozen:3:11-3:14 args=["record", "value"]: The value of record must be on or off
 --> package.ozen:3
  |   record: yes
  |           ^~~

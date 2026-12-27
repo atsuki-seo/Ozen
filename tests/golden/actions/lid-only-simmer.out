@@ -106,7 +106,7 @@ info ASM013 callForm lid-only-simmer.ozen:48:16-48:63 args=["cookRice(soak(wash(
 --> lid-only-simmer.ozen:48
  |   let cooked = cookRice(soak(wash(rice)), water, lid: covered)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen lid-only-simmer.ozen:48:16-48:63 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen lid-only-simmer.ozen:48:16-48:63 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> lid-only-simmer.ozen:48
  |   let cooked = cookRice(soak(wash(rice)), water, lid: covered)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,28 +1,8 @@
-error TYP025 recordMark marks-wrong-place.ozen:6:28-6:57 args=["supplied", "target"]: { $arg2 ->
-    [kind] The kind of @supplied is missing or unknown
-    [reason] @supplied needs a reason
-    [target] @supplied cannot be written here
-    [duplicate] @supplied is written twice
-    [amount] @supplied needs a written number or range as the amount
-    [split] @supplied(split) needs another ingredient line with the same position
-    [part] @supplied names an unknown part of the source
-    [number] @supplied has a line number that is not valid
-    [range] @supplied has a range whose first number is larger than its second
-   *[value] The value of supplied must be on or off
+error TYP025 recordMark marks-wrong-place.ozen:6:28-6:57 args=["supplied", "target"]: @supplied cannot be written here
 --> marks-wrong-place.ozen:6
  | action press(x: Food) -> x @supplied(other, reason: "r") @cue {
  |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP025 recordMark marks-wrong-place.ozen:6:58-6:62 args=["cue", "target"]: { $arg2 ->
-    [kind] The kind of @cue is missing or unknown
-    [reason] @cue needs a reason
-    [target] @cue cannot be written here
-    [duplicate] @cue is written twice
-    [amount] @cue needs a written number or range as the amount
-    [split] @cue(split) needs another ingredient line with the same position
-    [part] @cue names an unknown part of the source
-    [number] @cue has a line number that is not valid
-    [range] @cue has a range whose first number is larger than its second
-   *[value] The value of cue must be on or off
+error TYP025 recordMark marks-wrong-place.ozen:6:58-6:62 args=["cue", "target"]: @cue cannot be written here
 --> marks-wrong-place.ozen:6
  | action press(x: Food) -> x @supplied(other, reason: "r") @cue {
  |                                                          ^~~~
@@ -30,17 +10,7 @@ info SCH009 criticalPath marks-wrong-place.ozen:10:8-10:13 args=["360 s"]: The c
 --> marks-wrong-place.ozen:10
  | recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) {
  |        ^~~~~
-error TYP025 recordMark marks-wrong-place.ozen:11:54-11:95 args=["notRecorded", "target"]: { $arg2 ->
-    [kind] The kind of @notRecorded is missing or unknown
-    [reason] @notRecorded needs a reason
-    [target] @notRecorded cannot be written here
-    [duplicate] @notRecorded is written twice
-    [amount] @notRecorded needs a written number or range as the amount
-    [split] @notRecorded(split) needs another ingredient line with the same position
-    [part] @notRecorded names an unknown part of the source
-    [number] @notRecorded has a line number that is not valid
-    [range] @notRecorded has a range whose first number is larger than its second
-   *[value] The value of notRecorded must be on or off
+error TYP025 recordMark marks-wrong-place.ozen:11:54-11:95 args=["notRecorded", "target"]: @notRecorded cannot be written here
 --> marks-wrong-place.ozen:11
  |   ingredients { dashi: 200 ml @source(ingredient: 1) @notRecorded(ingredient: 1, kind: advice) }
  |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -52,17 +22,7 @@ info EST016 heatingNotJudged marks-wrong-place.ozen:12:16-12:47 args=["simmer", 
 --> marks-wrong-place.ozen:12
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1) @lines(step: 1)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP025 recordMark marks-wrong-place.ozen:12:65-12:80 args=["lines", "target"]: { $arg2 ->
-    [kind] The kind of @lines is missing or unknown
-    [reason] @lines needs a reason
-    [target] @lines cannot be written here
-    [duplicate] @lines is written twice
-    [amount] @lines needs a written number or range as the amount
-    [split] @lines(split) needs another ingredient line with the same position
-    [part] @lines names an unknown part of the source
-    [number] @lines has a line number that is not valid
-    [range] @lines has a range whose first number is larger than its second
-   *[value] The value of lines must be on or off
+error TYP025 recordMark marks-wrong-place.ozen:12:65-12:80 args=["lines", "target"]: @lines cannot be written here
 --> marks-wrong-place.ozen:12
  |   let warmed = simmer(dashi, 5 min, heat: low) @source(step: 1) @lines(step: 1)
  |                                                                 ^~~~~~~~~~~~~~~
@@ -70,17 +30,7 @@ error KIT005 vesselMissing marks-wrong-place.ozen:14:5-14:78: This plate has no 
 --> marks-wrong-place.ozen:14
  |     plate perPerson { warmed @supplied(other, reason: "r") } @source(step: 1)
  |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP025 recordMark marks-wrong-place.ozen:14:30-14:59 args=["supplied", "target"]: { $arg2 ->
-    [kind] The kind of @supplied is missing or unknown
-    [reason] @supplied needs a reason
-    [target] @supplied cannot be written here
-    [duplicate] @supplied is written twice
-    [amount] @supplied needs a written number or range as the amount
-    [split] @supplied(split) needs another ingredient line with the same position
-    [part] @supplied names an unknown part of the source
-    [number] @supplied has a line number that is not valid
-    [range] @supplied has a range whose first number is larger than its second
-   *[value] The value of supplied must be on or off
+error TYP025 recordMark marks-wrong-place.ozen:14:30-14:59 args=["supplied", "target"]: @supplied cannot be written here
 --> marks-wrong-place.ozen:14
  |     plate perPerson { warmed @supplied(other, reason: "r") } @source(step: 1)
  |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -88,45 +38,15 @@ info SCH009 criticalPath marks-wrong-place.ozen:17:6-17:12 args=["360 s"]: The c
 --> marks-wrong-place.ozen:17
  | menu supper @supplied(other, reason: "r") @lines(heading: 1) @notRecorded(heading: 1, kind: advice) {
  |      ^~~~~~
-error TYP025 recordMark marks-wrong-place.ozen:17:13-17:42 args=["supplied", "target"]: { $arg2 ->
-    [kind] The kind of @supplied is missing or unknown
-    [reason] @supplied needs a reason
-    [target] @supplied cannot be written here
-    [duplicate] @supplied is written twice
-    [amount] @supplied needs a written number or range as the amount
-    [split] @supplied(split) needs another ingredient line with the same position
-    [part] @supplied names an unknown part of the source
-    [number] @supplied has a line number that is not valid
-    [range] @supplied has a range whose first number is larger than its second
-   *[value] The value of supplied must be on or off
+error TYP025 recordMark marks-wrong-place.ozen:17:13-17:42 args=["supplied", "target"]: @supplied cannot be written here
 --> marks-wrong-place.ozen:17
  | menu supper @supplied(other, reason: "r") @lines(heading: 1) @notRecorded(heading: 1, kind: advice) {
  |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP025 recordMark marks-wrong-place.ozen:17:43-17:61 args=["lines", "target"]: { $arg2 ->
-    [kind] The kind of @lines is missing or unknown
-    [reason] @lines needs a reason
-    [target] @lines cannot be written here
-    [duplicate] @lines is written twice
-    [amount] @lines needs a written number or range as the amount
-    [split] @lines(split) needs another ingredient line with the same position
-    [part] @lines names an unknown part of the source
-    [number] @lines has a line number that is not valid
-    [range] @lines has a range whose first number is larger than its second
-   *[value] The value of lines must be on or off
+error TYP025 recordMark marks-wrong-place.ozen:17:43-17:61 args=["lines", "target"]: @lines cannot be written here
 --> marks-wrong-place.ozen:17
  | menu supper @supplied(other, reason: "r") @lines(heading: 1) @notRecorded(heading: 1, kind: advice) {
  |                                           ^~~~~~~~~~~~~~~~~~
-error TYP025 recordMark marks-wrong-place.ozen:17:62-17:100 args=["notRecorded", "target"]: { $arg2 ->
-    [kind] The kind of @notRecorded is missing or unknown
-    [reason] @notRecorded needs a reason
-    [target] @notRecorded cannot be written here
-    [duplicate] @notRecorded is written twice
-    [amount] @notRecorded needs a written number or range as the amount
-    [split] @notRecorded(split) needs another ingredient line with the same position
-    [part] @notRecorded names an unknown part of the source
-    [number] @notRecorded has a line number that is not valid
-    [range] @notRecorded has a range whose first number is larger than its second
-   *[value] The value of notRecorded must be on or off
+error TYP025 recordMark marks-wrong-place.ozen:17:62-17:100 args=["notRecorded", "target"]: @notRecorded cannot be written here
 --> marks-wrong-place.ozen:17
  | menu supper @supplied(other, reason: "r") @lines(heading: 1) @notRecorded(heading: 1, kind: advice) {
  |                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

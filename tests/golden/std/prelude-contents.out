@@ -33,7 +33,7 @@ info ASM013 callForm prelude-contents.ozen:14:16-14:43 args=["cookRice(soaked, r
 --> prelude-contents.ozen:14
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen prelude-contents.ozen:14:16-14:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen prelude-contents.ozen:14:16-14:43 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> prelude-contents.ozen:14
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

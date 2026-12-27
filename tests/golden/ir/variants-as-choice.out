@@ -11,7 +11,7 @@ info ASM013 callForm variants-as-choice.ozen:13:16-13:43 args=["cookRice(soaked,
 --> variants-as-choice.ozen:13
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen variants-as-choice.ozen:13:16-13:43 args=["cookRice", "pot", "cooker", "unavailable"]: cookRice uses pot ({ $reason })
+info SCH003 variantChosen variants-as-choice.ozen:13:16-13:43 args=["cookRice", "pot", "cooker", "unavailable"]: cookRice uses pot (cooker is not available)
 --> variants-as-choice.ozen:13
  |   let cooked = cookRice(soaked, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -26,9 +26,7 @@ info SCH009 criticalPath concentration-seasoned.ozen:31:8-31:14 args=["570 s"]: 
 --> concentration-seasoned.ozen:31
  | recipe topped(servings: 2) -> Slaw {
  |        ^~~~~~
-error TYP041 concentrationMismatch concentration-seasoned.ozen:31:31-31:35 args=["topped", "Salt", "0.9..1.5 %", "0.744 %", "definite"]: { $arg5 ->
-    [possible] In topped, the share of Salt by mass is 0.744 %, which may fall outside the dish's 0.9..1.5 %; narrow the amounts, or widen the range
-   *[definite] In topped, the share of Salt by mass is 0.744 %, not within the dish's 0.9..1.5 %; change the amounts or the range
+error TYP041 concentrationMismatch concentration-seasoned.ozen:31:31-31:35 args=["topped", "Salt", "0.9..1.5 %", "0.744 %", "definite"]: In topped, the share of Salt by mass is 0.744 %, not within the dish's 0.9..1.5 %; change the amounts or the range
 --> concentration-seasoned.ozen:31
  | recipe topped(servings: 2) -> Slaw {
  |                               ^~~~
@@ -40,9 +38,7 @@ info SCH009 criticalPath concentration-seasoned.ozen:42:8-42:14 args=["240 s"]: 
 --> concentration-seasoned.ozen:42
  | recipe halved(servings: 2) -> Slaw {
  |        ^~~~~~
-error TYP041 concentrationMismatch concentration-seasoned.ozen:42:31-42:35 args=["halved", "Salt", "0.9..1.5 %", "2.439 %", "definite"]: { $arg5 ->
-    [possible] In halved, the share of Salt by mass is 2.439 %, which may fall outside the dish's 0.9..1.5 %; narrow the amounts, or widen the range
-   *[definite] In halved, the share of Salt by mass is 2.439 %, not within the dish's 0.9..1.5 %; change the amounts or the range
+error TYP041 concentrationMismatch concentration-seasoned.ozen:42:31-42:35 args=["halved", "Salt", "0.9..1.5 %", "2.439 %", "definite"]: In halved, the share of Salt by mass is 2.439 %, not within the dish's 0.9..1.5 %; change the amounts or the range
 --> concentration-seasoned.ozen:42
  | recipe halved(servings: 2) -> Slaw {
  |                               ^~~~
@@ -66,9 +62,7 @@ warning OZN901 salted concentration-seasoned.ozen:53:30-53:34: salted
 --> concentration-seasoned.ozen:53
  | recipe scant(servings: 2) -> Slaw {
  |                              ^~~~
-error TYP041 concentrationMismatch concentration-seasoned.ozen:53:30-53:34 args=["scant", "Salt", "0.9..1.5 %", "0.498 %", "definite"]: { $arg5 ->
-    [possible] In scant, the share of Salt by mass is 0.498 %, which may fall outside the dish's 0.9..1.5 %; narrow the amounts, or widen the range
-   *[definite] In scant, the share of Salt by mass is 0.498 %, not within the dish's 0.9..1.5 %; change the amounts or the range
+error TYP041 concentrationMismatch concentration-seasoned.ozen:53:30-53:34 args=["scant", "Salt", "0.9..1.5 %", "0.498 %", "definite"]: In scant, the share of Salt by mass is 0.498 %, not within the dish's 0.9..1.5 %; change the amounts or the range
 --> concentration-seasoned.ozen:53
  | recipe scant(servings: 2) -> Slaw {
  |                              ^~~~

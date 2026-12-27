@@ -93,7 +93,7 @@ info ASM013 callForm label-kept.ozen:26:16-26:59 args=["cookRice(make soakedRice
 --> label-kept.ozen:26
  |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen label-kept.ozen:26:16-26:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen label-kept.ozen:26:16-26:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> label-kept.ozen:26
  |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -204,7 +204,7 @@ info ASM013 callForm label-kept.ozen:26:16-26:59 args=["cookRice(make soakedRice
 --> label-kept.ozen:26
  |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen label-kept.ozen:26:16-26:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen label-kept.ozen:26:16-26:59 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> label-kept.ozen:26
  |   let cooked = cookRice(make soakedRice, buy Water 400 ml)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

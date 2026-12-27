@@ -41,7 +41,7 @@ info ASM013 callForm origin-choose.ozen:4:16-4:61 args=["cookRice(soak(wash(rice
 --> origin-choose.ozen:4
  |   let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen origin-choose.ozen:4:16-4:61 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen origin-choose.ozen:4:16-4:61 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> origin-choose.ozen:4
  |   let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

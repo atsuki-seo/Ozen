@@ -38,7 +38,7 @@ error TYP019 outputMismatch shape.ozen:24:23-24:33 args=["nothingMade", ""]: The
 --> shape.ozen:24
  | recipe nothingMade -> CookedRice {
  |                       ^~~~~~~~~~
-info SCH003 variantChosen shape.ozen:29:16-29:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen shape.ozen:29:16-29:51 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> shape.ozen:29
  |   let cooked = rice |> soak |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

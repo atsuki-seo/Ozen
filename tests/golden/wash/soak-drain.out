@@ -8,7 +8,7 @@ info SCH009 criticalPath soak-drain.ozen:2:8-2:18 args=["3060 s"]: The critical 
 --> soak-drain.ozen:2
  | recipe soakedRice {
  |        ^~~~~~~~~~
-info SCH003 variantChosen soak-drain.ozen:5:16-5:46 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen soak-drain.ozen:5:16-5:46 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> soak-drain.ozen:5
  |   let cooked = drained |> cookRice(riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

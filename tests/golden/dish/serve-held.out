@@ -6,9 +6,7 @@ info SCH009 criticalPath serve-held.ozen:11:6-11:11 args=["420 s"]: The critical
 --> serve-held.ozen:11
  | menu lunch {
  |      ^~~~~
-error TYP042 serveTemperature serve-held.ozen:14:36-14:41 args=["salad", "chilled", "room", "food"]: { $arg4 ->
-    [annotation] salad is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
-   *[food] salad is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
+error TYP042 serveTemperature serve-held.ozen:14:36-14:41 args=["salad", "chilled", "room", "food"]: salad is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
 --> serve-held.ozen:14
  |     plate perPerson on FlatPlate { salad } @chilled
  |                                    ^~~~~

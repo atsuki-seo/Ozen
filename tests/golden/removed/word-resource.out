@@ -1,12 +1,8 @@
-error SYN018 removedSyntax word-resource.ozen:2:1-2:9 args=["resource", "kind"]: { $arg2 ->
-    [none] resource is no longer part of the language, and nothing replaces it
-   *[other] resource is no longer part of the language; use kind instead
+error SYN018 removedSyntax word-resource.ozen:2:1-2:9 args=["resource", "kind"]: resource is no longer part of the language; use kind instead
 --> word-resource.ozen:2
  | resource stove
  | ^~~~~~~~
-error SYN018 removedSyntax word-resource.ozen:3:1-3:9 args=["resource", "kind"]: { $arg2 ->
-    [none] resource is no longer part of the language, and nothing replaces it
-   *[other] resource is no longer part of the language; use kind instead
+error SYN018 removedSyntax word-resource.ozen:3:1-3:9 args=["resource", "kind"]: resource is no longer part of the language; use kind instead
 --> word-resource.ozen:3
  | resource sink : Washing
  | ^~~~~~~~

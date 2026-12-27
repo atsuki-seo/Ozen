@@ -12,7 +12,7 @@ info ASM013 callForm cook-rice-water.ozen:8:16-8:49 args=["cookRice(soak(wash(ri
 --> cook-rice-water.ozen:8
  |   let cooked = cookRice(soak(wash(rice)), water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen cook-rice-water.ozen:8:16-8:49 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen cook-rice-water.ozen:8:16-8:49 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> cook-rice-water.ozen:8
  |   let cooked = cookRice(soak(wash(rice)), water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -34,7 +34,7 @@ info ASM013 callForm cook-rice-water.ozen:8:16-8:49 args=["cookRice(soak(wash(ri
 --> cook-rice-water.ozen:8
  |   let cooked = cookRice(soak(wash(rice)), water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen cook-rice-water.ozen:8:16-8:49 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen cook-rice-water.ozen:8:16-8:49 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> cook-rice-water.ozen:8
  |   let cooked = cookRice(soak(wash(rice)), water)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

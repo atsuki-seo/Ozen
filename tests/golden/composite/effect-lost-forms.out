@@ -130,7 +130,7 @@ info ASM013 callForm effect-lost-forms.ozen:58:15-58:54 args=["cookRice(soak(ric
 --> effect-lost-forms.ozen:58
  |   let third = cookRice(soak(rice, 30 min), riceWater)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-info SCH003 variantChosen effect-lost-forms.ozen:58:15-58:54 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave ({ $reason })
+info SCH003 variantChosen effect-lost-forms.ozen:58:15-58:54 args=["cookRice", "microwave", "cooker", "earlier"]: cookRice uses microwave (it finishes earlier than cooker)
 --> effect-lost-forms.ozen:58
  |   let third = cookRice(soak(rice, 30 min), riceWater)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
