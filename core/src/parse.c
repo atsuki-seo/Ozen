@@ -389,7 +389,8 @@ static bool unstated_at(const parser *p) {
 }
 
 static bool is_unit_start(const parser *p, ozni_index k) {
-  return kind_at(p, k) == OZNI_T_IDENT || kind_at(p, k) == OZNI_T_PERCENT;
+  return kind_at(p, k) == OZNI_T_IDENT || kind_at(p, k) == OZNI_T_PERCENT ||
+         (kind_at(p, k) == OZNI_T_KEYWORD && text_is(p, tok_at(p, k), "in"));
 }
 
 static bool amount(parser *p, uint32_t *start, uint32_t *end) {
@@ -1965,7 +1966,16 @@ static ozni_index decl(parser *p) {
     mark(p, OZNI_R_unit);
     ozni_index n = node_here(p, OZNI_N_Unit);
     advance(p);
-    set_text(p, n, name_of(p, n));
+    if (at_kw(p, "in")) {
+      if (n != 0) {
+        N(p, n)->name_start = cur(p)->start;
+        N(p, n)->name_end = cur(p)->end;
+      }
+      set_text(p, n, cur(p)->text);
+      advance(p);
+    } else {
+      set_text(p, n, name_of(p, n));
+    }
     if (at(p, OZNI_T_COLON) && !p->failed) {
       advance(p);
       add(p, n, type_ref(p));

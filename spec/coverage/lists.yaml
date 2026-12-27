@@ -19,6 +19,7 @@ entries:
   - {kind: unit, id: "std.units.us.cup", value: "240 ml"}
   - {kind: unit, id: mm}
   - {kind: unit, id: cm}
+  - {kind: unit, id: in, value: "254/10 mm"}
   - {kind: unit, id: s}
   - {kind: unit, id: min}
   - {kind: unit, id: h}

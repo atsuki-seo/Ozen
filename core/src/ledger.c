@@ -951,6 +951,24 @@ int ozni_sema_min_doneness(sema *s, const food *f) {
     int rank = cand_min_doneness(s, &f->cands[alt], &written);
     most = rank > most ? rank : most;
   }
+  if (str_is(S(s, f->type), LANG(Beef))) {
+    for (uint32_t k = 0; k < f->naxes; k++) {
+      if (!str_is(S(s, f->axes[k].axis), LANG(form)) || !str_is(S(s, f->axes[k].value), LANG_OF(form, pieces)) ||
+          f->axes[k].args == nullptr || f->axes[k].args->n == 0 || f->axes[k].args->at[0].v.kind != V_ENUM ||
+          !str_is(S(s, f->axes[k].args->at[0].v.name), LANG_OF(CutStyle, mince))) {
+        continue;
+      }
+      int done = 0;
+      ozni_index afile, anode;
+      if (ozni_sema_find_from(s, f->file, named(s, LANG(doneness)), &afile, &anode)) {
+        axis_state st = {.axis = named(s, LANG(doneness)), .file = afile, .node = anode, .kind = AX_ORDERED};
+        done = ozni_sema_axis_value_index(s, &st, named(s, LANG_OF(doneness, done)));
+      }
+      if (done > most) {
+        most = done;
+      }
+    }
+  }
   return f->inputs_min_doneness > most ? f->inputs_min_doneness : most;
 }
 

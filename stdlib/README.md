@@ -24,7 +24,7 @@ a quantity, so they carry no `@source`:
 | --- | --- | --- |
 | `Pork` | `done` | Japan forbids serving raw pork (MHLW, 2015: hepatitis E, *Salmonella*, parasites); heat the centre through |
 | `Chicken` | `done` | *Campylobacter* and *Salmonella*; MHLW's guidance heats the centre to 75 °C for 1 min |
-| `Beef` | `surface` | the bacteria of an intact block are on its surface, so heating the surface is enough (MHLW's standard for raw beef, 2011; USDA allows whole cuts at 63 °C); `std` does not tell minced beef, which must be cooked through, from a block |
+| `Beef` | `surface` | the bacteria of an intact block are on its surface, so heating the surface is enough (MHLW's standard for raw beef, 2011; USDA allows whole cuts at 63 °C); a leaf whose `form` is `pieces(mince, …)` uses `done` |
 | `Egg` | `par` | *Salmonella*; Japan eats raw eggs only within a best-before date for raw eating, which a recipe does not know, so a raw egg is `undercooked` and a soft one `lightlyCooked` |
 | `Buri` | `raw` | fish sold for sashimi is eaten raw; *Anisakis* is controlled by inspection and freezing before sale |
 | `Rice` | `done` | raw rice is not eaten; its starch is digestible only once cooked |

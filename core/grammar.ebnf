@@ -19,7 +19,8 @@
    - Reserved words: and assemble branch buy check choose else false finer for if import in
      ingredients let local macro make module not or package parallel phrases quote repeat requires
      serve steps takes true uses variant where. They cannot be identifiers, but a reserved
-     word may be a field name or a named argument (word ':').
+     word may be a field name or a named argument (word ':'). The reserved word `in` is also
+     a Length unit after a number (`1 in`).
    - The declaration words (action alias axis bundle dimension dirt dish enum extend ingredient kind
      kitchen menu options property recipe rule source trait type unit vessel) and the words
      after amount any as base before contains food from lacks level on ordered plate set are matched by their text only where
@@ -34,7 +35,7 @@ decl          := dimension | unit | axis | trait | ingredient | alias | kind | v
                | dish ;
 
 dimension     := 'dimension' IDENT { ',' IDENT } annotations ;
-unit          := 'unit' IDENT [ ':' type_ref ] '=' ( 'base' | expr ) annotations ;
+unit          := 'unit' ( IDENT | 'in' ) [ ':' type_ref ] '=' ( 'base' | expr ) annotations ;
 axis          := 'axis' IDENT ':' [ 'ordered' | 'set' | 'level' ] value_set annotations ;
 enum          := 'enum' IDENT [ ':' 'ordered' ] value_set annotations ;
 value_set     := '{' { SEP } [ value_item { list_sep value_item } ] { SEP } '}' ;
@@ -152,7 +153,8 @@ primary       := quantity | literal | vague_amount | unstated_value | list | rec
 quantity      := amount unit_expr { amount unit_expr } ;
 amount        := number [ '..' number ] ;
 number        := NUMBER | FRACTION ;
-unit_expr     := '%' | IDENT [ '.' IDENT ] { '/' IDENT [ '.' IDENT ] } ;
+unit_expr     := '%' | unit_name [ '.' IDENT ] { '/' unit_name [ '.' IDENT ] } ;
+unit_name     := IDENT | 'in' ;
 literal       := amount | STRING | MLSTRING | 'true' | 'false' ;
 vague_amount  := '[' 'any' 'amount' ']' ;
 unstated_value := '[' 'unstated' ']' ;

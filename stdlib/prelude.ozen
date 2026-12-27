@@ -12,6 +12,7 @@ unit tsp : Volume = 5 ml
 unit gou : Volume = 180 ml
 unit mm : Length = base
 unit cm : Length = 10 mm
+unit in : Length = 254/10 mm
 unit s : Time = base
 unit min : Time = 60 s
 unit h : Time = 60 min
@@ -706,7 +707,7 @@ action tear(x: Food<LeafyVegetable>) -> x<form: pieces(biteSize)> {
   uses hands
   takes 0.5..2 min @source(provisional)
 }
-action cookRice(x: Rice<hydration: soaked>, water: Water) -> x<doneness: done> {
+action cookRice(x: Rice<hydration: soaked>, water: Water) -> x<doneness: done, temp: hot> {
   absorbs: water
   variant cooker {
     uses RiceCooking
@@ -724,33 +725,33 @@ action cookRice(x: Rice<hydration: soaked>, water: Water) -> x<doneness: done> {
     leaves: starch on Container
   }
 }
-action fry(x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium) -> x<doneness: done, browning: light> {
+action fry(x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium) -> x<doneness: done, browning: light, temp: hot> {
   uses hands, HeatSource<stovetop>, FryingPan<heated: heat>
   takes time
   leaves: oil on FryingPan
 }
-action simmer(x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Lid? = none) -> x<doneness: done> {
+action simmer(x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Lid? = none) -> x<doneness: done, temp: hot> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
   leaves: x on Pot
 }
-action deepFry(x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC) -> x<doneness: done, browning: golden> {
+action deepFry(x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC) -> x<doneness: done, browning: golden, temp: hot> {
   uses hands, HeatSource<stovetop>, Pot<heated: temp>
   takes time
   leaves: oil on Pot
   separates: oil
 }
-action boil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<doneness: done> {
+action boil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<doneness: done, temp: hot> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
   separates: water
 }
-action boilFromCold(x: Food, water: Water, time: Time in 0 s<..) -> x<doneness: done> {
+action boilFromCold(x: Food, water: Water, time: Time in 0 s<..) -> x<doneness: done, temp: hot> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
   separates: water
 }
-action parboil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<doneness: par> {
+action parboil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<doneness: par, temp: hot> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
   separates: water
