@@ -381,10 +381,10 @@ them, which are not in the default set. The sweep ends
   range is checked with the `check-push-range.sh` and the lists of the remote's commit, so a
   push that drops a gate or weakens a list or its checker counts from the next push. For the
   maintainer's push to `main`, [scripts/check-ci-green.sh](../scripts/check-ci-green.sh) reads the newest
-  finished push run that was not cancelled, and the newest finished scheduled or hand run of
-  `ci.yml` on `main`; when one is red, the push goes through only with a commit that carries
-  the trailer `CI-Fix: <id of the red run>`. Without an answer from `gh` it stops, unless
-  `OZEN_CI_UNKNOWN_OK=1`.
+  push run that was not cancelled, and the newest scheduled or hand run of `ci.yml` on `main`.
+  A newest run that is still running is unknown, and the push stops. When one is red, the push
+  goes through only with a commit that carries the trailer `CI-Fix: <id of the red run>`.
+  Without an answer from `gh` it stops, unless `OZEN_CI_UNKNOWN_OK=1`.
 
 No personal address is published. Every address of a commit, a tag, a tracked file or a
 commit message, and the local `user.email`, must match a line of

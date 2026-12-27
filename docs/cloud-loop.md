@@ -45,18 +45,19 @@ Jobs the Linux VM runs: `scripts/setup.sh`, `scripts/goals.sh --lint`, and `scri
 
 ### What `scripts/check-ci-green.sh` does today
 
-Measured with a fake `gh` on 2026-12-26:
+Measured with a fake `gh` on 2026-12-27:
 
-- A newest push that is still running is skipped. The checker then reads the previous completed push and can exit 0.
-- A newest schedule that is still running is skipped. The checker then reads an older dispatch.
+- A newest push that is still running is unknown and exit 1.
+- A newest schedule or in-scope dispatch that is still running is unknown and exit 1.
 - `schedule` and `workflow_dispatch` are one class. The newest completed run of either class is decisive. A failed weekly schedule followed by a successful dispatch is green.
 - A later failed dispatch after a successful schedule is red.
 - A cancelled push is skipped. The previous completed push is decisive.
+- A dispatch whose title has `fail_job=` other than `fail_job=none` is out of scope.
 - `gh run list` failure is unknown and exit 1, unless `OZEN_CI_UNKNOWN_OK=1`.
 
 `scripts/check-schedule-age.sh` (`G-REPO-SCHEDULE-AGE`) treats a successful schedule or dispatch as the weekly success. On 2026-12-26 it printed `schedule: 11 runs read, the newest success 0 days old` while weekly run `50782312320` was still a failure.
 
-The daily procedure therefore reads the raw lists through `scripts/cloud-observe.sh`. Repair of `check-ci-green.sh` waits until the Cloud Build, this definition, and the work log exist.
+The daily procedure still reads the raw lists through `scripts/cloud-observe.sh`.
 
 ## Actuator
 

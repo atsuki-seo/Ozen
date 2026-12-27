@@ -61,21 +61,51 @@ decide() {
   python3 -B -c '
 import json, sys
 runs = json.loads(sys.argv[1] or "[]")
-for kinds in (("push",), ("schedule", "workflow_dispatch")):
-    for r in runs:
-        if r.get("event") not in kinds or r.get("status") != "completed":
-            continue
-        if r["event"] == "workflow_dispatch" and "fail_job=" in r.get("displayTitle", "") and "fail_job=none" not in r["displayTitle"]:
-            continue
-        print(kinds[0], r["databaseId"], r["headSha"], r.get("conclusion") or "-", r["event"])
+
+def out_of_scope(r):
+    title = r.get("displayTitle") or ""
+    return r.get("event") == "workflow_dispatch" and "fail_job=" in title and "fail_job=none" not in title
+
+def emit(kind, r, state):
+    print(state, kind, r.get("databaseId"), r.get("headSha") or "-", r.get("conclusion") or "-", r.get("event") or "-")
+
+# Newest push that was not cancelled. A newest push still running is unknown, not the previous completed push.
+for r in runs:
+    if r.get("event") != "push":
+        continue
+    if (r.get("status") or "") != "completed":
+        emit("push", r, "RUNNING")
+        break
+    if (r.get("conclusion") or "") == "cancelled":
+        continue
+    emit("push", r, "DONE")
+    break
+
+# Newest in-scope schedule or hand run. A newest one still running is unknown.
+for r in runs:
+    event = r.get("event")
+    if event not in ("schedule", "workflow_dispatch") or out_of_scope(r):
+        continue
+    if (r.get("status") or "") != "completed":
+        emit("schedule", r, "RUNNING")
+        break
+    emit("schedule", r, "DONE")
+    break
 ' "$runs"
 }
 decided=$(decide) || unknown "the runs of gh could not be read"
 push_seen=0
 red=0
 done_kinds=" "
-while read -r kind id sha conclusion event; do
+while read -r state kind id sha conclusion event; do
   [ -n "$id" ] || continue
+  if [ "$state" = RUNNING ]; then
+    if [ "$kind" = push ]; then
+      unknown "newest push run of ci.yml on main is still running"
+    fi
+    unknown "newest scheduled or hand run of ci.yml on main is still running"
+  fi
+  [ "$state" = DONE ] || unknown "the runs of gh could not be read"
   case "$done_kinds" in *" $kind "*) continue ;; esac
   suffix=""
   [ "$kind" = push ] || suffix=" ($event)"
