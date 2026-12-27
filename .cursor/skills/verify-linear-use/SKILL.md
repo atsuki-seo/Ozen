@@ -35,7 +35,7 @@ Not covered: menus, `make`, plating, `choose`, absorbed water, estimates, kitche
 | `core/src/call.c` | consume of action arguments |
 | `core/src/diag_codes.def` | `LIN001`, `LIN002`, `LIN006` |
 
-Sync commit: `e1a4beadf34f373a8b20d0f49ab851836a8b460e`
+Sync commit: `89adac053e4d6ee0be3f58e0e3721f1b14d8b6e6`
 
 If any covered file changed after that commit, rerun the check, confirm the cases still match the code, then move the sync commit forward. Do not move it on a failed run.
 
