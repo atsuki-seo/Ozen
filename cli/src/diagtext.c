@@ -225,6 +225,24 @@ static const char *skip_space(const char *s) {
   return s;
 }
 
+static const char *scan_variant_text(const char *p) {
+  int depth = 0;
+  while (*p != '\0') {
+    if (*p == '{') {
+      depth++;
+    } else if (*p == '}') {
+      if (depth == 0) {
+        break;
+      }
+      depth--;
+    } else if (depth == 0 && (*p == '[' || (*p == '*' && p[1] == '['))) {
+      break;
+    }
+    p++;
+  }
+  return p;
+}
+
 static char *format_phrase(const char *body, char **args, size_t nargs) {
   const char *sel = strstr(body, " ->");
   if (sel == nullptr || body[0] != '{' || strstr(body, "$arg") == nullptr) {
@@ -243,6 +261,7 @@ static char *format_phrase(const char *body, char **args, size_t nargs) {
   const char *want = (idx >= 1 && idx <= nargs) ? args[idx - 1] : "";
   const char *chosen = nullptr;
   const char *fallback = nullptr;
+  size_t chosen_n = 0, fallback_n = 0;
   p = strstr(body, "->");
   if (p == nullptr) {
     return interpolate(body, args, nargs);
@@ -269,38 +288,82 @@ static char *format_phrase(const char *body, char **args, size_t nargs) {
     }
     p = skip_space(p);
     const char *text = p;
-    while (*p != '\0' && *p != '[' && !(*p == '*' && p[1] == '[') && *p != '}') {
-      p++;
-    }
+    p = scan_variant_text(p);
     const char *end = p;
     while (end > text && (end[-1] == ' ' || end[-1] == '\n' || end[-1] == '\t')) {
       end--;
     }
+    size_t tn = (size_t)(end - text);
     if (star) {
       fallback = text;
+      fallback_n = tn;
     }
     if (strlen(want) == kn && memcmp(want, key, kn) == 0) {
       chosen = text;
+      chosen_n = tn;
       break;
     }
     if (star) {
       chosen = text;
+      chosen_n = tn;
     }
   }
   const char *use = chosen != nullptr ? chosen : fallback;
+  size_t use_n = chosen != nullptr ? chosen_n : fallback_n;
   if (use == nullptr) {
     return interpolate(body, args, nargs);
   }
-  char *piece = copy_n(use, strlen(use));
+  char *piece = copy_n(use, use_n);
   if (piece == nullptr) {
     return nullptr;
   }
-  char *cut = strchr(piece, '}');
-  if (cut != nullptr) {
-    *cut = '\0';
-  }
   char *out = interpolate(piece, args, nargs);
   free(piece);
+  return out;
+}
+
+static char *fill_reason(const phrases *ph, char *text, char **args, size_t nargs) {
+  const char *mark = "{ $reason }";
+  char *at = text != nullptr ? strstr(text, mark) : nullptr;
+  if (at == nullptr || nargs < 4) {
+    return text;
+  }
+  char key[80];
+  snprintf(key, sizeof key, "reason-%s", args[3]);
+  const char *body = find_phrase(ph, key);
+  if (body == nullptr) {
+    return text;
+  }
+  char *other[1] = {nargs >= 3 ? args[2] : args[3]};
+  char *filled = interpolate(body, other, 1);
+  if (filled == nullptr) {
+    return text;
+  }
+  char *other_at = strstr(filled, "{ $other }");
+  if (other_at != nullptr && nargs >= 3) {
+    size_t pre = (size_t)(other_at - filled);
+    size_t n = pre + strlen(args[2]) + strlen(other_at + 10) + 1;
+    char *rewritten = malloc(n);
+    if (rewritten != nullptr) {
+      memcpy(rewritten, filled, pre);
+      memcpy(rewritten + pre, args[2], strlen(args[2]));
+      memcpy(rewritten + pre + strlen(args[2]), other_at + 10, strlen(other_at + 10) + 1);
+      free(filled);
+      filled = rewritten;
+    }
+  }
+  size_t pre = (size_t)(at - text);
+  size_t n = pre + strlen(filled) + strlen(at + strlen(mark)) + 1;
+  char *out = malloc(n);
+  if (out == nullptr) {
+    free(filled);
+    return text;
+  }
+  memcpy(out, text, pre);
+  memcpy(out + pre, filled, strlen(filled));
+  memcpy(out + pre + strlen(filled), at + strlen(mark), strlen(at + strlen(mark)) + 1);
+  free(filled);
+  free(text);
   return out;
 }
 
@@ -390,6 +453,7 @@ char *ozen_rewrite_check_text(const char *text, const char *lang, const char *ar
         char *args[9] = {0};
         size_t nargs = parse_args(line, args, 9);
         char *formatted = format_phrase(body, args, nargs);
+        formatted = fill_reason(&ph, formatted, args, nargs);
         append(&out, &len, &cap, line, (size_t)(msg - line));
         if (formatted != nullptr) {
           append(&out, &len, &cap, formatted, strlen(formatted));

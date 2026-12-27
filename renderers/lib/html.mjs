@@ -64,7 +64,8 @@ export function dishSections(result, ph, opts = {}) {
     ph.format('ingredient-line', { name: foodName(ph, item, opts), amount: quantityText(ph, item.quantity, item.type, item.unstated) }));
   out.push(`<section class="shopping"><h2>${escapeXml(ph.format('heading-shopping'))}</h2>${list(shopping)}</section>`);
   const unit = sched ? (id) => unitName(ph, sched, id) : undefined;
-  const notes = (result.diagnostics || []).map((d) => diagText(ph, d, { ...opts, unit }));
+  const notes = (result.diagnostics || []).filter((d) => d.name !== 'callForm' && d.name !== 'holeUnfilled')
+    .map((d) => diagText(ph, d, { ...opts, unit }));
   if (notes.length > 0) {
     out.push(`<section class="notes"><h2>${escapeXml(ph.format('heading-notes'))}</h2>${list(notes)}</section>`);
   }

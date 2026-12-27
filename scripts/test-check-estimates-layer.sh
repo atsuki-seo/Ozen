@@ -57,7 +57,7 @@ layers() {
 layers
 
 plain() {
-  printf 'warning SCH012 durationUnknown one.ozen:4:16-4:70 args=["fry"]: duration unknown\n'
+  printf 'warning SCH012 durationUnknown one.ozen:4:16-4:70 args=["fry"]: the time of fry is not known, so the schedule counts it as no time\n'
 }
 
 # fresh: a file golden whose step is estimated and a folder golden without estimates.
@@ -74,7 +74,7 @@ fresh() {
     printf 'result error errors=1 warnings=1 infos=2\n'
   } > "$g/one.on"
   {
-    printf 'warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["simmer"]: duration unknown\n'
+    printf 'warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time\n'
     printf 'error TYP014 vesselLiquid one.ozen:5:3-5:20 args=["soup", "FlatPlate"]: vessel liquid\n'
     printf 'result error errors=1 warnings=1 infos=0\n'
   } > "$g/one.off"
@@ -159,7 +159,7 @@ printf 'SCH012\nASM010\n' > "$work/no-time-codes.txt"
 expect time-codes-listed "$one" 1 'with the estimates off: info (SCH009|ASM007) ' --time-codes "$work/no-time-codes.txt"
 
 fresh
-sed -i 's/^warning SCH012.*/warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["boil"]: duration unknown/' "$g/one.off"
+sed -i 's/^warning SCH012.*/warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["boil"]: the time of boil is not known, so the schedule counts it as no time/' "$g/one.off"
 expect wrong-step "$one" 1 'only with the estimates off: warning SCH012 .*"boil"'
 
 fresh
@@ -257,7 +257,7 @@ expect hidden-without-unknown "$one" 1 '1 steps lose their time with the estimat
 
 fresh
 sed -i '/ASM010/d; /^estimates /d; s/infos=2/infos=1/' "$g/one.on"
-printf 'warning SCH012 durationUnknown one.ozen:4:16-4:70 args=["fry"]: duration unknown\n' >> "$g/one.off"
+printf 'warning SCH012 durationUnknown one.ozen:4:16-4:70 args=["fry"]: the time of fry is not known, so the schedule counts it as no time\n' >> "$g/one.off"
 expect hidden-twice "$one" 1 'only with the estimates off: warning SCH012 .*"fry"'
 
 # A variant program: the core's diagnostics and the JSON IR with the times masked must be the same.
@@ -284,14 +284,14 @@ vfresh
 printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":1},"until":{"food":"Onion"}}]}]}\n' > "$g/one.vjson-on"
 vtest variant-food-differs "$one" 1 'Onion'
 vfresh
-sed 's/^info ASM010 .*/warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["simmer"]: duration unknown/' "$g/one.on" > "$g/one.von"
+sed 's/^info ASM010 .*/warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time/' "$g/one.on" > "$g/one.von"
 vtest variant-asm-to-sch "$ok" 0 -
 vfresh
-sed 's/^info ASM010 .*/warning SCH012 durationUnknown one.ozen:9:1-9:5 args=["simmer"]: duration unknown/' "$g/one.on" > "$g/one.von"
+sed 's/^info ASM010 .*/warning SCH012 durationUnknown one.ozen:9:1-9:5 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time/' "$g/one.on" > "$g/one.von"
 vtest variant-sch-elsewhere "$one" 1 'only with the variant: warning SCH012 '
 vfresh
 grep -v ASM010 "$g/one.on" > "$g/one.x" && mv "$g/one.x" "$g/one.on"
-printf 'warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["simmer"]: duration unknown\n' > "$g/one.von"
+printf 'warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time\n' > "$g/one.von"
 grep -v ASM010 "$g/one.on" >> "$g/one.von"
 printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":1},"timeUnknown":true,"until":{"food":"Egg"}}]}]}\n' > "$g/one.vjson-on"
 vtest variant-hidden-estimate "$ok" 0 -

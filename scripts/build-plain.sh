@@ -76,7 +76,12 @@ compile() {
     2>>"$dir/build.log"
 }
 pids=()
-for src in core:core/src/*.c core:gen/std_embedded.c core:gen/estimates_embedded.c cli:cli/src/main.c cli:cli/src/sarif.c cli:cli/src/diagtext.c cli:cli/src/lookup.c; do
+cli_srcs=()
+for f in cli/src/*.c; do
+  [ -f "$f" ] && cli_srcs+=("$f")
+done
+[ ${#cli_srcs[@]} -gt 0 ] || { echo "build-plain: no cli sources in $rev" >&2; exit 1; }
+for src in core:core/src/*.c core:gen/std_embedded.c core:gen/estimates_embedded.c; do
   part=${src%%:*}
   for f in ${src#*:}; do
     compile "$part" "$f" &
@@ -84,12 +89,17 @@ for src in core:core/src/*.c core:gen/std_embedded.c core:gen/estimates_embedded
     if [ ${#pids[@]} -ge "$jobs" ]; then wait "${pids[0]}" || failed=1; pids=("${pids[@]:1}"); fi
   done
 done
+for f in "${cli_srcs[@]}"; do
+  compile cli "$f" &
+  pids+=($!)
+  if [ ${#pids[@]} -ge "$jobs" ]; then wait "${pids[0]}" || failed=1; pids=("${pids[@]:1}"); fi
+done
 for p in "${pids[@]}"; do wait "$p" || failed=1; done
 if [ "${failed:-0}" -ne 0 ]; then
   echo "build-plain: compile failed (see $dir/build.log)" >&2
   head -n 20 "$dir/build.log" >&2
   exit 1
 fi
-"$cc" "${flags[@]}" ../obj/cli/main.o ../obj/cli/sarif.o $(LC_ALL=C ls ../obj/core/*.o) -o "$dir/ozen" 2>>"$dir/build.log" \
+"$cc" "${flags[@]}" $(LC_ALL=C ls ../obj/cli/*.o) $(LC_ALL=C ls ../obj/core/*.o) -o "$dir/ozen" 2>>"$dir/build.log" \
   || { echo "build-plain: link failed (see $dir/build.log)" >&2; exit 1; }
 echo "build-plain: $dir/ozen ($commit, $cc)"

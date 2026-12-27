@@ -313,6 +313,8 @@ export const ARG_KINDS = {
   dinersUnread: ['name', 'name'],
   wholeCount: [],
   heatingNotJudged: ['action', 'ingredient', 'value'],
+  callForm: [],
+  holeUnfilled: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

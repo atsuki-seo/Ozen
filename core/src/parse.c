@@ -408,6 +408,7 @@ static bool amount(parser *p, uint32_t *start, uint32_t *end) {
 }
 
 static void unit_name(parser *p) {
+  mark(p, OZNI_R_unit_name);
   advance(p);
   if (at(p, OZNI_T_DOT) && cur(p)->start == p->prev_end && kind_at(p, 1) == OZNI_T_IDENT &&
       tok_at(p, 1)->start == cur(p)->end) {

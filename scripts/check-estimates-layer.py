@@ -19,6 +19,7 @@ fs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fs)
 
 DIAG = re.compile(r"^(error|warning|info) (\S+) (\S+) (\S+:\d+:\d+-\d+:\d+)(?: args=(\[.*?\]))?(?: |:)")
+DIAG_CONT = re.compile(r"^(--> |\s\|)")
 RESULT = re.compile(r"^result (ok|error) errors=\d+ warnings=\d+ infos=\d+$")
 ESTIMATES = re.compile(r"^estimates version=\S* sources=\S*$")
 UNKNOWN_CODE = "SCH012"
@@ -123,14 +124,17 @@ def expected_off(text, hidden):
     out = []
     for line in lines:
         m = DIAG.match(line)
-        if ESTIMATES.match(line) or (m and own(m.group(2))):
+        if ESTIMATES.match(line) or (m and own(m.group(2))) or DIAG_CONT.match(line):
             continue
         if RESULT.match(line):
             continue
         out.append(line)
     for m in estimated:
         action = json.loads(m.group(5))[0] if m.group(5) else "?"
-        out.append(f"warning SCH012 durationUnknown {m.group(4)} args={json.dumps([action])}: duration unknown")
+        out.append(
+            f"warning SCH012 durationUnknown {m.group(4)} args={json.dumps([action])}: "
+            f"the time of {action} is not known, so the schedule counts it as no time"
+        )
     return out, len(estimated)
 
 
@@ -226,7 +230,9 @@ def compare_layer(job, ozen, timeout):
             return f"{label}: missing with the estimates off: {line}"
     if budget:
         return lost
-    if [l for l in want if not DIAG.match(l)] != [l for l in got if not DIAG.match(l) and not RESULT.match(l)]:
+    if [l for l in want if not DIAG.match(l) and not DIAG_CONT.match(l)] != [
+        l for l in got if not DIAG.match(l) and not RESULT.match(l) and not DIAG_CONT.match(l)
+    ]:
         return f"{label}: the lines other than diagnostics differ"
     results = [l for l in got if RESULT.match(l)]
     if results and less(results[-1], removed) != result_line(want):

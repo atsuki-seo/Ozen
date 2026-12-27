@@ -3,6 +3,7 @@
 #include <dirent.h>
 #include <errno.h>
 #include <ftw.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1828,9 +1829,9 @@ static int fix_cmd(const ozni_allocator *a, int nargs, char **args) {
   return rc;
 }
 
-static unsigned long project_stamp(const char *target) {
+static uint64_t project_stamp(const char *target) {
   project p = {0};
-  unsigned long stamp = 1469598103934665603ul;
+  uint64_t stamp = 14695981039346656037ull;
   if (load_project(&p, target, false) != 0) {
     free_project(&p);
     return 0;
@@ -1840,12 +1841,12 @@ static unsigned long project_stamp(const char *target) {
     if (stat(p.srcs[i].path, &st) != 0) {
       continue;
     }
-    stamp ^= (unsigned long)st.st_mtim.tv_sec;
-    stamp *= 1099511628211ul;
-    stamp ^= (unsigned long)st.st_mtim.tv_nsec;
-    stamp *= 1099511628211ul;
-    stamp ^= (unsigned long)st.st_size;
-    stamp *= 1099511628211ul;
+    stamp ^= (uint64_t)st.st_mtim.tv_sec;
+    stamp *= 1099511628211ull;
+    stamp ^= (uint64_t)st.st_mtim.tv_nsec;
+    stamp *= 1099511628211ull;
+    stamp ^= (uint64_t)st.st_size;
+    stamp *= 1099511628211ull;
   }
   free_project(&p);
   return stamp;
@@ -1901,7 +1902,7 @@ static int check(const ozni_allocator *a, int nargs, char **args, ozni_mode mode
 
 static int check_watch(const ozni_allocator *a, int nargs, char **args) {
   const char *target = nargs == 1 ? args[0] : nullptr;
-  unsigned long last;
+  uint64_t last;
   struct timespec pause = {.tv_sec = 0, .tv_nsec = 300000000};
   int rc = check(a, nargs, args, OZNI_MODE_CHECK);
   if (rc == 2) {
@@ -1911,7 +1912,7 @@ static int check_watch(const ozni_allocator *a, int nargs, char **args) {
   fflush(stderr);
   last = project_stamp(target);
   for (;;) {
-    unsigned long now;
+    uint64_t now;
     nanosleep(&pause, nullptr);
     now = project_stamp(target);
     if (now == last) {
