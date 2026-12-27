@@ -1,8 +1,8 @@
 ir seasoned
   %1 = in pork : Pork 200 g
-  %2 = op fry %1 time=300 s heat=medium : Pork -> Pork<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
+  %2 = op fry %1 time=300 s heat=medium : Pork -> Pork<doneness: done, browning: light, temp: hot> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
   %3 = in salt : Salt 2 g
-  %4 = op sprinkle %2, %3 : Pork<doneness: done, browning: light>, Salt -> Pork<doneness: done, browning: light, surface has coated(Salt)> 200 g [hands; 12..30 s]
+  %4 = op sprinkle %2, %3 : Pork<doneness: done, browning: light, temp: hot>, Salt -> Pork<doneness: done, browning: light, surface has coated(Salt), temp: hot> 200 g [hands; 12..30 s]
 info SCH009 criticalPath consumed-param.ozen:7:8-7:16 args=["330 s"]: The critical path is 330 s
 --> consumed-param.ozen:7
  | recipe seasoned {

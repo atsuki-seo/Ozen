@@ -6,10 +6,6 @@ info ASM013 callForm effect-lost-mixture.ozen:7:3-7:26 args=["fry([salt, oil], 3
 --> effect-lost-mixture.ozen:7
  |   fry([salt, oil], 3 min)
  |   ^~~~~~~~~~~~~~~~~~~~~~~
-error TYP027 effectLost effect-lost-mixture.ozen:7:7-7:18 args=["fry", "Mixture<contains Salt, contains Oil>"]: fry changes nothing in Mixture<contains Salt, contains Oil>: no ingredient in it has an axis that fry changes
---> effect-lost-mixture.ozen:7
- |   fry([salt, oil], 3 min)
- |       ^~~~~~~~~~~
 info SCH009 criticalPath effect-lost-mixture.ozen:9:8-9:22 args=["180 s"]: The critical path is 180 s
 --> effect-lost-mixture.ozen:9
  | recipe friedSaltBound {
@@ -22,9 +18,5 @@ info ASM013 callForm effect-lost-mixture.ozen:15:3-15:20 args=["fry(mixed, 3 min
 --> effect-lost-mixture.ozen:15
  |   fry(mixed, 3 min)
  |   ^~~~~~~~~~~~~~~~~
-error TYP027 effectLost effect-lost-mixture.ozen:15:7-15:12 args=["fry", "Mixture<contains Salt, contains Oil>"]: fry changes nothing in Mixture<contains Salt, contains Oil>: no ingredient in it has an axis that fry changes
---> effect-lost-mixture.ozen:15
- |   fry(mixed, 3 min)
- |       ^~~~~
-result error errors=2 warnings=0 infos=5
-exit 1
+result ok errors=0 warnings=0 infos=5
+exit 0

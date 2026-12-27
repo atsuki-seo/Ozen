@@ -2,7 +2,7 @@ recipe tamanegiItame
   onion : Onion 1 pcs
   %1 = peel(onion) : Onion<skin: removed> 1 pcs
   %2 = cut(%1, slice, size: 2 mm) : Onion<form: pieces(slice, 2 mm), skin: removed> 1 pcs
-  %3 = fry(%2, 300 s, heat: medium) : Onion<doneness: done, browning: light, form: pieces(slice, 2 mm), skin: removed> 1 pcs
+  %3 = fry(%2, 300 s, heat: medium) : Onion<doneness: done, browning: light, form: pieces(slice, 2 mm), skin: removed, temp: hot> 1 pcs
 info SCH009 criticalPath first-arg.ozen:2:8-2:21 args=["600 s"]: The critical path is 600 s
 --> first-arg.ozen:2
  | recipe tamanegiItame {

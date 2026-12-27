@@ -122,10 +122,14 @@ info ASM013 callForm empty-and-until.ozen:47:3-47:48 args=["simmer([sugar, salt]
 --> empty-and-until.ozen:47
  |   simmer([sugar, salt], until: doneness >= par)
  |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-error TYP027 effectLost empty-and-until.ozen:47:10-47:23 args=["simmer", "Mixture<contains Sugar, contains Salt>"]: simmer changes nothing in Mixture<contains Sugar, contains Salt>: no ingredient in it has an axis that simmer changes
+error LIN006 unended empty-and-until.ozen:47:3-47:48 args=["simmer([sugar, salt], until: doneness >= par)", "Mixture<contains Sugar<temp: hot>, contains Salt<temp: hot>>"]: simmer([sugar, salt], until: doneness >= par) (Mixture<contains Sugar<temp: hot>, contains Salt<temp: hot>>) never ends: serve it, give it to a step, store it or discard it
 --> empty-and-until.ozen:47
  |   simmer([sugar, salt], until: doneness >= par)
- |          ^~~~~~~~~~~~~
+ |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error TYP023 untilTarget empty-and-until.ozen:47:32-47:47 args=["simmer", "doneness >= par"]: simmer cannot go on until doneness >= par
+--> empty-and-until.ozen:47
+ |   simmer([sugar, salt], until: doneness >= par)
+ |                                ^~~~~~~~~~~~~~~
 info ASM013 callForm empty-and-until.ozen:48:14-48:58 args=["boil(onion, boilWater(boilingWater), 10 min)", "onion |> boil(boilWater(boilingWater), 10 min)"]: boil(onion, boilWater(boilingWater), 10 min) is written in call form; write onion |> boil(boilWater(boilingWater), 10 min)
 --> empty-and-until.ozen:48
  |   let done = boil(onion, boilWater(boilingWater), 10 min)
@@ -151,5 +155,5 @@ error TYP023 untilTarget empty-and-until.ozen:49:32-49:47 args=["simmer", "donen
  |   simmer([done, sugar], until: doneness >= par)
  |                                ^~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=provisional
-result error errors=12 warnings=2 infos=24
+result error errors=13 warnings=2 infos=24
 exit 1

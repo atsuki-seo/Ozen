@@ -2,9 +2,9 @@ recipe steamedRice
   rice : Rice 300 g
   riceWater : Water 450 ml
   %1 = soak(rice) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
+  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s), temp: hot> 748.0425..749.9865 g
 menu dinner
-  %1 = make steamedRice() : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
+  %1 = make steamedRice() : Rice<doneness: done, surface has wet, hydration: soaked(1800 s), temp: hot> 748.0425..749.9865 g
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 2, %2: 2 }
 info ASM013 callForm choose-default-even.ozen:4:16-4:26 args=["soak(rice)", "rice |> soak"]: soak(rice) is written in call form; write rice |> soak

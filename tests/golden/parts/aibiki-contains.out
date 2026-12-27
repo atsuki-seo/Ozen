@@ -2,7 +2,7 @@ recipe hamburgSteak
   mince : Aibiki 100 ml with Hazard
   leanMince : Aibiki37 100 ml with Hazard
   %1 = combine([mince, leanMince]) : Mixture<contains Aibiki, contains Aibiki37> 184.5..211 g with Hazard
-  %2 = fry(%1, 300 s) : Mixture<contains Aibiki<doneness: done>, contains Aibiki37<doneness: done>> 184.5..211 g with Hazard
+  %2 = fry(%1, 300 s) : Mixture<contains Aibiki<doneness: done, temp: hot>, contains Aibiki37<doneness: done, temp: hot>> 184.5..211 g with Hazard
 info SCH009 criticalPath aibiki-contains.ozen:27:8-27:20 args=["300 s"]: The critical path is 300 s
 --> aibiki-contains.ozen:27
  | recipe hamburgSteak {

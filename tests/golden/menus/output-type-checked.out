@@ -26,7 +26,7 @@ info SCH009 criticalPath output-type-checked.ozen:9:8-9:17 args=["3000 s"]: The 
 --> output-type-checked.ozen:9
  | recipe wrongName -> Water {
  |        ^~~~~~~~~
-error TYP019 outputMismatch output-type-checked.ozen:9:21-9:26 args=["wrongName", "Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>"]: The output type of wrongName differs from its result (Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>)
+error TYP019 outputMismatch output-type-checked.ozen:9:21-9:26 args=["wrongName", "Rice<doneness: done, surface has wet, hydration: soaked(1800 s), temp: hot>"]: The output type of wrongName differs from its result (Rice<doneness: done, surface has wet, hydration: soaked(1800 s), temp: hot>)
 --> output-type-checked.ozen:9
  | recipe wrongName -> Water {
  |                     ^~~~~

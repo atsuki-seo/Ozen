@@ -14,7 +14,7 @@ info SCH009 criticalPath shared.ozen:12:8-12:14 args=["720 s"]: The critical pat
 --> shared.ozen:12
  | recipe chunky -> OnionSoup {
  |        ^~~~~~
-error TYP026 containsMismatch shared.ozen:12:18-12:27 args=["chunky", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of chunky does not match contains Onion<form: pieces> (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
+error TYP026 containsMismatch shared.ozen:12:18-12:27 args=["chunky", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Dashi<doneness: done, temp: hot>>"]: The result of chunky does not match contains Onion<form: pieces> (Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Dashi<doneness: done, temp: hot>>)
 --> shared.ozen:12
  | recipe chunky -> OnionSoup {
  |                  ^~~~~~~~~

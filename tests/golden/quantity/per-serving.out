@@ -3,7 +3,7 @@ recipe gohan
   riceWater : Water 450 ml
   %1 = wash(rice) : Rice<surface has wet> 300 g
   %2 = soak(%1) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
+  %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s), temp: hot> 748.0425..749.9865 g
 info SCH009 criticalPath per-serving.ozen:2:8-2:13 args=["3180 s"]: The critical path is 3180 s
 --> per-serving.ozen:2
  | recipe gohan(servings: Count = 4) {

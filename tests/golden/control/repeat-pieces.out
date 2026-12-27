@@ -2,7 +2,7 @@ recipe gohan
   rice : Rice 300 g
   pork : Pork 100 g
   %1 = discard(rice)
-  %2 = fry(pork, ?) : Pork<doneness: done, browning: light> 100 g
+  %2 = fry(pork, ?) : Pork<doneness: done, browning: light, temp: hot> 100 g
 info SCH009 criticalPath repeat-pieces.ozen:2:8-2:13 args=["30 s"]: The critical path is 30 s
 --> repeat-pieces.ozen:2
  | recipe gohan {

@@ -2,7 +2,7 @@ ir syrup
   %1 = in dashi : Dashi 200 ml
   %2 = in sugar : Sugar 35 ml
   %3 = op combine %1, %2 : Dashi, Sugar -> Mixture<contains Dashi, contains Sugar> 222.75..233.5 g with RawEdible [0 s]
-  %4 = op simmer %3 time=300 s heat=low lid=none : Mixture<contains Dashi, contains Sugar> -> Mixture<contains Dashi<doneness: done>, contains Sugar> 222.75..233.5 g with RawEdible [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %4 = op simmer %3 time=300 s heat=low lid=none : Mixture<contains Dashi, contains Sugar> -> Mixture<contains Dashi<doneness: done, temp: hot>, contains Sugar<temp: hot>> 222.75..233.5 g with RawEdible [HeatSource<stovetop>, Pot; 300 s; unattended]
 error REC004 positionMissing sum-two-units.ozen:2:8-2:13 args=["servings"]: servings has no position in the source; write @source, or @supplied when the source does not have it
 --> sum-two-units.ozen:2
  | recipe syrup(servings: 1) {

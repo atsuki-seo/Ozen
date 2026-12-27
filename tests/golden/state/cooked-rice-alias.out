@@ -2,22 +2,22 @@ recipe boiledAlias
   rice : Rice 300 g
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(rice, %1, 1200 s) : Rice<doneness: done> 300 g
+  %2 = boil(rice, %1, 1200 s) : Rice<doneness: done, temp: hot> 300 g
 recipe boiledDone
   rice : Rice 300 g
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(rice, %1, 1200 s) : Rice<doneness: done> 300 g
+  %2 = boil(rice, %1, 1200 s) : Rice<doneness: done, temp: hot> 300 g
 recipe cookedAlias
   rice : Rice 300 g
   riceWater : Water 450 ml
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
+  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s), temp: hot> 748.0425..749.9865 g
 recipe cookedDone
   rice : Rice 300 g
   riceWater : Water 450 ml
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
+  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s), temp: hot> 748.0425..749.9865 g
 recipe rawRice
   rice : Rice 300 g
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g

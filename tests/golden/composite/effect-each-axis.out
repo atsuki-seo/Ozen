@@ -3,7 +3,7 @@ recipe browned
   cabbage : Cabbage 100 g
   salt : Salt 2 g
   %1 = combine([pork, cabbage, salt]) : Mixture<contains Pork, contains Cabbage, contains Salt> 302 g with Hazard
-  %2 = fry(%1, 180 s) : Mixture<contains Pork<doneness: done, browning: light>, contains Cabbage<doneness: done, browning: light>, contains Salt> 302 g with Hazard
+  %2 = fry(%1, 180 s) : Mixture<contains Pork<doneness: done, browning: light, temp: hot>, contains Cabbage<doneness: done, browning: light, temp: hot>, contains Salt<temp: hot>> 302 g with Hazard
 recipe shaped
   carrot : Carrot<surface has soil> 1 pcs
   cabbage : Cabbage 100 g

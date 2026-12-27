@@ -1,16 +1,16 @@
 recipe twoMeats
   pork : Pork 100 g
   beef : Beef 100 g
-  %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light> 100 g
-  %2 = fry(beef, 300 s) : Beef<doneness: done, browning: light> 100 g
-  %3 = combine([%1, %2]) : Mixture<contains Pork<doneness: done, browning: light>, contains Beef<doneness: done, browning: light>> 200 g with Hazard
-  %4 = tenderize(%3) : Mixture<contains Pork<doneness: done, browning: light>, contains Beef<doneness: done, browning: light>> 200 g with Hazard
+  %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light, temp: hot> 100 g
+  %2 = fry(beef, 300 s) : Beef<doneness: done, browning: light, temp: hot> 100 g
+  %3 = combine([%1, %2]) : Mixture<contains Pork<doneness: done, browning: light, temp: hot>, contains Beef<doneness: done, browning: light, temp: hot>> 200 g with Hazard
+  %4 = tenderize(%3) : Mixture<contains Pork<doneness: done, browning: light, temp: hot>, contains Beef<doneness: done, browning: light, temp: hot>> 200 g with Hazard
 recipe meatAndOnion
   pork : Pork 100 g
   onion : Onion 1 pcs
-  %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light> 100 g
-  %2 = combine([%1, onion]) : Mixture<contains Pork<doneness: done, browning: light>, contains Onion> 250..350 g with Hazard
-  %3 = tenderize(%2) : Mixture<contains Pork<doneness: done, browning: light>, contains Onion> 250..350 g with Hazard
+  %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light, temp: hot> 100 g
+  %2 = combine([%1, onion]) : Mixture<contains Pork<doneness: done, browning: light, temp: hot>, contains Onion> 250..350 g with Hazard
+  %3 = tenderize(%2) : Mixture<contains Pork<doneness: done, browning: light, temp: hot>, contains Onion> 250..350 g with Hazard
 recipe sweetCream
   cream : Cream 200 ml
   sugar : Sugar 20 g

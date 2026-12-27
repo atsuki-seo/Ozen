@@ -4,7 +4,7 @@ ir friedEgg
   %3 = in oil : Oil [unstated]
   %4 = op combine %2, %3 : Egg<shell: open>, Oil -> Mixture<contains Egg<shell: open>, contains Oil> with Allergen<egg>, Hazard [0 s]
   %5 = op mix %4 : Mixture<contains Egg<shell: open>, contains Oil> -> Mixture<contains Egg<shell: open>, contains Oil> with Allergen<egg>, Hazard [hands, MixingBowl; 30..120 s]
-  %6 = op fry %5 time=[unstated] heat=[unstated] : Mixture<contains Egg<shell: open>, contains Oil> -> Mixture<contains Egg<doneness: done, shell: open>, contains Oil> with Allergen<egg>, Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; ?]
+  %6 = op fry %5 time=[unstated] heat=[unstated] : Mixture<contains Egg<shell: open>, contains Oil> -> Mixture<contains Egg<doneness: done, shell: open, temp: hot>, contains Oil<temp: hot>> with Allergen<egg>, Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; ?]
 info ASM013 callForm unstated-ir-text.ozen:7:15-7:72 args=["fry(mix([crack(egg), oil]), [unstated], heat: [unstated])", "mix([crack(egg), oil]) |> fry([unstated], heat: [unstated])"]: fry(mix([crack(egg), oil]), [unstated], heat: [unstated]) is written in call form; write mix([crack(egg), oil]) |> fry([unstated], heat: [unstated])
 --> unstated-ir-text.ozen:7
  |   let fried = fry(mix([crack(egg), oil]), [unstated], heat: [unstated])

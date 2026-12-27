@@ -13,7 +13,7 @@ ir onionSoup
   %1 = in onion : Onion 1 pcs
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=dice size=7 mm : Onion<skin: removed> -> Onion<form: pieces(dice, 7 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %4 = op simmer %3 heat=low lid=none until=doneness >= done : Onion<form: pieces(dice, 7 mm), skin: removed> -> Onion<doneness: done, form: pieces(dice, 7 mm), skin: removed> 1 pcs [HeatSource<stovetop>, Pot; 449.4..854.1 s]
+  %4 = op simmer %3 heat=low lid=none until=doneness >= done : Onion<form: pieces(dice, 7 mm), skin: removed> -> Onion<doneness: done, form: pieces(dice, 7 mm), skin: removed, temp: hot> 1 pcs [HeatSource<stovetop>, Pot; 449.4..854.1 s]
 info SCH009 criticalPath until-fraction.ozen:3:8-3:17 args=["1154.1 s"]: The critical path is 1154.1 s
 --> until-fraction.ozen:3
  | recipe onionSoup {

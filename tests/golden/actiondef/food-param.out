@@ -8,7 +8,7 @@ recipe steamed
   %4 = steam(%3) : Carrot<doneness: done, skin: removed> 1 pcs
   %5 = steam(potato) : Potato<doneness: done, surface has soil> 1 pcs
   %6 = combine([%2, %4, %5]) : Mixture<contains Onion<doneness: done, skin: removed>, contains Carrot<doneness: done, skin: removed>, contains Potato<doneness: done, surface has soil>> 430..620 g
-  %7 = simmer(%6, 300 s) : Mixture<contains Onion<doneness: done, skin: removed>, contains Carrot<doneness: done, skin: removed>, contains Potato<doneness: done, surface has soil>> 430..620 g
+  %7 = simmer(%6, 300 s) : Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Carrot<doneness: done, skin: removed, temp: hot>, contains Potato<doneness: done, surface has soil, temp: hot>> 430..620 g
 info SCH009 criticalPath food-param.ozen:5:8-5:15 args=["540 s"]: The critical path is 540 s
 --> food-param.ozen:5
  | recipe steamed {

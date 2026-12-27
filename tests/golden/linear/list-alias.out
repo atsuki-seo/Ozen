@@ -2,7 +2,7 @@ info SCH009 criticalPath list-alias.ozen:2:8-2:12 args=["300 s"]: The critical p
 --> list-alias.ozen:2
  | recipe stew(servings: 1) {
  |        ^~~~
-error LIN006 unended list-alias.ozen:10:7-10:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
+error LIN006 unended list-alias.ozen:10:7-10:12 args=["fried", "Pork<doneness: done, browning: light, temp: hot>"]: fried (Pork<doneness: done, browning: light, temp: hot>) never ends: serve it, give it to a step, store it or discard it
 --> list-alias.ozen:10
  |   let fried = fry(pork, 5 min)
  |       ^~~~~

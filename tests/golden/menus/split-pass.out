@@ -1,18 +1,18 @@
 recipe chashu
   pork : Pork 400 g
-  %1 = simmer(pork, 3600 s) : Pork<doneness: done> 400 g
+  %1 = simmer(pork, 3600 s) : Pork<doneness: done, temp: hot> 400 g
 recipe ramen
   %1 = cut(topping, style: slice) : Pork<doneness: done, form: pieces(slice, 3 mm)>
 recipe friedRice
   %1 = cut(topping, style: dice) : Pork<doneness: done, form: pieces(dice, 3 mm)>
 menu lunch
-  %1 = make chashu() : Pork<doneness: done> 400 g
-  %2 = split(%1, 150 g) : (Pork<doneness: done> 150 g, Pork<doneness: done> 250 g)
-  %3 = make ramen(topping: %2.1) : Pork<doneness: done, form: pieces(slice, 3 mm)> 150 g
+  %1 = make chashu() : Pork<doneness: done, temp: hot> 400 g
+  %2 = split(%1, 150 g) : (Pork<doneness: done, temp: hot> 150 g, Pork<doneness: done, temp: hot> 250 g)
+  %3 = make ramen(topping: %2.1) : Pork<doneness: done, form: pieces(slice, 3 mm), temp: hot> 150 g
   %4 = discard(%3)
-  %5 = make friedRice(topping: %2.2) : Pork<doneness: done, form: pieces(dice, 3 mm)> 250 g
+  %5 = make friedRice(topping: %2.2) : Pork<doneness: done, form: pieces(dice, 3 mm), temp: hot> 250 g
   %6 = discard(%5)
-  %7 = make ramen(topping: %1) : Pork<doneness: done, form: pieces(slice, 3 mm)> 400 g
+  %7 = make ramen(topping: %1) : Pork<doneness: done, form: pieces(slice, 3 mm), temp: hot> 400 g
 info SCH009 criticalPath split-pass.ozen:2:8-2:14 args=["3600 s"]: The critical path is 3600 s
 --> split-pass.ozen:2
  | recipe chashu -> Pork {

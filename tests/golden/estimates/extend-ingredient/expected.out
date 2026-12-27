@@ -1,6 +1,6 @@
 ir taroStew
   %1 = in taro : Taro 300 g
-  %2 = op simmer %1 heat=low lid=none until=doneness >= done : Taro -> Taro<doneness: done> 300 g [HeatSource<stovetop>, Pot; 600..840 s]
+  %2 = op simmer %1 heat=low lid=none until=doneness >= done : Taro -> Taro<doneness: done, temp: hot> 300 g [HeatSource<stovetop>, Pot; 600..840 s]
 info SCH009 criticalPath stew.ozen:2:8-2:16 args=["840 s"]: The critical path is 840 s
 --> stew.ozen:2
  | recipe taroStew {

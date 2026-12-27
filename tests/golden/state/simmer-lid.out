@@ -4,21 +4,21 @@ ir threePots
   %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in wa : Water 200 ml
   %5 = op combine %3, %4 : Onion<form: pieces(slice, 3 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 349.13..449.994 g with RawEdible [0 s]
-  %6 = op simmer %5 time=600 s heat=low lid=covered : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 349.13..449.994 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %6 = op simmer %5 time=600 s heat=low lid=covered : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>, contains Water<temp: hot>> 349.13..449.994 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
   %7 = in b : Onion 1 pcs
   %8 = op peel %7 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %9 = op cut %8 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %10 = in wb : Water 200 ml
   %11 = op combine %9, %10 : Onion<form: pieces(slice, 3 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 349.13..449.994 g with RawEdible [0 s]
-  %12 = op simmer %11 time=600 s heat=low lid=uncovered : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 349.13..449.994 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %12 = op simmer %11 time=600 s heat=low lid=uncovered : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>, contains Water<temp: hot>> 349.13..449.994 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
   %13 = in c : Onion 1 pcs
   %14 = op peel %13 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %15 = op cut %14 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %16 = in wc : Water 200 ml
   %17 = op combine %15, %16 : Onion<form: pieces(slice, 3 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 349.13..449.994 g with RawEdible [0 s]
-  %18 = op simmer %17 time=600 s heat=low lid=none : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 349.13..449.994 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
-  %19 = op combine %6, %12, %18 : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water>, Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water>, Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 1047.39..1349.982 g with RawEdible [0 s]
-  %20 = op mix %19 : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 1047.39..1349.982 g with RawEdible [hands, MixingBowl; 30..120 s]
+  %18 = op simmer %17 time=600 s heat=low lid=none : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>, contains Water<temp: hot>> 349.13..449.994 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %19 = op combine %6, %12, %18 : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>, contains Water<temp: hot>>, Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>, contains Water<temp: hot>>, Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>, contains Water<temp: hot>> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>, contains Water<temp: hot>> 1047.39..1349.982 g with RawEdible [0 s]
+  %20 = op mix %19 : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>, contains Water<temp: hot>> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>, contains Water<temp: hot>> 1047.39..1349.982 g with RawEdible [hands, MixingBowl; 30..120 s]
 info SCH009 criticalPath simmer-lid.ozen:4:8-4:17 args=["1020 s"]: The critical path is 1020 s
 --> simmer-lid.ozen:4
  | recipe threePots(servings: 2) {

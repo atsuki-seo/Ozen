@@ -2,7 +2,7 @@ recipe omelette
   egg : Egg 2 pcs
   %1 = crack(egg) : Egg<shell: open> 2 pcs
   %2 = beat(%1) : Egg<form: blended, shell: open> 2 pcs
-  %3 = fry(%2, 120 s) : Egg<doneness: done, form: blended, shell: open> 2 pcs
+  %3 = fry(%2, 120 s) : Egg<doneness: done, form: blended, shell: open, temp: hot> 2 pcs
 recipe inShell
   egg : Egg 1 pcs
   %1 = cut(egg, slice, 5 mm) : Egg<form: pieces(slice, 5 mm)> 1 pcs

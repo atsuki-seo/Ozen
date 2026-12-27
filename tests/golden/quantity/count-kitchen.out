@@ -1,7 +1,7 @@
 recipe karaage
   chicken : Chicken 600 g
-  %1 = fry(chicken, 240 s) : Chicken<doneness: done, browning: light> 600 g
-  %2 = fry(%1, 60 s) : Chicken<doneness: done, browning: light> 600 g
+  %1 = fry(chicken, 240 s) : Chicken<doneness: done, browning: light, temp: hot> 600 g
+  %2 = fry(%1, 60 s) : Chicken<doneness: done, browning: light, temp: hot> 600 g
 info SCH002 kitchenDependent count-kitchen.ozen:14:6-14:27 args=["kitchen.stove.burners"]: kitchen.stove.burners depends on the kitchen
 --> count-kitchen.ozen:14
  |   if kitchen.stove.burners >= 2 {

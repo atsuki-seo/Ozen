@@ -3,9 +3,9 @@ recipe creamSoup
   onion : Onion 1 pcs
   %1 = peel(onion) : Onion<skin: removed> 1 pcs
   %2 = combine([%1, milk]) : Mixture<contains Onion<skin: removed>, contains Milk> 355.4..457 g with Allergen<milk>, RawEdible
-  %3 = simmer(%2, 600 s) : Mixture<contains Onion<doneness: done, skin: removed>, contains Milk<doneness: done>> 355.4..457 g with Allergen<milk>, RawEdible
+  %3 = simmer(%2, 600 s) : Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Milk<doneness: done, temp: hot>> 355.4..457 g with Allergen<milk>, RawEdible
 menu lunch
-  %1 = make creamSoup() : Mixture<contains Onion<doneness: done, skin: removed>, contains Milk<doneness: done>> 355.4..457 g with Allergen<milk>, RawEdible
+  %1 = make creamSoup() : Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Milk<doneness: done, temp: hot>> 355.4..457 g with Allergen<milk>, RawEdible
 info SCH009 criticalPath output-properties.ozen:2:8-2:17 args=["720 s"]: The critical path is 720 s
 --> output-properties.ozen:2
  | recipe creamSoup {

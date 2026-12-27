@@ -2,7 +2,7 @@ recipe softEgg
   egg : Egg 1 pcs
   %1 = crack(egg) : Egg<shell: open> 1 pcs
   %2 = beat(%1) : Egg<form: blended, shell: open> 1 pcs
-  %3 = fry(%2, until: doneness >= par) : Egg<doneness: par, form: blended, shell: open> 1 pcs
+  %3 = fry(%2, until: doneness >= par) : Egg<doneness: par, form: blended, shell: open, temp: hot> 1 pcs
 info SCH009 criticalPath pipe.ozen:2:8-2:15 args=["210 s"]: The critical path is 210 s
 --> pipe.ozen:2
  | recipe softEgg {

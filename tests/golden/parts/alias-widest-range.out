@@ -2,7 +2,7 @@ recipe botanNabe
   boar : BoarCut 100 ml
   salt : Salt 2 g
   %1 = combine([boar, salt]) : Mixture<contains BoarCut, contains Salt> 92..112 g with Hazard
-  %2 = fry(%1, 300 s) : Mixture<contains BoarCut<doneness: done>, contains Salt> 92..112 g with Hazard
+  %2 = fry(%1, 300 s) : Mixture<contains BoarCut<doneness: done, temp: hot>, contains Salt<temp: hot>> 92..112 g with Hazard
 info SCH009 criticalPath alias-widest-range.ozen:22:8-22:17 args=["300 s"]: The critical path is 300 s
 --> alias-widest-range.ozen:22
  | recipe botanNabe {

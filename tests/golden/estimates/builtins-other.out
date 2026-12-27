@@ -8,7 +8,7 @@ ir measured
   %7 = op steep %3 wait=180 s : Mixture<contains Rice> -> Mixture<contains Rice> 300 g [Container<capacity >= volume(x) * 1.2>; 360 s]
   %8 = in boilingWater : Water 1000 ml
   %9 = op boilWater %8 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
-  %10 = op boil %7, %9 time=780 s : Mixture<contains Rice>, Water<temp: boiling> -> Mixture<contains Rice<doneness: done>> 300 g [HeatSource<stovetop>, Pot; 780 s; unattended]
+  %10 = op boil %7, %9 time=780 s : Mixture<contains Rice>, Water<temp: boiling> -> Mixture<contains Rice<doneness: done, temp: hot>> 300 g [HeatSource<stovetop>, Pot; 780 s; unattended]
 info SCH009 criticalPath builtins-other.ozen:7:8-7:16 args=["1380 s"]: The critical path is 1380 s
 --> builtins-other.ozen:7
  | recipe measured {

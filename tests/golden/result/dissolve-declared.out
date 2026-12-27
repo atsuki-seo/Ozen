@@ -2,6 +2,10 @@ info SCH009 criticalPath dissolve-declared.ozen:6:8-6:16 args=["960 s"]: The cri
 --> dissolve-declared.ozen:6
  | recipe declared(servings: 4) -> Soup {
  |        ^~~~~~~~
+error TYP026 containsMismatch dissolve-declared.ozen:6:33-6:37 args=["declared", "contains Water<temp: boiling>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 15 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of declared does not match contains Water<temp: boiling> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 15 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
+--> dissolve-declared.ozen:6
+ | recipe declared(servings: 4) -> Soup {
+ |                                 ^~~~
 info ASM013 callForm dissolve-declared.ozen:16:18-16:65 args=["simmer([boiled, dashi, tofuCut, wakame], 3 min)", "[boiled, dashi, tofuCut, wakame] |> simmer(3 min)"]: simmer([boiled, dashi, tofuCut, wakame], 3 min) is written in call form; write [boiled, dashi, tofuCut, wakame] |> simmer(3 min)
 --> dissolve-declared.ozen:16
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
@@ -18,7 +22,11 @@ info SCH009 criticalPath dissolve-declared.ozen:19:8-19:13 args=["960 s"]: The c
 --> dissolve-declared.ozen:19
  | recipe uncut(servings: 4) -> Soup {
  |        ^~~~~
-error TYP026 containsMismatch dissolve-declared.ozen:19:30-19:34 args=["uncut", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done>, contains Wakame, contains Miso<form: dissolved>>"]: The result of uncut does not match contains Tofu<doneness: done, form: pieces(dice, 15 mm)> (Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done>, contains Wakame, contains Miso<form: dissolved>>)
+error TYP026 containsMismatch dissolve-declared.ozen:19:30-19:34 args=["uncut", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of uncut does not match contains Tofu<doneness: done, form: pieces(dice, 15 mm)> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
+--> dissolve-declared.ozen:19
+ | recipe uncut(servings: 4) -> Soup {
+ |                              ^~~~
+error TYP026 containsMismatch dissolve-declared.ozen:19:30-19:34 args=["uncut", "contains Water<temp: boiling>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of uncut does not match contains Water<temp: boiling> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
 --> dissolve-declared.ozen:19
  | recipe uncut(servings: 4) -> Soup {
  |                              ^~~~
@@ -38,7 +46,11 @@ info SCH009 criticalPath dissolve-declared.ozen:31:8-31:15 args=["960 s"]: The c
 --> dissolve-declared.ozen:31
  | recipe smaller(servings: 4) -> Soup {
  |        ^~~~~~~
-error TYP026 containsMismatch dissolve-declared.ozen:31:32-31:36 args=["smaller", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 5 mm)>, contains Wakame, contains Miso<form: dissolved>>"]: The result of smaller does not match contains Tofu<doneness: done, form: pieces(dice, 15 mm)> (Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 5 mm)>, contains Wakame, contains Miso<form: dissolved>>)
+error TYP026 containsMismatch dissolve-declared.ozen:31:32-31:36 args=["smaller", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 5 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of smaller does not match contains Tofu<doneness: done, form: pieces(dice, 15 mm)> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 5 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
+--> dissolve-declared.ozen:31
+ | recipe smaller(servings: 4) -> Soup {
+ |                                ^~~~
+error TYP026 containsMismatch dissolve-declared.ozen:31:32-31:36 args=["smaller", "contains Water<temp: boiling>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 5 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of smaller does not match contains Water<temp: boiling> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 5 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
 --> dissolve-declared.ozen:31
  | recipe smaller(servings: 4) -> Soup {
  |                                ^~~~
@@ -55,12 +67,16 @@ info EST016 heatingNotJudged dissolve-declared.ozen:41:18-41:65 args=["simmer", 
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=2 warnings=0 infos=12
+result error errors=5 warnings=0 infos=12
 exit 1
 info SCH009 criticalPath dissolve-declared.ozen:6:8-6:16 args=["960 s"]: The critical path is 960 s
 --> dissolve-declared.ozen:6
  | recipe declared(servings: 4) -> Soup {
  |        ^~~~~~~~
+error TYP026 containsMismatch dissolve-declared.ozen:6:33-6:37 args=["declared", "contains Water<temp: boiling>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 15 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of declared does not match contains Water<temp: boiling> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 15 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
+--> dissolve-declared.ozen:6
+ | recipe declared(servings: 4) -> Soup {
+ |                                 ^~~~
 info ASM013 callForm dissolve-declared.ozen:16:18-16:65 args=["simmer([boiled, dashi, tofuCut, wakame], 3 min)", "[boiled, dashi, tofuCut, wakame] |> simmer(3 min)"]: simmer([boiled, dashi, tofuCut, wakame], 3 min) is written in call form; write [boiled, dashi, tofuCut, wakame] |> simmer(3 min)
 --> dissolve-declared.ozen:16
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
@@ -69,7 +85,11 @@ info SCH009 criticalPath dissolve-declared.ozen:19:8-19:13 args=["960 s"]: The c
 --> dissolve-declared.ozen:19
  | recipe uncut(servings: 4) -> Soup {
  |        ^~~~~
-error TYP026 containsMismatch dissolve-declared.ozen:19:30-19:34 args=["uncut", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done>, contains Wakame, contains Miso<form: dissolved>>"]: The result of uncut does not match contains Tofu<doneness: done, form: pieces(dice, 15 mm)> (Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done>, contains Wakame, contains Miso<form: dissolved>>)
+error TYP026 containsMismatch dissolve-declared.ozen:19:30-19:34 args=["uncut", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of uncut does not match contains Tofu<doneness: done, form: pieces(dice, 15 mm)> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
+--> dissolve-declared.ozen:19
+ | recipe uncut(servings: 4) -> Soup {
+ |                              ^~~~
+error TYP026 containsMismatch dissolve-declared.ozen:19:30-19:34 args=["uncut", "contains Water<temp: boiling>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of uncut does not match contains Water<temp: boiling> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
 --> dissolve-declared.ozen:19
  | recipe uncut(servings: 4) -> Soup {
  |                              ^~~~
@@ -81,7 +101,11 @@ info SCH009 criticalPath dissolve-declared.ozen:31:8-31:15 args=["960 s"]: The c
 --> dissolve-declared.ozen:31
  | recipe smaller(servings: 4) -> Soup {
  |        ^~~~~~~
-error TYP026 containsMismatch dissolve-declared.ozen:31:32-31:36 args=["smaller", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 5 mm)>, contains Wakame, contains Miso<form: dissolved>>"]: The result of smaller does not match contains Tofu<doneness: done, form: pieces(dice, 15 mm)> (Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 5 mm)>, contains Wakame, contains Miso<form: dissolved>>)
+error TYP026 containsMismatch dissolve-declared.ozen:31:32-31:36 args=["smaller", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 5 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of smaller does not match contains Tofu<doneness: done, form: pieces(dice, 15 mm)> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 5 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
+--> dissolve-declared.ozen:31
+ | recipe smaller(servings: 4) -> Soup {
+ |                                ^~~~
+error TYP026 containsMismatch dissolve-declared.ozen:31:32-31:36 args=["smaller", "contains Water<temp: boiling>", "Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 5 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>"]: The result of smaller does not match contains Water<temp: boiling> (Mixture<contains Water<temp: hot>, contains Dashi<doneness: done, temp: hot>, contains Tofu<doneness: done, form: pieces(dice, 5 mm), temp: hot>, contains Wakame<temp: hot>, contains Miso<form: dissolved>>)
 --> dissolve-declared.ozen:31
  | recipe smaller(servings: 4) -> Soup {
  |                                ^~~~
@@ -89,5 +113,5 @@ info ASM013 callForm dissolve-declared.ozen:41:18-41:65 args=["simmer([boiled, d
 --> dissolve-declared.ozen:41
  |   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
  |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-result error errors=2 warnings=0 infos=6
+result error errors=5 warnings=0 infos=6
 exit 1

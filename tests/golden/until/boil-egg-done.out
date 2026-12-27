@@ -2,7 +2,7 @@ ir boiledEgg
   %1 = in boilingWater : Water 1000 ml
   %2 = op boilWater %1 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
   %3 = in egg : Egg 1 pcs
-  %4 = op boil %3, %2 until=doneness >= done : Egg, Water<temp: boiling> -> Egg<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600..720 s]
+  %4 = op boil %3, %2 until=doneness >= done : Egg, Water<temp: boiling> -> Egg<doneness: done, temp: hot> 1 pcs [HeatSource<stovetop>, Pot; 600..720 s]
 info SCH009 criticalPath boil-egg-done.ozen:3:8-3:17 args=["1320 s"]: The critical path is 1320 s
 --> boil-egg-done.ozen:3
  | recipe boiledEgg {

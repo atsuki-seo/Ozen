@@ -31,20 +31,20 @@ ir estimated
   %3 = op cut %2 style=roughChop size=10 mm : Onion<skin: removed> -> Onion<form: pieces(roughChop, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 500 ml
   %5 = op combine %3, %4 : Onion<form: pieces(roughChop, 10 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible [0 s]
-  %6 = choose simmer %5 heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; 780..1200 s] | halved [HeatSource<stovetop>, Pot; 780..1200 s] }
+  %6 = choose simmer %5 heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed, temp: hot>, contains Water<temp: hot>> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; 780..1200 s] | halved [HeatSource<stovetop>, Pot; 780..1200 s] }
 ir timed
   %1 = in onion : Onion 1 pcs
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=roughChop size=10 mm : Onion<skin: removed> -> Onion<form: pieces(roughChop, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 500 ml
   %5 = op combine %3, %4 : Onion<form: pieces(roughChop, 10 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible [0 s]
-  %6 = choose simmer %5 time=1200 s heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; 1200 s] | halved [HeatSource<stovetop>, Pot; 600 s] }
+  %6 = choose simmer %5 time=1200 s heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed, temp: hot>, contains Water<temp: hot>> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; 1200 s] | halved [HeatSource<stovetop>, Pot; 600 s] }
 ir noData
   %1 = in tofu : Tofu 300 g
   %2 = op cut %1 style=dice size=15 mm : Tofu -> Tofu<form: pieces(dice, 15 mm)> 300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %3 = in water : Water 500 ml
   %4 = op combine %2, %3 : Tofu<form: pieces(dice, 15 mm)>, Water -> Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible [0 s]
-  %5 = choose simmer %4 heat=low lid=none until=doneness >= done : Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> -> Mixture<contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
+  %5 = choose simmer %4 heat=low lid=none until=doneness >= done : Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> -> Mixture<contains Tofu<doneness: done, form: pieces(dice, 15 mm), temp: hot>, contains Water<temp: hot>> 797.825..799.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
 info EST007 estimatesOverride pin-variant-until.ozen:5:1-5:70 args=["riseTime", "estimates.prelude"]: The estimates of riseTime here replace those of estimates.prelude
 --> pin-variant-until.ozen:5
  | property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
@@ -122,20 +122,20 @@ ir estimated
   %3 = op cut %2 style=roughChop size=10 mm : Onion<skin: removed> -> Onion<form: pieces(roughChop, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 500 ml
   %5 = op combine %3, %4 : Onion<form: pieces(roughChop, 10 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible [0 s]
-  %6 = choose simmer %5 heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
+  %6 = choose simmer %5 heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed, temp: hot>, contains Water<temp: hot>> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
 ir timed
   %1 = in onion : Onion 1 pcs
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=roughChop size=10 mm : Onion<skin: removed> -> Onion<form: pieces(roughChop, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 500 ml
   %5 = op combine %3, %4 : Onion<form: pieces(roughChop, 10 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible [0 s]
-  %6 = choose simmer %5 time=1200 s heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed>, contains Water> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; 1200 s] | halved [HeatSource<stovetop>, Pot; 600 s] }
+  %6 = choose simmer %5 time=1200 s heat=low lid=none until=doneness >= done : Mixture<contains Onion<form: pieces(roughChop, 10 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(roughChop, 10 mm), skin: removed, temp: hot>, contains Water<temp: hot>> 647.825..749.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; 1200 s] | halved [HeatSource<stovetop>, Pot; 600 s] }
 ir noData
   %1 = in tofu : Tofu 300 g
   %2 = op cut %1 style=dice size=15 mm : Tofu -> Tofu<form: pieces(dice, 15 mm)> 300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %3 = in water : Water 500 ml
   %4 = op combine %2, %3 : Tofu<form: pieces(dice, 15 mm)>, Water -> Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible [0 s]
-  %5 = choose simmer %4 heat=low lid=none until=doneness >= done : Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> -> Mixture<contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Water> 797.825..799.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
+  %5 = choose simmer %4 heat=low lid=none until=doneness >= done : Mixture<contains Tofu<form: pieces(dice, 15 mm)>, contains Water> -> Mixture<contains Tofu<doneness: done, form: pieces(dice, 15 mm), temp: hot>, contains Water<temp: hot>> 797.825..799.985 g with RawEdible { covered [HeatSource<stovetop>, Pot; ?] | halved [HeatSource<stovetop>, Pot; ?] }
 warning SCH012 durationUnknown pin-variant-until.ozen:18:14-18:96 args=["simmer"]: the time of simmer is not known, so the schedule counts it as no time
 --> pin-variant-until.ozen:18
  |   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)

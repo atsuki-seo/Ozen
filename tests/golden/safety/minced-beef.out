@@ -6,7 +6,7 @@ info EST016 heatingNotJudged minced-beef.ozen:8:15-8:54 args=["sear", "Beef", "s
 --> minced-beef.ozen:8
  |   let patty = beef |> cut(mince, 2 mm) |> sear(1 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-warning SAF006 lightlyCooked minced-beef.ozen:8:15-8:54 args=["Beef"]: The Beef is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
+error SAF001 undercooked minced-beef.ozen:8:15-8:54 args=["Beef", "surface"]: Beef is undercooked (surface)
 --> minced-beef.ozen:8
  |   let patty = beef |> cut(mince, 2 mm) |> sear(1 min)
  |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -23,5 +23,5 @@ warning SAF006 lightlyCooked minced-beef.ozen:12:15-12:34 args=["Beef"]: The Bee
  |   let block = beef |> sear(1 min)
  |               ^~~~~~~~~~~~~~~~~~~
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=2 infos=4
-exit 0
+result error errors=1 warnings=1 infos=4
+exit 1

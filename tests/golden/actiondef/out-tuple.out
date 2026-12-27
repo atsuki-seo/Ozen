@@ -2,7 +2,7 @@ recipe halves
   buri : Buri 1 pcs
   %1 = halve(buri) : (Buri<head> 0.15..0.2 pcs, Buri<collar> 0.05..0.08 pcs)
   %2 = combine([%1.1, %1.2]) : Mixture<contains Buri<head>, contains Buri<collar>> 0.2..0.28 pcs with Hazard, RawEdible
-  %3 = simmer(%2, 300 s) : Mixture<contains Buri<head, doneness: done>, contains Buri<collar, doneness: done>> 0.2..0.28 pcs with Hazard, RawEdible
+  %3 = simmer(%2, 300 s) : Mixture<contains Buri<head, doneness: done, temp: hot>, contains Buri<collar, doneness: done, temp: hot>> 0.2..0.28 pcs with Hazard, RawEdible
 info SCH009 criticalPath out-tuple.ozen:5:8-5:14 args=["480 s"]: The critical path is 480 s
 --> out-tuple.ozen:5
  | recipe halves {

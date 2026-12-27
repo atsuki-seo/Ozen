@@ -1,7 +1,7 @@
 recipe friedEgg
   egg : Egg 1 pcs
   %1 = crack(egg) : Egg<shell: open> 1 pcs
-  %2 = fry(%1, 180 s) : Egg<doneness: done, shell: open> 1 pcs
+  %2 = fry(%1, 180 s) : Egg<doneness: done, shell: open, temp: hot> 1 pcs
 info SCH009 criticalPath crack-fry.ozen:2:8-2:16 args=["210 s"]: The critical path is 210 s
 --> crack-fry.ozen:2
  | recipe friedEgg {

@@ -3,17 +3,17 @@ recipe notEqualList
   water : Water 100 ml
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(egg, %1, 600 s) : Egg<doneness: done> 1 pcs
-  %3 = combine([%2, water]) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
-  %4 = mix(%3) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
+  %2 = boil(egg, %1, 600 s) : Egg<doneness: done, temp: hot> 1 pcs
+  %3 = combine([%2, water]) : Mixture<contains Egg<doneness: done, temp: hot>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
+  %4 = mix(%3) : Mixture<contains Egg<doneness: done, temp: hot>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
 recipe notEqualBound
   egg : Egg 1 pcs
   water : Water 100 ml
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(egg, %1, 600 s) : Egg<doneness: done> 1 pcs
-  %3 = combine([%2, water]) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
-  %4 = mix(%3) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
+  %2 = boil(egg, %1, 600 s) : Egg<doneness: done, temp: hot> 1 pcs
+  %3 = combine([%2, water]) : Mixture<contains Egg<doneness: done, temp: hot>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
+  %4 = mix(%3) : Mixture<contains Egg<doneness: done, temp: hot>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
 recipe equalList
   onion : Onion 1 pcs
   carrot : Carrot<surface has soil> 1 pcs
@@ -47,17 +47,17 @@ recipe orderedList
   sugar : Sugar 10 g
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done, surface has soil> 1 pcs
-  %3 = combine([%2, sugar]) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
-  %4 = holdWarm(%3) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
+  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done, surface has soil, temp: hot> 1 pcs
+  %3 = combine([%2, sugar]) : Mixture<contains Carrot<doneness: done, surface has soil, temp: hot>, contains Sugar> 160..210 g with RawEdible
+  %4 = holdWarm(%3) : Mixture<contains Carrot<doneness: done, surface has soil, temp: hot>, contains Sugar> 160..210 g with RawEdible
 recipe orderedBound
   carrot : Carrot<surface has soil> 1 pcs
   sugar : Sugar 10 g
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done, surface has soil> 1 pcs
-  %3 = combine([%2, sugar]) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
-  %4 = holdWarm(%3) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
+  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done, surface has soil, temp: hot> 1 pcs
+  %3 = combine([%2, sugar]) : Mixture<contains Carrot<doneness: done, surface has soil, temp: hot>, contains Sugar> 160..210 g with RawEdible
+  %4 = holdWarm(%3) : Mixture<contains Carrot<doneness: done, surface has soil, temp: hot>, contains Sugar> 160..210 g with RawEdible
 info SCH009 criticalPath bound-equals-list.ozen:12:8-12:20 args=["1320 s"]: The critical path is 1320 s
 --> bound-equals-list.ozen:12
  | recipe notEqualList {

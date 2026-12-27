@@ -1,6 +1,6 @@
 recipe hotWater
   dashi : Dashi 500 ml
-  %1 = fry(dashi, 60 s) : Dashi<doneness: done> 500 ml
+  %1 = fry(dashi, 60 s) : Dashi<doneness: done, temp: hot> 500 ml
 info SCH009 criticalPath omit-axis.ozen:2:8-2:16 args=["60 s"]: The critical path is 60 s
 --> omit-axis.ozen:2
  | recipe hotWater {

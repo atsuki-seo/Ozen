@@ -22,6 +22,10 @@ info SCH003 variantChosen reach-whip.ozen:16:16-16:51 args=["cookRice", "microwa
 --> reach-whip.ozen:16
  |   let cooked = cookRice([soaked, salt], riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+error TYP006 stateRequired reach-whip.ozen:16:34-16:38 args=["cookRice", "x", "salt"]: salt is not in the state that cookRice needs for x
+--> reach-whip.ozen:16
+ |   let cooked = cookRice([soaked, salt], riceWater)
+ |                                  ^~~~
 info SCH009 criticalPath reach-whip.ozen:18:8-18:18 args=["3300 s"]: The critical path is 3300 s
 --> reach-whip.ozen:18
  | recipe mixedGohan {
@@ -38,6 +42,10 @@ info SCH003 variantChosen reach-whip.ozen:26:16-26:43 args=["cookRice", "microwa
 --> reach-whip.ozen:26
  |   let cooked = cookRice(salted, riceWater)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+error TYP006 stateRequired reach-whip.ozen:26:25-26:31 args=["cookRice", "x", "salted"]: salted is not in the state that cookRice needs for x
+--> reach-whip.ozen:26
+ |   let cooked = cookRice(salted, riceWater)
+ |                         ^~~~~~
 info SCH009 criticalPath reach-whip.ozen:28:8-28:14 args=["1200 s"]: The critical path is 1200 s
 --> reach-whip.ozen:28
  | recipe noRice {
@@ -58,5 +66,5 @@ error TYP006 stateRequired reach-whip.ozen:34:32-34:37 args=["cookRice", "x", "s
 --> reach-whip.ozen:34
  |   let cooked = cookRice([salt, sugar], riceWater)
  |                                ^~~~~
-result error errors=3 warnings=0 infos=12
+result error errors=5 warnings=0 infos=12
 exit 1

@@ -2,9 +2,5 @@ info SCH009 criticalPath lettuce-fry.ozen:2:8-2:20 args=["60 s"]: The critical p
 --> lettuce-fry.ozen:2
  | recipe friedLettuce {
  |        ^~~~~~~~~~~~
-error TYP027 effectLost lettuce-fry.ozen:6:3-6:10 args=["fry", "Lettuce"]: fry changes nothing in Lettuce: no ingredient in it has an axis that fry changes
---> lettuce-fry.ozen:6
- |   lettuce |> fry(1 min)
- |   ^~~~~~~
-result error errors=1 warnings=0 infos=1
-exit 1
+result ok errors=0 warnings=0 infos=1
+exit 0

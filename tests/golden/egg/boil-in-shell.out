@@ -2,7 +2,7 @@ recipe boiledEgg
   egg : Egg 1 pcs
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(egg, %1, 600 s) : Egg<doneness: done> 1 pcs
+  %2 = boil(egg, %1, 600 s) : Egg<doneness: done, temp: hot> 1 pcs
 info SCH009 criticalPath boil-in-shell.ozen:2:8-2:17 args=["1200 s"]: The critical path is 1200 s
 --> boil-in-shell.ozen:2
  | recipe boiledEgg {

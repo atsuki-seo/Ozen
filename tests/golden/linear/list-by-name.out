@@ -2,7 +2,7 @@ info SCH009 criticalPath list-by-name.ozen:2:8-2:13 args=["420 s"]: The critical
 --> list-by-name.ozen:2
  | recipe mixed(servings: 1) {
  |        ^~~~~
-error LIN006 unended list-by-name.ozen:9:7-9:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
+error LIN006 unended list-by-name.ozen:9:7-9:12 args=["fried", "Pork<doneness: done, browning: light, temp: hot>"]: fried (Pork<doneness: done, browning: light, temp: hot>) never ends: serve it, give it to a step, store it or discard it
 --> list-by-name.ozen:9
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
@@ -26,7 +26,7 @@ info SCH009 criticalPath list-by-name.ozen:12:8-12:16 args=["900 s"]: The critic
 --> list-by-name.ozen:12
  | recipe simmered(servings: 1) {
  |        ^~~~~~~~
-error LIN006 unended list-by-name.ozen:19:7-19:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
+error LIN006 unended list-by-name.ozen:19:7-19:12 args=["fried", "Pork<doneness: done, browning: light, temp: hot>"]: fried (Pork<doneness: done, browning: light, temp: hot>) never ends: serve it, give it to a step, store it or discard it
 --> list-by-name.ozen:19
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
@@ -46,7 +46,7 @@ info SCH009 criticalPath list-by-name.ozen:22:8-22:13 args=["300 s"]: The critic
 --> list-by-name.ozen:22
  | recipe piped(servings: 1) {
  |        ^~~~~
-error LIN006 unended list-by-name.ozen:29:7-29:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
+error LIN006 unended list-by-name.ozen:29:7-29:12 args=["fried", "Pork<doneness: done, browning: light, temp: hot>"]: fried (Pork<doneness: done, browning: light, temp: hot>) never ends: serve it, give it to a step, store it or discard it
 --> list-by-name.ozen:29
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
@@ -98,7 +98,7 @@ info SCH009 criticalPath list-by-name.ozen:52:8-52:14 args=["300 s"]: The critic
 --> list-by-name.ozen:52
  | recipe heaped(servings: 1) {
  |        ^~~~~~
-error LIN006 unended list-by-name.ozen:59:7-59:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
+error LIN006 unended list-by-name.ozen:59:7-59:12 args=["fried", "Pork<doneness: done, browning: light, temp: hot>"]: fried (Pork<doneness: done, browning: light, temp: hot>) never ends: serve it, give it to a step, store it or discard it
 --> list-by-name.ozen:59
  |   let fried = fry(pork, 5 min)
  |       ^~~~~

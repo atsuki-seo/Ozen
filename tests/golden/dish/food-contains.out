@@ -2,7 +2,7 @@ info SCH009 criticalPath food-contains.ozen:5:8-5:13 args=["720 s"]: The critica
 --> food-contains.ozen:5
  | recipe uncut -> OnionSoup {
  |        ^~~~~
-error TYP026 containsMismatch food-contains.ozen:5:17-5:26 args=["uncut", "contains Onion<form: pieces, doneness: done>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of uncut does not match contains Onion<form: pieces, doneness: done> (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
+error TYP026 containsMismatch food-contains.ozen:5:17-5:26 args=["uncut", "contains Onion<form: pieces, doneness: done>", "Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Dashi<doneness: done, temp: hot>>"]: The result of uncut does not match contains Onion<form: pieces, doneness: done> (Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Dashi<doneness: done, temp: hot>>)
 --> food-contains.ozen:5
  | recipe uncut -> OnionSoup {
  |                 ^~~~~~~~~
@@ -22,7 +22,7 @@ info SCH009 criticalPath food-contains.ozen:12:8-12:14 args=["720 s"]: The criti
 --> food-contains.ozen:12
  | recipe inline -> Mixture<contains Onion<form: pieces, doneness: done>> {
  |        ^~~~~~
-error TYP026 containsMismatch food-contains.ozen:12:26-12:70 args=["inline", "contains Onion<form: pieces, doneness: done>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of inline does not match contains Onion<form: pieces, doneness: done> (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
+error TYP026 containsMismatch food-contains.ozen:12:26-12:70 args=["inline", "contains Onion<form: pieces, doneness: done>", "Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Dashi<doneness: done, temp: hot>>"]: The result of inline does not match contains Onion<form: pieces, doneness: done> (Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Dashi<doneness: done, temp: hot>>)
 --> food-contains.ozen:12
  | recipe inline -> Mixture<contains Onion<form: pieces, doneness: done>> {
  |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -2,7 +2,7 @@ recipe misoSoup
   dashi : Dashi 300 ml
   miso : Miso 40 g
   %1 = combine([dashi, miso]) : Mixture<contains Dashi, contains Miso> 340..343 g with RawEdible
-  %2 = simmer(%1, 180 s) : Mixture<contains Dashi<doneness: done>, contains Miso> 340..343 g with RawEdible
+  %2 = simmer(%1, 180 s) : Mixture<contains Dashi<doneness: done, temp: hot>, contains Miso<temp: hot>> 340..343 g with RawEdible
 info ASM013 callForm fixed-amount.ozen:7:14-7:42 args=["simmer([dashi, miso], 3 min)", "[dashi, miso] |> simmer(3 min)"]: simmer([dashi, miso], 3 min) is written in call form; write [dashi, miso] |> simmer(3 min)
 --> fixed-amount.ozen:7
  |   let soup = simmer([dashi, miso], 3 min)

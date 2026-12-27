@@ -3,10 +3,10 @@ ir dinner
   %2 = op cut %1 style=dice size=3 mm : Tomato -> Tomato<form: pieces(dice, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %3 = op mix %2 : Tomato<form: pieces(dice, 3 mm)> -> Tomato<form: pieces(dice, 3 mm)> 2 pcs [hands, MixingBowl; 30..120 s]
   %4 = in beef : Beef 200 g
-  %5 = op fry %4 time=300 s heat=medium : Beef -> Beef<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
+  %5 = op fry %4 time=300 s heat=medium : Beef -> Beef<doneness: done, browning: light, temp: hot> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
   %6 = buy Salt : Salt 1 g
-  %7 = op season %5, %6 : Beef<doneness: done, browning: light>, Salt -> Beef<doneness: done, browning: light, surface has coated(Salt)> 201 g [hands; 12..30 s]
-  %8 = op combine %3, %7 : Tomato<form: pieces(dice, 3 mm)>, Beef<doneness: done, browning: light, surface has coated(Salt)> -> Mixture<contains Tomato<form: pieces(dice, 3 mm)>, contains Beef<doneness: done, browning: light, surface has coated(Salt)>> 501..601 g with Hazard [0 s]
+  %7 = op season %5, %6 : Beef<doneness: done, browning: light, temp: hot>, Salt -> Beef<doneness: done, browning: light, surface has coated(Salt), temp: hot> 201 g [hands; 12..30 s]
+  %8 = op combine %3, %7 : Tomato<form: pieces(dice, 3 mm)>, Beef<doneness: done, browning: light, surface has coated(Salt), temp: hot> -> Mixture<contains Tomato<form: pieces(dice, 3 mm)>, contains Beef<doneness: done, browning: light, surface has coated(Salt), temp: hot>> 501..601 g with Hazard [0 s]
 info ASM007 provisionalValue no-dish-type.ozen:6:15-6:39 args=["cut"]: The time to cut is a provisional value
 --> no-dish-type.ozen:6
  |   let diced = cut(tomato, style: dice)

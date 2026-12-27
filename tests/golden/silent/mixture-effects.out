@@ -2,8 +2,8 @@ recipe vegetablePaste
   onion : Onion 1 pcs
   cabbage : Cabbage 100 g
   %1 = combine([onion, cabbage]) : Mixture<contains Onion, contains Cabbage> 250..350 g with RawEdible
-  %2 = fry(%1, 180 s) : Mixture<contains Onion<doneness: done, browning: light>, contains Cabbage<doneness: done, browning: light>> 250..350 g with RawEdible
-  %3 = blend(%2) : Mixture<contains Onion<doneness: done, browning: light, form: blended>, contains Cabbage<doneness: done, browning: light, form: blended>> 250..350 g with RawEdible
+  %2 = fry(%1, 180 s) : Mixture<contains Onion<doneness: done, browning: light, temp: hot>, contains Cabbage<doneness: done, browning: light, temp: hot>> 250..350 g with RawEdible
+  %3 = blend(%2) : Mixture<contains Onion<doneness: done, browning: light, form: blended, temp: hot>, contains Cabbage<doneness: done, browning: light, form: blended, temp: hot>> 250..350 g with RawEdible
 info SCH009 criticalPath mixture-effects.ozen:2:8-2:22 args=["270 s"]: The critical path is 270 s
 --> mixture-effects.ozen:2
  | recipe vegetablePaste {

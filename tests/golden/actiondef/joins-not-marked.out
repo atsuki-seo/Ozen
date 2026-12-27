@@ -2,7 +2,7 @@ ir boiled
   %1 = in water : Water 1000 ml
   %2 = op boilWater %1 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
   %3 = in pork : Pork 200 g
-  %4 = op boil %3, %2 time=600 s : Pork, Water<temp: boiling> -> Pork<doneness: done> 200 g [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %4 = op boil %3, %2 time=600 s : Pork, Water<temp: boiling> -> Pork<doneness: done, temp: hot> 200 g [HeatSource<stovetop>, Pot; 600 s; unattended]
 ir seasoned
   %1 = in cabbage : Cabbage 100 g
   %2 = in salt : Salt 1 g
@@ -12,7 +12,7 @@ ir rice
   %2 = op wash %1 : Rice -> Rice<surface has wet> 180 ml [hands, Washing; 60..180 s]
   %3 = op soak %2 time=1800 s : Rice<surface has wet> -> Rice<surface has wet, hydration: soaked(1800 s)> 180 ml [Container; 1800 s; unattended]
   %4 = in riceWater : Water 216 ml
-  %5 = choose cookRice %3, %4 : Rice<surface has wet, hydration: soaked(1800 s)>, Water -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 353.6604..372.59352 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %5 = choose cookRice %3, %4 : Rice<surface has wet, hydration: soaked(1800 s)>, Water -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s), temp: hot> 353.6604..372.59352 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
 ir dressed
   %1 = in lettuce : Lettuce 100 g
   %2 = op tear %1 : Lettuce -> Lettuce<form: pieces(biteSize)> 100 g [hands; 30..120 s]

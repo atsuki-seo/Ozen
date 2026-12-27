@@ -195,7 +195,7 @@ recipe drinks
   water : Water 240 ml
   %1 = boilWater(water) : Water<temp: boiling> 240 ml
   %2 = combine([milk, %1]) : Mixture<contains Milk, contains Water<temp: boiling>> 444.356..446.9928 g with Allergen<milk>, RawEdible
-  %3 = simmer(%2, 180 s) : Mixture<contains Milk<doneness: done>, contains Water<temp: boiling>> 444.356..446.9928 g with Allergen<milk>, RawEdible
+  %3 = simmer(%2, 180 s) : Mixture<contains Milk<doneness: done, temp: hot>, contains Water<temp: hot>> 444.356..446.9928 g with Allergen<milk>, RawEdible
 info SCH009 criticalPath cups.ozen:4:8-4:14 args=["780 s"]: The critical path is 780 s
 --> cups.ozen:4
  | recipe drinks {
@@ -320,9 +320,9 @@ recipe sweetPork(servings: 2) {
 ir sweetPork
   %1 = in pork : Pork 300 g
   %2 = op cut %1 style=slice size=2 mm : Pork -> Pork<form: pieces(slice, 2 mm)> 300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %3 = op fry %2 time=480 s heat=medium : Pork<form: pieces(slice, 2 mm)> -> Pork<doneness: done, browning: light, form: pieces(slice, 2 mm)> 300 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 480 s]
+  %3 = op fry %2 time=480 s heat=medium : Pork<form: pieces(slice, 2 mm)> -> Pork<doneness: done, browning: light, form: pieces(slice, 2 mm), temp: hot> 300 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 480 s]
   %4 = in sugar : Sugar
-  %5 = op season %3, %4 : Pork<doneness: done, browning: light, form: pieces(slice, 2 mm)>, Sugar -> Pork<doneness: done, browning: light, form: pieces(slice, 2 mm), surface has coated(Sugar)> [hands; 12..30 s]
+  %5 = op season %3, %4 : Pork<doneness: done, browning: light, form: pieces(slice, 2 mm), temp: hot>, Sugar -> Pork<doneness: done, browning: light, form: pieces(slice, 2 mm), surface has coated(Sugar), temp: hot> [hands; 12..30 s]
 info SCH009 criticalPath sweet.ozen:1:8-1:17 args=["690 s"]: The critical path is 690 s
 --> sweet.ozen:1
  | recipe sweetPork(servings: 2) {
@@ -622,11 +622,7 @@ info SCH009 criticalPath warmSalad.ozen:1:8-1:17 args=["240 s"]: The critical pa
 --> warmSalad.ozen:1
  | recipe warmSalad {
  |        ^~~~~~~~~
-error TYP027 effectLost warmSalad.ozen:5:15-5:30 args=["fry", "Lettuce<surface has wet>"]: fry changes nothing in Lettuce<surface has wet>: no ingredient in it has an axis that fry changes
---> warmSalad.ozen:5
- |   let fried = lettuce |> wash |> fry(1 min)
- |               ^~~~~~~~~~~~~~~
-result error errors=1 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=1
 ```
 
 `until:` names the state a heating step brings its food to, such as
@@ -893,7 +889,7 @@ info SCH009 criticalPath soup.ozen:1:8-1:17 args=["720 s"]: The critical path is
 --> soup.ozen:1
  | recipe onionSoup -> Mixture<contains Onion<form: pieces>> {
  |        ^~~~~~~~~
-error TYP026 containsMismatch soup.ozen:1:29-1:57 args=["onionSoup", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Water>"]: The result of onionSoup does not match contains Onion<form: pieces> (Mixture<contains Onion<doneness: done, skin: removed>, contains Water>)
+error TYP026 containsMismatch soup.ozen:1:29-1:57 args=["onionSoup", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Water<temp: hot>>"]: The result of onionSoup does not match contains Onion<form: pieces> (Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Water<temp: hot>>)
 --> soup.ozen:1
  | recipe onionSoup -> Mixture<contains Onion<form: pieces>> {
  |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1035,7 +1031,7 @@ info SCH009 criticalPath soup.ozen:14:8-14:13 args=["720 s"]: The critical path 
 --> soup.ozen:14
  | recipe whole -> OnionSoup {
  |        ^~~~~
-error TYP026 containsMismatch soup.ozen:14:17-14:26 args=["whole", "contains Onion<form: pieces, doneness: done>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: The result of whole does not match contains Onion<form: pieces, doneness: done> (Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>)
+error TYP026 containsMismatch soup.ozen:14:17-14:26 args=["whole", "contains Onion<form: pieces, doneness: done>", "Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Dashi<doneness: done, temp: hot>>"]: The result of whole does not match contains Onion<form: pieces, doneness: done> (Mixture<contains Onion<doneness: done, skin: removed, temp: hot>, contains Dashi<doneness: done, temp: hot>>)
 --> soup.ozen:14
  | recipe whole -> OnionSoup {
  |                 ^~~~~~~~~
@@ -1448,7 +1444,7 @@ ir gohan
   %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
   %3 = op soak %2 time=1800 s : Rice<surface has wet> -> Rice<surface has wet, hydration: soaked(1800 s)> 300 g [Container; 1800 s; unattended]
   %4 = in riceWater : Water 400 ml
-  %5 = choose cookRice %3, %4 : Rice<surface has wet, hydration: soaked(1800 s)>, Water -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 698.26..699.988 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %5 = choose cookRice %3, %4 : Rice<surface has wet, hydration: soaked(1800 s)>, Water -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s), temp: hot> 698.26..699.988 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
 info SCH009 criticalPath gohan.ozen:1:8-1:13 args=["3180 s"]: The critical path is 3180 s
 --> gohan.ozen:1
  | recipe gohan(servings: 2) {
@@ -1722,7 +1718,7 @@ ir lunch
   %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 400 ml
   %5 = op combine %4, %3 : Water, Onion<form: pieces(slice, 3 mm), skin: removed> -> Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g with RawEdible [0 s]
-  %6 = op simmer %5 time=900 s heat=low lid=none : Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> -> Mixture<contains Water, contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 900 s; unattended]
+  %6 = op simmer %5 time=900 s heat=low lid=none : Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> -> Mixture<contains Water<temp: hot>, contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed, temp: hot>> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 900 s; unattended]
   wave 1
   %7 = plate perPerson %6 dish=soup on SoupBowl [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue lunch.ozen:6:18-6:51 args=["cut"]: The time to cut is a provisional value
@@ -2781,8 +2777,8 @@ ir fries
   %1 = in potato : Potato<surface has soil> 4 pcs
   %2 = op wash %1 : Potato<surface has soil> -> Potato<surface has wet> 4 pcs [hands, Washing; 60..180 s]
   %3 = op peel %2 : Potato<surface has wet> -> Potato<skin: removed, surface has wet> 4 pcs [hands, WorkSurface; 60..120 s]
-  %4 = op fry %3 time=300 s heat=medium : Potato<skin: removed, surface has wet> -> Potato<doneness: done, browning: light, skin: removed, surface has wet> 4 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
-  %5 = op fry %4 time=300 s heat=medium : Potato<doneness: done, browning: light, skin: removed, surface has wet> -> Potato<doneness: done, browning: light, skin: removed, surface has wet> 4 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
+  %4 = op fry %3 time=300 s heat=medium : Potato<skin: removed, surface has wet> -> Potato<doneness: done, browning: light, skin: removed, surface has wet, temp: hot> 4 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
+  %5 = op fry %4 time=300 s heat=medium : Potato<doneness: done, browning: light, skin: removed, surface has wet, temp: hot> -> Potato<doneness: done, browning: light, skin: removed, surface has wet, temp: hot> 4 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
 info EST016 heatingNotJudged fries.ozen:5:15-5:51 args=["fry", "Potato", "done"]: fry is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
 --> fries.ozen:5
  |   let fried = potato |> wash |> peel |> fry(5 min)
@@ -2988,7 +2984,7 @@ options today {
 ir lunch
   %1 = in rice : Rice 300 g
   %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
-  %3 = op simmer %2 time=1200 s heat=low lid=none : Rice<surface has wet> -> Rice<doneness: done, surface has wet> 300 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
+  %3 = op simmer %2 time=1200 s heat=low lid=none : Rice<surface has wet> -> Rice<doneness: done, surface has wet, temp: hot> 300 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
   %4 = buy Naan : Naan 2 pcs
   wave 1
   %5 = plate perPerson choice { %3 dish=plainRice: 2, %4: 1 } on FlatPlate [hands, Vessel; 18..60 s]
@@ -3056,7 +3052,7 @@ options today {
 ir lunch
   %1 = in rice : Rice 300 g
   %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
-  %3 = op simmer %2 time=1200 s heat=low lid=none : Rice<surface has wet> -> Rice<doneness: done, surface has wet> 300 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
+  %3 = op simmer %2 time=1200 s heat=low lid=none : Rice<surface has wet> -> Rice<doneness: done, surface has wet, temp: hot> 300 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
   wave 1
   %4 = plate perPerson choice { %3 dish=plainRice: 2 } on FlatPlate [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue lunch.ozen:5:16-5:28 args=["wash"]: The time to wash is a provisional value
@@ -3231,7 +3227,7 @@ error TYP038 effectMissing stir.ozen:1:8-1:12 args=["stir"]: stir declares no ef
 --> stir.ozen:1
  | action stir(x: Food<shell != intact>) -> x {
  |        ^~~~
-error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:781:8-781:11: fold declares what mix declares: the same parameters, output, uses, leaves, marks and variants; call mix, or take the time as a parameter
+error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:782:8-782:11: fold declares what mix declares: the same parameters, output, uses, leaves, marks and variants; call mix, or take the time as a parameter
 --> stir.ozen:7
  | action fold(x: Food<shell != intact>) -> x {
  |        ^~~~
@@ -3684,7 +3680,7 @@ ir nimono
   %2 = op wash %1 : Taro<surface has soil> -> Taro<surface has wet> 6 pcs [hands, Washing; 60..180 s]
   %3 = op pare %2 : Taro<surface has wet> -> (Taro<flesh, surface has wet> 4.8..5.4 pcs, Taro<skin, surface has wet> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
   %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, surface has wet> -> Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %5 = op simmer %4 time=2400 s heat=low lid=none until=doneness >= done : Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> -> Taro<flesh, doneness: done, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
+  %5 = op simmer %4 time=2400 s heat=low lid=none until=doneness >= done : Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> -> Taro<flesh, doneness: done, form: pieces(roughChop, 30 mm), surface has wet, temp: hot> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
 info SCH009 criticalPath taro.ozen:32:8-32:14 args=["2880 s"]: The critical path is 2880 s
 --> taro.ozen:32
  | recipe nimono(servings: 2) {
@@ -3924,7 +3920,7 @@ recipe soup
   %1 = wash(cabbage) : Cabbage<surface has wet> 0.25 pcs
   %2 = cut(%1, roughChop) : Cabbage<form: pieces(roughChop, 3 mm), surface has wet> 0.25 pcs
   %3 = combine([water, %2, stock]) : Mixture<contains Water, contains Cabbage<form: pieces(roughChop, 3 mm), surface has wet>, contains Dashi> 466.597375..547.643775 g with RawEdible
-  %4 = simmer(%3, 5400 s) : Mixture<contains Water, contains Cabbage<doneness: done, form: pieces(roughChop, 3 mm), surface has wet>, contains Dashi<doneness: done>> 466.597375..547.643775 g with RawEdible
+  %4 = simmer(%3, 5400 s) : Mixture<contains Water<temp: hot>, contains Cabbage<doneness: done, form: pieces(roughChop, 3 mm), surface has wet, temp: hot>, contains Dashi<doneness: done, temp: hot>> 466.597375..547.643775 g with RawEdible
 error TYP004 unitCycle units.ozen:6:1-6:22 args=["aa", "bb", "aa"]: The unit definitions form a cycle (aa → bb → aa)
 --> units.ozen:6
  | unit aa : Mass = 2 bb

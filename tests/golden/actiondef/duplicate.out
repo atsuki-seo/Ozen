@@ -1,4 +1,4 @@
-error TYP039 duplicateAction duplicate.ozen:2:8-2:12 args=["stir", "mix"] via std/prelude.ozen:781:8-781:11: stir declares what mix declares: the same parameters, output, uses, leaves, marks and variants; call mix, or take the time as a parameter
+error TYP039 duplicateAction duplicate.ozen:2:8-2:12 args=["stir", "mix"] via std/prelude.ozen:782:8-782:11: stir declares what mix declares: the same parameters, output, uses, leaves, marks and variants; call mix, or take the time as a parameter
 --> duplicate.ozen:2
  | action stir(x: Food<shell != intact>) -> x {
  |        ^~~~

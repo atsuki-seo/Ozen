@@ -14,9 +14,9 @@ error TYP014 vesselLiquid dish-bundled.ozen:25:36-25:40 args=["soup", "FlatPlate
 --> dish-bundled.ozen:25
  |     plate perPerson on FlatPlate { soup }
  |                                    ^~~~
-error TYP042 serveTemperature dish-bundled.ozen:25:36-25:40 args=["soup", "chilled", "room", "food"]: { $arg4 ->
-    [annotation] soup is to be served chilled by its dish, but an annotation of its plate holds it room; remove the annotation, or write the one that agrees with the dish
-   *[food] soup is to be served chilled by its dish, but a food in it is room; chill or freeze it before plating
+error TYP042 serveTemperature dish-bundled.ozen:25:36-25:40 args=["soup", "chilled", "hot", "food"]: { $arg4 ->
+    [annotation] soup is to be served chilled by its dish, but an annotation of its plate holds it hot; remove the annotation, or write the one that agrees with the dish
+   *[food] soup is to be served chilled by its dish, but a food in it is hot; chill or freeze it before plating
 --> dish-bundled.ozen:25
  |     plate perPerson on FlatPlate { soup }
  |                                    ^~~~

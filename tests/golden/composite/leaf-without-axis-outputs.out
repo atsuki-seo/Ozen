@@ -194,7 +194,7 @@ info SCH009 criticalPath leaf-without-axis-outputs.ozen:87:8-87:16 args=["900 s"
 --> leaf-without-axis-outputs.ozen:87
  | recipe sweetOut -> Food<doneness: done> {
  |        ^~~~~~~~
-error TYP019 outputMismatch leaf-without-axis-outputs.ozen:87:20-87:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: The output type of sweetOut differs from its result (Mixture<contains Onion<doneness: done>, contains Sugar>)
+error TYP019 outputMismatch leaf-without-axis-outputs.ozen:87:20-87:40 args=["sweetOut", "Mixture<contains Onion<doneness: done, temp: hot>, contains Sugar>"]: The output type of sweetOut differs from its result (Mixture<contains Onion<doneness: done, temp: hot>, contains Sugar>)
 --> leaf-without-axis-outputs.ozen:87
  | recipe sweetOut -> Food<doneness: done> {
  |                    ^~~~~~~~~~~~~~~~~~~~

@@ -2,7 +2,7 @@ info SCH009 criticalPath list-bound-after-use.ozen:2:8-2:12 args=["420 s"]: The 
 --> list-bound-after-use.ozen:2
  | recipe stew(servings: 1) {
  |        ^~~~
-error LIN006 unended list-bound-after-use.ozen:8:7-8:12 args=["fried", "Pork<doneness: done, browning: light>"]: fried (Pork<doneness: done, browning: light>) never ends: serve it, give it to a step, store it or discard it
+error LIN006 unended list-bound-after-use.ozen:8:7-8:12 args=["fried", "Pork<doneness: done, browning: light, temp: hot>"]: fried (Pork<doneness: done, browning: light, temp: hot>) never ends: serve it, give it to a step, store it or discard it
 --> list-bound-after-use.ozen:8
  |   let fried = fry(pork, 5 min)
  |       ^~~~~
