@@ -58,6 +58,8 @@ unknown() {
 command -v gh >/dev/null 2>&1 || unknown "gh not found"
 runs=$(gh run list --workflow ci.yml --branch main -L 50 --json databaseId,headSha,status,conclusion,event,displayTitle,createdAt 2>&1) ||
   unknown "gh run list failed: $(tail -n 1 <<< "$runs")"
+agents=$(gh run list --workflow agents.yml --event push --branch main -L 20 --json databaseId,headSha,status,conclusion,event,displayTitle,createdAt 2>&1) ||
+  unknown "gh run list agents.yml failed: $(tail -n 1 <<< "$agents")"
 fixes=$(git log --format='%(trailers:key=CI-Fix,valueonly)' "${range[@]}" 2>/dev/null | tr -d ' ' | grep -E '^[0-9]+$')
 
 decide() {
@@ -104,8 +106,36 @@ for r in runs:
     break
 ' "$runs"
 }
+
+decide_agents() {
+  python3 -B -c '
+import json, sys
+runs = json.loads(sys.argv[1] or "[]")
+
+def newest_key(r):
+    created = r.get("createdAt") or ""
+    rid = r.get("databaseId") or 0
+    return (created, rid)
+
+runs.sort(key=newest_key, reverse=True)
+for r in runs:
+    event = r.get("event") or "push"
+    if event != "push":
+        continue
+    status = r.get("status") or ""
+    conclusion = r.get("conclusion") or "-"
+    if status != "completed":
+        print("RUNNING", "agents", r.get("databaseId"), r.get("headSha") or "-", conclusion, event)
+        break
+    print("DONE", "agents", r.get("databaseId"), r.get("headSha") or "-", conclusion, event)
+    break
+' "$agents"
+}
+
 decided=$(decide) || unknown "the runs of gh could not be read"
+agents_decided=$(decide_agents) || unknown "the agents.yml runs of gh could not be read"
 push_seen=0
+agents_seen=0
 red=0
 while read -r state kind id sha conclusion event; do
   [ -n "$id" ] || continue
@@ -113,12 +143,14 @@ while read -r state kind id sha conclusion event; do
     case "$kind" in
       push) unknown "newest push run of ci.yml on main is still running" ;;
       schedule) unknown "newest scheduled or hand run of ci.yml on main is still running" ;;
+      agents) unknown "newest push run of agents.yml on main is still running" ;;
       *) unknown "the runs of gh could not be read" ;;
     esac
   fi
   [ "$state" = DONE ] || unknown "the runs of gh could not be read"
   suffix=""
   [ "$kind" = push ] || suffix=" ($event)"
+  [ "$kind" = agents ] && suffix=""
   failed_jobs=""
   if [ "$conclusion" != success ]; then
     view=$(gh run view "$id" --json jobs 2>&1) || unknown "gh run view $id failed: $(tail -n 1 <<< "$view")"
@@ -129,15 +161,20 @@ print(", ".join(j["name"] for j in jobs if j.get("conclusion") not in (None, "su
 ' <<< "$view") || unknown "gh run view $id jobs could not be read"
   fi
   [ "$kind" = push ] && push_seen=1
+  [ "$kind" = agents ] && agents_seen=1
+  label="run $id of $sha$suffix"
+  [ "$kind" = agents ] && label="agents run $id of $sha"
   if [ "$conclusion" = success ]; then
-    echo "main is green: run $id of $sha$suffix"
+    echo "main is green: $label"
   elif grep -qx "$id" <<< "$fixes"; then
-    echo "main is red: run $id of $sha$suffix failed: ${failed_jobs:-?}; a commit of the push has CI-Fix: $id"
+    echo "main is red: $label failed: ${failed_jobs:-?}; a commit of the push has CI-Fix: $id"
   else
-    echo "main is red: run $id of $sha$suffix failed: ${failed_jobs:-?}"
+    echo "main is red: $label failed: ${failed_jobs:-?}"
     echo "push only a fix, with the trailer 'CI-Fix: $id'"
     red=1
   fi
-done <<< "$decided"
+done <<< "$decided
+$agents_decided"
 [ "$push_seen" -eq 1 ] || unknown "no decisive push run of ci.yml on main"
+[ "$agents_seen" -eq 1 ] || unknown "no decisive push run of agents.yml on main"
 exit $red

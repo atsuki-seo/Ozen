@@ -14,7 +14,21 @@ mkdir -p "$work/bin" "$work/gh"
 cat > "$work/bin/gh" <<'SH'
 #!/bin/sh
 case "$1 $2" in
-  "run list") cat "$FAKE_GH/runs.json" ;;
+  "run list")
+    wf=""
+    prev=""
+    for a in "$@"; do
+      [ "$prev" = --workflow ] && wf=$a
+      prev=$a
+    done
+    if [ "$wf" = agents.yml ]; then
+      if [ -f "$FAKE_GH/agents.json" ]; then cat "$FAKE_GH/agents.json"
+      else printf '[{"databaseId": 1, "headSha": "sha1", "status": "completed", "conclusion": "success", "event": "push", "displayTitle": "agents"}]\n'
+      fi
+    else
+      cat "$FAKE_GH/runs.json"
+    fi
+    ;;
   "run view")
     id=$3
     if [ -f "$FAKE_GH/jobs-$id.json" ]; then cat "$FAKE_GH/jobs-$id.json"
@@ -85,6 +99,25 @@ expect later-failed-dispatch 1 "main is red: run 601 of sha601 (workflow_dispatc
 
 printf '[%s,%s,%s]\n' "$(run 701 success workflow_dispatch completed "ci fail_job=none")" "$(run 700 failure schedule)" "$(run 400 success push)" > "$work/gh/runs.json"
 expect dispatch-closes-failed-schedule 0 "main is green: run 701 of sha701 (workflow_dispatch)"
+
+printf '[%s]\n' "$(run 101 success)" > "$work/gh/runs.json"
+printf '[%s]\n' "$(run 202 failure push)" > "$work/gh/agents.json"
+printf '%s\n' '{"jobs": [{"name": "agents", "conclusion": "failure"}]}' > "$work/gh/jobs-202.json"
+expect agents-red 1 "main is red: agents run 202 of sha202 failed: agents"
+expect agents-red-ci-still-green 1 "main is green: run 101 of sha101"
+
+printf '[%s]\n' "$(run 211 "" push in_progress)" > "$work/gh/agents.json"
+expect agents-running 1 "unknown: newest push run of agents.yml on main is still running"
+
+printf '[%s]\n' "$(run 221 cancelled push)" > "$work/gh/agents.json"
+printf '%s\n' '{"jobs": [{"name": "agents", "conclusion": "cancelled"}]}' > "$work/gh/jobs-221.json"
+expect agents-cancelled 1 "main is red: agents run 221 of sha221 failed: agents"
+
+printf '[]\n' > "$work/gh/agents.json"
+expect agents-empty 1 "unknown: no decisive push run of agents.yml on main"
+
+printf '[%s]\n' "$(run 231 success push)" > "$work/gh/agents.json"
+expect agents-green 0 "main is green: agents run 231 of sha231"
 
 echo "test-check-ci-green: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

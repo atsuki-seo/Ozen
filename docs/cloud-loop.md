@@ -45,7 +45,7 @@ Jobs the Linux VM runs: `scripts/setup.sh`, `scripts/goals.sh --lint`, and `scri
 
 ### What `scripts/check-ci-green.sh` does today
 
-Measured with a fake `gh` on 2026-12-27:
+Measured with a fake `gh` on 2026-12-28:
 
 - A newest push that is still running is unknown and exit 1.
 - A newest schedule or in-scope dispatch that is still running is unknown and exit 1.
@@ -54,6 +54,7 @@ Measured with a fake `gh` on 2026-12-27:
 - A cancelled push is skipped. The previous completed push is decisive.
 - A dispatch whose title has `fail_job=` other than `fail_job=none` is out of scope.
 - `gh run list` failure is unknown and exit 1, unless `OZEN_CI_UNKNOWN_OK=1`.
+- The newest push run of `agents.yml` on `main` is read as well. A newest agents run that is still running is unknown. A failed or cancelled agents run is red, even when `ci.yml` is green. On 2026-12-27 agents run `52033762163` failed on `e797084a` while `ci.yml` was green, and `--main` then printed `main is green` and exit 0.
 
 `scripts/check-schedule-age.sh` (`G-REPO-SCHEDULE-AGE`) treats a successful schedule or dispatch as the weekly success. On 2026-12-26 it printed `schedule: 11 runs read, the newest success 0 days old` while weekly run `50782312320` was still a failure.
 
