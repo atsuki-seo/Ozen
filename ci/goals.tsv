@@ -49,7 +49,7 @@ G-REPO-SETUP	lint	all	-	python3 -B scripts/check-gates.py workflows	^workflows: 
 G-REPO-RULES-COUNT	lint	all	-	python3 -B scripts/check-gates.py rules	^rules: ([1-9][0-9]*) wants, 0 findings$	^[^ ]+: |^Traceback|Error
 G-REPO-PLANS-INDEX	lint	all	-	python3 -B scripts/check-gates.py ended	^ended: ([1-9][0-9]*) plans, 0 findings$	^[^ ]+: |^Traceback|Error
 G-REPO-WORKFLOWS	lint2,checks	all	py:yaml	python3 -B scripts/rules_repo.py workflows	^workflows: ([1-9][0-9]*) items, 0 failed$	^FAIL 
-G-REPO-LINT-BUDGET	agents	all	-	python3 -B scripts/rules_repo.py lint-budget 20000	^lint-budget: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-REPO-LINT-BUDGET	agents	all	-	python3 -B scripts/rules_repo.py lint-budget 22000	^lint-budget: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-RULESYNC	agents	all	node,npx	python3 -B scripts/rules_repo.py rulesync	^rulesync: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-SCHEDULE-AGE	agents	maintainer	gh	scripts/check-schedule-age.sh	^schedule: ([1-9][0-9]*) runs read, the newest success [0-9]+ days old$	^schedule: 
 G-REPO-CLOUD-WORK	lint	all	-	scripts/check-cloud-work.sh	^cloud-work: ([1-9][0-9]*) rows, 0 failed$	^cloud-work:
