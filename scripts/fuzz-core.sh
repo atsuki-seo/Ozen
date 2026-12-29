@@ -46,7 +46,15 @@ for t in $targets; do
   find "$root/tests/golden" "$root/stdlib" -name '*.ozen' | while IFS= read -r f; do
     cp "$f" "$dir/seed-$t/$(printf '%s' "$f" | sha256sum | cut -c1-16).ozen"
   done
-  "$dir/fuzz_$t" -max_total_time="$seconds" -timeout=5 -max_len=65536 -dict="$root/core/fuzz/ozen.dict" \
+  t_seconds=$seconds
+  # bundle and kitchen spend most of a 600 s budget on the seed corpus after the
+  # language-A landing, so a weekly run needs more time to mutate past the seeds.
+  if [ "$seconds" -ge 600 ]; then
+    case $t in
+      bundle|kitchen) t_seconds=1200 ;;
+    esac
+  fi
+  "$dir/fuzz_$t" -max_total_time="$t_seconds" -timeout=5 -max_len=65536 -dict="$root/core/fuzz/ozen.dict" \
     -artifact_prefix="$dir/artifacts/$t-" -print_final_stats=1 "$dir/corpus-$t" "$dir/seed-$t" >"$dir/fuzz-$t.log" 2>&1
 done
 judge "$dir" || [ "$status" -ne 0 ] || status=1

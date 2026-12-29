@@ -421,7 +421,7 @@ by hand; the push-class jobs run then too. The tag-class job runs on a release t
 - `determinism` (push): the same outputs of `samples`, run twice in each listed configuration, with `scripts/digest.sh --jobs` set to the runner's CPUs; the golden inputs are left out, since `G-CORE-GOLDEN` compares every run of them with its expected output in each configuration
 - `gate` (push): the self-tests of the platform checks and of the release scripts, and `G-CORE-SPEED`: the newest `v*` tag in the history of `HEAD` that is not at `HEAD`, and `HEAD`, each built by `scripts/build-plain.sh` and run in a worktree of its own commit, time `build` in `samples/T1`, `check tests/golden/menus/output-contains.ozen` and `check` of a recipe of 80 chains (an onion peeled and sliced, simmered in two pots of 40) that the goal writes into a temporary folder, best of 5; each time of `HEAD` is at most 1.5 times the tag's plus 0.01 s, with the same exit status, and the recipe of 80 chains exits 0 on both builds. `--push-local` runs `G-CORE-SPEED` alone, after the other goals and the self-tests
 - `tools` (push): the tool versions of every job that ran, against `toolchain.txt`
-- `fuzz` (schedule): each fuzz target for 600 seconds
+- `fuzz` (schedule): parse, typecheck and schedule for 600 seconds, bundle and kitchen for 1200 seconds
 - `ios` (schedule): the XCFramework, called from Swift on macOS and on the iOS simulator
 - `android` (schedule): the libraries, called through JNI on the Android emulator
 - `platforms` (schedule): the digests of `ios` and `android` against that of `linux`, in the same run

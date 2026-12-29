@@ -475,7 +475,7 @@ jobs:
           mkdir -p out/tools
           bash scripts/check-tools.sh --print | grep -E '^(clang|cmake) ' | tee out/tools/tools.txt
 
-      - name: Fuzz each target for 600 seconds (ci/goals.tsv)
+      - name: Fuzz each target (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job fuzz
 
@@ -724,6 +724,9 @@ jobs:
           dev=/data/local/tmp/ozen
           adb shell mkdir -p "$dev/repo/tests"
           adb push build/android-x86_64/ozen "$dev/" > /dev/null
+          adb shell mkdir -p "$dev/phrases" "$dev/repo/phrases"
+          adb push phrases/en.ftl phrases/ja.ftl "$dev/phrases/" > /dev/null
+          adb push phrases/en.ftl phrases/ja.ftl "$dev/repo/phrases/" > /dev/null
           adb push tests/golden "$dev/repo/tests/" > /dev/null
           if [ -d samples ]; then adb push samples "$dev/repo/" > /dev/null; fi
           runner="$PWD/bindings/android/adb-run.sh"

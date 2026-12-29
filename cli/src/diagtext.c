@@ -140,13 +140,31 @@ static void free_phrases(phrases *ph) {
   free(ph->items);
 }
 
+static bool file_has_diag_key(const char *path) {
+  char *text = read_file(path);
+  const char *p;
+  bool found = false;
+  if (text == nullptr) {
+    return false;
+  }
+  p = text;
+  if (strncmp(p, "diag-", 5) == 0) {
+    found = true;
+  }
+  while (!found && (p = strstr(p, "\ndiag-")) != nullptr) {
+    found = true;
+  }
+  free(text);
+  return found;
+}
+
 static char *phrases_file(const char *dir, const char *lang) {
   char path[4096];
   int n = snprintf(path, sizeof path, "%s/phrases/%s.ftl", dir[0] != '\0' ? dir : ".", lang);
   if (n < 0 || (size_t)n >= sizeof path) {
     return nullptr;
   }
-  if (access(path, R_OK) == 0) {
+  if (access(path, R_OK) == 0 && file_has_diag_key(path)) {
     return copy_n(path, (size_t)n);
   }
   return nullptr;

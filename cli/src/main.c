@@ -1843,9 +1843,15 @@ static uint64_t project_stamp(const char *target) {
     if (stat(p.srcs[i].path, &st) != 0) {
       continue;
     }
+#if defined(__APPLE__)
+    stamp ^= (uint64_t)st.st_mtimespec.tv_sec;
+    stamp *= 1099511628211ull;
+    stamp ^= (uint64_t)st.st_mtimespec.tv_nsec;
+#else
     stamp ^= (uint64_t)st.st_mtim.tv_sec;
     stamp *= 1099511628211ull;
     stamp ^= (uint64_t)st.st_mtim.tv_nsec;
+#endif
     stamp *= 1099511628211ull;
     stamp ^= (uint64_t)st.st_size;
     stamp *= 1099511628211ull;
