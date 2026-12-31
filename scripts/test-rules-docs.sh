@@ -52,11 +52,11 @@ SH
   chmod +x "$1/ozen"
 }
 
-d=$(new_repo); printf 'Documents under docs/ are written in English, not Japanese.\n' > "$d/CLAUDE.md"
+d=$(new_repo); printf 'Documents under docs/ are written in English, not Japanese.\n' > "$d/AGENTS.md"
 expect claudemd-clean "$d" 0 "claudemd: 2 items, 0 failed" claudemd
-d=$(new_repo); printf 'Documents are written in English, not Japanese.\n' > "$d/CLAUDE.md"
+d=$(new_repo); printf 'Documents are written in English, not Japanese.\n' > "$d/AGENTS.md"
 expect claudemd-no-docs-rule "$d" 1 "claudemd: 1 items, 1 failed" claudemd
-d=$(new_repo); printf 'Documents under docs/ are written in English.\n' > "$d/CLAUDE.md"
+d=$(new_repo); printf 'Documents under docs/ are written in English.\n' > "$d/AGENTS.md"
 expect claudemd-no-japanese-rule "$d" 1 "claudemd: 1 items, 1 failed" claudemd
 d=$(new_repo)
 expect empty-input "$d" 1 "claudemd: 0 items, 2 failed" claudemd

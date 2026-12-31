@@ -1,6 +1,4 @@
-CLAUDE.md
 AGENTS.md
-.cursor/rules/overview.mdc
 .github/copilot-instructions.md
 .claude/settings.json
 .codex/config.toml

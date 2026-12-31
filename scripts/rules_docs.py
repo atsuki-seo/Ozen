@@ -77,7 +77,7 @@ def ozen_stdout(ozen, args, cwd=None):
 
 
 def claudemd(r):
-    text = rulelib.read("CLAUDE.md", "")
+    text = rulelib.read("AGENTS.md", "")
     r.ge1("docs/ rule", rulelib.count("docs/", text))
     r.ge1("Japanese rule", rulelib.count("japanese|\u65e5\u672c\u8a9e", text, re.M | re.I))
 

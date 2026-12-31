@@ -205,8 +205,7 @@ def notice(r):
 
 
 def agent_settings(r):
-    for f in ("CLAUDE.md", "AGENTS.md"):
-        r.ge1("noreply in " + f, hits(f, re.escape(NOREPLY)))
+    r.ge1("noreply in AGENTS.md", hits("AGENTS.md", re.escape(NOREPLY)))
     try:
         have = sorted(json.loads(rulelib.read(".claude/settings.json", ""))["permissions"]["allow"])
     except (ValueError, KeyError, TypeError) as e:
@@ -431,10 +430,18 @@ def rulesync(r):
     r.none("changes after generate", len(outputs), changed)
     try:
         cfg = json.loads(re.sub(r"(?m)^\s*//.*$", "", rulelib.read("rulesync.jsonc", "")))
-        got = "%s %s" % (sorted(cfg["targets"]), sorted(cfg["features"]))
+        targets = cfg["targets"]
+        if not isinstance(targets, dict):
+            got = "targets not object form"
+        else:
+            got = sorted(targets.keys())
+        r.eq("targets keys", ["agentsmd", "claudecode", "codexcli", "copilot", "cursor"], got if isinstance(got, list) else [])
+        claude = targets.get("claudecode", {}) if isinstance(targets, dict) else {}
+        r.want("claudecode includeRoot false", claude.get("rules", {}).get("includeRoot") is False,
+               str(claude.get("rules", {})))
+        r.eq("cursor features", ["permissions"], targets.get("cursor") if isinstance(targets, dict) else None)
     except (ValueError, KeyError, TypeError) as e:
-        got = "unreadable: %s" % e
-    r.eq("targets and features", "['agentsmd', 'claudecode', 'codexcli', 'copilot', 'cursor'] ['permissions', 'rules']", got)
+        r.want("rulesync.jsonc readable", False, str(e))
     r.eq("rule files", 1, len(os.listdir(".rulesync/rules")) if os.path.isdir(".rulesync/rules") else 0)
     r.eq("root rule", 1, hits(".rulesync/rules/overview.md", r"^root: true"))
     untracked = [p for p in outputs if sh(["git", "ls-files", "--error-unmatch", p])[1] != 0]

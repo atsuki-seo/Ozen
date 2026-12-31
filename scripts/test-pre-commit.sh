@@ -24,7 +24,7 @@ mkdir -p "$clone/ci"
 cp "$here/goals.sh" "$here/goals.py" "$here/rulelib.py" "$here/rules_repo.py" "$here/rules_docs.py" \
   "$here/cli_flags.py" "$here/base-tools.txt" "$here/email-allowed.txt" "$clone/scripts/"
 grep -E '^G-REPO-(NOREPLY|CLAUDEMD)	' "$top/ci/goals.tsv" > "$clone/ci/goals.tsv"
-printf 'Documents under docs/ are written in English, not Japanese.\n' > "$clone/CLAUDE.md"
+printf 'Documents under docs/ are written in English, not Japanese.\n' > "$clone/AGENTS.md"
 echo 1 > "$clone/y.txt"
 cp -p "$top/.githooks/pre-commit" "$clone/.githooks/pre-commit"
 g config core.hooksPath .githooks

@@ -148,7 +148,6 @@ expect public-outside-subset "$(public_repo '/fixture-hom.*/' 'plain text')" pub
 
 agent_repo() {
   local r; r=$(new_repo); mkdir -p "$r/.claude" "$r/scripts"
-  echo "commits use $NR" > "$r/CLAUDE.md"
   [ "$1" = nomail ] && echo "nothing" > "$r/AGENTS.md" || echo "commits use $NR" > "$r/AGENTS.md"
   printf '{"permissions": {"allow": ["Bash(ls:*)", "Bash(cat:*)"]}}\n' > "$r/.claude/settings.json"
   printf 'Bash(cat:*)\nBash(ls:*)\n' > "$r/scripts/agent-allow.txt"
@@ -159,8 +158,8 @@ agent_repo() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect agent-good "$(agent_repo ok)" agent-settings 0 '^agent-settings: 5 items, 0 failed$'
-expect agent-allow-writes "$(agent_repo writes)" agent-settings 1 '^agent-settings: 4 items, 1 failed$' '^FAIL  writing commands'
+expect agent-good "$(agent_repo ok)" agent-settings 0 '^agent-settings: 4 items, 0 failed$'
+expect agent-allow-writes "$(agent_repo writes)" agent-settings 1 '^agent-settings: 3 items, 1 failed$' '^FAIL  writing commands'
 expect agent-empty-input "$(new_repo)" agent-settings 1 '^agent-settings: [0-9]+ items, [1-9][0-9]* failed$'
 
 setup_repo() {
@@ -294,9 +293,20 @@ expect lint-budget-empty-input "$(new_repo)" "lint-budget 20000" 1 '^lint-budget
 
 rulesync_repo() {
   local r; r=$(new_repo); mkdir -p "$r/scripts" "$r/.rulesync/rules"
-  printf 'CLAUDE.md\nAGENTS.md\n' > "$r/scripts/agent-outputs.txt"
-  echo a > "$r/CLAUDE.md"; echo a > "$r/AGENTS.md"
-  printf '// SPDX\n{\n  "targets": ["claudecode", "agentsmd", "codexcli", "cursor", "copilot"],\n  "features": ["rules", "permissions"]\n}\n' > "$r/rulesync.jsonc"
+  printf 'AGENTS.md\n' > "$r/scripts/agent-outputs.txt"
+  echo a > "$r/AGENTS.md"
+  cat > "$r/rulesync.jsonc" <<'JSON'
+// SPDX
+{
+  "targets": {
+    "claudecode": { "rules": { "includeRoot": false } },
+    "agentsmd": ["rules"],
+    "codexcli": ["rules"],
+    "cursor": ["permissions"],
+    "copilot": ["rules"]
+  }
+}
+JSON
   printf -- '---\nroot: true\n---\n' > "$r/.rulesync/rules/overview.md"
   printf 'node 24.22.2\nrulesync 43.4.2 npx\n' > "$r/toolchain.txt"
   printf '#!/bin/sh\n%s\n' "$1" > "$r/scripts/rulesync.sh"; chmod +x "$r/scripts/rulesync.sh"

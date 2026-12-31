@@ -57,4 +57,4 @@ pull request is squashed into one commit when it is taken.
 | `docs/` | The design: [concept](docs/concept.md), the reasons of the language, and [prior work](docs/prior-work.md); [the gates](docs/gates.md): goals, hooks, CI, releases; [compatibility](docs/compatibility.md): what `0.y.z` keeps |
 | `plans/` | The plan in progress, and the [index](plans/README.md) of ended plans |
 | `reference/` | The reference for writing Ozen, and the guide for AI agents |
-| `.rulesync/` | The source of `CLAUDE.md`, `AGENTS.md` and the other agent files (`scripts/rulesync.sh generate`) |
+| `.rulesync/` | The source of `AGENTS.md` and the other agent files (`scripts/rulesync.sh generate`; project `CLAUDE.md` is not generated) |

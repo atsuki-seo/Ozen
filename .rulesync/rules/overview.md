@@ -3,15 +3,11 @@ root: true
 targets: ["*"]
 description: "Notes for AI agents working on Ozen"
 globs: ["**/*"]
-cursor:
-  alwaysApply: true
-  description: "Notes for AI agents working on Ozen"
-  globs: []
 ---
 
 # Notes for AI agents
 
-`CLAUDE.md`, `AGENTS.md` and the other agent files are generated from `.rulesync/` by `scripts/rulesync.sh generate`. Edit `.rulesync/rules/overview.md` or `.rulesync/permissions.jsonc`, then generate; never edit the generated files.
+`AGENTS.md` and the other agent files are generated from `.rulesync/` by `scripts/rulesync.sh generate`. `CLAUDE.md` is not generated; Claude Code and other agents read `AGENTS.md`. Edit `.rulesync/rules/overview.md` or `.rulesync/permissions.jsonc`, then generate; never edit the generated files.
 
 ## Language
 

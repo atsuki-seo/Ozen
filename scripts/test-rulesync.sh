@@ -25,7 +25,7 @@ new_root() {
   mkdir -p "$r/scripts" "$r/.rulesync/rules"
   cp "$here/rulesync.sh" "$r/scripts/rulesync.sh"
   printf 'node 24.22.2\nrulesync 43.4.2 npx\n' > "$r/toolchain.txt"
-  printf 'CLAUDE.md\nAGENTS.md\n' > "$r/scripts/agent-outputs.txt"
+  printf 'AGENTS.md\n' > "$r/scripts/agent-outputs.txt"
   printf 'rule\n' > "$r/.rulesync/rules/overview.md"
   printf '%s\n' "$r"
 }
@@ -42,7 +42,7 @@ run() {
   local r=$1
   shift
   set +e
-  (cd /tmp && PATH="$work/bin:$PATH" FAKE_LOG="$r/log" FAKE_WRITE="${FAKE_WRITE-CLAUDE.md AGENTS.md}" \
+  (cd /tmp && PATH="$work/bin:$PATH" FAKE_LOG="$r/log" FAKE_WRITE="${FAKE_WRITE-AGENTS.md}" \
     "$r/scripts/rulesync.sh" "$@") > "$r/out" 2>&1
   status=$?
   set -e
