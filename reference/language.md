@@ -4482,7 +4482,7 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 | `@useWithin(TIME)` | `let`, expression statement | each step that takes the value starts within `TIME` after the step that makes it ends; the schedule keeps to it, or reports `useWithinMissed` (SCH011) |
 | `@sameVessel` | `let` | the step continues in the vessel that holds its input; a step that cannot is `annotationTarget` |
 | `@newVessel` | `let` | the step takes another vessel, or the same one washed, instead of the one that holds its input |
-| `@serveWithin(TIME)` | recipe, plate, item | the dish is served within `TIME` after it is done, or `serveWithinMissed` (SCH010) |
+| `@serveWithin(TIME)` | recipe, plate, item | the dish is served within `TIME` after it is done; the wait runs from when the dish is done to when serving finishes, and includes the plating time, or `serveWithinMissed` (SCH010) |
 | `@keepWarm(on: KIND, max: TIME)` | recipe, plate, item | the dish is held on `KIND` (such as `Stove`) from when it is done until it is served, for at most `TIME`; `max` is optional |
 | `@chilled` | recipe, plate, item | the dish is held in a `Fridge` until it is served |
 | `@frozen` | recipe, plate, item | the dish is held in a `Freezer` until it is served |
@@ -4503,7 +4503,8 @@ hide `unended`. The std declares `strict` as `diagnostics(vagueAmount)`.
 
 `@serveWithin`, `@keepWarm`, `@chilled` and `@frozen` are the serving annotations; each place
 takes one of them, and a second is `duplicateArgument` ([Writing twice](#writing-twice)). On a recipe they apply where its dish is plated, and one on a plate or an
-item replaces the recipe's. `@chilled` and `@frozen`
+item replaces the recipe's. The wait of `@serveWithin` runs from when the dish is done to
+when serving finishes, and the plating time is part of that wait. `@chilled` and `@frozen`
 hold a food cold and do not chill it; a dish that must be served cold says so with `serve:`
 ([Dishes](#dishes)). A `property` whose value is a
 serving annotation can be written as one: `std` has `@whileWarm`, `@piping` and
