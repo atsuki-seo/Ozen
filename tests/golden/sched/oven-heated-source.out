@@ -7,6 +7,6 @@ info EST016 heatingNotJudged oven-heated-source.ozen:22:16-22:49 args=["bakeHot"
 --> oven-heated-source.ozen:22
  |   let cooked = potato |> peel |> bakeHot(20 min)
  |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-estimates version=0.6.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=0 infos=1
 exit 0
