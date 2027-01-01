@@ -1,0 +1,12 @@
+schedule baked level=2 cooks=1
+  0..120 (60) %2 peel by cook1 [counter#1]
+  0..1200 (600) preheat oven#1 to 180 degC unattended [oven#1]
+  1200..2400 (2400) %3 bakeHot unattended [oven#1]
+  total 2400
+info EST016 heatingNotJudged oven-heated-source.ozen:22:16-22:49 args=["bakeHot", "Potato", "done"]: bakeHot is not checked against the estimates for Potato at done, for which they have no heating data; check that it is cooked through
+--> oven-heated-source.ozen:22
+ |   let cooked = potato |> peel |> bakeHot(20 min)
+ |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+estimates version=0.6.0 sources=
+result ok errors=0 warnings=0 infos=1
+exit 0

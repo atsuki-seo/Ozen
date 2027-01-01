@@ -1,0 +1,23 @@
+// args: debug schedule --kitchen home --options today
+kitchen home {
+  places {
+    stove: IHStove { burners: 2 }
+    oven: Oven
+  }
+  tools {
+    pot: Pot
+    pan: FryingPan
+  }
+}
+options today {
+  cooks: 1
+}
+
+action bakeHot(x: Food, time: Time in 0 s<..) -> x<doneness: done, temp: hot> {
+  uses HeatSource<oven>, Oven<heated: 180 degC>
+  takes time @unattended
+}
+recipe baked {
+  ingredients { potato: 1 pcs }
+  let cooked = potato |> peel |> bakeHot(20 min)
+}
