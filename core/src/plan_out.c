@@ -135,13 +135,27 @@ static void put_json_resources(sema *s, const sched_out *o, ozni_buf *b) {
   }
 }
 
+static bool pick_seen(const ozni_sched *p, const ozni_sched_alt *alt, uint32_t g) {
+  uint32_t pick = p->groups[alt->first_group + g].pick;
+  for (uint32_t h = 0; h < g; h++) {
+    if (p->groups[alt->first_group + h].pick == pick) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static void put_json_task_uses(sema *s, const sched_out *o, ozni_buf *b, const ozni_sched_alt *alt) {
   const ozni_sched *p = &o->plan;
-  bool needs = false;
+  bool needs = false, first = true;
   for (uint32_t g = 0; g < alt->ngroups; g++) {
-    ozni_buf_puts(b, g == 0 ? "" : ",");
-    ozni_out_json_name(s, b, unit_at(o, p->groups[alt->first_group + g].pick)->label);
     needs = needs || p->groups[alt->first_group + g].heated;
+    if (pick_seen(p, alt, g)) {
+      continue;
+    }
+    ozni_buf_puts(b, first ? "" : ",");
+    ozni_out_json_name(s, b, unit_at(o, p->groups[alt->first_group + g].pick)->label);
+    first = false;
   }
   for (uint32_t g = 0, n = 0; needs && g < alt->ngroups; g++) {
     const ozni_sched_group *grp = &p->groups[alt->first_group + g];
@@ -491,10 +505,15 @@ void ozni_sema_schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_
         ozni_buf_puts(b, " unattended");
       }
     }
+    bool first_use = true;
     for (uint32_t g = 0; g < alt->ngroups; g++) {
+      if (pick_seen(p, alt, g)) {
+        continue;
+      }
       ozni_str ul = S(s, unit_at(o, p->groups[alt->first_group + g].pick)->label);
-      ozni_buf_puts(b, g == 0 ? " [" : ", ");
+      ozni_buf_puts(b, first_use ? " [" : ", ");
       ozni_buf_put(b, ul.p, ul.len);
+      first_use = false;
     }
     ozni_buf_puts(b, alt->ngroups > 0 ? "]\n" : "\n");
   }
@@ -593,10 +612,15 @@ void ozni_sema_steps_json(sema *s, const sched_out *o, ozni_index name) {
         ozni_buf_json(b, fl.p, fl.len);
       }
       ozni_buf_puts(b, "],\"resources\":[");
+      bool first_res = true;
       for (uint32_t g = 0; g < alt->ngroups; g++) {
+        if (pick_seen(p, alt, g)) {
+          continue;
+        }
         ozni_str ul = S(s, unit_at(o, p->groups[alt->first_group + g].pick)->label);
-        ozni_buf_puts(b, g == 0 ? "" : ",");
+        ozni_buf_puts(b, first_res ? "" : ",");
         ozni_buf_json(b, ul.p, ul.len);
+        first_res = false;
       }
       ozni_buf_puts(b, "],\"reason\":null,\"cook\":");
       if (t->cook != 0) {

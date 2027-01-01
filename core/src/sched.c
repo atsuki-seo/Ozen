@@ -181,7 +181,8 @@ static bool fit(const ozni_sched *s, const state *st, uint32_t ti, const ozni_sc
       }
       bool taken = st->owner[unit] != 0 && st->owner[unit] != ti + 1;
       for (uint32_t h = 0; h < g; h++) {
-        taken = taken || s->groups[alt->first_group + h].pick == unit;
+        const ozni_sched_group *prev = &s->groups[alt->first_group + h];
+        taken = taken || (prev->pick == unit && prev->kind == grp->kind);
       }
       if (taken) {
         continue;
@@ -575,7 +576,11 @@ static bool place_task(ozni_sched *s, state *st, uint32_t ti, ozni_rat now, bool
   bool washing = false;
   for (uint32_t g = 0; g < alt->ngroups; g++) {
     const ozni_sched_group *grp = &s->groups[alt->first_group + g];
-    if (grp->wash == OZNI_CLEAN_NONE) {
+    bool seen = false;
+    for (uint32_t h = 0; h < g; h++) {
+      seen = seen || s->groups[alt->first_group + h].pick == grp->pick;
+    }
+    if (grp->wash == OZNI_CLEAN_NONE || seen) {
       continue;
     }
     washing = true;
@@ -608,20 +613,36 @@ static bool place_task(ozni_sched *s, state *st, uint32_t ti, ozni_rat now, bool
     st->owner[u] = st->owner[u] == ti + 1 ? 0 : st->owner[u];
   }
   for (uint32_t g = 0; g < alt->ngroups; g++) {
-    uint32_t unit = s->groups[alt->first_group + g].pick;
+    const ozni_sched_group *grp = &s->groups[alt->first_group + g];
+    uint32_t unit = grp->pick;
+    bool seen = false;
+    const ozni_sched_group *heat = grp;
+    for (uint32_t h = 0; h < alt->ngroups; h++) {
+      const ozni_sched_group *other = &s->groups[alt->first_group + h];
+      seen = seen || (h < g && other->pick == unit);
+      if (other->pick == unit && other->heated) {
+        heat = other;
+      }
+    }
+    if (seen) {
+      continue;
+    }
     st->unit_free[unit] = t->end_hi;
     st->used[unit] = true;
-    if (t->has_hold && g < 64 && (alt->hold_mask >> g & 1) != 0) {
+    bool hold = false;
+    for (uint32_t h = 0; t->has_hold && h < alt->ngroups && h < 64; h++) {
+      hold = hold || (s->groups[alt->first_group + h].pick == unit && (alt->hold_mask >> h & 1) != 0);
+    }
+    if (hold) {
       st->unit_free[unit] = later(t->end_hi, t->hold_until);
     }
     if (st->nhist < st->hist_cap) {
       st->hist[st->nhist] = (hist){ti, g, st->head[unit]};
       st->head[unit] = ++st->nhist;
     }
-    if (!heat_unit(s, st, ti, &s->groups[alt->first_group + g], t->end_hi)) {
+    if (!heat_unit(s, st, ti, heat, t->end_hi)) {
       return false;
     }
-    const ozni_sched_group *grp = &s->groups[alt->first_group + g];
     if (grp->partner != 0 && grp->partner <= n && !s->tasks[grp->partner - 1].placed) {
       st->owner[unit] = grp->partner;
     }
