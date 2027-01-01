@@ -110,5 +110,21 @@ expect_es estimates-version-package "golden: 1 passed, 0 failed, 0 timed out" "$
 printf 'args: estimates line.ozen\ncwd: est\nstd {{STD_VERSION}} estimates version=0.0.1\nexit 0\n' > "$es/est/line.out"
 expect_es estimates-version-literal "golden: 0 passed, 1 failed, 0 timed out" 5.4.3 --estimates-version 5.4.3
 
+raw="$work/raw"
+mkdir -p "$raw/syntax"
+printf 'x\n' > "$raw/syntax/bytes.ozen"
+printf 'args: check bytes.ozen\ncwd: syntax\nbyte \xff\nexit 0\n' > "$raw/syntax/bytes.out"
+cat > "$work/fake-raw" <<'SH'
+#!/bin/sh
+echo "args: $*"
+echo "cwd: $(basename "$PWD")"
+printf 'byte \377\n'
+exit 0
+SH
+chmod +x "$work/fake-raw"
+cases=$((cases + 1))
+got=$("$here/run-golden.sh" "$work/fake-raw" "$raw" --std-version 9.8.7 2>/dev/null | tail -n 1) || true
+[ "$got" = "golden: 1 passed, 0 failed, 0 timed out" ] || { echo "FAIL invalid-utf8-expected: got '$got'" >&2; failed=$((failed + 1)); }
+
 echo "test-run-golden: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

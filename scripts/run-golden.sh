@@ -143,7 +143,7 @@ for n in "${!entries[@]}"; do
     report+="TIMEOUT $rel"$'\n'
     continue
   fi
-  sed -e "s/{{STD_VERSION}}/$version/g" -e "s/{{ESTIMATES_VERSION}}/$es_version/g" "$expected" > "$work/want" 2>/dev/null
+  LC_ALL=C sed -e "s/{{STD_VERSION}}/$version/g" -e "s/{{ESTIMATES_VERSION}}/$es_version/g" "$expected" > "$work/want" 2>/dev/null
   if cmp -s "$work/$n.out" "$work/want"; then
     passed=$((passed + 1))
   else
