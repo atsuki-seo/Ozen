@@ -37,6 +37,7 @@ renderers/tools/browser-test.sh !node,google-chrome @wasm scripts/test-browser-t
 scripts/check-test-names.py fast scripts/test-check-test-names.sh
 scripts/check-limit-pairs.py fast scripts/test-check-limit-pairs.sh
 scripts/check-std-preheat.py fast scripts/test-check-std-preheat.sh
+scripts/check-prior-work.py !ozen-release fast scripts/test-check-prior-work.sh
 scripts/check-site-examples.py fast scripts/test-check-site-examples.sh
 scripts/rulesync.sh fast scripts/test-rulesync.sh
 scripts/setup.sh fast scripts/test-setup.sh

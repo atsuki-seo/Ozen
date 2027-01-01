@@ -111,6 +111,7 @@ G-STD-PHRASES	checks	all	node	python3 -B scripts/rules_build.py definitions	^def
 G-STD-PHRASES	checks	all	node	python3 -B scripts/rules_build.py types	^types: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-STD-PHRASES	checks	all	node	node renderers/tools/phrases-check.mjs build/definitions.json phrases build/types.json	^phrases: ([1-9][0-9]*) keys, 0 missing in ja, 0 missing in en, 0 unknown args$	^(missing in|unknown arg in) [a-z]+: |^no keys |Error
 G-STD-PREHEAT	checks	all	-	python3 -B scripts/rules_build.py std-preheat	^std-preheat: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-DOCS-PRIOR-WORK	checks	all	file:build/core-gcc-release/ozen	python3 -B scripts/check-prior-work.py --ozen build/core-gcc-release/ozen	^prior-work: ([1-9][0-9]*) claims, 0 mismatches$	^[a-z0-9-]+:
 G-STD-PROVENANCE	checks	all	-	python3 -B scripts/rules_build.py definitions	^definitions: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-STD-PROVENANCE	checks	all	-	python3 -B tools/stdcheck/provenance.py build/definitions.json	^provenance: ([1-9][0-9]*) values, 0 without source$	^without source: |^no definitions |Error
 G-STD-PROVENANCE	checks	all	-	python3 -B tools/stdcheck/provenance.py --module estimates build/definitions.json	^provenance: ([1-9][0-9]*) values, 0 without source$	^without source: |^no definitions |Error

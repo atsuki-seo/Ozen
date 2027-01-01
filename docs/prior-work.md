@@ -117,13 +117,13 @@ each paper was retrieved with its SHA-256.
 | `nakabe2021-cooking-task` | One action call is one step; the granularity is chosen by the recipe author | [Steps and states](../reference/language.md#steps-and-states) |
 | `nakabe2021-quantity` | Quantities are dimension-typed values and change the IR and resource needs (servings, container capacity) | [Recipes and ingredients](../reference/language.md#recipes-and-ingredients), [Capacities](../reference/language.md#capacities) |
 | `nakabe2021-required-resource` | `uses` of an action: hands, places, and tools requested by kind | [Defining actions](../reference/language.md#defining-actions) |
-| `nakabe2021-holding-resource` | No counterpart: Ozen does not reserve a tool after a step to hold its product; a candidate to add (holding resources). | — |
+| `nakabe2021-holding-resource` | A holding tool (`Pot`, `FryingPan`, `MixingBowl`, `Blender`) keeps its product after the step; the next step that uses the same kind of tool continues in that unit | [Kitchens and schedules](../reference/language.md#kitchens-and-schedules) |
 | `nakabe2021-cooking-time` | Action times are ranges in the standard library; scheduling uses the upper bound | [Defining actions](../reference/language.md#defining-actions), [std.md](../reference/std.md) |
-| `nakabe2021-preparing-time` | No counterpart: Actions have one duration; a separate preparation time before a step is not modeled. A candidate to add. | — |
+| `nakabe2021-preparing-time` | An action has one duration. `peel` and `cut` are separate steps, each with its own time. A `uses` of `K<heated: T>` makes the schedule insert an unattended `preheat` before the step. There is no second preparation-time field on an action | [Defining actions](../reference/language.md#defining-actions), [Kitchens and schedules](../reference/language.md#kitchens-and-schedules) |
 | `nakabe2021-cooking-holding-type` | Dirt left on tools and places, whose parents decide how it is cleaned by the `rule` declarations | [Definitions](../reference/language.md#definitions) (`dirt`, `rule`) |
 | `nakabe2021-starting-requirement` | Data dependencies between values are the precedence constraints (an implicit join) | [Steps and states](../reference/language.md#steps-and-states) |
-| `nakabe2021-holding-requirement` | No counterpart: Follows from holding resources, which Ozen does not have. | — |
-| `nakabe2021-previous-task` | No counterpart: Ozen has no constraint that one step must start exactly when another ends; a candidate to add (no-gap continuation). | — |
+| `nakabe2021-holding-requirement` | The next holding step continues in the unit that holds its input, with no washing, no preheating and no other step in between, unless `@newVessel` or `@sameVessel` changes that | [Kitchens and schedules](../reference/language.md#kitchens-and-schedules), [Annotations](../reference/language.md#annotations) |
+| `nakabe2021-previous-task` | Holding continuation starts the next holding step when the previous holding step ends, on the same unit. There is no annotation that one arbitrary step must start exactly when another ends | [Kitchens and schedules](../reference/language.md#kitchens-and-schedules) |
 | `nakabe2021-resource-vector` | The kitchen gives the count of each place and tool, and the options give the number of cooks | [Kitchens and schedules](../reference/language.md#kitchens-and-schedules), [Options and diners](../reference/language.md#options-and-diners) |
 | `nakabe2021-cooking-procedure` | The schedule, including inserted washing and the cleanup chosen by `cleanup` (`--cleanup`) | [Kitchens and schedules](../reference/language.md#kitchens-and-schedules), [Options and diners](../reference/language.md#options-and-diners) |
 | `nakabe2021-washing-task` | Washing is inserted during assignment when no clean tool of the kind is free, with a reason attached | [Kitchens and schedules](../reference/language.md#kitchens-and-schedules) |
@@ -151,14 +151,14 @@ each paper was retrieved with its SHA-256.
 | `tasse2008-combine` | `combine` is a structural action that makes a `Mixture`; a list argument is sugar for it | [Defining actions](../reference/language.md#defining-actions), [std.md](../reference/std.md#combine) |
 | `tasse2008-separate` | An action can have several outputs, such as the parts of `fillet`; a part's yield is in its `props` | [Definitions](../reference/language.md#definitions), [std.md](../reference/std.md#fillet) |
 | `tasse2008-manner` | How an action is done is given by typed arguments such as `style` and `heat` (enums) | [Value arguments](../reference/language.md#value-arguments), [std.md](../reference/std.md) |
-| `tasse2008-put` | No counterpart: Ozen does not track which container holds which food; containers are requested through `uses`. A candidate to consider. | — |
+| `tasse2008-put` | A holding tool keeps the food it holds for the next holding step. A liquid plated on a vessel that is not `HoldsLiquid` is `vesselLiquid` (TYP014). Ozen does not keep a full map of every container | [Kitchens and schedules](../reference/language.md#kitchens-and-schedules), [Menus and serving](../reference/language.md#menus-and-serving) |
 | `tasse2008-remove-error` | No counterpart: Follows from containment tracking, which Ozen does not have. | — |
 | `tasse2008-cut` | `cut(x, style, size)`, with the cut styles ordered from coarser to finer | [std.md](../reference/std.md#cut) |
 | `tasse2008-mix` | `mix` (hands and bowl) is distinct from the structural `combine` | [std.md](../reference/std.md#mix) |
 | `tasse2008-cook` | Heating actions (`fry`, `simmer`, `boil`, ...) advance `doneness` and `browning` as declared effects | [Steps and states](../reference/language.md#steps-and-states), [std.md](../reference/std.md) |
 | `tasse2008-do` | No counterpart: Every action must be declared with a signature; there is no untyped generic action. | — |
 | `tasse2008-serve` | Plating in the menu's `serve` ends the values and assigns vessels | [Menus and serving](../reference/language.md#menus-and-serving) |
-| `tasse2008-set` | No counterpart: Appliance settings are not modeled; only the equipment an action `uses` is, such as `HeatSource<oven>`. | — |
+| `tasse2008-set` | `heat` on `fry` and `heated` on a `uses` set the preheat target. `lid` is a written argument of `simmer`; covered and uncovered schedules match. A Gas stove and an IH stove give the same fry schedule | [Defining actions](../reference/language.md#defining-actions), [std.md](../reference/std.md), [Kitchens and schedules](../reference/language.md#kitchens-and-schedules) |
 | `tasse2008-leave` | `rest` and `chill` are actions marked `@unattended` that free the hands | [Defining actions](../reference/language.md#defining-actions), [std.md](../reference/std.md#rest) |
 | `tasse2008-chefcheck` | No counterpart: `until:` names the state a heating step brings its food to, and the estimates give its time; checking the food with a sensor is an external integration, deferred. | — |
 | `tasse2008-curd-line` | No counterpart: An annotated corpus, not part of a recipe model. | — |
@@ -217,8 +217,8 @@ each paper was retrieved with its SHA-256.
 
 Elements with no counterpart that could be added to Ozen:
 
-- Holding resources: a tool stays occupied after a step until the next step that takes its product (`nakabe2021-holding-resource`, `nakabe2021-holding-requirement`).
-- Preparation time before a step, separate from its duration (`nakabe2021-preparing-time`).
-- No-gap continuation: one step must start exactly when another ends (`nakabe2021-previous-task`).
-- Containment: which container holds which food (`tasse2008-put`, `tasse2008-remove-error`).
+- Holding beyond the current holding tool: a tool that is not `Pot`, `FryingPan`, `MixingBowl` or `Blender` does not keep its product (`nakabe2021-holding-resource`, `nakabe2021-holding-requirement`).
+- Preparation time as a second duration field on an action (`nakabe2021-preparing-time`).
+- No-gap continuation for an arbitrary pair of steps: one step must start exactly when another ends (`nakabe2021-previous-task`).
+- A full map of which container holds which food (`tasse2008-put`, `tasse2008-remove-error`).
 - Relative timing: interjecting a step inside a running step (`kumbhakern-relative-timing`).
