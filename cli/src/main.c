@@ -1844,9 +1844,15 @@ static uint64_t project_stamp(const char *target) {
       continue;
     }
 #if defined(__APPLE__)
+#if !defined(_POSIX_C_SOURCE) || defined(_DARWIN_C_SOURCE)
     stamp ^= (uint64_t)st.st_mtimespec.tv_sec;
     stamp *= 1099511628211ull;
     stamp ^= (uint64_t)st.st_mtimespec.tv_nsec;
+#else
+    stamp ^= (uint64_t)st.st_mtime;
+    stamp *= 1099511628211ull;
+    stamp ^= (uint64_t)st.st_mtimensec;
+#endif
 #else
     stamp ^= (uint64_t)st.st_mtim.tv_sec;
     stamp *= 1099511628211ull;
